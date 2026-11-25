@@ -17360,13 +17360,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non si è presentato"
+            "value" : "Mancato appuntamento"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não compareceu"
+            "value" : "Faltou"
           }
         },
         "pt-PT" : {
@@ -17774,7 +17774,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deshacer ausencia"
+            "value" : "Deshacer inasistencia"
           }
         },
         "es-419" : {
@@ -17810,7 +17810,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Annulla mancata presenza"
+            "value" : "Annulla mancato appuntamento"
           }
         },
         "pt-BR" : {
@@ -19184,103 +19184,103 @@
       }
     },
     "appointment.manualSync.conflict.message" : {
-      "comment" : "The visit remains on the phone; explain the conflict and direct the professional to reschedule, then confirm with the client.",
+      "comment" : "The visit stays on the phone; the time is already taken on the booking page. Points to the Reschedule button (same label as appointment.action.reschedule), then confirming with the client.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد محفوظ على iPhone، لكن موقع الحجز رفض هذا الوقت. يمكن استخدام «إعادة الجدولة» أدناه ثم تأكيد الوقت الجديد مع العميل."
+            "value" : "هذا الموعد محفوظ على iPhone، لكن هذا الوقت محجوز بالفعل في صفحة الحجز. يمكن استخدام «إعادة الجدولة» أدناه ثم تأكيد الوقت الجديد مع العميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Termin ist auf deinem iPhone gespeichert, aber die Buchungsseite hat diese Zeit abgelehnt. Wähle unten Verschieben und bestätige die neue Zeit mit der Kundschaft."
+            "value" : "Der Termin ist auf deinem iPhone gespeichert, aber die Zeit ist auf deiner Buchungsseite schon belegt. Wähle unten Verschieben und bestätige die neue Zeit mit der Person."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit is saved on your iPhone, but the booking site rejected this time. Use Reschedule below and confirm the new time with the client."
+            "value" : "This visit is saved on your iPhone, but the time is already taken on your booking page. Use Reschedule below, then confirm the new time with the client."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit is saved on your iPhone, but the booking site rejected this time. Use Reschedule below and confirm the new time with the client."
+            "value" : "This visit is saved on your iPhone, but the time is already taken on your booking page. Use Reschedule below, then confirm the new time with the client."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero la web de reservas rechazó esta hora. Usa Cambiar fecha abajo y confirma la nueva hora con el cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero la hora ya está ocupada en tu página de reservas. Usa Cambiar de hora abajo y confirma la nueva hora con el cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero el sitio de reservas rechazó este horario. Usa Reprogramar abajo y confirma la nueva hora con el cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero el horario ya está ocupado en tu página de reservas. Usa Reprogramar abajo y confirma la nueva hora con el cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero el sitio de reservas rechazó este horario. Usa Reprogramar abajo y confirma la nueva hora con el cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero el horario ya está ocupado en tu página de reservas. Usa Reprogramar abajo y confirma la nueva hora con el cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous est enregistré sur l'iPhone, mais le site de réservation a refusé ce créneau. Utilisez Reporter ci-dessous, puis confirmez le nouvel horaire avec le client."
+            "value" : "Ce rendez-vous est enregistré sur l'iPhone, mais le créneau est déjà pris sur votre page de réservation. Utilisez Déplacer ci-dessous, puis confirmez le nouvel horaire avec le client."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट iPhone पर सेव है, लेकिन बुकिंग साइट ने यह समय स्वीकार नहीं किया। नीचे पुनर्निर्धारित करें चुनें और ग्राहक से नया समय पक्का करें।"
+            "value" : "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन यह समय आपके बुकिंग पेज पर पहले से बुक है। नीचे समय बदलें चुनें और क्लाइंट से नया समय पक्का करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini tersimpan di iPhone, tetapi situs pemesanan menolak waktunya. Gunakan Jadwalkan ulang di bawah, lalu konfirmasi waktu baru dengan pelanggan."
+            "value" : "Janji temu ini tersimpan di iPhone, tetapi waktunya sudah terisi di halaman pemesananmu. Gunakan Jadwalkan ulang di bawah, lalu konfirmasi waktu baru dengan klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'appuntamento è salvato sull'iPhone, ma il sito di prenotazione ha rifiutato questo orario. Usa Riprogramma qui sotto e conferma il nuovo orario con il cliente."
+            "value" : "L'appuntamento è salvato sull'iPhone, ma l'orario è già occupato sulla tua pagina di prenotazione. Usa Sposta qui sotto e conferma il nuovo orario con il cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este atendimento está salvo no iPhone, mas o site de reservas recusou esse horário. Use Reagendar abaixo e confirme o novo horário com o cliente."
+            "value" : "Este atendimento está salvo no iPhone, mas o horário já está ocupado na sua página de agendamento. Use Remarcar abaixo e confirme o novo horário com o cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação está guardada no iPhone, mas o site de reservas recusou este horário. Use Reagendar abaixo e confirme a nova hora com o cliente."
+            "value" : "Esta marcação está guardada no iPhone, mas o horário já está ocupado na sua página de marcações. Use Remarcar abaixo e confirme o novo horário com o cliente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu iPhone'unuzda kayıtlı, ancak rezervasyon sitesi bu saati reddetti. Aşağıdan Yeniden planla'yı kullanın ve yeni saati müşteriyle doğrulayın."
+            "value" : "Bu randevu iPhone'unuzda kayıtlı, ancak bu saat randevu sayfanızda zaten dolu. Aşağıdan Ertele'yi kullanın ve yeni saati müşteriyle doğrulayın."
           }
         }
       }
     },
     "appointment.manualSync.conflict.title" : {
-      "comment" : "A manual visit saved offline could not be registered because its time is occupied on the booking site.",
+      "comment" : "A manual visit saved offline could not be added because its time is already taken on the booking page.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الوقت محجوز على الموقع"
+            "value" : "الوقت محجوز عبر الإنترنت"
           }
         },
         "de" : {
@@ -19304,25 +19304,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horario ocupado en la web"
+            "value" : "Hora ocupada en línea"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horario ocupado en el sitio"
+            "value" : "Horario ocupado en línea"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horario ocupado en el sitio"
+            "value" : "Horario ocupado en línea"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créneau pris sur le site"
+            "value" : "Créneau déjà pris en ligne"
           }
         },
         "hi" : {
@@ -19334,25 +19334,25 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jadwal sudah terisi di situs"
+            "value" : "Jadwal sudah terisi online"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orario occupato sul sito"
+            "value" : "Orario già preso online"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horário ocupado no site"
+            "value" : "Horário ocupado online"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horário ocupado no site"
+            "value" : "Horário ocupado online"
           }
         },
         "tr" : {
@@ -19364,181 +19364,181 @@
       }
     },
     "appointment.manualSync.failed.message" : {
-      "comment" : "The visit is locally saved but the site did not accept it; the retry button submits it again.",
+      "comment" : "The visit is saved on the phone but the booking page did not accept it; the retry button below submits it again.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد محفوظ على iPhone، لكنه لم يُضف إلى موقع الحجز. يُرجى التحقق من حسابك ثم المحاولة مرة أخرى قبل وعد العميل برابط."
+            "value" : "هذا الموعد محفوظ على iPhone، لكنه لم يُضف إلى صفحة الحجز، لذا لا يملك العميل رابطًا له عبر الإنترنت بعد. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Termin ist auf deinem iPhone gespeichert, aber nicht auf der Buchungsseite. Prüfe dein Konto und versuche es erneut, bevor du der Kundschaft einen Link zusagst."
+            "value" : "Der Termin ist auf deinem iPhone gespeichert, aber nicht auf deiner Buchungsseite. Die Person hat deshalb noch keinen Online-Link dafür. Versuch es noch einmal."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit is saved on your iPhone, but was not added to the booking site. Check your account, then try again before promising an online link to the client."
+            "value" : "This visit is saved on your iPhone, but it was not added to your booking page, so the client has no online link for it yet. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit is saved on your iPhone, but was not added to the booking site. Check your account, then try again before promising an online link to the client."
+            "value" : "This visit is saved on your iPhone, but it was not added to your booking page, so the client has no online link for it yet. Try again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero no se añadió a la web de reservas. Revisa tu cuenta y vuelve a intentarlo antes de prometer un enlace al cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero no se ha añadido a tu página de reservas, así que el cliente todavía no tiene un enlace en línea para ella. Vuelve a intentarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero no se añadió al sitio de reservas. Revisa tu cuenta y vuelve a intentarlo antes de prometer un enlace al cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero no se agregó a tu página de reservas, así que el cliente todavía no tiene un enlace en línea para ella. Vuelve a intentarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está guardada en el iPhone, pero no se añadió al sitio de reservas. Revisa tu cuenta y vuelve a intentarlo antes de prometer un enlace al cliente."
+            "value" : "Esta cita está guardada en el iPhone, pero no se agregó a tu página de reservas, así que el cliente todavía no tiene un enlace en línea para ella. Vuelve a intentarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous est enregistré sur l'iPhone, mais pas sur le site de réservation. Vérifiez votre compte, puis réessayez avant de promettre un lien au client."
+            "value" : "Ce rendez-vous est enregistré sur l'iPhone, mais pas sur votre page de réservation : le client n'a donc pas encore de lien en ligne. Réessayez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट iPhone पर सेव है, लेकिन बुकिंग साइट पर नहीं जोड़ा गया। ग्राहक को ऑनलाइन लिंक देने से पहले अपना खाता जाँचें और फिर कोशिश करें।"
+            "value" : "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन आपके बुकिंग पेज पर नहीं जुड़ा, इसलिए क्लाइंट के पास अभी इसका ऑनलाइन लिंक नहीं है। फिर कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini tersimpan di iPhone, tetapi belum ditambahkan ke situs pemesanan. Periksa akunmu lalu coba lagi sebelum menjanjikan tautan kepada pelanggan."
+            "value" : "Janji temu ini tersimpan di iPhone, tetapi belum ditambahkan ke halaman pemesananmu, jadi klien belum punya tautan online untuknya. Coba lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'appuntamento è salvato sull'iPhone, ma non è stato aggiunto al sito di prenotazione. Controlla il tuo account e riprova prima di promettere un link al cliente."
+            "value" : "L'appuntamento è salvato sull'iPhone, ma non è stato aggiunto alla tua pagina di prenotazione, quindi il cliente non ha ancora un link online. Riprova."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este atendimento está salvo no iPhone, mas não foi adicionado ao site de reservas. Verifique sua conta e tente de novo antes de prometer um link ao cliente."
+            "value" : "Este atendimento está salvo no iPhone, mas não entrou na sua página de agendamento, então o cliente ainda não tem um link online para ele. Tente de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação está guardada no iPhone, mas não foi adicionada ao site de reservas. Verifique a sua conta e tente novamente antes de prometer um link ao cliente."
+            "value" : "Esta marcação está guardada no iPhone, mas não foi adicionada à sua página de marcações, por isso o cliente ainda não tem um link online para ela. Tente novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu iPhone'unuzda kayıtlı, ancak rezervasyon sitesine eklenmedi. Müşteriye bağlantı sözü vermeden önce hesabınızı kontrol edip tekrar deneyin."
+            "value" : "Bu randevu iPhone'unuzda kayıtlı, ancak randevu sayfanıza eklenmedi; bu yüzden müşterinin henüz çevrimiçi bağlantısı yok. Tekrar deneyin."
           }
         }
       }
     },
     "appointment.manualSync.failed.title" : {
-      "comment" : "A manual visit remains only on the phone after another definitive server failure.",
+      "comment" : "A manual visit remains only on the phone after another definitive server failure: it is not on the booking page.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "غير موجود على موقع الحجز"
+            "value" : "غير موجود في صفحة الحجز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht auf der Buchungsseite"
+            "value" : "Nicht auf deiner Buchungsseite"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not on the booking site"
+            "value" : "Not on your booking page"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not on the booking site"
+            "value" : "Not on your booking page"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No está en la web de reservas"
+            "value" : "No está en tu página de reservas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No está en el sitio de reservas"
+            "value" : "No está en tu página de reservas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No está en el sitio de reservas"
+            "value" : "No está en tu página de reservas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Absent du site de réservation"
+            "value" : "Absent de votre page de réservation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग साइट पर नहीं है"
+            "value" : "बुकिंग पेज पर नहीं है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum ada di situs pemesanan"
+            "value" : "Belum ada di halaman pemesanan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è sul sito di prenotazione"
+            "value" : "Non è sulla pagina di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não está no site de reservas"
+            "value" : "Não está na página de agendamento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não está no site de reservas"
+            "value" : "Não está na página de marcações"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon sitesinde yok"
+            "value" : "Randevu sayfanızda yok"
           }
         }
       }
@@ -20360,13 +20360,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجل التغيّب"
+            "value" : "سجل عدم الحضور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verlauf der Nichterscheinen"
+            "value" : "Verlauf: Nichterscheinen"
           }
         },
         "en" : {
@@ -20990,85 +20990,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتمل الحجز. يمكن كتابة السجل الآن أو لاحقًا؛ يبقى معلّقًا في سجل العميل."
+            "value" : "اكتمل الموعد. يمكن تسجيل الزيارة الآن أو لاحقًا، وحتى ذلك الحين تظهر معلّقة في سجل العميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Buchung ist abgeschlossen. Der Eintrag kann jetzt oder später geschrieben werden; bis dahin steht er in der Akte als ausstehend."
+            "value" : "Der Termin ist abgeschlossen. Du kannst den Besuch jetzt oder später erfassen; bis dahin steht er in der Akte als ausstehend."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The booking is completed. The record can be written now or later; it stays pending on the client's record."
+            "value" : "The appointment is completed. You can register the visit now or later; until then it shows as pending in the client's record."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The booking is completed. The record can be written now or later; it stays pending on the client's record."
+            "value" : "The appointment is completed. You can register the visit now or later; until then it shows as pending in the client's record."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva está completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
+            "value" : "La cita está completada. Puedes registrar la visita ahora o más tarde; mientras tanto, aparece como pendiente en la ficha del cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
+            "value" : "La cita quedó completada. Puedes registrar la visita ahora o después; mientras tanto, aparece como pendiente en la ficha del cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
+            "value" : "La cita quedó completada. Puedes registrar la visita ahora o después; mientras tanto, aparece como pendiente en la ficha del cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La réservation est terminée. La fiche peut être remplie maintenant ou plus tard ; elle reste en attente dans le dossier du client."
+            "value" : "Le rendez-vous est terminé. Vous pouvez enregistrer la visite maintenant ou plus tard ; d'ici là, elle reste en attente dans le dossier du client."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग पूरी हुई। रिकॉर्ड अभी या बाद में लिखा जा सकता है; यह क्लाइंट के रिकॉर्ड में बाकी रहेगा।"
+            "value" : "अपॉइंटमेंट पूरा हुआ। आप विज़िट अभी या बाद में दर्ज कर सकते हैं; तब तक यह क्लाइंट के रिकॉर्ड में बाकी के रूप में दिखेगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pemesanan selesai. Catatan bisa diisi sekarang atau nanti; tetap tertunda di berkas klien."
+            "value" : "Janji temu selesai. Kamu bisa mencatat kunjungan sekarang atau nanti; sampai saat itu, kunjungan tampil tertunda di berkas klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La prenotazione è completata. La scheda trattamento si può compilare ora o dopo; resta in sospeso nella scheda del cliente."
+            "value" : "L'appuntamento è completato. Puoi registrare la visita ora o dopo; fino ad allora resta in sospeso nella scheda cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A reserva foi concluída. O registro pode ser feito agora ou depois; ele fica pendente na ficha do cliente."
+            "value" : "O agendamento foi concluído. Você pode registrar o atendimento agora ou depois; até lá, ele aparece como pendente na ficha do cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A reserva foi concluída. O registo pode ser feito agora ou depois; fica pendente na ficha do cliente."
+            "value" : "A marcação foi concluída. Pode registar o atendimento agora ou mais tarde; até lá, fica pendente na ficha do cliente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon tamamlandı. Kayıt şimdi veya sonra yazılabilir; müşteri dosyasında bekler."
+            "value" : "Randevu tamamlandı. Ziyareti şimdi ya da sonra kaydedebilirsiniz; o zamana kadar müşteri dosyasında bekliyor olarak görünür."
           }
         }
       }
@@ -50552,181 +50552,181 @@
       }
     },
     "cancelAppointment.notice.late" : {
-      "comment" : "Notice: late cancellation that the rule does not count. %1$@ the free window such as '24 h', %2$@ her first name.",
+      "comment" : "Notice: late cancellation (after the free period closed, too close to the visit) that the rule does not count. %1$@ the free period such as '24 h', %2$@ the client's first name.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا ضمن المهلة المجانية (%1$@). يُحفظ كإلغاء متأخر، ولا تحتسبه قاعدتك ضمن حد %2$@."
+            "value" : "يتبقى على الموعد أقل من %1$@. يُحفظ كإلغاء متأخر، ولا تحتسبه قاعدتك ضمن حد %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das liegt innerhalb der kostenlosen Frist (%1$@). Es wird als späte Absage gespeichert, und deine Regel rechnet sie nicht auf das Limit von %2$@ an."
+            "value" : "Bis zum Termin sind es weniger als %1$@. Das wird als späte Absage gespeichert, und deine Regel rechnet sie nicht auf das Limit von %2$@ an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is inside the free window (%1$@). It is saved as a late cancellation, and your rule does not count it toward %2$@'s limit."
+            "value" : "This is less than %1$@ before the visit. It is saved as a late cancellation, and your rule does not count it toward %2$@'s limit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This is inside the free window (%1$@). It is saved as a late cancellation, and your rule does not count it towards %2$@'s limit."
+            "value" : "This is less than %1$@ before the visit. It is saved as a late cancellation, and your rule does not count it towards %2$@'s limit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía, y tu regla no la cuenta para el límite de %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous sommes dans le délai gratuit (%1$@). C'est enregistré comme annulation tardive, et votre règle ne la compte pas dans la limite de %2$@."
+            "value" : "Le rendez-vous a lieu dans moins de %1$@. L'annulation est enregistrée comme tardive, et votre règle ne la compte pas dans la limite de %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह मुफ़्त अवधि (%1$@) के भीतर है। इसे देर से रद्द के रूप में सहेजा जाएगा, और आपका नियम इसे %2$@ की सीमा में नहीं गिनता।"
+            "value" : "अपॉइंटमेंट में %1$@ से कम समय बचा है। इसे देर से रद्द के रूप में सहेजा जाएगा, और आपका नियम इसे %2$@ की सीमा में नहीं गिनता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini masuk dalam batas waktu gratis (%1$@). Disimpan sebagai pembatalan terlambat, dan aturan kamu tidak menghitungnya ke batas %2$@."
+            "value" : "Janji temu tinggal kurang dari %1$@ lagi. Disimpan sebagai pembatalan terlambat, dan aturan kamu tidak menghitungnya ke batas %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siamo dentro del termine gratuito (%1$@). Viene salvato come annullamento tardivo e la tua regola non lo conta nel limite di %2$@."
+            "value" : "Mancano meno di %1$@ all'appuntamento. Viene salvato come annullamento tardivo e la tua regola non lo conta nel limite di %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isso está dentro do prazo gratuito (%1$@). Fica salvo como cancelamento tardio, e a sua regra não o conta no limite de %2$@."
+            "value" : "Faltam menos de %1$@ para o atendimento. Fica salvo como cancelamento tardio, e a sua regra não o conta no limite de %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isto está dentro do prazo sem encargos (%1$@). Fica guardado como desmarcação tardia, e a sua regra não a conta no limite de %2$@."
+            "value" : "Faltam menos de %1$@ para a marcação. Fica guardada como desmarcação tardia, e a sua regra não a conta no limite de %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu, ücretsiz süre içinde (%1$@). Geç iptal olarak kaydedilir ve kuralınız bunu %2$@ için sınıra saymaz."
+            "value" : "Randevuya kalan süre %1$@ altında. Geç iptal olarak kaydedilir ve kuralınız bunu %2$@ için sınıra saymaz."
           }
         }
       }
     },
     "cancelAppointment.notice.lateCounts" : {
-      "comment" : "Notice: late cancellation that counts. %1$@ the free window such as '24 h', %2$@ her first name.",
+      "comment" : "Notice: late cancellation (after the free period closed, too close to the visit) that counts. %1$@ the free period such as '24 h', %2$@ the client's first name.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا ضمن المهلة المجانية (%1$@). يُحفظ كإلغاء متأخر ويُحتسب ضمن حد %2$@."
+            "value" : "يتبقى على الموعد أقل من %1$@. يُحفظ كإلغاء متأخر ويُحتسب ضمن حد %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das liegt innerhalb der kostenlosen Frist (%1$@). Es wird als späte Absage gespeichert und zählt auf das Limit von %2$@ an."
+            "value" : "Bis zum Termin sind es weniger als %1$@. Das wird als späte Absage gespeichert und zählt auf das Limit von %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This is inside the free window (%1$@). It is saved as a late cancellation and counts toward %2$@'s limit."
+            "value" : "This is less than %1$@ before the visit. It is saved as a late cancellation and counts toward %2$@'s limit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This is inside the free window (%1$@). It is saved as a late cancellation and counts towards %2$@'s limit."
+            "value" : "This is less than %1$@ before the visit. It is saved as a late cancellation and counts towards %2$@'s limit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía y cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía y cuenta para el límite de %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía y cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía y cuenta para el límite de %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto está dentro del plazo gratuito (%1$@). Se guarda como cancelación tardía y cuenta para el límite de %2$@."
+            "value" : "Faltan menos de %1$@ para la cita. Se guarda como cancelación tardía y cuenta para el límite de %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous sommes dans le délai gratuit (%1$@). C'est enregistré comme annulation tardive et compte dans la limite de %2$@."
+            "value" : "Le rendez-vous a lieu dans moins de %1$@. L'annulation est enregistrée comme tardive et compte dans la limite de %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह मुफ़्त अवधि (%1$@) के भीतर है। इसे देर से रद्द के रूप में सहेजा जाएगा और यह %2$@ की सीमा में गिना जाएगा।"
+            "value" : "अपॉइंटमेंट में %1$@ से कम समय बचा है। इसे देर से रद्द के रूप में सहेजा जाएगा और यह %2$@ की सीमा में गिना जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini masuk dalam batas waktu gratis (%1$@). Disimpan sebagai pembatalan terlambat dan dihitung ke batas %2$@."
+            "value" : "Janji temu tinggal kurang dari %1$@ lagi. Disimpan sebagai pembatalan terlambat dan dihitung ke batas %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siamo dentro del termine gratuito (%1$@). Viene salvato come annullamento tardivo e conta nel limite di %2$@."
+            "value" : "Mancano meno di %1$@ all'appuntamento. Viene salvato come annullamento tardivo e conta nel limite di %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isso está dentro do prazo gratuito (%1$@). Fica salvo como cancelamento tardio e conta no limite de %2$@."
+            "value" : "Faltam menos de %1$@ para o atendimento. Fica salvo como cancelamento tardio e conta no limite de %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isto está dentro do prazo sem encargos (%1$@). Fica guardado como desmarcação tardia e conta no limite de %2$@."
+            "value" : "Faltam menos de %1$@ para a marcação. Fica guardada como desmarcação tardia e conta no limite de %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu, ücretsiz süre içinde (%1$@). Geç iptal olarak kaydedilir ve %2$@ için sınıra sayılır."
+            "value" : "Randevuya kalan süre %1$@ altında. Geç iptal olarak kaydedilir ve %2$@ için sınıra sayılır."
           }
         }
       }
@@ -103064,91 +103064,91 @@
       }
     },
     "followUpQueue.reason.unfinished" : {
-      "comment" : "Why a visit is in the queue: she chose Finish later. %1$@ = service, %2$@ = list of open steps (photos, aftercare, next visit).",
+      "comment" : "Why a visit is in the queue: its record was left unfinished (she kept the draft). %1$@ = service, %2$@ = list of open steps (photos, aftercare, next visit).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: تم اختيار الإكمال لاحقًا. ما زال مفتوحًا: %2$@."
+            "value" : "%1$@: سجل الجلسة غير مكتمل. ما زال مفتوحًا: %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: Du hast Später abschließen gewählt. Noch offen: %2$@."
+            "value" : "%1$@: Der Eintrag ist noch nicht fertig. Noch offen: %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: you chose Finish later. Still open: %2$@."
+            "value" : "%1$@: the record is unfinished. Still open: %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: you chose Finish later. Still open: %2$@."
+            "value" : "%1$@: the record is unfinished. Still open: %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: elegiste Terminar más tarde. Falta: %2$@."
+            "value" : "%1$@: el registro está sin terminar. Falta: %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: elegiste Terminar después. Falta: %2$@."
+            "value" : "%1$@: el registro quedó sin terminar. Falta: %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: elegiste Terminar después. Falta: %2$@."
+            "value" : "%1$@: el registro quedó sin terminar. Falta: %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ : vous avez choisi Finir plus tard. Reste à faire : %2$@."
+            "value" : "%1$@ : la fiche de soin n’est pas terminée. Reste à faire : %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: आपने बाद में पूरा करें चुना। अभी बाकी: %2$@।"
+            "value" : "%1$@: ट्रीटमेंट रिकॉर्ड अधूरा है। अभी बाकी: %2$@।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: kamu memilih Selesaikan nanti. Masih terbuka: %2$@."
+            "value" : "%1$@: catatan perawatan belum selesai. Masih terbuka: %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: hai scelto Completa dopo. Manca ancora: %2$@."
+            "value" : "%1$@: la scheda trattamento non è completa. Manca ancora: %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: você escolheu Concluir depois. Ainda falta: %2$@."
+            "value" : "%1$@: o registro ficou incompleto. Ainda falta: %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: escolheu Concluir mais tarde. Ainda falta: %2$@."
+            "value" : "%1$@: o registo ficou incompleto. Ainda falta: %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: Sonra bitir’i seçtiniz. Kalanlar: %2$@."
+            "value" : "%1$@: Uygulama kaydı tamamlanmadı. Kalanlar: %2$@."
           }
         }
       }
@@ -145070,85 +145070,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حماية التغيّب متوقفة. يبقى التغيّب في السجل ولا يتغير شيء."
+            "value" : "الحماية من عدم الحضور متوقفة. تبقى حالات عدم الحضور في السجل، ولا يتغير شيء آخر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Schutz vor Nichterscheinen ist aus. Es wird im Verlauf festgehalten, sonst ändert sich nichts."
+            "value" : "Der Schutz vor Nichterscheinen ist aus. Nichterscheinen bleibt im Verlauf; sonst ändert sich nichts."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No-show protection is off. Misses are kept in the history and nothing changes."
+            "value" : "No-show protection is off. No-shows are still kept in the history; nothing else changes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No-show protection is off. Misses are kept in the history and nothing changes."
+            "value" : "No-show protection is off. No-shows are still kept in the history; nothing else changes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La protección contra inasistencias está desactivada. Las faltas quedan en el historial y nada cambia."
+            "value" : "La protección contra inasistencias está desactivada. Las inasistencias siguen en el historial; nada más cambia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La protección contra inasistencias está desactivada. Las faltas quedan en el historial y nada cambia."
+            "value" : "La protección contra inasistencias está desactivada. Las inasistencias siguen en el historial; nada más cambia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La protección contra inasistencias está desactivada. Las faltas quedan en el historial y nada cambia."
+            "value" : "La protección contra inasistencias está desactivada. Las inasistencias siguen en el historial; nada más cambia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La protection contre les absences est désactivée. Les absences restent dans l'historique et rien ne change."
+            "value" : "La protection contre les absences est désactivée. Les absences restent dans l'historique ; rien d'autre ne change."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "न आने से सुरक्षा बंद है। न आना इतिहास में रखा जाता है और कुछ नहीं बदलता।"
+            "value" : "न आने से सुरक्षा बंद है। न आने के मामले इतिहास में रहते हैं; और कुछ नहीं बदलता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perlindungan tidak hadir nonaktif. Ketidakhadiran tetap tercatat di riwayat dan tidak ada yang berubah."
+            "value" : "Perlindungan tidak hadir nonaktif. Catatan tidak hadir tetap ada di riwayat; tidak ada hal lain yang berubah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La protezione dai mancati appuntamenti è disattivata. Le assenze restano nello storico e non cambia nulla."
+            "value" : "La protezione dai mancati appuntamenti è disattivata. I mancati appuntamenti restano nello storico; nient'altro cambia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A proteção contra faltas está desligada. As faltas ficam no histórico e nada muda."
+            "value" : "A proteção contra faltas está desligada. As faltas continuam no histórico; nada mais muda."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A proteção contra faltas está desligada. As faltas ficam no histórico e nada muda."
+            "value" : "A proteção contra faltas está desligada. As faltas continuam no histórico; nada mais muda."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gelmeme koruması kapalı. Gelmeme kayıtları geçmişte tutulur, başka bir şey değişmez."
+            "value" : "Gelmeme koruması kapalı. Gelmemeler geçmişte kalır; başka bir şey değişmez."
           }
         }
       }
@@ -145886,25 +145886,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ستظهر هنا المواعيد الفائتة والإلغاءات المتأخرة."
+            "value" : "ستظهر هنا حالات عدم الحضور والإلغاءات المتأخرة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verpasste Termine und späte Absagen erscheinen hier."
+            "value" : "Nichterscheinen und späte Absagen stehen hier."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missed visits and late cancellations will show here."
+            "value" : "No-shows and late cancellations will show here."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Missed visits and late cancellations will show here."
+            "value" : "No-shows and late cancellations will show here."
           }
         },
         "es" : {
@@ -145934,7 +145934,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "छूटी अपॉइंटमेंट और देर से रद्द यहाँ दिखेंगे।"
+            "value" : "न आने के मामले और देर से रद्द यहाँ दिखेंगे।"
           }
         },
         "id" : {
@@ -145976,25 +145976,25 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد مواعيد فائتة"
+            "value" : "لا توجد حالات عدم حضور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine verpassten Termine"
+            "value" : "Kein Nichterscheinen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No missed visits"
+            "value" : "No no-shows"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No missed visits"
+            "value" : "No no-shows"
           }
         },
         "es" : {
@@ -146024,7 +146024,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई छूटी अपॉइंटमेंट नहीं"
+            "value" : "न आने का कोई मामला नहीं"
           }
         },
         "id" : {
@@ -146606,85 +146606,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يحضر دون إخطار"
+            "value" : "عدم الحضور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Nachricht nicht erschienen"
+            "value" : "Nichterscheinen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Missed without a message"
+            "value" : "No-show"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Missed without a message"
+            "value" : "No-show"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió sin avisar"
+            "value" : "Inasistencia"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió sin avisar"
+            "value" : "Inasistencia"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió sin avisar"
+            "value" : "Inasistencia"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Absent sans prévenir"
+            "value" : "Absence"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बिना बताए नहीं आए"
+            "value" : "नहीं आए"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak hadir tanpa kabar"
+            "value" : "Tidak hadir"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mancato senza avviso"
+            "value" : "Mancato appuntamento"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Faltou sem avisar"
+            "value" : "Falta sem aviso"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Faltou sem avisar"
+            "value" : "Falta sem aviso"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Haber vermeden gelmedi"
+            "value" : "Gelmedi"
           }
         }
       }
@@ -147686,7 +147686,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التغيّب"
+            "value" : "عدم الحضور"
           }
         },
         "de" : {
@@ -148046,7 +148046,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سُجِّل كغياب معذور. لا يُحتسب."
+            "value" : "سُجِّل كعدم حضور بعذر. لا يُحتسب."
           }
         },
         "de" : {
@@ -149216,43 +149216,43 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يحضر"
+            "value" : "عدم الحضور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht erschienen"
+            "value" : "Nichterscheinen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Didn't show up"
+            "value" : "No-show"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Didn't show up"
+            "value" : "No-show"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió"
+            "value" : "Inasistencia"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió"
+            "value" : "Inasistencia"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No asistió"
+            "value" : "Inasistencia"
           }
         },
         "fr" : {
@@ -149276,19 +149276,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non si è presentato"
+            "value" : "Mancato appuntamento"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não compareceu"
+            "value" : "Falta"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Faltou"
+            "value" : "Falta"
           }
         },
         "tr" : {
@@ -196874,7 +196874,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tepki"
+            "value" : "Reaksiyon"
           }
         }
       }
@@ -237350,85 +237350,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتاج Bello إلى الكاميرا لالتقاط الصور. يمكنك السماح بها من الإعدادات، أو إضافة صورة من مكتبتك بدلًا من ذلك."
+            "value" : "لالتقاط الصور هنا، يمكن السماح بالكاميرا من الإعدادات، أو إضافة صورة من المكتبة بدلًا من ذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello braucht die Kamera, um Fotos aufzunehmen. Du kannst sie in den Einstellungen erlauben oder stattdessen ein Foto aus deiner Mediathek hinzufügen."
+            "value" : "Um hier Fotos aufzunehmen, erlaube die Kamera in den Einstellungen oder füge stattdessen ein Foto aus deiner Mediathek hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello needs the camera to take photos. You can allow it in Settings, or add a photo from your library instead."
+            "value" : "To take photos here, allow the camera in Settings, or add a photo from your library instead."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello needs the camera to take photos. You can allow it in Settings, or add a photo from your library instead."
+            "value" : "To take photos here, allow the camera in Settings, or add a photo from your library instead."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello necesita la cámara para hacer fotos. Puedes permitirla en Ajustes o añadir una foto de tu biblioteca."
+            "value" : "Para hacer fotos aquí, permite la cámara en Ajustes o añade una foto de tu biblioteca."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello necesita la cámara para tomar fotos. Puedes permitirla en Ajustes o agregar una foto de tu biblioteca."
+            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes o agrega una foto de tu biblioteca."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello necesita la cámara para tomar fotos. Puedes permitirla en Ajustes o agregar una foto de tu biblioteca."
+            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes o agrega una foto de tu biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello a besoin de l’appareil photo pour prendre des photos. Vous pouvez l’autoriser dans Réglages ou ajouter une photo depuis votre photothèque."
+            "value" : "Pour prendre des photos ici, autorisez l’appareil photo dans Réglages ou ajoutez une photo depuis votre photothèque."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो लेने के लिए Bello को कैमरा चाहिए। आप सेटिंग्स में अनुमति दे सकते हैं, या लाइब्रेरी से फ़ोटो जोड़ सकते हैं।"
+            "value" : "यहाँ फ़ोटो लेने के लिए सेटिंग्स में कैमरे की अनुमति दें, या लाइब्रेरी से फ़ोटो जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello membutuhkan kamera untuk mengambil foto. Kamu bisa mengizinkannya di Pengaturan, atau tambahkan foto dari pustaka."
+            "value" : "Untuk mengambil foto di sini, izinkan kamera di Pengaturan, atau tambahkan foto dari pustaka."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello ha bisogno della fotocamera per scattare foto. Puoi consentirla in Impostazioni o aggiungere una foto dalla libreria."
+            "value" : "Per scattare foto qui, consenti la fotocamera in Impostazioni o aggiungi una foto dalla libreria."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello precisa da câmera para tirar fotos. Você pode permitir em Ajustes ou adicionar uma foto da sua galeria."
+            "value" : "Para tirar fotos aqui, permita a câmera em Ajustes ou adicione uma foto da sua galeria."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello precisa da câmara para tirar fotografias. Pode permitir em Definições ou adicionar uma fotografia da sua biblioteca."
+            "value" : "Para tirar fotografias aqui, permita a câmara em Definições ou adicione uma fotografia da sua biblioteca."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello’nun fotoğraf çekmek için kameraya ihtiyacı var. Ayarlar’dan izin verebilir ya da kitaplığınızdan bir fotoğraf ekleyebilirsiniz."
+            "value" : "Burada fotoğraf çekmek için Ayarlar’dan kameraya izin verin ya da kitaplığınızdan bir fotoğraf ekleyin."
           }
         }
       }
@@ -237890,85 +237890,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحفظ في Bello فقط، وليس في ألبوم الكاميرا"
+            "value" : "تُحفظ مع هذه الزيارة فقط، وليس في ألبوم الكاميرا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur in Bello gespeichert, nicht in deiner Fotomediathek"
+            "value" : "Nur bei diesem Besuch gespeichert, nicht in deiner Fotomediathek"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Saved only in Bello, not in your camera roll"
+            "value" : "Saved only with this visit, not in your camera roll"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saved only in Bello, not in your camera roll"
+            "value" : "Saved only with this visit, not in your camera roll"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo en Bello, no en tu carrete"
+            "value" : "Se guarda solo en esta visita, no en tu carrete"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo en Bello, no en tu carrete"
+            "value" : "Se guarda solo en esta visita, no en tu carrete"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda solo en Bello, no en tu carrete"
+            "value" : "Se guarda solo en esta visita, no en tu carrete"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistrée uniquement dans Bello, pas dans votre pellicule"
+            "value" : "Enregistrée uniquement avec cette visite, pas dans votre pellicule"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ Bello में सहेजी जाती है, आपके कैमरा रोल में नहीं"
+            "value" : "सिर्फ़ इस विज़िट के साथ सहेजी जाती है, आपके कैमरा रोल में नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya disimpan di Bello, bukan di rol kamera"
+            "value" : "Hanya disimpan di kunjungan ini, bukan di rol kamera"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvata solo in Bello, non nel rullino"
+            "value" : "Salvata solo in questa visita, non nel rullino"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salva só no Bello, não no rolo da câmera"
+            "value" : "Salva só neste atendimento, não no rolo da câmera"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guardada só no Bello, não no rolo da câmara"
+            "value" : "Guardada só neste atendimento, não no rolo da câmara"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca Bello’da saklanır, film rulonuzda değil"
+            "value" : "Yalnızca bu ziyarette saklanır, film rulonuzda değil"
           }
         }
       }
@@ -238520,85 +238520,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يحتوي هذا الجهاز على كاميرا يستطيع Bello استخدامها. يمكن إضافة صورة من المكتبة بدلًا من ذلك."
+            "value" : "الكاميرا غير متاحة على هذا الجهاز. يمكن إضافة صورة من المكتبة بدلًا من ذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieses Gerät hat keine Kamera, die Bello nutzen kann. Füge stattdessen ein Foto aus deiner Mediathek hinzu."
+            "value" : "Die Kamera ist auf diesem Gerät nicht verfügbar. Füge stattdessen ein Foto aus deiner Mediathek hinzu."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This device has no camera Bello can use. Add a photo from your library instead."
+            "value" : "The camera is not available on this device. Add a photo from your library instead."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This device has no camera Bello can use. Add a photo from your library instead."
+            "value" : "The camera is not available on this device. Add a photo from your library instead."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este dispositivo no tiene una cámara que Bello pueda usar. Añade una foto de tu biblioteca."
+            "value" : "La cámara no está disponible en este dispositivo. Añade una foto de tu biblioteca."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este dispositivo no tiene una cámara que Bello pueda usar. Agrega una foto de tu biblioteca."
+            "value" : "La cámara no está disponible en este dispositivo. Agrega una foto de tu biblioteca."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este dispositivo no tiene una cámara que Bello pueda usar. Agrega una foto de tu biblioteca."
+            "value" : "La cámara no está disponible en este dispositivo. Agrega una foto de tu biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet appareil n’a pas d’appareil photo utilisable par Bello. Ajoutez plutôt une photo depuis votre photothèque."
+            "value" : "L’appareil photo n’est pas disponible ici. Ajoutez plutôt une photo depuis votre photothèque."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस डिवाइस में Bello के उपयोग लायक कैमरा नहीं है। इसके बजाय लाइब्रेरी से फ़ोटो जोड़ें।"
+            "value" : "इस डिवाइस पर कैमरा उपलब्ध नहीं है। इसके बजाय लाइब्रेरी से फ़ोटो जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perangkat ini tidak punya kamera yang bisa dipakai Bello. Tambahkan foto dari pustaka."
+            "value" : "Kamera tidak tersedia di perangkat ini. Tambahkan foto dari pustaka."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo dispositivo non ha una fotocamera utilizzabile da Bello. Aggiungi una foto dalla libreria."
+            "value" : "La fotocamera non è disponibile su questo dispositivo. Aggiungi una foto dalla libreria."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este aparelho não tem uma câmera que o Bello possa usar. Adicione uma foto da sua galeria."
+            "value" : "A câmera não está disponível neste aparelho. Adicione uma foto da sua galeria."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este aparelho não tem uma câmara que o Bello possa usar. Adicione uma fotografia da sua biblioteca."
+            "value" : "A câmara não está disponível neste aparelho. Adicione uma fotografia da sua biblioteca."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu cihazda Bello’nun kullanabileceği bir kamera yok. Bunun yerine kitaplığınızdan bir fotoğraf ekleyin."
+            "value" : "Bu cihazda kamera kullanılamıyor. Bunun yerine kitaplığınızdan bir fotoğraf ekleyin."
           }
         }
       }
@@ -246038,7 +246038,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "खुद लिखूँगी"
+            "value" : "खुद लिखें"
           }
         },
         "id" : {
@@ -246260,85 +246260,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الميكروفون متوقف لـ Bello. يمكنك تشغيله من الإعدادات، أو ملء النموذج: إنه طريقة كاملة للتسجيل."
+            "value" : "الوصول إلى الميكروفون متوقف. يمكن تشغيله من الإعدادات. النموذج طريقة كاملة لتسجيل هذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Mikrofon ist für Bello ausgeschaltet. Du kannst es in den Einstellungen einschalten oder das Formular ausfüllen: Das ist eine vollwertige Art zu dokumentieren."
+            "value" : "Der Mikrofonzugriff ist aus. Du kannst ihn in den Einstellungen einschalten. Mit dem Formular erfasst du diesen Besuch genauso vollständig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The microphone is off for Bello. You can turn it on in Settings, or fill in the form: it is a complete way to record."
+            "value" : "Microphone access is off. You can turn it on in Settings. The form is a complete way to register this visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The microphone is off for Bello. You can turn it on in Settings, or fill in the form: it is a complete way to record."
+            "value" : "Microphone access is off. You can turn it on in Settings. The form is a complete way to register this visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El micrófono está desactivado para Bello. Puedes activarlo en Ajustes o rellenar el formulario: es una forma completa de registrar."
+            "value" : "El acceso al micrófono está desactivado. Puedes activarlo en Ajustes. El formulario es una forma completa de registrar esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El micrófono está desactivado para Bello. Puedes activarlo en Ajustes o llenar el formulario: es una forma completa de registrar."
+            "value" : "El acceso al micrófono está desactivado. Puedes activarlo en Ajustes. El formulario es una forma completa de registrar esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El micrófono está desactivado para Bello. Puedes activarlo en Ajustes o llenar el formulario: es una forma completa de registrar."
+            "value" : "El acceso al micrófono está desactivado. Puedes activarlo en Ajustes. El formulario es una forma completa de registrar esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le microphone est désactivé pour Bello. Vous pouvez l’activer dans Réglages ou remplir le formulaire : c’est une façon complète d’enregistrer."
+            "value" : "L’accès au micro est désactivé. Vous pouvez l’activer dans Réglages. Le formulaire est une façon complète d’enregistrer cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello के लिए माइक्रोफ़ोन बंद है। आप इसे सेटिंग्स में चालू कर सकते हैं, या फ़ॉर्म भर सकते हैं: यह रिकॉर्ड करने का पूरा तरीका है।"
+            "value" : "माइक्रोफ़ोन की अनुमति बंद है। आप इसे सेटिंग्स में चालू कर सकते हैं। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mikrofon dinonaktifkan untuk Bello. Kamu bisa menyalakannya di Pengaturan, atau isi formulir: itu cara lengkap untuk mencatat."
+            "value" : "Akses mikrofon nonaktif. Kamu bisa menyalakannya di Pengaturan. Formulir adalah cara lengkap untuk mencatat kunjungan ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il microfono è disattivato per Bello. Puoi attivarlo in Impostazioni o compilare il modulo: è un modo completo di registrare."
+            "value" : "L'accesso al microfono è disattivato. Puoi attivarlo in Impostazioni. Il modulo è un modo completo per registrare questa visita."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O microfone está desativado para o Bello. Você pode ativar em Ajustes ou preencher o formulário: é um jeito completo de registrar."
+            "value" : "O acesso ao microfone está desativado. Você pode ativá-lo em Ajustes. O formulário é um jeito completo de registrar este atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O microfone está desativado para o Bello. Pode ativá-lo em Definições ou preencher o formulário: é uma forma completa de registar."
+            "value" : "O acesso ao microfone está desativado. Pode ativá-lo em Definições. O formulário é uma forma completa de registar este atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello için mikrofon kapalı. Ayarlar’dan açabilir ya da formu doldurabilirsiniz: bu eksiksiz bir kayıt yoludur."
+            "value" : "Mikrofon erişimi kapalı. Ayarlar’dan açabilirsiniz. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur."
           }
         }
       }
@@ -246350,85 +246350,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإدخال الصوتي غير متاح بلغتك بعد. النموذج طريقة كاملة لتسجيل هذه الزيارة."
+            "value" : "الإدخال الصوتي غير متاح بلغتك. النموذج طريقة كاملة لتسجيل هذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sprache ist in deiner Sprache noch nicht verfügbar. Das Formular ist eine vollwertige Art, diesen Besuch zu dokumentieren."
+            "value" : "Spracheingabe gibt es für deine Sprache nicht. Mit dem Formular erfasst du diesen Besuch genauso vollständig."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voice is not available in your language yet. The form is a complete way to record this visit."
+            "value" : "Voice input is not available in your language. The form is a complete way to register this visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Voice is not available in your language yet. The form is a complete way to record this visit."
+            "value" : "Voice input is not available in your language. The form is a complete way to register this visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La voz aún no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
+            "value" : "El registro por voz no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La voz aún no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
+            "value" : "El registro por voz no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La voz aún no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
+            "value" : "El registro por voz no está disponible en tu idioma. El formulario es una forma completa de registrar esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La voix n’est pas encore disponible dans votre langue. Le formulaire est une façon complète d’enregistrer cette visite."
+            "value" : "La saisie vocale n’est pas disponible dans votre langue. Le formulaire est une façon complète d’enregistrer cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी भाषा में आवाज़ अभी उपलब्ध नहीं है। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है।"
+            "value" : "आपकी भाषा में आवाज़ से दर्ज करना उपलब्ध नहीं है। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suara belum tersedia di bahasamu. Formulir adalah cara lengkap untuk mencatat kunjungan ini."
+            "value" : "Pencatatan lewat suara tidak tersedia di bahasamu. Formulir adalah cara lengkap untuk mencatat kunjungan ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La voce non è ancora disponibile nella tua lingua. Il modulo è un modo completo di registrare questa visita."
+            "value" : "La registrazione vocale non è disponibile nella tua lingua. Il modulo è un modo completo per registrare questa visita."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A voz ainda não está disponível no seu idioma. O formulário é um jeito completo de registrar esta visita."
+            "value" : "O registro por voz não está disponível no seu idioma. O formulário é um jeito completo de registrar este atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A voz ainda não está disponível no seu idioma. O formulário é uma forma completa de registar esta visita."
+            "value" : "O registo por voz não está disponível no seu idioma. O formulário é uma forma completa de registar este atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ses henüz dilinizde kullanılamıyor. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur."
+            "value" : "Sesle kayıt dilinizde kullanılamıyor. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur."
           }
         }
       }
@@ -246440,85 +246440,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التسجيل بالصوت سيأتي لاحقًا. النموذج طريقة كاملة لتسجيل هذه الزيارة، وهو خاص بك."
+            "value" : "الإدخال الصوتي غير متاح في هذا الإصدار. النموذج طريقة كاملة لتسجيل هذه الزيارة، وهو خاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Aufnahme per Sprache kommt später. Das Formular ist eine vollwertige Art, diesen Besuch zu dokumentieren, und gehört nur dir."
+            "value" : "Spracheingabe gibt es in dieser Version nicht. Mit dem Formular erfasst du diesen Besuch genauso vollständig, und es gehört nur dir."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recording by voice is coming later. The form below is a complete way to record this visit, and it is private to you."
+            "value" : "Voice input is not available in this version. The form is a complete way to register this visit, and it is private to you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recording by voice is coming later. The form below is a complete way to record this visit, and it is private to you."
+            "value" : "Voice input is not available in this version. The form is a complete way to register this visit, and it is private to you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El registro por voz llegará más adelante. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
+            "value" : "El registro por voz no está disponible en esta versión. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El registro por voz llegará más adelante. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
+            "value" : "El registro por voz no está disponible en esta versión. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El registro por voz llegará más adelante. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
+            "value" : "El registro por voz no está disponible en esta versión. El formulario es una forma completa de registrar esta visita, y es solo tuyo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L’enregistrement par la voix arrive plus tard. Le formulaire est une façon complète d’enregistrer cette visite, et il reste privé."
+            "value" : "La saisie vocale n’est pas disponible dans cette version. Le formulaire est une façon complète d’enregistrer cette visite, et il reste privé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आवाज़ से रिकॉर्ड करना बाद में आएगा। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है, और सिर्फ़ आपके लिए है।"
+            "value" : "इस वर्ज़न में आवाज़ से दर्ज करना उपलब्ध नहीं है। फ़ॉर्म इस विज़िट को दर्ज करने का पूरा तरीका है, और सिर्फ़ आपके लिए है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pencatatan lewat suara akan hadir nanti. Formulir adalah cara lengkap untuk mencatat kunjungan ini, dan bersifat pribadi untukmu."
+            "value" : "Pencatatan lewat suara tidak tersedia di versi ini. Formulir adalah cara lengkap untuk mencatat kunjungan ini, dan bersifat pribadi untukmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La registrazione vocale arriverà più avanti. Il modulo è un modo completo di registrare questa visita ed è solo tuo."
+            "value" : "La registrazione vocale non è disponibile in questa versione. Il modulo è un modo completo per registrare questa visita ed è solo tuo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O registro por voz chega mais tarde. O formulário é um jeito completo de registrar esta visita, e é só seu."
+            "value" : "O registro por voz não está disponível nesta versão. O formulário é um jeito completo de registrar este atendimento, e é só seu."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O registo por voz chega mais tarde. O formulário é uma forma completa de registar esta visita, e é só seu."
+            "value" : "O registo por voz não está disponível nesta versão. O formulário é uma forma completa de registar este atendimento, e é só seu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesle kayıt daha sonra geliyor. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur ve yalnızca size özeldir."
+            "value" : "Sesle kayıt bu sürümde yok. Form, bu ziyareti kaydetmenin eksiksiz bir yoludur ve yalnızca size özeldir."
           }
         }
       }
@@ -246530,85 +246530,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ملء السجل"
+            "value" : "فتح النموذج"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eintrag ausfüllen"
+            "value" : "Formular öffnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fill in the record"
+            "value" : "Open the form"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fill in the record"
+            "value" : "Open the form"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rellenar el registro"
+            "value" : "Abrir el formulario"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenar el registro"
+            "value" : "Abrir el formulario"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llenar el registro"
+            "value" : "Abrir el formulario"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Remplir la fiche"
+            "value" : "Ouvrir le formulaire"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड भरें"
+            "value" : "फ़ॉर्म खोलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isi catatan"
+            "value" : "Buka formulir"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compila la scheda trattamento"
+            "value" : "Apri il modulo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preencher o registro"
+            "value" : "Abrir o formulário"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Preencher o registo"
+            "value" : "Abrir o formulário"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kaydı doldur"
+            "value" : "Formu aç"
           }
         }
       }
@@ -250538,7 +250538,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने इस अपॉइंटमेंट में एक रिएक्शन दर्ज किया है।"
+            "value" : "आपने इस अपॉइंटमेंट में एक प्रतिक्रिया दर्ज की है।"
           }
         },
         "id" : {
@@ -252998,7 +252998,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonuç ve tepki"
+            "value" : "Sonuç ve reaksiyon"
           }
         }
       }
@@ -257858,7 +257858,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sonuç ve tepki"
+            "value" : "Sonuç ve reaksiyon"
           }
         }
       }
