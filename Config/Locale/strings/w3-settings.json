@@ -44,7 +44,7 @@
    "Sayfa adresiniz değiştirilsin mi?",
    "Ubah alamat halamanmu?",
    "अपने पेज का पता बदलें?",
-   "هل تريد تغيير عنوان صفحتك؟"
+   "تغيير عنوان صفحتك؟"
   ],
   [
    "shareLink.change.confirm",
@@ -110,6 +110,38 @@
    {
     "*": "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
    }
+  ],
+  [
+   "availability.dayOff.deleteConfirm.title",
+   "Availability: title of the confirmation after she swipes to delete a day off (SET-21).",
+   "Delete these days off?",
+   "Excluir esta folga?",
+   "Eliminar esta folga?",
+   "¿Eliminar estos días libres?",
+   "¿Eliminar estos días libres?",
+   "Eliminare questi giorni di chiusura?",
+   "Supprimer ces jours de congé ?",
+   "Diese freien Tage löschen?",
+   "Bu izin günleri silinsin mi?",
+   "Hapus hari libur ini?",
+   "ये छुट्टी के दिन हटाएँ?",
+   "حذف أيام العطلة هذه؟"
+  ],
+  [
+   "availability.dayOff.deleteConfirm.message",
+   "Availability: what deleting a day off changes. Her booking page offers times on those days again.",
+   "Your booking page offers times on these days again.",
+   "Sua página de agendamento volta a oferecer horários nesses dias.",
+   "A sua página de marcações volta a oferecer horários nesses dias.",
+   "Tu página de reservas vuelve a ofrecer horarios esos días.",
+   "Tu página de reservas vuelve a ofrecer horas esos días.",
+   "La tua pagina di prenotazione torna a offrire orari in quei giorni.",
+   "Votre page de réservation propose de nouveau des horaires ces jours-là.",
+   "Deine Buchungsseite bietet an diesen Tagen wieder Zeiten an.",
+   "Randevu sayfanız bu günlerde yeniden saat sunar.",
+   "Halaman pemesananmu akan menawarkan jadwal lagi di hari-hari itu.",
+   "आपका बुकिंग पेज इन दिनों में फिर से समय दिखाएगा।",
+   "ستعرض صفحة الحجز مواعيد في هذه الأيام من جديد."
   ]
  ]
 }

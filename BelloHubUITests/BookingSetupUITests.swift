@@ -115,6 +115,25 @@ final class BookingSetupUITests: XCTestCase {
 
     /// SET-18: No-show protection opens Cancellations once; there, the link back to No-show protection goes back
     /// instead of stacking a third screen.
+    /// SET-21: a swipe on a day off asks before it deletes; Cancel keeps it.
+    func testSwipingADayOffAsksFirst() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openMoreRow("more.availabilityRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
+        app.tapButton("availability.addDayOffButton")
+        app.tapButton("availability.dayOffSheet.saveButton")
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'availability.dayOff.'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+
+        row.swipeLeft()
+        app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()
+        let confirm = app.buttons["availability.dayOff.deleteConfirmButton"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "a swipe does not delete without a word")
+        XCTAssertTrue(row.exists)
+        confirm.tap()
+        XCTAssertTrue(app.element("availability.daysOff.empty").waitForExistence(timeout: 5))
+    }
+
     func testPolicyScreensDoNotStackInALoop() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openMoreRow("more.bookingPageRow")
