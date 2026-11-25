@@ -16,8 +16,13 @@ extension BookingSyncService: NotificationPrefsSending {
         queue.enqueue(.setNotificationPrefs(prefs))
     }
 
-    /// The server refused them for good (or there is no server): the next change or session sends them again.
-    func didFailNotificationPrefs() {
-        sentNotificationPrefs = nil
+    /// The server refused an account setting for good (or there is no server): the next change, count refresh or
+    /// session sends it again. Not `lastFailure`, which is the request screens' error line.
+    func didFailAccountSetting(_ kind: OutboundAction.Kind) {
+        switch kind {
+        case .setHoldNewClients: didFailNewClientHold()
+        case .setNotificationPrefs: sentNotificationPrefs = nil
+        default: break
+        }
     }
 }

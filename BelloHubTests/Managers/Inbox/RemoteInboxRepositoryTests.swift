@@ -62,8 +62,8 @@ struct RemoteInboxRepositoryTests {
         let rig = Rig()
         rig.client.answer("setNotificationPrefs", with: #"{"ok":true}"#)
         try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
-            newBookings: false, cancellations: true, quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420),
-            timeZoneID: "America/Sao_Paulo"
+            newBookings: false, cancellations: true,
+            quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420), timeZoneID: "America/Sao_Paulo"
         ))
         try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
             newBookings: true, cancellations: true, quietHours: nil, timeZoneID: "Europe/Lisbon"

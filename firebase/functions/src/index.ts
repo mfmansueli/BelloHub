@@ -16,7 +16,7 @@ import { defineCallable } from './http/callable.js';
 import { handleIcs } from './http/icsHandler.js';
 import { keyedHash } from './lib/crypto.js';
 import { clientIpFrom } from './lib/clientIp.js';
-import type { BookingDoc } from './lib/docs.js';
+import type { BookingDoc, InboxItemDoc } from './lib/docs.js';
 import { runReminders } from './jobs/sendReminders.js';
 import { runCleanup } from './jobs/cleanup.js';
 import { handleBookingWritten } from './triggers/handleBookingWritten.js';
@@ -128,7 +128,8 @@ export const onBookingWritten = onDocumentWritten(
 export const onInboxItemCreated = onDocumentCreated(
   { document: 'inbox/{ownerUid}/items/{itemId}', secrets: FUNCTION_SECRETS },
   async (event) => {
-    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId);
+    const item = event.data?.data() as InboxItemDoc | undefined;
+    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId, item?.kind);
   }
 );
 

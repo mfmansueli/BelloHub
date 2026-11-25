@@ -14,13 +14,14 @@ struct ServerNotificationPrefsTests {
     func fromPrefs() throws {
         var prefs = NotificationPrefs.standard
         prefs.newBookings = false
+        prefs.clientCheckIns = false
         prefs.quietHours = QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420)
         let zone = try #require(TimeZone(identifier: "Europe/Lisbon"))
 
         let server = ServerNotificationPrefs(prefs: prefs, timeZone: zone)
 
         #expect(server == ServerNotificationPrefs(
-            newBookings: false, cancellations: true,
+            newBookings: false, cancellations: true, clientCheckIns: false,
             quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420), timeZoneID: "Europe/Lisbon"
         ))
     }

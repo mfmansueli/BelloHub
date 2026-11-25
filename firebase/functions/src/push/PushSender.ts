@@ -23,6 +23,11 @@ export interface PushMessage {
    * Center). Set by `notifyOwner`, never by a caller.
    */
   passive?: true;
+  /**
+   * Only a wake-up, no alert (`content-available`): a mailbox item of a kind she switched off (her "Client check-ins"
+   * switch). Set by `notifyOwner`, never by a caller.
+   */
+  silent?: true;
 }
 
 export interface PushTarget {
@@ -40,11 +45,12 @@ export interface PushSender {
   send(targets: PushTarget[], message: PushMessage): Promise<PushResult>;
 }
 
-/** An alert: a non-silent kind, with the booking kind split by its event. */
-export type PushAlert = `booking.${BookingPushEvent}` | Exclude<PushKind, 'mailbox' | 'booking'>;
+/** An alert: every kind, with the booking kind split by its event. */
+export type PushAlert = `booking.${BookingPushEvent}` | Exclude<PushKind, 'booking'>;
 
 /**
- * The `loc-key` of each alert (API.md section 7). `mailbox` has none: it is a silent push. The app must carry a string
+ * The `loc-key` of each alert (API.md section 7). `mailbox` (D67) names the event only, "Something new from a client":
+ * the sealed item's kind, sender and content never reach the payload; it also wakes the app to open the item. The app must carry a string
  * for every value here in all fourteen localizations, or iOS shows the raw key on the lock screen: the list is
  * published as `contracts/push-keys.json` (`npm run gen:push-keys`) and the iOS tests check the catalog against it.
  */
@@ -56,14 +62,15 @@ export const PUSH_ALERT_KEYS: Record<PushAlert, string> = {
   bookingLate: 'push.booking.late',
   bookingConfirmed: 'push.booking.clientConfirmed',
   rescheduleRequest: 'push.reschedule.request',
-  waitlist: 'push.waitlist.new'
+  waitlist: 'push.waitlist.new',
+  mailbox: 'push.mailbox.new'
 };
 
-/** The alert a message raises; nil for the silent `mailbox`. */
+/** The alert a message raises; nil for a wake-up only (`silent`). */
 export function pushAlertOf(message: PushMessage): PushAlert | undefined {
-  if (isSilent(message.kind)) return undefined;
+  if (message.silent === true) return undefined;
   if (message.kind === 'booking') return `booking.${message.event ?? 'new'}`;
-  return message.kind as PushAlert;
+  return message.kind;
 }
 
 /** The sorted, distinct keys of `PUSH_ALERT_KEYS`: the content of `contracts/push-keys.json`. */
@@ -71,6 +78,7 @@ export function publishedPushKeys(): string[] {
   return [...new Set(Object.values(PUSH_ALERT_KEYS))].sort();
 }
 
-export function isSilent(kind: PushKind): boolean {
+/** Whether the push also wakes the app (`content-available`): a mailbox item, which the app opens and imports. */
+export function wakesApp(kind: PushKind): boolean {
   return kind === 'mailbox';
 }

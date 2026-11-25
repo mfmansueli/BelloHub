@@ -767,7 +767,7 @@ List with a Firestore query on `inbox/{uid}/items` (metadata and small envelopes
 ```ts
 registerDevice:   req { fcmToken: string; platform: "ios"; locale?: LocaleId }   res { ok: true }
 unregisterDevice: req { fcmToken: string }                                        res { ok: true }
-setNotificationPrefs: req { newBookings: boolean; cancellations: boolean;
+setNotificationPrefs: req { newBookings: boolean; cancellations: boolean; clientCheckIns?: boolean /* absent: on */;
                             quietHours?: { fromMinutes: number; untilMinutes: number } /* 0...1439, from local midnight */;
                             timeZoneID: TimeZoneId }
                       res { ok: true }
@@ -775,10 +775,11 @@ setNotificationPrefs: req { newBookings: boolean; cancellations: boolean;
 `setNotificationPrefs` (SET-02): her "New bookings" and "Cancellations" switches and her quiet hours, stored as
 `accounts/{uid}.notificationPrefs` (replaced as a whole; absent means every alert and no quiet hours). The pushes of
 section 7 follow them: "New bookings" off skips `booking`/`new`, "Cancellations" off skips `booking`/`cancelled`; a
-request, a move, a confirmation, a reschedule request and the waitlist always come. Inside her quiet hours (in
+request, a move, a confirmation, a reschedule request and the waitlist always come; "Client check-ins" off turns the
+alert of a new check-in into a plain wake-up (D67). Inside her quiet hours (in
 `timeZoneID`, a window with `fromMinutes` after `untilMinutes` crosses midnight) an alert is sent **passive** (no sound,
 `interruption-level: passive`). Never skipped or quieted: anything about a visit **today** (a booking, request, move or
-cancellation whose visit starts today, before or after a move), a client running late, and the silent mailbox push.
+cancellation whose visit starts today, before or after a move) and a client running late.
 Owner-written on purpose: it only decides what reaches her own phone. Limit: the owner-call rate.
 
 ### 6.7 Deletion (D30)
@@ -817,7 +818,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `bookingConfirmed` | none | booking id | `push.booking.clientConfirmed` | a client confirmed she is coming |
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
-| `mailbox` | none | item id | none: **silent** (`content-available: 1`, background) | the app syncs the mailbox, imports, then raises its own alert |
+| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
 that predates it still opens the booking). Every `loc-key` must exist in the app's string catalog in all fourteen

@@ -12,6 +12,8 @@ export interface NotificationPrefsDoc {
   newBookings: boolean;
   /** A client's cancellation. One for a visit today is never skipped. */
   cancellations: boolean;
+  /** D66-3 / D67: her "Client check-ins" switch. Off, a new check-in only wakes the app (no alert). Absent means on. */
+  clientCheckIns?: boolean;
   /** Her quiet hours, in minutes from local midnight in `timeZoneID`; `from` after `until` crosses midnight. */
   quietHours?: { fromMinutes: number; untilMinutes: number };
   /** The time zone of her iPhone when she chose them: quiet hours are her own night. */
@@ -19,8 +21,17 @@ export interface NotificationPrefsDoc {
   updatedAt: Timestamp;
 }
 
-/** What one push becomes: not sent, a normal alert, or a passive one (no sound, no lit screen: it waits in the list). */
-export type PushDelivery = 'skip' | 'alert' | 'passive';
+/**
+ * What one push becomes: not sent, a normal alert, a passive one (no sound, no lit screen: it waits in the list), or a
+ * wake-up with no alert (`silent`, only a mailbox push: the app must still collect the item).
+ */
+export type PushDelivery = 'skip' | 'alert' | 'passive' | 'silent';
+
+/** What the caller knows about the push beyond its kind: a visit today, the kind of a new mailbox item. */
+export interface PushContext {
+  today?: boolean;
+  mailboxKind?: 'intake' | 'checkin' | 'datarequest';
+}
 
 /** Minutes from local midnight of the instant `ms` in `timeZone`. */
 export function localMinuteOfDay(ms: number, timeZone: string): number {
@@ -44,15 +55,17 @@ export function isToday(startsAt: number, timeZone: string, now: number): boolea
 }
 
 /**
- * How a push reaches her (SET-02). Never skipped or quieted: the silent mailbox push (it carries no alert), a client
- * running late, and anything about a visit today (`today`: a booking, a request, a move or a cancellation for today
- * rings at any hour, because it changes the day she is working). Otherwise "New bookings" off skips a new confirmed
- * booking, "Cancellations" off skips a client's cancellation; a request, a move, a confirmation, a reschedule request
- * and the waitlist always come. Inside her quiet hours what comes is passive. Pure: `now` is a parameter.
+ * How a push reaches her (SET-02). Never skipped or quieted: a client running late, and anything about a visit today
+ * (`today`: a booking, a request, a move or a cancellation for today rings at any hour, because it changes the day she
+ * is working). Otherwise "New bookings" off skips a new confirmed booking, "Cancellations" off skips a client's
+ * cancellation; a request, a move, a confirmation, a reschedule request and the waitlist always come. A new mailbox
+ * item (D67) always wakes the app; a check-in with her "Client check-ins" off rings nothing (`silent`). Inside her
+ * quiet hours what comes is passive. Pure: `now` is a parameter.
  */
-export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: PushMessage, now: number, today = false): PushDelivery {
-  if (message.kind === 'mailbox' || message.kind === 'bookingLate') return 'alert';
-  if (message.kind === 'booking' && today) return 'alert';
+export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: PushMessage, now: number, context: PushContext = {}): PushDelivery {
+  if (message.kind === 'bookingLate') return 'alert';
+  if (message.kind === 'booking' && context.today === true) return 'alert';
+  if (message.kind === 'mailbox' && context.mailboxKind === 'checkin' && prefs?.clientCheckIns === false) return 'silent';
   if (!prefs) return 'alert';
   if (message.kind === 'booking') {
     const event = message.event ?? 'new';

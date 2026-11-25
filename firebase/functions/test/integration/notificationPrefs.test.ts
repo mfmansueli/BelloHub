@@ -6,6 +6,7 @@ import { registerManualBooking } from '../../src/owner/registerManualBooking.js'
 import { setNotificationPrefs } from '../../src/owner/setNotificationPrefs.js';
 import { cancelBooking } from '../../src/token/cancelBooking.js';
 import { handleBookingWritten } from '../../src/triggers/handleBookingWritten.js';
+import { handleInboxItemCreated } from '../../src/triggers/handleInboxItemCreated.js';
 import { asBooked, book, bookingDoc } from '../support/booking.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
 import { captureWorld, ownerContext, restoreWorld, seedProfessional } from '../support/seed.js';
@@ -82,6 +83,19 @@ describe('setNotificationPrefs (SET-02)', () => {
     await trigger(booked.bookingId, undefined);
 
     expect(env.push.messages()).toEqual([{ kind: 'booking', id: booked.bookingId, event: 'new', passive: true }]);
+  });
+
+  it('rings a new mailbox item with the generic alert, and only wakes the app for a check-in she switched off (D67)', async () => {
+    await handleInboxItemCreated(env.deps, pro.uid, 'item-1', 'checkin');
+    await env.call(setNotificationPrefs, { newBookings: true, cancellations: true, clientCheckIns: false, timeZoneID: 'America/Sao_Paulo' }, owner());
+    await handleInboxItemCreated(env.deps, pro.uid, 'item-2', 'checkin');
+    await handleInboxItemCreated(env.deps, pro.uid, 'item-3', 'intake');
+
+    expect(env.push.messages()).toEqual([
+      { kind: 'mailbox', id: 'item-1' },
+      { kind: 'mailbox', id: 'item-2', silent: true },
+      { kind: 'mailbox', id: 'item-3' }
+    ]);
   });
 
   it('never echoes a visit she added by hand', async () => {

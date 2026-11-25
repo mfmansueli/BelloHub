@@ -313,6 +313,8 @@ export const setNotificationPrefs = {
   input: z.strictObject({
     newBookings: z.boolean(),
     cancellations: z.boolean(),
+    /** D67: her "Client check-ins" switch; off, a new check-in wakes the app without an alert. Absent means on. */
+    clientCheckIns: z.boolean().optional(),
     quietHours: z
       .strictObject({ fromMinutes: z.number().int().min(0).max(1439), untilMinutes: z.number().int().min(0).max(1439) })
       .optional(),

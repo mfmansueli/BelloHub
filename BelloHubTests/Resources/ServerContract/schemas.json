@@ -4806,6 +4806,9 @@
         "cancellations": {
           "type": "boolean"
         },
+        "clientCheckIns": {
+          "type": "boolean"
+        },
         "quietHours": {
           "type": "object",
           "properties": {

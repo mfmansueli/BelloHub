@@ -11,12 +11,18 @@ import Foundation
 struct ServerNotificationPrefs: Hashable, Codable, Sendable {
     var newBookings: Bool
     var cancellations: Bool
+    /// D67: her "Client check-ins" switch; off, a new check-in only wakes the app (no alert from the server).
+    var clientCheckIns: Bool
     var quietHours: QuietHoursWindow?
     var timeZoneID: String
 
-    init(newBookings: Bool, cancellations: Bool, quietHours: QuietHoursWindow?, timeZoneID: String) {
+    init(
+        newBookings: Bool, cancellations: Bool, clientCheckIns: Bool = true, quietHours: QuietHoursWindow?,
+        timeZoneID: String
+    ) {
         self.newBookings = newBookings
         self.cancellations = cancellations
+        self.clientCheckIns = clientCheckIns
         self.quietHours = quietHours
         self.timeZoneID = timeZoneID
     }
@@ -25,7 +31,8 @@ struct ServerNotificationPrefs: Hashable, Codable, Sendable {
     init(prefs: NotificationPrefs, timeZone: TimeZone) {
         let window = prefs.quietHours.flatMap { $0.fromMinutes == $0.untilMinutes ? nil : $0 }
         self.init(
-            newBookings: prefs.newBookings, cancellations: prefs.cancellations, quietHours: window,
+            newBookings: prefs.newBookings, cancellations: prefs.cancellations, clientCheckIns: prefs.clientCheckIns,
+            quietHours: window,
             timeZoneID: timeZone.identifier
         )
     }

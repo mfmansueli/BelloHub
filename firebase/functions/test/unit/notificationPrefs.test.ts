@@ -62,21 +62,46 @@ describe('pushDelivery (SET-02)', () => {
 
   it('always rings for a visit today and for a client running late, even off and inside quiet hours', () => {
     const quiet = prefs({ newBookings: false, cancellations: false, quietHours: { fromMinutes: 0, untilMinutes: 1439 } });
-    expect(pushDelivery(quiet, booking('cancelled'), local(10), true)).toBe('alert');
-    expect(pushDelivery(quiet, booking('new'), local(10), true)).toBe('alert');
+    expect(pushDelivery(quiet, booking('cancelled'), local(10), { today: true })).toBe('alert');
+    expect(pushDelivery(quiet, booking('new'), local(10), { today: true })).toBe('alert');
     expect(pushDelivery(quiet, { kind: 'bookingLate', id: 'b1' }, local(10))).toBe('alert');
   });
 
-  it('makes what comes inside quiet hours passive, and leaves the silent mailbox push alone', () => {
+  it('makes what comes inside quiet hours passive, the new mailbox item too (D67)', () => {
     const night = prefs({ quietHours: { fromMinutes: 22 * 60, untilMinutes: 7 * 60 } });
     expect(pushDelivery(night, booking('new'), local(23))).toBe('passive');
     expect(pushDelivery(night, { kind: 'waitlist', id: '' }, local(6))).toBe('passive');
     expect(pushDelivery(night, booking('new'), local(8))).toBe('alert');
-    expect(pushDelivery(night, { kind: 'mailbox', id: 'i1' }, local(23))).toBe('alert');
+    expect(pushDelivery(night, { kind: 'mailbox', id: 'i1' }, local(23), { mailboxKind: 'intake' })).toBe('passive');
+    expect(pushDelivery(night, { kind: 'mailbox', id: 'i1' }, local(8), { mailboxKind: 'checkin' })).toBe('alert');
+  });
+
+  it('only wakes the app for a check-in when her Client check-ins switch is off', () => {
+    const off = prefs({ clientCheckIns: false });
+    const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
+    expect(pushDelivery(off, mailbox, local(10), { mailboxKind: 'checkin' })).toBe('silent');
+    expect(pushDelivery(off, mailbox, local(10), { mailboxKind: 'intake' })).toBe('alert');
+    expect(pushDelivery(undefined, mailbox, local(10), { mailboxKind: 'checkin' })).toBe('alert');
   });
 });
 
-describe('passive and urgent push payloads', () => {
+describe('passive, urgent and mailbox push payloads', () => {
+  it('rings a new mailbox item with the generic key, wakes the app and says it rang (D67)', () => {
+    const message = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1' });
+
+    expect(message.data).toEqual({ kind: 'mailbox', id: 'item-1', alerted: '1' });
+    expect(message.apns?.headers).toEqual({ 'apns-push-type': 'alert', 'apns-priority': '5' });
+    expect(message.apns?.payload?.aps).toEqual({ alert: { locKey: 'push.mailbox.new' }, sound: 'default', contentAvailable: true });
+  });
+
+  it('keeps a quiet-hours mailbox alert passive and a switched-off one a plain wake-up', () => {
+    const passive = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1', passive: true });
+    expect(passive.apns?.payload?.aps).toEqual({ alert: { locKey: 'push.mailbox.new' }, contentAvailable: true, 'interruption-level': 'passive' });
+    const silent = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1', silent: true });
+    expect(silent.data).toEqual({ kind: 'mailbox', id: 'item-1' });
+    expect(silent.apns?.payload?.aps).toEqual({ contentAvailable: true });
+  });
+
   it('sends a passive alert with no sound and the passive interruption level', () => {
     const aps = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event: 'new', passive: true }).apns?.payload?.aps;
 

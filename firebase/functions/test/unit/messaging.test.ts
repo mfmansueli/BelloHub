@@ -283,8 +283,8 @@ describe('push payloads (docs/11 section 7)', () => {
     expect(JSON.stringify(message)).not.toMatch(/loc-?args|title|body/i);
   });
 
-  it('makes the mailbox push silent: background, no alert, no sound', () => {
-    const message = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1' });
+  it('makes a wake-up only mailbox push silent: background, no alert, no sound', () => {
+    const message = buildFcmMessage('token-123', { kind: 'mailbox', id: 'item-1', silent: true });
 
     expect(message.apns?.headers).toEqual({ 'apns-push-type': 'background', 'apns-priority': '5' });
     expect(message.apns?.payload?.aps).toEqual({ contentAvailable: true });
@@ -309,12 +309,14 @@ describe('push payloads (docs/11 section 7)', () => {
     [{ kind: 'bookingLate', id: 'b1' }, 'push.booking.late'],
     [{ kind: 'bookingConfirmed', id: 'b1' }, 'push.booking.clientConfirmed'],
     [{ kind: 'rescheduleRequest', id: 'r1' }, 'push.reschedule.request'],
-    [{ kind: 'waitlist', id: '' }, 'push.waitlist.new']
+    [{ kind: 'waitlist', id: '' }, 'push.waitlist.new'],
+    [{ kind: 'mailbox', id: 'i1' }, 'push.mailbox.new']
   ] satisfies [PushMessage, string][])('says what happened: %j raises %s, with no text or argument', (input, key) => {
     const message = buildFcmMessage('token-123', input);
 
     expect(message.apns?.payload?.aps.alert).toEqual({ locKey: key });
-    expect(Object.keys(message.data ?? {}).sort()).toEqual(input.kind === 'booking' ? ['event', 'id', 'kind'] : ['id', 'kind']);
+    const dataKeys = input.kind === 'booking' ? ['event', 'id', 'kind'] : input.kind === 'mailbox' ? ['alerted', 'id', 'kind'] : ['id', 'kind'];
+    expect(Object.keys(message.data ?? {}).sort()).toEqual(dataKeys);
     expect(message.data?.kind).toBe(input.kind);
     expect(message.data?.id).toBe(input.id);
     expect(JSON.stringify(message)).not.toMatch(/loc-?args|title|body/i);

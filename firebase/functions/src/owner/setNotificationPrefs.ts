@@ -23,6 +23,7 @@ export const setNotificationPrefs = defineUseCase({
     const prefs: NotificationPrefsDoc = {
       newBookings: input.newBookings,
       cancellations: input.cancellations,
+      ...(input.clientCheckIns === undefined ? {} : { clientCheckIns: input.clientCheckIns }),
       ...(input.quietHours ? { quietHours: input.quietHours } : {}),
       timeZoneID: input.timeZoneID,
       updatedAt: now
