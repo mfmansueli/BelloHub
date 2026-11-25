@@ -39,24 +39,24 @@ CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
 COPY_PENDING = {
-    "account.delete.confirm.title", "account.delete.done.appleRevocation", "account.delete.error",
-    "account.error.nameEmpty", "account.error.save", "aiSettings.fields.detail", "aiSettings.review.detail",
-    "alerts.mailbox.unopened.message", "bk11.keepLink", "bk6.help.spam", "cl3.guestsUnavailable",
-    "cl3.offerUnavailable", "export.delivery.subtitle", "export.error",
-    "help.section.person", "help.topic.bookingLink.answer",
+    "aiSettings.fields.detail", "aiSettings.review.detail", "alerts.mailbox.unopened.message", "bk11.keepLink",
+    "bk6.help.spam", "cl3.guestsUnavailable", "cl3.offerUnavailable", "help.topic.bookingLink.answer",
     "help.topic.deleteClient.answer", "ics.page",
-    "integrations.instagram.subtitle", "languageRegion.error.save", "notificationSettings.error.save",
-    "notificationSettings.subtitle", "plan.buy.choose", "plan.error.unavailable", "plan.notice.failed",
-    "plan.section.choose",
 }
-# LANG-01 / LANG-02 values waiting for the language pass because another slice was editing their file (flow-lang,
-# 2026-11-25; the exact before/after is in docs/agent-notes/flow-lang.md and flow-lang-pending.json). Empty it as they
-# are rewritten; never add new keys.
-LANG_PENDING: set[str] = set()
+# LANG values waiting for the language pass because another slice was editing their file. Empty it as they are
+# rewritten; never add new keys. more.signOut.confirmMessage (s3-shell.json, flow/w3-entry): LANG-04 "Apple ID" ->
+# "Apple Account" in 12 localizations, exact before/after in docs/agent-notes/w3-lang2.md.
+LANG_PENDING: set[str] = {"more.signOut.confirmMessage"}
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
 LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
 MIXED_ADDRESS = {"clientEdit.stop.hint"}
+# The polite address of every client text (the booking pages, the e-mails and the CLIENT_FACING keys): one owner, used
+# by check_web_style and scripts/check-client-texts.py.
+CLIENT_ADDRESS = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
+ARABIC = "ء-ْ"  # hamza to sukun: the letters and harakat, so a match is a whole word
+COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\{{|%))|احتفظ(?=\s+ب(هذ|ال)))"
+                    rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
 STYLE_RULES = [
@@ -82,6 +82,10 @@ STYLE_RULES = [
     # COPY-01 (docs/07 §1, glossary): Arabic speaks to nobody by gender. Commands and second-person verbs, masculine or
     # feminine, become a verbal noun, "يُرجى" / "يمكن" / "يلزم" + verbal noun, or a passive (buttons: "حفظ", "إعادة المحاولة").
     ("ar", "all", r"(?<![\u0621-\u0652])[وف]?[\u064B-\u0652]*(ح[\u064B-\u0652]*ا[\u064B-\u0652]*و[\u064B-\u0652]*ل|ح[\u064B-\u0652]*ا[\u064B-\u0652]*و[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ا[\u064B-\u0652]*خ[\u064B-\u0652]*ت[\u064B-\u0652]*ر|ا[\u064B-\u0652]*خ[\u064B-\u0652]*ت[\u064B-\u0652]*ا[\u064B-\u0652]*ر[\u064B-\u0652]*ي|أ[\u064B-\u0652]*ض[\u064B-\u0652]*ف|أ[\u064B-\u0652]*ض[\u064B-\u0652]*ي[\u064B-\u0652]*ف[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ض[\u064B-\u0652]*غ[\u064B-\u0652]*ط|ا[\u064B-\u0652]*ض[\u064B-\u0652]*غ[\u064B-\u0652]*ط[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ف[\u064B-\u0652]*ت[\u064B-\u0652]*ح|ا[\u064B-\u0652]*ف[\u064B-\u0652]*ت[\u064B-\u0652]*ح[\u064B-\u0652]*ي|أ[\u064B-\u0652]*د[\u064B-\u0652]*خ[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ب[\u064B-\u0652]*د[\u064B-\u0652]*أ|ا[\u064B-\u0652]*ب[\u064B-\u0652]*د[\u064B-\u0652]*ئ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ف[\u064B-\u0652]*ظ|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ف[\u064B-\u0652]*ظ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ك[\u064B-\u0652]*ت[\u064B-\u0652]*ب|ا[\u064B-\u0652]*ك[\u064B-\u0652]*ت[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ت[\u064B-\u0652]*أ[\u064B-\u0652]*ك[\u064B-\u0652]*د|ت[\u064B-\u0652]*أ[\u064B-\u0652]*ك[\u064B-\u0652]*د[\u064B-\u0652]*ي|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ق[\u064B-\u0652]*ق|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ق[\u064B-\u0652]*ق[\u064B-\u0652]*ي|ا[\u064B-\u0652]*م[\u064B-\u0652]*ل[\u064B-\u0652]*أ|ا[\u064B-\u0652]*م[\u064B-\u0652]*ل[\u064B-\u0652]*ئ[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ر[\u064B-\u0652]*ج[\u064B-\u0652]*ع|ا[\u064B-\u0652]*ر[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي|أ[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*د[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ب[\u064B-\u0652]*ح[\u064B-\u0652]*ث|ا[\u064B-\u0652]*ب[\u064B-\u0652]*ح[\u064B-\u0652]*ث[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ط[\u064B-\u0652]*ل[\u064B-\u0652]*ب|ا[\u064B-\u0652]*ط[\u064B-\u0652]*ل[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ا[\u064B-\u0652]*س[\u064B-\u0652]*ت[\u064B-\u0652]*خ[\u064B-\u0652]*د[\u064B-\u0652]*م[\u064B-\u0652]*ي|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ج[\u064B-\u0652]*ز|ا[\u064B-\u0652]*ح[\u064B-\u0652]*ج[\u064B-\u0652]*ز[\u064B-\u0652]*ي|ش[\u064B-\u0652]*ا[\u064B-\u0652]*ر[\u064B-\u0652]*ك[\u064B-\u0652]*ي|ر[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي|س[\u064B-\u0652]*ج[\u064B-\u0652]*ل[\u064B-\u0652]*ي|ج[\u064B-\u0652]*ر[\u064B-\u0652]*ب|ج[\u064B-\u0652]*ر[\u064B-\u0652]*ب[\u064B-\u0652]*ي|ض[\u064B-\u0652]*ع[\u064B-\u0652]*ي|ت[\u064B-\u0652]*ر[\u064B-\u0652]*ي[\u064B-\u0652]*د[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*ح[\u064B-\u0652]*ت[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*ك[\u064B-\u0652]*و[\u064B-\u0652]*ن[\u064B-\u0652]*ي[\u064B-\u0652]*ن|ت[\u064B-\u0652]*س[\u064B-\u0652]*ت[\u064B-\u0652]*ط[\u064B-\u0652]*ي[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*ن|س[\u064B-\u0652]*ت[\u064B-\u0652]*ر[\u064B-\u0652]*ا[\u064B-\u0652]*ج[\u064B-\u0652]*ع[\u064B-\u0652]*ي[\u064B-\u0652]*ن)[\u064B-\u0652]*(?![\u0621-\u0652])", "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no gendered command"),
+    # COPY-01, the masculine commands the list above has only in the feminine (or not at all): استخدم, احتفظ بـ and the
+    # questions هل تحتاج / هل تريد. Not تجاهل (unvoweled it is also the verbal noun the buttons use), not "احتفظ به %@"
+    # and not "استخدم {name}" / "استخدم %@" (the past: "that {name} used / held").
+    ("ar", "all", COPY01_MASCULINE, "COPY-01 neutral Arabic: verbal noun or يُرجى/يمكن + verbal noun, no masculine command"),
     # COPY-02 (glossary "client record" / "treatment record"): pt-BR ficha is the client's whole record, registro one
     # visit's record or a log entry; never the clinical "prontuário"; sealed is "selado".
     ("pt-BR", "all", r"\bprontuários?\b", "COPY-02 pt-BR: the client record is ficha, never prontuário"),
@@ -119,7 +123,16 @@ STYLE_RULES = [
      "LANG-02 fr: dossier (client) / fiche de soin (visit) / formulaire (form)"),
     ("de", "all", r"\bFelder der Akte\b|\bdiese Akte ist gesperrt\b", "LANG-02 de: Akte (client) / Eintrag (visit)"),
     ("id", "all", r"\b[Rr]ekam\b", "LANG-02 id: berkas klien (client) / catatan perawatan (visit)"),
-    ("hi", "all", r"उपचार रिकॉर्ड", "LANG-02 hi: ट्रीटमेंट रिकॉर्ड (glossary)"),
+    # LANG-03 (docs/07 §4.5, glossary "professional" / "aftercare"): the trade's own word. tr uzman, never profesyonel;
+    # hi ट्रीटमेंट (also in ट्रीटमेंट रिकॉर्ड), never the clinical उपचार.
+    ("tr", "all", r"(?i)\bprofesyonel", "LANG-03 tr: the professional is uzman (glossary)"),
+    ("hi", "all", r"उपचार", "LANG-03 hi: ट्रीटमेंट, never उपचार (glossary)"),
+    ("hi", "all", r"आपकी क्लाइंट", "LANG-01 hi: आपके क्लाइंट (masculine generic)"),
+    # LANG-04 (glossary "Apple Account"): Apple's own name since iOS 18, in every localization.
+    ("*", "all", r"Apple ?IDs?\b|ID (de )?Apple|Apple-ID|identifiant Apple|Apple Kimli|معرّ?ف Apple",
+     "LANG-04: Apple Account (glossary), never Apple ID"),
+    # LANG-05 (D65): en is American; en-GB is derived with Config/Locale/en-GB-spelling.json and says cancelled.
+    ("en", "all", r"\b[Cc]ancell(ed|ing)\b", "LANG-05: en is American (canceled, canceling)"),
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
@@ -245,9 +258,8 @@ def check_web_style(errors):
     address applies (de Sie, id Anda, tr siz, pt-PT without você, fr vous)."""
     import json
     folder = os.path.join(lib.ROOT, "web", "src", "i18n")
-    client_address = [("de", r"\b(du|dich|dir|dein\w*)\b"), ("id", r"\bkamu\b"), ("tr", r"\b(sen|senin|sana|seni)\b")]
     rules = [(language, pattern, why) for language, scope, pattern, why in STYLE_RULES if scope != "app"]
-    rules += [(language, pattern, "client texts use the polite address") for language, pattern in client_address]
+    rules += [(language, pattern, "client texts use the polite address") for language, pattern in CLIENT_ADDRESS]
     for code in lib.LOCALIZATIONS:
         path = os.path.join(folder, code + ".json")
         if not os.path.exists(path):

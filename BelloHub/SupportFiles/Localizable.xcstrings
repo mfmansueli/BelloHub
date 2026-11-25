@@ -9236,7 +9236,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार दर्ज करते समय बोलकर लिखवाने का विकल्प दें"
+            "value" : "ट्रीटमेंट दर्ज करते समय बोलकर लिखवाने का विकल्प दें"
           }
         },
         "id" : {
@@ -50102,7 +50102,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelling"
+            "value" : "Canceling"
           }
         },
         "en-GB" : {
@@ -66590,7 +66590,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled"
+            "value" : "Canceled"
           }
         },
         "en-GB" : {
@@ -95450,7 +95450,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार: %lld"
+            "value" : "ट्रीटमेंट: %lld"
           }
         },
         "id" : {
@@ -95630,7 +95630,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार"
+            "value" : "ट्रीटमेंट"
           }
         },
         "id" : {
@@ -147770,7 +147770,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled inside %@"
+            "value" : "Canceled inside %@"
           }
         },
         "en-GB" : {
@@ -148286,7 +148286,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka profesyonellerle hiçbir şey paylaşılmaz."
+            "value" : "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka uzmanlarla hiçbir şey paylaşılmaz."
           }
         }
       }
@@ -189806,7 +189806,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार के बाद की देखभाल"
+            "value" : "ट्रीटमेंट के बाद की देखभाल"
           }
         },
         "id" : {
@@ -196556,7 +196556,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस क्लाइंट के लिए दर्ज किए गए उपचार संपादन इतिहास के साथ यहाँ दिखते हैं।"
+            "value" : "इस क्लाइंट के लिए दर्ज किए गए ट्रीटमेंट संपादन इतिहास के साथ यहाँ दिखते हैं।"
           }
         },
         "id" : {

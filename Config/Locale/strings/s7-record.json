@@ -427,7 +427,7 @@
    "Diktat anbieten, wenn du eine Behandlung erfasst",
    "Bir işlem kaydederken dikte seçeneği sun",
    "Tawarkan dikte saat mencatat perawatan",
-   "उपचार दर्ज करते समय बोलकर लिखवाने का विकल्प दें",
+   "ट्रीटमेंट दर्ज करते समय बोलकर लिखवाने का विकल्प दें",
    "عرض الإملاء عند تسجيل علاج"
   ],
   [
@@ -891,7 +891,7 @@
    "Behandlungen, die du für diese Person erfasst, erscheinen hier mit ihrem Änderungsverlauf.",
    "Bu müşteri için kaydettiğiniz işlemler düzenleme geçmişiyle burada görünür.",
    "Perawatan yang kamu catat untuk klien ini muncul di sini, lengkap dengan riwayat perubahannya.",
-   "इस क्लाइंट के लिए दर्ज किए गए उपचार संपादन इतिहास के साथ यहाँ दिखते हैं।",
+   "इस क्लाइंट के लिए दर्ज किए गए ट्रीटमेंट संपादन इतिहास के साथ यहाँ दिखते हैं।",
    "الجلسات المسجّلة لهذا العميل تظهر هنا مع سجل تعديلاتها."
   ],
   [
@@ -2379,7 +2379,7 @@
    "Behandlungen: %lld",
    "İşlemler: %lld",
    "Perawatan: %lld",
-   "उपचार: %lld",
+   "ट्रीटमेंट: %lld",
    "العلاجات: %lld"
   ],
   [
@@ -2507,7 +2507,7 @@
    "Behandlungen",
    "İşlemler",
    "Perawatan",
-   "उपचार",
+   "ट्रीटमेंट",
    "العلاجات"
   ],
   [
