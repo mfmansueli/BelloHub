@@ -83,14 +83,19 @@ final class AccountUITests: XCTestCase {
     /// PRIV-03: "Export or delete one client's data" opens the client picker, then that client's Edit, where Export
     /// data and Delete data are.
     func testPrivacyOpensOneClientsDataActions() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        // The Home seed has clients to choose from; the plain onboarded seed has none.
+        let app = XCUIApplication.launchedOnHome()
         openMore(app)
         app.tapButton("more.privacyRow")
         let row = app.buttons["privacy.perClientRow"]
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         app.bringIntoView(row)
         row.tap()
-        app.scrollToAndTap(prefix: "clientPicker.client.")
+        XCTAssertTrue(app.element("clientPicker.list").waitForExistence(timeout: 5), "no client picker")
+        let client = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "clientPicker.client."))
+            .firstMatch
+        XCTAssertTrue(client.waitForExistence(timeout: 5), "no client to choose")
+        client.tap()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.exportDataRow"]), "Edit did not open")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
     }
