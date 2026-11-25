@@ -47,6 +47,21 @@ final class AccountUITests: XCTestCase {
         XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
     }
 
+    /// ENTRY-04: the delete offer step says how many online visits deleting would cancel (their clients are e-mailed),
+    /// and Keep my account leaves everything as it was.
+    func testDeletingSaysHowManyOnlineVisitsWillBeCancelled() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        app.bringIntoView(app.buttons["account.deleteButton"])
+        app.tapButton("account.deleteButton")
+        let notice = app.element("deleteAccount.upcomingNotice")
+        XCTAssertTrue(notice.waitForExistence(timeout: 5), "the count is missing")
+        XCTAssertTrue(notice.label.contains("2"), notice.label)
+        app.tapButton("deleteAccount.keepButton")
+        XCTAssertTrue(app.buttons["account.deleteButton"].waitForExistence(timeout: 5))
+    }
+
     /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
     func testLanguageAndRegionShowsTheTimeZoneAndAsksBeforeDroppingChanges() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
@@ -105,6 +120,7 @@ final class AccountUITests: XCTestCase {
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("deleteAccount.upcomingNotice").exists, "no online visits, no count")
         app.tapButton("deleteAccount.continueButton")
 
         XCTAssertTrue(app.element("deleteAccount.appleMessage").waitForExistence(timeout: 5))

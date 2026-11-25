@@ -106,7 +106,7 @@
    "Ouvrir le rendez-vous",
    "Termin öffnen",
    "Randevuyu aç",
-   "Buka janji",
+   "Buka janji temu",
    "विज़िट खोलें",
    "فتح الموعد"
   ],
@@ -157,6 +157,72 @@
    "Sarankan waktu lain saja",
    "इसके बजाय दूसरा समय सुझाएँ",
    "اقتراح وقت آخر بدلًا من ذلك"
+  ],
+  [
+   "account.delete.upcoming.title",
+   "Delete account, first step: how many confirmed online bookings still to come will be cancelled if she deletes the account. %lld is the count (never zero).",
+   {
+    "one": "%lld upcoming online visit will be canceled",
+    "other": "%lld upcoming online visits will be canceled"
+   },
+   {
+    "one": "%lld agendamento online futuro será cancelado",
+    "other": "%lld agendamentos online futuros serão cancelados"
+   },
+   {
+    "one": "%lld marcação online futura será cancelada",
+    "other": "%lld marcações online futuras serão canceladas"
+   },
+   {
+    "one": "Se cancelará %lld cita en línea próxima",
+    "other": "Se cancelarán %lld citas en línea próximas"
+   },
+   {
+    "one": "Se cancelará %lld cita online próxima",
+    "other": "Se cancelarán %lld citas online próximas"
+   },
+   {
+    "one": "Verrà annullato %lld appuntamento online in programma",
+    "other": "Verranno annullati %lld appuntamenti online in programma"
+   },
+   {
+    "one": "%lld rendez-vous en ligne à venir sera annulé",
+    "other": "%lld rendez-vous en ligne à venir seront annulés"
+   },
+   {
+    "one": "%lld kommender Online-Termin wird abgesagt",
+    "other": "%lld kommende Online-Termine werden abgesagt"
+   },
+   {
+    "one": "Yaklaşan %lld online randevu iptal edilecek",
+    "other": "Yaklaşan %lld online randevu iptal edilecek"
+   },
+   {
+    "other": "%lld janji temu online mendatang akan dibatalkan"
+   },
+   {
+    "one": "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द होगा",
+    "other": "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द होंगे"
+   },
+   {
+    "*": "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+   }
+  ],
+  [
+   "account.delete.upcoming.message",
+   "Delete account, under the count of online visits that will be cancelled: what happens to those clients.",
+   "Each of those clients gets an e-mail saying the visit is canceled.",
+   "Cada cliente recebe um e-mail avisando que o agendamento foi cancelado.",
+   "Cada cliente recebe um e-mail a avisar que a marcação foi cancelada.",
+   "Cada cliente recibe un correo que le avisa que la cita se canceló.",
+   "Cada cliente recibe un correo que le avisa de que la cita se ha cancelado.",
+   "Ogni cliente riceve un'e-mail che avvisa dell'annullamento.",
+   "Chaque client reçoit un e-mail l'informant de l'annulation.",
+   "Alle Betroffenen bekommen eine E-Mail, dass der Termin abgesagt ist.",
+   "Bu müşterilerin her birine randevunun iptal edildiğini bildiren bir e-posta gider.",
+   "Setiap klien itu menerima e-mail bahwa janji temunya dibatalkan.",
+   "इन सभी क्लाइंट को ईमेल जाएगा कि अपॉइंटमेंट रद्द हो गया है।",
+   "يتلقى كل عميل من هؤلاء رسالة بريد إلكتروني تفيد بإلغاء الموعد."
   ]
  ]
 }

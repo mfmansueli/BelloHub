@@ -14,6 +14,7 @@ struct DeleteAccountSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
     /// Optional so previews without a store still build; the app always provides one.
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @State private var showsExport = false
@@ -61,6 +62,18 @@ struct DeleteAccountSheet: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             Text("account.delete.offer.message").font(Typography.body).foregroundStyle(Palette.ink)
             InlineNotice(style: .warning, title: "account.delete.offer.warning")
+            if let count = AccountRules.visitsToCancel(viewModel.upcomingBookingsToCancel) {
+                // ENTRY-04: her clients are not left to find a closed door; she knows who will be told.
+                InlineNotice(
+                    style: .warning,
+                    title: Text(LocalizedStringResource(
+                        "account.delete.upcoming.title",
+                        defaultValue: "\(count) upcoming online visits will be canceled"
+                    ).localized(in: locale)),
+                    message: Text("account.delete.upcoming.message")
+                )
+                .accessibilityIdentifier("deleteAccount.upcomingNotice")
+            }
             if AccountRules.showsSubscriptionNotice(hasActivePlan: subscription?.hasActivePlan ?? false) {
                 subscriptionNotice
             }
@@ -71,6 +84,7 @@ struct DeleteAccountSheet: View {
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("deleteAccount.continueButton")
         }
+        .task { await viewModel.loadDeletionPreviewAsync() }
     }
 
     /// App Store guideline 5.1.1(v), ENTRY-03: deleting the account does not stop Apple's billing, so with a plan the

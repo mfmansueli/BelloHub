@@ -690,7 +690,10 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
   "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
   discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
-  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`).
+  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
+  confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
+  gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
+  nothing when there are none or the server cannot say).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.

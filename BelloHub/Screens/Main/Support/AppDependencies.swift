@@ -208,8 +208,8 @@ struct AppDependencies {
             subscription: subscription,
             recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
-                vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: OfflineAccountDeleter(),
-                defaults: defaults
+                vault: vault, keyManager: keyManager, keyStore: keyStore,
+                deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
