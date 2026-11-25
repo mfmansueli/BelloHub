@@ -8,6 +8,8 @@ import SwiftUI
 /// A client's record opened from outside the Clients tab (an appointment, Home, an alert), pushed on that tab's own
 /// stack. It wires the record's screens with local destinations, so the tab needs no knowledge of the Clients routes:
 /// editing, what she knows and health push here; the visit flow, messages and record sheets present from here.
+/// "Open existing client" on a number clash in Edit replaces the edit screen with that client's record (CLI-04), as the
+/// Clients tab does: before, it only went back to the record being edited.
 struct ClientRecordScreen: View {
     let clientID: UUID
 
@@ -43,7 +45,7 @@ struct ClientRecordScreen: View {
         case .edit(let id):
             ClientEditView(
                 clientID: id, vault: vault, profile: profile, registrar: registration, regions: regions,
-                onFinish: didFinishEditing, onOpenExisting: { _ in clientRoute = nil },
+                onFinish: didFinishEditing, onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }
             )
         case .knowledge(let id):
