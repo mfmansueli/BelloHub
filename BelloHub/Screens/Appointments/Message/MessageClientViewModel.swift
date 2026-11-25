@@ -81,9 +81,9 @@ final class MessageClientViewModel {
     /// page; Open waits for the link.
     var text: String? {
         guard let visit, let reply = selectedReply else { return nil }
-        let link = AppointmentMessageComposer.link(
-            for: reply, choice: linkChoice, bookingPage: bookingPage?.messageText
-        )
+        let link = linkChoice.flatMap {
+            ClientLinkPlan.messageLink($0, builtInKey: reply.builtInKey, endsAt: visit.appointment.endsAt, now: now())
+        } ?? bookingPage?.messageText
         var values = AppointmentMessageComposer.values(
             client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
             businessName: effectiveBusinessName

@@ -196,6 +196,7 @@ type PublicProfile = {
     id: Uuid; name: string; category?: string; durationMinutes: number; price?: Money;
     prepMinutes?: number; cleanupMinutes?: number;                 // 0...60, D56: blocked before / after, not shown
     processingStartMinutes?: number; processingMinutes?: number;   // D56: she is free inside the visit; start + length <= durationMinutes
+    patchTestHoursBefore?: number;   // D62-12: 1..336; the page says a patch test is asked this long before the first visit (information, never a block)
   }[];                                                              // active services only, <= 60
   addOns: { id: Uuid; name: string; minutes: number; priceText?: string }[];                          // offered add-ons, <= 30
   booking: { acceptingBookings: boolean; pausedUntil?: Instant; requiresApproval: boolean; maxGuests: 0 | 1 | 2; maxDaysAhead: number };
@@ -580,7 +581,7 @@ Apple root certificates and App Store settings (H14).
 
 ```ts
 isSlugAvailable: req { slug: string }    res { available: boolean; reason?: "taken" | "reserved" | "invalid" }
-claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed).
+claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed; the old slug stays hers for 365 days and getPublicPage on it answers with the new page, whose profile.slug the web shows instead, D62-10; taking an old slug back makes it her page again).
 publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updatedAt: Instant }
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional
@@ -613,7 +614,7 @@ publishAvailability: req {
   busy: { startsAt: Instant; endsAt: Instant; kind: "appointment" | "block";
           prepMinutes?: number; cleanupMinutes?: number; processingStartMinutes?: number; processingMinutes?: number /* appointments only, D56 */ }[];   // her own agenda minus link bookings; "appointment" gets the buffer, "block" does not; no names, no reasons; <= 600; the past is dropped
   noShow: { isOn: boolean; limit: 1...5; action: "tell" | "approveNewBookings" | "pauseOnline"; lateCancelCounts: boolean; countingMonths: 3 | 6 | 12 };
-  reminderHourLocal?: number;          // 0...23, default 18, used only when WhatsApp automation is on
+  reminderHourLocal?: number;          // 0...23, default 18: the hour of the client's reminder the day before
 }
 res { updatedAt: Instant }
 ```
@@ -649,9 +650,14 @@ respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline
                           res { status: "accepted" | "declined" | "slotTaken" }
 cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
+markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
 ```
 A cancellation by the professional never counts against the client. `moveBookingByOwner` does not check her own
-rules (she may book outside her hours); the client is emailed if she gave an email.
+rules (she may book outside her hours); the client is emailed if she gave an email. `markClientConfirmed` (D62-8, "She
+confirmed"): the client said yes to her and she marks it in the app; the booking gets `clientConfirmedAt` (and
+`confirmedBy: "professional"`) as if the client had confirmed on her page, so Bk-9 shows "You will be there". Only a
+`confirmed` booking of hers that has not ended (`BOOKING_NOT_ACTIVE` otherwise); idempotent (the first instant stays);
+`lastClientAction` is untouched, so no push goes back to her.
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
@@ -677,9 +683,11 @@ mintManageLink: req { bookingId: string }
                 res { url: string /* <web>/m/<token> */; expiresAt: Instant /* the token's end: visit end + 7 days */ }
 ```
 "Message <client>" (3.6): the client's **own link to change or cancel**, for the WhatsApp message the professional sends
-herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise),
-only while it is `confirmed` or `pendingApproval` and has not ended (`BOOKING_NOT_ACTIVE` otherwise; the app then uses
-her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
+herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise):
+a `pendingApproval` request until the visit ends, and a `confirmed` (or `completed`) visit until the link lapses at
+`purgeAt` (visit end + 7 days), so the check-in, aftercare or "come back" message she sends after the visit opens the
+client's own page (WEB-03; the app adds `/checkin` for the check-in). Cancelled, declined and missed visits, and anything
+past `purgeAt`, are `BOOKING_NOT_ACTIVE` (the app then uses her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
 valid, the oldest dropped), nothing else is stored but `ownerLinkMintedAt`. **Idempotent for 30 minutes without keeping
 the token:** the token is `base64url(HMAC-SHA256(pepper, "ownerManageLink\0<bookingId>|<mintedAtMs>")[0..16])`, so a
 second call inside the window derives the same link from `ownerLinkMintedAt` (a fresh one when five newer links pushed it
@@ -847,7 +855,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
 portals, waitlist, audit, unfinished deletions, dead retired inbox keys),
-`sendReminders` (every 5 minutes, only when `WHATSAPP_AUTOMATION` is on), `appStoreNotifications` (HTTPS POST from Apple,
+`sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
 
@@ -859,7 +867,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `deleteClientServerData` `deleteAccount`
 

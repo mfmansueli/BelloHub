@@ -15,14 +15,17 @@ struct BookingSettingsContentView: View {
     @State private var showsShareLink = false
     @State private var showsWorkplace = false
     let publishing: PublishingService
+    /// Her sign-in phone: her clients' WhatsApp until she chooses another (D62-1).
+    let signInPhone: String?
 
     @Environment(\.locale) private var locale
 
     init(
         service: BookingSetupService, publishing: PublishingService, profile: ProfessionalProfile?,
-        services: (any AgendaRepository)? = nil
+        services: (any AgendaRepository)? = nil, signInPhone: String? = nil
     ) {
         self.publishing = publishing
+        self.signInPhone = signInPhone
         _viewModel = State(initialValue: BookingSettingsViewModel(
             service: service, profile: profile, services: services
         ))
@@ -43,7 +46,8 @@ struct BookingSettingsContentView: View {
                 linkSection
                 readinessSection
                 takingBookings
-                workplaceSection
+                ClientWhatsAppSection(viewModel: viewModel, signInPhone: signInPhone)
+                WorkplaceRowSection(viewModel: viewModel)
                 BookingRulesSection(viewModel: viewModel)
                 SlotPreviewSection(viewModel: viewModel)
                 FooterNote(text: "bookingSetup.footer.autosave", icon: .lock)
@@ -104,7 +108,7 @@ struct BookingSettingsContentView: View {
                     displayLink: viewModel.link?.display ?? ""
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
-                onGoOnline: publishing.goOnline
+                onGoOnline: publishing.goOnline, needsService: viewModel.needsServiceToGoOnline
             ) {
                 NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
             }
@@ -136,6 +140,8 @@ struct BookingSettingsContentView: View {
         BookingReadinessSection(
             viewModel: viewModel,
             publishing: publishing,
+            hoursSummary: AvailabilityText(formatters: formatters, firstWeekday: viewModel.firstWeekday)
+                .weekSummary(of: viewModel.availability),
             onOpenShareLink: { showsShareLink = true },
             onOpenWorkplace: { showsWorkplace = true }
         )
@@ -174,32 +180,6 @@ struct BookingSettingsContentView: View {
                 guestsRow
             }
         }
-    }
-
-    /// "Where you work": one row to the address screen, saying what is saved and who sees it.
-    private var workplaceSection: some View {
-        SettingsSection(title: "workplace.section.title") {
-            ListCard(dividerInset: 72) {
-                NavigationLink {
-                    WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode)
-                } label: {
-                    MoreRow(
-                        icon: .mapPin, tint: .rose, title: Text("workplace.row.title"),
-                        subtitle: workplaceSubtitle, showsChevron: true
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("bookingSettings.workplaceRow")
-            }
-        }
-    }
-
-    private var workplaceSubtitle: Text {
-        guard let summary = viewModel.locationSummary, let location = viewModel.setup.location else {
-            return Text("workplace.row.none")
-        }
-        let who = String(localized: location.visibility.title.localized(in: locale))
-        return Text(verbatim: "\(summary) · \(who)")
     }
 
     /// While paused: the return date (or "not sure yet"), the way to change it and the way to open bookings again.

@@ -68,6 +68,7 @@ export const respondBookingRequest = defineCallable(useCase('respondBookingReque
 export const respondRescheduleRequest = defineCallable(useCase('respondRescheduleRequest'));
 export const cancelBookingByOwner = defineCallable(useCase('cancelBookingByOwner'));
 export const moveBookingByOwner = defineCallable(useCase('moveBookingByOwner'));
+export const markClientConfirmed = defineCallable(useCase('markClientConfirmed'));
 export const suggestBookingTime = defineCallable(useCase('suggestBookingTime'));
 export const mintManageLink = defineCallable(useCase('mintManageLink'));
 export const registerManualBooking = defineCallable(useCase('registerManualBooking'));
@@ -139,7 +140,7 @@ export const cleanupJob = onSchedule(
   }
 );
 
-/** Does nothing unless `WHATSAPP_AUTOMATION` is on (D31). */
+/** The client's reminder the day before: WhatsApp when `WHATSAPP_AUTOMATION` is on (D31), otherwise an e-mail (D62-4). */
 export const sendReminders = onSchedule(
   { schedule: 'every 5 minutes', timeoutSeconds: 300, secrets: FUNCTION_SECRETS },
   async () => {

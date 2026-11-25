@@ -9,7 +9,7 @@ import Testing
 
 /// What her clients send names its client (flow-mailbox): a check-in its visit, a request the phone the client typed,
 /// or the client she chooses; an unmatched health form goes into the record she picks; a reported reaction rings once,
-/// with the event only.
+/// with the event only (the same words as any check-in: never what she answered).
 @MainActor
 @Suite("MailboxService matching")
 struct MailboxMatchingTests {
@@ -35,7 +35,6 @@ struct MailboxMatchingTests {
         let visit = try #require(try await rig.vaultRepository().appointments(for: rig.clientID).first)
         #expect(match.clientID == rig.clientID)
         #expect(match.appointmentID == visit.id)
-        #expect(rig.notifier.posts.isEmpty, "feeling good does not ring")
     }
 
     @Test("A reported reaction rings once with the event only, its tap opens the card, a relaunch does not ring")

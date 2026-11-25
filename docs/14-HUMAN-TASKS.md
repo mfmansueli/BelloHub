@@ -22,41 +22,39 @@ through Resend is the only automatic channel (D57); the 12-word recovery key is 
 
 In order of what unblocks the most. Times are for one person who already has the logins.
 
-1. **App Store Connect: agreements, tax and bank (👤, about 30 min).** Without the Paid Apps agreement no subscription
+1. ✅ **Done (account level, 2026-11-25): the same developer account already sells Cue Studio and Alba.** App Store Connect: agreements, tax and bank (👤, about 30 min).** Without the Paid Apps agreement no subscription
    can be bought, not even in the sandbox. Go to [appstoreconnect.apple.com](https://appstoreconnect.apple.com) →
    **Business** → accept **Paid Apps**, then fill in **Tax** (Brazil and the US forms it asks for) and **Bank account**.
    Status shows "Active" when Apple has processed it (can take a day). (H16)
-2. **Create the app record (👤, 5 min).** Apple's API cannot create it. App Store Connect → **Apps** → **+** → **New App**:
+2. ✅ **Done (2026-11-25): Apple ID 6820558484, primary language English (U.S.), SKU com.bellohub.** Create the app record (👤, 5 min).** Apple's API cannot create it. App Store Connect → **Apps** → **+** → **New App**:
    platform iOS, name **Bello Hub**, primary language Portuguese (Brazil), bundle id **com.bellohub** (it is already in
    the list), SKU `bellohub`, full access. Nothing else on that screen. (H14)
-3. **An App Store Connect API key for Claude Code (👤, 5 min).** With it Claude Code does the rest of the store work:
+3. ✅ **Done (2026-11-25): key XFAPGN7DQC "Claude code", App Manager; the Pro plans, 350 prices, grace period, categories, content rights and age rating were created with it (docs/store/README.md).** An App Store Connect API key for Claude Code (👤, 5 min).** With it Claude Code does the rest of the store work:
    the two subscription products and their prices, Billing Grace Period, metadata in every language, screenshots, review
    notes, age rating, TestFlight groups and the build upload. Steps: App Store Connect → **Users and Access** →
    **Integrations** → **App Store Connect API** → **Team Keys** (if it asks, click **Request Access** first) → **+**,
    name `Claude Code`, access **Admin** → **Generate** → **Download** the `.p8` file (only once). Move the file to
    `~/.appstoreconnect/private_keys/` on this Mac (create the folder; never put it in the repository) and tell Claude
    Code the **Key ID** and the **Issuer ID** shown on that page. (H14)
-4. **Who runs Bello Hub, for the legal texts (👤, 5 min).** The live privacy policy at `https://bellohub.app/privacy` still
-   says "operated by [OPERATOR_NAME], [OPERATOR_ADDRESS], contact [OPERATOR_EMAIL]". Apple rejects a policy like that and
-   the EU trader declaration (item 7) needs the same data. Tell Claude Code: the name to show (with an Individual account
-   it is *Iago Xavier de Lima*), a postal address you accept to publish, and the contact e-mail (for example
-   `contato@bellohub.app`, see item 5). Claude Code fills `Config/Legal/operator.json`, turns on the strict legal build
-   and redeploys. (H17-operator)
-5. **A Cloudflare API token (👤, 5 min).** Lets Claude Code make the contact address `contato@bellohub.app` (Cloudflare
-   Email Routing forwarding to your Gmail), the `Reply-To` of client e-mails, DMARC reports and a `www` redirect, without
-   you touching DNS again. Steps: [dash.cloudflare.com](https://dash.cloudflare.com) → **My Profile** → **API Tokens** →
+4. ✅ **Who runs Bello Hub, for the legal texts (done 2026-11-25).** You decided: the same operator as Cue Studio,
+   *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`, `Italia` (`Config/Legal/operator.json`). The web
+   pages and the app fill their legal texts from it; the same e-mail is the support address and the `Reply-To` while
+   bellohub.app receives no mail (D64). The EU trader declaration (item 7) uses the same data. (H17-operator)
+5. **A Cloudflare API token (👤, 5 min).** Lets Claude Code give bellohub.app a mailbox of its own (Cloudflare Email
+   Routing forwarding to your Gmail, so support and the `Reply-To` can move off `appolium.labs@gmail.com`, D64), DMARC
+   reports and a `www` redirect, without you touching DNS again. Steps: [dash.cloudflare.com](https://dash.cloudflare.com) → **My Profile** → **API Tokens** →
    **Create Token** → **Create Custom Token**; permissions **Zone · DNS · Edit**, **Zone · Email Routing Rules · Edit**,
    **Zone · Zone Settings · Edit**, **Account · Email Routing Addresses · Edit**; zone resources: **Include · Specific zone ·
    bellohub.app** → **Create**. Save the token in this Mac's Keychain
    (`security add-generic-password -s bellohub-cloudflare -a claude -w`, it asks for the token without showing it) and tell
    Claude Code it is there. Afterwards you click one confirmation link Cloudflare e-mails to your Gmail. (H6, H7)
-6. **Sign in with Apple key (👤, 5 min).** [developer.apple.com/account](https://developer.apple.com/account) →
+6. ✅ **Done (2026-11-25): key A4PZ46U4AZ, private key in Secret Manager `APPLE_SIGNIN_PRIVATE_KEY` of bello-hub, `APPLE_SIGNIN_KEY_ID` set, functions deployed.** Sign in with Apple key (👤, 5 min).** [developer.apple.com/account](https://developer.apple.com/account) →
    **Certificates, IDs & Profiles** → **Keys** → **+** → name `Bello Hub Sign in with Apple`, tick **Sign in with Apple**
    → **Configure** → primary App ID **com.bellohub** → **Save** → **Continue** → **Register** → **Download** the `.p8` (only
    once). Put it in `~/.appstoreconnect/private_keys/` too and tell Claude Code its **Key ID**. Claude Code stores it in
    Secret Manager without opening it, sets `APPLE_SIGNIN_KEY_ID`, redeploys and deletes the local copy if you want.
    Without it, deleting an account does not revoke the Apple sign-in (D44). (H22)
-7. **EU trader declaration and seller name (👤, 10 min, before any EU storefront).** App Store Connect → **Business** →
+7. ✅ **Done at account level (2026-11-25, the account already sells in the EU).** EU trader declaration and seller name (👤, 10 min, before any EU storefront).** App Store Connect → **Business** →
    your account → **Compliance** → **Digital Services Act** → declare that you are a **trader** and give the same
    address, phone and e-mail as item 4; Apple shows them on the product page. Decide also whether the seller stays
    *Iago Xavier de Lima* (Individual account) or moves to a company later (needs a D-U-N-S number). (H16)
@@ -67,13 +65,13 @@ In order of what unblocks the most. Times are for one person who already has the
    [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
    **iCloud.com.bellohub** → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model changed.
    Without it TestFlight users' records do not sync. (H2)
-10. **Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
+10. ⏸ **Postponed by the owner (2026-11-25): keep using bello-hub until he resumes; he started a project and will finish later.** Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
     turns on point-in-time recovery and delete protection and keeps it), or "new project": create it in the
     [Firebase console](https://console.firebase.google.com) (Blaze plan, your billing account; create nothing else in it) and
     give Claude Code the id; Claude Code does Firestore `eur3`, rules, indexes, TTL, functions, Hosting, the iOS app and
     secrets, except **the APNs key upload** (Project settings → Cloud Messaging → upload the `.p8` you already have) and
     **a budget alert** (Billing → Budgets & alerts → 5 EUR), which stay yours. (H4)
-11. **Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
+11. ✅ **Done (2026-11-25): the owner turned the Phone provider off in the console.** Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
     the Phone provider is still on with a 19-country allow-list, which leaves a door open to SMS-pumping costs. Claude Code
     turns it off on your word. (H20)
 12. **Resend: two checks (👤, 5 min).** Accept Resend's Data Processing Agreement (linked from
@@ -113,7 +111,7 @@ Everything else is either done or Claude Code's job (list at the end).
 | H15 | Open markets | 👤 decision (D40: every market possible) | at your discretion |
 | H16 | Agreements, tax, bank, EU trader, seller name, release Xcode | 👤 · ✅ release Xcode | before subscriptions / EU |
 | H17 | GitHub CLI and push access | ✅ | done |
-| H17-operator | Operator name, address and contact for the legal texts | 👤 (5 min) then 🤖 | before submission |
+| H17-operator | Operator name, address and contact for the legal texts | ✅ | done |
 | H18 | Breach plan duties | 👤 | before the first real professional |
 | H19 | Release-candidate checks on a real iPhone | 👤 | before external TestFlight |
 | H20 | Phone sign-in decision | ✅ decided: Apple only in v1 · 👤 say yes to turning the Phone provider off | now |
@@ -199,9 +197,9 @@ day and 3,000 a month (the reminder the day before, D62, counts too); above that
 Left:
 - 👤 Accept Resend's DPA and note the region of the domain (item 12). ❓ Neither is visible from outside.
 - 👤 One inbox check from a Gmail and an Outlook address (item 12). Most "I didn't get the code" cases are the spam folder.
-- 🤖 With the Cloudflare token: DMARC reports (`rua=mailto:…`) and, once reports are clean, `p=quarantine`; a readable
-  `Reply-To` (`EMAIL_REPLY_TO`, empty today, so a client's reply goes to the sender address) through Cloudflare Email
-  Routing.
+- 🤖 With the Cloudflare token: DMARC reports (`rua=mailto:…`) and, once reports are clean, `p=quarantine`; a
+  `Reply-To` on bellohub.app through Cloudflare Email Routing. Until then `EMAIL_REPLY_TO = appolium.labs@gmail.com` in
+  `firebase/functions/.env.bello-hub` (D64; in effect at the next functions deploy).
 
 ### H8 · In-app browser tests
 👤 On real phones, open a booking link **inside** WhatsApp, Instagram and Facebook on iOS and Android and walk through
@@ -301,10 +299,13 @@ opening a market is your call. Waves: `16-MARKETS.md` §2; update the "Market re
 `gh api repos/mfmansueli/BelloHub` gives `push: true`; `git ls-remote origin` works over SSH.
 
 ### H17-operator · Who runs Bello Hub (legal texts)
-👤 then 🤖. The texts use `{{OPERATOR_NAME}}`, `{{OPERATOR_ADDRESS}}` and `{{OPERATOR_EMAIL}}`; `Config/Legal/operator.json`
-does not exist, so the deployed policy shows the placeholders (checked in the live `en`, `en-GB` and `pt-BR` bundles on
-2026-11-25). Give Claude Code the three values (item 4); it writes the file, builds with `BELLO_STRICT_LEGAL=1` and
-redeploys Hosting. If the operator is outside the EU/UK, an EU/UK representative may be needed (`legal/STATUS.md`).
+✅ **Done (2026-11-25).** `Config/Legal/operator.json` = *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`,
+`Italia` (owner: the same as Cue Studio). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
+`BELLO_STRICT_LEGAL=1`, so a missing value fails the build. The app fills its terms and privacy policy from
+`LegalOperator`, which `scripts/check-legal-status.py` (run before every `scripts/test.sh`) keeps equal to the JSON, with `{{WEB_BASE_URL}}` from the build and
+`{{EFFECTIVE_DATE}}` by the web's rule; `LegalTextValuesTests` fills every bundled notice and finds nothing pending.
+`scripts/check-legal-status.py` passes. The operator is in Italy, so no EU representative is needed; a UK one may be
+(`legal/STATUS.md`).
 
 ### H18 · Breach plan
 👤 Read `docs/BREACH-PLAN.md` once together. Decide who is on call, where the private incident log lives (not in the
@@ -361,8 +362,8 @@ redeploys; deleting an account then revokes the Apple token (D44).
   preview address and "e-mail confirmations are off until H7"; the "Before the first real client" block in
   `docs/PROGRESS.md` repeats the old order.
 - With the **API key** (H14): every App Store Connect step except the agreements, the trader declaration and App Privacy.
-- With the **Cloudflare token** (item 5): contact address, `Reply-To`, DMARC reports, `www` redirect.
-- With **operator details** (H17-operator): fill the legal texts everywhere and turn on the strict legal build.
+- With the **Cloudflare token** (item 5): a bellohub.app mailbox for support and `Reply-To` (D64), DMARC reports, `www`
+  redirect.
 - With your **yes**: Phone provider off (H20), PITR and delete protection in production (H4), HSTS preload submission (H6).
 - Legal texts in every language stay Claude Code's (D41); screenshots come from the UI-test screenshot plan.
 

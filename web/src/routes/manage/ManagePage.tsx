@@ -43,6 +43,11 @@ export function openRequest(booking: BookingView): { requestedStart: string } | 
   return booking.pendingReschedule?.status === 'pending' ? booking.pendingReschedule : undefined;
 }
 
+/** CROSS-SYSTEM-09: the last change she was asked for and could not make; the visit stays where it was. */
+export function declinedRequest(booking: BookingView): { requestedStart: string } | undefined {
+  return booking.pendingReschedule?.status === 'declined' ? booking.pendingReschedule : undefined;
+}
+
 /** A visit that took place: confirmed and in the past. */
 export function isCompleted(booking: BookingView): boolean {
   return booking.status === 'confirmed' && booking.phase === 'past';
@@ -211,8 +216,14 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
     const klass = `list-row${options.danger === true ? ' row-danger' : ''}`;
     if ('to' in content) return <Link to={content.to} class={klass} testId={options.testId}>{inner}</Link>;
     if ('href' in content) {
+      // D62-1: a "message her" row without her WhatsApp number says so instead of being a dead row with a chevron.
       return content.href === null ? (
-        <span class={klass}>{inner}</span>
+        <span class="list-row" data-testid={`${options.testId}-no-number`}>
+          <span class="grow">
+            <b>{title}</b>
+            <span class="sub">{t('common.noMessageNumber', { name: pro.firstName })}</span>
+          </span>
+        </span>
       ) : (
         <ExternalLink href={content.href} class={klass} testId={options.testId}>
           {inner}
@@ -239,6 +250,13 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
             {t('bk9.askedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
           </Notice>
         ))(openRequest(booking))}
+
+      {((request) =>
+        request === undefined || !active ? null : (
+          <Notice kind="quiet" icon="info" testId="declined-move">
+            {t('bk9.declinedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
+          </Notice>
+        ))(declinedRequest(booking))}
 
       <section class="card" aria-label={t('bk8.summary')} data-testid="booking-card">
         <p class="meta strong">{format.weekdayDate(startsAt)}</p>

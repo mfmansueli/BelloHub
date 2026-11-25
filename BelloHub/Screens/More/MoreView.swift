@@ -101,8 +101,8 @@ struct MoreView: View {
         }
     }
 
-    /// Services, products, the booking page, availability, credentials and team, above the clients as in the
-    /// prototype.
+    /// Services, products, the booking page, availability and credentials, above the clients as in the prototype. The
+    /// Team row is hidden until teams exist (D62-13); `MoreRoute.team` and `TeamView` stay for then.
     private var businessSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text("more.section.business"))
@@ -127,9 +127,6 @@ struct MoreView: View {
                 }
                 link(.credentials, identifier: "more.credentialsRow") {
                     MoreRow(icon: .star, tint: .rose, title: Text("more.row.credentials"), showsChevron: true)
-                }
-                link(.team, identifier: "more.teamRow") {
-                    MoreRow(icon: .clients, tint: .peach, title: Text("more.row.team"), showsChevron: true)
                 }
             }
         }

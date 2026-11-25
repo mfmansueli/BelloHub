@@ -47,7 +47,6 @@ final class ServicesAuditUITests: XCTestCase {
             app.goBack()
             try walkProducts(app, tag: tag)
             try walkCredentials(app, tag: tag)
-            try walkTeam(app, tag: tag)
             app.terminate()
         }
     }
@@ -139,12 +138,6 @@ final class ServicesAuditUITests: XCTestCase {
         try audit(app, "\(tag) credential form")
         app.tapButton("credentialEditor.cancelButton")
         app.goBack()
-    }
-
-    private func walkTeam(_ app: XCUIApplication, tag: String) throws {
-        app.tapButton("more.teamRow")
-        XCTAssertTrue(app.element("team.later").waitForExistence(timeout: 8), "\(tag) team")
-        try audit(app, "\(tag) team")
     }
 
     // MARK: - Audit

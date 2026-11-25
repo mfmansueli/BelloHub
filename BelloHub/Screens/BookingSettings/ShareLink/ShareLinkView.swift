@@ -11,6 +11,7 @@ import SwiftUI
 struct ShareLinkView: View {
     @State private var viewModel: ShareLinkViewModel
     @State private var cardImage: Image?
+    @State private var showsPage = false
     let publishing: PublishingService
 
     @Environment(\.locale) private var locale
@@ -76,6 +77,15 @@ struct ShareLinkView: View {
         if publishing.state.isLive {
             InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
                 .accessibilityIdentifier("shareLink.online")
+            if let link = viewModel.savedLink {
+                // She sees what her clients see, inside the app (SET-04).
+                Button { showsPage = true } label: {
+                    Label { Text("bookingSettings.link.viewPage") } icon: { Image(icon: .globe) }
+                }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("shareLink.viewPageButton")
+                .safariCover(isPresented: $showsPage, url: link.url)
+            }
         } else {
             notOnlineNotice
                 .accessibilityIdentifier("shareLink.notOnline")

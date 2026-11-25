@@ -183,13 +183,74 @@ struct MailboxServiceTests {
         let message = try #require(rig.mailbox.messages.first)
         #expect(message.content == .checkin(feeling: "irritated", note: "A bit red", photo: nil))
         #expect(await rig.repository.writes.isEmpty, "not acknowledged before she handled it")
-        #expect(rig.notifier.posts.count == 1, "some irritation rings, once")
+        let post = try #require(rig.notifier.posts.first)
+        #expect(rig.notifier.posts.count == 1)
+        #expect(post.title == "Check-in received")
+        #expect(!post.body.contains("Ana") && !post.body.contains("red"), "no name, no answer on the lock screen")
+        #expect(post.deliverAt == nil, "no quiet hours: at once")
+        #expect(NotificationRoute(userInfo: post.userInfo) == .mailboxItem(id: "ck-1"), "a tap opens its card")
 
         rig.mailbox.markHandled(messageID: "ck-1")
 
         #expect(rig.mailbox.messages.isEmpty)
         let repository = rig.repository
         #expect(await Wait.until { await repository.writes == ["acknowledgeMailboxItem:ck-1"] })
+    }
+
+    @Test("A check-in rings once: opened again after an unlock, it waits in the inbox without a second alert")
+    func checkinAnnouncedOnce() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
+
+        await rig.start()
+        rig.mailbox.stopListening()
+        rig.mailbox.startListening(userId: InboxRig.userID)
+        await Wait.untilMain(timeout: .seconds(10)) { !rig.mailbox.messages.isEmpty }
+
+        #expect(rig.mailbox.messages.map(\.id) == ["ck-1"])
+        #expect(rig.notifier.posts.count == 1)
+    }
+
+    @Test("With her check-ins switch off a check-in waits in the inbox without an alert")
+    func checkinSwitchOff() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        var prefs = NotificationPrefs.standard
+        prefs.clientCheckIns = false
+        try DefaultsNotificationPrefsStore(defaults: rig.inbox.defaults).save(prefs)
+        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
+
+        await rig.start()
+
+        #expect(rig.mailbox.messages.map(\.id) == ["ck-1"])
+        #expect(rig.notifier.posts.isEmpty)
+    }
+
+    @Test("Inside her quiet hours the alert is held until they end")
+    func checkinQuietHours() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        var prefs = NotificationPrefs.standard
+        // All day but one minute: whatever the phone's time zone, the alert is held.
+        let minutes = Calendar.current.component(.hour, from: TestClock.now) * 60
+            + Calendar.current.component(.minute, from: TestClock.now)
+        prefs.quietHours = QuietHoursWindow(fromMinutes: minutes, untilMinutes: (minutes + 60) % 1_440)
+        try DefaultsNotificationPrefsStore(defaults: rig.inbox.defaults).save(prefs)
+        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
+
+        await rig.start()
+
+        let post = try #require(rig.notifier.posts.first)
+        #expect(post.deliverAt == TestClock.now.addingTimeInterval(3_600))
+    }
+
+    private func sealedCheckin(_ rig: MailboxRig) throws -> SealedEnvelope {
+        let payload: [String: Any] = [
+            "schema": 1, "bookingId": MailboxRig.bookingID, "feeling": "good",
+            "submittedAt": "2026-10-01T13:00:00.000Z"
+        ]
+        return try rig.keys.seal(payload, kind: .checkin, itemId: "ck-1")
     }
 
     @Test("Locking forgets what was opened")

@@ -69,7 +69,8 @@ Not done by Claude Code: it needs accounts, billing and keys that only the owner
    exists: it is only read when `APPLE_SIGNIN_KEY_ID` is set). Later: the Meta token (H13).
 5. Optional deploy parameters in `functions/.env.<project>`: `WEB_BASE_URL`, `WHATSAPP_AUTOMATION` (keep equal to the Remote
    Config flag), `ENFORCE_APP_CHECK` (only after App Check works on staging, H5), `PLAN_PRODUCT_IDS`, `EMAIL_FROM`
-   (`Bello Hub <no-reply@bellohub.app>`, a sender verified at the vendor; empty keeps email off, H7), `APPLE_ENVIRONMENT`
+   (`Bello Hub <agenda@mail.bellohub.app>`, a sender verified at the vendor; empty keeps email off, H7), `EMAIL_REPLY_TO`
+   (`appolium.labs@gmail.com` while bellohub.app receives no mail, D64; empty sends no `Reply-To`), `APPLE_ENVIRONMENT`
    and `APPLE_APP_ID` (H14, see `functions/certs/apple/README.md`), `APPLE_SIGNIN_KEY_ID` (H17: the id of the Sign in
    with Apple key whose `.p8` is the secret above; empty keeps `deleteAccount.appleRevocation` at `skipped`), `TRUSTED_PROXY_HOPS` (default 1; behind the Hosting
    rewrites of `/api/<name>` the client IP is probably the second entry from the end of `X-Forwarded-For`, so log that

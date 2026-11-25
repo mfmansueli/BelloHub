@@ -90,7 +90,7 @@ struct MailboxCheckinCard: View {
 
     private func whoText(_ who: MailboxAlerts.Who?) -> String {
         guard let who else {
-            return LocalizedStringResource("alerts.mailbox.who.unknown", defaultValue: "Not matched to a client yet.")
+            return LocalizedStringResource("alerts.mailbox.who.unknown", defaultValue: "Not linked to a client yet.")
                 .resolved(in: locale)
         }
         guard let service = who.serviceName, let start = who.visitStart else { return who.name }

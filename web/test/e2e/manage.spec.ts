@@ -90,6 +90,25 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await expect(page.getByTestId('reschedule')).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
     await expect(page.getByTestId('cancel')).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
   });
+
+  test('a change she declined is said on the page, and the visit stays where it was (CROSS-SYSTEM-09)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 50 * HOUR, declinedMoveMinutes: 24 * HOUR });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('declined-move')).toBeVisible();
+    await expect(page.getByTestId('asked-move')).toHaveCount(0);
+    await expect(page.getByTestId('status')).not.toHaveText(/requested/i);
+  });
+
+  test('without her number the message rows say so instead of leading nowhere (D62-1)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria-strict-nowa'), startsInMinutes: 5 * HOUR });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('reschedule-no-number')).toBeVisible();
+    await expect(page.getByTestId('cancel-no-number')).toBeVisible();
+    await expect(page.locator('[data-testid="actions"] a[href^="https://wa.me"]')).toHaveCount(0);
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('no-number')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
+  });
 });
 
 test.describe('rescheduling (Cl-9)', () => {

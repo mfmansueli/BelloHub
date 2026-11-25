@@ -89,7 +89,8 @@ function base(slug: string, inboxKey: InboxKey, overrides: Partial<WireProfile> 
       { id: 'glow', name: 'Glow Facial', durationMinutes: 60, price: { display: 'show', amount: 70 } },
       { id: 'brazilian', name: 'Brazilian Glow', durationMinutes: 90, price: { display: 'show', amount: 120 } },
       { id: 'deep', name: 'Deep Cleansing', durationMinutes: 75, price: { display: 'startingFrom', amount: 80 } },
-      { id: 'p360', name: 'Protocol 360', durationMinutes: 120, price: { display: 'onRequest' } },
+      // D62-12: a patch test is information on the page, never a block.
+      { id: 'p360', name: 'Protocol 360', durationMinutes: 120, price: { display: 'onRequest' }, patchTestHoursBefore: 48 },
     ],
     addOns: [
       { id: 'brow', name: 'Eyebrow tint', minutes: 15, priceText: '+ R$ 20' },
@@ -184,6 +185,22 @@ export function scenarios(): Scenario[] {
       // No public WhatsApp number: "I didn't get the code" offers no WhatsApp way (API.md 5.8 `whatsapp`).
       slug: 'maria-nowa',
       profile: (key) => withoutWhatsApp(base('maria-nowa', key)),
+      knownClients: known,
+      noShow: {},
+    },
+    {
+      // D62-1: paused and with no number for messages: the page says so calmly instead of a dead button.
+      slug: 'maria-paused-nowa',
+      profile: (key) =>
+        withoutWhatsApp(base('maria-paused-nowa', key, { booking: { acceptingBookings: false, requiresApproval: false, maxGuests: 0, maxDaysAhead: 60 } })),
+      knownClients: known,
+      noShow: {},
+    },
+    {
+      // D62-1: changes go through her, and she has no number for messages: no inert row with a chevron.
+      slug: 'maria-strict-nowa',
+      profile: (key) =>
+        withoutWhatsApp(base('maria-strict-nowa', key, {}, { ...DEFAULT_POLICY, clientCanReschedule: false, afterWindowCancel: 'message', afterWindowReschedule: 'message' })),
       knownClients: known,
       noShow: {},
     },

@@ -405,6 +405,8 @@ export class MockApi {
       // An unverified request is never e-mailed when it is made (the address is not proven).
       emailSent: booking.client.email !== undefined && booking.verification === undefined,
       ...(booking.reference === undefined ? {} : { reference: booking.reference, requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + DAY)) }),
+      // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
+      ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
     };
   }
 
@@ -412,7 +414,9 @@ export class MockApi {
 
   getPublicPage(input: Json, now = Date.now()): Json {
     this.maybeFail('getPublicPage');
-    const slug = str(input['slug'], 'slug');
+    // D62-10: `moved-<slug>` is an address she left; the server answers with the page it moved to.
+    const asked = str(input['slug'], 'slug');
+    const slug = /^moved-(.+)$/.exec(asked)?.[1] ?? asked;
     const scenario = this.scenario(slug);
     return {
       profile: this.profile(slug),
@@ -925,7 +929,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues> },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -948,6 +952,8 @@ export class MockApi {
       policy: { ...profile.policy, ...input.policy },
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
+      // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.
+      ...(input.declinedMoveMinutes === undefined ? {} : { pendingReschedule: { requestedStart: iso(start + input.declinedMoveMinutes * MINUTE), status: 'declined' as const } }),
     };
     this.bookings.set(stored.id, stored);
     const manageToken = token();

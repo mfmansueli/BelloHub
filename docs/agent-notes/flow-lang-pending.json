@@ -1,0 +1,2898 @@
+[
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "pt-BR",
+  "before": "Quando uma cliente responde como está se sentindo",
+  "after": "Quando um cliente responde como está se sentindo",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "pt-BR",
+  "before": "Clientes prontas para ouvir de você",
+  "after": "Clientes prontos para ouvir de você",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.quietHours.urgent",
+  "lang": "pt-BR",
+  "before": "Alertas urgentes ainda passam: cliente atrasada e cancelamentos no mesmo dia. O resto espera até de manhã.",
+  "after": "Alertas urgentes ainda passam: cliente atrasado e cancelamentos no mesmo dia. O resto espera até de manhã.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "pt-BR",
+  "before": "As notificações dizem “Uma cliente” em vez do nome",
+  "after": "As notificações dizem “Um cliente” em vez do nome",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "pt-BR",
+  "before": "Exportar ou excluir os dados de uma cliente",
+  "after": "Exportar ou excluir os dados de um cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention.subtitle",
+  "lang": "pt-BR",
+  "before": "Até você ou a cliente pedir para excluir",
+  "after": "Até você ou o cliente pedir para excluir",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "pt-BR",
+  "before": "Uma cliente pediu para excluir os dados dela. Como faço?",
+  "after": "Um cliente pediu para excluir os próprios dados. Como faço?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "pt-BR",
+  "before": "Só se este iPhone não conseguir sozinho. Pergunta à cliente antes e não guarda nada.",
+  "after": "Só se este iPhone não conseguir sozinho. Pergunta ao cliente antes e não guarda nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "pt-BR",
+  "before": "Esta cliente não está mais aqui",
+  "after": "Este cliente não está mais aqui",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "pt-BR",
+  "before": "Os atendimentos que você registrar para esta cliente aparecem aqui, com o histórico de edição.",
+  "after": "Os atendimentos que você registrar para este cliente aparecem aqui, com o histórico de edição.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photos.private",
+  "lang": "pt-BR",
+  "before": "As fotos são privadas. Só você as vê, a menos que a cliente tenha consentido em compartilhar.",
+  "after": "As fotos são privadas. Só você as vê, a menos que o cliente tenha consentido em compartilhar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "pt-BR",
+  "before": "Compartilhar exige o consentimento de fotos assinado pela cliente. Até lá, as fotos ficam privadas.",
+  "after": "Compartilhar exige o consentimento de fotos assinado pelo cliente. Até lá, as fotos ficam privadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "pt-BR",
+  "before": "Faça uma anotação clara e neutra do que a cliente relatou ou você viu.",
+  "after": "Faça uma anotação clara e neutra do que o cliente relatou ou você viu.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "pt-BR",
+  "before": "Acompanhar a cliente",
+  "after": "Acompanhar o cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "pt-BR",
+  "before": "Não foi possível abrir esta cliente. Tente de novo.",
+  "after": "Não foi possível abrir este cliente. Tente de novo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "pt-BR",
+  "before": "Orientei a cliente",
+  "after": "Orientei o cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "pt-BR",
+  "before": "Um PDF do prontuário da cliente para guardar ou compartilhar.",
+  "after": "Um PDF da ficha do cliente para guardar ou compartilhar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "pt-BR",
+  "before": "A cliente",
+  "after": "O cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "pt-BR",
+  "before": "A cópia da cliente nunca inclui suas notas internas.",
+  "after": "A cópia do cliente nunca inclui suas notas internas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "pt-BR",
+  "before": "Privadas por padrão. A cópia da cliente leva só as fotos compartilhadas.",
+  "after": "Privadas por padrão. A cópia do cliente leva só as fotos compartilhadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "pt-BR",
+  "before": "Nunca na cópia da cliente",
+  "after": "Nunca na cópia do cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "pt-BR",
+  "before": "Compartilhe só com a cliente ou com um profissional de saúde que ela autorizar.",
+  "after": "Compartilhe só com o cliente ou com um profissional de saúde que ele autorizar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "pt-BR",
+  "before": "Não foi possível abrir esta cliente. Tente de novo.",
+  "after": "Não foi possível abrir este cliente. Tente de novo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "pt-BR",
+  "before": "%@ · Prontuário da cliente",
+  "after": "%@ · Ficha do cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.section.fromClients",
+  "lang": "pt-BR",
+  "before": "Das suas clientes",
+  "after": "Dos seus clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.imported.message",
+  "lang": "pt-BR",
+  "before": "Adicionadas às fichas das clientes: %lld",
+  "after": "Adicionadas às fichas dos clientes: %lld",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.request.message",
+  "lang": "pt-BR",
+  "before": "De %1$@, %2$@. Exporte ou exclua os dados no perfil da cliente e depois marque como resolvido.",
+  "after": "De %1$@, %2$@. Exporte ou exclua os dados no perfil do cliente e depois marque como resolvido.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.message",
+  "lang": "pt-BR",
+  "before": "Peça à cliente que envie de novo pelo link de agendamento.",
+  "after": "Peça ao cliente que envie de novo pelo link de agendamento.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unmatched.message",
+  "lang": "pt-BR",
+  "before": "Ela entra na ficha da cliente assim que o agendamento chegar a este iPhone.",
+  "after": "Ela entra na ficha do cliente assim que o agendamento chegar a este iPhone.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "pt-PT",
+  "before": "Quando uma cliente responde como se sente",
+  "after": "Quando um cliente responde como se sente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "pt-PT",
+  "before": "Clientes prontas para ter notícias suas",
+  "after": "Clientes prontos para ter notícias suas",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "pt-PT",
+  "before": "As notificações dizem “Uma cliente” em vez do nome",
+  "after": "As notificações dizem “Um cliente” em vez do nome",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "pt-PT",
+  "before": "Exportar ou eliminar os dados de uma cliente",
+  "after": "Exportar ou eliminar os dados de um cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "pt-PT",
+  "before": "Uma cliente pediu para eliminar os dados dela. Como faço?",
+  "after": "Um cliente pediu para eliminar os próprios dados. Como faço?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "pt-PT",
+  "before": "Só se este iPhone não o conseguir fazer sozinho. Pergunta primeiro à cliente e não guarda nada.",
+  "after": "Só se este iPhone não o conseguir fazer sozinho. Pergunta primeiro ao cliente e não guarda nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "pt-PT",
+  "before": "Esta cliente já não está aqui",
+  "after": "Este cliente já não está aqui",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "pt-PT",
+  "before": "Os atendimentos que registar para esta cliente aparecem aqui, com o histórico de edições.",
+  "after": "Os atendimentos que registar para este cliente aparecem aqui, com o histórico de edições.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "pt-PT",
+  "before": "Partilhar exige o consentimento de fotografias assinado pela cliente. Até lá, as fotografias ficam privadas.",
+  "after": "Partilhar exige o consentimento de fotografias assinado pelo cliente. Até lá, as fotografias ficam privadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "pt-PT",
+  "before": "Faça uma nota clara e neutra do que a cliente relatou ou do que viu.",
+  "after": "Faça uma nota clara e neutra do que o cliente relatou ou do que viu.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "pt-PT",
+  "before": "Acompanhar a cliente",
+  "after": "Acompanhar o cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp.detail",
+  "lang": "pt-PT",
+  "before": "Lembra-a de falar com a cliente amanhã",
+  "after": "Lembrete para falar com o cliente amanhã",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "pt-PT",
+  "before": "Não foi possível abrir esta cliente. Tente novamente.",
+  "after": "Não foi possível abrir este cliente. Tente novamente.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "pt-PT",
+  "before": "Aconselhei a cliente",
+  "after": "Aconselhei o cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "pt-PT",
+  "before": "Um PDF da ficha da cliente para guardar ou partilhar.",
+  "after": "Um PDF da ficha do cliente para guardar ou partilhar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "pt-PT",
+  "before": "A cliente",
+  "after": "O cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "pt-PT",
+  "before": "A cópia da cliente nunca inclui as suas notas internas.",
+  "after": "A cópia do cliente nunca inclui as suas notas internas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "pt-PT",
+  "before": "Privadas por predefinição. A cópia da cliente leva só as fotografias partilhadas.",
+  "after": "Privadas por predefinição. A cópia do cliente leva só as fotografias partilhadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "pt-PT",
+  "before": "Nunca na cópia da cliente",
+  "after": "Nunca na cópia do cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "pt-PT",
+  "before": "Partilhe só com a cliente ou com um profissional de saúde que ela autorize.",
+  "after": "Partilhe só com o cliente ou com um profissional de saúde que o cliente autorize.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "pt-PT",
+  "before": "Não foi possível abrir esta cliente. Tente novamente.",
+  "after": "Não foi possível abrir este cliente. Tente novamente.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "pt-PT",
+  "before": "%@ · Ficha da cliente",
+  "after": "%@ · Ficha do cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.section.fromClients",
+  "lang": "pt-PT",
+  "before": "Das suas clientes",
+  "after": "Dos seus clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.imported.message",
+  "lang": "pt-PT",
+  "before": "Adicionadas aos registos das clientes: %lld",
+  "after": "Adicionadas às fichas dos clientes: %lld",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.request.message",
+  "lang": "pt-PT",
+  "before": "De %1$@, %2$@. Exporte ou elimine os dados no perfil da cliente e depois marque como tratado.",
+  "after": "De %1$@, %2$@. Exporte ou elimine os dados no perfil do cliente e depois marque como tratado.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.message",
+  "lang": "pt-PT",
+  "before": "Peça à cliente que a envie novamente pelo link de marcação.",
+  "after": "Peça ao cliente que a envie novamente pelo link de marcação.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unmatched.message",
+  "lang": "pt-PT",
+  "before": "Entra no registo da cliente assim que a marcação chegar a este iPhone.",
+  "after": "Entra na ficha do cliente assim que a marcação chegar a este iPhone.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.feature.records",
+  "lang": "es",
+  "before": "Fichas de clientas con historial de visitas y fotos",
+  "after": "Fichas de clientes con historial de visitas y fotos",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "es",
+  "before": "Cuando una clienta responde cómo se siente",
+  "after": "Cuando un cliente responde cómo se siente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "es",
+  "before": "Clientas listas para saber de ti",
+  "after": "Clientes listos para saber de ti",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.quietHours.urgent",
+  "lang": "es",
+  "before": "Los avisos urgentes sí llegan: una clienta que se retrasa y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
+  "after": "Los avisos urgentes sí llegan: un cliente que se retrasa y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "integrations.section.clients",
+  "lang": "es",
+  "before": "Clientas",
+  "after": "Clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "es",
+  "before": "Las notificaciones dicen “Una clienta” en lugar del nombre",
+  "after": "Las notificaciones dicen “Un cliente” en lugar del nombre",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "es",
+  "before": "Exportar o eliminar los datos de una clienta",
+  "after": "Exportar o eliminar los datos de un cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention.subtitle",
+  "lang": "es",
+  "before": "Hasta que tú o la clienta pidáis eliminarlas",
+  "after": "Hasta que tú o el cliente pidáis eliminarlas",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.clients",
+  "lang": "es",
+  "before": "Clientas",
+  "after": "Clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.photos.subtitle",
+  "lang": "es",
+  "before": "Fotos de antes y después, en carpetas por clienta. Hace el archivo mucho más grande.",
+  "after": "Fotos de antes y después, en carpetas por cliente. Hace el archivo mucho más grande.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.csv.client",
+  "lang": "es",
+  "before": "Clienta",
+  "after": "Cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "es",
+  "before": "Una clienta me ha pedido eliminar sus datos. ¿Cómo lo hago?",
+  "after": "Un cliente me ha pedido eliminar sus datos. ¿Cómo lo hago?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "es",
+  "before": "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero a la clienta y no guarda nada.",
+  "after": "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero al cliente y no guarda nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "es",
+  "before": "Esta clienta ya no está aquí",
+  "after": "Este cliente ya no está aquí",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "es",
+  "before": "Los tratamientos que registres para esta clienta aparecen aquí, con su historial de cambios.",
+  "after": "Los tratamientos que registres para este cliente aparecen aquí, con su historial de cambios.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photos.private",
+  "lang": "es",
+  "before": "Las fotos son privadas. Solo tú las ves, salvo que la clienta haya consentido compartirlas.",
+  "after": "Las fotos son privadas. Solo tú las ves, salvo que el cliente haya consentido compartirlas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "es",
+  "before": "Compartir requiere el consentimiento de fotos firmado por la clienta. Hasta entonces, las fotos son privadas.",
+  "after": "Compartir requiere el consentimiento de fotos firmado por el cliente. Hasta entonces, las fotos son privadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "es",
+  "before": "Haz una nota clara y neutral de lo que la clienta reportó o viste.",
+  "after": "Haz una nota clara y neutral de lo que el cliente reportó o viste.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.client",
+  "lang": "es",
+  "before": "Clienta",
+  "after": "Cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "es",
+  "before": "Dar seguimiento a la clienta",
+  "after": "Dar seguimiento al cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "es",
+  "before": "No pudimos abrir a esta clienta. Inténtalo de nuevo.",
+  "after": "No pudimos abrir los datos de este cliente. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "es",
+  "before": "Orienté a la clienta",
+  "after": "Orienté al cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "es",
+  "before": "Un PDF del expediente de la clienta para guardar o compartir.",
+  "after": "Un PDF de la ficha del cliente para guardar o compartir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "es",
+  "before": "La clienta",
+  "after": "El cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "es",
+  "before": "La copia de la clienta nunca incluye tus notas internas.",
+  "after": "La copia del cliente nunca incluye tus notas internas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "es",
+  "before": "Privadas por defecto. La copia de la clienta lleva solo las fotos compartidas.",
+  "after": "Privadas por defecto. La copia del cliente lleva solo las fotos compartidas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "es",
+  "before": "Nunca en la copia de la clienta",
+  "after": "Nunca en la copia del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "es",
+  "before": "Comparte solo con la clienta o con un profesional de salud que ella autorice.",
+  "after": "Comparte solo con el cliente o con un profesional de salud que el cliente autorice.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "es",
+  "before": "No pudimos abrir a esta clienta. Inténtalo de nuevo.",
+  "after": "No pudimos abrir los datos de este cliente. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "es",
+  "before": "%@ · Expediente de la clienta",
+  "after": "%@ · Ficha del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.request.message",
+  "lang": "es",
+  "before": "De %1$@, %2$@. Exporta o elimina los datos desde el perfil de la clienta y después márcalo como atendido.",
+  "after": "De %1$@, %2$@. Exporta o elimina los datos desde el perfil del cliente y después márcalo como atendido.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.message",
+  "lang": "es",
+  "before": "Pide a la clienta que la envíe de nuevo desde el enlace de reserva.",
+  "after": "Pide al cliente que la envíe de nuevo desde el enlace de reserva.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.feature.records",
+  "lang": "es-MX",
+  "before": "Fichas de clientas con historial de visitas y fotos",
+  "after": "Fichas de clientes con historial de visitas y fotos",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "es-MX",
+  "before": "Cuando una clienta responde cómo se siente",
+  "after": "Cuando un cliente responde cómo se siente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "es-MX",
+  "before": "Clientas listas para saber de ti",
+  "after": "Clientes listos para saber de ti",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.quietHours.urgent",
+  "lang": "es-MX",
+  "before": "Los avisos urgentes sí llegan: una clienta retrasada y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
+  "after": "Los avisos urgentes sí llegan: un cliente con retraso y cancelaciones del mismo día. Lo demás espera hasta la mañana.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "integrations.section.clients",
+  "lang": "es-MX",
+  "before": "Clientas",
+  "after": "Clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "es-MX",
+  "before": "Las notificaciones dicen “Una clienta” en lugar del nombre",
+  "after": "Las notificaciones dicen “Un cliente” en lugar del nombre",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "es-MX",
+  "before": "Exportar o eliminar los datos de una clienta",
+  "after": "Exportar o eliminar los datos de un cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention.subtitle",
+  "lang": "es-MX",
+  "before": "Hasta que tú o la clienta pidan eliminarlas",
+  "after": "Hasta que tú o el cliente pidan eliminarlas",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.clients",
+  "lang": "es-MX",
+  "before": "Clientas",
+  "after": "Clientes",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.photos.subtitle",
+  "lang": "es-MX",
+  "before": "Fotos de antes y después, en carpetas por clienta. Hace el archivo mucho más grande.",
+  "after": "Fotos de antes y después, en carpetas por cliente. Hace el archivo mucho más grande.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.csv.client",
+  "lang": "es-MX",
+  "before": "Clienta",
+  "after": "Cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "es-MX",
+  "before": "Una clienta me pidió eliminar sus datos. ¿Cómo lo hago?",
+  "after": "Un cliente me pidió eliminar sus datos. ¿Cómo lo hago?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "es-MX",
+  "before": "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero a la clienta y no guarda nada.",
+  "after": "Solo si este iPhone no puede hacerlo por sí mismo. Pregunta primero al cliente y no guarda nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "es-MX",
+  "before": "Esta clienta ya no está aquí",
+  "after": "Este cliente ya no está aquí",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "es-MX",
+  "before": "Los tratamientos que registres para esta clienta aparecen aquí, con su historial de cambios.",
+  "after": "Los tratamientos que registres para este cliente aparecen aquí, con su historial de cambios.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photos.private",
+  "lang": "es-MX",
+  "before": "Las fotos son privadas. Solo tú las ves, salvo que la clienta haya consentido compartirlas.",
+  "after": "Las fotos son privadas. Solo tú las ves, salvo que el cliente haya consentido compartirlas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "es-MX",
+  "before": "Compartir requiere el consentimiento de fotos firmado por la clienta. Hasta entonces, las fotos son privadas.",
+  "after": "Compartir requiere el consentimiento de fotos firmado por el cliente. Hasta entonces, las fotos son privadas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "es-MX",
+  "before": "Haz una nota clara y neutral de lo que la clienta reportó o viste.",
+  "after": "Haz una nota clara y neutral de lo que el cliente reportó o viste.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.client",
+  "lang": "es-MX",
+  "before": "Clienta",
+  "after": "Cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "es-MX",
+  "before": "Dar seguimiento a la clienta",
+  "after": "Dar seguimiento al cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "es-MX",
+  "before": "No pudimos abrir a esta clienta. Inténtalo de nuevo.",
+  "after": "No pudimos abrir los datos de este cliente. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "es-MX",
+  "before": "Orienté a la clienta",
+  "after": "Orienté al cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "es-MX",
+  "before": "Un PDF del expediente de la clienta para guardar o compartir.",
+  "after": "Un PDF de la ficha del cliente para guardar o compartir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "es-MX",
+  "before": "La clienta",
+  "after": "El cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "es-MX",
+  "before": "La copia de la clienta nunca incluye tus notas internas.",
+  "after": "La copia del cliente nunca incluye tus notas internas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "es-MX",
+  "before": "Privadas por defecto. La copia de la clienta lleva solo las fotos compartidas.",
+  "after": "Privadas por defecto. La copia del cliente lleva solo las fotos compartidas.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "es-MX",
+  "before": "Nunca en la copia de la clienta",
+  "after": "Nunca en la copia del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "es-MX",
+  "before": "Comparte solo con la clienta o con un profesional de salud que ella autorice.",
+  "after": "Comparte solo con el cliente o con un profesional de salud que el cliente autorice.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "es-MX",
+  "before": "No pudimos abrir a esta clienta. Inténtalo de nuevo.",
+  "after": "No pudimos abrir los datos de este cliente. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "es-MX",
+  "before": "%@ · Expediente de la clienta",
+  "after": "%@ · Ficha del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.request.message",
+  "lang": "es-MX",
+  "before": "De %1$@, %2$@. Exporta o elimina los datos desde el perfil de la clienta y después márcalo como atendido.",
+  "after": "De %1$@, %2$@. Exporta o elimina los datos desde el perfil del cliente y después márcalo como atendido.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.message",
+  "lang": "es-MX",
+  "before": "Pide a la clienta que la envíe de nuevo desde el enlace de reserva.",
+  "after": "Pide al cliente que la envíe de nuevo desde el enlace de reserva.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "it",
+  "before": "Quando una cliente risponde come si sente",
+  "after": "Quando un cliente risponde come si sente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "it",
+  "before": "Clienti pronte a sentirti",
+  "after": "Clienti pronti a sentirti",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.quietHours.urgent",
+  "lang": "it",
+  "before": "Gli avvisi urgenti passano comunque: una cliente in ritardo e le cancellazioni dello stesso giorno. Il resto aspetta fino al mattino.",
+  "after": "Gli avvisi urgenti passano comunque: un cliente in ritardo e le cancellazioni dello stesso giorno. Il resto aspetta fino al mattino.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "it",
+  "before": "Le notifiche dicono “Una cliente” invece del nome",
+  "after": "Le notifiche dicono “Un cliente” invece del nome",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "it",
+  "before": "Esporta o elimina i dati di una cliente",
+  "after": "Esporta o elimina i dati di un cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention.subtitle",
+  "lang": "it",
+  "before": "Finché tu o la cliente non chiedete di eliminarle",
+  "after": "Finché tu o il cliente non chiedete di eliminarle",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.whereData.question",
+  "lang": "it",
+  "before": "Dove sono conservate le schede delle mie clienti?",
+  "after": "Dove sono conservate le schede dei miei clienti?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "it",
+  "before": "Una cliente mi ha chiesto di eliminare i suoi dati. Come faccio?",
+  "after": "Un cliente mi ha chiesto di eliminare i suoi dati. Come faccio?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "it",
+  "before": "Solo se questo iPhone non riesce da solo. Chiede prima alla cliente e non conserva nulla.",
+  "after": "Solo se questo iPhone non riesce da solo. Chiede prima al cliente e non conserva nulla.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "it",
+  "before": "Questa cliente non c'è più",
+  "after": "Questo cliente non c'è più",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "it",
+  "before": "I trattamenti che registri per questa cliente compaiono qui, con la cronologia delle modifiche.",
+  "after": "I trattamenti che registri per questo cliente compaiono qui, con la cronologia delle modifiche.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photos.private",
+  "lang": "it",
+  "before": "Le foto sono private. Le vedi solo tu, a meno che la cliente non abbia acconsentito alla condivisione.",
+  "after": "Le foto sono private. Le vedi solo tu, a meno che il cliente non abbia acconsentito alla condivisione.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "it",
+  "before": "Condividere richiede il consenso foto firmato dalla cliente. Fino ad allora le foto restano private.",
+  "after": "Condividere richiede il consenso foto firmato dal cliente. Fino ad allora le foto restano private.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "it",
+  "before": "Scrivi una nota chiara e neutra di ciò che la cliente ha riferito o hai visto.",
+  "after": "Scrivi una nota chiara e neutra di ciò che il cliente ha riferito o hai visto.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "it",
+  "before": "Ricontattare la cliente",
+  "after": "Ricontattare il cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "it",
+  "before": "Non siamo riusciti ad aprire questa cliente. Riprova.",
+  "after": "Non siamo riusciti ad aprire i dati di questo cliente. Riprova.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "it",
+  "before": "Ho consigliato la cliente",
+  "after": "Ho consigliato il cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "it",
+  "before": "Un PDF della scheda della cliente da conservare o condividere.",
+  "after": "Un PDF della scheda del cliente da conservare o condividere.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "it",
+  "before": "La cliente",
+  "after": "Il cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "it",
+  "before": "La copia della cliente non include mai le tue note interne.",
+  "after": "La copia del cliente non include mai le tue note interne.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "it",
+  "before": "Private per impostazione predefinita. La copia della cliente ha solo le foto condivise.",
+  "after": "Private per impostazione predefinita. La copia del cliente ha solo le foto condivise.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "it",
+  "before": "Mai nella copia della cliente",
+  "after": "Mai nella copia del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "it",
+  "before": "Condividi solo con la cliente o con un professionista sanitario da lei autorizzato.",
+  "after": "Condividi solo con il cliente o con un professionista sanitario autorizzato dal cliente.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "it",
+  "before": "Non siamo riusciti ad aprire questa cliente. Riprova.",
+  "after": "Non siamo riusciti ad aprire i dati di questo cliente. Riprova.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "it",
+  "before": "%@ · Scheda della cliente",
+  "after": "%@ · Scheda del cliente",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "fr",
+  "before": "Clientes prêtes à avoir de vos nouvelles",
+  "after": "Clients prêts à avoir de vos nouvelles",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "integrations.section.clients",
+  "lang": "fr",
+  "before": "Clientes",
+  "after": "Clients",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.clients",
+  "lang": "fr",
+  "before": "Clientes",
+  "after": "Clients",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.csv.client",
+  "lang": "fr",
+  "before": "Cliente",
+  "after": "Client",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.client",
+  "lang": "fr",
+  "before": "Cliente",
+  "after": "Client",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "fr",
+  "before": "Cliente conseillée",
+  "after": "Client conseillé",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.section.fromClients",
+  "lang": "fr",
+  "before": "De vos clientes",
+  "after": "De vos clients",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.request.message",
+  "lang": "fr",
+  "before": "De %1$@, %2$@. Exportez ou supprimez les données depuis le profil de la cliente, puis marquez la demande comme traitée.",
+  "after": "De %1$@, %2$@. Exportez ou supprimez les données depuis le profil du client, puis marquez la demande comme traitée.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.message",
+  "lang": "fr",
+  "before": "Demandez à la cliente de la renvoyer depuis le lien de réservation.",
+  "after": "Demandez au client de la renvoyer depuis le lien de réservation.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unmatched.message",
+  "lang": "fr",
+  "before": "Elle rejoint le dossier de la cliente dès que la réservation arrive sur cet iPhone.",
+  "after": "Elle rejoint le dossier du client dès que la réservation arrive sur cet iPhone.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient.subtitle",
+  "lang": "pt-BR",
+  "before": "No perfil dela, em Editar",
+  "after": "No perfil do cliente, em Editar",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "pt-BR",
+  "before": "Abra o perfil dela, toque em Editar, depois em Exportar dados se ela quiser uma cópia, e em Excluir dados. Atendimentos, prontuário, fotos, fichas de saúde e anotações saem deste iPhone, e o servidor de agendamento também a esquece.",
+  "after": "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Excluir dados. Atendimentos, registros, fotos, fichas de saúde e anotações saem deste iPhone, e o servidor de agendamento também esquece essa pessoa.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "pt-BR",
+  "before": "Você é a dona e sempre vê tudo. Cada profissional tem a própria agenda e os próprios horários de agendamento.",
+  "after": "A conta é sua e você sempre vê tudo. Cada profissional tem a própria agenda e os próprios horários de agendamento.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.subtitle",
+  "lang": "pt-BR",
+  "before": "Adicione profissionais e decida o que elas podem ver.",
+  "after": "Adicione profissionais e decida o que cada um pode ver.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.message",
+  "lang": "pt-BR",
+  "before": "Ela pode ter sido apagada. Volte para a lista.",
+  "after": "Este cliente pode ter sido excluído. Volte para a lista.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp.detail",
+  "lang": "pt-BR",
+  "before": "Lembra você de falar com ela amanhã",
+  "after": "Lembra você de falar com o cliente amanhã",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "pt-BR",
+  "before": "Para um profissional de saúde que ela autorizar. Escolha com cuidado o que incluir.",
+  "after": "Para um profissional de saúde que o cliente autorizar. Escolha com cuidado o que incluir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "es",
+  "before": "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, expediente, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también la olvida.",
+  "after": "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esa persona.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "es",
+  "before": "Eres la dueña y siempre lo ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+  "after": "La cuenta es tuya y siempre lo ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.later.message",
+  "lang": "es",
+  "before": "En esta versión, Bello Hub es para una sola profesional, así que aquí todavía no se puede cambiar nada.",
+  "after": "En esta versión, Bello Hub es para una sola persona, así que aquí todavía no se puede cambiar nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "es",
+  "before": "Para un profesional de salud que ella autorice. Elige con cuidado qué incluir.",
+  "after": "Para un profesional de salud que el cliente autorice. Elige con cuidado qué incluir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.title",
+  "lang": "es",
+  "before": "Expediente",
+  "after": "Ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.export",
+  "lang": "es",
+  "before": "Exportar expediente",
+  "after": "Exportar ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.title",
+  "lang": "es",
+  "before": "Historial del expediente",
+  "after": "Historial de la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.loading",
+  "lang": "es",
+  "before": "Cargando el expediente",
+  "after": "Cargando la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.title",
+  "lang": "es",
+  "before": "No pudimos abrir el expediente",
+  "after": "No pudimos abrir la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.load",
+  "lang": "es",
+  "before": "No pudimos leer este expediente. Inténtalo de nuevo.",
+  "after": "No pudimos leer esta ficha. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.save",
+  "lang": "es",
+  "before": "Guardar en el expediente",
+  "after": "Guardar en la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.title",
+  "lang": "es",
+  "before": "Guardado en el expediente.",
+  "after": "Guardado en la ficha.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.message",
+  "lang": "es",
+  "before": "El expediente de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar.",
+  "after": "La ficha de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.title",
+  "lang": "es",
+  "before": "Exportar expediente",
+  "after": "Exportar ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.ready.message",
+  "lang": "es",
+  "before": "El expediente se exportó con los elementos que elegiste. Las fotos y las notas internas siguen privadas, salvo que las hayas incluido.",
+  "after": "La ficha se exportó con los elementos que elegiste. Las fotos y las notas internas siguen privadas, salvo que las hayas incluido.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.fileSuffix",
+  "lang": "es",
+  "before": "expediente",
+  "after": "ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "es-MX",
+  "before": "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, expediente, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también la olvida.",
+  "after": "Abre su perfil, toca Editar, luego Exportar datos si quiere una copia, y Eliminar datos. Sus visitas, registros, fotos, fichas de salud y notas salen de este iPhone, y el servidor de reservas también olvida a esa persona.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "es-MX",
+  "before": "Eres la dueña y siempre ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+  "after": "La cuenta es tuya y siempre ves todo. Cada profesional tiene su propio calendario y sus propios horarios de reserva.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.later.message",
+  "lang": "es-MX",
+  "before": "En esta versión, Bello Hub es para una sola profesional, así que aquí aún no se puede cambiar nada.",
+  "after": "En esta versión, Bello Hub es para una sola persona, así que aquí aún no se puede cambiar nada.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "es-MX",
+  "before": "Para un profesional de salud que ella autorice. Elige con cuidado qué incluir.",
+  "after": "Para un profesional de salud que el cliente autorice. Elige con cuidado qué incluir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.title",
+  "lang": "es-MX",
+  "before": "Expediente",
+  "after": "Ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.export",
+  "lang": "es-MX",
+  "before": "Exportar expediente",
+  "after": "Exportar ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.title",
+  "lang": "es-MX",
+  "before": "Historial del expediente",
+  "after": "Historial de la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.loading",
+  "lang": "es-MX",
+  "before": "Cargando el expediente",
+  "after": "Cargando la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.title",
+  "lang": "es-MX",
+  "before": "No pudimos abrir el expediente",
+  "after": "No pudimos abrir la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.load",
+  "lang": "es-MX",
+  "before": "No pudimos leer este expediente. Inténtalo de nuevo.",
+  "after": "No pudimos leer esta ficha. Inténtalo de nuevo.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.save",
+  "lang": "es-MX",
+  "before": "Guardar en el expediente",
+  "after": "Guardar en la ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.title",
+  "lang": "es-MX",
+  "before": "Guardado en el expediente.",
+  "after": "Guardado en la ficha.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.message",
+  "lang": "es-MX",
+  "before": "El expediente de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar.",
+  "after": "La ficha de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.title",
+  "lang": "es-MX",
+  "before": "Exportar expediente",
+  "after": "Exportar ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.ready.message",
+  "lang": "es-MX",
+  "before": "El expediente se exportó con los elementos que elegiste. Las fotos y las notas internas siguen privadas, salvo que las hayas incluido.",
+  "after": "La ficha se exportó con los elementos que elegiste. Las fotos y las notas internas siguen privadas, salvo que las hayas incluido.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.fileSuffix",
+  "lang": "es-MX",
+  "before": "expediente",
+  "after": "ficha",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unmatched.message",
+  "lang": "es-MX",
+  "before": "Se agrega al expediente en cuanto la reserva llegue a este iPhone.",
+  "after": "Se agrega a la ficha en cuanto la reserva llegue a este iPhone.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient.subtitle",
+  "lang": "pt-PT",
+  "before": "No perfil dela, em Editar",
+  "after": "No perfil do cliente, em Editar",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "pt-PT",
+  "before": "Abra o perfil dela, toque em Editar, depois em Exportar dados se ela quiser uma cópia, e em Eliminar dados. Visitas, ficha, fotografias, fichas de saúde e notas saem deste iPhone, e o servidor de marcações também a esquece.",
+  "after": "Abra o perfil do cliente, toque em Editar, depois em Exportar dados se ele quiser uma cópia, e em Eliminar dados. Visitas, registos, fotografias, fichas de saúde e notas saem deste iPhone, e o servidor de marcações também esquece essa pessoa.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "services.contra.pickerHint",
+  "lang": "pt-PT",
+  "before": "Assinale tudo o que deve avisá-la ao marcar este serviço.",
+  "after": "Assinale tudo o que deve gerar um aviso ao marcar este serviço.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "pt-PT",
+  "before": "É a dona e vê sempre tudo. Cada profissional tem a sua própria agenda e os seus próprios horários de marcação.",
+  "after": "A conta é sua e vê sempre tudo. Cada profissional tem a sua própria agenda e os seus próprios horários de marcação.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "pt-PT",
+  "before": "Para um profissional de saúde que ela autorize. Escolha com cuidado o que incluir.",
+  "after": "Para um profissional de saúde que o cliente autorize. Escolha com cuidado o que incluir.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "it",
+  "before": "Sei la titolare e vedi sempre tutto. Ogni professionista ha il proprio calendario e i propri orari di prenotazione.",
+  "after": "L'account è tuo e vedi sempre tutto. Ogni professionista ha il proprio calendario e i propri orari di prenotazione.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.later.message",
+  "lang": "it",
+  "before": "In questa versione Bello Hub è per una sola professionista, quindi qui non si può ancora cambiare nulla.",
+  "after": "In questa versione Bello Hub è per una sola persona, quindi qui non si può ancora cambiare nulla.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "it",
+  "before": "Per un professionista sanitario che lei autorizza. Scegli con cura cosa includere.",
+  "after": "Per un professionista sanitario autorizzato dal cliente. Scegli con cura cosa includere.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.subtitle",
+  "lang": "it",
+  "before": "Trasforma la tua voce in una scheda ordinata. Hai sempre tu il controllo.",
+  "after": "Trasforma la tua voce in una scheda trattamento ordinata. Hai sempre tu il controllo.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.where.footer",
+  "lang": "it",
+  "before": "Se questo iPhone non può, compili la scheda a mano o la detti.",
+  "after": "Se questo iPhone non può, compili la scheda trattamento a mano o la detti.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.does.1",
+  "lang": "it",
+  "before": "Organizza ciò che hai detto nei campi della tua scheda",
+  "after": "Organizza ciò che hai detto nei campi della tua scheda trattamento",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.never.3",
+  "lang": "it",
+  "before": "Condividere una scheda con qualcuno",
+  "after": "Condividere una scheda trattamento con qualcuno",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.ai.detail",
+  "lang": "it",
+  "before": "Lascia che l'assistente compili i campi della scheda con ciò che hai detto",
+  "after": "Lascia che l'assistente compili i campi della scheda trattamento con ciò che hai detto",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.fields.title",
+  "lang": "it",
+  "before": "Campi della scheda",
+  "after": "Campi della scheda trattamento",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.history",
+  "lang": "it",
+  "before": "Schede",
+  "after": "Schede trattamento",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.title",
+  "lang": "it",
+  "before": "Ancora nessun registro",
+  "after": "Ancora nessuna scheda trattamento",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.trail.locked",
+  "lang": "it",
+  "before": "Scheda bloccata",
+  "after": "Scheda trattamento bloccata",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.edit.title",
+  "lang": "it",
+  "before": "Modifica scheda",
+  "after": "Modifica la scheda trattamento",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.edit.intro",
+  "lang": "it",
+  "before": "Questa scheda è ancora aperta, quindi la modifica sostituisce il testo. Dopo il blocco, le modifiche vengono registrate come correzioni.",
+  "after": "Questa scheda trattamento è ancora aperta, quindi la modifica sostituisce il testo. Dopo il blocco, le modifiche vengono registrate come correzioni.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "products.delete.message",
+  "lang": "it",
+  "before": "Le schede di trattamento che lo citano mantengono le loro parole.",
+  "after": "Le schede trattamento che lo citano mantengono le loro parole.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.plan.history.subtitle",
+  "lang": "it",
+  "before": "Schede, note e consenso",
+  "after": "Schede trattamento, note e consenso",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.records.subtitle",
+  "lang": "it",
+  "before": "Ogni scheda, in un foglio di calcolo e in un PDF riepilogativo",
+  "after": "Ogni scheda trattamento, in un foglio di calcolo e in un PDF riepilogativo",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.pdf.counts",
+  "lang": "it",
+  "before": "%1$lld clienti, %2$lld appuntamenti, %3$lld schede",
+  "after": "%1$lld clienti, %2$lld appuntamenti, %3$lld schede trattamento",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "fr",
+  "before": "Vous êtes la propriétaire et voyez toujours tout. Chaque professionnel a son propre calendrier et ses propres horaires de réservation.",
+  "after": "Le compte est à vous et vous voyez toujours tout. Chaque professionnel a son propre calendrier et ses propres horaires de réservation.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.later.message",
+  "lang": "fr",
+  "before": "Dans cette version, Bello Hub est pour une seule professionnelle : rien ne peut encore être modifié ici.",
+  "after": "Dans cette version, Bello Hub est pour une seule personne : rien ne peut encore être modifié ici.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "fr",
+  "before": "Pour un professionnel de santé qu'elle autorise. Choisissez avec soin ce qu'il faut inclure.",
+  "after": "Pour un professionnel de santé autorisé par le client. Choisissez avec soin ce qu'il faut inclure.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.offer.message",
+  "lang": "fr",
+  "before": "Cela supprime définitivement votre espace de travail, vos clients, vos fiches et vos photos de cet iPhone et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie.",
+  "after": "Cela supprime définitivement votre espace de travail, vos clients, vos dossiers et vos photos de cet iPhone et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.confirm.message",
+  "lang": "fr",
+  "before": "Votre compte, vos clients et toutes les fiches disparaîtront. Rien n’est supprimé avant que vous touchiez le bouton ci-dessous.",
+  "after": "Votre compte, vos clients et tous les dossiers disparaîtront. Rien n’est supprimé avant que vous touchiez le bouton ci-dessous.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.done.server",
+  "lang": "fr",
+  "before": "Votre espace de travail, vos clients et vos fiches ont été supprimés de cet iPhone et de Bello Hub.",
+  "after": "Votre espace de travail, vos clients et vos dossiers ont été supprimés de cet iPhone et de Bello Hub.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.done.deviceOnly",
+  "lang": "fr",
+  "before": "Vos clients et vos fiches ont été supprimés de cet iPhone. La partie réservation de votre compte est fermée par notre équipe peu après.",
+  "after": "Vos clients et vos dossiers ont été supprimés de cet iPhone. La partie réservation de votre compte est fermée par notre équipe peu après.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.status.none.subtitle",
+  "lang": "fr",
+  "before": "Vos 10 premières fiches clients sont gratuites. Un abonnement supprime la limite.",
+  "after": "Vos 10 premiers dossiers clients sont gratuits. Un abonnement supprime la limite.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.where.icloud.subtitle",
+  "lang": "fr",
+  "before": "Bello Hub n’y garde aucune copie ; seule la clé de vos fiches est dans le trousseau iCloud",
+  "after": "Bello Hub n’y garde aucune copie ; seule la clé de vos dossiers est dans le trousseau iCloud",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention",
+  "lang": "fr",
+  "before": "Durée de conservation des fiches",
+  "after": "Durée de conservation des dossiers",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "recoveryKey.subtitle",
+  "lang": "fr",
+  "before": "Vous n’avez rien à faire. La clé de vos fiches est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple.",
+  "after": "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.whereData.question",
+  "lang": "fr",
+  "before": "Où sont conservées les fiches de mes clients ?",
+  "after": "Où sont conservés les dossiers de mes clients ?",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.recoveryKey.answer",
+  "lang": "fr",
+  "before": "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
+  "after": "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.freeRegistrations.question",
+  "lang": "fr",
+  "before": "Que sont les 10 fiches gratuites ?",
+  "after": "Que sont les 10 dossiers gratuits ?",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.whereData.answer",
+  "lang": "fr",
+  "before": "Sur cet iPhone, scellées pour n’être lisibles que par vous. Bello Hub n’en garde aucune copie dans iCloud : elles passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone, et la clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations.",
+  "after": "Sur cet iPhone, scellés pour n’être lisibles que par vous. Bello Hub n’en garde aucune copie dans iCloud : ils passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone, et la clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unopened.title",
+  "lang": "fr",
+  "before": "Une fiche n'a pas pu être ouverte",
+  "after": "Une fiche santé n'a pas pu être ouverte",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.signOut.subtitle",
+  "lang": "hi",
+  "before": "आप कभी भी फिर से साइन इन कर सकती हैं",
+  "after": "आप कभी भी फिर से साइन इन कर सकते हैं",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.currency.subtitle",
+  "lang": "hi",
+  "before": "क़ीमतें सिर्फ़ दिखाई जाती हैं। ऐप में कुछ भी शुल्क नहीं लिया जाता। क्लाइंट आपकी मुद्रा अपनी भाषा के अंक-लेखन में देखती हैं।",
+  "after": "क़ीमतें सिर्फ़ दिखाई जाती हैं। ऐप में कुछ भी शुल्क नहीं लिया जाता। क्लाइंट आपकी मुद्रा अपनी भाषा के अंक-लेखन में देखते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.clientTerm",
+  "lang": "hi",
+  "before": "आपकी क्लाइंट कहलाती हैं",
+  "after": "आपके क्लाइंट कहलाते हैं",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.pageLanguages.subtitle",
+  "lang": "hi",
+  "before": "क्लाइंट आपके पेज पर इनमें से एक चुनती हैं। आपकी अपनी भाषा हमेशा चालू रहती है।",
+  "after": "क्लाइंट आपके पेज पर इनमें से एक चुनते हैं। आपकी अपनी भाषा हमेशा चालू रहती है।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.permission.ask.message",
+  "lang": "hi",
+  "before": "आपका iPhone एक बार पूछता है। बाद में सेटिंग्स में बदल सकती हैं।",
+  "after": "आपका iPhone एक बार पूछता है। बाद में सेटिंग्स में बदल सकते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "integrations.subtitle",
+  "lang": "hi",
+  "before": "जो टूल आप पहले से इस्तेमाल करती हैं उन्हें जोड़ें।",
+  "after": "जो टूल आप पहले से इस्तेमाल करते हैं उन्हें जोड़ें।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.clientData.note",
+  "lang": "hi",
+  "before": "क्लाइंट कभी भी अपने डेटा की कॉपी या उसे हटाने की माँग कर सकती हैं। उनके रिकॉर्ड में कौन है, यह आप तय करती हैं।",
+  "after": "क्लाइंट कभी भी अपने डेटा की कॉपी या उसे हटाने की माँग कर सकते हैं। उनके रिकॉर्ड में कौन है, यह आप तय करते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.freeRegistrations.answer",
+  "lang": "hi",
+  "before": "आपकी पहली 10 क्लाइंट मुफ़्त हैं, चाहे वे कैसे भी जोड़ी जाएँ। हटाई गई क्लाइंट भी गिनी जाती हैं। उसके बाद प्लान सीमा हटा देता है; जो आपके पास पहले से है वह कभी लॉक नहीं होता।",
+  "after": "आपके पहले 10 क्लाइंट मुफ़्त हैं, चाहे वे कैसे भी जोड़े जाएँ। हटाए गए क्लाइंट भी गिने जाते हैं। उसके बाद प्लान सीमा हटा देता है; जो आपके पास पहले से है वह कभी लॉक नहीं होता।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.bookingLink.question",
+  "lang": "hi",
+  "before": "क्लाइंट मेरे साथ बुकिंग कैसे करती हैं?",
+  "after": "क्लाइंट मेरे साथ बुकिंग कैसे करते हैं?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.bookingLink.answer",
+  "lang": "hi",
+  "before": "अधिक, बुकिंग पेज से अपना बुकिंग लिंक या QR कोड साझा करें। क्लाइंट सेवा और समय चुनती हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।",
+  "after": "और में बुकिंग पेज से अपना बुकिंग लिंक या QR कोड साझा करें। क्लाइंट सेवा और समय चुनते हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.export.question",
+  "lang": "hi",
+  "before": "क्या मैं अपना डेटा कहीं और ले जा सकती हूँ?",
+  "after": "क्या मेरा डेटा कहीं और ले जाया जा सकता है?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "products.chip.hint.private",
+  "lang": "hi",
+  "before": "यह उत्पाद सिर्फ़ आप देखती हैं। क्लाइंट के साथ साझा करने के लिए टैप करें।",
+  "after": "यह उत्पाद सिर्फ़ आप देखते हैं। क्लाइंट के साथ साझा करने के लिए टैप करें।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "products.empty.message",
+  "lang": "hi",
+  "before": "जो आप इस्तेमाल करती हैं और सुझाती हैं, उसे जोड़ें। साझा करने तक हर उत्पाद निजी रहता है।",
+  "after": "जो आप इस्तेमाल करते हैं और सुझाते हैं, उसे जोड़ें। साझा करने तक हर उत्पाद निजी रहता है।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "products.subtitle",
+  "lang": "hi",
+  "before": "जो आप इस्तेमाल करती हैं और सुझाती हैं। चुनें कि क्लाइंट कौन से देख सकते हैं।",
+  "after": "जो आप इस्तेमाल करते हैं और सुझाते हैं। चुनें कि क्लाइंट कौन से देख सकते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "services.aftercare.prompt",
+  "lang": "hi",
+  "before": "विज़िट के बाद आप जो साझा करती हैं, वह लिखें",
+  "after": "विज़िट के बाद आप जो साझा करते हैं, वह लिखें",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "services.empty.message",
+  "lang": "hi",
+  "before": "जो सेवाएँ आप देती हैं, उन्हें अवधि, कीमत और फ़ॉलो-अप के साथ जोड़ें। आप इन्हें कभी भी बदल सकती हैं।",
+  "after": "जो सेवाएँ आप देते हैं, उन्हें अवधि, कीमत और फ़ॉलो-अप के साथ जोड़ें। आप इन्हें कभी भी बदल सकते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "services.link.products.subtitle",
+  "lang": "hi",
+  "before": "जो आप इस्तेमाल करती हैं और सुझाती हैं",
+  "after": "जो आप इस्तेमाल करते हैं और सुझाते हैं",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.footer",
+  "lang": "hi",
+  "before": "आप मालिक हैं और हमेशा सब कुछ देखती हैं। हर प्रोफ़ेशनल का अपना कैलेंडर और बुकिंग समय होता है।",
+  "after": "आप मालिक हैं और हमेशा सब कुछ देखते हैं। हर प्रोफ़ेशनल का अपना कैलेंडर और बुकिंग समय होता है।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.section.plans",
+  "lang": "hi",
+  "before": "आप क्या तय कर सकेंगी",
+  "after": "आप क्या तय कर सकेंगे",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "products.delete.message",
+  "lang": "hi",
+  "before": "जिन उपचार रिकॉर्ड में इसका ज़िक्र है, वे अपने शब्दों में वैसे ही रहते हैं।",
+  "after": "जिन ट्रीटमेंट रिकॉर्ड में इसका ज़िक्र है, वे अपने शब्दों में वैसे ही रहते हैं।",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.subtitle",
+  "lang": "ar",
+  "before": "يزيل مساحة عملك وجميع بيانات العميلات",
+  "after": "يزيل مساحة عملك وجميع بيانات العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.offer.message",
+  "lang": "ar",
+  "before": "يؤدي هذا إلى إزالة مساحة عملك وعميلاتك وسجلاتك وصورك نهائيًا من هذا iPhone ومن Bello Hub. صدّريها أولًا إذا كنتِ بحاجة إلى نسخة.",
+  "after": "يؤدي هذا إلى إزالة مساحة عملك وعملائك وسجلاتك وصورك نهائيًا من هذا iPhone ومن Bello Hub. يُرجى التصدير أولًا عند الحاجة إلى نسخة.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.confirm.message",
+  "lang": "ar",
+  "before": "سيختفي حسابك وعميلاتك وكل السجلات. لا يُحذف أي شيء قبل أن تضغطي على الزر أدناه.",
+  "after": "سيختفي حسابك وعملاؤك وكل السجلات. لا يُحذف أي شيء قبل الضغط على الزر أدناه.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.done.server",
+  "lang": "ar",
+  "before": "تمت إزالة مساحة عملك وعميلاتك وسجلاتك من هذا iPhone ومن Bello Hub.",
+  "after": "تمت إزالة مساحة عملك وعملائك وسجلاتك من هذا iPhone ومن Bello Hub.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "account.delete.done.deviceOnly",
+  "lang": "ar",
+  "before": "تمت إزالة عميلاتك وسجلاتك من هذا iPhone. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير.",
+  "after": "تمت إزالة عملائك وسجلاتك من هذا iPhone. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.subtitle",
+  "lang": "ar",
+  "before": "كيف تُقرأ التطبيق وصفحة الحجز ورسائلك إلى العميلات.",
+  "after": "كيف يظهر التطبيق وصفحة الحجز ورسائلك إلى العملاء.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.language.subtitle",
+  "lang": "ar",
+  "before": "تقرأ العميلات رسائلك وصفحتك بهذه اللغة. تُختار لغة التطبيق نفسه في الأعلى.",
+  "after": "يقرأ العملاء رسائلك وصفحتك بهذه اللغة. تُختار لغة التطبيق نفسه في الأعلى.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.currency.subtitle",
+  "lang": "ar",
+  "before": "تُعرض الأسعار فقط. لا يُحصَّل أي مبلغ في التطبيق. ترى العميلات عملتك مكتوبة بطريقة كتابة الأرقام في لغتهن.",
+  "after": "تُعرض الأسعار فقط. لا يُحصَّل أي مبلغ في التطبيق. يرى العملاء عملتك مكتوبة بطريقة كتابة الأرقام في لغتهم.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.messages",
+  "lang": "ar",
+  "before": "رسائل إلى عميلاتك",
+  "after": "رسائل إلى عملائك",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.clientTerm",
+  "lang": "ar",
+  "before": "تُسمّى عميلاتك",
+  "after": "يُسمّى عملاؤك",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "languageRegion.section.pageLanguages.subtitle",
+  "lang": "ar",
+  "before": "تختار العميلات واحدة منها في صفحتك. لغتك دائمًا مفعّلة.",
+  "after": "يختار العملاء واحدة منها في صفحتك. لغتك دائمًا مفعّلة.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.subtitle",
+  "lang": "ar",
+  "before": "هذا اشتراكك في Bello Hub. وهو منفصل عن أي مبلغ تتقاضينه من عميلاتك.",
+  "after": "هذا اشتراكك في Bello Hub. وهو منفصل عمّا يدفعه عملاؤك مقابل خدماتك.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.status.none.subtitle",
+  "lang": "ar",
+  "before": "أول 10 تسجيلات عميلات مجانية. الخطة تزيل هذا الحد.",
+  "after": "أول 10 تسجيلات عملاء مجانية. الخطة تزيل هذا الحد.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.feature.records",
+  "lang": "ar",
+  "before": "سجلات العميلات مع سجل الزيارات والصور",
+  "after": "سجلات العملاء مع سجل الزيارات والصور",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.subtitle",
+  "lang": "ar",
+  "before": "اختاري ما يصل إليكِ وما يصل إلى عميلاتك.",
+  "after": "اختيار ما يصلك وما يصل إلى عملائك.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.permission.denied.message",
+  "lang": "ar",
+  "before": "فعّليها من الإعدادات لتلقي تنبيهات الحجوزات والعميلات.",
+  "after": "يمكن تفعيلها من الإعدادات لتلقي تنبيهات الحجوزات والعملاء.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns",
+  "lang": "ar",
+  "before": "تسجيلات حضور العميلات",
+  "after": "تسجيلات حضور العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "ar",
+  "before": "عندما تجيب العميلة عن شعورها",
+  "after": "عندما يجيب العميل عن شعوره",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.followUps.subtitle",
+  "lang": "ar",
+  "before": "عميلات جاهزات لسماع أخبارك",
+  "after": "عملاء جاهزون لسماع أخبارك",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.birthdays",
+  "lang": "ar",
+  "before": "أعياد ميلاد العميلات",
+  "after": "أعياد ميلاد العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.quietHours.urgent",
+  "lang": "ar",
+  "before": "تصل التنبيهات العاجلة رغم ذلك: عميلة متأخرة وإلغاءات في اليوم نفسه. كل ما عدا ذلك ينتظر حتى الصباح.",
+  "after": "تصل التنبيهات العاجلة رغم ذلك: عميل متأخر وإلغاءات في اليوم نفسه. كل ما عدا ذلك ينتظر حتى الصباح.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.section.forClients",
+  "lang": "ar",
+  "before": "لعميلاتك",
+  "after": "لعملائك",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.reminders",
+  "lang": "ar",
+  "before": "تذكيرات تُرسل إلى العميلات",
+  "after": "تذكيرات تُرسل إلى العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "integrations.section.clients",
+  "lang": "ar",
+  "before": "العميلات",
+  "after": "العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.subtitle",
+  "lang": "ar",
+  "before": "بيانات العميلات حساسة. تُبقيها هذه الإعدادات ملكًا لك.",
+  "after": "بيانات العملاء حساسة. تُبقيها هذه الإعدادات ملكًا لك.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.where.analytics.subtitle",
+  "lang": "ar",
+  "before": "لا تقرأ أدوات التحليلات أو الإعلانات بيانات عميلاتك",
+  "after": "لا تقرأ أدوات التحليلات أو الإعلانات بيانات عملائك",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.hideNames.subtitle",
+  "lang": "ar",
+  "before": "تقول الإشعارات «عميلة» بدلًا من الاسم",
+  "after": "تقول الإشعارات «عميل» بدلًا من الاسم",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.section.clientData",
+  "lang": "ar",
+  "before": "بيانات العميلات",
+  "after": "بيانات العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient",
+  "lang": "ar",
+  "before": "تصدير بيانات عميلة واحدة أو حذفها",
+  "after": "تصدير بيانات عميل واحد أو حذفها",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.retention.subtitle",
+  "lang": "ar",
+  "before": "حتى تطلبي أنتِ أو العميلة الحذف",
+  "after": "حتى يُطلب الحذف منك أو من العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.clientData.note",
+  "lang": "ar",
+  "before": "يمكن للعميلات طلب نسخة من بياناتهن أو حذفها في أي وقت. أنتِ تقررين من يظهر في سجلهن.",
+  "after": "يمكن للعملاء طلب نسخة من بياناتهم أو حذفها في أي وقت. ويعود إليك تحديد من يظهر في كل سجل.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.clients",
+  "lang": "ar",
+  "before": "العميلات",
+  "after": "العملاء",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.photos.subtitle",
+  "lang": "ar",
+  "before": "صور قبل وبعد، في مجلدات لكل عميلة. يجعل الملف أكبر بكثير.",
+  "after": "صور قبل وبعد، في مجلدات لكل عميل. يجعل الملف أكبر بكثير.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.footer",
+  "lang": "ar",
+  "before": "تبقى بيانات عميلاتك خاصة بك وحدك.",
+  "after": "تبقى بيانات عملائك خاصة بك وحدك.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.csv.client",
+  "lang": "ar",
+  "before": "العميلة",
+  "after": "العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.pdf.counts",
+  "lang": "ar",
+  "before": "%1$lld عميلات، %2$lld مواعيد، %3$lld سجلات",
+  "after": "العملاء: %1$lld، المواعيد: %2$lld، السجلات: %3$lld",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.whereData.question",
+  "lang": "ar",
+  "before": "أين تُحفظ سجلات عميلاتي؟",
+  "after": "أين تُحفظ سجلات عملائي؟",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.freeRegistrations.answer",
+  "lang": "ar",
+  "before": "أول 10 عميلات مجانيات مهما كانت طريقة إضافتهن. تُحتسب العميلات المحذوفات أيضًا. بعد ذلك تزيل الخطة الحد؛ ولا يُقفل أي شيء لديك بالفعل.",
+  "after": "أول 10 عملاء مجانيون مهما كانت طريقة إضافتهم. يُحتسب العملاء المحذوفون أيضًا. بعد ذلك تزيل الخطة الحد؛ ولا يُقفل أي شيء لديك بالفعل.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.bookingLink.question",
+  "lang": "ar",
+  "before": "كيف تحجز العميلات معي؟",
+  "after": "كيف يحجز العملاء معي؟",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.bookingLink.answer",
+  "lang": "ar",
+  "before": "شاركي رابط الحجز أو رمز QR من «المزيد» ثم «صفحة الحجز». تختار العميلات خدمة ووقتًا؛ وتظهر الحجوزات الجديدة في تقويمك.",
+  "after": "يمكن مشاركة رابط الحجز أو رمز QR من «المزيد» ثم «صفحة الحجز». يختار العملاء خدمة ووقتًا؛ وتظهر الحجوزات الجديدة في تقويمك.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "ar",
+  "before": "طلبت مني عميلة حذف بياناتها. كيف أفعل ذلك؟",
+  "after": "طلب مني عميل حذف بياناته. كيف أفعل ذلك؟",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "aiSettings.cloud.detail",
+  "lang": "ar",
+  "before": "فقط إذا لم يستطع هذا الـ iPhone القيام بذلك بنفسه. تُسأل العميلة أولًا ولا يُحفظ شيء.",
+  "after": "فقط إذا لم يستطع هذا الـ iPhone القيام بذلك بنفسه. يُسأل العميل أولًا ولا يُحفظ شيء.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.title",
+  "lang": "ar",
+  "before": "هذه العميلة لم تعد موجودة",
+  "after": "هذا العميل لم يعد موجودًا",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.empty.message",
+  "lang": "ar",
+  "before": "العلاجات التي تسجلينها لهذه العميلة تظهر هنا مع سجل تعديلاتها.",
+  "after": "الجلسات المسجّلة لهذا العميل تظهر هنا مع سجل تعديلاتها.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photos.private",
+  "lang": "ar",
+  "before": "الصور خاصة. لا يراها غيرك إلا إذا وافقت العميلة على المشاركة.",
+  "after": "الصور خاصة. لا يراها غيرك إلا إذا وافق العميل على المشاركة.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.photo.noConsent",
+  "lang": "ar",
+  "before": "تتطلب المشاركة موافقة العميلة الموقّعة على الصور. حتى ذلك الحين تبقى الصور خاصة.",
+  "after": "تتطلب المشاركة موافقة العميل الموقّعة على الصور. حتى ذلك الحين تبقى الصور خاصة.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.intro",
+  "lang": "ar",
+  "before": "دوّني ملاحظة واضحة ومحايدة عمّا أبلغت به العميلة أو ما رأيتِه.",
+  "after": "تدوين ملاحظة واضحة ومحايدة عمّا أبلغ به العميل أو ما لوحظ.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.client",
+  "lang": "ar",
+  "before": "العميلة",
+  "after": "العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.followUp",
+  "lang": "ar",
+  "before": "متابعة العميلة",
+  "after": "متابعة العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.error.load",
+  "lang": "ar",
+  "before": "تعذّر فتح هذه العميلة. حاولي مرة أخرى.",
+  "after": "تعذّر فتح بيانات هذا العميل. يُرجى المحاولة مرة أخرى.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.action.advisedClient",
+  "lang": "ar",
+  "before": "قدّمتُ نصيحة للعميلة",
+  "after": "قدّمتُ نصيحة للعميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "ar",
+  "before": "ملف PDF لسجل العميلة للاحتفاظ به أو مشاركته.",
+  "after": "ملف PDF لسجل العميل للاحتفاظ به أو مشاركته.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.client",
+  "lang": "ar",
+  "before": "العميلة",
+  "after": "العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.clientHint",
+  "lang": "ar",
+  "before": "نسخة العميلة لا تتضمن ملاحظاتك الداخلية أبدًا.",
+  "after": "نسخة العميل لا تتضمن ملاحظاتك الداخلية أبدًا.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.photos.detail",
+  "lang": "ar",
+  "before": "خاصة افتراضيًا. نسخة العميلة تتضمن الصور المشتركة فقط.",
+  "after": "خاصة افتراضيًا. نسخة العميل تتضمن الصور المشتركة فقط.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.notes.clientCopy",
+  "lang": "ar",
+  "before": "لا تظهر أبدًا في نسخة العميلة",
+  "after": "لا تظهر أبدًا في نسخة العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "ar",
+  "before": "شاركيه فقط مع العميلة أو مع مختصّ صحي تأذن به.",
+  "after": "يُشارك فقط مع العميل أو مع مختصّ صحي يأذن به.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.error.load",
+  "lang": "ar",
+  "before": "تعذّر فتح هذه العميلة. حاولي مرة أخرى.",
+  "after": "تعذّر فتح بيانات هذا العميل. يُرجى المحاولة مرة أخرى.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "ar",
+  "before": "%@ · سجل العميلة",
+  "after": "%@ · سجل العميل",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "notificationSettings.checkIns.subtitle",
+  "lang": "en",
+  "before": "When a client answers how she feels",
+  "after": "When a client answers how they feel",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "privacy.perClient.subtitle",
+  "lang": "en",
+  "before": "From her profile, under Edit",
+  "after": "From the client's profile, under Edit",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.question",
+  "lang": "en",
+  "before": "A client asked me to delete her data. How?",
+  "after": "A client asked me to delete their data. How?",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "en",
+  "before": "Open her profile, tap Edit, then Export data if she wants a copy, and Delete data. Her visits, record, photos, health forms and notes leave this iPhone, and the booking server forgets her too.",
+  "after": "Open their profile, tap Edit, then Export data if they want a copy, and Delete data. Their visits, record, photos, health forms and notes leave this iPhone, and the booking server forgets them too.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.missing.message",
+  "lang": "en",
+  "before": "She may have been deleted. Go back to the list.",
+  "after": "This client may have been deleted. Go back to the list.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "en",
+  "before": "For a health professional she authorizes. Choose carefully what to include.",
+  "after": "For a health professional the client authorizes. Choose carefully what to include.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.footer",
+  "lang": "en",
+  "before": "Share only with the client or a health professional she authorizes.",
+  "after": "Share only with the client or a health professional they authorize.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.save",
+  "lang": "de",
+  "before": "Im Eintrag speichern",
+  "after": "In der Akte speichern",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.title",
+  "lang": "de",
+  "before": "Im Eintrag festgehalten.",
+  "after": "In der Akte festgehalten.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.message",
+  "lang": "de",
+  "before": "Der Eintrag von %@ enthält jetzt diese Notiz mit heutigem Datum und Uhrzeit. Sie lässt sich nicht bearbeiten.",
+  "after": "Die Akte von %@ enthält jetzt diese Notiz mit heutigem Datum und Uhrzeit. Sie lässt sich nicht bearbeiten.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "export.include.records.subtitle",
+  "lang": "de",
+  "before": "Jede Akte als Tabelle und als Übersichts-PDF",
+  "after": "Jeder Eintrag als Tabelle und als Übersichts-PDF",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.imported.message",
+  "lang": "de",
+  "before": "Zu den Einträgen hinzugefügt: %lld",
+  "after": "Zu den Akten deiner Kundschaft hinzugefügt: %lld",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s8-inbox-unopened.json",
+  "key": "alerts.mailbox.unmatched.message",
+  "lang": "de",
+  "before": "Er kommt in den Eintrag, sobald die Buchung auf diesem iPhone ankommt.",
+  "after": "Er kommt in die Akte, sobald die Buchung auf diesem iPhone ankommt.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s5-services.json",
+  "key": "team.plan.history.subtitle",
+  "lang": "de",
+  "before": "Dokumentation, Notizen und Einwilligung",
+  "after": "Einträge, Notizen und Einwilligung",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "plan.feature.records",
+  "lang": "id",
+  "before": "Rekam klien dengan riwayat kunjungan dan foto",
+  "after": "Berkas klien dengan riwayat kunjungan dan foto",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s10-account.json",
+  "key": "help.topic.deleteClient.answer",
+  "lang": "id",
+  "before": "Buka profilnya, ketuk Edit, lalu Ekspor data jika ia ingin salinan, dan Hapus data. Kunjungan, rekam, foto, formulir kesehatan, dan catatannya dihapus dari iPhone ini, dan server pemesanan juga melupakannya.",
+  "after": "Buka profilnya, ketuk Edit, lalu Ekspor data jika ia ingin salinan, dan Hapus data. Kunjungan, berkas, foto, formulir kesehatan, dan catatannya dihapus dari iPhone ini, dan server pemesanan juga melupakannya.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.title",
+  "lang": "id",
+  "before": "Rekam",
+  "after": "Berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "clientProfile.record.export",
+  "lang": "id",
+  "before": "Ekspor rekam",
+  "after": "Ekspor berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.title",
+  "lang": "id",
+  "before": "Riwayat rekam",
+  "after": "Riwayat berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.loading",
+  "lang": "id",
+  "before": "Memuat rekam",
+  "after": "Memuat berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.title",
+  "lang": "id",
+  "before": "Rekam tidak bisa dibuka",
+  "after": "Berkas tidak bisa dibuka",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "recordHistory.error.load",
+  "lang": "id",
+  "before": "Rekam ini tidak bisa dibaca. Coba lagi.",
+  "after": "Berkas ini tidak bisa dibaca. Coba lagi.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.save",
+  "lang": "id",
+  "before": "Simpan ke rekam",
+  "after": "Simpan ke berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.title",
+  "lang": "id",
+  "before": "Tercatat di rekam.",
+  "after": "Tercatat di berkas.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "incident.saved.message",
+  "lang": "id",
+  "before": "Rekam %@ kini memiliki entri ini dengan tanggal dan jam hari ini. Entri ini tidak bisa diedit.",
+  "after": "Berkas %@ kini memiliki entri ini dengan tanggal dan jam hari ini. Entri ini tidak bisa diedit.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.title",
+  "lang": "id",
+  "before": "Ekspor rekam",
+  "after": "Ekspor berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.intro",
+  "lang": "id",
+  "before": "PDF rekam klien untuk disimpan atau dibagikan.",
+  "after": "PDF berkas klien untuk disimpan atau dibagikan.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.ready.message",
+  "lang": "id",
+  "before": "Rekam diekspor dengan item yang kamu pilih. Foto dan catatan internal tetap pribadi kecuali kamu menyertakannya.",
+  "after": "Berkas diekspor dengan item yang kamu pilih. Foto dan catatan internal tetap pribadi kecuali kamu menyertakannya.",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.title",
+  "lang": "id",
+  "before": "%@ · Rekam klien",
+  "after": "%@ · Berkas klien",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/strings/s7-record.json",
+  "key": "exportRecord.doc.fileSuffix",
+  "lang": "id",
+  "before": "rekam",
+  "after": "berkas",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/pt-BR.json",
+  "key": "bk9.cancel.late",
+  "lang": "pt-BR",
+  "before": "Depois do prazo gratuito · {name} é avisada na hora",
+  "after": "Depois do prazo gratuito · {name} recebe o aviso na hora",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/pt-BR.json",
+  "key": "br.afterCancelAllow",
+  "lang": "pt-BR",
+  "before": "Depois disso, você ainda pode cancelar aqui e {name} é avisada na hora.",
+  "after": "Depois disso, você ainda pode cancelar aqui e {name} recebe o aviso na hora.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/pt-BR.json",
+  "key": "cl4.minor.text",
+  "lang": "pt-BR",
+  "before": "Um responsável responde por ela ou ele e vai junto ao atendimento.",
+  "after": "Um responsável responde pelo menor e o acompanha no atendimento.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/pt-PT.json",
+  "key": "bk9.cancel.late",
+  "lang": "pt-PT",
+  "before": "Depois do prazo gratuito · {name} é avisada de imediato",
+  "after": "Depois do prazo gratuito · {name} recebe o aviso de imediato",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/pt-PT.json",
+  "key": "br.afterCancelAllow",
+  "lang": "pt-PT",
+  "before": "Depois disso, ainda pode cancelar aqui e {name} é avisada de imediato.",
+  "after": "Depois disso, ainda pode cancelar aqui e {name} recebe o aviso de imediato.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/it.json",
+  "key": "bk9.cancel.late",
+  "lang": "it",
+  "before": "Dopo il periodo gratuito · {name} viene avvisata subito",
+  "after": "Dopo il periodo gratuito · {name} riceve subito un avviso",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/it.json",
+  "key": "br.afterCancelAllow",
+  "lang": "it",
+  "before": "Dopo, puoi ancora annullare da qui e {name} viene avvisata subito.",
+  "after": "Dopo, puoi ancora annullare da qui e {name} riceve subito un avviso.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/fr.json",
+  "key": "bk9.cancel.late",
+  "lang": "fr",
+  "before": "Après le délai gratuit · {name} est prévenue aussitôt",
+  "after": "Après le délai gratuit · {name} reçoit aussitôt une alerte",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/fr.json",
+  "key": "br.afterCancelAllow",
+  "lang": "fr",
+  "before": "Passé ce délai, vous pouvez encore annuler ici et {name} est prévenue aussitôt.",
+  "after": "Passé ce délai, vous pouvez encore annuler ici et {name} reçoit aussitôt une alerte.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/hi.json",
+  "key": "br.afterRescheduleRequest",
+  "lang": "hi",
+  "before": "उसके बाद आप {name} से दूसरा समय माँग सकते हैं, और {name} जवाब देती हैं।",
+  "after": "उसके बाद आप {name} से दूसरा समय माँग सकते हैं, और {name} जवाब देते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/hi.json",
+  "key": "br.confirm",
+  "lang": "hi",
+  "before": "{name} आपसे आने की पुष्टि करने के लिए कह सकती हैं।",
+  "after": "{name} आपसे आने की पुष्टि करने के लिए कह सकते हैं।",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "web/src/i18n/pt-BR.json",
+  "key": "cl4.keyId",
+  "lang": "pt-BR",
+  "before": "Chave da ficha {keyId}",
+  "after": "Chave do formulário {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/pt-PT.json",
+  "key": "cl4.keyId",
+  "lang": "pt-PT",
+  "before": "Chave da ficha {keyId}",
+  "after": "Chave do formulário {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/es-MX.json",
+  "key": "cl4.keyId",
+  "lang": "es-MX",
+  "before": "Llave de la ficha {keyId}",
+  "after": "Llave del formulario {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/es.json",
+  "key": "cl4.keyId",
+  "lang": "es",
+  "before": "Clave de la ficha {keyId}",
+  "after": "Clave del formulario {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/it.json",
+  "key": "cl4.keyId",
+  "lang": "it",
+  "before": "Chiave della scheda {keyId}",
+  "after": "Chiave del modulo {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "web/src/i18n/fr.json",
+  "key": "cl4.keyId",
+  "lang": "fr",
+  "before": "Clé de la fiche {keyId}",
+  "after": "Clé du formulaire {keyId}",
+  "rule": "LANG-02"
+ },
+ {
+  "file": "Config/Locale/overrides/en-GB.json",
+  "key": "exportRecord.audience.doctorHint",
+  "lang": "en-GB",
+  "before": "For a health professional she authorises. Choose carefully what to include.",
+  "after": "For a health professional the client authorises. Choose carefully what to include.",
+  "rule": "LANG-01"
+ },
+ {
+  "file": "Config/Locale/overrides/en-GB.json",
+  "key": "exportRecord.footer",
+  "lang": "en-GB",
+  "before": "Share only with the client or a health professional she authorises.",
+  "after": "Share only with the client or a health professional they authorise.",
+  "rule": "LANG-01"
+ }
+]

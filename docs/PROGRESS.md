@@ -114,6 +114,15 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25 (evening): owner tasks done today, to reflect in docs/14 when flow/legal merges (it edits that file).**
+Item 1 and 7 (agreements, tax, bank, EU trader): already active at account level (the account sells Cue Studio and
+Alba). Item 2: app record exists (Apple ID 6820558484, primary en-US). Item 3: API key XFAPGN7DQC "Claude code", App
+Manager (docs/store/README.md). Item 6: Sign in with Apple key A4PZ46U4AZ in Secret Manager, functions deployed to dev.
+Item 11: the owner turned the Phone provider off in bello-hub himself (console). Pro plans, 350 prices, grace period,
+categories, content rights and age rating created through the API (docs/store/README.md). Still open: production
+Firebase (owner creates the project, gives the id), Resend DPA and region, App Privacy, APNs upload after the prod app.
+Wave plan: docs/flows/plan.md (wave 2 running: mailbox, work, settings, web, legal, lang).
+
 **2026-11-25 (end of session, usage limit).** On `flow-completeness` (not on main, nothing pushed): wave 1, flow/copy,
 flow/gate (D61, deployed to dev), flow/lighter (D63, renumbered from D61), flow/human (docs/14-HUMAN-TASKS.md rewritten),
 flow maps A and B (docs/flows/), D62 (13 owner decisions). Still in worktrees, told to commit and stop: flow-mailbox,

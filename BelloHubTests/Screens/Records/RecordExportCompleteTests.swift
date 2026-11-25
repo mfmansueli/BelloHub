@@ -80,7 +80,7 @@ struct RecordExportCompleteTests {
         let all = lines.joined(separator: "\n")
         #expect(built.sections.filter { $0.heading.hasPrefix("Health form · ") }.count == 2)
         #expect(all.contains("SENT-BY-HER"))
-        #expect(all.contains("Sent by the client through her link."))
+        #expect(all.contains("Sent by the client through their link."))
         #expect(all.contains("Filled in at a visit."))
         #expect(all.contains("For someone under 18: Bia"))
         #expect(all.contains("Lash glue") && all.contains("Mild reaction") && all.contains("Inner arm"))

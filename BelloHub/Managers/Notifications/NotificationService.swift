@@ -135,6 +135,8 @@ final class NotificationService {
 
     // MARK: - Private
 
+    private static let firstDay = Date(timeIntervalSince1970: 0)
+
     private func scheduleOnce() async {
         guard permissions.status(of: .notifications) == .granted else {
             await scheduler.removeAllScheduled()
@@ -149,14 +151,20 @@ final class NotificationService {
         // She reads these, so they are in the interface language (not the business language of her messages).
         let locale = InterfaceLocale.current
         let window = DateInterval(start: moment, duration: TimeInterval(NotificationPlanner.horizonDays * 86_400))
+        let choices = prefs.load()
         do {
             let visits = try await appointments.appointments(in: window)
             let clients = try await repository.allClients()
             let owed = try await recordsToWrite(clients: clients, now: moment, calendar: calendar)
+            // "Follow-ups due" needs every visit ever made (each client's last one) and the services' intervals; read
+            // only while the switch is on.
+            let history = choices.followUpsDue
+                ? try await appointments.appointments(in: DateInterval(start: Self.firstDay, end: window.end)) : []
+            let services = choices.followUpsDue ? try await repository.services() : []
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
-                    now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: prefs.load(),
-                    recordsToWrite: owed, checkIns: checkIns.load()
+                    now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
+                    recordsToWrite: owed, checkIns: checkIns.load(), history: history, services: services
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )

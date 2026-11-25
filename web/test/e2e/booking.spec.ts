@@ -206,10 +206,31 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('approval')).toHaveCount(0);
   });
 
+  test('a service that asks for a patch test says so, and the booking goes on (D62-12)', async ({ page, slugFor }) => {
+    await open(page, `/${slugFor('maria')}/service`);
+    await page.getByTestId('option-p360').click();
+    await expect(page.getByTestId('patch-test')).toContainText(/patch test at least 48 hours before/i);
+    await page.getByTestId('option-glow').click();
+    await expect(page.getByTestId('patch-test')).toHaveCount(0);
+    await page.getByTestId('option-p360').click();
+    await page.getByRole('button', { name: /continue/i }).click();
+    await expect(page).toHaveURL(/\/time$/);
+  });
+
+  test('an address she left opens her new page and the address bar shows the new one (D62-10)', async ({ page, slugFor }) => {
+    const slug = slugFor('maria');
+    await open(page, `/moved-${slug}/find`);
+    await expect(page).toHaveURL(new RegExp(`/${slug}/find$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
   test('a new client of a professional who confirms new clients is told it is waiting for approval, and nothing more', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-approval');
     await bookUntilResult(page, slug);
     await expect(page.getByTestId('review-reason')).toBeVisible();
+    // CROSS-SYSTEM-12: the page says when the time is released if she does not answer, and that the answer is e-mailed.
+    await expect(page.getByTestId('request-expires')).toBeVisible();
+    await expect(page.getByTestId('request-sent')).toContainText(/email/i);
     const text = await mainText(page);
     expect(text).toMatch(/confirm/i);
     // D42: the page never mentions money, plans or limits to the client.
@@ -240,6 +261,15 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('paused')).toBeVisible();
     await expect(page.getByTestId('book')).toHaveCount(0);
     await expect(page.getByTestId('message-pro')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511987654321\?text=/);
+    await expect(page.getByTestId('no-number')).toHaveCount(0);
+  });
+
+  test('a paused page without her number says so calmly instead of showing nothing (D62-1)', async ({ page, slugFor }) => {
+    await open(page, `/${slugFor('maria-paused-nowa')}`);
+    await expect(page.getByTestId('paused')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
+    await expect(page.getByTestId('no-number')).toBeVisible();
   });
 });
 

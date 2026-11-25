@@ -16,10 +16,13 @@ enum LinkVisitChange: Equatable, Sendable {
     /// `markID` is the visit's id, so a replay is the same mark (the server's marks are idempotent by id).
     case noShow(bookingID: String, clientID: UUID, markID: UUID, markedAt: Date, forgiven: Bool)
     case noShowForgiven(bookingID: String, clientID: UUID, markID: UUID)
+    /// D62-8 "She confirmed": the client said yes to her, so the client's page shows it too.
+    case clientConfirmed(bookingID: String)
 
     var bookingID: String {
         switch self {
-        case .cancelled(let id), .moved(let id, _), .noShow(let id, _, _, _, _), .noShowForgiven(let id, _, _): id
+        case .cancelled(let id), .moved(let id, _), .noShow(let id, _, _, _, _), .noShowForgiven(let id, _, _),
+             .clientConfirmed(let id): id
         }
     }
 
@@ -39,6 +42,9 @@ enum LinkVisitChange: Equatable, Sendable {
         }
         if after.status.holdsTime, after.startsAt != before.startsAt {
             return .moved(bookingID: bookingID, startsAt: after.startsAt)
+        }
+        if after.status.holdsTime, after.clientConfirmedAt != nil, before.clientConfirmedAt == nil {
+            return .clientConfirmed(bookingID: bookingID)
         }
         return nil
     }

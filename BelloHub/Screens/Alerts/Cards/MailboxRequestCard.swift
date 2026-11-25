@@ -81,7 +81,9 @@ struct MailboxRequestCard: View {
         }
         return LocalizedStringResource(
             "alerts.mailbox.request.unmatched",
-            defaultValue: "From \(who), \(number). No client on this iPhone has this number: choose her to answer."
+            defaultValue: """
+                From \(who), \(number). No client on this iPhone has this number: choose the client to answer.
+                """
         ).resolved(in: locale)
     }
 

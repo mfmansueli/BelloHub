@@ -274,6 +274,8 @@ struct RemoteInboxRepository: InboxRepository {
 
     private struct CancelAnswer: Decodable { let status: String }
 
+    private struct ConfirmedAnswer: Decodable { let clientConfirmedAt: Date }
+
     private struct MoveAnswer: Decodable {
         let startsAt: Date
         let endsAt: Date
@@ -317,6 +319,10 @@ struct RemoteInboxRepository: InboxRepository {
 extension RemoteInboxRepository {
     func cancelBookingByOwner(id: String) async throws {
         let _: CancelAnswer = try await perform("cancelBookingByOwner", BookingIDRequest(bookingId: id))
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        let _: ConfirmedAnswer = try await perform("markClientConfirmed", BookingIDRequest(bookingId: bookingId))
     }
 
     func moveBookingByOwner(id: String, startsAt: Date) async throws {

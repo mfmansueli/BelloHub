@@ -13,8 +13,9 @@ import Observation
 ///   crash between the import and the acknowledge is safe), is acknowledged through the `OutboundQueue`, and raises
 ///   a generic local alert ("A client sent her health form", no name);
 /// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; it
-///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in that reports a
-///   reaction or some irritation raises a generic local alert too ("A client reports a reaction", no name), once;
+///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in also raises a generic
+///   local alert ("A client sent a check-in", no name, no answer), once, when her switch is on;
+/// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`);
 /// - anything that does not open or does not read is remembered by id and time (`UndecryptableItem`), left on the
 ///   server until its TTL, and the inbox asks her to have the client send it again.
 @MainActor
@@ -37,6 +38,7 @@ final class MailboxService {
     @ObservationIgnored private let bookings: BookingSyncService
     @ObservationIgnored private let resolver: MailboxClientResolver
     @ObservationIgnored private let notifier: any ImmediateNotifying
+    @ObservationIgnored private let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
@@ -49,6 +51,7 @@ final class MailboxService {
         queue: OutboundQueue,
         bookings: BookingSyncService,
         notifier: any ImmediateNotifying = UserNotificationPoster(),
+        prefs: (any NotificationPrefsStoring)? = nil,
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -59,6 +62,8 @@ final class MailboxService {
         self.bookings = bookings
         resolver = MailboxClientResolver(vault: vault, bookings: bookings)
         self.notifier = notifier
+        // Her switches live in the same defaults suite as everything else of the session (UI tests use their own).
+        self.prefs = prefs ?? DefaultsNotificationPrefsStore(defaults: defaults)
         self.defaults = defaults
         self.now = now
     }
@@ -213,17 +218,9 @@ final class MailboxService {
             guard imported else { return true }
             imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
             persist()
-            await notifier.post(
-                id: "bello.mailbox.\(item.id)", threadID: "bello.mailbox",
-                title: String(interface: LocalizedStringResource(
-                    "push.mailbox.form.title", defaultValue: "Health form received"
-                )),
-                body: String(interface: LocalizedStringResource(
-                    "push.mailbox.form.body", defaultValue: "A client sent a health form."
-                )),
-                // A tap opens the client's record, where the form now is (T1).
-                userInfo: NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: clientID.uuidString)
-            )
+            await notifier.post(MailboxNotification.healthForm(
+                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
+            ))
             return true
         } catch {
             errorMessage = BookingSyncService.text(for: error)
@@ -240,18 +237,16 @@ final class MailboxService {
         }
     }
 
-    /// A check-in that reports a reaction or some irritation rings once, with the event only: never her name, the
-    /// service or the time (docs/06 section 8). A tap opens its card in Alerts.
+    /// A check-in rings once while her "Client check-ins" switch is on, with the event only: never her name, the
+    /// service, the time or what she answered (docs/06 section 8). A tap opens its card in Alerts.
     private func announce(_ message: MailboxMessage) async {
-        guard case .checkin(let feeling, _, _) = message.content, !announced.contains(message.id),
-              let words = MailboxAnnouncement.checkIn(feeling: feeling) else { return }
+        guard case .checkin = message.content, !announced.contains(message.id),
+              let alert = MailboxNotification.checkIn(
+                itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current
+              ) else { return }
         announced.append(message.id)
         persist()
-        await notifier.post(
-            id: "bello.mailbox.\(message.id)", threadID: "bello.mailbox", title: String(interface: words.title),
-            body: String(interface: words.body),
-            userInfo: NotificationRoute.userInfo(local: NotificationRoute.checkInKind, id: message.id)
-        )
+        await notifier.post(alert)
     }
 
     private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason) {

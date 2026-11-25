@@ -58,19 +58,4 @@ struct AftercareMessageTests {
         #expect(AppointmentMessageComposer.aftercare(service: nil, in: .en)
             == "Keep the area clean and avoid heat and direct sun today.")
     }
-
-    @Test("After the visit her own link leads to the check-in page; other messages and the booking page stay")
-    func checkInLink() {
-        let own = ClientLinkChoice(source: .manageLink, link: "https://bellohub.app/m/abc")
-        let page = "https://bellohub.app/maria"
-        #expect(AppointmentMessageComposer.link(for: reply(.aftercare), choice: own, bookingPage: page)
-            == "https://bellohub.app/m/abc/checkin")
-        #expect(AppointmentMessageComposer.link(for: reply(.checkIn), choice: own, bookingPage: page)
-            == "https://bellohub.app/m/abc/checkin")
-        #expect(AppointmentMessageComposer.link(for: reply(.confirm), choice: own, bookingPage: page)
-            == "https://bellohub.app/m/abc")
-        let fallback = ClientLinkChoice(source: .bookingPage(.notActive), link: page)
-        #expect(AppointmentMessageComposer.link(for: reply(.aftercare), choice: fallback, bookingPage: page) == page)
-        #expect(AppointmentMessageComposer.link(for: reply(.aftercare), choice: nil, bookingPage: page) == page)
-    }
 }

@@ -23,7 +23,7 @@
    "Tus primeros 10 registros de clientes son gratis. Los clientes eliminados también cuentan para este límite.",
    "Tus primeros 10 registros de clientes son gratuitos. Los clientes eliminados también cuentan para este límite.",
    "I tuoi primi 10 clienti registrati sono gratuiti. Anche i clienti eliminati contano per questo limite.",
-   "Vos 10 premières fiches clients sont gratuites. Les clients supprimés comptent aussi dans cette limite.",
+   "Vos 10 premiers dossiers clients sont gratuits. Les clients supprimés comptent aussi dans cette limite.",
    "Deine ersten 10 Registrierungen sind kostenlos. Gelöschte Einträge zählen weiterhin zu diesem Limit.",
    "İlk 10 müşteri kaydınız ücretsizdir. Silinen müşteriler de bu sınıra dahildir.",
    "10 pendaftaran klien pertamamu gratis. Klien yang dihapus tetap dihitung dalam batas ini.",
@@ -39,7 +39,7 @@
    "%1$lld de %2$lld registros gratis usados",
    "%1$lld de %2$lld registros gratuitos usados",
    "%1$lld di %2$lld registrazioni gratuite usate",
-   "%1$lld fiches gratuites sur %2$lld utilisées",
+   "%1$lld dossiers gratuits sur %2$lld utilisés",
    "%1$lld von %2$lld kostenlosen Registrierungen genutzt",
    "%2$lld ücretsiz kayıttan %1$lld tanesi kullanıldı",
    "%1$lld dari %2$lld pendaftaran gratis terpakai",
@@ -74,8 +74,8 @@
     "other": "Restano %lld registrazioni gratuite"
    },
    {
-    "one": "Il reste %lld fiche gratuite",
-    "other": "Il reste %lld fiches gratuites"
+    "one": "Il reste %lld dossier gratuit",
+    "other": "Il reste %lld dossiers gratuits"
    },
    {
     "one": "Noch %lld kostenlose Registrierung",
@@ -105,7 +105,7 @@
    "Usaste tus 10 registros gratis",
    "Has usado tus 10 registros gratuitos",
    "Hai usato i tuoi 10 clienti gratuiti",
-   "Vous avez utilisé vos 10 fiches gratuites",
+   "Vous avez utilisé vos 10 dossiers gratuits",
    "Du hast deine 10 kostenlosen Registrierungen genutzt",
    "10 ücretsiz kaydınızı kullandınız",
    "Kamu sudah memakai 10 pendaftaran gratis",
@@ -137,7 +137,7 @@
    "Tus clientes, citas y registros actuales siguen disponibles y editables.",
    "Tus clientes, citas y registros actuales siguen disponibles y editables.",
    "I tuoi clienti, appuntamenti e schede attuali restano disponibili e modificabili.",
-   "Vos clients, rendez-vous et fiches actuels restent disponibles et modifiables.",
+   "Vos clients, rendez-vous et dossiers actuels restent disponibles et modifiables.",
    "Deine bisherige Kundschaft, deine Termine und Akten bleiben verfügbar und bearbeitbar.",
    "Mevcut müşterileriniz, randevularınız ve kayıtlarınız erişilebilir ve düzenlenebilir kalır.",
    "Klien, janji temu, dan catatan yang sudah ada tetap tersedia dan bisa diedit.",
@@ -201,7 +201,7 @@
    "Registros de clientes ilimitados",
    "Registros de clientes ilimitados",
    "Registrazione clienti illimitata",
-   "Fiches clients illimitées",
+   "Dossiers clients illimités",
    "Unbegrenzte Registrierungen",
    "Sınırsız müşteri kaydı",
    "Pendaftaran klien tanpa batas",

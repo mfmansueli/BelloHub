@@ -77,16 +77,6 @@ enum AppointmentMessageComposer {
         ).resolved(in: localization.locale)
     }
 
-    /// What `{link}` carries. After a visit (Aftercare, Check-in) the client's own link leads to her check-in page
-    /// (`/m/<token>/checkin`); every other message carries her own link as it is. Without her own link, her booking
-    /// page.
-    static func link(for reply: QuickReply, choice: ClientLinkChoice?, bookingPage: String?) -> String? {
-        guard let choice, let link = choice.link else { return bookingPage }
-        guard choice.source == .manageLink, let builtIn = reply.builtIn, [.aftercare, .checkIn].contains(builtIn)
-        else { return link }
-        return (link.hasSuffix("/") ? link : link + "/") + "checkin"
-    }
-
     private static func isolated(_ value: String, _ localization: AppLocalization) -> String {
         localization.isRightToLeft ? BidiIsolate.wrap(value) : value
     }

@@ -47,3 +47,10 @@ docs/strings/glossary.csv (the single source of product terms: one term, one tra
 ## What you hand back
 The edited files, and a short table per changed key: key, where it shows, before and after in en and pt-BR, and why.
 Flag any text that would need a product decision (a promise, a legal claim, a health statement) instead of writing it.
+
+## Languages
+**English first (owner, 2026-11-25):** you write and settle the English master first; every other localization is
+adapted from it (same meaning, native form), with the translator's rules.
+How each language says it (address form, grammatical gender, register, the term a market uses) is decided with the
+`bellohub-translator` agent (`.claude/agents/bellohub-translator.md`). You own the voice and the meaning; when a choice
+is about the language itself, follow its rules in docs/07 §4 or ask for its decision.

@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The body of 6.4: a native `List`; tap a product to change it, tap its chip to share it with clients or keep it
-/// private, swipe to delete. Under the list, one line says what each chip means.
+/// The body of 6.4: a native `List`; tap a product to change it, swipe to delete. Products stay in her records only:
+/// sharing them with clients is hidden in v1 (D62-5).
 struct ProductsContentView: View {
     @State private var viewModel: ProductsViewModel
     @State private var editor: ProductEditorMode?
@@ -73,11 +73,6 @@ struct ProductsContentView: View {
             }
             notices
             productsSection
-            Section {
-                FooterNote(text: "products.footer", icon: .info)
-                    .listRowBackground(Color.clear)
-                    .listRowInsets(EdgeInsets())
-            }
         }
         .listStyle(.insetGrouped)
         .scrollContentBackground(.hidden)
@@ -110,10 +105,7 @@ struct ProductsContentView: View {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 56).listRowBackground(Palette.surface) }
             }
             ForEach(viewModel.products) { product in
-                ProductRow(
-                    product: product, onEdit: { editor = .edit(product) },
-                    onToggleShared: { viewModel.setShared($0, for: product) }
-                )
+                ProductRow(product: product, onEdit: { editor = .edit(product) })
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) {

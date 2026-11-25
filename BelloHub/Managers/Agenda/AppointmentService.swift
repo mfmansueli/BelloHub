@@ -182,6 +182,19 @@ final class AppointmentService {
 
     /// Records that she says she sent the reminder herself (routine-a item 6). The app never sees WhatsApp, so this is
     /// her statement, kept apart from `reminderSentAt` (the chat was opened) and shown as "marked as sent by you".
+    /// D62-8 "She confirmed": the client said yes to her (on WhatsApp, in person). A visit from her link tells the
+    /// server too, so the client's page shows it confirmed. A visit already confirmed keeps its first instant.
+    @discardableResult
+    func markClientConfirmed(id: UUID, now: Date = Date()) async throws -> Appointment {
+        try await change(id) {
+            guard $0.clientConfirmedAt == nil else { return $0 }
+            var visit = $0
+            visit.clientConfirmedAt = now
+            visit.updatedAt = now
+            return visit
+        }
+    }
+
     @discardableResult
     func markReminderSentByHer(id: UUID, now: Date = Date()) async throws -> Appointment {
         try await change(id) {

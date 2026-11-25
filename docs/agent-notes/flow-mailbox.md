@@ -21,8 +21,9 @@ firebase/ and web/ untouched. Strings: Config/Locale/strings/flow-mailbox.json (
     `AgendaRoute.clientHealth` -> ClientHealthView) and Got it, per item (`markImportSeen(id:)`).
   - unmatched health form: Choose the client -> ClientPickerSheet -> `MailboxService.attach(itemID:to:)` opens the
     envelope again and imports it into that record; Dismiss now asks first (the form is gone from the server).
-- Lock-screen alert: a check-in with feeling reaction or irritated posts "Check-in answered" / "A client reports a
-  reaction (some irritation) after her visit." (`MailboxAnnouncement`), once per item (ids kept in the mailbox
+- Lock-screen alert (after the merge with flow-completeness, see "Copy review"): every check-in posts the settings
+  slice's generic "Check-in received" / "A client sent a check-in after a visit." (`MailboxNotification.checkIn`)
+  while "Client check-ins" is on, held by quiet hours, once per item (ids kept in the mailbox
   store, last 50). Payload local=checkIn,id=<item> -> `NotificationRoute.mailboxItem` -> Alerts tab scrolled to
   the card (`AlertsFocus`, `MainNavigation.alertsFocus`; waits while the mailbox is still opening it).
 - Export (CLIENTS-HEALTH-09 + owner decision D62-3): every health form with its answers (HealthAnswerSummary
@@ -52,7 +53,7 @@ firebase/ and web/ untouched. Strings: Config/Locale/strings/flow-mailbox.json (
   me. In a day or two, tell me how you feel in one tap:\n{link}". Old wording kept as
   `quickReplies.default.aftercare.text.v1` in `previousTexts`, so QuickReplyUpgrade updates replies she never edited.
 - `{link}` for Aftercare / Check-in: `<client's own link>/checkin` when `ClientLinkService` gives the manage link
-  (`AppointmentMessageComposer.link`), else the booking page as before.
+  (`ClientLinkPlan.messageLink`, once the visit has ended), else the booking page as before.
 - `AgendaSheet.message(appointmentID:suggested:)` (default nil); `MessageClientViewModel(suggested:)` picks that reply
   first and loads the service's aftercare text. Saved step card "Send aftercare" (`SavedFollowUpCards`) for a visit
   that has an appointment.
@@ -93,3 +94,19 @@ firebase/ and web/ untouched. Strings: Config/Locale/strings/flow-mailbox.json (
 - docs/06 §8 says messages never carry aftercare details; the aftercare message carries only the service's standard
   aftercare text (business text, the same for every client of that service), never the record. Needs the owner's OK
   or a docs/06 §8 wording update.
+
+## Copy review (bellohub-copywriter, 2026-11-25)
+- Merged flow-completeness. Conflicts resolved: the check-in alert now follows the settings slice (switch "Client
+  check-ins", quiet hours, `LocalAlert`) and keeps this slice's routing (tap -> its card, `.mailboxItem(id)`).
+  `MailboxAnnouncement` and its three keys (`push.mailbox.checkin.*`, "A client reports a reaction...") are gone:
+  the lock screen names the event only, never what the client answered, so a reaction rings with the same words as
+  any check-in (ASSUMPTION-1 replaced: good and okay ring too while the switch is on, as the switch's subtitle says).
+- One link rule: `AppointmentMessageComposer.link` removed; `ClientLinkPlan.messageLink` sends Aftercare and Check-in
+  to `/checkin` once the visit has ended (the aftercare text asks the client to tell how they feel).
+- Language lead's pending rows applied for s7-record.json (170) and s8-inbox-unopened.json (14); LANG_PENDING is empty.
+  The 8 rows for alerts.mailbox.imported.message / request.message had no key any more (removed by this slice);
+  their successors in flow-mailbox.json were rewritten to LANG-01/02.
+- flow-mailbox.json rewritten to LANG-01 (no she/her in en, no feminine client in pt/es/fr/ar) and LANG-02 (client
+  record = ficha / Akte / müşteri dosyası / berkas klien; health form = ficha de saúde / ficha de salud / scheda
+  sanitaria / fiche santé / Gesundheitsfragebogen). Dismissing an unmatched form now says Delete (it is deleted for
+  good). The Saved step names the source: "Send this service's aftercare and a check-in link."

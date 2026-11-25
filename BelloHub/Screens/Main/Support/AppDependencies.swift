@@ -94,7 +94,7 @@ struct AppDependencies {
             treatmentTools: TreatmentTools.make(),
             publishing: PublishingService(
                 repository: RemoteBookingRepository(client: client),
-                source: VaultPublishingSource(vault: vault, keys: keyManager), defaults: defaults
+                source: publishingSource(vault: vault, keys: keyManager, session: session), defaults: defaults
             ),
             subscription: subscription,
             recoveryKey: RecoveryKeyService(keyManager: keyManager),
@@ -139,6 +139,13 @@ struct AppDependencies {
         return RemoteAccountDeleter(client: client)
     }
 
+    /// What the page is published from; her sign-in phone stands in for her clients' WhatsApp (D62-1).
+    private static func publishingSource(
+        vault: VaultService, keys: KeyManager, session: SessionService
+    ) -> VaultPublishingSource {
+        VaultPublishingSource(vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 })
+    }
+
     /// The Firebase Messaging token source, also handed to `PushBridge` because the AppDelegate (outside the view
     /// tree) forwards the APNs token to it.
     private static func makePushProvider() -> FirebaseMessagingManager {
@@ -167,13 +174,13 @@ struct AppDependencies {
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
+        let session = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
         return AppDependencies(
-            session: SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults),
+            session: session,
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
-            vault: vault,
-            profile: profile,
+            vault: vault, profile: profile,
             registration: ClientRegistrationService(vault: vault, subscription: subscription),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
@@ -187,7 +194,7 @@ struct AppDependencies {
             treatmentTools: TreatmentTools.make(),
             publishing: PublishingService(
                 repository: uiTestBookingServer(options: options),
-                source: VaultPublishingSource(vault: vault, keys: keyManager), defaults: defaults,
+                source: publishingSource(vault: vault, keys: keyManager, session: session), defaults: defaults,
                 debounce: .milliseconds(300), retryDelays: [.seconds(2)]
             ),
             subscription: subscription,

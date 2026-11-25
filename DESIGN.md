@@ -280,7 +280,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 6.10 Credentials (+ preview sheet) | `Screens/Credentials/CredentialsView` | `CredentialsViewModel` | `credentials.*` |
 | 6.11 Team (static, D5) | `Screens/Team/TeamView` | none | `team.*` |
 | 6.5 Availability (+ hours, break, days-off sheets) | `Screens/Availability/AvailabilityView` | `AvailabilityViewModel` | `availability.*` |
-| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
+| 6.7 BookingSettings (+ pause sheet) with 6.8 ShareLink, 6.16 CancelPolicy, 6.15 NoShowPolicy, Where you work (design addition, 2026-10-11) | `Screens/BookingSettings/` (`Workplace/`, `ClientWhatsApp/`) | `BookingSettingsViewModel`, policy and share view models, `WorkplaceViewModel` (`BusinessLocationFormat`, `WorkplaceCountries` pure) | `bookingSettings.*` (`.workplaceRow`), `shareLink.*`, `cancelPolicy.*`, `noShowPolicy.*`, `workplace.*` (`.streetField`, `.postalCodeField`, `.cityField`, `.countryPicker`, `.directionsField`, `.tooLong`, `.visibility.<confirmedClients|bookingPage>`, `.preview.address`, `.preview.empty`, `.map.apple`, `.map.google`, `.saveButton`, `.removeButton`, `.removeConfirmButton`, `.saveError`) |
 | 6.9 QuickReplies (+ editor sheet) | `Screens/QuickReplies/QuickRepliesView` | `QuickRepliesViewModel` | `quickReplies.*` |
 | 6.12 Tags (+ tag sheet) | `Screens/Tags/TagsView` | `TagsViewModel` | `tags.*`, `tagEditor.*` |
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
@@ -301,7 +301,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
-| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, team, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, aiSettings, help, account), `more.lockNowButton` (sign out moved to Account in S10) |
+| 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, aiSettings, help, account), `more.lockNowButton` (sign out moved to Account in S10) |
 | Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` | none | `storage.unavailable` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
@@ -337,7 +337,7 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
     │                MessageClient, NoShowMark, RunningLate, ClientMessage)
     ├── Alerts    → AlertsView → BookingRequest (sheet: Paywall; → NoShowHistory) · RescheduleRequest · Waitlist;
     │                Records to complete → visit form (fullScreenCover)
-    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials, Team; S5),
+    └── More      → MoreTab → MoreView: Business (Services → Add-ons, Products, Booking page → Share link · Where you work · Cancel policy · No-show policy, Availability, Credentials; S5; Team hidden until teams exist, D62-13),
                      Clients (Record fields → Services sheet, Forms, Tags, Personalization), Messages (Quick replies; S5),
                      Preferences (Plan, Notifications, Integrations, Privacy → Export all · Backup key (optional) · Legal notice,
                      AI assistant, Help; S10), Account (profile card or row → Account → Language and region,
@@ -364,7 +364,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 ### Changes from the prototype (S5)
 
 - **Services**: contraindications use the health-form catalog's tokens (grouped native picker); "Pre-appointment questions" waits for the booking intake (S8); duration is a menu; a switched-off service stays in her list with a badge; add-ons are pushed from Services.
-- **Products and credentials**: products are private by default with a Shared/Private chip; the professional registration number is a credential of kind `registration`; no certificate photo until S7.
+- **Products and credentials**: products stay in her records only (the Shared/Private chip and the form's share switch are hidden in v1, D62-5, until a client view shows products); the professional registration number is a credential of kind `registration`; no certificate photo until S7.
 - **Team** is static: it lists what she will be able to decide once teams exist.
 - **Availability**: a starting week (Monday to Friday, 09:00 to 18:00) shown with a notice until she saves; a day can have several stretches (hours sheet); days off from here do not touch booked visits (the cancel-or-invite choice is 6.6, S6).
 - **Booking page**: the link says "Ready once you go online"; the pause sheet has an optional return date; the address (slug) is a local preference until the server claims it (S8); no preview, WhatsApp auto-reply or profile section yet.
@@ -403,7 +403,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   fully real. No AI sensitivity card, no photo slider or timeline, no reminder parts in 5.9.
 - **Record (4.7, 4.9, 4.10)**: history with a lock notice and a correction sheet; the export is a PDF shared through the
   system sheet. It holds everything about her (D62-3): with "Health history" on, every health form (who filled it in,
-  every answer) and the patch-test log; always her preferences and recurring requests ("What she likes").
+  every answer) and the patch-test log; always her preferences and recurring requests ("Preferences").
 - **Booking page (6.7, 6.8), S8 publish**: hero status line per publish state; `Go online` (`.belloOnHero`) on the hero
   before online, `.belloPrimary` on Share link; `Stop` (`.belloSecondary`) under the share row with a destructive
   confirmation; failure notice (`ErrorNotice`, "Try again" only for offline, busy, locked or rejected). More's Booking
@@ -556,12 +556,12 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   for a check-in matched to its visit; "Not linked to a client yet." otherwise) and leads to the next step. Check-in:
   for a reaction or irritation `.belloSecondary` "Log a reaction" (Incident sheet for the visit) and "Book a check
   visit" (reaction check), then a pair (`MailboxButtonPair`, side by side or stacked) "Message <first name>" and "Open
-  record"; without a client, "Choose the client" (`ClientPickerSheet`). Data request: "Export her data" (4.10), for a
+  record"; without a client, "Choose the client" (`ClientPickerSheet`). Data request: "Export their data" (4.10), for a
   deletion the edit screen's "Delete data" row on the card, and "Open record". Each health form is its own card
-  ("Health form from Helena", "See her answers" opens her Health section, "Got it"); an unmatched form offers "Choose
-  the client", and "Dismiss" asks first. Ids `alerts.mailbox.<itemId>.logReaction|bookCheck|message|openRecord|
-  chooseClient|export|deleteData|dismissConfirm`. A reaction check-in rings once ("Check-in answered", no name) and its
-  tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
+  ("Health form from Helena", "See the answers" opens her Health section, "Got it"); an unmatched form offers "Choose
+  the client", and "Dismiss" asks first ("Delete this health form?"). Ids `alerts.mailbox.<itemId>.logReaction|bookCheck|message|openRecord|
+  chooseClient|export|deleteData|dismissConfirm`. Every check-in rings once while "Client check-ins" is on ("Check-in received", no name, no answer;
+  quiet hours hold it) and its tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
   notice and a primary `ShareLink` "Send the link" with a ready message. Identifiers `bookingRequest.suggestButton`,
@@ -635,6 +635,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `serviceEditor.processingStartMenu`; "Right away" for 0). The menus offer only processing that fits the visit, and
   shortening the visit moves processing earlier, then shortens it, then turns it off (`ServiceRules.fittingProcessing`),
   so the form can never hold a shape the server rejects. Footnote: clients never see this time in the length or price.
+- **Business settings flow pass (flow-settings, 2026-11-25)**: every readiness row of the booking page opens the screen
+  that fixes it ("Offered services" → Services, new "Your hours" → Availability, with "Suggested hours…" while the
+  starter week is untouched; `bookingSettings.requirements.{servicesRow,hoursRow}`); with no active service the link
+  card's main button is "Add a service" (`bookingSettings.addServiceButton`) instead of a Go online that would fail;
+  once live, "View my page" (`bookingSettings.viewPageButton`, `shareLink.viewPageButton`) opens her page in the
+  system's in-app browser (`SafariView`, full-screen cover). A "How clients reach you" section holds "WhatsApp for
+  clients" (`bookingSettings.whatsAppRow` → `ClientWhatsAppView`: `clientWhatsApp.{numberField,saveButton,hideButton,
+  hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
+  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations are replaced by
+  one line (`notificationSettings.fromPageNote`) until the server reads them; Client check-ins and Follow-ups due
+  raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
@@ -881,8 +892,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
   (never automatic); after it, "The booking is marked completed." Then `SavedFollowUpCards`: after a reaction she
   noted, a card "You noted a reaction at this visit." with "Log a reaction", "Book a check visit" (secondary) and
-  "Remind me tomorrow" (tertiary, only with notifications allowed; then "We will remind you tomorrow morning."); for a
-  visit with a booking, "Send aftercare" (secondary) opens 3.6 on the Aftercare reply, with the service's aftercare
+  "Remind me tomorrow" (tertiary, only with notifications allowed; then "Reminder set for tomorrow morning."); for a
+  visit with a booking, "Send this service's aftercare and a check-in link." with "Send aftercare" (secondary) opens 3.6 on the Aftercare reply, with the service's aftercare
   text (`{aftercare}`) and the check-in link. Ids `treatmentFlow.saved.sendAftercare|logReaction|bookCheck|
   remindTomorrow|reminded`. An
   optional evening notification says only a count.

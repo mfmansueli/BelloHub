@@ -9,11 +9,12 @@ import { api } from '../../api/client';
 import type { FoundBooking, PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, slugRoute } from '../../app/router';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { ErrorNotice } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { isEmail } from '../../lib/email';
 import { ltr } from '../../lib/bidi';
@@ -151,11 +152,7 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
       </ul>
       {bookings.length > 0 ? <p class="well well-icon"><Icon name="link" /><span>{t('bk11.keepLink')}</span></p> : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
-      {message === null ? null : (
-        <ExternalLink href={message} variant="secondary" testId="message-pro">
-          {t('bk1.messageWa', { name: profile.firstName })}
-        </ExternalLink>
-      )}
+      <MessageButton url={message} name={profile.firstName} variant="secondary" />
       <LinkBack profile={profile} />
     </>
   );
