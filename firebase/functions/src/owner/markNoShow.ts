@@ -15,7 +15,8 @@ import { runTransaction } from '../lib/tx.js';
 /**
  * Her own no-show markings, pushed by the app (docs/11 section 2): the server counts them per professional and per
  * phone, within the policy's counting months, to apply "approve new bookings" or "pause online" (D13). Marks are
- * idempotent by id, "forgive" removes one, "reset" starts the count from zero. No names, no content.
+ * idempotent by id, "forgive" removes one, "unmark" removes one she undid and puts its booking back to confirmed (WORK-06),
+ * "reset" starts the count from zero. No names, no content.
  */
 export const markNoShow = defineUseCase({
   name: 'markNoShow',
@@ -44,6 +45,13 @@ export const markNoShow = defineUseCase({
         }
       } else if (input.action === 'forgive') {
         patch = { marks: withoutMark(contact?.marks, input.markId ?? '') };
+      } else if (input.action === 'unmark') {
+        // WORK-06: she undid the mark right after making it. The count forgets it and the booking is confirmed again,
+        // so the client's page no longer says "missed".
+        patch = { marks: withoutMark(contact?.marks, input.markId ?? '') };
+        if (booking?.data.status === 'noShow') {
+          tx.update(booking.ref, { status: 'confirmed', updatedAt: ts(now) });
+        }
       } else {
         patch = { noShowResetAt: ts(now) };
       }

@@ -36,9 +36,7 @@ struct ManualBookingRegistration: Equatable, Sendable, Encodable {
         appointmentId = appointment.id.uuidString.lowercased()
         serviceName = appointment.serviceName
         let guestTotal = appointment.numberOfGuests
-        let remaining = appointment.totalMinutes - appointment.addOns.reduce(0) { $0 + $1.minutes }
-        let inferredMinutes = remaining % (guestTotal + 1) == 0 ? remaining / (guestTotal + 1) : 0
-        let minutes = appointment.serviceMinutes ?? inferredMinutes
+        let minutes = BookingServiceChange.serviceMinutes(of: appointment) ?? 0
         serviceMinutes = minutes >= 5 ? minutes : nil
         serviceId = serviceMinutes == nil ? nil : appointment.serviceID?.uuidString.lowercased()
         addOns = serviceMinutes == nil ? nil : appointment.addOns.map {

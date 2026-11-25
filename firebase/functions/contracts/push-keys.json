@@ -6,6 +6,7 @@
     "push.booking.moved",
     "push.booking.new",
     "push.booking.request",
+    "push.mailbox.new",
     "push.reschedule.request",
     "push.waitlist.new"
   ]

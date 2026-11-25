@@ -892,6 +892,7 @@ export class MockApi {
       template: TEMPLATE,
       inboxKey: this.inboxKey,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
+      checkIn: { available: booking.status === 'confirmed' && now >= booking.endsAt },
     };
   }
 

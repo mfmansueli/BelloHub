@@ -19,6 +19,13 @@ struct OfflineInboxRepository: InboxRepository {
         throw BookingRepositoryError.notPublishedYet
     }
     func forgiveNoShow(phone: String, markId: UUID) async throws { throw BookingRepositoryError.notPublishedYet }
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
+    func restoreBookingByOwner(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         throw BookingRepositoryError.notPublishedYet
     }
@@ -43,6 +50,9 @@ struct OfflineInboxRepository: InboxRepository {
         throw BookingRepositoryError.notPublishedYet
     }
     func setHoldNewClients(_ hold: Bool) async throws { throw BookingRepositoryError.notPublishedYet }
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func mailboxItems(uid: String) async throws -> [MailboxItem] { [] }
     func mailboxItem(id: String) async throws -> MailboxItem { throw BookingRepositoryError.notPublishedYet }
     func acknowledgeMailboxItem(id: String) async throws { throw BookingRepositoryError.notPublishedYet }

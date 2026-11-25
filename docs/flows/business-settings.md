@@ -39,7 +39,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Tags (178) | 6.12 Tags | yes | ✅ | |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | ✅ | Subtitle shows the plan state, not "x of 10 used" 💡 |
-| Notifications (81) | 7.4 | partly | 🟡 | Four switches do nothing (see 7.4) |
+| Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
 | AI assistant (84) | 7.5 | partly | ❓ | Switches nothing reads (see 7.5) |
 | Integrations (92) | 7.6 | yes | ✅ | Also the only path to Import contacts from More |
 | Privacy (95), Lock now (198) | out of scope | | | |
@@ -437,9 +437,9 @@ Purpose: choose which alerts reach her and when, and the client reminder list.
 Next step shown: Allow (when not asked yet, NotificationSettings/NotificationSettingsContentView.swift:55); Open Settings when denied (67) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | nothing | no | 🔧 b07b872 | `newBookings`, `cancellations`, `clientCheckIns`, `followUpsDue` are read nowhere outside the model (Models/Policy/NotificationPrefs.swift); server pushes ignore them (ENTRY-ACCOUNT-05) |
+| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | server pushes (bookings, cancellations: `setNotificationPrefs`); local alerts (check-ins, follow-ups) | yes | 🔧 b07b872 + 782fa3b | `newBookings`, `cancellations`, `clientCheckIns`, `followUpsDue` are read nowhere outside the model (Models/Policy/NotificationPrefs.swift); server pushes ignore them (ENTRY-ACCOUNT-05) |
 | Birthdays (87), Daily summary (89), Records to complete (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
-| Quiet hours + from / until (100-115) | local notifications only | partly | 🔧 b07b872 | Server pushes do not know them (only "running late" is marked urgent, firebase/functions/src/push/fcmMessage.ts:36); the text says everything else waits (ENTRY-ACCOUNT-13) |
+| Quiet hours + from / until (100-115) | local notifications; server pushes arrive passive (no sound) | yes | 🔧 b07b872 + 782fa3b | Server pushes do not know them (only "running late" is marked urgent, firebase/functions/src/push/fcmMessage.ts:36); the text says everything else waits (ENTRY-ACCOUNT-13) |
 | Reminders sent to clients + time (123-127) | "Reminders ready" list | yes | 🟡 | The app never sends by itself (Models/Agenda/RemindersReady.swift:8-10): she opens each chat |
 | Open Privacy and security (136) | 7.7 | out of scope | | |
 States: permission ask / denied / granted ✅ · error (27) ✅.
@@ -496,8 +496,8 @@ The photo reminder switch and the aftercare template of the service editor are t
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| SET-01 | Booking page | Her client-facing WhatsApp number is never published and has no field (Account shows the sign-in phone as "WhatsApp number", read-only). Every "message me" path on the web is a dead end: late cancel and move "Ask them to message me", paused page, no-show "Pause online booking" (BS-03, T11). Needs: where the number lives and whether "message me" options require it | P1 | 🔧 1a7e010 (D62-1) | docs/flows/business-settings.md |
-| SET-02 | Notifications | New bookings, Cancellations, Client check-ins and Follow-ups due switches change nothing; quiet hours apply only to local notifications while the text promises server behaviour (ENTRY-ACCOUNT-05, 13). Filter pushes on the server by the prefs or remove the switches | P2 | 🔧 b07b872 (check-ins and follow-ups wired, booking switches hidden behind an honest line, quiet-hours copy; server filter in docs/agent-notes/flow-settings.md) | docs/flows/business-settings.md |
+| SET-01 | Booking page | Her client-facing WhatsApp number is never published and has no field (Account shows the sign-in phone as "WhatsApp number", read-only). Every "message me" path on the web is a dead end: late cancel and move "Ask them to message me", paused page, no-show "Pause online booking" (BS-03, T11). Needs: where the number lives and whether "message me" options require it | P1 | 🔧 1a7e010 (D62-1); end to end checked in fd03100 (server test and Playwright spec of the wa.me buttons) | docs/flows/business-settings.md |
+| SET-02 | Notifications | New bookings, Cancellations, Client check-ins and Follow-ups due switches change nothing; quiet hours apply only to local notifications while the text promises server behaviour (ENTRY-ACCOUNT-05, 13). Filter pushes on the server by the prefs or remove the switches | P2 | 🔧 b07b872 (check-ins and follow-ups wired, quiet-hours copy) + 782fa3b (server: `setNotificationPrefs`, `notifyOwner` skips what she switched off and sends passive alerts in quiet hours, today's visits and lateness always ring; New bookings / Cancellations switches back) | docs/flows/business-settings.md |
 | SET-03 | Booking page | Readiness "Offered services" row is not tappable although it is the item that blocks going online; no hours item while the starter week goes online unconfirmed (BS-09, BS-18) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-04 | Booking page | No "View my page": she cannot open what clients see (BS-12) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-05 | Booking page | Changing the address while live gives no warning: shared links and QR break and the old address is freed (BS-07); Q5 whether the old address should redirect for a while | P2 | 🔧 381be29 (redirect for 365 days; the app warning is flow-settings') | docs/flows/business-settings.md |

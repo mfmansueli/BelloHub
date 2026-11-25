@@ -345,6 +345,8 @@ export interface WireFormContext {
   readonly template: Readonly<Record<string, unknown>>;
   readonly inboxKey: InboxKey;
   readonly intakeCompletedWithinMonths: boolean;
+  /** Whether the check-in page is open (the visit took place and its links have not lapsed); absent from older servers. */
+  readonly checkIn?: { readonly available: boolean };
 }
 
 /** 5.16 `getPortal`. Only what the professional published. */

@@ -8,7 +8,8 @@ import type { DocumentReference, Query } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
 import { recordAudit } from './audit.js';
-import type { AccountDoc, BookingDoc, InboxItemDoc } from './docs.js';
+import { sendBookingEmail } from './bookingEmails.js';
+import type { AccountDoc, BookingDoc, InboxItemDoc, PublicProfileDoc } from './docs.js';
 import { C } from './docs.js';
 import { dataOf, refs, ts } from './store.js';
 
@@ -119,6 +120,49 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
  * Removes everything under one professional's uid, the account last, and her Auth user. The account document carries
  * `deletion.requestedAt` from the first step, so an interrupted run is found and finished by the cleanup job.
  */
+/** ENTRY-04: a visit the account deletion cancels for a client: confirmed and not started yet. */
+export function cancelledByDeletion(booking: Pick<BookingDoc, 'status' | 'startsAt'>, now: number): boolean {
+  return booking.status === 'confirmed' && booking.startsAt.toMillis() > now;
+}
+
+/** Her bookings whose client would turn up to a closed door if the account went now (`cancelledByDeletion`). */
+export async function upcomingConfirmedBookings(deps: Deps, uid: string): Promise<{ id: string; data: BookingDoc }[]> {
+  const now = deps.now();
+  const found = await refs(deps.db).bookings().where('ownerUid', '==', uid).where('status', '==', 'confirmed').get();
+  return found.docs
+    .map((doc) => ({ id: doc.id, data: doc.data() as BookingDoc }))
+    .filter((booking) => cancelledByDeletion(booking.data, now));
+}
+
+/**
+ * ENTRY-04: before the cascade, every confirmed visit still to come is cancelled and its client told by e-mail
+ * (`bookingCancelledClosed`: no link, her page and the links go with the account). Marked `cancelledByPro` first, so
+ * a deletion that runs again never e-mails twice. Best effort per e-mail; returns how many visits were cancelled.
+ */
+export async function cancelUpcomingForDeletion(deps: Deps, uid: string): Promise<number> {
+  const upcoming = await upcomingConfirmedBookings(deps, uid);
+  if (upcoming.length === 0) return 0;
+  const r = refs(deps.db);
+  const now = ts(deps.now());
+  const names = new Map<string, string>();
+  for (const booking of upcoming) {
+    await r.booking(booking.id).update({
+      status: 'cancelledByPro', cancelledBy: 'professional', cancelledAt: now, isLateCancellation: false, updatedAt: now
+    });
+    if (!names.has(booking.data.slug)) {
+      names.set(booking.data.slug, dataOf<PublicProfileDoc>(await r.profile(booking.data.slug).get())?.displayName ?? '');
+    }
+    await sendBookingEmail(deps, {
+      template: 'bookingCancelledClosed',
+      booking: booking.data,
+      professionalName: names.get(booking.data.slug) ?? '',
+      linkToPage: true
+    });
+  }
+  deps.log.info('account.deletionCancelled', { ownerUid: uid, count: upcoming.length });
+  return upcoming.length;
+}
+
 export async function cascadeDeleteAccount(deps: Deps, uid: string): Promise<void> {
   const r = refs(deps.db);
   const db = deps.db;

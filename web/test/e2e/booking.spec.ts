@@ -231,11 +231,15 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     // CROSS-SYSTEM-12: the page says when the time is released if she does not answer, and that the answer is e-mailed.
     await expect(page.getByTestId('request-expires')).toBeVisible();
     await expect(page.getByTestId('request-sent')).toContainText(/email/i);
+    // WEB-08: the request's personal link is on the page, and it opens the request.
+    await expect(page.getByTestId('personal-link')).toContainText('/m/');
     const text = await mainText(page);
     expect(text).toMatch(/confirm/i);
     // D42: the page never mentions money, plans or limits to the client.
     expect(text).not.toMatch(/subscription|upgrade|premium|paywall|\bplan\b|registration|10 clients|limit reached/i);
     expect((await mock.bookings(slug))[0]?.status).toBe('pendingApproval');
+    await page.getByTestId('view-request').click();
+    await expect(page).toHaveURL(/\/m\/[A-Za-z0-9_-]+$/);
   });
 
   test('a client past the no-show limit with "approve new bookings" waits for approval, and the page cannot tell why', async ({ page, slugFor }) => {

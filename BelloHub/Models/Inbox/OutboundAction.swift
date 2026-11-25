@@ -23,6 +23,9 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         /// as this iPhone decides it). The same value twice is harmless; actions on the account go out in order, so
         /// the last one she decided is the one the server keeps.
         case setHoldNewClients(hold: Bool)
+        /// SET-02: her notification choices for the server's pushes. The last one she made is the one kept; a replay is
+        /// harmless.
+        case setNotificationPrefs(ServerNotificationPrefs)
         case registerDevice(fcmToken: String, locale: String?)
         case unregisterDevice(fcmToken: String)
         /// She deleted a client on the phone: the server forgets her too (D30). At most 200 booking ids per action.
@@ -42,14 +45,23 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case forgiveNoShow(bookingId: String, phone: String, markId: UUID)
         /// D62-8: she marked that the client confirmed ("She confirmed") on a link visit (`markClientConfirmed`).
         case markClientConfirmed(bookingId: String)
+        /// WORK-06: she undid that no-show (`markNoShow` `unmark`): the mark goes and the booking is confirmed again.
+        case unmarkNoShow(bookingId: String, phone: String, markId: UUID)
+        /// WORK-06: she undid her cancel of a link visit (`restoreBookingByOwner`).
+        case restoreBookingByOwner(bookingId: String)
+        /// WORK-07: she changed the service of a link visit (`updateBookingByOwner`). Her catalog only.
+        case updateBookingByOwner(BookingServiceChange)
 
         /// The link booking whose state this action changes on the server. Until the server took it, a sync must not
         /// put the server's older state back over her change (`BookingImporter`).
         var changedBookingID: String? {
             switch self {
             case .cancelBookingByOwner(let id), .moveBookingByOwner(let id, _), .markNoShow(let id, _, _, _),
-                 .forgiveNoShow(let id, _, _), .markClientConfirmed(let id):
+                 .forgiveNoShow(let id, _, _), .markClientConfirmed(let id), .unmarkNoShow(let id, _, _),
+                 .restoreBookingByOwner(let id):
                 id
+            case .updateBookingByOwner(let change):
+                change.bookingId
             default:
                 nil
             }
@@ -73,14 +85,17 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         switch kind {
         case .respondBookingRequest(let bookingId, _), .cancelBookingByOwner(let bookingId),
              .moveBookingByOwner(let bookingId, _), .markNoShow(let bookingId, _, _, _),
-             .forgiveNoShow(let bookingId, _, _), .markClientConfirmed(let bookingId):
+             .forgiveNoShow(let bookingId, _, _), .markClientConfirmed(let bookingId),
+             .unmarkNoShow(let bookingId, _, _), .restoreBookingByOwner(let bookingId):
             "booking:\(bookingId)"
+        case .updateBookingByOwner(let change): "booking:\(change.bookingId)"
         case .respondRescheduleRequest(let requestId, _): "reschedule:\(requestId)"
         case .acknowledgeMailboxItem(let itemId): "mailbox:\(itemId)"
         case .removeWaitlistEntry(let waitlistId): "waitlist:\(waitlistId)"
         case .resetNoShowCount(let phone), .setOnlineBookingStopped(let phone, _): "contact:\(phone)"
         case .registerDevice, .unregisterDevice: "device"
         case .setHoldNewClients: "account:holdNewClients"
+        case .setNotificationPrefs: "account:notificationPrefs"
         case .deleteClientServerData(let phone, let bookingIds): "contact:\(phone ?? bookingIds.first ?? "")"
         case .reserveRegistrations: "registrations"
         case .registerManualBooking(let id, _, _): "booking:\(id.uuidString.lowercased())"
