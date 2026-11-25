@@ -1,0 +1,3343 @@
+diff --git a/BelloHub/Managers/Agenda/AgendaDigestService.swift b/BelloHub/Managers/Agenda/AgendaDigestService.swift
+index 71fa1e0a..c1fd2a54 100644
+--- a/BelloHub/Managers/Agenda/AgendaDigestService.swift
++++ b/BelloHub/Managers/Agenda/AgendaDigestService.swift
+@@ -23,6 +23,9 @@ final class AgendaDigestService {
+     /// Every record reduced to its links and state (`RecordMark`), for "To follow up": completed visits with nothing
+     /// written and drafts to finish. No clinical text is held here.
+     private(set) var recordMarks: [RecordMark] = []
++    /// Every client's treatment plans (D62-9), for the rebook reminders. Their sealed name and notes are read too, so
++    /// the queue can say which plan is due; nothing leaves the iPhone.
++    private(set) var sessionPlans: [SessionPlan] = []
+     /// True until the visits have arrived once.
+     private(set) var isLoading = true
+     private(set) var errorMessage: String?
+@@ -103,6 +106,7 @@ final class AgendaDigestService {
+         services = []
+         blocks = []
+         recordMarks = []
++        sessionPlans = []
+         isLoading = true
+         errorMessage = nil
+     }
+@@ -116,9 +120,12 @@ final class AgendaDigestService {
+ 
+     // MARK: - Private
+ 
++    /// The records' marks and the plans: both change when a visit is written or a plan saved, and both arrive with the
++    /// clients stream.
+     private func loadRecordMarks() async {
+         guard let repository = vault.repository else { return }
+         if let marks = try? await repository.recordMarks() { recordMarks = marks }
++        if let plans = try? await repository.allSessionPlans() { sessionPlans = plans }
+     }
+ 
+     private func loadServices() async {
+diff --git a/BelloHub/Managers/Agenda/AppointmentService.swift b/BelloHub/Managers/Agenda/AppointmentService.swift
+index 55b2e22d..8badff68 100644
+--- a/BelloHub/Managers/Agenda/AppointmentService.swift
++++ b/BelloHub/Managers/Agenda/AppointmentService.swift
+@@ -204,6 +204,17 @@ final class AppointmentService {
+         }
+     }
+ 
++    /// Puts a visit in one of the client's treatment plans, or takes it out (D62-9). Kept on the iPhone: the booking
++    /// page never hears of plans, so a link visit's booking is not touched.
++    @discardableResult
++    func setSessionPlan(id: UUID, planID: UUID?) async throws -> Appointment {
++        try await change(id) {
++            var visit = $0
++            visit.sessionPlanID = planID
++            return visit
++        }
++    }
++
+     /// Records that she says she sent the reminder herself (routine-a item 6). The app never sees WhatsApp, so this is
+     /// her statement, kept apart from `reminderSentAt` (the chat was opened) and shown as "marked as sent by you".
+     /// D62-8 "She confirmed": the client said yes to her (on WhatsApp, in person). A visit from her link tells the
+diff --git a/BelloHub/Managers/Agenda/PreVisitReader.swift b/BelloHub/Managers/Agenda/PreVisitReader.swift
+index d53a8695..217c9dc4 100644
+--- a/BelloHub/Managers/Agenda/PreVisitReader.swift
++++ b/BelloHub/Managers/Agenda/PreVisitReader.swift
+@@ -35,6 +35,7 @@ struct PreVisitReader {
+         input.patchTests = try await repository.patchTests(for: clientID)
+         input.plans = try await repository.sessionPlans(for: clientID)
+         input.appointments = try await repository.appointments(for: clientID)
++        input.marks = try await repository.recordMarks().filter { $0.clientID == clientID }
+         // A catalog that cannot be read only costs the contraindication wording, never the rest of the checklist.
+         input.catalog = try? catalogProvider.catalog(for: localization)
+         input.reviewMonths = HealthFormTemplateRules.current(of: templates)?.reviewEveryMonths
+diff --git a/BelloHub/Managers/Persistence/ClientRepository.swift b/BelloHub/Managers/Persistence/ClientRepository.swift
+index 98554d4f..f6ee37e5 100644
+--- a/BelloHub/Managers/Persistence/ClientRepository.swift
++++ b/BelloHub/Managers/Persistence/ClientRepository.swift
+@@ -52,7 +52,10 @@ protocol ClientRepository: Sendable {
+     /// Removes one consent record and its document. Deleting an id that is not there changes nothing.
+     func deleteConsent(id: UUID) async throws
+ 
++    /// One client's treatment plans, oldest first.
+     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan]
++    /// Every client's plans, for the rebook reminders of the follow-up queue (D62-9).
++    func allSessionPlans() async throws -> [SessionPlan]
+     func save(_ plan: SessionPlan) async throws
+ }
+ 
+diff --git a/BelloHub/Managers/Persistence/InMemoryClientRecordRepository.swift b/BelloHub/Managers/Persistence/InMemoryClientRecordRepository.swift
+index 2081a774..f6ea60e8 100644
+--- a/BelloHub/Managers/Persistence/InMemoryClientRecordRepository.swift
++++ b/BelloHub/Managers/Persistence/InMemoryClientRecordRepository.swift
+@@ -129,6 +129,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
+         plansByID.values.filter { $0.clientID == clientID }.sorted { $0.startDate < $1.startDate }
+     }
+ 
++    func allSessionPlans() -> [SessionPlan] {
++        plansByID.values.sorted { $0.startDate < $1.startDate }
++    }
++
+     func save(_ plan: SessionPlan) {
+         plansByID[plan.id] = plan
+         changes.notify()
+diff --git a/BelloHub/Managers/Persistence/Mapping/VaultStorable+Models.swift b/BelloHub/Managers/Persistence/Mapping/VaultStorable+Models.swift
+index a2d9164f..1575d56f 100644
+--- a/BelloHub/Managers/Persistence/Mapping/VaultStorable+Models.swift
++++ b/BelloHub/Managers/Persistence/Mapping/VaultStorable+Models.swift
+@@ -98,9 +98,13 @@ extension ConsentRecord: VaultStorable {
+ 
+ extension SessionPlan: VaultStorable {
+     static var kind: VaultKind { .sessionPlan }
++    /// Her name for the plan can say what it treats, and the notes are hers: both sealed. Plans stored before these
++    /// keys were sealed read fine (the clear part still holds the name).
++    static var sensitiveKeys: Set<String> { ["name", "notes"] }
+ 
+     var index: VaultIndex {
+-        VaultIndex(ownerID: clientID, dateA: startDate, textKey: name)
++        VaultIndex(ownerID: clientID, secondaryID: serviceID, dateA: startDate, textKey: serviceName,
++                   statusRaw: ending?.rawValue ?? "active")
+     }
+ }
+ 
+diff --git a/BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Clients.swift b/BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Clients.swift
+index 98dccc9a..25a034a3 100644
+--- a/BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Clients.swift
++++ b/BelloHub/Managers/Persistence/SwiftDataClientRecordRepository+Clients.swift
+@@ -95,6 +95,10 @@ extension SwiftDataClientRecordRepository {
+             .sorted { $0.startDate < $1.startDate }
+     }
+ 
++    func allSessionPlans() throws -> [SessionPlan] {
++        try values(SessionPlan.self, from: items(kind: .sessionPlan)).sorted { $0.startDate < $1.startDate }
++    }
++
+     func save(_ plan: SessionPlan) throws {
+         try upsert(plan)
+         try commit()
+diff --git a/BelloHub/Models/Agenda/SessionPlan.swift b/BelloHub/Models/Agenda/SessionPlan.swift
+index 49d63dd7..8bf353ce 100644
+--- a/BelloHub/Models/Agenda/SessionPlan.swift
++++ b/BelloHub/Models/Agenda/SessionPlan.swift
+@@ -5,13 +5,61 @@
+ 
+ import Foundation
+ 
+-/// A series of sessions toward one goal ("Skin barrier repair", 6 sessions every 4 weeks). No prices, just the rhythm.
++/// A series of sessions of one service that she plans with a client (D62-9): how many, how far apart, her own notes,
++/// and whether the queue reminds her to rebook. An organizer, never a protocol: the app suggests no number, interval
++/// or product of its own, and the plan says nothing about results. No prices, just the rhythm.
++///
++/// Where the client is in it comes from the visits linked to it (`SessionPlanProgress`): bookings with this
++/// `sessionPlanID`, and visits she recorded with it. Lives in the vault with the rest of the record; `name` and
++/// `notes` are sealed (docs/05-DATA-MODEL.md section 1), the rhythm and the links stay in the clear for the reminders.
+ struct SessionPlan: Identifiable, Hashable, Codable, Sendable {
+     let id: UUID
+     var clientID: UUID
++    /// Her own name for the plan ("Legs, spring"). Empty means the service's name is the plan's name.
+     var name: String
++    var serviceID: UUID?
++    /// Copied when she chose the service, which may be renamed or deleted later. Nil on plans from before a plan had
++    /// a service.
++    var serviceName: String?
+     var totalSessions: Int
+     var intervalWeeks: Int
+     var startDate: Date
+     var remindToRebook: Bool
++    /// Sessions done before the plan was written in the app (she starts using Bello Hub halfway through a series).
++    /// They count as done, without a date. Nil on older plans: none.
++    var sessionsBefore: Int?
++    /// Her notes about the plan, in her words. Sealed.
++    var notes: String?
++    /// When she finished or stopped it; nil while it runs.
++    var endedAt: Date?
++    var ending: SessionPlanEnding?
++
++    init(
++        id: UUID = UUID(), clientID: UUID, name: String, serviceID: UUID? = nil, serviceName: String? = nil,
++        totalSessions: Int, intervalWeeks: Int, startDate: Date, remindToRebook: Bool, sessionsBefore: Int? = nil,
++        notes: String? = nil, endedAt: Date? = nil, ending: SessionPlanEnding? = nil
++    ) {
++        self.id = id
++        self.clientID = clientID
++        self.name = name
++        self.serviceID = serviceID
++        self.serviceName = serviceName
++        self.totalSessions = totalSessions
++        self.intervalWeeks = intervalWeeks
++        self.startDate = startDate
++        self.remindToRebook = remindToRebook
++        self.sessionsBefore = sessionsBefore
++        self.notes = notes
++        self.endedAt = endedAt
++        self.ending = ending
++    }
++
++    /// The name she reads everywhere: hers, else the service's.
++    var title: String {
++        let own = name.trimmingCharacters(in: .whitespacesAndNewlines)
++        return own.isEmpty ? (serviceName ?? "") : own
++    }
++
++    /// She finished or stopped it.
++    var isEnded: Bool { ending != nil }
+ }
+diff --git a/BelloHub/Models/Agenda/SessionPlanChoice.swift b/BelloHub/Models/Agenda/SessionPlanChoice.swift
+new file mode 100644
+index 00000000..8ac2a777
+--- /dev/null
++++ b/BelloHub/Models/Agenda/SessionPlanChoice.swift
+@@ -0,0 +1,37 @@
++//
++//  SessionPlanChoice.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// A treatment plan a visit can be put in, for "Part of a plan" on New appointment and on the visit form (D62-9). One
++/// owner for which plans are offered: the client's running plans, newest first, plus the one the visit is already in
++/// even when that plan has ended, so a link is never dropped without her choosing.
++struct SessionPlanChoice: Identifiable, Equatable, Sendable {
++    let plan: SessionPlan
++    let progress: SessionPlanProgress
++
++    var id: UUID { plan.id }
++
++    /// The session a new visit in this plan would be: the first with nothing booked, else the next to happen.
++    var nextSession: Int {
++        progress.sessionToBook ?? progress.currentSessionNumber ?? progress.totalSessions
++    }
++
++    static func choices(
++        plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], keeping linkedID: UUID? = nil,
++        calendar: Calendar
++    ) -> [SessionPlanChoice] {
++        plans
++            .sorted { ($0.startDate, $0.id.uuidString) > ($1.startDate, $1.id.uuidString) }
++            .compactMap { plan -> SessionPlanChoice? in
++                let progress = SessionPlanProgress.make(
++                    plan: plan, appointments: appointments, marks: marks, calendar: calendar
++                )
++                let isRunning = SessionPlanStatus.of(plan, progress: progress).isActive
++                guard isRunning || plan.id == linkedID else { return nil }
++                return SessionPlanChoice(plan: plan, progress: progress)
++            }
++    }
++}
+diff --git a/BelloHub/Models/Agenda/SessionPlanEnding.swift b/BelloHub/Models/Agenda/SessionPlanEnding.swift
+new file mode 100644
+index 00000000..9e84d3aa
+--- /dev/null
++++ b/BelloHub/Models/Agenda/SessionPlanEnding.swift
+@@ -0,0 +1,28 @@
++//
++//  SessionPlanEnding.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// How a plan ended: she says so herself. "Finished" is her word for a series that is over, never a verdict about the
++/// result; "Stopped" is a series left before its last session. Either can be undone (`SessionPlan.ending = nil`).
++enum SessionPlanEnding: String, Codable, CaseIterable, Identifiable, Sendable {
++    case finished
++    case stopped
++
++    var id: String { rawValue }
++
++    /// A value a newer version wrote reads as stopped: the plan is over either way, and nothing reminds her of it.
++    init(from decoder: any Decoder) throws {
++        let raw = try decoder.singleValueContainer().decode(String.self)
++        self = SessionPlanEnding(rawValue: raw) ?? .stopped
++    }
++
++    var title: LocalizedStringResource {
++        switch self {
++        case .finished: LocalizedStringResource("sessionPlan.ending.finished", defaultValue: "Finished")
++        case .stopped: LocalizedStringResource("sessionPlan.ending.stopped", defaultValue: "Stopped")
++        }
++    }
++}
+diff --git a/BelloHub/Models/Agenda/SessionPlanProgress.swift b/BelloHub/Models/Agenda/SessionPlanProgress.swift
+index 7b89efac..1eab4682 100644
+--- a/BelloHub/Models/Agenda/SessionPlanProgress.swift
++++ b/BelloHub/Models/Agenda/SessionPlanProgress.swift
+@@ -6,54 +6,110 @@
+ import Foundation
+ 
+ /// Where a client is in a plan of sessions ("session 3 of 6, every 4 weeks"). Pure.
++///
++/// A session is done when a visit linked to the plan happened: a completed booking with the plan's id, or a finalized
++/// record she linked to it (a walk-in, or a booking not marked completed yet). One visit counts once. Sessions she
++/// said were done before the plan was written count first, without a date. Bookings linked to the plan that still
++/// hold a time are the sessions booked; the rest are suggested at the plan's interval after the last dated one.
+ struct SessionPlanProgress: Equatable, Sendable {
+     struct Step: Equatable, Sendable {
+         let number: Int
+-        /// The visit's day when done, the suggested day otherwise.
++        /// The visit's day when done or booked, the suggested day otherwise. Nil for a session done before the plan.
+         let date: Date?
+         let state: SessionStepState
++        /// The booking of a session done or booked, when there is one.
++        var appointmentID: UUID?
++        /// The record of a session she recorded with no booking.
++        var recordID: UUID?
+     }
+ 
+     let totalSessions: Int
+     let completedSessions: Int
++    let bookedSessions: Int
+     let steps: [Step]
+ 
+     var isFinished: Bool {
+         completedSessions >= totalSessions
+     }
+ 
+-    /// The session she is on, or nil when the plan is finished.
++    /// The session that comes next (booked or not), or nil when every session is done: "session 3 of 6".
+     var currentSessionNumber: Int? {
+         isFinished ? nil : completedSessions + 1
+     }
+ 
+-    /// When the next session is suggested: the plan's interval after the last completed one, or the plan's start.
++    /// The first session with nothing booked for it, the one "Book session n" books. Nil when every session is done or
++    /// booked.
++    var sessionToBook: Int? {
++        steps.first { $0.state == .current }?.number
++    }
++
++    /// When the session to book is suggested: the plan's interval after the last session done or booked, or the
++    /// plan's start.
+     var nextSuggestedDate: Date? {
+         steps.first { $0.state == .current }?.date
+     }
+ 
+-    static func make(plan: SessionPlan, appointments: [Appointment], calendar: Calendar) -> SessionPlanProgress {
+-        let done = appointments
+-            .filter { $0.sessionPlanID == plan.id && $0.status == .completed }
+-            .sorted { $0.startsAt < $1.startsAt }
+-            .prefix(plan.totalSessions)
+-        let completed = done.count
+-        var steps: [Step] = []
+-        var previous = plan.startDate
+-        for number in 1...max(plan.totalSessions, 1) {
+-            if number <= completed {
+-                let visit = done[done.startIndex + number - 1].startsAt
+-                steps.append(Step(number: number, date: visit, state: .done))
+-                previous = visit
++    /// The session a booking is, when it is linked to the plan and counts in it.
++    func sessionNumber(ofAppointment id: UUID) -> Int? {
++        steps.first { $0.appointmentID == id }?.number
++    }
++
++    /// The session a record is, when she recorded it for the plan with no booking.
++    func sessionNumber(ofRecord id: UUID) -> Int? {
++        steps.first { $0.recordID == id }?.number
++    }
++
++    private struct Visit {
++        let date: Date
++        var appointmentID: UUID?
++        var recordID: UUID?
++    }
++
++    static func make(
++        plan: SessionPlan, appointments: [Appointment], marks: [RecordMark] = [], calendar: Calendar
++    ) -> SessionPlanProgress {
++        let total = max(plan.totalSessions, 1)
++        let before = min(max(plan.sessionsBefore ?? 0, 0), total)
++        let own = appointments.filter { $0.sessionPlanID == plan.id }
++        var counted = Set<UUID>()
++        var done: [Visit] = own.filter { $0.status == .completed }.map {
++            counted.insert($0.id)
++            return Visit(date: $0.startsAt, appointmentID: $0.id)
++        }
++        let byID = Dictionary(appointments.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
++        for mark in marks where mark.sessionPlanID == plan.id && !mark.isDraft {
++            if let appointmentID = mark.appointmentID {
++                guard !counted.contains(appointmentID) else { continue }
++                counted.insert(appointmentID)
++                done.append(Visit(date: byID[appointmentID]?.startsAt ?? mark.visitDate, appointmentID: appointmentID))
+             } else {
+-                let suggested = number == 1 && completed == 0
+-                    ? plan.startDate
+-                    : calendar.date(byAdding: .day, value: plan.intervalWeeks * 7, to: previous)
+-                let state: SessionStepState = number == completed + 1 ? .current : .upcoming
+-                steps.append(Step(number: number, date: suggested, state: state))
+-                previous = suggested ?? previous
++                done.append(Visit(date: mark.visitDate, recordID: mark.id))
+             }
+         }
+-        return SessionPlanProgress(totalSessions: plan.totalSessions, completedSessions: completed, steps: steps)
++        let dated = Array(done.sorted { $0.date < $1.date }.prefix(total - before))
++        let booked = Array(
++            own.filter { $0.status.holdsTime && !counted.contains($0.id) }
++                .sorted { $0.startsAt < $1.startsAt }
++                .prefix(total - before - dated.count)
++        )
++        var steps: [Step] = (0..<before).map { Step(number: $0 + 1, date: nil, state: .done) }
++        steps += dated.map {
++            Step(number: steps.count + 1, date: $0.date, state: .done, appointmentID: $0.appointmentID,
++                 recordID: $0.recordID)
++        }
++        for visit in booked {
++            steps.append(Step(number: steps.count + 1, date: visit.startsAt, state: .booked, appointmentID: visit.id))
++        }
++        var anchor = booked.last?.startsAt ?? dated.last?.date
++        while steps.count < total {
++            let suggested = anchor.flatMap { calendar.date(byAdding: .day, value: plan.intervalWeeks * 7, to: $0) }
++                ?? plan.startDate
++            let isFirstToBook = !steps.contains { $0.state == .current }
++            steps.append(Step(number: steps.count + 1, date: suggested, state: isFirstToBook ? .current : .upcoming))
++            anchor = suggested
++        }
++        return SessionPlanProgress(
++            totalSessions: total, completedSessions: before + dated.count, bookedSessions: booked.count, steps: steps
++        )
+     }
+ }
+diff --git a/BelloHub/Models/Agenda/SessionPlanRebook.swift b/BelloHub/Models/Agenda/SessionPlanRebook.swift
+new file mode 100644
+index 00000000..26d8dc61
+--- /dev/null
++++ b/BelloHub/Models/Agenda/SessionPlanRebook.swift
+@@ -0,0 +1,51 @@
++//
++//  SessionPlanRebook.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// "Remind me to rebook" (D62-9): a plan whose next session is due by its own interval and has nothing booked for it.
++/// The interval is hers, never the app's. Pure: `now` and the calendar are inputs. `FollowUpPlanner` turns these
++/// into the follow-up queue's return reasons, so the plan's reminder uses the queue, Home and the client list that
++/// already exist.
++enum SessionPlanRebook {
++    struct Due: Equatable, Sendable {
++        let plan: SessionPlan
++        /// The session to book ("session 4 of 6").
++        let session: Int
++        /// The day the session became due: the plan's interval after the last session done, or the plan's start.
++        let dueSince: Date
++        /// The last session done with a date, if any.
++        let lastVisit: Date?
++    }
++
++    /// The plans with a reminder on, not ended, sessions to go, nothing booked for the next one and its day reached.
++    /// A visit of the plan's service that holds a time from `now` on counts as booked even when she did not link it
++    /// to the plan: the reminder must never ask her to book what is already in the calendar. Soonest due first.
++    static func due(
++        plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], now: Date, calendar: Calendar
++    ) -> [Due] {
++        plans.compactMap { plan -> Due? in
++            guard plan.remindToRebook, !plan.isEnded,
++                  !hasUpcomingVisit(of: plan, appointments: appointments, now: now) else { return nil }
++            let progress = SessionPlanProgress.make(
++                plan: plan, appointments: appointments, marks: marks, calendar: calendar
++            )
++            guard !progress.isFinished, progress.bookedSessions == 0, let session = progress.sessionToBook,
++                  let date = progress.nextSuggestedDate else { return nil }
++            let day = calendar.startOfDay(for: date)
++            guard day <= now else { return nil }
++            let last = progress.steps.last { $0.state == .done && $0.date != nil }?.date
++            return Due(plan: plan, session: session, dueSince: day, lastVisit: last)
++        }
++        .sorted { ($0.dueSince, $0.plan.id.uuidString) < ($1.dueSince, $1.plan.id.uuidString) }
++    }
++
++    private static func hasUpcomingVisit(of plan: SessionPlan, appointments: [Appointment], now: Date) -> Bool {
++        appointments.contains { visit in
++            visit.clientID == plan.clientID && visit.status.holdsTime && visit.startsAt >= now
++                && (visit.sessionPlanID == plan.id || plan.serviceID == nil || visit.serviceID == plan.serviceID)
++        }
++    }
++}
+diff --git a/BelloHub/Models/Agenda/SessionPlanStatus.swift b/BelloHub/Models/Agenda/SessionPlanStatus.swift
+new file mode 100644
+index 00000000..541a00e8
+--- /dev/null
++++ b/BelloHub/Models/Agenda/SessionPlanStatus.swift
+@@ -0,0 +1,27 @@
++//
++//  SessionPlanStatus.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// Where a plan stands as a whole, for the lists and the screen. One owner: the reminder, New appointment and the
++/// visit form offer only `active` plans.
++enum SessionPlanStatus: Equatable, Sendable {
++    /// Sessions to go and she has not ended it.
++    case active
++    /// Every session is done; she has not said it is finished (she may still add a session).
++    case allDone
++    case finished
++    case stopped
++
++    static func of(_ plan: SessionPlan, progress: SessionPlanProgress) -> SessionPlanStatus {
++        switch plan.ending {
++        case .finished: .finished
++        case .stopped: .stopped
++        case nil: progress.isFinished ? .allDone : .active
++        }
++    }
++
++    var isActive: Bool { self == .active }
++}
+diff --git a/BelloHub/Models/Agenda/SessionStepState.swift b/BelloHub/Models/Agenda/SessionStepState.swift
+index b6af3cc0..427cc860 100644
+--- a/BelloHub/Models/Agenda/SessionStepState.swift
++++ b/BelloHub/Models/Agenda/SessionStepState.swift
+@@ -3,8 +3,12 @@
+ //  BelloHub
+ //
+ 
++/// Where one session of a plan stands.
+ enum SessionStepState: Equatable, Sendable {
+     case done
++    /// A visit linked to the plan holds a time for it.
++    case booked
++    /// The next one to book.
+     case current
+     case upcoming
+ }
+diff --git a/BelloHub/Models/Client/FollowUp.swift b/BelloHub/Models/Client/FollowUp.swift
+index 3b046fba..6f00911d 100644
+--- a/BelloHub/Models/Client/FollowUp.swift
++++ b/BelloHub/Models/Client/FollowUp.swift
+@@ -7,6 +7,16 @@ import Foundation
+ 
+ /// A client whose recommended return date has arrived.
+ struct FollowUp: Equatable, Identifiable, Sendable {
++    /// The session of her treatment plan that is due (D62-9), when the return comes from a plan.
++    struct PlanSession: Equatable, Sendable {
++        let planID: UUID
++        /// The plan's name as she reads it (`SessionPlan.title`).
++        let planName: String
++        let serviceID: UUID?
++        let session: Int
++        let totalSessions: Int
++    }
++
+     var id: UUID { clientID }
+     let clientID: UUID
+     let serviceName: String
+@@ -15,6 +25,8 @@ struct FollowUp: Equatable, Identifiable, Sendable {
+     let dueSince: Date
+     let daysSinceLastVisit: Int
+     /// The interval that made it due, in weeks (the reason she reads, routine-a item 12): the "Come back in" she chose
+-    /// on the visit's record, else the service's follow-up interval.
++    /// on the visit's record, else the service's follow-up interval, or the plan's interval.
+     var intervalWeeks: Int?
++    /// Set when a plan's next session is due; nil for a return after a single visit.
++    var plan: PlanSession?
+ }
+diff --git a/BelloHub/Models/Client/FollowUpPlanner.swift b/BelloHub/Models/Client/FollowUpPlanner.swift
+index 755d70fc..13149eb6 100644
+--- a/BelloHub/Models/Client/FollowUpPlanner.swift
++++ b/BelloHub/Models/Client/FollowUpPlanner.swift
+@@ -10,7 +10,8 @@ import Foundation
+ ///
+ /// A client's last visit is her latest completed booking or the latest visit she recorded without one (a walk-in, an
+ /// earlier visit written later), read from the records' clear marks. The return interval is the "Come back in N
+-/// weeks" she chose on that visit's record, else the service's follow-up interval.
++/// weeks" she chose on that visit's record, else the service's follow-up interval. A client in a treatment plan with
++/// "Remind me to rebook" on follows the plan's own rhythm instead (`SessionPlanRebook`, D62-9).
+ enum FollowUpPlanner {
+     /// "Haven't returned" starts at this many days since the last visit.
+     static let winBackDays = 60
+@@ -23,19 +24,29 @@ enum FollowUpPlanner {
+         max(winBackDays, (returnWeeks ?? 0) * 7 + winBackGraceDays)
+     }
+ 
+-    /// Clients whose last visit is at least its return interval ago and who have nothing booked. Most overdue first.
+-    /// Archived clients and clients who asked not to be messaged are left out.
++    /// Clients whose last visit is at least its return interval ago and who have nothing booked, and clients whose
++    /// plan's next session is due with nothing booked for it. Most overdue first. Archived clients and clients who
++    /// asked not to be messaged are left out.
+     static func dueFollowUps(
+-        clients: [Client], appointments: [Appointment], services: [Service], marks: [RecordMark] = [], now: Date,
+-        calendar: Calendar
++        clients: [Client], appointments: [Appointment], services: [Service], marks: [RecordMark] = [],
++        plans: [SessionPlan] = [], now: Date, calendar: Calendar
+     ) -> [FollowUp] {
+         let weeksByService = Dictionary(uniqueKeysWithValues: services.compactMap { service in
+             service.followUpWeeks.map { (service.id, $0) }
+         })
+         let marksByClient = Dictionary(grouping: marks, by: \.clientID)
++        let plansByClient = Dictionary(grouping: plans, by: \.clientID)
+         return reachable(clients).compactMap { client -> FollowUp? in
+             let own = appointments.filter { $0.clientID == client.id }
+-            guard let last = lastVisit(own, marks: marksByClient[client.id] ?? []), !hasUpcoming(own, now: now),
++            let ownMarks = marksByClient[client.id] ?? []
++            let ownPlans = plansByClient[client.id] ?? []
++            if let due = SessionPlanRebook.due(
++                plans: ownPlans, appointments: own, marks: ownMarks, now: now, calendar: calendar
++            ).first {
++                return planFollowUp(due, clientID: client.id, now: now, calendar: calendar)
++            }
++            guard let last = lastVisit(own, marks: ownMarks), !hasUpcoming(own, now: now),
++                  !followsPlan(last, plans: ownPlans, appointments: own, marks: ownMarks, calendar: calendar),
+                   let weeks = last.returnWeeks ?? last.serviceID.flatMap({ weeksByService[$0] }), weeks > 0,
+                   let due = calendar.date(byAdding: .day, value: weeks * 7, to: calendar.startOfDay(for: last.date)),
+                   due <= now else { return nil }
+@@ -90,6 +101,34 @@ enum FollowUpPlanner {
+ 
+     // MARK: - Private
+ 
++    private static func planFollowUp(
++        _ due: SessionPlanRebook.Due, clientID: UUID, now: Date, calendar: Calendar
++    ) -> FollowUp {
++        let plan = due.plan
++        let last = due.lastVisit ?? plan.startDate
++        return FollowUp(
++            clientID: clientID, serviceName: plan.serviceName ?? plan.title, lastVisit: last, dueSince: due.dueSince,
++            daysSinceLastVisit: days(from: last, to: now, calendar: calendar), intervalWeeks: plan.intervalWeeks,
++            plan: FollowUp.PlanSession(
++                planID: plan.id, planName: plan.title, serviceID: plan.serviceID, session: due.session,
++                totalSessions: plan.totalSessions
++            )
++        )
++    }
++
++    /// The last visit belongs to a plan that still runs with its reminder on: the plan's rhythm decides when she is
++    /// due, so the single-visit return stays quiet.
++    private static func followsPlan(
++        _ last: PastVisit, plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], calendar: Calendar
++    ) -> Bool {
++        guard let planID = last.sessionPlanID, let plan = plans.first(where: { $0.id == planID }),
++              plan.remindToRebook else { return false }
++        let progress = SessionPlanProgress.make(
++            plan: plan, appointments: appointments, marks: marks, calendar: calendar
++        )
++        return SessionPlanStatus.of(plan, progress: progress).isActive
++    }
++
+     private static func reachable(_ clients: [Client]) -> [Client] {
+         clients.filter { !$0.isArchived && $0.remindersEnabled }
+     }
+@@ -101,6 +140,8 @@ enum FollowUpPlanner {
+         let serviceName: String
+         /// The "Come back in" she chose on the visit's record.
+         let returnWeeks: Int?
++        /// The treatment plan the visit counts for.
++        var sessionPlanID: UUID?
+     }
+ 
+     /// The latest of her completed bookings and of the visits she recorded with no booking. Drafts are not visits
+@@ -113,11 +154,11 @@ enum FollowUpPlanner {
+         )
+         let booked = appointments.filter { $0.status == .completed }.map {
+             PastVisit(date: $0.startsAt, serviceID: $0.serviceID, serviceName: $0.serviceName,
+-                      returnWeeks: weeksByBooking[$0.id])
++                      returnWeeks: weeksByBooking[$0.id], sessionPlanID: $0.sessionPlanID)
+         }
+         let recorded = finalized.filter(\.isWalkInVisit).map {
+             PastVisit(date: $0.visitDate, serviceID: $0.serviceID, serviceName: $0.serviceName,
+-                      returnWeeks: $0.returnWeeks)
++                      returnWeeks: $0.returnWeeks, sessionPlanID: $0.sessionPlanID)
+         }
+         return (booked + recorded).max { $0.date < $1.date }
+     }
+diff --git a/BelloHub/Models/FollowUps/FollowUpItem.swift b/BelloHub/Models/FollowUps/FollowUpItem.swift
+index 5240318c..d46adb12 100644
+--- a/BelloHub/Models/FollowUps/FollowUpItem.swift
++++ b/BelloHub/Models/FollowUps/FollowUpItem.swift
+@@ -19,6 +19,12 @@ struct FollowUpItem: Identifiable, Equatable, Sendable {
+     var appointmentID: UUID?
+     var recordID: UUID?
+     var serviceName: String?
++    /// The service "Book" starts with, when the reason knows it (a plan's session).
++    var serviceID: UUID?
++    /// The treatment plan a booking from this reason belongs to (D62-9).
++    var sessionPlanID: UUID?
++    /// The day "Book" opens on: the day the plan's session became due, or today when that is past.
++    var suggestedDay: Date?
+     var delivery: MessageDeliveryState = .readyToSend
+ 
+     var id: String { occurrence }
+diff --git a/BelloHub/Models/FollowUps/FollowUpQueue.swift b/BelloHub/Models/FollowUps/FollowUpQueue.swift
+index 98b7de7f..e6e030e5 100644
+--- a/BelloHub/Models/FollowUps/FollowUpQueue.swift
++++ b/BelloHub/Models/FollowUps/FollowUpQueue.swift
+@@ -125,6 +125,7 @@ struct FollowUpQueue: Equatable, Sendable {
+ 
+     private static func returns(_ input: Input) -> [FollowUpItem] {
+         input.digest.followUps.map { followUp in
++            if let plan = followUp.plan { return planSession(plan, followUp: followUp) }
+             var item = FollowUpItem(
+                 kind: .returnDue, clientID: followUp.clientID,
+                 occurrence: "returnDue:\(followUp.clientID):\(Int(followUp.lastVisit.timeIntervalSince1970))",
+@@ -139,6 +140,20 @@ struct FollowUpQueue: Equatable, Sendable {
+         }
+     }
+ 
++    /// A plan's session due: one occurrence per session, so setting aside session 3 never hides session 4.
++    private static func planSession(_ plan: FollowUp.PlanSession, followUp: FollowUp) -> FollowUpItem {
++        var item = FollowUpItem(
++            kind: .returnDue, clientID: followUp.clientID,
++            occurrence: "planSession:\(plan.planID):\(plan.session)", due: followUp.dueSince,
++            reason: .planSessionDue(planName: plan.planName, session: plan.session, totalSessions: plan.totalSessions)
++        )
++        item.serviceName = followUp.serviceName
++        item.serviceID = plan.serviceID
++        item.sessionPlanID = plan.planID
++        item.suggestedDay = followUp.dueSince
++        return item
++    }
++
+     private static func notBack(_ input: Input) -> [FollowUpItem] {
+         input.digest.winBack.map { candidate in
+             let lastDay = input.calendar.startOfDay(for: candidate.lastVisit)
+diff --git a/BelloHub/Models/FollowUps/FollowUpReason.swift b/BelloHub/Models/FollowUps/FollowUpReason.swift
+index 3102b100..2f3df71e 100644
+--- a/BelloHub/Models/FollowUps/FollowUpReason.swift
++++ b/BelloHub/Models/FollowUps/FollowUpReason.swift
+@@ -17,6 +17,8 @@ enum FollowUpReason: Equatable, Sendable {
+     /// The follow-up interval of the last visit has passed (the "Come back in" on its record, else the service's) and
+     /// nothing is booked.
+     case returnDue(serviceName: String, intervalWeeks: Int?, lastVisit: Date)
++    /// The next session of her treatment plan is due by the plan's own interval and nothing is booked for it (D62-9).
++    case planSessionDue(planName: String, session: Int, totalSessions: Int)
+     /// Nothing booked since the last visit, this many days ago.
+     case notBack(daysSinceLastVisit: Int)
+     case birthday(date: Date, isToday: Bool)
+diff --git a/BelloHub/Models/FollowUps/FollowUpReasonText.swift b/BelloHub/Models/FollowUps/FollowUpReasonText.swift
+index c3bdc49a..9ed13a56 100644
+--- a/BelloHub/Models/FollowUps/FollowUpReasonText.swift
++++ b/BelloHub/Models/FollowUps/FollowUpReasonText.swift
+@@ -33,6 +33,12 @@ struct FollowUpReasonText {
+             ))
+         case let .returnDue(service, weeks, _):
+             return returnDue(service: service, weeks: weeks)
++        case let .planSessionDue(plan, session, total):
++            let name = BidiIsolate.wrap(plan)
++            return text(LocalizedStringResource(
++                "followUpQueue.reason.planSession",
++                defaultValue: "\(name): session \(session) of \(total) is due, and nothing is booked for it."
++            ))
+         case let .notBack(days):
+             let ago = formatters.daysAgo(days)
+             return text(LocalizedStringResource(
+diff --git a/BelloHub/Models/Record/RecordMark.swift b/BelloHub/Models/Record/RecordMark.swift
+index 3564da4a..17b3e6ee 100644
+--- a/BelloHub/Models/Record/RecordMark.swift
++++ b/BelloHub/Models/Record/RecordMark.swift
+@@ -22,6 +22,8 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
+     let performedAt: Date?
+     /// "Come back in N weeks" as she chose it on the record (clear, like the rest of the mark).
+     let returnWeeks: Int?
++    /// The treatment plan the visit counts for (clear, like the rest of the mark).
++    let sessionPlanID: UUID?
+ 
+     init(_ record: TreatmentRecord) {
+         id = record.id
+@@ -33,10 +35,12 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
+         createdAt = record.createdAt
+         performedAt = record.performedAt
+         returnWeeks = record.returnWeeks
++        sessionPlanID = record.sessionPlanID
+     }
+ 
+     private enum CodingKeys: String, CodingKey {
+         case id, clientID, appointmentID, serviceID, serviceName, status, createdAt, performedAt, returnWeeks
++        case sessionPlanID
+     }
+ 
+     /// The same defaults as `TreatmentRecord`: no status means a record from before drafts, final when written.
+@@ -51,6 +55,7 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
+         createdAt = try container.decode(Date.self, forKey: .createdAt)
+         performedAt = try container.decodeIfPresent(Date.self, forKey: .performedAt)
+         returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
++        sessionPlanID = try container.decodeIfPresent(UUID.self, forKey: .sessionPlanID)
+     }
+ 
+     var isDraft: Bool { status == .draft }
+diff --git a/BelloHub/Models/Record/TreatmentRecord.swift b/BelloHub/Models/Record/TreatmentRecord.swift
+index 633bc127..361d54bc 100644
+--- a/BelloHub/Models/Record/TreatmentRecord.swift
++++ b/BelloHub/Models/Record/TreatmentRecord.swift
+@@ -37,6 +37,10 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
+     /// done, and `RecordMark` must read it without opening the sealed part. Nil when she chose nothing, wrote the
+     /// next-session note in her own words, or the record is from before the field existed.
+     var returnWeeks: Int?
++    /// The treatment plan this visit counts for (D62-9), when she linked it. In the clear like `returnWeeks`: it is
++    /// scheduling, and the plan's progress and reminder read it from the record's mark. Nil when the visit is in no
++    /// plan, and on records from before plans.
++    var sessionPlanID: UUID?
+ 
+     // Encrypted at rest.
+     var notes: String?
+@@ -67,6 +71,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
+         result: RecordResult = .neutral,
+         aiAssisted: Bool = false,
+         returnWeeks: Int? = nil,
++        sessionPlanID: UUID? = nil,
+         notes: String? = nil,
+         technique: String? = nil,
+         productsUsed: [String] = [],
+@@ -97,6 +102,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
+         self.result = result
+         self.aiAssisted = aiAssisted
+         self.returnWeeks = returnWeeks
++        self.sessionPlanID = sessionPlanID
+         self.notes = notes
+         self.technique = technique
+         self.productsUsed = productsUsed
+@@ -110,7 +116,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
+ 
+     private enum CodingKeys: String, CodingKey {
+         case id, clientID, appointmentID, serviceID, serviceName, createdAt, performedAt, status, finalizedAt
+-        case lockedAt, source, result, aiAssisted, returnWeeks
++        case lockedAt, source, result, aiAssisted, returnWeeks, sessionPlanID
+         case notes, technique, productsUsed, resultDetail, reaction, aftercare, nextSessionSuggestion
+         case nextVisitReminder, fieldEntries
+     }
+@@ -134,6 +140,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
+         result = try container.decodeIfPresent(RecordResult.self, forKey: .result) ?? .fallback
+         aiAssisted = try container.decodeIfPresent(Bool.self, forKey: .aiAssisted) ?? false
+         returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
++        sessionPlanID = try container.decodeIfPresent(UUID.self, forKey: .sessionPlanID)
+         notes = try container.decodeIfPresent(String.self, forKey: .notes)
+         technique = try container.decodeIfPresent(String.self, forKey: .technique)
+         productsUsed = try container.decodeIfPresent([String].self, forKey: .productsUsed) ?? []
+diff --git a/BelloHub/Screens/Appointments/AppointmentContentView.swift b/BelloHub/Screens/Appointments/AppointmentContentView.swift
+index b297cfc1..f262f6eb 100644
+--- a/BelloHub/Screens/Appointments/AppointmentContentView.swift
++++ b/BelloHub/Screens/Appointments/AppointmentContentView.swift
+@@ -270,7 +270,7 @@ extension AppointmentContentView {
+     private func links(_ checklist: PreVisitChecklist, visit: VisitContext) -> some View {
+         if let plan = checklist.plan {
+             linkRow(
+-                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id),
++                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id, planID: plan.planID),
+                 title: planTitle(plan), identifier: "appointment.sessionPlanRow"
+             )
+         }
+@@ -308,16 +308,23 @@ extension AppointmentContentView {
+         .accessibilityIdentifier(identifier)
+     }
+ 
++    /// "Legs, session 3 of 6" for a visit booked into the plan; "Legs: next is session 3 of 6" for the plan she is in
++    /// when this visit is not one of its sessions.
+     private func planTitle(_ plan: PreVisitChecklist.Plan) -> Text {
+         let name = plan.name
+-        guard let session = plan.progress.currentSessionNumber else {
++        let total = plan.progress.totalSessions
++        if plan.isThisVisitsPlan, let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber {
++            return Text(LocalizedStringResource(
++                "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
++            ).localized(in: locale))
++        }
++        guard let next = plan.progress.currentSessionNumber else {
+             return Text(LocalizedStringResource(
+                 "appointment.plan.finished", defaultValue: "\(name): all sessions done"
+             ).localized(in: locale))
+         }
+-        let total = plan.progress.totalSessions
+         return Text(LocalizedStringResource(
+-            "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
++            "appointment.plan.next", defaultValue: "\(name): next is session \(next) of \(total)"
+         ).localized(in: locale))
+     }
+ 
+diff --git a/BelloHub/Screens/Appointments/BeforeYouStart/BeforeYouStartContentView.swift b/BelloHub/Screens/Appointments/BeforeYouStart/BeforeYouStartContentView.swift
+index 0c7008ea..4b16ee77 100644
+--- a/BelloHub/Screens/Appointments/BeforeYouStart/BeforeYouStartContentView.swift
++++ b/BelloHub/Screens/Appointments/BeforeYouStart/BeforeYouStartContentView.swift
+@@ -156,10 +156,10 @@ struct BeforeYouStartContentView: View {
+ 
+     private func planRow(_ plan: PreVisitChecklist.Plan, clientID: UUID) -> some View {
+         let formatters = viewModel.business.formatters(displayLocale: locale)
+-        let session = plan.progress.currentSessionNumber ?? plan.progress.totalSessions
++        let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber ?? plan.progress.totalSessions
+         let total = plan.progress.totalSessions
+         let every = formatters.weeks(plan.intervalWeeks)
+-        return NavigationLink { SessionPlanView(clientID: clientID) } label: {
++        return NavigationLink { SessionPlanView(clientID: clientID, planID: plan.planID) } label: {
+             HStack(spacing: Spacing.row) {
+                 Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium))
+                     .foregroundStyle(Palette.sageText).accessibilityHidden(true)
+diff --git a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanContentView.swift b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanContentView.swift
+index f99b3a76..4abdea33 100644
+--- a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanContentView.swift
++++ b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanContentView.swift
+@@ -5,24 +5,50 @@
+ 
+ import SwiftUI
+ 
+-/// The body of 4.8: the plan's name, how many sessions and how far apart, the timeline those numbers give, and whether
+-/// she wants a reminder to rebook. No prices: only the rhythm.
++/// The body of 4.8, a treatment plan (D62-9). A new plan is its form, with the timeline the numbers would give. A
++/// stored plan shows where the client is first (the timeline), then its details; the one primary action is "Book
++/// session n" while the plan runs and the form is saved, "Save" while she edits. Finishing, stopping and resuming are
++/// in the toolbar menu. No prices, no advice: only the rhythm she chose.
+ struct SessionPlanContentView: View {
+     @State private var viewModel: SessionPlanViewModel
++    @State private var agendaSheet: AgendaSheet?
++    @State private var confirmsStop = false
+     @Environment(\.locale) private var locale
+ 
+-    init(clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService) {
++    init(
++        clientID: UUID, planID: UUID?, vault: VaultService, appointments: AppointmentService, profile: ProfileService
++    ) {
+         _viewModel = State(initialValue: SessionPlanViewModel(
+-            clientID: clientID, vault: vault, appointments: appointments, profile: profile
++            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
+         ))
+     }
+ 
++    private var formatters: Formatters { viewModel.business.formatters(displayLocale: locale) }
++
+     var body: some View {
+         content
+             .background(Palette.bg)
+-            .navigationTitle(Text("sessionPlan.title"))
++            .navigationTitle(Text(viewModel.isNew ? "sessionPlan.newTitle" : "sessionPlan.title"))
+             .navigationBarTitleDisplayMode(.inline)
+-            .task { await viewModel.loadAsync() }
++            .toolbar {
++                if viewModel.existing != nil {
++                    ToolbarItem(placement: .topBarTrailing) { actionsMenu }
++                }
++            }
++            .task {
++                await viewModel.loadAsync()
++                viewModel.startListening()
++            }
++            .onDisappear { viewModel.stopListening() }
++            .agendaSheet(item: $agendaSheet)
++            .confirmationDialog(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop,
++                                titleVisibility: .visible) {
++                Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
++                    .accessibilityIdentifier("sessionPlan.stop.confirmButton")
++                Button(role: .cancel) {} label: { Text("common.cancel") }
++            } message: {
++                Text("sessionPlan.stop.confirm.message")
++            }
+     }
+ 
+     // MARK: - States
+@@ -31,10 +57,16 @@ struct SessionPlanContentView: View {
+     private var content: some View {
+         if viewModel.client != nil {
+             form
++        } else if viewModel.isMissing {
++            EmptyState(
++                icon: .repeatArrows, title: Text("sessionPlan.missing.title"),
++                message: Text("sessionPlan.missing.message")
++            )
++            .accessibilityIdentifier("sessionPlan.missing")
++            .frame(maxHeight: .infinity)
+         } else {
+             VisitStateView(
+-                prefix: "sessionPlan", isMissing: viewModel.isMissing, errorMessage: viewModel.errorMessage,
+-                retry: viewModel.load
++                prefix: "sessionPlan", isMissing: false, errorMessage: viewModel.errorMessage, retry: viewModel.load
+             )
+         }
+     }
+@@ -44,29 +76,23 @@ struct SessionPlanContentView: View {
+     private var form: some View {
+         ScrollView {
+             VStack(alignment: .leading, spacing: Spacing.lg) {
+-                Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
++                if viewModel.isNew {
++                    Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
++                }
++                statusNotice
+                 if let message = viewModel.saveErrorMessage {
+                     ErrorNotice(
+                         message: message, actionTitle: "appointment.error.dismiss", action: viewModel.dismissSaveError
+                     )
+                     .accessibilityIdentifier("sessionPlan.saveError")
+                 }
+-                BelloTextField(
+-                    title: "sessionPlan.name", text: $viewModel.draft.name, prompt: "sessionPlan.name.prompt",
+-                    errorMessage: nil, identifier: "sessionPlan.nameField"
+-                )
+-                steppers
+-                timeline
+-                ToggleRow(
+-                    title: LocalizedStringResource("sessionPlan.remind").resolved(in: locale),
+-                    subtitle: LocalizedStringResource("sessionPlan.remind.detail").resolved(in: locale),
+-                    isOn: $viewModel.draft.remindToRebook, identifier: "sessionPlan.remindToggle"
+-                )
+-                .belloCard(cornerRadius: Radius.tile)
+-                if viewModel.isFinished {
+-                    Button { viewModel.startNewPlan() } label: { Text("sessionPlan.startNew") }
+-                        .buttonStyle(.belloSecondary)
+-                        .accessibilityIdentifier("sessionPlan.startNewButton")
++                if viewModel.isNew {
++                    SessionPlanFormFields(viewModel: viewModel)
++                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
++                } else {
++                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
++                    SectionHeader(title: "sessionPlan.details")
++                    SessionPlanFormFields(viewModel: viewModel)
+                 }
+             }
+             .padding(.horizontal, Spacing.gutter)
+@@ -74,110 +100,113 @@ struct SessionPlanContentView: View {
+         }
+         .scrollDismissesKeyboard(.interactively)
+         .accessibilityIdentifier("sessionPlan.form")
+-        .safeAreaInset(edge: .bottom) { saveButton }
++        .safeAreaInset(edge: .bottom) { bottomBar }
+     }
+ 
+-    private var steppers: some View {
+-        let formatters = viewModel.business.formatters(displayLocale: locale)
+-        return VStack(spacing: 0) {
+-            Stepper(value: $viewModel.draft.totalSessions, in: SessionPlanRules.sessionRange) {
+-                labeled("sessionPlan.sessions", value: formatters.number(viewModel.draft.totalSessions))
++    /// Why a stored plan has nothing to book: it ended (with Resume), or every session is done (with Mark as finished).
++    @ViewBuilder
++    private var statusNotice: some View {
++        switch viewModel.status {
++        case .finished, .stopped:
++            VStack(alignment: .leading, spacing: Spacing.sm) {
++                InlineNotice(style: .info, title: endedTitle, message: Text("sessionPlan.ended.message"))
++                Button { viewModel.resume() } label: { Text("sessionPlan.resume") }
++                    .buttonStyle(.belloSecondary)
++                    .accessibilityIdentifier("sessionPlan.resumeButton")
+             }
+-            .frame(minHeight: Spacing.touchTarget)
+-            .accessibilityIdentifier("sessionPlan.sessionsStepper")
+-            Rectangle().fill(Palette.hairline).frame(height: 1).padding(.vertical, Spacing.sm).accessibilityHidden(true)
+-            Stepper(value: $viewModel.draft.intervalWeeks, in: SessionPlanRules.intervalWeekRange) {
+-                labeled("sessionPlan.interval", value: formatters.weeks(viewModel.draft.intervalWeeks))
++            .accessibilityIdentifier("sessionPlan.endedNotice")
++        case .allDone:
++            VStack(alignment: .leading, spacing: Spacing.sm) {
++                InlineNotice(style: .info, title: "sessionPlan.allDone.title",
++                             message: "sessionPlan.allDone.message")
++                Button { viewModel.end(.finished) } label: { Text("sessionPlan.finish") }
++                    .buttonStyle(.belloSecondary)
++                    .accessibilityIdentifier("sessionPlan.finishButton")
+             }
+-            .frame(minHeight: Spacing.touchTarget)
+-            .accessibilityIdentifier("sessionPlan.intervalStepper")
++            .accessibilityIdentifier("sessionPlan.allDoneNotice")
++        case .active, nil:
++            EmptyView()
+         }
+-        .padding(Spacing.md)
+-        .belloCard(cornerRadius: Radius.tile)
+     }
+ 
+-    private func labeled(_ title: LocalizedStringKey, value: String) -> some View {
+-        VStack(alignment: .leading, spacing: Spacing.xxs) {
+-            Text(title).font(Typography.meta).foregroundStyle(Palette.ink2)
+-            Text(verbatim: value).font(Typography.bodyStrong).foregroundStyle(Palette.ink).motionNumber(value)
+-        }
++    /// "Finished on 12 May" / "Stopped on 12 May".
++    private var endedTitle: Text {
++        let day = viewModel.existing?.endedAt.map(formatters.shortDate) ?? ""
++        let resource: LocalizedStringResource = viewModel.status == .finished
++            ? LocalizedStringResource("sessionPlan.ended.finished", defaultValue: "Finished on \(day)")
++            : LocalizedStringResource("sessionPlan.ended.stopped", defaultValue: "Stopped on \(day)")
++        return Text(resource.localized(in: locale))
+     }
+ 
+-    // MARK: - Timeline
+-
+-    private var timeline: some View {
+-        let formatters = viewModel.business.formatters(displayLocale: locale)
+-        let progress = viewModel.timeline
+-        return VStack(alignment: .leading, spacing: Spacing.sm) {
+-            Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
+-                .accessibilityAddTraits(.isHeader)
+-            VStack(spacing: 0) {
+-                ForEach(Array(progress.steps.enumerated()), id: \.element.number) { index, step in
+-                    if index > 0 {
+-                        Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
+-                    }
+-                    stepRow(step, formatters: formatters)
++    /// Finish, stop or resume: what she does to the plan as a whole, out of the way.
++    private var actionsMenu: some View {
++        Menu {
++            switch viewModel.status {
++            case .active:
++                Button { viewModel.end(.finished) } label: {
++                    Label { Text("sessionPlan.finish") } icon: { Image(icon: .checkCircle) }
+                 }
+-            }
+-            .padding(.horizontal, Spacing.md)
+-            .belloCard(cornerRadius: Radius.tile)
+-        }
+-        .accessibilityIdentifier("sessionPlan.timeline")
+-    }
+-
+-    private func stepRow(_ step: SessionPlanProgress.Step, formatters: Formatters) -> some View {
+-        HStack(spacing: Spacing.row) {
+-            Image(icon: step.state == .done ? .check : .clock)
+-                .font(.system(size: 14, weight: .semibold))
+-                .foregroundStyle(color(of: step.state))
+-                .frame(width: 24)
+-                .accessibilityHidden(true)
+-            VStack(alignment: .leading, spacing: Spacing.xxs) {
+-                Text(LocalizedStringResource(
+-                    "sessionPlan.step", defaultValue: "Session \(step.number)"
+-                ).localized(in: locale))
+-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+-                if let date = step.date {
+-                    Text(verbatim: formatters.shortDate(date)).font(Typography.meta).foregroundStyle(Palette.ink2)
++                .accessibilityIdentifier("sessionPlan.menu.finish")
++                Button(role: .destructive) { confirmsStop = true } label: {
++                    Label { Text("sessionPlan.stop") } icon: { Image(icon: .close) }
+                 }
++                .accessibilityIdentifier("sessionPlan.menu.stop")
++            case .allDone:
++                Button { viewModel.end(.finished) } label: {
++                    Label { Text("sessionPlan.finish") } icon: { Image(icon: .checkCircle) }
++                }
++                .accessibilityIdentifier("sessionPlan.menu.finish")
++            case .finished, .stopped:
++                Button { viewModel.resume() } label: {
++                    Label { Text("sessionPlan.resume") } icon: { Image(icon: .repeatArrows) }
++                }
++                .accessibilityIdentifier("sessionPlan.menu.resume")
++            case nil:
++                EmptyView()
+             }
+-            Spacer(minLength: Spacing.sm)
+-            Text(label(of: step.state)).font(Typography.metaStrong).foregroundStyle(color(of: step.state))
++        } label: {
++            Image(icon: .ellipsis)
++                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+         }
+-        .padding(.vertical, Spacing.row)
+-        .accessibilityElement(children: .combine)
+-        .accessibilityIdentifier("sessionPlan.step.\(step.number)")
++        .accessibilityLabel(Text("sessionPlan.menu.label"))
++        .accessibilityIdentifier("sessionPlan.menu")
+     }
+ 
+-    private func color(of state: SessionStepState) -> Color {
+-        switch state {
+-        case .done: Palette.sageText
+-        case .current: Palette.roseText
+-        case .upcoming: Palette.ink2
+-        }
+-    }
++    // MARK: - Bottom bar
+ 
+-    private func label(of state: SessionStepState) -> LocalizedStringKey {
+-        switch state {
+-        case .done: "sessionPlan.state.done"
+-        case .current: "sessionPlan.state.current"
+-        case .upcoming: "sessionPlan.state.upcoming"
++    @ViewBuilder
++    private var bottomBar: some View {
++        Group {
++            if let session = viewModel.sessionToBook, let sheet = viewModel.bookingSheet {
++                Button { agendaSheet = sheet } label: {
++                    Label {
++                        Text(LocalizedStringResource("sessionPlan.book", defaultValue: "Book session \(session)")
++                            .localized(in: locale))
++                    } icon: { Image(icon: .calendar) }
++                }
++                .buttonStyle(.belloPrimary)
++                .accessibilityIdentifier("sessionPlan.bookButton")
++            } else if viewModel.hasChanges || viewModel.isNew || viewModel.didSave {
++                saveButton
++            }
+         }
++        .padding(.horizontal, Spacing.gutter)
++        .padding(.vertical, Spacing.md)
++        .background(Palette.bg)
+     }
+ 
+     private var saveButton: some View {
+         Button { viewModel.save() } label: {
+             if viewModel.isSaving {
+                 ProgressView()
++            } else if viewModel.didSave, !viewModel.hasChanges {
++                Text("sessionPlan.saved")
+             } else {
+-                Text(viewModel.didSave ? "sessionPlan.saved" : "sessionPlan.save")
++                Text(viewModel.isNew ? "sessionPlan.save" : "sessionPlan.saveChanges")
+             }
+         }
+         .buttonStyle(.belloPrimary)
+-        .disabled(!viewModel.canSave || viewModel.didSave)
+-        .padding(.horizontal, Spacing.gutter)
+-        .padding(.vertical, Spacing.md)
+-        .background(Palette.bg)
++        .disabled(!viewModel.canSave)
+         .accessibilityIdentifier("sessionPlan.saveButton")
+     }
+ }
+diff --git a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanFormFields.swift b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanFormFields.swift
+new file mode 100644
+index 00000000..187a4f9e
+--- /dev/null
++++ b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanFormFields.swift
+@@ -0,0 +1,118 @@
++//
++//  SessionPlanFormFields.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// The plan's own fields (4.8): the service, her name for it, how many sessions and how far apart, sessions done
++/// before the plan, her notes and the rebook reminder. Every number is hers; the steppers only start somewhere.
++struct SessionPlanFormFields: View {
++    @Bindable var viewModel: SessionPlanViewModel
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: Spacing.lg) {
++            servicePicker
++            BelloTextField(
++                title: "sessionPlan.name", text: $viewModel.draft.name, prompt: "sessionPlan.name.prompt",
++                errorMessage: nil, identifier: "sessionPlan.nameField"
++            )
++            steppers
++            BelloNoteField(
++                title: Text("sessionPlan.notes"), text: $viewModel.draft.notes, prompt: "sessionPlan.notes.prompt",
++                isSensitive: true, identifier: "sessionPlan.notesField"
++            )
++            ToggleRow(
++                title: LocalizedStringResource("sessionPlan.remind").resolved(in: locale),
++                subtitle: LocalizedStringResource("sessionPlan.remind.detail").resolved(in: locale),
++                isOn: $viewModel.draft.remindToRebook, identifier: "sessionPlan.remindToggle"
++            )
++            .belloCard(cornerRadius: Radius.tile)
++        }
++    }
++
++    // MARK: - Service
++
++    @ViewBuilder
++    private var servicePicker: some View {
++        VStack(alignment: .leading, spacing: Spacing.sm) {
++            Text("sessionPlan.service").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
++            if viewModel.services.isEmpty {
++                Text("sessionPlan.service.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
++                    .accessibilityIdentifier("sessionPlan.service.empty")
++            } else {
++                Picker(selection: serviceSelection) {
++                    Text("sessionPlan.service.none").tag(UUID?.none)
++                    ForEach(viewModel.services) { service in
++                        Text(verbatim: service.name).tag(UUID?.some(service.id))
++                    }
++                } label: {
++                    Text("sessionPlan.service")
++                }
++                .pickerStyle(.menu)
++                .tint(Palette.ink)
++                .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
++                .padding(.horizontal, Spacing.md)
++                .belloCard(cornerRadius: Radius.tile)
++                .accessibilityIdentifier("sessionPlan.servicePicker")
++            }
++        }
++    }
++
++    private var serviceSelection: Binding<UUID?> {
++        Binding(get: { viewModel.draft.serviceID }, set: { viewModel.selectService($0) })
++    }
++
++    // MARK: - Numbers
++
++    private var steppers: some View {
++        let formatters = viewModel.business.formatters(displayLocale: locale)
++        let draft = viewModel.draft
++        return VStack(spacing: 0) {
++            Stepper(value: totalBinding, in: SessionPlanRules.sessionRange) {
++                labeled("sessionPlan.sessions", value: formatters.number(draft.totalSessions))
++            }
++            .frame(minHeight: Spacing.touchTarget)
++            .accessibilityIdentifier("sessionPlan.sessionsStepper")
++            divider
++            Stepper(value: intervalBinding, in: SessionPlanRules.intervalWeekRange) {
++                labeled("sessionPlan.interval", value: formatters.weeks(draft.intervalWeeks))
++            }
++            .frame(minHeight: Spacing.touchTarget)
++            .accessibilityIdentifier("sessionPlan.intervalStepper")
++            divider
++            Stepper(
++                value: $viewModel.draft.sessionsBefore,
++                in: SessionPlanRules.beforeRange(totalSessions: draft.totalSessions)
++            ) {
++                labeled("sessionPlan.before", value: formatters.number(draft.sessionsBefore))
++            }
++            .frame(minHeight: Spacing.touchTarget)
++            .accessibilityIdentifier("sessionPlan.beforeStepper")
++            Text("sessionPlan.before.detail").font(Typography.meta).foregroundStyle(Palette.ink2)
++                .frame(maxWidth: .infinity, alignment: .leading)
++        }
++        .padding(Spacing.md)
++        .belloCard(cornerRadius: Radius.tile)
++    }
++
++    private var totalBinding: Binding<Int> {
++        Binding(get: { viewModel.draft.totalSessions }, set: { viewModel.setTotalSessions($0) })
++    }
++
++    private var intervalBinding: Binding<Int> {
++        Binding(get: { viewModel.draft.intervalWeeks }, set: { viewModel.setIntervalWeeks($0) })
++    }
++
++    private var divider: some View {
++        Rectangle().fill(Palette.hairline).frame(height: 1).padding(.vertical, Spacing.sm).accessibilityHidden(true)
++    }
++
++    private func labeled(_ title: LocalizedStringKey, value: String) -> some View {
++        VStack(alignment: .leading, spacing: Spacing.xxs) {
++            Text(title).font(Typography.meta).foregroundStyle(Palette.ink2)
++            Text(verbatim: value).font(Typography.bodyStrong).foregroundStyle(Palette.ink).motionNumber(value)
++        }
++    }
++}
+diff --git a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanTimelineCard.swift b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanTimelineCard.swift
+new file mode 100644
+index 00000000..f5233ee4
+--- /dev/null
++++ b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanTimelineCard.swift
+@@ -0,0 +1,106 @@
++//
++//  SessionPlanTimelineCard.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// The plan's sessions in order (4.8): done with the visit's day, booked with its time, the next one to book and the
++/// later ones on the day the plan's interval gives. Sessions done before the plan have no day.
++struct SessionPlanTimelineCard: View {
++    let progress: SessionPlanProgress
++    let formatters: Formatters
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: Spacing.sm) {
++            HStack(alignment: .firstTextBaseline) {
++                Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
++                    .accessibilityAddTraits(.isHeader)
++                Spacer(minLength: Spacing.sm)
++                Text(summary).font(Typography.metaStrong).foregroundStyle(Palette.ink2)
++                    .accessibilityIdentifier("sessionPlan.summary")
++            }
++            VStack(spacing: 0) {
++                ForEach(Array(progress.steps.enumerated()), id: \.element.number) { index, step in
++                    if index > 0 {
++                        Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
++                    }
++                    row(step)
++                }
++            }
++            .padding(.horizontal, Spacing.md)
++            .belloCard(cornerRadius: Radius.tile)
++        }
++        .accessibilityIdentifier("sessionPlan.timeline")
++    }
++
++    /// "2 of 6 done".
++    private var summary: String {
++        let done = progress.completedSessions
++        let total = progress.totalSessions
++        return LocalizedStringResource(
++            "sessionPlan.progress", defaultValue: "\(done) of \(total) done"
++        ).resolved(in: locale)
++    }
++
++    private func row(_ step: SessionPlanProgress.Step) -> some View {
++        HStack(spacing: Spacing.row) {
++            Image(icon: icon(of: step.state))
++                .font(.system(size: 14, weight: .semibold))
++                .foregroundStyle(color(of: step.state))
++                .frame(width: 24)
++                .accessibilityHidden(true)
++            VStack(alignment: .leading, spacing: Spacing.xxs) {
++                Text(LocalizedStringResource(
++                    "sessionPlan.step", defaultValue: "Session \(step.number)"
++                ).localized(in: locale))
++                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
++                detail(step).font(Typography.meta).foregroundStyle(Palette.ink2)
++            }
++            Spacer(minLength: Spacing.sm)
++            Text(label(of: step.state)).font(Typography.metaStrong).foregroundStyle(color(of: step.state))
++        }
++        .padding(.vertical, Spacing.row)
++        .accessibilityElement(children: .combine)
++        .accessibilityIdentifier("sessionPlan.step.\(step.number)")
++    }
++
++    /// The visit's day, the booked time, or "around" the suggested day: a suggestion is never a date she set.
++    private func detail(_ step: SessionPlanProgress.Step) -> Text {
++        guard let date = step.date else { return Text("sessionPlan.step.before") }
++        switch step.state {
++        case .done: return Text(verbatim: formatters.shortDate(date))
++        case .booked: return Text(verbatim: "\(formatters.shortDate(date)), \(formatters.time(date))")
++        case .current, .upcoming:
++            let day = formatters.shortDate(date)
++            return Text(LocalizedStringResource("sessionPlan.step.around", defaultValue: "Around \(day)")
++                .localized(in: locale))
++        }
++    }
++
++    private func icon(of state: SessionStepState) -> Icon {
++        switch state {
++        case .done: .check
++        case .booked: .calendar
++        case .current, .upcoming: .clock
++        }
++    }
++
++    private func color(of state: SessionStepState) -> Color {
++        switch state {
++        case .done, .booked: Palette.sageText
++        case .current: Palette.roseText
++        case .upcoming: Palette.ink2
++        }
++    }
++
++    private func label(of state: SessionStepState) -> LocalizedStringKey {
++        switch state {
++        case .done: "sessionPlan.state.done"
++        case .booked: "sessionPlan.state.booked"
++        case .current: "sessionPlan.state.current"
++        case .upcoming: "sessionPlan.state.upcoming"
++        }
++    }
++}
+diff --git a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanView.swift b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanView.swift
+index 9b2d508b..23b5bdbc 100644
+--- a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanView.swift
++++ b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanView.swift
+@@ -5,20 +5,25 @@
+ 
+ import SwiftUI
+ 
+-/// 4.8 SessionPlan, pushed as `AgendaRoute.sessionPlan`. It reads the Services from the environment and hands them to
++/// 4.8 SessionPlan, pushed as `AgendaRoute.sessionPlan` or `ClientsRoute.sessionPlan`: one treatment plan of a
++/// client, or a new one when `planID` is nil. It reads the Services from the environment and hands them to
+ /// `SessionPlanContentView`, which owns the ViewModel.
+ struct SessionPlanView: View {
+     let clientID: UUID
++    let planID: UUID?
+     @Environment(VaultService.self) private var vault
+     @Environment(AppointmentService.self) private var appointments
+     @Environment(ProfileService.self) private var profile
+ 
+-    init(clientID: UUID) {
++    init(clientID: UUID, planID: UUID? = nil) {
+         self.clientID = clientID
++        self.planID = planID
+     }
+ 
+     var body: some View {
+-        SessionPlanContentView(clientID: clientID, vault: vault, appointments: appointments, profile: profile)
++        SessionPlanContentView(
++            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
++        )
+     }
+ }
+ 
+diff --git a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanViewModel.swift b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanViewModel.swift
+index 1946c597..715ae3ac 100644
+--- a/BelloHub/Screens/Appointments/SessionPlan/SessionPlanViewModel.swift
++++ b/BelloHub/Screens/Appointments/SessionPlan/SessionPlanViewModel.swift
+@@ -6,17 +6,21 @@
+ import Foundation
+ import Observation
+ 
+-/// State and actions of a client's session plan (4.8): the plan in progress (or a new one), its form and the timeline
+-/// the numbers produce. The timeline reads the client's completed visits, so changing the number of sessions or the
+-/// weeks between them moves the dates at once.
++/// State and actions of one treatment plan (4.8, D62-9): a new plan for a client, or one she already has. The form
++/// (service, sessions, weeks between them, sessions done before, her notes, the rebook reminder), the timeline the
++/// numbers and the linked visits give, "Book session n" with the plan's day, and finishing, stopping or resuming it.
++/// It reads the vault again on every change, so a session booked from here shows as booked at once.
+ @MainActor
+ @Observable
+ final class SessionPlanViewModel {
+     let clientID: UUID
+     private(set) var client: Client?
+-    /// The stored plan being edited; nil while she writes a new one.
++    /// The stored plan; nil while she writes a new one.
+     private(set) var existing: SessionPlan?
+     private(set) var appointments: [Appointment] = []
++    private(set) var marks: [RecordMark] = []
++    /// Her active services, plus the plan's own when it was switched off since.
++    private(set) var services: [Service] = []
+     private(set) var business: AgendaBusinessContext
+     private(set) var isLoading = true
+     private(set) var isMissing = false
+@@ -29,17 +33,23 @@ final class SessionPlanViewModel {
+         didSet { if draft != oldValue { didSave = false } }
+     }
+ 
++    private let planID: UUID?
+     private let vault: VaultService
+     private let appointmentService: AppointmentService
+     private let profile: ProfileService
+     private let now: @Sendable () -> Date
+     private let makeID: @Sendable () -> UUID
++    /// She moved the weeks stepper herself: picking a service no longer replaces them with the service's interval.
++    private var intervalChosen = false
++    private let listeners = TaskBag()
+ 
+     init(
+-        clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
+-        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
++        clientID: UUID, planID: UUID? = nil, vault: VaultService, appointments: AppointmentService,
++        profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
++        makeID: @escaping @Sendable () -> UUID = { UUID() }
+     ) {
+         self.clientID = clientID
++        self.planID = planID
+         self.vault = vault
+         appointmentService = appointments
+         self.profile = profile
+@@ -50,22 +60,49 @@ final class SessionPlanViewModel {
+ 
+     // MARK: - Derived
+ 
++    var isNew: Bool { existing == nil }
++
++    /// The form differs from what is stored (always true for a new plan).
++    var hasChanges: Bool {
++        existing.map { draft != SessionPlanDraft(plan: $0) } ?? true
++    }
++
+     var canSave: Bool {
+-        !isSaving && SessionPlanRules.canSave(draft)
++        !isSaving && hasChanges && SessionPlanRules.canSave(draft)
+     }
+ 
+     var timeline: SessionPlanProgress {
+         SessionPlanRules.timeline(
+-            for: draft, existing: existing, appointments: appointments, now: now(), calendar: business.calendar
++            for: draft, existing: existing, appointments: appointments, marks: marks, now: now(),
++            calendar: business.calendar
+         )
+     }
+ 
+-    /// The plan has all its sessions: the screen offers to start a new one.
+-    var isFinished: Bool {
+-        existing != nil && timeline.isFinished
++    /// Where the stored plan stands; nil for a new one.
++    var status: SessionPlanStatus? {
++        existing.map { SessionPlanStatus.of($0, progress: timeline) }
++    }
++
++    /// "Book session n": a running plan with the form saved and a session with nothing booked for it.
++    var sessionToBook: Int? {
++        guard status == .active, !hasChanges else { return nil }
++        return timeline.sessionToBook
++    }
++
++    /// New appointment for the next session: the plan's service and its day (the interval after the last session).
++    var bookingSheet: AgendaSheet? {
++        guard let plan = existing, sessionToBook != nil else { return nil }
++        return .newAppointment(
++            clientID: clientID, startsAt: nil,
++            prefill: NewAppointmentPrefill(
++                serviceID: plan.serviceID, sessionPlanID: plan.id, day: timeline.nextSuggestedDate
++            )
++        )
+     }
+ 
+-    // MARK: - Actions
++    var selectedService: Service? { services.first { $0.id == draft.serviceID } }
++
++    // MARK: - Loading
+ 
+     func load() {
+         Task { await loadAsync() }
+@@ -85,13 +122,21 @@ final class SessionPlanViewModel {
+                 return
+             }
+             let plans = try await repository.sessionPlans(for: clientID)
+-            appointments = try await appointmentService.appointments(for: clientID)
++            // After a new plan's first save, a retry reads that plan, not a blank form.
++            let id = planID ?? existing?.id
++            let stored = id.flatMap { id in plans.first { $0.id == id } }
++            if id != nil, stored == nil {
++                isMissing = true
++                isLoading = false
++                return
++            }
++            let all = try await repository.services()
++            services = all.filter { $0.isActive || $0.id == stored?.serviceID }
++            try await readVisits(repository)
++            let isFirstLoad = client == nil
+             client = loaded
+-            existing = SessionPlanRules.openingPlan(
+-                plans: plans, appointments: appointments, calendar: business.calendar
+-            )
+-            draft = existing.map(SessionPlanDraft.init(plan:)) ?? SessionPlanDraft()
+-            didSave = false
++            existing = stored
++            if isFirstLoad { draft = stored.map(SessionPlanDraft.init(plan:)) ?? newDraft() }
+             errorMessage = nil
+             isLoading = false
+         } catch {
+@@ -100,18 +145,83 @@ final class SessionPlanViewModel {
+         }
+     }
+ 
++    /// Reads the visits again after every change in the vault (a session booked from here, a visit recorded), while
++    /// the screen shows.
++    func startListening() {
++        guard let repository = vault.repository else { return }
++        let changes = repository.clients()
++        listeners.add([Task { [weak self] in
++            for await _ in changes {
++                guard let self, !Task.isCancelled else { return }
++                try? await readVisits(repository)
++            }
++        }])
++    }
++
++    func stopListening() {
++        listeners.cancelAll()
++    }
++
++    // MARK: - Editing
++
++    func selectService(_ id: UUID?) {
++        draft.serviceID = id
++        // Her own interval for this service, when the service has one; the app never proposes one of its own.
++        if isNew, !intervalChosen, let weeks = selectedService?.followUpWeeks,
++           SessionPlanRules.intervalWeekRange.contains(weeks) {
++            draft.intervalWeeks = weeks
++        }
++    }
++
++    func setIntervalWeeks(_ weeks: Int) {
++        intervalChosen = true
++        draft.intervalWeeks = weeks
++    }
++
++    func setTotalSessions(_ total: Int) {
++        draft.totalSessions = total
++        draft.sessionsBefore = min(draft.sessionsBefore, SessionPlanRules.beforeRange(totalSessions: total).upperBound)
++    }
++
++    // MARK: - Saving
++
+     func save() {
+         Task { await saveAsync() }
+     }
+ 
+     func saveAsync() async {
+-        guard canSave, let repository = vault.repository else { return }
++        guard canSave else { return }
++        let plan = SessionPlanRules.plan(
++            from: draft, clientID: clientID, existing: existing, services: services, now: now(), id: makeID()
++        )
++        await store(plan)
++    }
++
++    /// Ends the plan: no more reminders, not offered when booking. Its visits stay where they are.
++    func end(_ ending: SessionPlanEnding) {
++        guard let existing else { return }
++        Task { await store(SessionPlanRules.ended(existing, as: ending, now: now())) }
++    }
++
++    func resume() {
++        guard let existing else { return }
++        Task { await store(SessionPlanRules.resumed(existing)) }
++    }
++
++    func dismissSaveError() {
++        saveErrorMessage = nil
++    }
++
++    // MARK: - Private
++
++    private func store(_ plan: SessionPlan) async {
++        guard !isSaving, let repository = vault.repository else { return }
+         isSaving = true
+         defer { isSaving = false }
+-        let plan = SessionPlanRules.plan(from: draft, clientID: clientID, existing: existing, now: now(), id: makeID())
+         do {
+             try await repository.save(plan)
+             existing = plan
++            draft = SessionPlanDraft(plan: plan)
+             didSave = true
+             saveErrorMessage = nil
+         } catch {
+@@ -119,14 +229,22 @@ final class SessionPlanViewModel {
+         }
+     }
+ 
+-    /// Leaves the finished plan alone and starts a blank one.
+-    func startNewPlan() {
+-        existing = nil
+-        draft = SessionPlanDraft()
+-        didSave = false
++    private func readVisits(_ repository: any ClientRecordRepository) async throws {
++        appointments = try await appointmentService.appointments(for: clientID)
++        marks = try await repository.recordMarks().filter { $0.clientID == clientID }
+     }
+ 
+-    func dismissSaveError() {
+-        saveErrorMessage = nil
++    /// A new plan starts on her last visit's service when it is still offered.
++    private func newDraft() -> SessionPlanDraft {
++        var draft = SessionPlanDraft()
++        let last = appointments.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt }
++        if let serviceID = last?.serviceID, services.contains(where: { $0.id == serviceID }) {
++            draft.serviceID = serviceID
++            if let weeks = services.first(where: { $0.id == serviceID })?.followUpWeeks,
++               SessionPlanRules.intervalWeekRange.contains(weeks) {
++                draft.intervalWeeks = weeks
++            }
++        }
++        return draft
+     }
+ }
+diff --git a/BelloHub/Screens/Appointments/Support/PreVisitChecklist.swift b/BelloHub/Screens/Appointments/Support/PreVisitChecklist.swift
+index a6bc1465..17325a47 100644
+--- a/BelloHub/Screens/Appointments/Support/PreVisitChecklist.swift
++++ b/BelloHub/Screens/Appointments/Support/PreVisitChecklist.swift
+@@ -19,14 +19,21 @@ struct PreVisitChecklist: Equatable, Sendable {
+         var catalog: HealthFormCatalog?
+         var plans: [SessionPlan] = []
+         var appointments: [Appointment] = []
++        /// The client's records reduced to their links, for the visits she recorded for a plan.
++        var marks: [RecordMark] = []
+         /// "Ask again every N months", the professional's setting.
+         var reviewMonths = HealthFormTemplateRules.defaultReviewMonths
+     }
+ 
+     struct Plan: Equatable, Sendable {
++        let planID: UUID
+         let name: String
+         let intervalWeeks: Int
+         let progress: SessionPlanProgress
++        /// This visit is a session of the plan (it was booked into it).
++        let isThisVisitsPlan: Bool
++        /// Which session this visit is, when it is one of the plan's and counts in it.
++        let thisVisitsSession: Int?
+     }
+ 
+     let allergies: [String]
+@@ -69,24 +76,30 @@ struct PreVisitChecklist: Equatable, Sendable {
+             healthFormSignedAt: signed,
+             healthFormReviewDue: review?.isDue ?? false,
+             consentSignedAt: input.consents.filter { $0.isSigned && $0.kind != .healthForm }.map(\.effectiveDate).max(),
+-            plan: plan(for: input.appointment, plans: input.plans, appointments: own, calendar: calendar),
++            plan: plan(
++                for: input.appointment, plans: input.plans, appointments: own, marks: input.marks, calendar: calendar
++            ),
+             lastVisit: own.filter { $0.status == .completed && $0.startsAt < input.appointment.startsAt }
+                 .max { $0.startsAt < $1.startsAt }
+         )
+     }
+ 
+-    /// The plan the visit is booked into, otherwise the most recently started one with sessions to go.
++    /// The plan the visit is booked into, otherwise the most recently started one that still runs.
+     private static func plan(
+-        for appointment: Appointment, plans: [SessionPlan], appointments: [Appointment], calendar: Calendar
++        for appointment: Appointment, plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark],
++        calendar: Calendar
+     ) -> Plan? {
+         let linked = appointment.sessionPlanID.flatMap { id in plans.first { $0.id == id } }
+-        let chosen = linked ?? plans.sorted { $0.startDate > $1.startDate }.first { plan in
+-            !SessionPlanProgress.make(plan: plan, appointments: appointments, calendar: calendar).isFinished
+-        }
++        let chosen = linked ?? SessionPlanChoice.choices(
++            plans: plans, appointments: appointments, marks: marks, calendar: calendar
++        ).first?.plan
+         return chosen.map {
+-            Plan(
+-                name: $0.name, intervalWeeks: $0.intervalWeeks,
+-                progress: SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar)
++            let progress = SessionPlanProgress.make(
++                plan: $0, appointments: appointments, marks: marks, calendar: calendar
++            )
++            return Plan(
++                planID: $0.id, name: $0.title, intervalWeeks: $0.intervalWeeks, progress: progress,
++                isThisVisitsPlan: linked != nil, thisVisitsSession: progress.sessionNumber(ofAppointment: appointment.id)
+             )
+         }
+     }
+diff --git a/BelloHub/Screens/Appointments/Support/SessionPlanDraft.swift b/BelloHub/Screens/Appointments/Support/SessionPlanDraft.swift
+index afbb7918..209ffa62 100644
+--- a/BelloHub/Screens/Appointments/Support/SessionPlanDraft.swift
++++ b/BelloHub/Screens/Appointments/Support/SessionPlanDraft.swift
+@@ -7,17 +7,25 @@ import Foundation
+ 
+ /// What the plan form holds while she edits it (4.8).
+ struct SessionPlanDraft: Equatable, Sendable {
++    var serviceID: UUID?
+     var name = ""
++    /// A starting value for the stepper, not advice: the service's own follow-up interval replaces it when she picks
++    /// a service that has one (`SessionPlanViewModel.selectService`).
+     var totalSessions = 6
+     var intervalWeeks = 4
++    var sessionsBefore = 0
++    var notes = ""
+     var remindToRebook = true
+ 
+     init() {}
+ 
+     init(plan: SessionPlan) {
++        serviceID = plan.serviceID
+         name = plan.name
+         totalSessions = plan.totalSessions
+         intervalWeeks = plan.intervalWeeks
++        sessionsBefore = plan.sessionsBefore ?? 0
++        notes = plan.notes ?? ""
+         remindToRebook = plan.remindToRebook
+     }
+ }
+diff --git a/BelloHub/Screens/Appointments/Support/SessionPlanRules.swift b/BelloHub/Screens/Appointments/Support/SessionPlanRules.swift
+index d78b182d..5bf03fe6 100644
+--- a/BelloHub/Screens/Appointments/Support/SessionPlanRules.swift
++++ b/BelloHub/Screens/Appointments/Support/SessionPlanRules.swift
+@@ -5,52 +5,81 @@
+ 
+ import Foundation
+ 
+-/// The rules of the plan form (4.8): the allowed sizes, whether it can be saved, which plan the screen opens on and
+-/// the timeline a draft would produce. Pure.
++/// The rules of the plan form (4.8): the allowed sizes, whether it can be saved, the plan a draft stores, its ending,
++/// and the timeline a draft would produce. Pure.
+ enum SessionPlanRules {
+-    static let sessionRange = 2...24
+-    static let intervalWeekRange = 1...12
++    static let sessionRange = 2...30
++    static let intervalWeekRange = 1...26
+     static let maxNameLength = 60
++    static let maxNotesLength = 1_000
+ 
++    /// A plan needs a service or a name of hers (a plan with no service yet, a service since deleted), sizes in range,
++    /// and fewer sessions done before than in the plan.
+     static func canSave(_ draft: SessionPlanDraft) -> Bool {
+-        let name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
+-        return !name.isEmpty && name.count <= maxNameLength && sessionRange.contains(draft.totalSessions)
+-            && intervalWeekRange.contains(draft.intervalWeeks)
++        let name = trimmed(draft.name)
++        return (draft.serviceID != nil || !name.isEmpty) && name.count <= maxNameLength
++            && sessionRange.contains(draft.totalSessions) && intervalWeekRange.contains(draft.intervalWeeks)
++            && (0..<draft.totalSessions).contains(draft.sessionsBefore) && trimmed(draft.notes).count <= maxNotesLength
+     }
+ 
+-    /// The plan the screen opens on: the one in progress, otherwise the latest one (finished), otherwise nothing, and
+-    /// the form starts a new plan.
+-    static func openingPlan(plans: [SessionPlan], appointments: [Appointment], calendar: Calendar) -> SessionPlan? {
+-        let newestFirst = plans.sorted { $0.startDate > $1.startDate }
+-        return newestFirst.first {
+-            !SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar).isFinished
+-        } ?? newestFirst.first
++    /// How many sessions she may say were done before: always at least one left to do.
++    static func beforeRange(totalSessions: Int) -> ClosedRange<Int> {
++        0...max(totalSessions - 1, 0)
+     }
+ 
+-    /// The plan to store: `existing` with the draft's values, or a new one that starts at `now`.
++    /// The plan to store: `existing` with the draft's values, or a new one that starts at `now`. The service's name is
++    /// copied, so a renamed or deleted service never renames the plan.
+     static func plan(
+-        from draft: SessionPlanDraft, clientID: UUID, existing: SessionPlan?, now: Date, id: UUID = UUID()
++        from draft: SessionPlanDraft, clientID: UUID, existing: SessionPlan?, services: [Service], now: Date,
++        id: UUID = UUID()
+     ) -> SessionPlan {
+         var plan = existing ?? SessionPlan(
+             id: id, clientID: clientID, name: "", totalSessions: draft.totalSessions,
+             intervalWeeks: draft.intervalWeeks, startDate: now, remindToRebook: draft.remindToRebook
+         )
+-        plan.name = draft.name.trimmingCharacters(in: .whitespacesAndNewlines)
++        if draft.serviceID != plan.serviceID || plan.serviceName == nil {
++            plan.serviceName = services.first { $0.id == draft.serviceID }?.name
++        }
++        plan.serviceID = draft.serviceID
++        plan.name = trimmed(draft.name)
+         plan.totalSessions = draft.totalSessions
+         plan.intervalWeeks = draft.intervalWeeks
++        plan.sessionsBefore = draft.sessionsBefore > 0 ? draft.sessionsBefore : nil
++        let notes = trimmed(draft.notes)
++        plan.notes = notes.isEmpty ? nil : notes
+         plan.remindToRebook = draft.remindToRebook
+         return plan
+     }
+ 
+-    /// The steps the draft would give, drawn from the client's completed visits, so changing a number moves the dates
+-    /// at once.
++    /// She finished or stopped the plan at `now`.
++    static func ended(_ plan: SessionPlan, as ending: SessionPlanEnding, now: Date) -> SessionPlan {
++        var ended = plan
++        ended.ending = ending
++        ended.endedAt = now
++        return ended
++    }
++
++    /// She took the plan up again: it runs, and its reminder with it.
++    static func resumed(_ plan: SessionPlan) -> SessionPlan {
++        var running = plan
++        running.ending = nil
++        running.endedAt = nil
++        return running
++    }
++
++    /// The steps the draft would give, drawn from the client's visits linked to the plan, so changing a number moves
++    /// the dates at once.
+     static func timeline(
+-        for draft: SessionPlanDraft, existing: SessionPlan?, appointments: [Appointment], now: Date,
+-        calendar: Calendar
++        for draft: SessionPlanDraft, existing: SessionPlan?, appointments: [Appointment], marks: [RecordMark],
++        now: Date, calendar: Calendar
+     ) -> SessionPlanProgress {
+         // The client id does not matter here: progress is read from the visits linked to the plan's id.
+-        let plan = plan(from: draft, clientID: existing?.clientID ?? UUID(), existing: existing, now: now,
+-                        id: existing?.id ?? UUID())
+-        return SessionPlanProgress.make(plan: plan, appointments: appointments, calendar: calendar)
++        let plan = plan(from: draft, clientID: existing?.clientID ?? UUID(), existing: existing, services: [],
++                        now: now, id: existing?.id ?? UUID())
++        return SessionPlanProgress.make(plan: plan, appointments: appointments, marks: marks, calendar: calendar)
++    }
++
++    private static func trimmed(_ text: String) -> String {
++        text.trimmingCharacters(in: .whitespacesAndNewlines)
+     }
+ }
+diff --git a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentContent.swift b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentContent.swift
+index 0ac4043f..aed7d37a 100644
+--- a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentContent.swift
++++ b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentContent.swift
+@@ -97,6 +97,7 @@ struct NewAppointmentContent: View {
+                             .accessibilityIdentifier("newAppointment.error")
+                     }
+                     clientSection
++                    if !viewModel.planChoices.isEmpty { NewAppointmentPlanSection(viewModel: viewModel) }
+                     visitTypeSection
+                     serviceSection
+                     durationRow
+diff --git a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentPlanSection.swift b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentPlanSection.swift
+new file mode 100644
+index 00000000..f1a8497e
+--- /dev/null
++++ b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentPlanSection.swift
+@@ -0,0 +1,48 @@
++//
++//  NewAppointmentPlanSection.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// "Part of a plan" on New appointment (D62-9): shown only when the chosen client has a treatment plan running. A
++/// native menu picker with "Not part of a plan" first; each plan says which session this visit would be.
++struct NewAppointmentPlanSection: View {
++    @Bindable var viewModel: NewAppointmentViewModel
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        VStack(alignment: .leading, spacing: 0) {
++            SectionHeader(title: "newAppointment.section.plan")
++            Picker(selection: selection) {
++                Text("newAppointment.plan.none").tag(UUID?.none)
++                ForEach(viewModel.planChoices) { choice in
++                    Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
++                }
++            } label: {
++                Text("newAppointment.section.plan")
++            }
++            .pickerStyle(.menu)
++            .labelsHidden()
++            .tint(Palette.ink)
++            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
++            .padding(.horizontal, Spacing.md)
++            .belloCard(cornerRadius: Radius.tile)
++            .accessibilityIdentifier("newAppointment.planPicker")
++        }
++    }
++
++    private var selection: Binding<UUID?> {
++        Binding(get: { viewModel.chosenPlanID }, set: { viewModel.selectPlan($0) })
++    }
++
++    /// "Legs, spring · session 3 of 6".
++    private func label(_ choice: SessionPlanChoice) -> String {
++        let name = choice.plan.title
++        let session = choice.nextSession
++        let total = choice.progress.totalSessions
++        return LocalizedStringResource(
++            "newAppointment.plan.option", defaultValue: "\(name) · session \(session) of \(total)"
++        ).resolved(in: locale)
++    }
++}
+diff --git a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Messages.swift b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Messages.swift
+index 62ef1cd0..36ea2583 100644
+--- a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Messages.swift
++++ b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Messages.swift
+@@ -13,3 +13,45 @@ extension NewAppointmentViewModel {
+         ))
+     }
+ }
++
++// MARK: - Confirmation Message
++
++extension NewAppointmentViewModel {
++    /// Builds the confirmation message for the booked appointment, including client name, service, date, time,
++    /// full address and booking link.
++    func confirmationMessageText(formatters: Formatters) -> String {
++        guard let client = selectedClient, let service = selectedService, let start else { return "" }
++        let localization = profileService.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
++        let confirmReply = bookingSetup.quickReplies.first { $0.builtInKey == BuiltInQuickReply.confirm.rawValue }
++        // The public booking page would invite this client to book a second visit while registration is pending.
++        let link = exclusiveManageLink
++        let location = bookingSetup.setup.location
++        let profile = profileService.profile
++        let businessName = profile?.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
++        let businessDisplay = (businessName?.isEmpty == false ? businessName : profile?.displayName) ?? ""
++        let input = BookingConfirmationText.Input(
++            client: client, serviceName: service.name, startsAt: start, link: link,
++            location: location, businessName: businessDisplay, confirmReply: confirmReply,
++            localization: localization, formatters: formatters
++        )
++        return BookingConfirmationText.text(for: input)
++    }
++
++    /// Opens WhatsApp with the confirmation message ready to send to the client.
++    func sendConfirmationWhatsApp(messageText: String) async {
++        guard let client = selectedClient else { return }
++        confirmationOutcome = await messages.send(
++            text: messageText, to: client.id, phoneE164: client.phoneE164,
++            template: BuiltInQuickReply.confirm.rawValue, preferred: .whatsapp, now: now()
++        )
++    }
++
++    /// Opens Messages (SMS / iMessage) with the confirmation message ready to send to the client.
++    func sendConfirmationSMS(messageText: String) async {
++        guard let client = selectedClient else { return }
++        confirmationOutcome = await messages.send(
++            text: messageText, to: client.id, phoneE164: client.phoneE164,
++            template: BuiltInQuickReply.confirm.rawValue, preferred: .messages, now: now()
++        )
++    }
++}
+diff --git a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Plan.swift b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Plan.swift
+new file mode 100644
+index 00000000..b1e70287
+--- /dev/null
++++ b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel+Plan.swift
+@@ -0,0 +1,48 @@
++//
++//  NewAppointmentViewModel+Plan.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// "Part of a plan" (D62-9): the client's running treatment plans, the one this visit is a session of, and the service
++/// that follows from choosing one. Only the visit's link is stored; the plan itself is not touched by booking.
++extension NewAppointmentViewModel {
++    var chosenPlan: SessionPlanChoice? { planChoices.first { $0.id == sessionPlanID } }
++
++    /// The plan the booking is stored with: only one of the client's running plans.
++    var chosenPlanID: UUID? { chosenPlan?.id }
++
++    /// Reads the chosen client's plans and where she is in each. A plan that cannot be read hides the section; the
++    /// booking itself never depends on it.
++    func loadPlans() async {
++        guard let clientID, let repository = vault.repository else {
++            planChoices = []
++            return
++        }
++        let plans = (try? await repository.sessionPlans(for: clientID)) ?? []
++        guard !plans.isEmpty else {
++            planChoices = []
++            sessionPlanID = nil
++            return
++        }
++        let appointments = (try? await repository.appointments(for: clientID)) ?? context.clientAppointments
++        let marks = ((try? await repository.recordMarks()) ?? []).filter { $0.clientID == clientID }
++        planChoices = SessionPlanChoice.choices(
++            plans: plans, appointments: appointments, marks: marks, calendar: days.calendar
++        )
++        if chosenPlan == nil { sessionPlanID = nil }
++        if let plan = chosenPlan?.plan { useService(of: plan) }
++    }
++
++    /// She chose a plan (or none). A plan's service becomes the visit's when it is still offered; she can change it.
++    func selectPlan(_ id: UUID?) {
++        sessionPlanID = id
++        if let plan = chosenPlan?.plan { useService(of: plan) }
++    }
++
++    private func useService(of plan: SessionPlan) {
++        guard let serviceID = plan.serviceID, services.contains(where: { $0.id == serviceID }) else { return }
++        selectService(serviceID)
++    }
++}
+diff --git a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel.swift b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel.swift
+index a4d76fba..ca0c57cf 100644
+--- a/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel.swift
++++ b/BelloHub/Screens/Calendar/NewAppointment/NewAppointmentViewModel.swift
+@@ -19,6 +19,11 @@ final class NewAppointmentViewModel {
+     /// The day the time is on, as the start of the day in the business time zone.
+     private(set) var day: Date
+     private(set) var start: Date?
++    /// The treatment plan this visit is a session of (D62-9); set from the plan's "Book session", changed in "Part of
++    /// a plan" (`NewAppointmentViewModel+Plan`).
++    var sessionPlanID: UUID?
++    /// The client's running plans; empty hides "Part of a plan".
++    var planChoices: [SessionPlanChoice] = []
+ 
+     // MARK: - What the screen shows
+     private(set) var clients: [Client] = []
+@@ -37,18 +42,21 @@ final class NewAppointmentViewModel {
+     /// The client's exclusive manage link minted when booking if online booking is configured.
+     private(set) var exclusiveManageLink: String?
+     /// How the last "Send" on the confirmation screen ended; nil before she taps.
+-    private(set) var confirmationOutcome: MessageService.Outcome?
++    /// Set by `NewAppointmentViewModel+Messages`.
++    var confirmationOutcome: MessageService.Outcome?
+ 
+     let days: CalendarDays
+     let timeZoneID: String
+     private let appointmentService: AppointmentService
+     let bookingSetup: BookingSetupService
+-    private let vault: VaultService
+-    private let profileService: ProfileService
+-    private let messages: MessageService
++    /// Read by `NewAppointmentViewModel+Plan` too.
++    let vault: VaultService
++    // Internal for the confirmation message (`NewAppointmentViewModel+Messages`).
++    let profileService: ProfileService
++    let messages: MessageService
+     private let clientLinks: ClientLinkService?
+     private let loader: SchedulingContextLoader
+-    private let now: @Sendable () -> Date
++    let now: @Sendable () -> Date
+     private var contextGeneration = 0
+ 
+     init(
+@@ -77,8 +85,10 @@ final class NewAppointmentViewModel {
+         self.clientID = clientID
+         serviceID = prefill.serviceID
+         visitType = prefill.visitType
++        sessionPlanID = prefill.sessionPlanID
+         start = startsAt
+-        day = days.start(of: startsAt ?? now())
++        // A plan's suggested day that is already past opens today: the session is due now.
++        day = days.start(of: startsAt ?? prefill.day.map { max($0, now()) } ?? now())
+     }
+ 
+     // MARK: - Reading
+@@ -193,6 +203,7 @@ final class NewAppointmentViewModel {
+         // A prefilled service that is gone or switched off falls back to the first one, like no service at all.
+         if !services.contains(where: { $0.id == serviceID }) { serviceID = services.first?.id }
+         await refreshContext()
++        await loadPlans()
+     }
+ 
+     // MARK: - Booking
+@@ -212,7 +223,8 @@ final class NewAppointmentViewModel {
+         let appointment = AppointmentBuilder.appointment(
+             from: AppointmentBuilder.Choice(
+                 clientID: clientID, service: service, visitType: visitType, addOns: chosenAddOns,
+-                guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id
++                guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id,
++                sessionPlanID: chosenPlanID
+             ),
+             now: now()
+         )
+@@ -264,7 +276,9 @@ final class NewAppointmentViewModel {
+             clients = loaded.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+         }
+         clientID = id
++        sessionPlanID = nil
+         await refreshContext()
++        await loadPlans()
+     }
+ 
+     // MARK: - Private
+@@ -309,7 +323,13 @@ extension NewAppointmentViewModel {
+     func selectClient(_ id: UUID) {
+         guard id != clientID else { return }
+         clientID = id
+-        Task { await refreshContext() }
++        // A plan is one client's: another client starts in none.
++        sessionPlanID = nil
++        planChoices = []
++        Task {
++            await refreshContext()
++            await loadPlans()
++        }
+     }
+ 
+     func selectService(_ id: UUID) {
+@@ -353,45 +373,3 @@ extension NewAppointmentViewModel {
+         start = days.date(on: day, minutes: minutes)
+     }
+ }
+-
+-// MARK: - Confirmation Message
+-
+-extension NewAppointmentViewModel {
+-    /// Builds the confirmation message for the booked appointment, including client name, service, date, time,
+-    /// full address and booking link.
+-    func confirmationMessageText(formatters: Formatters) -> String {
+-        guard let client = selectedClient, let service = selectedService, let start else { return "" }
+-        let localization = profileService.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
+-        let confirmReply = bookingSetup.quickReplies.first { $0.builtInKey == BuiltInQuickReply.confirm.rawValue }
+-        // The public booking page would invite this client to book a second visit while registration is pending.
+-        let link = exclusiveManageLink
+-        let location = bookingSetup.setup.location
+-        let profile = profileService.profile
+-        let businessName = profile?.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
+-        let businessDisplay = (businessName?.isEmpty == false ? businessName : profile?.displayName) ?? ""
+-        let input = BookingConfirmationText.Input(
+-            client: client, serviceName: service.name, startsAt: start, link: link,
+-            location: location, businessName: businessDisplay, confirmReply: confirmReply,
+-            localization: localization, formatters: formatters
+-        )
+-        return BookingConfirmationText.text(for: input)
+-    }
+-
+-    /// Opens WhatsApp with the confirmation message ready to send to the client.
+-    func sendConfirmationWhatsApp(messageText: String) async {
+-        guard let client = selectedClient else { return }
+-        confirmationOutcome = await messages.send(
+-            text: messageText, to: client.id, phoneE164: client.phoneE164,
+-            template: BuiltInQuickReply.confirm.rawValue, preferred: .whatsapp, now: now()
+-        )
+-    }
+-
+-    /// Opens Messages (SMS / iMessage) with the confirmation message ready to send to the client.
+-    func sendConfirmationSMS(messageText: String) async {
+-        guard let client = selectedClient else { return }
+-        confirmationOutcome = await messages.send(
+-            text: messageText, to: client.id, phoneE164: client.phoneE164,
+-            template: BuiltInQuickReply.confirm.rawValue, preferred: .messages, now: now()
+-        )
+-    }
+-}
+diff --git a/BelloHub/Screens/Calendar/Support/AppointmentBuilder.swift b/BelloHub/Screens/Calendar/Support/AppointmentBuilder.swift
+index 0775f51d..6a6c68e7 100644
+--- a/BelloHub/Screens/Calendar/Support/AppointmentBuilder.swift
++++ b/BelloHub/Screens/Calendar/Support/AppointmentBuilder.swift
+@@ -18,6 +18,8 @@ enum AppointmentBuilder {
+         var startsAt: Date
+         /// The visit a reaction check looks at again.
+         var linkedAppointmentID: UUID?
++        /// The treatment plan the visit is a session of (D62-9).
++        var sessionPlanID: UUID?
+     }
+ 
+     static func totalMinutes(_ choice: Choice) -> Int {
+@@ -37,7 +39,7 @@ enum AppointmentBuilder {
+             addOns: choice.addOns.map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) },
+             guests: choice.guestNames.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) },
+             serviceTiming: choice.service.visitTiming, serviceMinutes: choice.service.durationMinutes,
+-            createdAt: now
++            sessionPlanID: choice.sessionPlanID, createdAt: now
+         )
+     }
+ 
+diff --git a/BelloHub/Screens/Clients/ClientsTabView.swift b/BelloHub/Screens/Clients/ClientsTabView.swift
+index 50a8c52b..e54b1b4a 100644
+--- a/BelloHub/Screens/Clients/ClientsTabView.swift
++++ b/BelloHub/Screens/Clients/ClientsTabView.swift
+@@ -86,6 +86,8 @@ struct ClientsTabView: View {
+             )
+         case .health(let clientID):
+             ClientHealthView(clientID: clientID)
++        case .sessionPlan(let clientID, let planID):
++            SessionPlanView(clientID: clientID, planID: planID)
+         }
+     }
+ 
+diff --git a/BelloHub/Screens/Clients/Profile/ClientPlansSection.swift b/BelloHub/Screens/Clients/Profile/ClientPlansSection.swift
+new file mode 100644
+index 00000000..37868a15
+--- /dev/null
++++ b/BelloHub/Screens/Clients/Profile/ClientPlansSection.swift
+@@ -0,0 +1,77 @@
++//
++//  ClientPlansSection.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// The client's treatment plans on her record (D62-9): a card for each plan that runs (or has every session done), and
++/// the finished or stopped ones folded under "Past plans". Nothing shows for a client with no plan; "New treatment
++/// plan" is in the record's menu.
++struct ClientPlansSection: View {
++    let snapshot: ClientProfileSnapshot
++    let formatters: Formatters
++    let onOpen: (SessionPlan) -> Void
++    @State private var showsPast = false
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        if !snapshot.plans.isEmpty {
++            VStack(alignment: .leading, spacing: Spacing.sm) {
++                ForEach(snapshot.currentPlans) { entry in
++                    SessionPlanCard(entry: entry, formatters: formatters) { onOpen(entry.plan) }
++                }
++                if !snapshot.pastPlans.isEmpty { past }
++            }
++            .accessibilityIdentifier("clientProfile.plans")
++        }
++    }
++
++    private var past: some View {
++        DisclosureGroup(isExpanded: $showsPast) {
++            VStack(spacing: 0) {
++                ForEach(snapshot.pastPlans) { entry in pastRow(entry) }
++            }
++        } label: {
++            Text(LocalizedStringResource(
++                "clientProfile.plans.past", defaultValue: "Past plans (\(snapshot.pastPlans.count))"
++            ).localized(in: locale))
++            .font(Typography.metaStrong)
++            .foregroundStyle(Palette.ink2)
++        }
++        .tint(Palette.ink2)
++        .accessibilityIdentifier("clientProfile.plans.past")
++    }
++
++    private func pastRow(_ entry: ClientProfileSnapshot.PlanEntry) -> some View {
++        Button { onOpen(entry.plan) } label: {
++            HStack(spacing: Spacing.row) {
++                VStack(alignment: .leading, spacing: Spacing.xxs) {
++                    Text(verbatim: entry.plan.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
++                    Text(ended(entry)).font(Typography.meta).foregroundStyle(Palette.ink2)
++                }
++                Spacer(minLength: Spacing.sm)
++                Image(icon: .forward)
++                    .font(.system(size: 13, weight: .semibold))
++                    .foregroundStyle(Palette.ink2)
++                    .flipsForRightToLeftLayoutDirection(true)
++                    .accessibilityHidden(true)
++            }
++            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
++            .contentShape(Rectangle())
++        }
++        .buttonStyle(.plain)
++        .accessibilityElement(children: .combine)
++        .accessibilityIdentifier("clientProfile.pastPlan.\(entry.plan.id.uuidString)")
++    }
++
++    /// "Finished · 4 of 6 done".
++    private func ended(_ entry: ClientProfileSnapshot.PlanEntry) -> String {
++        let how = (entry.plan.ending ?? .finished).title.resolved(in: locale)
++        let done = entry.progress.completedSessions
++        let total = entry.progress.totalSessions
++        return LocalizedStringResource(
++            "clientProfile.plans.pastLine", defaultValue: "\(how) · \(done) of \(total) done"
++        ).resolved(in: locale)
++    }
++}
+diff --git a/BelloHub/Screens/Clients/Profile/ClientProfileView.swift b/BelloHub/Screens/Clients/Profile/ClientProfileView.swift
+index 036dee13..a1096f97 100644
+--- a/BelloHub/Screens/Clients/Profile/ClientProfileView.swift
++++ b/BelloHub/Screens/Clients/Profile/ClientProfileView.swift
+@@ -115,8 +115,8 @@ struct ClientProfileView: View {
+                 }
+                 .buttonStyle(.belloPrimary)
+                 .accessibilityIdentifier("clientRecord.registerButton")
+-                if let plan = snapshot.plan {
+-                    SessionPlanCard(plan: plan, formatters: formatters)
++                ClientPlansSection(snapshot: snapshot, formatters: formatters) { plan in
++                    onOpen(.sessionPlan(clientID: client.id, planID: plan.id))
+                 }
+                 ClientRecordSectionPicker(selection: $viewModel.section)
+                     .padding(.top, Spacing.sm)
+@@ -175,6 +175,10 @@ struct ClientProfileView: View {
+                 Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
+             }
+             .accessibilityIdentifier("clientRecord.menu.book")
++            Button { onOpen(.sessionPlan(clientID: clientID, planID: nil)) } label: {
++                Label { Text("clientRecord.menu.newPlan") } icon: { Image(icon: .repeatArrows) }
++            }
++            .accessibilityIdentifier("clientRecord.menu.newPlan")
+             Button {
+                 onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
+             } label: {
+diff --git a/BelloHub/Screens/Clients/Profile/ClientProfileViewModel.swift b/BelloHub/Screens/Clients/Profile/ClientProfileViewModel.swift
+index 0cf1915d..2ab7c5bf 100644
+--- a/BelloHub/Screens/Clients/Profile/ClientProfileViewModel.swift
++++ b/BelloHub/Screens/Clients/Profile/ClientProfileViewModel.swift
+@@ -195,17 +195,20 @@ final class ClientProfileViewModel {
+                 return
+             }
+             let appointments = try await repository.appointments(for: clientID)
++            let records = try await repository.records(for: clientID)
+             let input = ClientProfileBuilder.Input(
+                 client: client,
+                 appointments: appointments,
+                 plans: try await repository.sessionPlans(for: clientID),
++                marks: records.map(RecordMark.init),
+                 forms: try await repository.healthForms(for: clientID),
+                 consents: try await repository.consents(for: clientID)
+             )
+             let moment = now()
+             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
+             timeline = ClientTimelineBuilder.make(
+-                try await timelineInput(repository, appointments: appointments), now: moment, list: formatters.list
++                try await timelineInput(repository, records: records, appointments: appointments), now: moment,
++                list: formatters.list
+             )
+             isMissing = false
+             errorMessage = nil
+@@ -217,9 +220,8 @@ final class ClientProfileViewModel {
+ 
+     /// Everything of hers the timeline groups: records with their corrections, photos (metadata only) and incidents.
+     private func timelineInput(
+-        _ repository: any ClientRecordRepository, appointments: [Appointment]
++        _ repository: any ClientRecordRepository, records: [TreatmentRecord], appointments: [Appointment]
+     ) async throws -> ClientTimelineBuilder.Input {
+-        let records = try await repository.records(for: clientID)
+         var corrections: [RecordCorrection] = []
+         for record in records where !record.isDraft {
+             corrections += try await repository.corrections(for: record.id)
+diff --git a/BelloHub/Screens/Clients/Profile/SessionPlanCard.swift b/BelloHub/Screens/Clients/Profile/SessionPlanCard.swift
+index 57501f8a..568120b0 100644
+--- a/BelloHub/Screens/Clients/Profile/SessionPlanCard.swift
++++ b/BelloHub/Screens/Clients/Profile/SessionPlanCard.swift
+@@ -5,38 +5,54 @@
+ 
+ import SwiftUI
+ 
+-/// Where she is in a series of sessions ("Skin barrier repair, session 3 of 6, every 4 weeks"). Informational: the
+-/// session plan screen (4.8) is the calendar stage's, so there is no chevron and no tap until it exists.
++/// One treatment plan on the client's record ("Legs, spring · Session 3 of 6 · every 4 weeks"). Tapping opens the plan
++/// (4.8), where she books the next session, edits, finishes or stops it.
+ struct SessionPlanCard: View {
+-    let plan: ClientProfileSnapshot.ActivePlan
++    let entry: ClientProfileSnapshot.PlanEntry
+     let formatters: Formatters
++    let onOpen: () -> Void
+     @Environment(\.locale) private var locale
+ 
+     var body: some View {
+-        HStack(spacing: Spacing.row) {
+-            Image(icon: .repeatArrows)
+-                .font(.system(size: 17, weight: .medium))
+-                .foregroundStyle(Palette.sageText)
+-                .accessibilityHidden(true)
+-            VStack(alignment: .leading, spacing: Spacing.xxs) {
+-                Text(verbatim: plan.plan.name)
+-                    .font(Typography.bodyStrong)
+-                Text(progress)
+-                    .font(Typography.meta)
++        Button(action: onOpen) {
++            HStack(spacing: Spacing.row) {
++                Image(icon: .repeatArrows)
++                    .font(.system(size: 17, weight: .medium))
++                    .accessibilityHidden(true)
++                VStack(alignment: .leading, spacing: Spacing.xxs) {
++                    Text(verbatim: entry.plan.title)
++                        .font(Typography.bodyStrong)
++                        .multilineTextAlignment(.leading)
++                    Text(progress)
++                        .font(Typography.meta)
++                        .multilineTextAlignment(.leading)
++                }
++                Spacer(minLength: Spacing.sm)
++                Image(icon: .forward)
++                    .font(.system(size: 13, weight: .semibold))
++                    .flipsForRightToLeftLayoutDirection(true)
++                    .accessibilityHidden(true)
+             }
+-            Spacer(minLength: 0)
++            .foregroundStyle(Palette.sageText)
++            .padding(Spacing.md)
++            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
++            .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
++            .contentShape(Rectangle())
+         }
+-        .foregroundStyle(Palette.sageText)
+-        .padding(Spacing.md)
+-        .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
++        .buttonStyle(.plain)
+         .accessibilityElement(children: .combine)
+-        .accessibilityIdentifier("clientProfile.plan")
++        .accessibilityHint(Text("clientProfile.plan.openHint"))
++        .accessibilityIdentifier("clientProfile.plan.\(entry.plan.id.uuidString)")
+     }
+ 
+     private var progress: LocalizedStringResource {
+-        let session = plan.progress.currentSessionNumber ?? plan.progress.totalSessions
+-        let total = plan.progress.totalSessions
+-        let every = formatters.weeks(plan.plan.intervalWeeks)
++        let total = entry.progress.totalSessions
++        guard let session = entry.progress.currentSessionNumber else {
++            return LocalizedStringResource(
++                "clientProfile.plan.allDone", defaultValue: "All \(total) sessions done"
++            ).localized(in: locale)
++        }
++        let every = formatters.weeks(entry.plan.intervalWeeks)
+         return LocalizedStringResource(
+             "clientProfile.plan.progress", defaultValue: "Session \(session) of \(total) · every \(every)"
+         ).localized(in: locale)
+diff --git a/BelloHub/Screens/Clients/Support/ClientProfileBuilder.swift b/BelloHub/Screens/Clients/Support/ClientProfileBuilder.swift
+index 6e00baf8..8380555a 100644
+--- a/BelloHub/Screens/Clients/Support/ClientProfileBuilder.swift
++++ b/BelloHub/Screens/Clients/Support/ClientProfileBuilder.swift
+@@ -13,6 +13,8 @@ enum ClientProfileBuilder {
+         let client: Client
+         var appointments: [Appointment] = []
+         var plans: [SessionPlan] = []
++        /// Her records reduced to their links: visits recorded for a plan count in it.
++        var marks: [RecordMark] = []
+         var forms: [HealthForm] = []
+         var consents: [ConsentRecord] = []
+     }
+@@ -25,21 +27,25 @@ enum ClientProfileBuilder {
+             habits: HabitsCalculator.habits(for: client.id, appointments: own, now: now, calendar: calendar),
+             lastVisit: own.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt },
+             nextAppointment: own.filter { $0.status.holdsTime && $0.startsAt >= now }.min { $0.startsAt < $1.startsAt },
+-            plan: activePlan(plans: input.plans, appointments: own, calendar: calendar),
++            plans: plans(input.plans, appointments: own, marks: input.marks, calendar: calendar),
+             consents: input.consents.sorted { $0.effectiveDate > $1.effectiveDate },
+             forms: input.forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }
+         )
+     }
+ 
+-    /// The most recently started plan that still has sessions to go.
+-    private static func activePlan(plans: [SessionPlan], appointments: [Appointment], calendar: Calendar)
+-        -> ClientProfileSnapshot.ActivePlan? {
++    /// Every plan with its progress and status, the most recently started first.
++    private static func plans(
++        _ plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], calendar: Calendar
++    ) -> [ClientProfileSnapshot.PlanEntry] {
+         plans
+-            .sorted { $0.startDate > $1.startDate }
+-            .lazy
+-            .map { ClientProfileSnapshot.ActivePlan(
+-                plan: $0, progress: SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar)
+-            ) }
+-            .first { !$0.progress.isFinished }
++            .sorted { ($0.startDate, $0.id.uuidString) > ($1.startDate, $1.id.uuidString) }
++            .map { plan in
++                let progress = SessionPlanProgress.make(
++                    plan: plan, appointments: appointments, marks: marks, calendar: calendar
++                )
++                return ClientProfileSnapshot.PlanEntry(
++                    plan: plan, progress: progress, status: SessionPlanStatus.of(plan, progress: progress)
++                )
++            }
+     }
+ }
+diff --git a/BelloHub/Screens/Clients/Support/ClientProfileSnapshot.swift b/BelloHub/Screens/Clients/Support/ClientProfileSnapshot.swift
+index 5c1863ed..bb4d34c0 100644
+--- a/BelloHub/Screens/Clients/Support/ClientProfileSnapshot.swift
++++ b/BelloHub/Screens/Clients/Support/ClientProfileSnapshot.swift
+@@ -7,18 +7,31 @@ import Foundation
+ 
+ /// A client's profile as the screen shows it, computed once per change of the vault.
+ struct ClientProfileSnapshot: Equatable, Sendable {
+-    /// A series of sessions that is not finished, with where she is in it.
+-    struct ActivePlan: Equatable, Sendable {
++    /// One of her treatment plans, with where the client is in it.
++    struct PlanEntry: Equatable, Sendable, Identifiable {
+         let plan: SessionPlan
+         let progress: SessionPlanProgress
++        let status: SessionPlanStatus
++
++        var id: UUID { plan.id }
+     }
+ 
+     let client: Client
+     let habits: ClientHabits
+     let lastVisit: Appointment?
+     let nextAppointment: Appointment?
+-    let plan: ActivePlan?
++    /// Her treatment plans, the most recently started first.
++    var plans: [PlanEntry] = []
+     /// Her consent notes and health forms, newest first, for the record's "Documents" section.
+     var consents: [ConsentRecord] = []
+     var forms: [HealthForm] = []
++
++    /// The plans shown as cards: running, or with every session done and not yet marked finished.
++    var currentPlans: [PlanEntry] { plans.filter { $0.status == .active || $0.status == .allDone } }
++
++    /// Finished and stopped plans, kept behind "Past plans".
++    var pastPlans: [PlanEntry] { plans.filter { $0.status == .finished || $0.status == .stopped } }
++
++    /// The plan in progress, for the places that show one.
++    var plan: PlanEntry? { plans.first { $0.status == .active } }
+ }
+diff --git a/BelloHub/Screens/Clients/Support/ClientsRoute.swift b/BelloHub/Screens/Clients/Support/ClientsRoute.swift
+index 2756d0fc..110b0af3 100644
+--- a/BelloHub/Screens/Clients/Support/ClientsRoute.swift
++++ b/BelloHub/Screens/Clients/Support/ClientsRoute.swift
+@@ -16,4 +16,6 @@ enum ClientsRoute: Hashable, Sendable {
+     case knowledge(clientID: UUID)
+     /// 4.5 ClientHealth.
+     case health(clientID: UUID)
++    /// 4.8 One of her treatment plans; a new plan when `planID` is nil (D62-9).
++    case sessionPlan(clientID: UUID, planID: UUID?)
+ }
+diff --git a/BelloHub/Screens/FollowUps/FollowUpsContentView.swift b/BelloHub/Screens/FollowUps/FollowUpsContentView.swift
+index 3d6e30d8..21d01feb 100644
+--- a/BelloHub/Screens/FollowUps/FollowUpsContentView.swift
++++ b/BelloHub/Screens/FollowUps/FollowUpsContentView.swift
+@@ -125,7 +125,7 @@ struct FollowUpsContentView: View {
+     private func card(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {
+         FollowUpRowCard(
+             row: row, formatters: formatters, isSetAside: isSetAside,
+-            onAction: perform, onBook: { agendaSheet = .newAppointment(clientID: $0, startsAt: nil) },
++            onAction: perform, onBook: { agendaSheet = FollowUpAction.booking(for: $0) },
+             onMarkSent: { markedSent += 1; viewModel.markSent($0) }, onSnooze: viewModel.snooze,
+             onDismiss: viewModel.dismiss,
+             onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing
+diff --git a/BelloHub/Screens/FollowUps/Rows/FollowUpRowCard.swift b/BelloHub/Screens/FollowUps/Rows/FollowUpRowCard.swift
+index cbe409e0..9bca5259 100644
+--- a/BelloHub/Screens/FollowUps/Rows/FollowUpRowCard.swift
++++ b/BelloHub/Screens/FollowUps/Rows/FollowUpRowCard.swift
+@@ -14,7 +14,7 @@ struct FollowUpRowCard: View {
+     /// True in the "Set aside" section: each reason offers "Bring back" instead of its actions.
+     var isSetAside = false
+     let onAction: (FollowUpAction) -> Void
+-    let onBook: (UUID) -> Void
++    let onBook: (FollowUpItem) -> Void
+     let onMarkSent: (FollowUpItem) -> Void
+     let onSnooze: (FollowUpItem) -> Void
+     let onDismiss: (FollowUpItem) -> Void
+@@ -80,7 +80,7 @@ struct FollowUpRowCard: View {
+                     .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
+             }
+             if FollowUpAction.offersBooking(item) {
+-                Button { onBook(item.clientID) } label: { Text("followUpQueue.action.book") }
++                Button { onBook(item) } label: { Text("followUpQueue.action.book") }
+                     .buttonStyle(.belloChip(selected: false))
+                     .accessibilityIdentifier("followUps.book.\(item.occurrence)")
+             }
+diff --git a/BelloHub/Screens/FollowUps/Support/FollowUpAction.swift b/BelloHub/Screens/FollowUps/Support/FollowUpAction.swift
+index 3171eb32..e63504d6 100644
+--- a/BelloHub/Screens/FollowUps/Support/FollowUpAction.swift
++++ b/BelloHub/Screens/FollowUps/Support/FollowUpAction.swift
+@@ -33,6 +33,16 @@ enum FollowUpAction: Equatable, Sendable {
+         }
+     }
+ 
++    /// What "Book" opens: New appointment for the client, with the service, the plan and the day the reason knows.
++    static func booking(for item: FollowUpItem) -> AgendaSheet {
++        .newAppointment(
++            clientID: item.clientID, startsAt: nil,
++            prefill: NewAppointmentPrefill(
++                serviceID: item.serviceID, sessionPlanID: item.sessionPlanID, day: item.suggestedDay
++            )
++        )
++    }
++
+     /// "Book" next to the message, for the reasons that end in a new visit.
+     static func offersBooking(_ item: FollowUpItem) -> Bool {
+         item.kind == .returnDue || item.kind == .notBack
+diff --git a/BelloHub/Screens/Records/Export/ExportRecordViewModel.swift b/BelloHub/Screens/Records/Export/ExportRecordViewModel.swift
+index 0d279eec..c4aca5a4 100644
+--- a/BelloHub/Screens/Records/Export/ExportRecordViewModel.swift
++++ b/BelloHub/Screens/Records/Export/ExportRecordViewModel.swift
+@@ -121,7 +121,9 @@ final class ExportRecordViewModel {
+                 photos: try await repository.photos(for: clientID),
+                 consents: try await repository.consents(for: clientID),
+                 healthForms: try await repository.healthForms(for: clientID),
+-                patchTests: try await repository.patchTests(for: clientID)
++                patchTests: try await repository.patchTests(for: clientID),
++                plans: try await repository.sessionPlans(for: clientID),
++                appointments: try await repository.appointments(for: clientID)
+             )
+             let content = RecordExportSelector.content(
+                 from: source, options: options, now: now(), calendar: business.calendar
+diff --git a/BelloHub/Screens/Records/Support/RecordExportContent.swift b/BelloHub/Screens/Records/Support/RecordExportContent.swift
+index a05b6ad0..2a05a43c 100644
+--- a/BelloHub/Screens/Records/Support/RecordExportContent.swift
++++ b/BelloHub/Screens/Records/Support/RecordExportContent.swift
+@@ -25,6 +25,12 @@ struct RecordExportContent: Equatable, Sendable {
+         var isEmpty: Bool { preferences.isEmpty && recurringRequests.isEmpty }
+     }
+ 
++    /// A treatment plan and where the client is in it. Her notes are nil here unless the options included them.
++    struct Plan: Equatable, Sendable {
++        var plan: SessionPlan
++        let progress: SessionPlanProgress
++    }
++
+     struct Treatment: Equatable, Sendable {
+         /// Internal notes are nil here unless the options included them.
+         var record: TreatmentRecord
+@@ -45,4 +51,6 @@ struct RecordExportContent: Equatable, Sendable {
+     var healthForms: [HealthForm] = []
+     /// Her patch-test log, newest first: with the health history.
+     var patchTests: [PatchTest] = []
++    /// Her treatment plans, the most recently started first: with the treatments.
++    var plans: [Plan] = []
+ }
+diff --git a/BelloHub/Screens/Records/Support/RecordExportDocumentBuilder.swift b/BelloHub/Screens/Records/Support/RecordExportDocumentBuilder.swift
+index aa9b5935..be617234 100644
+--- a/BelloHub/Screens/Records/Support/RecordExportDocumentBuilder.swift
++++ b/BelloHub/Screens/Records/Support/RecordExportDocumentBuilder.swift
+@@ -27,6 +27,7 @@ struct RecordExportDocumentBuilder {
+         if !content.patchTests.isEmpty { sections.append(patchTestSection(content.patchTests)) }
+         if let knowledge = content.knowledge { sections.append(knowledgeSection(knowledge)) }
+         if !content.consents.isEmpty { sections.append(consentSection(content.consents)) }
++        if !content.plans.isEmpty { sections.append(planSection(content.plans)) }
+         sections += content.treatments.map(treatmentSection)
+         if !content.incidents.isEmpty { sections.append(incidentSection(content.incidents)) }
+         let pictures = content.photos.compactMap { photo in photoData[photo.id].map { (photo, $0) } }
+@@ -128,6 +129,33 @@ struct RecordExportDocumentBuilder {
+         return Section(heading: resolve("exportRecord.doc.consent"), items: items)
+     }
+ 
++    /// Each plan as its name and service, then "4 of 6 sessions done · every 4 weeks", when it started, how it ended
++    /// and her notes when the copy carries them.
++    private func planSection(_ plans: [RecordExportContent.Plan]) -> Section {
++        let items = plans.map { entry -> RecordExportDocument.Item in
++            let plan = entry.plan
++            let done = entry.progress.completedSessions
++            let total = entry.progress.totalSessions
++            let every = formatters.weeks(plan.intervalWeeks)
++            let started = formatters.shortDate(plan.startDate)
++            var parts = [
++                resolve(LocalizedStringResource(
++                    "exportRecord.doc.plan.progress", defaultValue: "\(done) of \(total) sessions done · every \(every)"
++                )),
++                resolve(LocalizedStringResource("exportRecord.doc.plan.started", defaultValue: "Started \(started)"))
++            ]
++            if let ending = plan.ending {
++                let day = plan.endedAt.map(formatters.shortDate) ?? ""
++                parts.append("\(resolve(ending.title)) \(day)".trimmingCharacters(in: .whitespaces))
++            }
++            if let notes = plan.notes, !notes.isEmpty { parts.append(notes) }
++            let service = plan.serviceName.flatMap { $0 == plan.title ? nil : $0 }
++            let label = [plan.title, service].compactMap { $0 }.joined(separator: " · ")
++            return .line(label: label, value: parts.joined(separator: " · "))
++        }
++        return Section(heading: resolve("exportRecord.doc.plans"), items: items)
++    }
++
+     private func treatmentSection(_ treatment: RecordExportContent.Treatment) -> Section {
+         let record = treatment.record
+         // What the record says now, so a corrected value shows as corrected and the log below says why.
+diff --git a/BelloHub/Screens/Records/Support/RecordExportSelector.swift b/BelloHub/Screens/Records/Support/RecordExportSelector.swift
+index c06fddd9..a3e37981 100644
+--- a/BelloHub/Screens/Records/Support/RecordExportSelector.swift
++++ b/BelloHub/Screens/Records/Support/RecordExportSelector.swift
+@@ -13,7 +13,8 @@ import Foundation
+ /// - the photo or file of a signed paper is never included, only the label, the status and the date of each consent
+ ///   record (D55);
+ /// - everything else about her is in every copy (D62-3): with the health history, every health form she gave (the
+-///   answers) and her patch-test log; and always what she likes and asks for.
++///   answers) and her patch-test log; with the treatments, her treatment plans (D62-9; the plan's notes are hers, so
++///   only where internal notes are allowed); and always what she likes and asks for.
+ enum RecordExportSelector {
+     static func content(
+         from source: RecordExportSource, options: ExportOptions, now: Date, calendar: Calendar
+@@ -41,7 +42,9 @@ enum RecordExportSelector {
+             knowledge: knowledge(of: client),
+             healthForms: options.includeHealth
+                 ? source.healthForms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) } : [],
+-            patchTests: options.includeHealth ? source.patchTests.sorted { $0.testedAt > $1.testedAt } : []
++            patchTests: options.includeHealth ? source.patchTests.sorted { $0.testedAt > $1.testedAt } : [],
++            plans: options.includeTreatments
++                ? plans(of: source, keepsNotes: keepsNotes, calendar: calendar) : []
+         )
+     }
+ 
+@@ -71,6 +74,24 @@ enum RecordExportSelector {
+         RecordCorrectableField.notes.rawValue, RecordCorrectableField.nextVisitReminder.rawValue
+     ]
+ 
++    /// Every plan, ended ones too: they are part of her history with the client. The period does not cut a plan, which
++    /// spans many visits.
++    private static func plans(
++        of source: RecordExportSource, keepsNotes: Bool, calendar: Calendar
++    ) -> [RecordExportContent.Plan] {
++        let marks = source.records.map(RecordMark.init)
++        return source.plans
++            .sorted { ($0.startDate, $0.id.uuidString) > ($1.startDate, $1.id.uuidString) }
++            .map { plan in
++                var shown = plan
++                if !keepsNotes { shown.notes = nil }
++                let progress = SessionPlanProgress.make(
++                    plan: plan, appointments: source.appointments, marks: marks, calendar: calendar
++                )
++                return RecordExportContent.Plan(plan: shown, progress: progress)
++            }
++    }
++
+     private static func withoutDocument(_ consent: ConsentRecord) -> ConsentRecord {
+         var plain = consent
+         plain.document = nil
+diff --git a/BelloHub/Screens/Records/Support/RecordExportSource.swift b/BelloHub/Screens/Records/Support/RecordExportSource.swift
+index 78134877..ee5eedad 100644
+--- a/BelloHub/Screens/Records/Support/RecordExportSource.swift
++++ b/BelloHub/Screens/Records/Support/RecordExportSource.swift
+@@ -17,4 +17,7 @@ struct RecordExportSource: Sendable {
+     /// Every health form of hers, the ones she sent through her link and the ones filled in at a visit (D62-3).
+     var healthForms: [HealthForm] = []
+     var patchTests: [PatchTest] = []
++    /// Her treatment plans, with the visits that count in them (D62-9).
++    var plans: [SessionPlan] = []
++    var appointments: [Appointment] = []
+ }
+diff --git a/BelloHub/Screens/Records/Support/VisitPlanSession.swift b/BelloHub/Screens/Records/Support/VisitPlanSession.swift
+new file mode 100644
+index 00000000..eb70cb8e
+--- /dev/null
++++ b/BelloHub/Screens/Records/Support/VisitPlanSession.swift
+@@ -0,0 +1,32 @@
++//
++//  VisitPlanSession.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// Which session of a treatment plan one visit is, for its details (D62-9): the plan its record (or its booking) is
++/// linked to, and its place among the plan's sessions. Pure.
++struct VisitPlanSession: Equatable, Sendable {
++    let planID: UUID
++    let clientID: UUID
++    let title: String
++    /// Nil when the visit does not count in the plan's sessions (a draft, or more visits than sessions).
++    let session: Int?
++    let totalSessions: Int
++
++    static func make(
++        record: TreatmentRecord, appointment: Appointment?, plans: [SessionPlan], appointments: [Appointment],
++        marks: [RecordMark], calendar: Calendar
++    ) -> VisitPlanSession? {
++        guard let planID = record.sessionPlanID ?? appointment?.sessionPlanID,
++              let plan = plans.first(where: { $0.id == planID }) else { return nil }
++        let progress = SessionPlanProgress.make(plan: plan, appointments: appointments, marks: marks, calendar: calendar)
++        let session = progress.sessionNumber(ofRecord: record.id)
++            ?? (record.appointmentID ?? appointment?.id).flatMap { progress.sessionNumber(ofAppointment: $0) }
++        return VisitPlanSession(
++            planID: plan.id, clientID: plan.clientID, title: plan.title, session: session,
++            totalSessions: progress.totalSessions
++        )
++    }
++}
+diff --git a/BelloHub/Screens/Records/Visit/VisitDetailContentView.swift b/BelloHub/Screens/Records/Visit/VisitDetailContentView.swift
+index 11b0c959..7fc9840d 100644
+--- a/BelloHub/Screens/Records/Visit/VisitDetailContentView.swift
++++ b/BelloHub/Screens/Records/Visit/VisitDetailContentView.swift
+@@ -107,6 +107,7 @@ struct VisitDetailContentView: View {
+                                 action: viewModel.dismissActionError)
+                 }
+                 if state == .draft { draftNotice }
++                if let session = viewModel.planSession { VisitPlanRow(session: session) }
+                 VisitPhotosCard(
+                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
+                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) }
+diff --git a/BelloHub/Screens/Records/Visit/VisitDetailViewModel+Plan.swift b/BelloHub/Screens/Records/Visit/VisitDetailViewModel+Plan.swift
+new file mode 100644
+index 00000000..73fd4096
+--- /dev/null
++++ b/BelloHub/Screens/Records/Visit/VisitDetailViewModel+Plan.swift
+@@ -0,0 +1,27 @@
++//
++//  VisitDetailViewModel+Plan.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// The treatment plan session this visit is (D62-9), read with the rest of the details. A plan that cannot be read
++/// only hides the line.
++extension VisitDetailViewModel {
++    func loadPlanSession() async {
++        guard let record, let repository = vault.repository,
++              record.sessionPlanID ?? appointment?.sessionPlanID != nil,
++              let plans = try? await repository.sessionPlans(for: record.clientID) else {
++            planSession = nil
++            return
++        }
++        let appointments = (try? await repository.appointments(for: record.clientID)) ?? []
++        let marks = ((try? await repository.recordMarks()) ?? []).filter { $0.clientID == record.clientID }
++        var calendar = Calendar(identifier: .gregorian)
++        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
++        planSession = VisitPlanSession.make(
++            record: record, appointment: appointment, plans: plans, appointments: appointments, marks: marks,
++            calendar: calendar
++        )
++    }
++}
+diff --git a/BelloHub/Screens/Records/Visit/VisitDetailViewModel.swift b/BelloHub/Screens/Records/Visit/VisitDetailViewModel.swift
+index 9a21742e..431b76e5 100644
+--- a/BelloHub/Screens/Records/Visit/VisitDetailViewModel.swift
++++ b/BelloHub/Screens/Records/Visit/VisitDetailViewModel.swift
+@@ -36,6 +36,8 @@ final class VisitDetailViewModel: RecordCorrecting {
+     var draftProblem: RecordEditRules.Problem?
+     /// Bookings of the visit's day this record could be linked to (`VisitDetailViewModel+BookingLink`).
+     var bookingCandidates: [Appointment] = []
++    /// The treatment plan this visit is a session of, if any (`VisitDetailViewModel+Plan`, D62-9).
++    var planSession: VisitPlanSession?
+ 
+     let vault: VaultService
+     let profile: ProfileService
+@@ -143,6 +145,7 @@ final class VisitDetailViewModel: RecordCorrecting {
+             photoConsents = consents
+             templateFields = makeTemplateFields()
+             await loadBookingCandidates()
++            await loadPlanSession()
+             errorMessage = nil
+             isMissing = false
+             isLoading = false
+diff --git a/BelloHub/Screens/Records/Visit/VisitPlanRow.swift b/BelloHub/Screens/Records/Visit/VisitPlanRow.swift
+new file mode 100644
+index 00000000..dcada468
+--- /dev/null
++++ b/BelloHub/Screens/Records/Visit/VisitPlanRow.swift
+@@ -0,0 +1,43 @@
++//
++//  VisitPlanRow.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// "Legs, spring · session 3 of 6" on a visit's details (D62-9); opens the plan.
++struct VisitPlanRow: View {
++    let session: VisitPlanSession
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        NavigationLink { SessionPlanView(clientID: session.clientID, planID: session.planID) } label: {
++            HStack(spacing: Spacing.row) {
++                Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium)).accessibilityHidden(true)
++                Text(verbatim: text).font(Typography.bodyStrong).multilineTextAlignment(.leading)
++                Spacer(minLength: Spacing.sm)
++                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
++                    .flipsForRightToLeftLayoutDirection(true).accessibilityHidden(true)
++            }
++            .foregroundStyle(Palette.sageText)
++            .padding(Spacing.md)
++            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
++            .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
++            .contentShape(Rectangle())
++        }
++        .buttonStyle(.plain)
++        .accessibilityIdentifier("visitDetail.plan")
++    }
++
++    private var text: String {
++        let name = session.title
++        let total = session.totalSessions
++        guard let number = session.session else {
++            return LocalizedStringResource("visitDetail.plan.partOf", defaultValue: "Part of \(name)")
++                .resolved(in: locale)
++        }
++        return LocalizedStringResource(
++            "visitDetail.plan.session", defaultValue: "\(name) · session \(number) of \(total)"
++        ).resolved(in: locale)
++    }
++}
+diff --git a/BelloHub/Screens/Shared/Agenda/AgendaDestinations.swift b/BelloHub/Screens/Shared/Agenda/AgendaDestinations.swift
+index adc08773..7163fa59 100644
+--- a/BelloHub/Screens/Shared/Agenda/AgendaDestinations.swift
++++ b/BelloHub/Screens/Shared/Agenda/AgendaDestinations.swift
+@@ -14,7 +14,7 @@ extension View {
+             case .weekGlance: WeekGlanceView()
+             case .followUps(let filter): FollowUpsView(filter: filter)
+             case .winBack: FollowUpsView(filter: .notBack)
+-            case .sessionPlan(let clientID): SessionPlanView(clientID: clientID)
++            case .sessionPlan(let clientID, let planID): SessionPlanView(clientID: clientID, planID: planID)
+             case .noShowHistory(let clientID): NoShowHistoryView(clientID: clientID)
+             case .bookingRequest(let id): BookingRequestView(bookingID: id)
+             case .rescheduleRequest(let id): RescheduleRequestView(requestID: id)
+diff --git a/BelloHub/Screens/Shared/Agenda/AgendaRoute.swift b/BelloHub/Screens/Shared/Agenda/AgendaRoute.swift
+index d8a9e2fa..c1109040 100644
+--- a/BelloHub/Screens/Shared/Agenda/AgendaRoute.swift
++++ b/BelloHub/Screens/Shared/Agenda/AgendaRoute.swift
+@@ -16,8 +16,8 @@ enum AgendaRoute: Hashable, Sendable {
+     case followUps(FollowUpFilter)
+     /// 2.8 Win back: the queue on "Not back".
+     case winBack
+-    /// 4.8 SessionPlan of one client.
+-    case sessionPlan(clientID: UUID)
++    /// 4.8 One treatment plan of a client; a new plan when `planID` is nil.
++    case sessionPlan(clientID: UUID, planID: UUID? = nil)
+     /// 4.11 NoShowHistory of one client.
+     case noShowHistory(clientID: UUID)
+     /// 2.10 BookingRequest, by the server's booking id.
+diff --git a/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigest.swift b/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigest.swift
+index 3af721ff..693ebdf7 100644
+--- a/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigest.swift
++++ b/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigest.swift
+@@ -30,6 +30,8 @@ struct AgendaDigest: Equatable, Sendable {
+         /// Every record's clear mark: a visit she recorded with no booking counts as a last visit, and the "Come back
+         /// in" she chose on a record sets its return.
+         var recordMarks: [RecordMark] = []
++        /// Her clients' treatment plans: a plan's next session due with nothing booked is a return (D62-9).
++        var plans: [SessionPlan] = []
+     }
+ 
+     /// How far ahead "next up" looks.
+@@ -98,7 +100,7 @@ struct AgendaDigest: Equatable, Sendable {
+             ),
+             followUps: FollowUpPlanner.dueFollowUps(
+                 clients: input.clients, appointments: input.appointments, services: input.services,
+-                marks: input.recordMarks, now: now, calendar: calendar
++                marks: input.recordMarks, plans: input.plans, now: now, calendar: calendar
+             ),
+             winBack: FollowUpPlanner.winBack(
+                 clients: input.clients, appointments: input.appointments, services: input.services,
+diff --git a/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigestSource.swift b/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigestSource.swift
+index c81389ec..8fd15549 100644
+--- a/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigestSource.swift
++++ b/BelloHub/Screens/Shared/Agenda/Digest/AgendaDigestSource.swift
+@@ -30,7 +30,7 @@ struct AgendaDigestSource {
+             AgendaDigest.Input(
+                 appointments: service.appointments, clients: service.clients, services: service.services,
+                 blocks: service.blocks, availability: bookingSetup.availability.inTimeZone(days.calendar.timeZone),
+-                prefs: prefs.load(), now: now, recordMarks: service.recordMarks
++                prefs: prefs.load(), now: now, recordMarks: service.recordMarks, plans: service.sessionPlans
+             ),
+             days: days
+         )
+diff --git a/BelloHub/Screens/Shared/Agenda/NewAppointmentPrefill.swift b/BelloHub/Screens/Shared/Agenda/NewAppointmentPrefill.swift
+index 5e9e80e6..d22ce4c1 100644
+--- a/BelloHub/Screens/Shared/Agenda/NewAppointmentPrefill.swift
++++ b/BelloHub/Screens/Shared/Agenda/NewAppointmentPrefill.swift
+@@ -6,9 +6,14 @@
+ import Foundation
+ 
+ /// What a hand-off into New appointment already knows besides the client and the time: the service of the visit just
+-/// documented ("Book return"), or a reaction check after an incident. New appointment starts from it and she can
+-/// change everything; nothing is booked until she confirms.
++/// documented ("Book return"), a reaction check after an incident, or the next session of a treatment plan with the
++/// day its interval gives. New appointment starts from it and she can change everything; nothing is booked until she
++/// confirms.
+ struct NewAppointmentPrefill: Hashable, Sendable {
+     var serviceID: UUID?
+     var visitType = VisitType.treatment
++    /// The treatment plan the visit is a session of (D62-9).
++    var sessionPlanID: UUID?
++    /// The day to open on when no time is known: the plan's suggested day. A day already past opens today.
++    var day: Date?
+ }
+diff --git a/BelloHub/Screens/Shared/ClientRecord/ClientRecordScreen.swift b/BelloHub/Screens/Shared/ClientRecord/ClientRecordScreen.swift
+index 51e48469..a0ade904 100644
+--- a/BelloHub/Screens/Shared/ClientRecord/ClientRecordScreen.swift
++++ b/BelloHub/Screens/Shared/ClientRecord/ClientRecordScreen.swift
+@@ -50,6 +50,8 @@ struct ClientRecordScreen: View {
+             ClientKnowledgeView(clientID: id, vault: vault, registrar: registration, onFinish: { clientRoute = nil })
+         case .health(let id):
+             ClientHealthView(clientID: id)
++        case .sessionPlan(let id, let planID):
++            SessionPlanView(clientID: id, planID: planID)
+         }
+     }
+ 
+diff --git a/BelloHub/Screens/Treatment/Form/VisitPlanCard.swift b/BelloHub/Screens/Treatment/Form/VisitPlanCard.swift
+new file mode 100644
+index 00000000..5f1e5ef7
+--- /dev/null
++++ b/BelloHub/Screens/Treatment/Form/VisitPlanCard.swift
+@@ -0,0 +1,60 @@
++//
++//  VisitPlanCard.swift
++//  BelloHub
++//
++
++import SwiftUI
++
++/// "Treatment plan" on the visit form (D62-9): shown only when the client has a plan. A native menu picker with "Not
++/// part of a plan" first, and which session this visit is. Read only once the record is locked.
++struct VisitPlanCard: View {
++    @Bindable var viewModel: TreatmentFlowViewModel
++    @Environment(\.locale) private var locale
++
++    var body: some View {
++        if !viewModel.planChoices.isEmpty {
++            HStack(spacing: Spacing.row) {
++                VStack(alignment: .leading, spacing: Spacing.xxs) {
++                    Text("visitForm.plan.title").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
++                    if let choice = viewModel.chosenPlan {
++                        Text(session(choice)).font(Typography.meta).foregroundStyle(Palette.sageText)
++                            .accessibilityIdentifier("visitForm.plan.session")
++                    }
++                }
++                Spacer(minLength: Spacing.sm)
++                Picker(selection: selection) {
++                    Text("visitForm.plan.none").tag(UUID?.none)
++                    ForEach(viewModel.planChoices) { choice in
++                        Text(verbatim: choice.plan.title).tag(UUID?.some(choice.id))
++                    }
++                } label: {
++                    Text("visitForm.plan.title")
++                }
++                .pickerStyle(.menu)
++                .labelsHidden()
++                .tint(Palette.ink)
++                .disabled(viewModel.isLocked)
++                .frame(minHeight: Spacing.touchTarget)
++                .accessibilityIdentifier("visitForm.planPicker")
++            }
++            .padding(Spacing.md)
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .belloCard(cornerRadius: Radius.tile)
++            .accessibilityElement(children: .contain)
++            .accessibilityIdentifier("visitForm.plan")
++        }
++    }
++
++    private var selection: Binding<UUID?> {
++        Binding(get: { viewModel.sessionPlanID }, set: { viewModel.selectPlan($0) })
++    }
++
++    /// "Session 3 of 6".
++    private func session(_ choice: SessionPlanChoice) -> String {
++        let number = viewModel.session(in: choice)
++        let total = choice.progress.totalSessions
++        return LocalizedStringResource(
++            "visitForm.plan.session", defaultValue: "Session \(number) of \(total)"
++        ).resolved(in: locale)
++    }
++}
+diff --git a/BelloHub/Screens/Treatment/Steps/VisitFormStepView.swift b/BelloHub/Screens/Treatment/Steps/VisitFormStepView.swift
+index a4892dad..db43c18f 100644
+--- a/BelloHub/Screens/Treatment/Steps/VisitFormStepView.swift
++++ b/BelloHub/Screens/Treatment/Steps/VisitFormStepView.swift
+@@ -49,6 +49,7 @@ struct VisitFormStepView: View {
+             VStack(alignment: .leading, spacing: Spacing.lg) {
+                 VisitBookingLinkCard(viewModel: viewModel)
+                 VisitDetailsCard(viewModel: viewModel)
++                VisitPlanCard(viewModel: viewModel)
+                 notices
+                 VisitPhotosSection(viewModel: viewModel)
+                 if viewModel.registerOffer == .voiceAndManual, !viewModel.isLocked { dictate }
+diff --git a/BelloHub/Screens/Treatment/Support/TreatmentRecordBuilder.swift b/BelloHub/Screens/Treatment/Support/TreatmentRecordBuilder.swift
+index 468fbb82..11651a76 100644
+--- a/BelloHub/Screens/Treatment/Support/TreatmentRecordBuilder.swift
++++ b/BelloHub/Screens/Treatment/Support/TreatmentRecordBuilder.swift
+@@ -31,6 +31,8 @@ enum TreatmentRecordBuilder {
+         var carried: TreatmentRecord?
+         /// The "Come back in" chip she chose, when the next-session note is one; nil for a note in her own words.
+         var returnWeeks: Int?
++        /// The treatment plan the visit counts for (D62-9); nil for none.
++        var sessionPlanID: UUID?
+     }
+ 
+     enum Issue: Equatable, Sendable {
+@@ -63,7 +65,8 @@ enum TreatmentRecordBuilder {
+             id: context.id, clientID: context.clientID, appointmentID: context.appointmentID,
+             serviceID: context.serviceID, serviceName: context.serviceName, createdAt: context.createdAt,
+             performedAt: context.performedAt, status: context.status, source: context.source,
+-            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted
++            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted,
++            sessionPlanID: context.sessionPlanID
+         )
+         carry(context.carried, into: &record, fields: fields)
+         var entries: [RecordFieldEntry] = []
+diff --git a/BelloHub/Screens/Treatment/TreatmentFlowViewModel+BookingLink.swift b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+BookingLink.swift
+index a70126cc..f40a3b1b 100644
+--- a/BelloHub/Screens/Treatment/TreatmentFlowViewModel+BookingLink.swift
++++ b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+BookingLink.swift
+@@ -33,6 +33,7 @@ extension TreatmentFlowViewModel {
+         bookingChoices = []
+         bookingAutoLinked = false
+         appointment = booking
++        refreshSuggestedPlan()
+         guard let booking else { return }
+         performedAt = min(booking.startsAt, now())
+         if service == nil, let serviceID = booking.serviceID {
+diff --git a/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Draft.swift b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Draft.swift
+index f1debd36..85327444 100644
+--- a/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Draft.swift
++++ b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Draft.swift
+@@ -78,6 +78,7 @@ extension TreatmentFlowViewModel {
+         // Her template may ask other fields for this service; what she already wrote stays.
+         buildFieldsKeepingAnswers()
+         prefillAftercare()
++        refreshSuggestedPlan()
+         draftChanged()
+     }
+ 
+@@ -170,13 +171,14 @@ extension TreatmentFlowViewModel {
+             serviceID: service?.id ?? savedRecord?.serviceID ?? request.serviceID, serviceName: serviceName,
+             id: recordID, createdAt: savedRecord?.createdAt ?? now(), source: usedTranscript ? .voice : .manual,
+             aiAssisted: aiAssisted, performedAt: performedAt, status: status,
+-            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks
++            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks, sessionPlanID: sessionPlanID
+         )
+         let record = TreatmentRecordBuilder.build(draft: draft, fields: reviewFields, context: context, locale: locale)
+         do {
+             try await repository.save(record)
+             // The repository decides the lock and the finalize time; read back what it stored.
+             savedRecord = (try? await repository.record(id: record.id)) ?? record
++            await linkBookingToPlan()
+             return true
+         } catch {
+             failure = .save
+diff --git a/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Plan.swift b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Plan.swift
+new file mode 100644
+index 00000000..da33d054
+--- /dev/null
++++ b/BelloHub/Screens/Treatment/TreatmentFlowViewModel+Plan.swift
+@@ -0,0 +1,72 @@
++//
++//  TreatmentFlowViewModel+Plan.swift
++//  BelloHub
++//
++
++import Foundation
++
++/// "Part of a plan" on the visit form (D62-9): which of the client's treatment plans this visit counts for. A booked
++/// visit starts in its booking's plan; a visit with no booking starts in the one running plan of its service, shown on
++/// the form so she can change it. The link is stored on the record (and on the booking, so both say the same); it is
++/// scheduling, not a word of the record, and it never leaves the iPhone.
++extension TreatmentFlowViewModel {
++    var chosenPlan: SessionPlanChoice? { planChoices.first { $0.id == sessionPlanID } }
++
++    /// Which session of the plan this visit is: its own place when it already counts, else the next one.
++    func session(in choice: SessionPlanChoice) -> Int {
++        choice.progress.sessionNumber(ofRecord: recordID)
++            ?? appointment.flatMap { choice.progress.sessionNumber(ofAppointment: $0.id) }
++            ?? choice.nextSession
++    }
++
++    /// Called by `load` once the record (if any) is open.
++    func loadPlans(records: [TreatmentRecord]) async {
++        let stored = savedRecord?.sessionPlanID ?? appointment?.sessionPlanID
++        sessionPlanID = stored
++        guard let repository, let plans = try? await repository.sessionPlans(for: clientID), !plans.isEmpty else {
++            planChoices = []
++            return
++        }
++        let bookings = (try? await repository.appointments(for: clientID)) ?? []
++        planChoices = SessionPlanChoice.choices(
++            plans: plans, appointments: bookings, marks: records.map(RecordMark.init), keeping: stored,
++            calendar: planCalendar
++        )
++        if savedRecord == nil, stored == nil { sessionPlanID = suggestedPlanID }
++    }
++
++    /// Her choice on the form: a plan, or none.
++    func selectPlan(_ id: UUID?) {
++        sessionPlanID = id
++        planChosenByHer = true
++        draftChanged()
++    }
++
++    /// The visit's booking or service changed before anything was stored: the plan follows, unless she chose one.
++    func refreshSuggestedPlan() {
++        guard !planChosenByHer, savedRecord == nil else { return }
++        sessionPlanID = appointment?.sessionPlanID ?? suggestedPlanID
++    }
++
++    /// After the record is stored: the booking says the same plan as its record, so the plan counts the visit once and
++    /// the calendar shows the session.
++    func linkBookingToPlan() async {
++        guard let booking = appointment, booking.sessionPlanID != sessionPlanID, let appointments else { return }
++        if let updated = try? await appointments.setSessionPlan(id: booking.id, planID: sessionPlanID) {
++            appointment = updated
++        }
++    }
++
++    /// The one running plan of this visit's service; nil when there is none or more than one (she chooses).
++    private var suggestedPlanID: UUID? {
++        guard let serviceID = service?.id else { return nil }
++        let matching = planChoices.filter { !$0.plan.isEnded && $0.plan.serviceID == serviceID }
++        return matching.count == 1 ? matching.first?.id : nil
++    }
++
++    private var planCalendar: Calendar {
++        var calendar = Calendar(identifier: .gregorian)
++        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
++        return calendar
++    }
++}
+diff --git a/BelloHub/Screens/Treatment/TreatmentFlowViewModel.swift b/BelloHub/Screens/Treatment/TreatmentFlowViewModel.swift
+index 0e258395..7df9e1b7 100644
+--- a/BelloHub/Screens/Treatment/TreatmentFlowViewModel.swift
++++ b/BelloHub/Screens/Treatment/TreatmentFlowViewModel.swift
+@@ -84,6 +84,11 @@ final class TreatmentFlowViewModel {
+     var lastVisit: TreatmentRecord?
+     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
+     var carriedFromBase: TreatmentRecord?
++    /// The client's treatment plans this visit can count for, and the one it does (D62-9,
++    /// `TreatmentFlowViewModel+Plan`). `planChosenByHer` stops the flow from changing her choice by itself.
++    var planChoices: [SessionPlanChoice] = []
++    var sessionPlanID: UUID?
++    var planChosenByHer = false
+     /// What the flow wrote in the form by itself, by field key. A form holding only these is still empty: nothing is
+     /// stored until she changes something.
+     var startingValues: [String: String] = [:]
+@@ -244,6 +249,7 @@ final class TreatmentFlowViewModel {
+             } else if let base = request.base, let source = records.first(where: { $0.id == base.recordID }) {
+                 applyBase(source, parts: base.parts)
+             }
++            await loadPlans(records: records)
+             await refreshVoiceAvailability()
+             loadState = .ready
+             resumeClosingIfRequested()
+diff --git a/BelloHubTests/Fakes/FlakyHealthRepository.swift b/BelloHubTests/Fakes/FlakyHealthRepository.swift
+index bb9ddeb6..e7720dd0 100644
+--- a/BelloHubTests/Fakes/FlakyHealthRepository.swift
++++ b/BelloHubTests/Fakes/FlakyHealthRepository.swift
+@@ -92,6 +92,8 @@ actor FlakyHealthRepository: HealthRepository {
+ 
+     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan] { await vault.sessionPlans(for: clientID) }
+ 
++    func allSessionPlans() async throws -> [SessionPlan] { await vault.allSessionPlans() }
++
+     func save(_ plan: SessionPlan) async throws { await vault.save(plan) }
+ 
+     // MARK: - FormTemplateRepository
+diff --git a/docs/05-DATA-MODEL.md b/docs/05-DATA-MODEL.md
+index 536b1060..be9985c9 100644
+--- a/docs/05-DATA-MODEL.md
++++ b/docs/05-DATA-MODEL.md
+@@ -35,6 +35,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
+ | `Appointment` | `privateNote` (if present) |
+ | `TimeBlock` | `reason` |
+ | `SavedOption` | `name` (a saved sensitivity can be health information) |
++| `SessionPlan` | `name` (her name for a plan can say what it treats), `notes` |
+ 
+ **Not encrypted** (needed for sorting, queries, notifications, search): names, phone numbers, dates, service names, statuses, tags, counts. Free-text clinical search works by decrypting in memory over the working set (fine to a few thousand records) and is limited to what the professional has loaded; document the limit.
+ 
+@@ -59,14 +60,14 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
+   are upgraded once to the current wording (`QuickReplyUpgrade`).
+ - **NotificationPrefs**: toggles per alert kind, `quietHours?` (`from`, `until`), `dailySummary`, `clientRemindersEnabled`, `birthdaysEnabled`, `recordsToWrite` (2026-10-12; an evening count of visits waiting for their record; missing reads as on). Urgent alerts (client running late, same-day cancellation) ignore quiet hours.
+ - **RecordFieldSetting** (in `RecordTemplate`): `profession`, `key`, `customName?`, `isOn`, `kind`, `options`, `unit?`, `isRequired` (2026-10-12: needed to finalize, never to save a draft), `serviceIDs` (2026-10-12: the services the field is asked for; empty = every service). Both new fields are optional in storage and read as false / empty.
+-- **RecordMark** is never stored: Home, Alerts, notifications and the client list read every record reduced to its links and state (`id`, `clientID`, `appointmentID?`, `serviceID?`, `serviceName`, `status`, `createdAt`, `performedAt?`) through `TreatmentRepository.recordMarks()`; no clinical text leaves the repository that way.
++- **RecordMark** is never stored: Home, Alerts, notifications and the client list read every record reduced to its links and state (`id`, `clientID`, `appointmentID?`, `serviceID?`, `serviceName`, `status`, `createdAt`, `performedAt?`) (and `returnWeeks?`, `sessionPlanID?`) through `TreatmentRepository.recordMarks()`; no clinical text leaves the repository that way.
+ - **LocalePrefs**: see `07-LOCALIZATION.md` §3 (`businessLocalizationID`, `regionCode`, `currencyCode`, `weekStart`, `use24Hour`, `bookingLocaleIDs`). **RegionPreset** is bundled data (`16-MARKETS.md` §1), not stored per user.
+ 
+ ### Clients
+ - **Client**: `name`, `phoneE164?`, `email?`, `photo?`, `tags`, `source` (`bookingLink`, `import`, `manual`, `referral`), `birthday?`, `isArchived`, `onlineBookingStopped`, `remindersEnabled`, plus the encrypted fields above.
+ - **HealthForm**: `client`, `formVersion`, `answers` (key → value; includes isotretinoin or peel in the last 6 months), `filledBy` (`client`, `professional`), `isForMinor`, `submittedAt?`, `importedFromItemID?` (dedup). No consent text, agreement or signature travels with it (D55).
+ - **ConsentRecord** (D55; consents are the professional's own business; the app only records their status): `client`, `kind` (`treatment`, `photos`, `guardian`, `other`; in the clear, it is the index), `label?` (free, hers), `isSigned`, `signedAt?` (only while signed), `createdAt`, `note?`, `recordID?` (2026-10-12: the visit the document belongs to, optional; a visit's record never depends on it), `document?` (encrypted photo or file of the real signed paper: `kind` photo or file, `fileName?`, `contentType`, `data`, `thumbnail?`; a photo goes through the photo pipeline, a file is at most 10 MB). The app writes no consent text; a `photos` record she marks signed is what drives `Photo.visibility`. The vault kind stays `consent`: a record from before D55 (text version, language, typed signature) reads as signed on its date, the old fields ignored.
+-- **SessionPlan**: `client`, `name`, `totalSessions`, `intervalWeeks`, `startDate`, `currentIndex`.
++- **SessionPlan** (treatment plan, D62-9, w4-plans 2026-11-26): `client`, `name` (hers, sealed; empty means the service's name), `service?` and `serviceName?` (copied when chosen), `totalSessions`, `intervalWeeks` (hers; the app suggests none), `startDate`, `remindToRebook`, `sessionsBefore?` (sessions done before the plan was written in the app, counted as done without a date), `notes?` (sealed), `endedAt?` and `ending?` (`finished`, `stopped`; she ends it and can undo it). There is no stored "current session": progress is counted from the visits linked to the plan (`Appointment.sessionPlan`, `TreatmentRecord.sessionPlanID`) by `SessionPlanProgress`; one visit counts once. The rebook reminder (`SessionPlanRebook`) reads only clear fields (the plan's rhythm, the links, the dates). All new fields are optional and older plans read unchanged.
+ 
+ ### Agenda
+ - **Appointment**: `client`, `service`, `startsAt`, `endsAt`, `totalMinutes`, `status` (`booked`, `confirmed`, `completed`, `cancelled`, `noShow`), `cancelledAt?`, `cancelledBy?`, `isLateCancellation`, `origin` (`bookingLink`, `manual`), `bookingID?` (server id), `visitType` (`treatment`, `touchUp`, `reactionCheck`), `linkedAppointment?`, `addOns`, `guests` (name; same service, in sequence), `sessionPlan?`, `rescheduleCount`, `reminderSentAt?` (the reminder chat was **opened**; it proves neither sending nor delivery), `reminderMarkedSentAt?` (routine-a, 2026-10-11: she said she sent it herself; optional and additive, older visits decode as nil; both cleared by a reschedule), `clientConfirmedAt?`, `lateByMinutes?`.
+@@ -75,7 +76,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
+ - **MessageLog**: `client`, `channel`, `template`, `openedAt`. Records that the chat was **opened** with the text ready.
+ 
+ ### Treatment record
+-- **TreatmentRecord**: `client`, `appointment?`, `service`, `createdAt`, `performedAt?` (the day the treatment happened, set by her; nil on records from before it existed), `status` (`draft`, `finalized`; missing reads as `finalized`), `finalizedAt?`, `lockedAt` (`.distantFuture` while a draft, `finalizedAt` + 24 h once finalized; records from before drafts keep `createdAt` + 24 h), `source` (`voice`, `manual`), `result` (`great`, `good`, `neutral`, `reaction`), `aiAssisted`, `returnWeeks?` (the "Come back in N weeks" chip she chose, a number in the clear so the return reminders read it from the record's mark; nil for a note in her own words), plus encrypted text fields. **After `lockedAt` it changes only through `RecordCorrection`.** A draft is never locked and is never corrected; a finalized record never returns to draft (`TreatmentRecordSaveRule`).
++- **TreatmentRecord**: `client`, `appointment?`, `service`, `createdAt`, `performedAt?` (the day the treatment happened, set by her; nil on records from before it existed), `status` (`draft`, `finalized`; missing reads as `finalized`), `finalizedAt?`, `lockedAt` (`.distantFuture` while a draft, `finalizedAt` + 24 h once finalized; records from before drafts keep `createdAt` + 24 h), `source` (`voice`, `manual`), `result` (`great`, `good`, `neutral`, `reaction`), `aiAssisted`, `returnWeeks?` (the "Come back in N weeks" chip she chose, a number in the clear so the return reminders read it from the record's mark; nil for a note in her own words), `sessionPlanID?` (w4-plans: the treatment plan the visit counts for, in the clear for the plan's progress and reminder), plus encrypted text fields. **After `lockedAt` it changes only through `RecordCorrection`.** A draft is never locked and is never corrected; a finalized record never returns to draft (`TreatmentRecordSaveRule`).
+   - **Visit date shown on screen** (`RecordVisitDate`): `performedAt`, else the linked appointment's start, else none (the screen says the visit day was not noted and shows when it was written). Nothing is backfilled into old records.
+   - **One record per appointment**: a new record for an appointment first looks for a record with that `appointmentID` and opens it instead (`RecordForAppointment`).
+ - **RecordCorrection**: `record`, `createdAt`, `fieldKey`, encrypted old/new/reason. Never deleted.
