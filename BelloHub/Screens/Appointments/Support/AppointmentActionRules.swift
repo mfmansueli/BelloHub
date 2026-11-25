@@ -10,6 +10,12 @@ import Foundation
 /// While the visit runs, registering it leads; once it is over, closing the booking leads; a completed booking leads
 /// to its record. A cancelled booking or a no-show has nothing to document.
 enum AppointmentActionRules {
+    /// After the record of a visit is finalized: offer to close its booking too while the booking is still open and
+    /// its time has come (a record never closes it by itself; a visit that has not started cannot be completed).
+    static func offersCompletionAfterRecord(_ appointment: Appointment, now: Date) -> Bool {
+        AppointmentTransitions.canMoveOrCancel(appointment) && appointment.startsAt <= now
+    }
+
     static func layout(
         for appointment: Appointment, record: AppointmentRecordState = .none, now: Date
     ) -> AppointmentActionLayout {

@@ -97,6 +97,13 @@ final class TreatmentFlowViewModel {
     let closings: FollowUpQueueService?
     /// Her saved options (techniques), for "+ Add"; nil in tests that do not look.
     let options: OptionCatalogService?
+    /// The calendar, to close the visit's booking from the Saved step (`TreatmentFlowViewModel+Booking`); nil in
+    /// tests that do not look.
+    let appointments: AppointmentService?
+    /// The booking was marked completed from the Saved step; the failure of that, for the line under the button.
+    var isCompletingBooking = false
+    var bookingCompleted = false
+    var bookingCompletionFailed = false
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let names: FieldNames
@@ -129,6 +136,7 @@ final class TreatmentFlowViewModel {
         photoProcessing: any PhotoProcessing = ImageIOPhotoProcessing(),
         closings: FollowUpQueueService? = nil,
         options: OptionCatalogService? = nil,
+        appointments: AppointmentService? = nil,
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -142,6 +150,7 @@ final class TreatmentFlowViewModel {
         self.photoProcessing = photoProcessing
         self.closings = closings
         self.options = options
+        self.appointments = appointments
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now

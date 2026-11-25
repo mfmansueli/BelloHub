@@ -11,14 +11,18 @@ import Foundation
 enum HomeBlockIDs {
     /// How many records to follow up Home lists before "See all".
     static let recordsShown = 3
+    /// How many visits to close Home lists before "See all".
+    static let toCloseShown = 3
 
     static func make(
-        digest: AgendaDigest, pending: HomePending, records: RecordPending = .empty, reachOut: HomeReachOut
+        digest: AgendaDigest, pending: HomePending, records: RecordPending = .empty, reachOut: HomeReachOut,
+        toClose: [Appointment] = []
     ) -> [String] {
         var ids: [String] = []
         if digest.isDayClear { ids.append("empty") }
         if let next = digest.nextVisit { ids.append("next.\(next.id.uuidString)") }
         ids += pending.items.map { "today.\($0.id)" }
+        ids += toClose.prefix(HomeBlockIDs.toCloseShown).map { "toClose.\($0.id.uuidString)" }
         ids += records.items.prefix(HomeBlockIDs.recordsShown).map { "records.\($0.id)" }
         ids += digest.restOfToday.map { "rest.\($0.id.uuidString)" }
         ids += reachOut.preview.map { "reachOut.\($0.client.id.uuidString)" }

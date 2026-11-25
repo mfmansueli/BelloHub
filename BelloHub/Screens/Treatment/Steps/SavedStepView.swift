@@ -32,6 +32,11 @@ struct SavedStepView: View {
                 }
                 Text("visitForm.saved.lock").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.saved.lock")
+                if viewModel.offersToCompleteBooking { bookingCard }
+                if viewModel.bookingCompleted {
+                    InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
+                        .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.lg)
@@ -57,6 +62,24 @@ struct SavedStepView: View {
                     .accessibilityIdentifier("treatmentFlow.next.bookButton")
             }
         }
+    }
+
+    /// The booking is still "booked": an offer to close it too, never done by itself.
+    private var bookingCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("visitForm.saved.bookingOpen").font(Typography.body).foregroundStyle(Palette.ink)
+            if viewModel.bookingCompletionFailed {
+                Text("appointment.error.action").font(Typography.footnote).foregroundStyle(Palette.coralText)
+                    .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
+            }
+            Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
+                .buttonStyle(.belloSecondary)
+                .disabled(viewModel.isCompletingBooking)
+                .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
+        }
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
     }
 
     private var summary: String? {

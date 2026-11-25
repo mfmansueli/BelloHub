@@ -9,7 +9,8 @@ import Foundation
 /// leaves where she can see it, and a new one enters from above (docs/09-MOTION.md section 3.10). Pure.
 enum AlertBlockIDs {
     static func make(
-        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int
+        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int,
+        toClose: [Appointment] = []
     ) -> [String] {
         var ids: [String] = []
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
@@ -17,6 +18,7 @@ enum AlertBlockIDs {
         if inbox.waitingCount > 0 { ids.append("waitlist") }
         if mailbox.importedCount > 0 { ids.append("imported") }
         ids += mailbox.items.map { "mailbox.\($0.id)" }
+        ids += toClose.map { "toClose.\($0.id.uuidString)" }
         ids += records.items.map { "records.\($0.id)" }
         if let visit = list.upcomingVisit { ids.append("upcoming.\(visit.id.uuidString)") }
         if reachOut > 0 { ids.append("reachOut") }

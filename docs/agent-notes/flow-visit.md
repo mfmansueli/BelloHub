@@ -21,3 +21,16 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
 - ASSUMPTION-1: allergies are edited on Client knowledge (reached from the profile's knowledge card and its Edit
   button), next to sensitivities; the new/edit client form stays short and does not repeat the list.
 - Left: "Add to allergies" from a web intake answer (optional in the audit) is not done.
+
+## 3. CALENDAR-APPOINTMENTS-04 + RECORDS-TREATMENT-10 (done)
+- Pure rule `Models/Agenda/VisitsToClose` (past visits still booked/confirmed, last 30 days, active clients, newest
+  first) read through `AgendaDigestSource.toClose`; shared `Screens/Shared/Agenda/ToClose/VisitsToCloseSection`
+  (+Content, +ViewModel) on Home (3 + See all) and Alerts (all, counts for the empty state). Mark completed goes
+  through AppointmentService.complete; No-show and Cancel open the existing sheets.
+- Saved step: `AppointmentActionRules.offersCompletionAfterRecord` + `TreatmentFlowViewModel+Booking` offer Mark
+  completed when the record's booking is still open and has started (TreatmentFlowViewModel gets an optional
+  AppointmentService, from the environment).
+- Tests: VisitsToCloseTests, VisitsToCloseViewModelTests, AppointmentActionRulesTests, TreatmentFlowViewModelTests.
+- ASSUMPTION-2: "Visits to close" looks back 30 days; older open visits are closed from the visit detail. No
+  auto-close (owner decision pending in the audit).
+- Left: the records-owed notification routing (RECORDS-TREATMENT-10 first half) is not done.

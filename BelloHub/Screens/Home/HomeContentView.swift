@@ -142,6 +142,7 @@ struct HomeContentView: View {
     private func sections(_ digest: AgendaDigest, now: Date) -> some View {
         let pending = viewModel.pending(digest: digest, now: now)
         let records = viewModel.records(now: now)
+        let toClose = viewModel.toClose(now: now)
         let reachOut = viewModel.reachOut(now: now)
         // One container for the blocks that come and go, so a visit that is confirmed, moved or cancelled enters or
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
@@ -166,6 +167,16 @@ struct HomeContentView: View {
                 )
                 .motionRow()
             }
+            // Before the records: closing a visit as completed is what puts it in "To follow up".
+            if !toClose.isEmpty {
+                VisitsToCloseSection(
+                    visits: toClose, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+                    limit: HomeBlockIDs.toCloseShown,
+                    onNoShow: { agendaSheet = .noShowMark(appointmentID: $0) },
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) },
+                    onSeeAll: { navigation?.selection = .alerts }
+                )
+            }
             if !records.isEmpty {
                 HomeRecordsCard(
                     pending: records, clientNames: viewModel.clientNames, formatters: formatters, now: now,
@@ -177,7 +188,9 @@ struct HomeContentView: View {
             if !reachOut.isEmpty { HomeReachOutCard(reachOut: reachOut, formatters: formatters).motionRow() }
             weekRow(digest)
         }
-        .motionRows(ids: HomeBlockIDs.make(digest: digest, pending: pending, records: records, reachOut: reachOut))
+        .motionRows(ids: HomeBlockIDs.make(
+            digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose
+        ))
     }
 
     private func restOfToday(_ digest: AgendaDigest) -> some View {

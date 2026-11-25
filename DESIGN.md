@@ -808,8 +808,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   the actions follow the record's state (Register visit, Continue record, Open record). "Mark completed" never
   finalizes a record; with nothing written it asks "Register now" or "Later". Before you start shows only what was
   written: "Remember today" (rose wash), the last visit card and technique, products, result and reaction.
-- **Home and Alerts**: "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
-  every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit. An
+- **Home and Alerts**: "Visits to close" (Home three cards then "See all in Alerts", Alerts every one) lists past
+  visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
+  and Cancel appointment (sheet). "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
+  every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit.
+- **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
+  (never automatic); after it, "The booking is marked completed." An
   optional evening notification says only a count.
 - **Client knowledge (4.4)**: the private note, then four lists: allergies (first, rose chips on the profile; they feed
   the allergy notices on the profile, the appointment, Before you start and the export), sensitivities, preferences
