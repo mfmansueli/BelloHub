@@ -405,6 +405,8 @@ export class MockApi {
       // An unverified request is never e-mailed when it is made (the address is not proven).
       emailSent: booking.client.email !== undefined && booking.verification === undefined,
       ...(booking.reference === undefined ? {} : { reference: booking.reference, requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + DAY)) }),
+      // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
+      ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
     };
   }
 

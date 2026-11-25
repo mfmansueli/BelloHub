@@ -64,8 +64,22 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   while the visit is active and the last request was declined (`declinedRequest` in ManagePage.tsx). Mock seed option
   `declinedMoveMinutes`; Playwright test in `manage.spec.ts`.
 - Not done: Bk-10 still shows no personal link on screen (WEB-08 first half); the pending e-mail carries it.
+### 6. CROSS-SYSTEM-12 verified requests that she never answers expire
+- Rule (for the owner): a verified booking request is released **48 hours after it was made, or at the visit's start if
+  that comes first** (`VERIFIED_REQUEST_HOURS`, `verifiedRequestExpiry` in `lib/unverifiedRequests.ts`). Unverified
+  (WhatsApp) requests keep their 24 hours.
+- `bookingCreate` sets `pendingExpiresAt` on every request (also rebook, which shares the core); `createBooking`
+  returns `requestExpiresAt` for both kinds now (contract comment updated). The cleanup step `expireRequests` releases
+  it (declined + `expiredAt`, time free, calendar lock bumped) and e-mails a verified client the new `requestExpired`
+  template with her booking page. Answering the request clears `pendingExpiresAt` as before.
+- Web: Bk-10 for a verified request now says when the time is released (reuses `bk10.wa.expires`).
+- Tests: emulator `requestExpiry.test.ts` (48 h release + one e-mail, start-first, answered never released) plus the
+  existing verify-fallback / createBooking / gate / manageBooking suites; Playwright `booking.spec.ts`.
+- App: nothing needed; the released request syncs as `declined` like a decline. Worth a look by flow-mailbox: the
+  Alerts card for that request should disappear quietly.
 
 ## Decisions for the owner
+- CROSS-SYSTEM-12: an unanswered verified booking request is released 48 hours after it was made, or at the visit start if sooner; the client gets an e-mail "not confirmed in time" with her booking page. Change `VERIFIED_REQUEST_HOURS` in firebase/functions/src/config/limits.ts to tune it.
 
 ## App changes left to the other slices
 - flow-settings: publish the "WhatsApp for clients" number as `profile.whatsappE164` (E.164, optional) in the existing `publishProfile` payload; nothing else is needed on the server or the web. No Swift code writes it yet.

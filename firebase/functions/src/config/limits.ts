@@ -65,6 +65,8 @@ export const MAX_MANAGE_TOKENS_PER_BOOKING = 5;
 export const MANAGE_LINK_REUSE_MINUTES = 30;
 /** An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. */
 export const UNVERIFIED_REQUEST_HOURS = 24;
+/** CROSS-SYSTEM-12: a verified request she never answers is released after this long (or at the visit's start). */
+export const VERIFIED_REQUEST_HOURS = 48;
 /** Unverified requests one phone or one e-mail may have waiting with one professional at the same time. */
 export const MAX_PENDING_UNVERIFIED_PER_CONTACT = 2;
 /** A trusted-device token (returning clients skip the code) lives this long and is never renewed. */

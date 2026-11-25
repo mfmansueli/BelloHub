@@ -136,7 +136,10 @@ export const createBooking = {
       emailSent: z.boolean(),
       /** Only for `verification.method == 'whatsapp'`: the code the client sends the professional on WhatsApp. */
       reference: ReferenceCode.optional(),
-      /** Only for `whatsapp`: when the request is released if she has not answered (24 hours, or the visit's start). */
+      /**
+       * A request only: when it is released if she has not answered (`whatsapp`: 24 hours; verified: 48 hours,
+       * CROSS-SYSTEM-12; or the visit's start, whichever comes first).
+       */
       requestExpiresAt: Instant.optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),

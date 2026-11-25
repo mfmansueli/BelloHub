@@ -21,7 +21,7 @@ import { emailHashOf, peekEmailProof, phoneHashOf, proofHash, useEmailProof } fr
 import { AppError } from './errors.js';
 import { findHoldsByKey, holdKeyHash } from './holds.js';
 import { consumeRate, consumeRates } from './rateLimit.js';
-import { newReference, requestExpiry } from './unverifiedRequests.js';
+import { newReference, requestExpiry, verifiedRequestExpiry } from './unverifiedRequests.js';
 import { issueTrustedDevice, peekTrustedDevice, useTrustedDevice } from './trustedDevices.js';
 import type { NoShowPolicy } from './rules.js';
 import { approvalReason, isPausedFor, purgeAtFor } from './rules.js';
@@ -256,7 +256,9 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
             reference: newReference(deps.random),
             pendingExpiresAt: ts(requestExpiry(now, request.startsAt))
           }
-        : {})
+        : status === 'pendingApproval'
+          ? { pendingExpiresAt: ts(verifiedRequestExpiry(now, request.startsAt)) }
+          : {})
     };
     tx.create(bookingRef, booking);
     tx.create(r.idempotency(idemKey), {

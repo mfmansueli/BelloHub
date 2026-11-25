@@ -163,6 +163,13 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         {t('bk10.sentText', { name: profile.firstName })}
       </Notice>
 
+      {/* CROSS-SYSTEM-12: a verified request is released too when she does not answer in time. */}
+      {result.status !== 'pendingApproval' || result.requestExpiresAt === undefined ? null : (
+        <Notice kind="quiet" icon="clock" testId="request-expires">
+          {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
+        </Notice>
+      )}
+
       <Button variant="secondary" onClick={backToPage} testId="back-to-page">
         {t('bk10.back', { name: profile.displayName })}
       </Button>

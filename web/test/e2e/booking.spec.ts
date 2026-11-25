@@ -210,6 +210,9 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     const slug = slugFor('maria-approval');
     await bookUntilResult(page, slug);
     await expect(page.getByTestId('review-reason')).toBeVisible();
+    // CROSS-SYSTEM-12: the page says when the time is released if she does not answer, and that the answer is e-mailed.
+    await expect(page.getByTestId('request-expires')).toBeVisible();
+    await expect(page.getByTestId('request-sent')).toContainText(/email/i);
     const text = await mainText(page);
     expect(text).toMatch(/confirm/i);
     // D42: the page never mentions money, plans or limits to the client.
