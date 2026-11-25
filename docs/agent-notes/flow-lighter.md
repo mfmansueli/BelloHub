@@ -8,7 +8,7 @@ Slice: make Bello Hub lighter to use without weakening the protection. Branch `f
 - [x] 2. Lock: 5 min grace, no lock during setup
 - [x] 3. Recovery key off the everyday path (owner decision 2026-11-25, replaces the "one gentle reminder" task)
 - [x] 4. Three failing UI tests
-- [ ] 5. Inventory of confirmationDialog / alert
+- [x] 5. Inventory of confirmationDialog / alert
 
 ## 1. Client form (reverted)
 
@@ -86,3 +86,58 @@ Owner decision relayed by the coordinator (2026-11-25) replaced the "one gentle 
   esthetician catalog to eight fields, all on (it was seven of eight). Expectations now "8 fields on" at the start and
   "7 fields on" at the end (two switched off, one of her own added).
 - Run: those three plus all of HomeUITests: 9 passed.
+
+## 5. Inventory: every confirmationDialog and .alert in BelloHub/Screens (no code changed)
+
+33 call sites: 22 confirmation dialogs (8 more screens go through the shared `deletionDialog`) and 11 alerts.
+KEEP = guards something irreversible (or is not a guard at all); CANDIDATE = could become an undo, an inline notice,
+or disappear. The deep review decides.
+
+### Confirmation dialogs
+
+| # | Where | What it guards | Verdict |
+|---|---|---|---|
+| 1 | Account/AccountContentView (`more.signOut.confirm*`) | Sign out | CANDIDATE: data stays on the iPhone and she signs back in with Apple; could disappear |
+| 2 | Appointments/AppointmentContentView (`appointment.register.*`) | After completing a visit: write the record now or later | CANDIDATE: not a guard, a next-step prompt; could be an inline "Write the record" action |
+| 3 | Appointments/BeforeYouStart/BeforeYouStartContentView (same keys) | Same prompt from Before you start | CANDIDATE: same as 2 |
+| 4 | Appointments/NoShow/NoShowHistoryContentView (`noShowHistory.reset.*`) | Reset the client's no-show count | CANDIDATE: undo (keep the old count for a few seconds) |
+| 5 | BookingSettings/BookingSettingsContentView (`publish.stop.*`) | Take the booking page offline | KEEP for now: clients lose the page at once; republishing restores it, so an undo is possible |
+| 6 | BookingSettings/Workplace/WorkplaceView (`workplace.remove.*`) | Remove the work address | CANDIDATE: undo |
+| 7 | Calendar/CalendarContentView (`calendar.block.remove.*`) | Remove a time block | CANDIDATE: undo (re-creatable) |
+| 8 | Clients/Form/ClientDeleteDataRow (`clientEdit.deleteData.*`) | Delete all of a client's data (records, photos) | KEEP: irreversible, clinical data |
+| 9 | Clients/Form/ClientEditView, archive (`clientEdit.archive.*`) | Archive a client | CANDIDATE: undo; archived clients can be restored |
+| 10 | Clients/Form/ClientEditView, discard (`clientForm.discard.*`) | Leave the edit with unsaved changes | KEEP (protects typing); could become autosave later |
+| 11 | Clients/Form/ClientMergeSheet (`clientMerge.confirm`) | Merge two client profiles | KEEP: irreversible |
+| 12 | Clients/Form/NewClientView (`clientForm.discard.*`) | Leave the new-client form with typing in it | KEEP (protects typing) |
+| 13 | Clients/Knowledge/ClientKnowledgeView (`clientForm.discard.*`) | Leave Client knowledge with unsaved changes | KEEP (protects typing); could autosave |
+| 14 | Health/Sheets/ConsentRecordSheet (`consent.delete*`) | Delete a consent/health-form record and its document | KEEP: sealed document, irreversible |
+| 15 | Locked/LockedView (`locked.help.*`) | "Can't open it?": write to support or sign out | KEEP: a menu, not a guard |
+| 16 | OtherWorkspace/OtherWorkspaceView (`otherWorkspace.erase.*`) | Erase another Apple ID's workspace from this iPhone | KEEP: irreversible |
+| 17 | QuickReplies/Sheets/QuickReplyEditorSheet (`quickReplies.editor.delete*`) | Delete a quick reply | CANDIDATE: undo |
+| 18 | Records/Visit/VisitDetailContentView (`visitDetail.linkBooking.*`) | Pick which booking a record belongs to | KEEP: a picker, not a guard |
+| 19 | RecordTemplate/Sheets/FieldDeletionDialog (`fieldEditor.delete.*`) | Delete one of her own record fields | KEEP: records written with it lose the field's place (check what happens to stored values before changing) |
+| 20 | Shared/Confirmation/DeletionDialog (generic, used by 8 screens below) | Delete an item by name | per call site |
+| 20a-b | Services/ServicesContentView, Services/Sheets/ServiceEditorSheet (`services.delete.*`) | Delete a service | CANDIDATE: undo; bookings keep their own snapshot |
+| 20c-d | Services/AddOns/AddOnsContentView, AddOns/Sheets/AddOnEditorSheet (`addOns.delete.*`) | Delete an add-on | CANDIDATE: undo |
+| 20e-f | Products/ProductsContentView, Products/Sheets/ProductEditorSheet (`products.delete.*`) | Delete a product (records keep their own words) | CANDIDATE: undo |
+| 20g-h | Credentials/CredentialsContentView, Credentials/Sheets/CredentialEditorSheet (`credentials.delete.*`) | Delete a credential (and its photo) | KEEP or undo: the certificate photo is gone for good |
+| 21 | Tags/Sheets/TagDeletionDialog (`tags.delete.*`) | Delete a tag (removed from every client) | KEEP: the clients' assignments cannot be rebuilt; an undo would have to restore them |
+| 22 | Treatment/TreatmentFlowHost (`visitForm.leave.*`) | Leaving a visit form with a draft: keep, delete or stay | CANDIDATE: keep the draft silently (it is already saved) and offer Delete on the draft itself |
+
+### Alerts
+
+| # | Where | What it is | Verdict |
+|---|---|---|---|
+| 1 | Appointments/AppointmentContentView (`appointment.error.actionTitle`) | An action on the visit failed | CANDIDATE: inline ErrorNotice |
+| 2 | Calendar/CalendarContentView (`calendar.block.remove.failed`) | Removing a block failed | CANDIDATE: inline notice |
+| 3 | Clients/Form/ClientDeleteDataRow (`clientEdit.deleteData.error`) | Deleting her data failed | KEEP: she must know the data is still there |
+| 4 | Clients/Form/ClientEditView (`clientForm.error.title`) | Saving the client failed | CANDIDATE: inline ErrorNotice |
+| 5 | Clients/Form/ClientMergeSheet (`clientForm.error.title`) | Merge failed, nothing changed | CANDIDATE: inline notice |
+| 6 | Clients/Form/ClientTagPicker (`onb.tags.newTitle`) | Text input for a new tag | KEEP: input, not a guard (could be an inline field) |
+| 7 | Clients/Form/NewClientView (`clientForm.error.title`) | Saving the new client failed | CANDIDATE: inline ErrorNotice |
+| 8 | Clients/Knowledge/ClientKnowledgeView (`clientForm.error.title`) | Saving Client knowledge failed | CANDIDATE: inline notice |
+| 9 | Clients/Profile/ClientProfileView (`clientProfile.call.failed*`) | The phone could not start a call | CANDIDATE: inline notice |
+| 10 | Personalization/PersonalizationView (`personalization.rename*`) | Text input to rename a word | KEEP: input, not a guard |
+| 11 | Personalization/PersonalizationView (`personalization.error.title`) | Saving the wording failed | CANDIDATE: inline notice |
+
+Not counted: the account deletion sheet (Account), the paywall sheet, the restore sheet on Locked (sheets, not dialogs).
