@@ -90,3 +90,27 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
 - ASSUMPTION-8: the card appears from the first client and "Later" snoozes 7 days; only "I saved it" on the Recovery key
   screen ends it.
 - COORDINATOR: docs (D2, docs/06 §4.3, legal texts if any) still describe a CloudKit copy; I did not edit docs/ or legal/.
+
+## Theme T1 · every notification tap opens its item (ENTRY-ACCOUNT-01, HOME-INBOX-01, CROSS-SYSTEM-02, RECORDS-TREATMENT-10)
+- Models/Notifications/NotificationRoute: pure route from a payload. Server: kind/id/event (booking+event "request" ->
+  bookingRequest; other booking events, bookingLate, bookingConfirmed -> booking(id); rescheduleRequest(bookingID);
+  waitlist; mailbox -> alerts). Local: `local` + `id` (nextVisit -> appointment; birthday -> followUps(.birthdays);
+  dailySummary -> calendarToday; remindersReady -> followUps(.reminders); recordsToWrite -> recordsOwed (Alerts);
+  healthForm -> client).
+- Payloads: PlannedNotification.targetID/userInfo (UserNotificationScheduler sets content.userInfo), NotificationPlanner
+  sets targetID for nextVisit; ImmediateNotifying got a userInfo overload (default drops it) used by MailboxService's
+  "Health form received" (client id).
+- Managers/Push/NotificationTapService (singleton for AppDelegate): keeps the tapped route; AppDelegate no longer turns
+  a local tap into a mailbox sync. MainView (exists only signed-in and unlocked) takes it in `.task(id:)` (waits up to
+  2 s for the digest), so cold-start and locked taps are delivered after unlock. Cleared at sign-out (RootView).
+- Screens/Main/Support/NotificationDestination: route + Lookup (pending request ids, reschedule bookingId->id, visits
+  by bookingID) -> tab + one screen. MainNavigation now has homePath/clientsPath/calendarPath/alertsPath
+  (NavigationPath) and `open(_:)`; MainView binds the stacks; ClientsTabView's path lives in MainNavigation.
+- HOW TO ADD A ROUTE: case in NotificationRoute (+ parsing), case in NotificationDestination.resolve; a screen the tab
+  can already push needs nothing else.
+- Tests: NotificationRouteTests, NotificationDestinationTests.
+- ASSUMPTION-9: a booking not yet on the iPhone when tapped opens Alerts (the sync the push started brings it there);
+  the daily summary opens the Calendar tab at its root (CalendarView keeps its own day); birthdays open the follow-up
+  queue on Birthdays (one notification can cover several clients).
+- Not done: no UI test drives a real notification tap (XCUITest cannot tap a local notification reliably); the routing
+  is covered by unit tests.

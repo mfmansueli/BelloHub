@@ -8,4 +8,13 @@
 /// name in them. Behind a protocol so the mailbox is tested without the notification center.
 protocol ImmediateNotifying: Sendable {
     func post(id: String, threadID: String, title: String, body: String) async
+    /// The same, with the payload a tap is routed by (`NotificationRoute`).
+    func post(id: String, threadID: String, title: String, body: String, userInfo: [String: String]) async
+}
+
+extension ImmediateNotifying {
+    /// Fakes and the UI-test poster record the text only; the routing payload is the real poster's.
+    func post(id: String, threadID: String, title: String, body: String, userInfo: [String: String]) async {
+        await post(id: id, threadID: threadID, title: title, body: body)
+    }
 }

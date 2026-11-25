@@ -22,6 +22,7 @@ struct UserNotificationScheduler: NotificationScheduling {
             content.body = notification.body
             content.sound = .default
             content.threadIdentifier = notification.kind.threadID
+            content.userInfo = notification.userInfo
             let request = UNNotificationRequest(
                 identifier: notification.id, content: content,
                 trigger: UNTimeIntervalNotificationTrigger(timeInterval: interval, repeats: false)

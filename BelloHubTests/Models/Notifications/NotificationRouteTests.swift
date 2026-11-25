@@ -1,0 +1,45 @@
+//
+//  NotificationRouteTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+@Suite("NotificationRoute")
+struct NotificationRouteTests {
+    @Test("Server pushes: a request, other booking events, reschedule, waitlist and the mailbox")
+    func serverPayloads() {
+        func route(_ info: [String: String]) -> NotificationRoute? { NotificationRoute(userInfo: info) }
+        #expect(route(["kind": "booking", "id": "b1", "event": "request"]) == .bookingRequest(id: "b1"))
+        #expect(route(["kind": "booking", "id": "b1", "event": "moved"]) == .booking(id: "b1"))
+        #expect(route(["kind": "bookingLate", "id": "b2"]) == .booking(id: "b2"))
+        #expect(route(["kind": "bookingConfirmed", "id": "b3"]) == .booking(id: "b3"))
+        #expect(route(["kind": "rescheduleRequest", "id": "b4"]) == .rescheduleRequest(bookingID: "b4"))
+        #expect(route(["kind": "waitlist", "id": "w1"]) == .waitlist)
+        #expect(route(["kind": "mailbox"]) == .alerts)
+        #expect(route(["kind": "booking"]) == .alerts, "no id: Alerts")
+        #expect(route(["aps": "x"]) == nil)
+    }
+
+    @Test("The iPhone's own notifications round-trip through their payload")
+    func localPayloads() {
+        let visit = UUID()
+        let next = PlannedNotification(
+            id: "bello.nextVisit.x", kind: .nextVisit, fireDate: TestClock.now, title: "t", body: "b",
+            targetID: visit.uuidString
+        )
+        #expect(NotificationRoute(userInfo: next.userInfo) == .appointment(id: visit))
+        func route(_ kind: LocalNotificationKind) -> NotificationRoute? {
+            NotificationRoute(userInfo: NotificationRoute.userInfo(local: kind.rawValue))
+        }
+        #expect(route(.birthday) == .followUps(.birthdays))
+        #expect(route(.dailySummary) == .calendarToday)
+        #expect(route(.remindersReady) == .followUps(.reminders))
+        #expect(route(.recordsToWrite) == .recordsOwed)
+        let client = UUID()
+        let form = NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: client.uuidString)
+        #expect(NotificationRoute(userInfo: form) == .client(id: client))
+    }
+}

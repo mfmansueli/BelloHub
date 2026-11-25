@@ -22,7 +22,9 @@ struct ClientsTabView: View {
     // A `NavigationPath`, not `[ClientsRoute]`: the stack also pushes `RecordRoute` (a visit's details) and
     // `AgendaRoute` (an appointment, a session plan), whose destinations come from `.recordDestinations()` and
     // `.agendaDestinations()`.
-    @State private var path = NavigationPath()
+    // Kept in `MainNavigation` (when there is one), so a tapped notification can open a client here (T1).
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @State private var localPath = NavigationPath()
     @State private var recordSheet: RecordSheet?
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
@@ -31,7 +33,7 @@ struct ClientsTabView: View {
     @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
-        NavigationStack(path: $path) {
+        NavigationStack(path: pathBinding) {
             ClientsView(
                 vault: vault, profile: profile, onAdd: { sheet = .newClient }, onImport: { sheet = .importClients }
             )
@@ -48,6 +50,17 @@ struct ClientsTabView: View {
             case .importClients: ImportClientsView(onViewClients: { self.sheet = nil })
             }
         }
+    }
+
+    private var path: NavigationPath {
+        get { navigation?.clientsPath ?? localPath }
+        nonmutating set {
+            if let navigation { navigation.clientsPath = newValue } else { localPath = newValue }
+        }
+    }
+
+    private var pathBinding: Binding<NavigationPath> {
+        Binding(get: { path }, set: { path = $0 })
     }
 
     // MARK: - Destinations

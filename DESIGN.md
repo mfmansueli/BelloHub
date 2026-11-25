@@ -316,6 +316,8 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
 ├── WelcomeView ── Get started / Sign in ──▶ SignInView (create | existing)
 ├── SetupView → OnboardingView: About → Profession → Services (sheet: CustomService) → Terminology (sheet: AddName)
 │                → Tags → Record → Permissions → Ready
+├── Notification taps (T1): AppDelegate -> NotificationTapService (kept while locked or on a cold start) -> MainView
+│                -> NotificationDestination -> MainNavigation.open (tab + one screen on that tab's stack)
 ├── LockedView (sheet: Restore key, when this phone has no key; also over a setup whose keys were cleared)
 ├── OtherWorkspaceView (an Apple ID that does not own this iPhone's workspace: sign in with another, or erase after a
 │                confirmation; nothing of the other workspace is shown)

@@ -72,7 +72,8 @@ enum NotificationPlanner {
                   delivery < visit.startsAt else { return nil }
             return PlannedNotification(
                 id: "\(PlannedNotification.identifierPrefix)nextVisit.\(visit.id.uuidString)", kind: .nextVisit,
-                fireDate: delivery, title: texts.nextVisitTitle, body: texts.nextVisitBody
+                fireDate: delivery, title: texts.nextVisitTitle, body: texts.nextVisitBody,
+                targetID: visit.id.uuidString
             )
         }
     }
