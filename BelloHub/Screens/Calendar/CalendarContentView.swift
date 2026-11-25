@@ -52,8 +52,11 @@ struct CalendarContentView: View {
         .alert(Text("calendar.block.remove.failed"), isPresented: $removeFailed) {
             Button { removeFailed = false } label: { Text("common.close") }
         }
+        // No stopListening on disappear (WORK-12): a visit pushed on this stack, a sheet or another tab hides the
+        // calendar for a moment, and stopping there emptied the week, so coming back showed the skeleton again. The
+        // listeners end with the ViewModel (its TaskBag), which goes with the signed-in session; appearing again only
+        // restarts what is not running.
         .task { viewModel.startListening() }
-        .onDisappear { viewModel.stopListening() }
     }
 
     // MARK: - Screen
