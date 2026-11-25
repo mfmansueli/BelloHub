@@ -12,6 +12,8 @@ struct VisitLinksCard: View {
     let documents: [ConsentRecord]
     let formatters: Formatters
     let onReportIncident: () -> Void
+    /// Opens a reaction note (WORK-03).
+    var onOpenIncident: (Incident) -> Void = { _ in }
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -26,7 +28,9 @@ struct VisitLinksCard: View {
                     .foregroundStyle(Palette.ink2)
             } else {
                 VStack(spacing: 0) {
-                    ForEach(incidents) { incident in IncidentRow(incident: incident, formatters: formatters) }
+                    ForEach(incidents) { incident in
+                        IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
+                    }
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)

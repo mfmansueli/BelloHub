@@ -14,9 +14,12 @@ struct IncidentContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, vault: VaultService, locale: Locale) {
+    init(
+        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, vault: VaultService, locale: Locale,
+        remind: (@MainActor (UUID) async -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: IncidentViewModel(
-            clientID: clientID, appointmentID: appointmentID, recordID: recordID, vault: vault,
+            clientID: clientID, appointmentID: appointmentID, recordID: recordID, vault: vault, remind: remind,
             resolve: { $0.resolved(in: locale) }
         ))
     }
@@ -157,7 +160,9 @@ struct IncidentContentView: View {
     private var followUp: some View {
         ToggleRow(
             title: LocalizedStringResource("incident.followUp").resolved(in: locale),
-            subtitle: LocalizedStringResource("incident.followUp.detail").resolved(in: locale),
+            subtitle: (viewModel.remindsTomorrow
+                ? LocalizedStringResource("incident.followUp.detail")
+                : LocalizedStringResource("incident.followUp.detailNoAlerts")).resolved(in: locale),
             isOn: $viewModel.draft.followUp, identifier: "incident.followUpToggle"
         )
         .belloCard(cornerRadius: Radius.tile)

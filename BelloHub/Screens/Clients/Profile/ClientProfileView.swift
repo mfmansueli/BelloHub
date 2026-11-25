@@ -139,7 +139,8 @@ struct ClientProfileView: View {
                 timeline: viewModel.timeline, formatters: formatters, now: now,
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
                 onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
+                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) }
             )
         case .photos:
             ClientPhotosSection(
