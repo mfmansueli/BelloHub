@@ -127,3 +127,9 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   passed except AccountUITests.testPlanScreenAndPaywall (paywall did not show after the 11th client) and
   MoreUITests.testManagingTagsAndRecordFields (expects "7 fields on", the app shows 8). Neither touches code of this
   slice as far as I can tell; NOT verified on the base commit (coordinator: please check on flow-completeness).
+
+## Final state (2026-11-25)
+- Fast: passed (whole plan). check-warnings: zero warnings (simulator, device, Release, test targets).
+- New UI tests: all 4 classes pass (OtherWorkspace after the lock fix).
+- Left: per-user seed accounts (ASSUMPTION-3), backend de-dup of FCM tokens across uids (07), docs/legal CloudKit
+  wording (04), the two UI failures above to check on base.
