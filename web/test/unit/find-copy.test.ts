@@ -10,8 +10,8 @@ const KEYS = ['bk11.sub', 'bk11.none', 'bk11.notExpected'] as const;
 
 describe('Find my appointment copy', () => {
   it.each(KEYS)('es-419 %s speaks of the e-mail, like es-MX', (key) => {
-    const text = (es419 as Record<string, string>)[key] ?? '';
-    expect((esMX as Record<string, string>)[key]).toMatch(/correo/);
+    const text = String((es419 as Record<string, unknown>)[key]);
+    expect(String((esMX as Record<string, unknown>)[key])).toMatch(/correo/);
     expect(text).toMatch(/correo/);
     expect(text).not.toMatch(/número|teléfono/);
   });
