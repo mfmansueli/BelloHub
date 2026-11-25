@@ -11,6 +11,8 @@ import SwiftUI
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
+    /// A day off she swiped to delete, waiting for her yes (`DayOffDeletionDialog`).
+    @State private var dayOffToDelete: DayOff?
     /// Her week start (`ProfessionalProfile.weekConfig`); the phone's until her profile is read.
     private let weekStart: Int?
 
@@ -64,6 +66,9 @@ struct AvailabilityContentView: View {
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .sheet(item: $editor) { mode in sheet(for: mode) }
+        .modifier(DayOffDeletionDialog(dayOff: $dayOffToDelete) { dayOff in
+            Task { await viewModel.deleteDayOff(id: dayOff.id) }
+        })
     }
 
     // MARK: - Sections
@@ -191,7 +196,7 @@ struct AvailabilityContentView: View {
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
                 .swipeActions {
-                    Button(role: .destructive) { Task { await viewModel.deleteDayOff(id: dayOff.id) } } label: {
+                    Button(role: .destructive) { dayOffToDelete = dayOff } label: {
                         Text("availability.dayOffSheet.delete")
                     }
                 }

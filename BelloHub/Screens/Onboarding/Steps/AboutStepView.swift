@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Onb-1b About you (added in S3): her name, and optionally the name of the business. The name greets her in the
-/// app and appears on the booking page; nothing else is asked here.
+/// Onb-1b About you (added in S3): her name, optionally the name of the business, the region she works in and,
+/// optionally, the WhatsApp number her booking page offers clients (D62-1: Sign in with Apple gives no phone, so the
+/// setup asks; with a phone sign-in the field starts with it). The name greets her in the app and appears on the page.
 struct AboutStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @Environment(\.locale) private var locale
@@ -27,6 +28,7 @@ struct AboutStepView: View {
                     identifier: "onboarding.about.businessField"
                 )
                 regionPicker
+                whatsAppField
             }
         }
     }
@@ -54,6 +56,24 @@ struct AboutStepView: View {
             .accessibilityIdentifier("onboarding.about.regionMenu")
             Text("onb.about.regionHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
         }
+    }
+
+    /// The same field and checks as More, Booking page, WhatsApp for clients; checked in her region when she continues.
+    private var whatsAppField: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            BelloTextField(
+                title: "clientWhatsApp.title", text: whatsAppBinding, prompt: "clientForm.phone.prompt",
+                errorMessage: PhoneFailureText.key(viewModel.clientWhatsAppFailure),
+                identifier: "onboarding.about.whatsAppField"
+            )
+            .keyboardType(.phonePad)
+            .textContentType(.telephoneNumber)
+            Text("onb.about.whatsAppHint").font(Typography.footnote).foregroundStyle(Palette.ink2)
+        }
+    }
+
+    private var whatsAppBinding: Binding<String> {
+        Binding(get: { viewModel.clientWhatsAppText }, set: viewModel.setClientWhatsApp)
     }
 
     private var regionBinding: Binding<RegionPreset> {

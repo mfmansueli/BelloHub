@@ -13,6 +13,25 @@ final class MoreUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// SET-25 and SET-19: the clients section opens the import, and Integrations' Instagram bio link opens Share your
+    /// link (where the bio text is), not the booking page above it.
+    func testImportRowAndInstagramLink() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.tab(4).tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.importRow"]))
+        app.tapButton("more.importRow")
+        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "the import opens")
+        app.tapButton("importClients.cancelButton")
+        XCTAssertTrue(app.buttons["more.importRow"].waitForExistence(timeout: 5))
+
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.integrationsRow"]))
+        app.tapButton("more.integrationsRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["integrations.instagramRow"]))
+        app.tapButton("integrations.instagramRow")
+        XCTAssertTrue(app.textFields["shareLink.addressField"].waitForExistence(timeout: 8), "Share your link opens")
+    }
+
     func testManagingTagsAndRecordFields() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))

@@ -113,6 +113,46 @@ final class BookingSetupUITests: XCTestCase {
         XCTAssertTrue(waitForLabel(row, containing: "Rua Oscar Freire 900"), row.label)
     }
 
+    /// SET-18: No-show protection opens Cancellations once; there, the link back to No-show protection goes back
+    /// instead of stacking a third screen.
+    /// SET-21: a swipe on a day off asks before it deletes; Cancel keeps it.
+    func testSwipingADayOffAsksFirst() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openMoreRow("more.availabilityRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addDayOffButton"]))
+        app.tapButton("availability.addDayOffButton")
+        app.tapButton("availability.dayOffSheet.saveButton")
+        let row = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'availability.dayOff.'")).firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+
+        row.swipeLeft()
+        app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()
+        // A dialog button shows up twice in the tree (the button and its label): take the first.
+        let confirm = app.buttons["availability.dayOff.deleteConfirmButton"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "a swipe does not delete without a word")
+        XCTAssertTrue(row.exists)
+        confirm.tap()
+        XCTAssertTrue(app.element("availability.daysOff.empty").waitForExistence(timeout: 5))
+    }
+
+    func testPolicyScreensDoNotStackInALoop() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openMoreRow("more.bookingPageRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.noShowRow"]))
+        app.tapButton("bookingSettings.noShowRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["noShowPolicy.freePeriodRow"]))
+        app.tapButton("noShowPolicy.freePeriodRow")
+        XCTAssertTrue(app.element("cancelPolicy.ruleText").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["cancelPolicy.noShowRow"]))
+        app.tapButton("cancelPolicy.noShowRow")
+        XCTAssertTrue(app.waitUntilGone(app.element("cancelPolicy.ruleText")))
+        XCTAssertTrue(app.buttons["noShowPolicy.freePeriodRow"].waitForExistence(timeout: 5), "back on No-show")
+
+        // One back reaches the booking page: the stack held only the two policy screens.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(app.buttons["bookingSettings.noShowRow"].waitForExistence(timeout: 5))
+    }
+
     func testPoliciesAndQuickReplies() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openMoreRow("more.bookingPageRow")

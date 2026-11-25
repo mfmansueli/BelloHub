@@ -14,18 +14,18 @@ Language and formatting rules live in `07-LOCALIZATION.md`. Legal texts live in 
 
 Fields: `code` (ISO 3166-1 alpha-2), `defaultCurrency`, `callingCode`, `phoneGroups` (display pattern), `defaultLocalization`, `localizations` (those offered for the booking page, first is default), `messagingChannel` (`whatsapp` | `messages`), `privacyFrameworkId`, `healthDataResidency` (`none` | `review` | `blocking-until-reviewed`), `wave` (1–4), `timeZones` (IANA ids offered first).
 
-| Region | Currency | Calling | App / page languages | Messaging | Privacy framework (confirm with a lawyer, H11) | Residency | Wave |
+| Region | Currency | Calling | App / page languages | Messaging | Privacy framework (confirm with a lawyer, H11) | Residency | Wave (D65) |
 |---|---|---|---|---|---|---|---|
-| `BR` Brazil | BRL | +55 | `pt-BR` (+ `en`) | WhatsApp | LGPD (Lei 13.709/2018, health data is "sensível", Art. 11); ANPD | none | **1** |
-| `PT` Portugal | EUR | +351 | `pt-PT` (+ `en`) | WhatsApp | RGPD + Lei 58/2019; CNPD | none | 1 |
-| `ES` Spain | EUR | +34 | `es` (+ `en`) | WhatsApp | RGPD + LOPDGDD; AEPD | none | 1 |
-| `MX` Mexico | MXN | +52 | `es-MX` (+ `en`) | WhatsApp | LFPDPPP (rewritten in 2025; confirm the current text) | none | 2 |
-| `US` United States | USD | +1 | `en` (+ `es-MX` for Spanish-speaking clients) | Messages, WhatsApp if she prefers | State laws (CCPA/CPRA, Washington My Health My Data, Nevada, Connecticut…); HIPAA applicability to be confirmed | review | 2 |
-| `AR` `CO` `CL` `PE` and the rest of Spanish-speaking Latin America | ARS COP CLP PEN (by country) | +54 +57 +56 +51 | `es-419` (+ `en`) | WhatsApp | AR Ley 25.326, CO Ley 1581/2012, CL Ley 21.719 (new, in force from December 2026; confirm), PE Ley 29.733 | none | 2 |
-| `IT` Italy | EUR | +39 | `it` (+ `en`) | WhatsApp | GDPR + Codice Privacy (D.Lgs. 196/2003 as amended); Garante | none | 1 |
-| `FR` France | EUR | +33 | `fr` (+ `en`) | WhatsApp | RGPD + Loi Informatique et Libertés; CNIL. Ask the lawyer whether the French health-data hosting certification (HDS) applies to sealed envelopes we cannot read. | review | 1 |
-| `DE` Germany (and `AT`, `CH`) | EUR / CHF | +49 +43 +41 | `de` (+ `en`) | WhatsApp | DSGVO + BDSG; Art. 9 special category. Business pages in Germany and Austria usually need a legal notice (*Impressum*): ask the lawyer; if required, add an optional "Legal notice" text to the public page as a **design addition**. | none | 1 |
-| `GB` United Kingdom, `IE`, `AU`, `NZ`, `ZA` | GBP EUR AUD NZD ZAR | +44 +353 +61 +64 +27 | `en-GB` (+ `en`) | WhatsApp (AU: Messages or WhatsApp) | UK GDPR + DPA 2018; EU GDPR (IE); Privacy Act 1988 (AU, health information is sensitive); POPIA (ZA) | none | 1 (`GB`, `IE`); 2 (`AU`, `NZ`, `ZA`) |
+| `BR` Brazil | BRL | +55 | `pt-BR` (+ `en`) | WhatsApp | LGPD (Lei 13.709/2018, health data is "sensível", Art. 11); ANPD | none | **2** |
+| `PT` Portugal | EUR | +351 | `pt-PT` (+ `en`) | WhatsApp | RGPD + Lei 58/2019; CNPD | none | 3 |
+| `ES` Spain | EUR | +34 | `es` (+ `en`) | WhatsApp | RGPD + LOPDGDD; AEPD | none | 3 |
+| `MX` Mexico | MXN | +52 | `es-MX` (+ `en`) | WhatsApp | LFPDPPP (rewritten in 2025; confirm the current text) | none | 3 |
+| `US` United States | USD | +1 | `en` (+ `es-MX` for Spanish-speaking clients) | Messages, WhatsApp if she prefers | State laws (CCPA/CPRA, Washington My Health My Data, Nevada, Connecticut…); HIPAA applicability to be confirmed | review | **1** |
+| `AR` `CO` `CL` `PE` and the rest of Spanish-speaking Latin America | ARS COP CLP PEN (by country) | +54 +57 +56 +51 | `es-419` (+ `en`) | WhatsApp | AR Ley 25.326, CO Ley 1581/2012, CL Ley 21.719 (new, in force from December 2026; confirm), PE Ley 29.733 | none | 3 |
+| `IT` Italy | EUR | +39 | `it` (+ `en`) | WhatsApp | GDPR + Codice Privacy (D.Lgs. 196/2003 as amended); Garante | none | 3 |
+| `FR` France | EUR | +33 | `fr` (+ `en`) | WhatsApp | RGPD + Loi Informatique et Libertés; CNIL. Ask the lawyer whether the French health-data hosting certification (HDS) applies to sealed envelopes we cannot read. | review | 3 |
+| `DE` Germany (and `AT`, `CH`) | EUR / CHF | +49 +43 +41 | `de` (+ `en`) | WhatsApp | DSGVO + BDSG; Art. 9 special category. Business pages in Germany and Austria usually need a legal notice (*Impressum*): ask the lawyer; if required, add an optional "Legal notice" text to the public page as a **design addition**. | none | 3 |
+| `GB` United Kingdom, `IE`, `AU`, `NZ`, `ZA` | GBP EUR AUD NZD ZAR | +44 +353 +61 +64 +27 | `en-GB` (+ `en`) | WhatsApp (AU: Messages or WhatsApp) | UK GDPR + DPA 2018; EU GDPR (IE); Privacy Act 1988 (AU, health information is sensitive); POPIA (ZA) | none | **1** (D65) |
 | `IN` India | INR | +91 | `hi` and `en-GB` | WhatsApp | DPDP Act 2023 and its rules (phased; confirm status) | review | 3 |
 | `TR` Turkey | TRY | +90 | `tr` (+ `en`) | WhatsApp | KVKK (Law 6698; health data is special category, explicit consent; cross-border transfer rules); controller registration (VERBIS) to confirm | review | 3 |
 | `ID` Indonesia | IDR | +62 | `id` (+ `en`) | WhatsApp | PDP Law (Law 27/2022; health data is "specific" data) | review | 3 |
@@ -75,4 +75,4 @@ How it is enforced: **App Store Connect → Pricing and Availability → countri
 2. `LanguageRegion` (7.2) using the presets (S10); onboarding picks the preset from the device region.
 3. `legal/STATUS.md`, `scripts/check-legal-status.sh` (S11).
 4. SMS region allow-list generated from `regions.json` (`firebase/scripts/sms-regions.mjs` prints the list for H4).
-5. Unit tests: every preset has a currency, calling code, at least one offered localization that exists in the catalog, and a messaging channel; every `wave` is 1–4; the Brazil, Portugal, Spain, Italy, France, Germany, United Kingdom and Ireland presets are wave 1.
+5. Unit tests: every preset has a currency, calling code, at least one offered localization that exists in the catalog, and a messaging channel; every `wave` is 1–4; the United States, United Kingdom, Ireland, Australia, New Zealand and South Africa presets are wave 1, Brazil alone is wave 2, every other preset is wave 3 and Saudi Arabia and the UAE keep wave 4 for the residency review (D65; `RegionCatalogTests`). Pickers list the presets by wave, so the English markets come first. A device region with no preset borrows the closest preset by the iPhone language (unsupported languages read English: `en-GB` for the Netherlands) and keeps its own currency and time zone.

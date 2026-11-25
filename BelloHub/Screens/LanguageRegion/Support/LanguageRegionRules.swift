@@ -9,9 +9,19 @@ import Foundation
 /// what the effective week start and clock are. One owner, so the screen only binds.
 enum LanguageRegionRules {
     /// Choosing a region takes its defaults (language, currency, page languages) and drops the overrides, because
-    /// a week start chosen for Brazil means nothing for Germany.
-    static func choosing(_ preset: RegionPreset, in draft: LanguageRegionDraft) -> LanguageRegionDraft {
+    /// a week start chosen for Brazil means nothing for Germany. The time zone stays when the region uses it, else
+    /// becomes the iPhone's when the region uses that one, else the region's first (as the setup does).
+    static func choosing(
+        _ preset: RegionPreset, in draft: LanguageRegionDraft, phoneZoneID: String? = nil
+    ) -> LanguageRegionDraft {
         var updated = draft
+        if !preset.timeZones.contains(draft.timeZoneID) {
+            if let phoneZoneID, preset.timeZones.contains(phoneZoneID) {
+                updated.timeZoneID = phoneZoneID
+            } else if let first = preset.timeZones.first {
+                updated.timeZoneID = first
+            }
+        }
         updated.regionCode = preset.code
         updated.localization = AppLocalization(rawValue: preset.defaultLocalization) ?? draft.localization
         updated.currencyCode = preset.defaultCurrency
@@ -63,6 +73,17 @@ enum LanguageRegionRules {
         var seen: [String] = []
         for code in [current] + presets.map(\.defaultCurrency) where !seen.contains(code) {
             seen.append(code)
+        }
+        return seen
+    }
+
+    /// The zones the time-zone menu offers: the region's, then the iPhone's and hers when the region does not list
+    /// them (she may work across a border), once each and only real IANA zones.
+    static func timeZoneOptions(current: String, phone: String?, preset: RegionPreset?) -> [String] {
+        var seen: [String] = []
+        for id in (preset?.timeZones ?? []) + [phone, current].compactMap(\.self)
+        where !seen.contains(id) && TimeZone(identifier: id) != nil {
+            seen.append(id)
         }
         return seen
     }

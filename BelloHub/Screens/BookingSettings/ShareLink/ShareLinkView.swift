@@ -12,6 +12,8 @@ struct ShareLinkView: View {
     @State private var viewModel: ShareLinkViewModel
     @State private var cardImage: Image?
     @State private var showsPage = false
+    /// "Change your booking address?" before a live address changes (SET-05).
+    @State private var confirmsAddressChange = false
     let publishing: PublishingService
 
     @Environment(\.locale) private var locale
@@ -58,6 +60,9 @@ struct ShareLinkView: View {
         .navigationBarTitleDisplayMode(.large)
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
+        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
+            Task { await viewModel.saveAddress() }
+        })
     }
 
     // MARK: - Publishing
@@ -170,7 +175,13 @@ struct ShareLinkView: View {
 
     private var saveButton: some View {
         Button {
-            Task { await viewModel.saveAddress() }
+            if AddressChangeRule.needsWarning(
+                savedSlug: viewModel.editor.setup.slug, newSlug: viewModel.draft, state: publishing.state
+            ) {
+                confirmsAddressChange = true
+            } else {
+                Task { await viewModel.saveAddress() }
+            }
         } label: {
             if viewModel.isSavingAddress {
                 ProgressView()

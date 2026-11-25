@@ -26,7 +26,7 @@
       "America/Noronha"
     ],
     "trunkPrefix": "0",
-    "wave": 1
+    "wave": 2
   },
   {
     "callingCode": "351",
@@ -51,7 +51,7 @@
       "Atlantic/Azores",
       "Atlantic/Madeira"
     ],
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "34",
@@ -75,7 +75,7 @@
       "Europe/Madrid",
       "Atlantic/Canary"
     ],
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "52",
@@ -101,7 +101,7 @@
       "America/Tijuana",
       "America/Hermosillo"
     ],
-    "wave": 2
+    "wave": 3
   },
   {
     "callingCode": "1",
@@ -130,7 +130,7 @@
       "America/Anchorage",
       "Pacific/Honolulu"
     ],
-    "wave": 2
+    "wave": 1
   },
   {
     "callingCode": "54",
@@ -156,7 +156,7 @@
       "America/Argentina/Buenos_Aires"
     ],
     "trunkPrefix": "0",
-    "wave": 2
+    "wave": 3
   },
   {
     "callingCode": "57",
@@ -181,7 +181,7 @@
     "timeZones": [
       "America/Bogota"
     ],
-    "wave": 2
+    "wave": 3
   },
   {
     "callingCode": "56",
@@ -204,7 +204,7 @@
     "timeZones": [
       "America/Santiago"
     ],
-    "wave": 2
+    "wave": 3
   },
   {
     "callingCode": "51",
@@ -227,7 +227,7 @@
     "timeZones": [
       "America/Lima"
     ],
-    "wave": 2
+    "wave": 3
   },
   {
     "callingCode": "39",
@@ -252,7 +252,7 @@
     "timeZones": [
       "Europe/Rome"
     ],
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "33",
@@ -276,7 +276,7 @@
       "Europe/Paris"
     ],
     "trunkPrefix": "0",
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "49",
@@ -302,7 +302,7 @@
       "Europe/Berlin"
     ],
     "trunkPrefix": "0",
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "43",
@@ -330,7 +330,7 @@
       "Europe/Vienna"
     ],
     "trunkPrefix": "0",
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "41",
@@ -354,7 +354,7 @@
       "Europe/Zurich"
     ],
     "trunkPrefix": "0",
-    "wave": 1
+    "wave": 3
   },
   {
     "callingCode": "44",
@@ -430,7 +430,7 @@
       "Australia/Adelaide"
     ],
     "trunkPrefix": "0",
-    "wave": 2
+    "wave": 1
   },
   {
     "callingCode": "64",
@@ -457,7 +457,7 @@
       "Pacific/Auckland"
     ],
     "trunkPrefix": "0",
-    "wave": 2
+    "wave": 1
   },
   {
     "callingCode": "27",
@@ -481,7 +481,7 @@
       "Africa/Johannesburg"
     ],
     "trunkPrefix": "0",
-    "wave": 2
+    "wave": 1
   },
   {
     "callingCode": "91",

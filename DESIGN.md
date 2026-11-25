@@ -665,6 +665,17 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   `setNotificationPrefs`), with one line under them on what always comes (`notificationSettings.fromPageNote`:
   requests, changes, anything about today's visits); inside quiet hours the server's alerts arrive silently, a client
   running late and today's visits still ring; Client check-ins and Follow-ups due raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
+- **Settings and setup, wave 3 (w3-settings, 2026-11-25)**: Account hides "Sign-in phone" for an Apple account with
+  no phone. Setup's About you asks "WhatsApp for clients" (optional, `onboarding.about.whatsAppField`, prefilled with
+  a phone sign-in). Back on About you asks "Use another Apple ID?" / "Use another phone number?" (`onboarding.leaveConfirmButton`)
+  before it signs her out; Ready has a Back (no place in the progress bar) and its booking-link card
+  (`onboarding.ready.linkCard`) says going online in More, Booking page is next, plus WhatsApp for clients when
+  none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
+  screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
+  "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
+  "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
+  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
+  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
