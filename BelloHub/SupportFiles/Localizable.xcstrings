@@ -216313,6 +216313,282 @@
         }
       }
     },
+    "services.delete.upcoming" : {
+      "comment" : "Delete-service dialog: first sentence when visits still to come use the service (SET-14). They stay booked and keep the service's name; the existing services.delete.message follows. %lld is the count.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld kommender Termin nutzt diese Leistung und bleibt bestehen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld kommende Termine nutzen diese Leistung und bleiben bestehen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld upcoming appointment uses it and stays booked."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld upcoming appointments use it and stay booked."
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld upcoming appointment uses it and stays booked."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld upcoming appointments use it and stay booked."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cita próxima usa este servicio y se mantiene."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld citas próximas usan este servicio y se mantienen."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cita próxima usa este servicio y sigue agendada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld citas próximas usan este servicio y siguen agendadas."
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cita próxima usa este servicio y sigue agendada."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld citas próximas usan este servicio y siguen agendadas."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld rendez-vous à venir utilise cette prestation et reste prévu."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld rendez-vous à venir utilisent cette prestation et restent prévus."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld आने वाला अपॉइंटमेंट यह सेवा इस्तेमाल करता है और बना रहेगा।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld आने वाले अपॉइंटमेंट यह सेवा इस्तेमाल करते हैं और बने रहेंगे।"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld janji temu mendatang memakai layanan ini dan tetap terjadwal."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld appuntamento futuro usa questo servizio e resta fissato."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld appuntamenti futuri usano questo servizio e restano fissati."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld agendamento futuro usa este serviço e continua marcado."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld agendamentos futuros usam este serviço e continuam marcados."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld marcação futura usa este serviço e mantém-se."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld marcações futuras usam este serviço e mantêm-se."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Bu hizmeti kullanan %lld yaklaşan randevu var; randevular yerinde kalır."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Bu hizmeti kullanan %lld yaklaşan randevu var; randevular yerinde kalır."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "services.dismiss" : {
       "comment" : "Button of the save-error notice: close it.",
       "extractionState" : "manual",

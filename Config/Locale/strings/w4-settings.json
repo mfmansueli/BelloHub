@@ -221,6 +221,55 @@
    "Kembalikan jawaban yang disarankan",
    "सुझाए गए जवाब वापस लाएँ",
    "استعادة الإجابات المقترحة"
+  ],
+  [
+   "services.delete.upcoming",
+   "Delete-service dialog: first sentence when visits still to come use the service (SET-14). They stay booked and keep the service's name; the existing services.delete.message follows. %lld is the count.",
+   {
+    "one": "%lld upcoming appointment uses it and stays booked.",
+    "other": "%lld upcoming appointments use it and stay booked."
+   },
+   {
+    "one": "%lld agendamento futuro usa este serviço e continua marcado.",
+    "other": "%lld agendamentos futuros usam este serviço e continuam marcados."
+   },
+   {
+    "one": "%lld marcação futura usa este serviço e mantém-se.",
+    "other": "%lld marcações futuras usam este serviço e mantêm-se."
+   },
+   {
+    "one": "%lld cita próxima usa este servicio y sigue agendada.",
+    "other": "%lld citas próximas usan este servicio y siguen agendadas."
+   },
+   {
+    "one": "%lld cita próxima usa este servicio y se mantiene.",
+    "other": "%lld citas próximas usan este servicio y se mantienen."
+   },
+   {
+    "one": "%lld appuntamento futuro usa questo servizio e resta fissato.",
+    "other": "%lld appuntamenti futuri usano questo servizio e restano fissati."
+   },
+   {
+    "one": "%lld rendez-vous à venir utilise cette prestation et reste prévu.",
+    "other": "%lld rendez-vous à venir utilisent cette prestation et restent prévus."
+   },
+   {
+    "one": "%lld kommender Termin nutzt diese Leistung und bleibt bestehen.",
+    "other": "%lld kommende Termine nutzen diese Leistung und bleiben bestehen."
+   },
+   {
+    "*": "Bu hizmeti kullanan %lld yaklaşan randevu var; randevular yerinde kalır."
+   },
+   {
+    "*": "%lld janji temu mendatang memakai layanan ini dan tetap terjadwal."
+   },
+   {
+    "one": "%lld आने वाला अपॉइंटमेंट यह सेवा इस्तेमाल करता है और बना रहेगा।",
+    "other": "%lld आने वाले अपॉइंटमेंट यह सेवा इस्तेमाल करते हैं और बने रहेंगे।"
+   },
+   {
+    "*": "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
+   }
   ]
  ]
 }
