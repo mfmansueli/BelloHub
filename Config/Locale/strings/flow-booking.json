@@ -65,8 +65,8 @@
   [
    "publish.blocked.needsService",
    "Booking page notice: the page is live but takes no bookings because every service is switched off; the button below opens Services.",
-   "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves.",
-   "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço e os agendamentos abrem de novo sozinhos.",
+   "Your page is online but takes no bookings, because no service is switched on. Switch on a service and clients can book again.",
+   "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço para voltar a receber agendamentos.",
    "A sua página está online, mas não recebe marcações porque nenhum serviço está ativo. Ative um serviço e as marcações voltam a abrir automaticamente.",
    "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas.",
    "Tu página está publicada, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se vuelven a abrir solas.",
@@ -82,7 +82,7 @@
    "bookingSettings.requirements.workplaceOptional",
    "Readiness checklist: the workplace address is not set; it is optional to go online.",
    "Optional. Add it if clients come to you.",
-   "Opcional. Adicione se as clientes vão até você.",
+   "Opcional. Adicione se as clientes forem até você.",
    "Opcional. Adicione-a se as clientes vierem até si.",
    "Opcional. Agrégala si tu clientela va a tu local.",
    "Opcional. Añádela si tu clientela va a tu centro.",
@@ -97,8 +97,8 @@
   [
    "appointment.moveRefused.title",
    "Visit detail notice title: the booking site refused the move she made to this link visit.",
-   "Your move was not saved",
-   "Sua mudança de horário não foi salva",
+   "The new time was not saved",
+   "O novo horário não foi salvo",
    "A sua alteração de horário não foi guardada",
    "Tu cambio de horario no se guardó",
    "Tu cambio de hora no se ha guardado",
@@ -113,8 +113,8 @@
   [
    "appointment.moveRefused.timeTaken",
    "Visit detail notice: %1$@ is the day and time she tried to move the visit to (someone booked it online first), %2$@ the day and time the visit stays at.",
-   "%1$@ was already booked online, so the visit stays at %2$@. Choose another time, or message the client.",
-   "%1$@ já foi agendado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente.",
+   "%1$@ was already booked online, so the visit stays at %2$@. Choose another time or message the client.",
+   "%1$@ já tinha sido reservado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente.",
    "%1$@ já foi marcado online, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente.",
    "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta.",
    "%1$@ ya se ha reservado online, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta.",
@@ -128,19 +128,19 @@
   ],
   [
    "appointment.moveRefused.refused",
-   "Visit detail notice: %1$@ is the day and time she tried to move the visit to (the booking site refused it), %2$@ the day and time the visit stays at.",
-   "The booking site did not accept the move to %1$@, so the visit stays at %2$@. Choose another time, or message the client.",
-   "O site de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente.",
-   "O site de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente.",
-   "El sitio de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta.",
-   "La web de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta.",
-   "Il sito di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente.",
-   "Le site de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente.",
-   "Die Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft.",
-   "Rezervasyon sitesi %1$@ değişikliğini kabul etmedi, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin.",
-   "Situs pemesanan tidak menerima perubahan ke %1$@, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien.",
-   "बुकिंग साइट ने %1$@ पर बदलाव स्वीकार नहीं किया, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।",
-   "لم يقبل موقع الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+   "Visit detail notice: %1$@ is the day and time she tried to move the visit to (her booking page refused it), %2$@ the day and time the visit stays at.",
+   "Your booking page did not accept the move to %1$@, so the visit stays at %2$@. Choose another time or message the client.",
+   "Sua página de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente.",
+   "A sua página de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente.",
+   "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta.",
+   "Tu página de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta.",
+   "La tua pagina di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente.",
+   "Votre page de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente.",
+   "Deine Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft.",
+   "Randevu sayfanız %1$@ değişikliğini kabul etmedi, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin.",
+   "Halaman pemesananmu tidak menerima perubahan ke %1$@, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien.",
+   "आपके बुकिंग पेज ने %1$@ पर बदलाव स्वीकार नहीं किया, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।",
+   "لم تقبل صفحة الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
   ],
   [
    "appointment.moveRefused.keep",
@@ -177,7 +177,7 @@
   [
    "alerts.moveRefused.title",
    "Alert card title: the booking site refused a move she made to a link visit.",
-   "A move was not saved",
+   "A new time was not saved",
    "Uma mudança de horário não foi salva",
    "Uma alteração de horário não foi guardada",
    "Un cambio de horario no se guardó",
@@ -193,8 +193,8 @@
   [
    "alerts.moveRefused.message",
    "Alert card: %1$@ is the client's name, %2$@ the day and time she tried to move the visit to.",
-   "%1$@: the move to %2$@ was not accepted online.",
-   "%1$@: a mudança para %2$@ não foi aceita online.",
+   "%1$@: your booking page did not accept the move to %2$@.",
+   "%1$@: sua página de agendamento não aceitou a mudança para %2$@.",
    "%1$@: a alteração para %2$@ não foi aceite online.",
    "%1$@: el cambio al %2$@ no se aceptó en línea.",
    "%1$@: el cambio al %2$@ no se ha aceptado online.",
@@ -209,18 +209,18 @@
   [
    "onlineBooking.status.waiting",
    "Client edit / no-show history: her online-booking change for this client waits in the outbound queue for a connection.",
-   "Waiting to reach your booking page. It goes out as soon as you are connected.",
-   "Aguardando chegar à sua página de agendamento. Vai assim que você estiver conectada.",
-   "A aguardar chegar à sua página de marcações. Segue assim que estiver ligada.",
-   "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión.",
-   "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión.",
-   "In attesa di arrivare alla tua pagina di prenotazione. Parte appena sei connessa.",
-   "En attente d’arriver sur votre page de réservation. L’envoi se fait dès que vous êtes connectée.",
-   "Wartet darauf, deine Buchungsseite zu erreichen. Geht raus, sobald du verbunden bist.",
-   "Rezervasyon sayfanıza ulaşmayı bekliyor. Bağlandığınız anda gönderilir.",
-   "Menunggu sampai ke halaman pemesananmu. Terkirim begitu kamu terhubung.",
-   "आपके बुकिंग पेज तक पहुँचने का इंतज़ार है। कनेक्ट होते ही भेज दिया जाएगा।",
-   "بانتظار الوصول إلى صفحة الحجز. يُرسل فور الاتصال بالإنترنت."
+   "Not on your booking page yet. It goes out as soon as you are online.",
+   "Ainda não chegou à sua página de agendamento. Vai assim que a conexão voltar.",
+   "Ainda não chegou à sua página de marcações. Segue assim que houver ligação.",
+   "Aún no llega a tu página de reservas. Se envía en cuanto tengas conexión.",
+   "Aún no ha llegado a tu página de reservas. Se envía en cuanto tengas conexión.",
+   "Non è ancora arrivata alla tua pagina di prenotazione. Parte appena torni online.",
+   "Pas encore sur votre page de réservation. L’envoi se fait dès le retour de la connexion.",
+   "Noch nicht auf deiner Buchungsseite. Geht raus, sobald du wieder online bist.",
+   "Henüz randevu sayfanıza ulaşmadı. Bağlantı gelince gönderilir.",
+   "Belum sampai ke halaman pemesananmu. Terkirim begitu kamu online lagi.",
+   "अभी आपके बुकिंग पेज तक नहीं पहुँचा। कनेक्शन लौटते ही भेज दिया जाएगा।",
+   "لم يصل بعد إلى صفحة الحجز. يُرسل فور عودة الاتصال."
   ],
   [
    "onlineBooking.status.failed",
@@ -233,7 +233,7 @@
    "La tua pagina di prenotazione non ha ricevuto questa modifica. Riprova.",
    "Votre page de réservation n’a pas reçu cette modification. Réessayez.",
    "Deine Buchungsseite hat diese Änderung nicht übernommen. Versuch es noch einmal.",
-   "Rezervasyon sayfanız bu değişikliği almadı. Tekrar deneyin.",
+   "Randevu sayfanız bu değişikliği almadı. Tekrar deneyin.",
    "Halaman pemesananmu tidak menerima perubahan ini. Coba lagi.",
    "आपके बुकिंग पेज ने यह बदलाव नहीं लिया। फिर से कोशिश करें।",
    "لم تستقبل صفحة الحجز هذا التغيير. حاول مرة أخرى."
@@ -249,7 +249,7 @@
    "Senza un numero di telefono la tua pagina di prenotazione non riconosce questa cliente, quindi vale solo nell'app.",
    "Sans numéro de téléphone, votre page de réservation ne reconnaît pas cette cliente : cela ne s’applique que dans l’app.",
    "Ohne Telefonnummer erkennt deine Buchungsseite diese Person nicht, daher gilt das nur in der App.",
-   "Telefon numarası olmadan rezervasyon sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur.",
+   "Telefon numarası olmadan randevu sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur.",
    "Tanpa nomor telepon, halaman pemesananmu tidak bisa mengenali klien ini, jadi ini hanya berlaku di aplikasi.",
    "फ़ोन नंबर के बिना आपका बुकिंग पेज इस क्लाइंट को पहचान नहीं सकता, इसलिए यह सिर्फ़ ऐप में लागू होगा।",
    "بدون رقم هاتف لا تتعرّف صفحة الحجز على هذا العميل، لذا ينطبق هذا داخل التطبيق فقط."
@@ -273,18 +273,18 @@
   [
    "syncNotice.waiting",
    "Home/Calendar banner: the server is busy; her changes wait in the queue and are retried by themselves.",
-   "Some changes are waiting to be sent. We will try again by ourselves.",
-   "Algumas mudanças estão aguardando envio. Vamos tentar de novo sozinhos.",
-   "Algumas alterações estão à espera de envio. Voltamos a tentar automaticamente.",
-   "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos.",
-   "Algunos cambios están pendientes de envío. Lo volveremos a intentar automáticamente.",
-   "Alcune modifiche sono in attesa di invio. Riproveremo da soli.",
-   "Certaines modifications attendent d’être envoyées. Nous réessaierons automatiquement.",
-   "Einige Änderungen warten noch auf das Senden. Wir versuchen es von selbst erneut.",
-   "Bazı değişiklikler gönderilmeyi bekliyor. Kendiliğinden yeniden denenecek.",
-   "Beberapa perubahan menunggu dikirim. Kami akan mencoba lagi otomatis.",
-   "कुछ बदलाव भेजे जाने का इंतज़ार कर रहे हैं। हम अपने आप फिर कोशिश करेंगे।",
-   "بعض التغييرات بانتظار الإرسال. ستُعاد المحاولة تلقائيًا."
+   "Some changes are still waiting to go out. Bello Hub keeps trying on its own.",
+   "Algumas mudanças ainda não foram enviadas. O Bello Hub continua tentando sozinho.",
+   "Algumas alterações ainda não foram enviadas. O Bello Hub continua a tentar automaticamente.",
+   "Algunos cambios aún no se envían. Bello Hub sigue intentándolo por su cuenta.",
+   "Algunos cambios aún no se han enviado. Bello Hub sigue intentándolo por su cuenta.",
+   "Alcune modifiche non sono ancora partite. Bello Hub continua a riprovare da solo.",
+   "Certaines modifications ne sont pas encore parties. Bello Hub réessaie tout seul.",
+   "Einige Änderungen sind noch nicht gesendet. Bello Hub versucht es von selbst weiter.",
+   "Bazı değişiklikler henüz gönderilmedi. Bello Hub kendiliğinden denemeye devam ediyor.",
+   "Beberapa perubahan belum terkirim. Bello Hub terus mencoba otomatis.",
+   "कुछ बदलाव अभी भेजे नहीं गए हैं। Bello Hub अपने आप कोशिश करता रहेगा।",
+   "بعض التغييرات لم تُرسل بعد. يواصل Bello Hub المحاولة تلقائيًا."
   ],
   [
    "syncNotice.pageOutOfDate",
@@ -297,7 +297,7 @@
    "La tua pagina di prenotazione non è aggiornata. Controlla Pagina di prenotazione in Altro.",
    "Votre page de réservation n’est pas à jour. Voir Page de réservation dans Plus.",
    "Deine Buchungsseite ist nicht aktuell. Sieh unter Mehr bei Buchungsseite nach.",
-   "Rezervasyon sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın.",
+   "Randevu sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın.",
    "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya.",
    "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।",
    "صفحة الحجز غير محدّثة. راجع صفحة الحجز في المزيد."
@@ -358,8 +358,8 @@
     "other": "Y %lld más en tu agenda."
    },
    {
-    "one": "E altri %lld nel tuo calendario.",
-    "other": "E altri %lld nel tuo calendario."
+    "one": "E altri %lld nella tua agenda.",
+    "other": "E altri %lld nella tua agenda."
    },
    {
     "one": "Et %lld de plus dans votre agenda.",
@@ -419,10 +419,10 @@
   [
    "alerts.activity.moved",
    "Alerts Booking activity card title: %@ is the client's name; she moved her visit through her link.",
-   "%@ moved the visit",
-   "%@ mudou o horário",
-   "%@ alterou o horário",
-   "%@ cambió su cita",
+   "%@ rescheduled",
+   "%@ remarcou",
+   "%@ remarcou",
+   "%@ reprogramó su cita",
    "%@ ha cambiado la cita",
    "%@ ha spostato l'appuntamento",
    "%@ a déplacé le rendez-vous",
@@ -483,18 +483,18 @@
   [
    "alerts.overlap.message",
    "Alert card: %1$@ is the client's name, %2$@ the day and time she booked online, which overlaps a visit added by hand.",
-   "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them.",
-   "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Mude um deles.",
-   "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Altere uma delas.",
-   "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos.",
+   "%1$@ booked %2$@ online, at the same time as a visit you added. Reschedule one of them.",
+   "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Remarque um deles.",
+   "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Remarque uma delas.",
+   "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Reprograma una de las dos.",
    "%1$@ ha reservado %2$@ online, a la misma hora que una cita que añadiste. Cambia una de las dos.",
    "%1$@ ha prenotato %2$@ online, alla stessa ora di un appuntamento che hai aggiunto. Spostane uno.",
    "%1$@ a réservé %2$@ en ligne, en même temps qu’un rendez-vous que vous avez ajouté. Déplacez-en un.",
    "%1$@ hat %2$@ online gebucht, zur selben Zeit wie ein Termin, den du eingetragen hast. Verschiebe einen davon.",
    "%1$@, %2$@ için çevrimiçi randevu aldı; eklediğiniz bir randevuyla aynı saatte. Birini erteleyin.",
-   "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Pindahkan salah satunya.",
+   "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Jadwalkan ulang salah satunya.",
    "%1$@ ने %2$@ ऑनलाइन बुक किया, जो आपके जोड़े गए अपॉइंटमेंट के समय पर है। इनमें से एक का समय बदलें।",
-   "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يجب نقل أحدهما."
+   "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يلزم إعادة جدولة أحدهما."
   ]
  ]
 }

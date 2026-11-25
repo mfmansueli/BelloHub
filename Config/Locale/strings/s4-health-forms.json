@@ -73,9 +73,9 @@
    "Registro del patch test",
    "Journal des tests cutanés",
    "Allergietest-Protokoll",
-   "Yama testi kaydı",
-   "Catatan uji tempel",
-   "पैच टेस्ट लॉग",
+   "Alerji testi kaydı",
+   "Catatan uji alergi",
+   "एलर्जी टेस्ट लॉग",
    "سجل اختبار الحساسية"
   ],
   [
@@ -535,9 +535,9 @@
    "Nessun patch test registrato.",
    "Aucun test cutané enregistré.",
    "Noch kein Allergietest erfasst.",
-   "Henüz yama testi yok.",
-   "Belum ada uji tempel.",
-   "अभी कोई पैच टेस्ट नहीं है।",
+   "Henüz alerji testi yok.",
+   "Belum ada uji alergi.",
+   "अभी कोई एलर्जी टेस्ट नहीं है।",
    "لا توجد اختبارات حساسية بعد."
   ],
   [
@@ -551,9 +551,9 @@
    "Registra patch test",
    "Enregistrer un test cutané",
    "Allergietest erfassen",
-   "Yama testi kaydet",
-   "Catat uji tempel",
-   "पैच टेस्ट दर्ज करें",
+   "Alerji testi kaydet",
+   "Catat uji alergi",
+   "एलर्जी टेस्ट दर्ज करें",
    "تسجيل اختبار حساسية"
   ],
   [
@@ -839,9 +839,9 @@
    "Salva patch test",
    "Enregistrer le test cutané",
    "Allergietest speichern",
-   "Yama testini kaydet",
-   "Simpan uji tempel",
-   "पैच टेस्ट सेव करें",
+   "Alerji testini kaydet",
+   "Simpan uji alergi",
+   "एलर्जी टेस्ट सेव करें",
    "حفظ اختبار الحساسية"
   ],
   [

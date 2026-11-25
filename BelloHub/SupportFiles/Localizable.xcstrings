@@ -10019,13 +10019,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "E altri %lld nel tuo calendario."
+                  "value" : "E altri %lld nella tua agenda."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "E altri %lld nel tuo calendario."
+                  "value" : "E altri %lld nella tua agenda."
                 }
               }
             }
@@ -10106,13 +10106,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ moved the visit"
+            "value" : "%@ rescheduled"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ moved the visit"
+            "value" : "%@ rescheduled"
           }
         },
         "es" : {
@@ -10124,13 +10124,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ cambió su cita"
+            "value" : "%@ reprogramó su cita"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ cambió su cita"
+            "value" : "%@ reprogramó su cita"
           }
         },
         "fr" : {
@@ -10160,13 +10160,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ mudou o horário"
+            "value" : "%@ remarcou"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ alterou o horário"
+            "value" : "%@ remarcou"
           }
         },
         "tr" : {
@@ -11996,13 +11996,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: the move to %2$@ was not accepted online."
+            "value" : "%1$@: your booking page did not accept the move to %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: the move to %2$@ was not accepted online."
+            "value" : "%1$@: your booking page did not accept the move to %2$@."
           }
         },
         "es" : {
@@ -12050,7 +12050,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: a mudança para %2$@ não foi aceita online."
+            "value" : "%1$@: sua página de agendamento não aceitou a mudança para %2$@."
           }
         },
         "pt-PT" : {
@@ -12086,13 +12086,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A move was not saved"
+            "value" : "A new time was not saved"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A move was not saved"
+            "value" : "A new time was not saved"
           }
         },
         "es" : {
@@ -12164,7 +12164,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يجب نقل أحدهما."
+            "value" : "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يلزم إعادة جدولة أحدهما."
           }
         },
         "de" : {
@@ -12176,13 +12176,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them."
+            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Reschedule one of them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them."
+            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Reschedule one of them."
           }
         },
         "es" : {
@@ -12194,13 +12194,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos."
+            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Reprograma una de las dos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos."
+            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Reprograma una de las dos."
           }
         },
         "fr" : {
@@ -12218,7 +12218,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Pindahkan salah satunya."
+            "value" : "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Jadwalkan ulang salah satunya."
           }
         },
         "it" : {
@@ -12230,13 +12230,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Mude um deles."
+            "value" : "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Remarque um deles."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Altere uma delas."
+            "value" : "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Remarque uma delas."
           }
         },
         "tr" : {
@@ -17738,91 +17738,91 @@
       }
     },
     "appointment.moveRefused.refused" : {
-      "comment" : "Visit detail notice: %1$@ is the day and time she tried to move the visit to (the booking site refused it), %2$@ the day and time the visit stays at.",
+      "comment" : "Visit detail notice: %1$@ is the day and time she tried to move the visit to (her booking page refused it), %2$@ the day and time the visit stays at.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يقبل موقع الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+            "value" : "لم تقبل صفحة الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
+            "value" : "Deine Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The booking site did not accept the move to %1$@, so the visit stays at %2$@. Choose another time, or message the client."
+            "value" : "Your booking page did not accept the move to %1$@, so the visit stays at %2$@. Choose another time or message the client."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The booking site did not accept the move to %1$@, so the visit stays at %2$@. Choose another time, or message the client."
+            "value" : "Your booking page did not accept the move to %1$@, so the visit stays at %2$@. Choose another time or message the client."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La web de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
+            "value" : "Tu página de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El sitio de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El sitio de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le site de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
+            "value" : "Votre page de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग साइट ने %1$@ पर बदलाव स्वीकार नहीं किया, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।"
+            "value" : "आपके बुकिंग पेज ने %1$@ पर बदलाव स्वीकार नहीं किया, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Situs pemesanan tidak menerima perubahan ke %1$@, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien."
+            "value" : "Halaman pemesananmu tidak menerima perubahan ke %1$@, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il sito di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
+            "value" : "La tua pagina di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O site de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+            "value" : "Sua página de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O site de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
+            "value" : "A sua página de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon sitesi %1$@ değişikliğini kabul etmedi, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin."
+            "value" : "Randevu sayfanız %1$@ değişikliğini kabul etmedi, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin."
           }
         }
       }
@@ -17846,13 +17846,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time, or message the client."
+            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time or message the client."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time, or message the client."
+            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time or message the client."
           }
         },
         "es" : {
@@ -17900,7 +17900,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ já foi agendado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+            "value" : "%1$@ já tinha sido reservado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
           }
         },
         "pt-PT" : {
@@ -17936,13 +17936,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your move was not saved"
+            "value" : "The new time was not saved"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your move was not saved"
+            "value" : "The new time was not saved"
           }
         },
         "es" : {
@@ -17990,7 +17990,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua mudança de horário não foi salva"
+            "value" : "O novo horário não foi salvo"
           }
         },
         "pt-PT" : {
@@ -37094,7 +37094,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione se as clientes vão até você."
+            "value" : "Opcional. Adicione se as clientes forem até você."
           }
         },
         "pt-PT" : {
@@ -100958,13 +100958,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी कोई पैच टेस्ट नहीं है।"
+            "value" : "अभी कोई एलर्जी टेस्ट नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum ada uji tempel."
+            "value" : "Belum ada uji alergi."
           }
         },
         "it" : {
@@ -100988,7 +100988,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz yama testi yok."
+            "value" : "Henüz alerji testi yok."
           }
         }
       }
@@ -101048,13 +101048,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पैच टेस्ट दर्ज करें"
+            "value" : "एलर्जी टेस्ट दर्ज करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catat uji tempel"
+            "value" : "Catat uji alergi"
           }
         },
         "it" : {
@@ -101078,7 +101078,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yama testi kaydet"
+            "value" : "Alerji testi kaydet"
           }
         }
       }
@@ -102944,13 +102944,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पैच टेस्ट लॉग"
+            "value" : "एलर्जी टेस्ट लॉग"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan uji tempel"
+            "value" : "Catatan uji alergi"
           }
         },
         "it" : {
@@ -102974,7 +102974,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yama testi kaydı"
+            "value" : "Alerji testi kaydı"
           }
         }
       }
@@ -151790,13 +151790,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पैच टेस्ट लॉग"
+            "value" : "एलर्जी टेस्ट लॉग"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan uji tempel"
+            "value" : "Catatan uji alergi"
           }
         },
         "it" : {
@@ -151820,7 +151820,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yama testi kaydı"
+            "value" : "Alerji testi kaydı"
           }
         }
       }
@@ -157220,7 +157220,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon sayfanız bu değişikliği almadı. Tekrar deneyin."
+            "value" : "Randevu sayfanız bu değişikliği almadı. Tekrar deneyin."
           }
         }
       }
@@ -157310,7 +157310,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Telefon numarası olmadan rezervasyon sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur."
+            "value" : "Telefon numarası olmadan randevu sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur."
           }
         }
       }
@@ -157322,85 +157322,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بانتظار الوصول إلى صفحة الحجز. يُرسل فور الاتصال بالإنترنت."
+            "value" : "لم يصل بعد إلى صفحة الحجز. يُرسل فور عودة الاتصال."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wartet darauf, deine Buchungsseite zu erreichen. Geht raus, sobald du verbunden bist."
+            "value" : "Noch nicht auf deiner Buchungsseite. Geht raus, sobald du wieder online bist."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+            "value" : "Not on your booking page yet. It goes out as soon as you are online."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+            "value" : "Not on your booking page yet. It goes out as soon as you are online."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+            "value" : "Aún no ha llegado a tu página de reservas. Se envía en cuanto tengas conexión."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+            "value" : "Aún no llega a tu página de reservas. Se envía en cuanto tengas conexión."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+            "value" : "Aún no llega a tu página de reservas. Se envía en cuanto tengas conexión."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En attente d’arriver sur votre page de réservation. L’envoi se fait dès que vous êtes connectée."
+            "value" : "Pas encore sur votre page de réservation. L’envoi se fait dès le retour de la connexion."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके बुकिंग पेज तक पहुँचने का इंतज़ार है। कनेक्ट होते ही भेज दिया जाएगा।"
+            "value" : "अभी आपके बुकिंग पेज तक नहीं पहुँचा। कनेक्शन लौटते ही भेज दिया जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menunggu sampai ke halaman pemesananmu. Terkirim begitu kamu terhubung."
+            "value" : "Belum sampai ke halaman pemesananmu. Terkirim begitu kamu online lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In attesa di arrivare alla tua pagina di prenotazione. Parte appena sei connessa."
+            "value" : "Non è ancora arrivata alla tua pagina di prenotazione. Parte appena torni online."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aguardando chegar à sua página de agendamento. Vai assim que você estiver conectada."
+            "value" : "Ainda não chegou à sua página de agendamento. Vai assim que a conexão voltar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A aguardar chegar à sua página de marcações. Segue assim que estiver ligada."
+            "value" : "Ainda não chegou à sua página de marcações. Segue assim que houver ligação."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon sayfanıza ulaşmayı bekliyor. Bağlandığınız anda gönderilir."
+            "value" : "Henüz randevu sayfanıza ulaşmadı. Bağlantı gelince gönderilir."
           }
         }
       }
@@ -159584,13 +159584,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them."
           }
         },
         "es" : {
@@ -159638,7 +159638,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, registros e fotos dele são apagados deste iPhone para sempre. Não dá para exportá-los com o seu ID Apple."
+            "value" : "Os clientes, registros e fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los."
           }
         },
         "pt-PT" : {
@@ -159752,7 +159752,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر علينا مسح مساحة عمل هذا iPhone. حاول مرة أخرى."
+            "value" : "تعذّر مسح مساحة العمل الأخرى. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -159764,13 +159764,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We could not erase this iPhone's workspace. Try again."
+            "value" : "Could not erase the other workspace. Try again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We could not erase this iPhone's workspace. Try again."
+            "value" : "Could not erase the other workspace. Try again."
           }
         },
         "es" : {
@@ -159818,7 +159818,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não conseguimos apagar o espaço de trabalho deste iPhone. Tente novamente."
+            "value" : "Não foi possível apagar o outro espaço de trabalho. Tente de novo."
           }
         },
         "pt-PT" : {
@@ -160088,7 +160088,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você estiver conectado com este."
+            "value" : "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este."
           }
         },
         "pt-PT" : {
@@ -161060,13 +161060,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पैच टेस्ट सेव करें"
+            "value" : "एलर्जी टेस्ट सेव करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Simpan uji tempel"
+            "value" : "Simpan uji alergi"
           }
         },
         "it" : {
@@ -161090,7 +161090,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yama testini kaydet"
+            "value" : "Alerji testini kaydet"
           }
         }
       }
@@ -169406,91 +169406,91 @@
       }
     },
     "preVisit.contra.clear" : {
-      "comment" : "Check line: the service was checked against the health form and nothing triggers. %@ is the service name.",
+      "comment" : "Check line: no answer on the client's health form matches the points she flagged for this service. %@ is the service name. A comparison of her own records, never a clearance (no 'safe', no 'no contraindications').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت المطابقة مع %@: لا موانع استعمال في النموذج الصحي."
+            "value" : "لا شيء في الاستمارة الصحية يطابق التنبيهات التي حدّدتها لـ %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit %@ abgeglichen: keine Kontraindikationen im Gesundheitsfragebogen."
+            "value" : "Nichts im Gesundheitsfragebogen passt zu den Hinweisen, die du für %@ markiert hast."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Checked against %@: no contraindications in the health form."
+            "value" : "Nothing on the health form matches what you flagged for %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Checked against %@: no contraindications in the health form."
+            "value" : "Nothing on the health form matches what you flagged for %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisado con %@: sin contraindicaciones en su ficha de salud."
+            "value" : "Nada en la ficha de salud coincide con los avisos que marcaste para %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisado con %@: sin contraindicaciones en su ficha de salud."
+            "value" : "Nada en la ficha de salud coincide con las alertas que marcaste para %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisado con %@: sin contraindicaciones en su ficha de salud."
+            "value" : "Nada en la ficha de salud coincide con las alertas que marcaste para %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vérifié pour %@ : aucune contre-indication dans la fiche santé."
+            "value" : "Rien dans la fiche santé ne correspond aux alertes choisies pour %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ से मिलान किया: स्वास्थ्य फ़ॉर्म में कोई विरोधाभास नहीं।"
+            "value" : "स्वास्थ्य फ़ॉर्म में ऐसा कुछ नहीं है जो %@ के लिए चुने गए आपके अलर्ट से मेल खाए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diperiksa dengan %@: tidak ada kontraindikasi di formulir kesehatan."
+            "value" : "Tidak ada isi formulir kesehatan yang cocok dengan peringatan yang kamu tandai untuk %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controllato con %@: nessuna controindicazione nella scheda sanitaria."
+            "value" : "Nella scheda sanitaria non c'è nulla tra gli avvisi che hai segnato per %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conferido com %@: nenhuma contraindicação na ficha de saúde."
+            "value" : "Nada na ficha de saúde bate com os alertas que você marcou para %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Verificado com %@: nenhuma contraindicação na ficha de saúde."
+            "value" : "Nada na ficha de saúde corresponde aos alertas que assinalou para %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ile karşılaştırıldı: sağlık formunda kontrendikasyon yok."
+            "value" : "Sağlık formunda %@ için işaretlediğiniz uyarılarla eşleşen bir şey yok."
           }
         }
       }
@@ -169586,181 +169586,181 @@
       }
     },
     "preVisit.contra.noForm" : {
-      "comment" : "Check line: the service lists contraindications but the client has no health form. %@ is the service name.",
+      "comment" : "Check line: the service has points she flagged (contraindications) but the client has no health form to compare them with. %@ is the service name.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد نموذج صحي، لذا تعذّر فحص موانع استعمال %@."
+            "value" : "لا توجد استمارة صحية مسجّلة لمقارنتها بالتنبيهات التي حدّدتها لـ %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Gesundheitsfragebogen konnten die Kontraindikationen von %@ nicht geprüft werden."
+            "value" : "Kein Gesundheitsfragebogen hinterlegt, mit dem sich deine Hinweise für %@ vergleichen lassen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No health form on record, so the contraindications of %@ could not be checked."
+            "value" : "No health form on record to compare with what you flagged for %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No health form on record, so the contraindications of %@ could not be checked."
+            "value" : "No health form on record to compare with what you flagged for %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin ficha de salud, no se han podido revisar las contraindicaciones de %@."
+            "value" : "No hay ficha de salud registrada para comparar con los avisos que marcaste para %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin ficha de salud, no se pudieron revisar las contraindicaciones de %@."
+            "value" : "No hay ficha de salud registrada para comparar con las alertas que marcaste para %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin ficha de salud, no se pudieron revisar las contraindicaciones de %@."
+            "value" : "No hay ficha de salud registrada para comparar con las alertas que marcaste para %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans fiche santé, impossible de vérifier les contre-indications de %@."
+            "value" : "Aucune fiche santé enregistrée à comparer avec les alertes choisies pour %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म न होने से %@ के विरोधाभास जाँचे नहीं जा सके।"
+            "value" : "%@ के लिए चुने गए आपके अलर्ट से मिलाने के लिए कोई स्वास्थ्य फ़ॉर्म दर्ज नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanpa formulir kesehatan, kontraindikasi %@ tidak dapat diperiksa."
+            "value" : "Belum ada formulir kesehatan tercatat untuk dibandingkan dengan peringatan yang kamu tandai untuk %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza scheda sanitaria non è stato possibile controllare le controindicazioni di %@."
+            "value" : "Nessuna scheda sanitaria registrata da confrontare con gli avvisi che hai segnato per %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem ficha de saúde, não foi possível checar as contraindicações de %@."
+            "value" : "Nenhuma ficha de saúde registrada para comparar com os alertas que você marcou para %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem ficha de saúde, não foi possível verificar as contraindicações de %@."
+            "value" : "Nenhuma ficha de saúde registada para comparar com os alertas que assinalou para %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık formu olmadığı için %@ kontrendikasyonları kontrol edilemedi."
+            "value" : "%@ için işaretlediğiniz uyarılarla karşılaştırılacak kayıtlı sağlık formu yok."
           }
         }
       }
     },
     "preVisit.contra.warning" : {
-      "comment" : "Check line: the health form triggers contraindications. %1$@ the service name, %2$@ the list of answers. It warns and never blocks (D16).",
+      "comment" : "Check line: answers on the client's health form match points she chose to be alerted about for this service. %1$@ the service name, %2$@ the matching answers. States what the form says and what she flagged; never a verdict (no 'not suitable', no instruction). Warns, never blocks (D16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ مُعلَّم بأنه غير مناسب في حالة: %2$@. راجع النموذج الصحي أولًا. هذا لا يمنعك."
+            "value" : "في الاستمارة الصحية: %2$@. هذا ضمن التنبيهات التي حدّدتها لـ %1$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ist als ungeeignet markiert bei: %2$@. Prüfe zuerst den Gesundheitsfragebogen. Das blockiert nichts."
+            "value" : "Im Gesundheitsfragebogen: %2$@. Du hast das für %1$@ als Hinweis markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ is marked not suitable for: %2$@. Review the health form first. This does not block you."
+            "value" : "On the health form: %2$@. You flagged this for %1$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ is marked not suitable for: %2$@. Review the health form first. This does not block you."
+            "value" : "On the health form: %2$@. You flagged this for %1$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no apto para: %2$@. Revisa primero la ficha de salud. Esto no bloquea nada."
+            "value" : "En la ficha de salud: %2$@. Lo marcaste como aviso para %1$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no apto para: %2$@. Revisa primero la ficha de salud. Esto no bloquea nada."
+            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no apto para: %2$@. Revisa primero la ficha de salud. Esto no bloquea nada."
+            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ est marqué comme non adapté en cas de : %2$@. Relisez d'abord la fiche santé. Cela ne bloque rien."
+            "value" : "Dans la fiche santé : %2$@. Vous l'avez signalé comme alerte pour %1$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ इनके लिए उपयुक्त नहीं चिह्नित है: %2$@। पहले स्वास्थ्य फ़ॉर्म देखें। यह आपको रोकता नहीं है।"
+            "value" : "स्वास्थ्य फ़ॉर्म में: %2$@। आपने इसे %1$@ के लिए अलर्ट के रूप में चुना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ditandai tidak cocok untuk: %2$@. Tinjau dulu formulir kesehatan. Ini tidak memblokir apa pun."
+            "value" : "Di formulir kesehatan: %2$@. Kamu menandainya sebagai peringatan untuk %1$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ è segnato come non adatto a: %2$@. Controlla prima la scheda sanitaria. Questo non blocca nulla."
+            "value" : "Nella scheda sanitaria: %2$@. L'hai segnato come avviso per %1$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como não indicado para: %2$@. Revise antes a ficha de saúde. Isso não bloqueia nada."
+            "value" : "Na ficha de saúde: %2$@. Você marcou isso como alerta para %1$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como não indicado para: %2$@. Reveja primeiro a ficha de saúde. Isto não bloqueia nada."
+            "value" : "Na ficha de saúde: %2$@. Assinalou isto como alerta para %1$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ şunlar için uygun değil olarak işaretli: %2$@. Önce sağlık formunu gözden geçirin. Bu sizi engellemez."
+            "value" : "Sağlık formunda: %2$@. Bunu %1$@ için uyarı olarak işaretlediniz."
           }
         }
       }
@@ -169862,7 +169862,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد نموذج صحي بعد."
+            "value" : "لا توجد استمارة صحية بعد."
           }
         },
         "de" : {
@@ -170036,91 +170036,91 @@
       }
     },
     "preVisit.patch.clear" : {
-      "comment" : "Check line: the latest patch test had no reaction. %@ is its date.",
+      "comment" : "Check line: she recorded the latest patch test with no reaction. %@ is its date. Repeats her record, never a clearance.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختبار الحساسية في %@: لا تفاعل."
+            "value" : "اختبار الحساسية في %@: مسجّل بلا تفاعل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Allergietest vom %@: keine Reaktion."
+            "value" : "Allergietest vom %@: ohne Reaktion notiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Patch test %@: no reaction."
+            "value" : "Patch test %@: you noted no reaction."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test %@: no reaction."
+            "value" : "Patch test %@: you noted no reaction."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: sin reacción."
+            "value" : "Prueba de alergia del %@: registrada sin reacción."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: sin reacción."
+            "value" : "Prueba de alergia del %@: registrada sin reacción."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: sin reacción."
+            "value" : "Prueba de alergia del %@: registrada sin reacción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test cutané du %@ : aucune réaction."
+            "value" : "Test cutané du %@ : noté sans réaction."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का पैच टेस्ट: कोई प्रतिक्रिया नहीं।"
+            "value" : "%@ का एलर्जी टेस्ट: बिना प्रतिक्रिया के दर्ज।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uji tempel %@: tidak ada reaksi."
+            "value" : "Uji alergi %@: dicatat tanpa reaksi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test del %@: nessuna reazione."
+            "value" : "Patch test del %@: annotato senza reazione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia de %@: sem reação."
+            "value" : "Teste de alergia de %@: registrado sem reação."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia de %@: sem reação."
+            "value" : "Teste de alergia de %@: registado sem reação."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tarihli yama testi: reaksiyon yok."
+            "value" : "%@ tarihli alerji testi: reaksiyon yok olarak kaydedildi."
           }
         }
       }
@@ -170180,13 +170180,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई पैच टेस्ट दर्ज नहीं है। %@ के लिए ज़रूरी है।"
+            "value" : "कोई एलर्जी टेस्ट दर्ज नहीं है। %@ के लिए ज़रूरी है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum ada uji tempel tercatat. %@ memerlukannya."
+            "value" : "Belum ada uji alergi tercatat. %@ memerlukannya."
           }
         },
         "it" : {
@@ -170210,7 +170210,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlı yama testi yok. %@ bir tane istiyor."
+            "value" : "Kayıtlı alerji testi yok. %@ bir tane istiyor."
           }
         }
       }
@@ -170270,13 +170270,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के लिए पैच टेस्ट ज़रूरी नहीं है।"
+            "value" : "%@ के लिए एलर्जी टेस्ट ज़रूरी नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tidak memerlukan uji tempel."
+            "value" : "%@ tidak memerlukan uji alergi."
           }
         },
         "it" : {
@@ -170300,7 +170300,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ için yama testi istenmiyor."
+            "value" : "%@ için alerji testi istenmiyor."
           }
         }
       }
@@ -170360,13 +170360,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पैच टेस्ट की निगरानी %@ तक जारी है।"
+            "value" : "एलर्जी टेस्ट की निगरानी %@ तक जारी है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uji tempel masih diamati hingga %@."
+            "value" : "Uji alergi masih diamati hingga %@."
           }
         },
         "it" : {
@@ -170390,97 +170390,97 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yama testi %@ tarihine kadar hâlâ gözlemleniyor."
+            "value" : "Alerji testi %@ tarihine kadar hâlâ gözlemleniyor."
           }
         }
       }
     },
     "preVisit.patch.reaction" : {
-      "comment" : "Check line: the latest patch test had a reaction. %@ is its date.",
+      "comment" : "Check line: she recorded a reaction on the latest patch test. %@ is its date. Repeats her record; no instruction about the procedure.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختبار الحساسية في %@: تفاعلت البشرة. راجعه قبل أن تبدأ."
+            "value" : "اختبار الحساسية في %@: سُجّل تفاعل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Allergietest vom %@: Die Haut hat reagiert. Sieh es dir vor dem Start an."
+            "value" : "Allergietest vom %@: Du hast eine Reaktion notiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Patch test %@: the skin reacted. Look at it before you start."
+            "value" : "Patch test %@: you noted a reaction."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test %@: the skin reacted. Look at it before you start."
+            "value" : "Patch test %@: you noted a reaction."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: la piel reaccionó. Revísalo antes de empezar."
+            "value" : "Prueba de alergia del %@: registraste una reacción."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: la piel reaccionó. Revísalo antes de empezar."
+            "value" : "Prueba de alergia del %@: registraste una reacción."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prueba de alergia del %@: la piel reaccionó. Revísalo antes de empezar."
+            "value" : "Prueba de alergia del %@: registraste una reacción."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Test cutané du %@ : la peau a réagi. Vérifiez avant de commencer."
+            "value" : "Test cutané du %@ : vous avez noté une réaction."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का पैच टेस्ट: त्वचा ने प्रतिक्रिया दी। शुरू करने से पहले देखें।"
+            "value" : "%@ का एलर्जी टेस्ट: आपने प्रतिक्रिया दर्ज की है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uji tempel %@: kulit bereaksi. Periksa sebelum mulai."
+            "value" : "Uji alergi %@: kamu mencatat ada reaksi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test del %@: la pelle ha reagito. Controlla prima di iniziare."
+            "value" : "Patch test del %@: hai annotato una reazione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia de %@: a pele reagiu. Veja isso antes de começar."
+            "value" : "Teste de alergia de %@: você registrou uma reação."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teste de alergia de %@: a pele reagiu. Veja isso antes de começar."
+            "value" : "Teste de alergia de %@: registou uma reação."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tarihli yama testi: cilt tepki verdi. Başlamadan önce bakın."
+            "value" : "%@ tarihli alerji testi: bir reaksiyon kaydettiniz."
           }
         }
       }
@@ -174116,19 +174116,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No en iCloud"
+            "value" : "Fuera de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No en iCloud"
+            "value" : "Fuera de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No en iCloud"
+            "value" : "Fuera de iCloud"
           }
         },
         "fr" : {
@@ -174152,19 +174152,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non in iCloud"
+            "value" : "Fuori da iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não no iCloud"
+            "value" : "Fora do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não no iCloud"
+            "value" : "Fora do iCloud"
           }
         },
         "tr" : {
@@ -178154,13 +178154,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch on a service and clients can book again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch on a service and clients can book again."
           }
         },
         "es" : {
@@ -178208,7 +178208,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço e os agendamentos abrem de novo sozinhos."
+            "value" : "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço para voltar a receber agendamentos."
           }
         },
         "pt-PT" : {
@@ -203252,91 +203252,91 @@
       }
     },
     "scheduling.warning.contraindication.message" : {
-      "comment" : "Warning message. %1$@ is the service, %2$@ the matching answers.",
+      "comment" : "Warning message under the flagged-answer title. %1$@ is the service, %2$@ the matching answers of the health form (for example 'Pregnancy, Allergies: Latex').",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم وسم %1$@ بأنها غير مناسبة في حالة: %2$@."
+            "value" : "في الاستمارة: %2$@. ضمن تنبيهات %1$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ist als ungeeignet markiert bei: %2$@."
+            "value" : "Im Fragebogen: %2$@. Als Hinweis markiert für %1$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ is marked not suitable for: %2$@."
+            "value" : "On the form: %2$@. Flagged for %1$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ is marked not suitable for: %2$@."
+            "value" : "On the form: %2$@. Flagged for %1$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no adecuado para: %2$@."
+            "value" : "En la ficha: %2$@. Aviso marcado para %1$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no adecuado para: %2$@."
+            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como no adecuado para: %2$@."
+            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ est indiquée comme non adaptée à : %2$@."
+            "value" : "Dans la fiche : %2$@. Alerte choisie pour %1$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ को इनके लिए अनुपयुक्त चिह्नित किया गया है: %2$@।"
+            "value" : "फ़ॉर्म में: %2$@। %1$@ के लिए अलर्ट के रूप में चुना गया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ditandai tidak cocok untuk: %2$@."
+            "value" : "Di formulir: %2$@. Ditandai sebagai peringatan untuk %1$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ è indicato come non adatto a: %2$@."
+            "value" : "Nella scheda: %2$@. Avviso segnato per %1$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como não indicado para: %2$@."
+            "value" : "Na ficha: %2$@. Alerta marcado para %1$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ está marcado como não indicado para: %2$@."
+            "value" : "Na ficha: %2$@. Alerta assinalado para %1$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ şunlar için uygun değil olarak işaretli: %2$@."
+            "value" : "Formda: %2$@. %1$@ için uyarı olarak işaretli."
           }
         }
       }
@@ -203432,91 +203432,91 @@
       }
     },
     "scheduling.warning.contraindication.title" : {
-      "comment" : "Warning: the client's health form matches a contraindication of the service.",
+      "comment" : "Warning title: an answer on the client's health form matches a point she flagged (a contraindication she chose) for the service. Signals her own records; never a verdict or an instruction.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجع الاستمارة الصحية أولًا."
+            "value" : "تذكر الاستمارة الصحية أمرًا حدّدته تنبيهًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prüfe zuerst den Gesundheitsfragebogen."
+            "value" : "Der Gesundheitsfragebogen nennt etwas, das du als Hinweis markiert hast."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Review the health form first."
+            "value" : "The health form mentions something you flagged."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Review the health form first."
+            "value" : "The health form mentions something you flagged."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisa primero la ficha de salud."
+            "value" : "La ficha de salud menciona algo que marcaste como aviso."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisa primero la ficha de salud."
+            "value" : "La ficha de salud menciona algo que marcaste como alerta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revisa primero la ficha de salud."
+            "value" : "La ficha de salud menciona algo que marcaste como alerta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Consultez d'abord la fiche santé."
+            "value" : "La fiche santé mentionne une alerte que vous avez choisie."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पहले स्वास्थ्य फ़ॉर्म देखें।"
+            "value" : "स्वास्थ्य फ़ॉर्म में कुछ ऐसा है जिसे आपने अलर्ट के रूप में चुना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tinjau formulir kesehatan terlebih dahulu."
+            "value" : "Formulir kesehatan menyebut sesuatu yang kamu tandai sebagai peringatan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controlla prima la scheda sanitaria."
+            "value" : "La scheda sanitaria cita qualcosa che hai segnato come avviso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revise a ficha de saúde antes."
+            "value" : "A ficha de saúde menciona algo que você marcou como alerta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reveja primeiro a ficha de saúde."
+            "value" : "A ficha de saúde menciona algo que assinalou como alerta."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce sağlık formunu inceleyin."
+            "value" : "Sağlık formunda uyarı olarak işaretlediğiniz bir şey var."
           }
         }
       }
@@ -203882,91 +203882,91 @@
       }
     },
     "scheduling.warning.noForm.message" : {
-      "comment" : "Warning message under the no-form title. %@ is the service.",
+      "comment" : "Warning message under the no-form title: the service has points she flagged and there is no health form to compare them with. %@ is the service.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لدى %@ موانع استعمال يجب فحصها."
+            "value" : "لا توجد استمارة لمقارنتها بالتنبيهات التي حدّدتها لـ %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für %@ sind Kontraindikationen zu prüfen."
+            "value" : "Nichts, womit sich deine Hinweise für %@ vergleichen lassen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ lists contraindications to check."
+            "value" : "Nothing to compare with what you flagged for %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ lists contraindications to check."
+            "value" : "Nothing to compare with what you flagged for %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tiene contraindicaciones por revisar."
+            "value" : "No hay ficha para comparar con los avisos que marcaste para %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tiene contraindicaciones por revisar."
+            "value" : "No hay ficha para comparar con las alertas que marcaste para %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tiene contraindicaciones por revisar."
+            "value" : "No hay ficha para comparar con las alertas que marcaste para %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ comporte des contre-indications à vérifier."
+            "value" : "Rien à comparer avec les alertes choisies pour %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ में जाँचने लायक मतभेद दर्ज हैं।"
+            "value" : "%@ के लिए चुने गए आपके अलर्ट से मिलाने को कुछ नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ memiliki kontraindikasi yang perlu diperiksa."
+            "value" : "Tidak ada yang bisa dibandingkan dengan peringatan yang kamu tandai untuk %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ ha controindicazioni da verificare."
+            "value" : "Non c'è una scheda da confrontare con gli avvisi che hai segnato per %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tem contraindicações a verificar."
+            "value" : "Não há ficha para comparar com os alertas que você marcou para %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ tem contraindicações a verificar."
+            "value" : "Não há ficha para comparar com os alertas que assinalou para %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ için kontrol edilecek kontrendikasyonlar var."
+            "value" : "%@ için işaretlediğiniz uyarılarla karşılaştırılacak bir form yok."
           }
         }
       }
@@ -204692,181 +204692,181 @@
       }
     },
     "scheduling.warning.patchReaction.message" : {
-      "comment" : "Warning message under the patch-reaction title.",
+      "comment" : "Warning message under the patch-reaction title: where her note is (the screen title health.title). No instruction about the procedure.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجعه قبل العلاج."
+            "value" : "الملاحظة موجودة في الصحة والموافقات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sieh es dir vor der Behandlung an."
+            "value" : "Deine Notiz findest du unter Gesundheit und Einwilligungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Review it before you treat."
+            "value" : "Your note is in Health and consents."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Review it before you treat."
+            "value" : "Your note is in Health and consents."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revísalo antes de atender."
+            "value" : "Tu nota está en Salud y consentimientos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revísalo antes de atender."
+            "value" : "Tu nota está en Salud y consentimientos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revísalo antes de atender."
+            "value" : "Tu nota está en Salud y consentimientos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vérifiez-le avant le soin."
+            "value" : "Votre note se trouve dans Santé et consentements."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार से पहले इसे देख लें।"
+            "value" : "आपका नोट स्वास्थ्य और सहमतियाँ में है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tinjau sebelum melakukan perawatan."
+            "value" : "Catatanmu ada di Kesehatan dan persetujuan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controllalo prima di trattare."
+            "value" : "La tua nota è in Salute e consensi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Revise antes de atender."
+            "value" : "A anotação está em Saúde e consentimentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reveja antes de atender."
+            "value" : "A nota está em Saúde e consentimentos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uygulamadan önce gözden geçirin."
+            "value" : "Notunuz Sağlık ve onaylar bölümünde."
           }
         }
       }
     },
     "scheduling.warning.patchReaction.title" : {
-      "comment" : "Warning: the client's latest patch test showed a reaction. %@ is the client.",
+      "comment" : "Warning: she recorded a reaction on the client's latest patch test. %@ is the client. Repeats her record.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أظهر آخر اختبار حساسية لـ %@ تفاعلًا."
+            "value" : "سُجّل تفاعل في آخر اختبار حساسية لـ %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der letzte Allergietest von %@ zeigte eine Reaktion."
+            "value" : "Du hast beim letzten Allergietest von %@ eine Reaktion notiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The latest patch test of %@ showed a reaction."
+            "value" : "You noted a reaction on the latest patch test of %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The latest patch test of %@ showed a reaction."
+            "value" : "You noted a reaction on the latest patch test of %@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La última prueba de alergia de %@ tuvo reacción."
+            "value" : "Registraste una reacción en la última prueba de alergia de %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La última prueba de alergia de %@ tuvo reacción."
+            "value" : "Registraste una reacción en la última prueba de alergia de %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La última prueba de alergia de %@ tuvo reacción."
+            "value" : "Registraste una reacción en la última prueba de alergia de %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le dernier test cutané de %@ a montré une réaction."
+            "value" : "Vous avez noté une réaction au dernier test cutané de %@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के आख़िरी एलर्जी टेस्ट में प्रतिक्रिया दिखी।"
+            "value" : "आपने %@ के आख़िरी एलर्जी टेस्ट में प्रतिक्रिया दर्ज की है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uji alergi terakhir %@ menunjukkan reaksi."
+            "value" : "Kamu mencatat reaksi pada uji alergi terakhir %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'ultimo patch test di %@ ha mostrato una reazione."
+            "value" : "Hai annotato una reazione nell'ultimo patch test di %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O último teste de alergia de %@ teve reação."
+            "value" : "Você registrou uma reação no último teste de alergia de %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O último teste de alergia de %@ teve reação."
+            "value" : "Registou uma reação no último teste de alergia de %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ için son alerji testi reaksiyon gösterdi."
+            "value" : "%@ için son alerji testinde bir reaksiyon kaydettiniz."
           }
         }
       }
@@ -211622,7 +211622,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve rezervasyon sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır."
+            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır."
           }
         }
       }
@@ -217472,7 +217472,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rezervasyon sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın."
+            "value" : "Randevu sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın."
           }
         }
       }
@@ -217484,85 +217484,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بعض التغييرات بانتظار الإرسال. ستُعاد المحاولة تلقائيًا."
+            "value" : "بعض التغييرات لم تُرسل بعد. يواصل Bello Hub المحاولة تلقائيًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Einige Änderungen warten noch auf das Senden. Wir versuchen es von selbst erneut."
+            "value" : "Einige Änderungen sind noch nicht gesendet. Bello Hub versucht es von selbst weiter."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some changes are waiting to be sent. We will try again by ourselves."
+            "value" : "Some changes are still waiting to go out. Bello Hub keeps trying on its own."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Some changes are waiting to be sent. We will try again by ourselves."
+            "value" : "Some changes are still waiting to go out. Bello Hub keeps trying on its own."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar automáticamente."
+            "value" : "Algunos cambios aún no se han enviado. Bello Hub sigue intentándolo por su cuenta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos."
+            "value" : "Algunos cambios aún no se envían. Bello Hub sigue intentándolo por su cuenta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos."
+            "value" : "Algunos cambios aún no se envían. Bello Hub sigue intentándolo por su cuenta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Certaines modifications attendent d’être envoyées. Nous réessaierons automatiquement."
+            "value" : "Certaines modifications ne sont pas encore parties. Bello Hub réessaie tout seul."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कुछ बदलाव भेजे जाने का इंतज़ार कर रहे हैं। हम अपने आप फिर कोशिश करेंगे।"
+            "value" : "कुछ बदलाव अभी भेजे नहीं गए हैं। Bello Hub अपने आप कोशिश करता रहेगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beberapa perubahan menunggu dikirim. Kami akan mencoba lagi otomatis."
+            "value" : "Beberapa perubahan belum terkirim. Bello Hub terus mencoba otomatis."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alcune modifiche sono in attesa di invio. Riproveremo da soli."
+            "value" : "Alcune modifiche non sono ancora partite. Bello Hub continua a riprovare da solo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algumas mudanças estão aguardando envio. Vamos tentar de novo sozinhos."
+            "value" : "Algumas mudanças ainda não foram enviadas. O Bello Hub continua tentando sozinho."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algumas alterações estão à espera de envio. Voltamos a tentar automaticamente."
+            "value" : "Algumas alterações ainda não foram enviadas. O Bello Hub continua a tentar automaticamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bazı değişiklikler gönderilmeyi bekliyor. Kendiliğinden yeniden denenecek."
+            "value" : "Bazı değişiklikler henüz gönderilmedi. Bello Hub kendiliğinden denemeye devam ediyor."
           }
         }
       }
@@ -225704,31 +225704,31 @@
       }
     },
     "treatmentFlow.booking.linked" : {
-      "comment" : "Visit form: the visit was linked to the client's booking of now. %@ is like 15:00 · Glow facial.",
+      "comment" : "Visit form: the visit was linked to the client's appointment of now. %@ is like 15:00 · Glow facial.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرتبطة بحجز الساعة %@."
+            "value" : "مرتبطة بموعد الساعة %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit der Buchung um %@ verknüpft."
+            "value" : "Mit dem Termin um %@ verknüpft."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Linked to the booking at %@."
+            "value" : "Linked to the appointment at %@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Linked to the booking at %@."
+            "value" : "Linked to the appointment at %@."
           }
         },
         "es" : {
@@ -225758,7 +225758,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ वाली बुकिंग से जुड़ी है।"
+            "value" : "%@ वाले अपॉइंटमेंट से जुड़ी है।"
           }
         },
         "id" : {
@@ -225770,7 +225770,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Collegata alla prenotazione delle %@."
+            "value" : "Collegata all'appuntamento delle %@."
           }
         },
         "pt-BR" : {
@@ -225794,7 +225794,7 @@
       }
     },
     "treatmentFlow.booking.none" : {
-      "comment" : "Visit form: the visit belongs to none of the bookings offered.",
+      "comment" : "Visit form: the visit belongs to none of the appointments offered.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -225806,7 +225806,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine davon"
+            "value" : "Keiner davon"
           }
         },
         "en" : {
@@ -225860,7 +225860,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna di queste"
+            "value" : "Nessuno di questi"
           }
         },
         "pt-BR" : {
@@ -225884,31 +225884,31 @@
       }
     },
     "treatmentFlow.booking.question" : {
-      "comment" : "Visit form: several of the client's bookings of today fit this visit.",
+      "comment" : "Visit form: several of the client's appointments of today fit this visit.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لأي حجز هذه الزيارة؟"
+            "value" : "لأي موعد هذه الزيارة؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zu welcher Buchung gehört dieser Besuch?"
+            "value" : "Zu welchem Termin gehört dieser Besuch?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which booking is this visit?"
+            "value" : "Which appointment is this visit for?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Which booking is this visit?"
+            "value" : "Which appointment is this visit for?"
           }
         },
         "es" : {
@@ -225938,7 +225938,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह विज़िट किस बुकिंग की है?"
+            "value" : "यह विज़िट किस अपॉइंटमेंट की है?"
           }
         },
         "id" : {
@@ -225950,7 +225950,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A quale prenotazione corrisponde questa visita?"
+            "value" : "A quale appuntamento corrisponde questa visita?"
           }
         },
         "pt-BR" : {
@@ -225974,31 +225974,31 @@
       }
     },
     "treatmentFlow.booking.unlink" : {
-      "comment" : "Visit form: button to undo the automatic link to a booking.",
+      "comment" : "Visit form: button to undo the automatic link to an appointment.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ليس هذا الحجز"
+            "value" : "ليس هذا الموعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht diese Buchung"
+            "value" : "Nicht dieser Termin"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not this booking"
+            "value" : "Not this appointment"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not this booking"
+            "value" : "Not this appointment"
           }
         },
         "es" : {
@@ -226028,7 +226028,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह बुकिंग नहीं"
+            "value" : "यह अपॉइंटमेंट नहीं"
           }
         },
         "id" : {
@@ -226040,7 +226040,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è questa prenotazione"
+            "value" : "Non è questo appuntamento"
           }
         },
         "pt-BR" : {
@@ -241634,31 +241634,31 @@
       }
     },
     "visitDetail.linkBooking" : {
-      "comment" : "Visit detail menu: link this record to a booking of its day.",
+      "comment" : "Visit detail menu: link this record to an appointment of its day.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ربط بحجز"
+            "value" : "ربط بموعد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit einer Buchung verknüpfen"
+            "value" : "Mit einem Termin verknüpfen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Link to a booking"
+            "value" : "Link to an appointment"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link to a booking"
+            "value" : "Link to an appointment"
           }
         },
         "es" : {
@@ -241688,7 +241688,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी बुकिंग से जोड़ें"
+            "value" : "किसी अपॉइंटमेंट से जोड़ें"
           }
         },
         "id" : {
@@ -241700,7 +241700,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Collega a una prenotazione"
+            "value" : "Collega a un appuntamento"
           }
         },
         "pt-BR" : {
@@ -241724,31 +241724,31 @@
       }
     },
     "visitDetail.linkBooking.title" : {
-      "comment" : "Visit detail: title of the list of bookings this record can be linked to.",
+      "comment" : "Visit detail: title of the list of appointments this record can be linked to.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لأي حجز كانت هذه الزيارة؟"
+            "value" : "لأي موعد كانت هذه الزيارة؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Zu welcher Buchung gehörte dieser Besuch?"
+            "value" : "Zu welchem Termin gehörte dieser Besuch?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Which booking was this visit?"
+            "value" : "Which appointment was this visit for?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Which booking was this visit?"
+            "value" : "Which appointment was this visit for?"
           }
         },
         "es" : {
@@ -241778,7 +241778,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह विज़िट किस बुकिंग की थी?"
+            "value" : "यह विज़िट किस अपॉइंटमेंट की थी?"
           }
         },
         "id" : {
@@ -241790,7 +241790,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A quale prenotazione corrispondeva questa visita?"
+            "value" : "A quale appuntamento corrispondeva questa visita?"
           }
         },
         "pt-BR" : {
@@ -245324,61 +245324,61 @@
       }
     },
     "visitForm.saved.bookingCompleted" : {
-      "comment" : "Saved step: confirmation after she marked the booking completed.",
+      "comment" : "Saved step: confirmation after she marked the appointment completed.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تسجيل الحجز كمكتمل."
+            "value" : "تم تسجيل الموعد كمكتمل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Buchung ist als abgeschlossen markiert."
+            "value" : "Termin als abgeschlossen markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The booking is marked completed."
+            "value" : "Appointment marked completed."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The booking is marked completed."
+            "value" : "Appointment marked completed."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita se ha marcado como completada."
+            "value" : "Cita marcada como completada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita quedó marcada como completada."
+            "value" : "Cita marcada como completada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita quedó marcada como completada."
+            "value" : "Cita marcada como completada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le rendez-vous est marqué comme terminé."
+            "value" : "Rendez-vous marqué comme terminé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग पूरी के रूप में दर्ज हो गई है।"
+            "value" : "अपॉइंटमेंट पूरा हुआ के रूप में दर्ज हो गया।"
           }
         },
         "id" : {
@@ -245390,19 +245390,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La prenotazione è segnata come completata."
+            "value" : "Appuntamento segnato come completato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O agendamento foi marcado como concluído."
+            "value" : "Agendamento marcado como concluído."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A marcação foi assinalada como concluída."
+            "value" : "Marcação assinalada como concluída."
           }
         },
         "tr" : {
@@ -245414,91 +245414,91 @@
       }
     },
     "visitForm.saved.bookingOpen" : {
-      "comment" : "Saved step: the visit's booking is still open; a Mark completed button follows.",
+      "comment" : "Saved step: the appointment of this visit is still marked as booked; the Mark completed button (appointment.action.complete) follows.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يزال حجز هذه الزيارة مسجّلًا كمحجوز."
+            "value" : "لم يُسجَّل هذا الموعد كمكتمل بعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Buchung dieses Besuchs ist noch als gebucht markiert."
+            "value" : "Dieser Termin ist noch nicht als abgeschlossen markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit's booking is still marked as booked."
+            "value" : "This appointment is not marked completed yet."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit's booking is still marked as booked."
+            "value" : "This appointment is not marked completed yet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita de esta visita sigue marcada como reservada."
+            "value" : "Esta cita aún no está marcada como completada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita de esta visita sigue marcada como agendada."
+            "value" : "Esta cita aún no está marcada como completada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cita de esta visita sigue marcada como agendada."
+            "value" : "Esta cita aún no está marcada como completada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le rendez-vous de cette visite est toujours indiqué comme réservé."
+            "value" : "Ce rendez-vous n’est pas encore marqué comme terminé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस विज़िट की बुकिंग अभी भी बुक के रूप में दर्ज है।"
+            "value" : "यह अपॉइंटमेंट अभी पूरा हुआ के रूप में दर्ज नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu kunjungan ini masih tercatat sebagai terjadwal."
+            "value" : "Janji temu ini belum ditandai selesai."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La prenotazione di questa visita risulta ancora come prenotata."
+            "value" : "Questo appuntamento non è ancora segnato come completato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O agendamento deste atendimento ainda consta como agendado."
+            "value" : "Este agendamento ainda não foi marcado como concluído."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A marcação deste atendimento ainda aparece como marcada."
+            "value" : "Esta marcação ainda não está assinalada como concluída."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu ziyaretin randevusu hâlâ rezerve görünüyor."
+            "value" : "Bu randevu henüz tamamlandı olarak işaretlenmedi."
           }
         }
       }
