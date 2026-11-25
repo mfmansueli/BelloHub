@@ -85,7 +85,8 @@ struct RootView: View {
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
-            profile: dependencies.profile, vault: dependencies.vault
+            profile: dependencies.profile, vault: dependencies.vault,
+            beforeSignOut: { await dependencies.inbox.push.unregisterBeforeSignOut(userID: $0) }
         ))
         self.regions = regions
     }

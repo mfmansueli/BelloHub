@@ -194,6 +194,29 @@ final class OutboundQueue {
         }
     }
 
+    /// Sends one write now, outside the queue, and gives up after `timeout`. For the last call of a session: at
+    /// sign-out the queue is cleared right after and no ID token exists any more, so a queued write would never leave.
+    /// True when the server confirmed it.
+    func performNow(_ kind: OutboundAction.Kind, timeout: Duration) async -> Bool {
+        await withTaskGroup(of: Bool.self) { group in
+            group.addTask { @MainActor in
+                do {
+                    try await self.performWrite(kind)
+                    return true
+                } catch {
+                    return false
+                }
+            }
+            group.addTask {
+                try? await Task.sleep(for: timeout)
+                return false
+            }
+            let first = await group.next() ?? false
+            group.cancelAll()
+            return first
+        }
+    }
+
     /// The writes whose answer is only "done".
     private func performWrite(_ kind: OutboundAction.Kind) async throws {
         switch kind {

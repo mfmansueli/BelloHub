@@ -18,16 +18,19 @@ final class RootViewModel {
     private let keyManager: KeyManager
     private let profile: ProfileService
     private let vault: VaultService
+    /// Runs with the user id while her session still exists: the push token leaves the server first (ENTRY-ACCOUNT-07).
+    private let beforeSignOut: @MainActor (String) async -> Void
 
     init(
         session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService,
-        vault: VaultService
+        vault: VaultService, beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
     ) {
         self.session = session
         self.appLock = appLock
         self.keyManager = keyManager
         self.profile = profile
         self.vault = vault
+        self.beforeSignOut = beforeSignOut
     }
 
     var stage: RootStage {
@@ -137,6 +140,7 @@ final class RootViewModel {
     }
 
     func signOut() async {
+        if let userID = session.user?.id { await beforeSignOut(userID) }
         keyManager.lock()
         profile.clear()
         await session.signOut()

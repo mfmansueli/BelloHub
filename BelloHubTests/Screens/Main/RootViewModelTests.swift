@@ -27,7 +27,10 @@ struct RootViewModelTests {
 
     /// A phone whose saved session is `userID`. The key store is **not** read before `start()`: nothing is installed
     /// in memory, as after a cold launch.
-    private func makeRig(userID: String? = "pro-a", seed: Data? = Self.seed) -> Rig {
+    private func makeRig(
+        userID: String? = "pro-a", seed: Data? = Self.seed,
+        beforeSignOut: @escaping @MainActor (String) async -> Void = { _ in }
+    ) -> Rig {
         let suite = "test.root.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let store = InMemoryKeyStore(seed: seed)
@@ -39,7 +42,8 @@ struct RootViewModelTests {
         let repository = InMemoryClientRecordRepository()
         let vault = VaultService(repository: repository)
         let model = RootViewModel(
-            session: session, appLock: lock, keyManager: keys, profile: ProfileService(vault: vault), vault: vault
+            session: session, appLock: lock, keyManager: keys, profile: ProfileService(vault: vault), vault: vault,
+            beforeSignOut: beforeSignOut
         )
         return Rig(
             model: model, session: session, keys: keys, store: store, lock: lock, repository: repository,
@@ -105,6 +109,21 @@ struct RootViewModelTests {
         try await rig.session.signInWithApple(AppleCredential.devStub)
         await rig.model.didSignIn()
         #expect(rig.model.stage == .app)
+    }
+
+    @Test("Sign-out hands her id to the push unregister while the session still exists")
+    func signOutUnregistersFirst() async {
+        var seen: [(String, Bool)] = []
+        var session: SessionService?
+        let rig = makeRig(userID: "pro-a") { id in seen.append((id, session?.user != nil)) }
+        session = rig.session
+        defer { rig.cleanUp() }
+        await rig.model.start()
+
+        await rig.model.signOut()
+
+        #expect(seen.map(\.0) == ["pro-a"])
+        #expect(seen.first?.1 == true, "still signed in when the push token leaves the server")
     }
 
     // MARK: - Another Apple ID (ENTRY-ACCOUNT-03, D-B)

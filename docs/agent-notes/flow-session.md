@@ -68,3 +68,11 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   (pauses 15 min; the next refusal after that brings it back). Signing in clears it; a different Apple ID meets D-B.
 - Tests: SessionServiceTests.expiry / noExpiry, URLSessionCallableClientTests.rejectedTokenReported.
 - ASSUMPTION-7: the inline "sign in again" error texts stay as they are; the sheet is the action they point to.
+
+## ENTRY-ACCOUNT-07 · sign-out unregisters the push token first
+- `OutboundQueue.performNow(_:timeout:)` sends one write directly (race with a timeout). `PushService.unregisterBeforeSignOut(userID:)`
+  uses it with 4 s and forgets the token on success. RootViewModel takes `beforeSignOut` (RootView passes the push
+  call) and runs it while the session still exists. The queued fallback in `clearForSignOut` stays.
+- Tests: PushServiceTests.unregisterBeforeSignOut, RootViewModelTests.signOutUnregistersFirst.
+- COORDINATOR (backend): registerDevice should remove the same FCM token from other uids (audit 07 server part), so a
+  sign-out that happened offline, or the D-B erase, cannot keep the old account's pushes coming.
