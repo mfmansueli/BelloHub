@@ -135,8 +135,9 @@ struct SchedulingWarningText {
                              defaultValue: "\(service) asks for one at least \(formatters.hours(hours)) before."))
         case .patchTestReaction:
             return entry(warning, .safety, "patchTestReaction",
-                         LocalizedStringResource("scheduling.warning.patchReaction.title",
-                                                 defaultValue: "You noted a reaction on the latest patch test of \(client)."),
+                         LocalizedStringResource(
+                             "scheduling.warning.patchReaction.title",
+                             defaultValue: "You noted a reaction on the latest patch test of \(client)."),
                          LocalizedStringResource("scheduling.warning.patchReaction.message",
                                                  defaultValue: "Your note is in Health and consents."))
         case .contraindicated(let matches):
@@ -150,8 +151,9 @@ struct SchedulingWarningText {
             return entry(warning, .info, "noHealthForm",
                          LocalizedStringResource("scheduling.warning.noForm.title",
                                                  defaultValue: "No health form on record for \(client)."),
-                         LocalizedStringResource("scheduling.warning.noForm.message",
-                                                 defaultValue: "Nothing to compare with what you flagged for \(service)."))
+                         LocalizedStringResource(
+                             "scheduling.warning.noForm.message",
+                             defaultValue: "Nothing to compare with what you flagged for \(service)."))
         default:
             return entry(warning, .info, "cancelsOften",
                          LocalizedStringResource("scheduling.warning.cancelsOften.title",
