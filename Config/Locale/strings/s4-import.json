@@ -924,8 +924,8 @@
     "other": "%lld nuove registrazioni"
    },
    {
-    "one": "%lld nouvelle fiche",
-    "other": "%lld nouvelles fiches"
+    "one": "%lld nouveau dossier",
+    "other": "%lld nouveaux dossiers"
    },
    {
     "one": "%lld neue Registrierung",
@@ -1101,7 +1101,7 @@
    "Tus registros gratis se agotaron. Elige un plan para agregar el resto.",
    "Tus registros gratuitos se han agotado. Elige un plan para añadir el resto.",
    "Le tue registrazioni gratuite sono finite. Scegli un piano per aggiungere gli altri.",
-   "Vos fiches gratuites sont épuisées. Choisissez un abonnement pour ajouter les autres.",
+   "Vos dossiers gratuits sont épuisés. Choisissez un abonnement pour ajouter les autres.",
    "Deine kostenlosen Registrierungen sind aufgebraucht. Wähle ein Abo, um die übrigen hinzuzufügen.",
    "Ücretsiz kayıtlarınız bitti. Geri kalanları eklemek için bir plan seçin.",
    "Pendaftaran gratis kamu sudah habis. Pilih paket untuk menambahkan sisanya.",
