@@ -631,6 +631,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   link "Send the message on WhatsApp" (`wa.me` with the prefilled message). WhatsApp opens on the client's tap only:
   an automatic jump after the network call is blocked by in-app browsers and would lose the page. Identifiers
   `reference-card`, `reference`, `request-expires`, `send-whatsapp`.
+- **Bk-10, verified request** (WEB-08): under "Request sent." a `well` section with one line ("Your request already has
+  a personal link…"), the `PersonalLink` block (shown in full, Copy link) and a secondary "View your request" that
+  opens `/m/<token>`. Identifiers `request-link`, `personal-link`, `view-request`.
 - **Bk-5 for a returning client**: with a trusted device for the same address the "Send verification code" button
   goes straight to Bk-7 (no visual change); when the server wants the code after all, Bk-6 opens as usual.
 - **Bk-9, "Forget this device"**: only when this browser keeps a trusted-device token for the page, a centred meta
