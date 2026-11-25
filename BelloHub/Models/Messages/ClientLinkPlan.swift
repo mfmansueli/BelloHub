@@ -49,10 +49,10 @@ enum ClientLinkPlan {
         return link.hasSuffix("/") ? link + checkInPath : link + "/" + checkInPath
     }
 
-    /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the booking
-    /// site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her) that still
-    /// holds its time, the soonest first. `nil` when she has none: a visit added by hand and kept off the site, or no
-    /// visit at all, has no link of her own to carry the form.
+    /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the
+    /// booking site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her)
+    /// that still holds its time, the soonest first. `nil` when she has none: a visit added by hand and kept off the
+    /// site, or no visit at all, has no link of her own to carry the form.
     static func formVisit(among visits: [Appointment], now: Date) -> Appointment? {
         visits
             .filter { visit in

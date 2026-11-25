@@ -51,9 +51,9 @@ final class ClientLinkService {
         }
     }
 
-    /// D62-6: the "fill in your health form" link for `appointment` (the client's own link opened on the form, so the
-    /// sealed answer reaches the mailbox as from Bk-9), or `nil` when the server cannot mint one: a visit added by hand,
-    /// one no longer active, offline. Never her booking page: the form needs the client's own link.
+    /// D62-6: the "fill in your health form" link for `appointment` (the client's own link opened on the form, so
+    /// the sealed answer reaches the mailbox as from Bk-9), or `nil` when the server cannot mint one: a visit added
+    /// by hand, one no longer active, offline. Never her booking page: the form needs the client's own link.
     func formLink(for appointment: Appointment) async -> String? {
         guard appointment.status.holdsTime, appointment.endsAt > now() else { return nil }
         let choice = await choice(for: appointment, bookingPage: nil)
