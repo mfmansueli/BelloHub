@@ -7,7 +7,7 @@ Slice: make Bello Hub lighter to use without weakening the protection. Branch `f
 - [-] 1. Client form: dropped by the owner (2026-11-25), reverted
 - [x] 2. Lock: 5 min grace, no lock during setup
 - [x] 3. Recovery key off the everyday path (owner decision 2026-11-25, replaces the "one gentle reminder" task)
-- [ ] 4. Three failing UI tests
+- [x] 4. Three failing UI tests
 - [ ] 5. Inventory of confirmationDialog / alert
 
 ## 1. Client form (reverted)
@@ -69,3 +69,20 @@ Owner decision relayed by the coordinator (2026-11-25) replaced the "one gentle 
 - Tests: RecoveryKeyServiceTests and RecoveryKeyViewModelTests updated (no status), PrivacyViewModelTests (no recovery
   line), AccountServiceTests; UI: AccountUITests.testTheBackupKeyIsOptionalAndRevealsBehindFaceID (replaces
   testRevealingAndConfirmingTheRecoveryKey), AccountAuditUITests and LocalizationScreenshotUITests scroll to the row.
+
+## 4. The three UI tests that failed on flow-completeness
+
+- HomeUITests.testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm: **app bug**. Register visit did nothing even
+  without the visit form before it (diagnosed with a throwaway UI test: the sheet never presented). The Home hero card
+  (`HeroCard` -> `HeroSurface`) offsets its rose glow about 80 pt past the card's top edge; `.clipShape` clips the
+  drawing but not hit testing, so the invisible glow took the taps on the lower part of the "Register visit" button
+  sitting just above the card (the button's centre was inside it). Fix: `HeroSurface(...).allowsHitTesting(false)`
+  in DesignSystem/Components/HeroCard.swift (the surface is decoration). The same applies to any hero card on another
+  screen. Not unit-testable (hit testing); covered by the HomeUITests test, now passing.
+- AccountUITests.testPlanScreenAndPaywall: **stale test**. It typed only a name; since 33d22d4 (owner, 2026-10-13) a
+  new client needs phone and e-mail, each confirmed, so Save stopped at validation and never reached the registration
+  gate. The test now fills both with their confirmations; the paywall appears on the 11th client as designed.
+- MoreUITests.testManagingTagsAndRecordFields: **stale test**. 10eb672 (visit form specialized by niche) changed the
+  esthetician catalog to eight fields, all on (it was seven of eight). Expectations now "8 fields on" at the start and
+  "7 fields on" at the end (two switched off, one of her own added).
+- Run: those three plus all of HomeUITests: 9 passed.

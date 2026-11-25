@@ -108,10 +108,15 @@ final class AccountUITests: XCTestCase {
             arguments: ["-uiSeed", "onboarded", "-uiRegisteredClients", "10", "-uiPlan", "none"]
         )
 
-        // The 11th registration opens the paywall: the Plan screen as a sheet, with the two offers.
+        // The 11th registration opens the paywall: the Plan screen as a sheet, with the two offers. A new client needs
+        // her number and e-mail, each confirmed, before the save reaches the registration gate.
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Carla Dias", intoField: "newClient.nameField")
+        app.type("11981230011", intoField: "newClient.phoneField")
+        app.type("11981230011", intoField: "newClient.confirmPhoneField")
+        app.type("carla@example.com", intoField: "newClient.emailField")
+        app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
         XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("paywall.reassurance").exists)
