@@ -151,6 +151,19 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["help.contactButton"].exists)
     }
 
+    /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
+    func testHelpAnswersOpenTheirScreens() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        app.tapButton("help.topic.freeRegistrations")
+        app.tapButton("help.link.freeRegistrations")
+        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tapButton("help.topic.deleteClient")
+        app.tapButton("help.link.deleteClient")
+        XCTAssertTrue(waitUntil { app.tabBars.buttons["main.tab.clients"].isSelected })
+    }
+
     func testMoreOpensTheAIAssistant() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
