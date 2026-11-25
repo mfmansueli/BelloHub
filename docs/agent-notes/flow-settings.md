@@ -98,6 +98,7 @@ account.field.phone, products.subtitle, products.empty.message.
 
 ## Left
 - Server change for the two booking switches and quiet hours on pushes (SET-02, above).
-- Copywriter review of the keys listed above.
+- Copywriter review of the keys listed above: done 2026-11-25 (after merging flow-completeness 0af49c7: LANG-01/LANG-02
+  pending rows of s10-account.json and s5-services.json applied and removed from LANG_PENDING).
 - Not done (beyond the ~8 items): SET-18 policy loop, SET-19 Instagram link, SET-21 day-off delete confirm, SET-12 time
   zone, the "Import clients" row of SET-25.

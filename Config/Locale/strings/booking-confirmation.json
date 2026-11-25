@@ -119,11 +119,11 @@
    "Dónde atiendes",
    "Dónde atiendes",
    "Dove lavori",
-   "Où vous travaillez",
+   "Votre lieu de travail",
    "Wo du arbeitest",
-   "Nerede çalışıyorsunuz",
+   "Çalıştığınız yer",
    "Tempat kamu bekerja",
-   "आप कहाँ काम करती हैं",
+   "आपके काम की जगह",
    "مكان عملك"
   ],
   [
@@ -225,18 +225,18 @@
   [
    "bookingSettings.requirements.readyMessage",
    "Notice message when all requirements are met.",
-   "Your page has everything it needs. Go online whenever you are ready.",
-   "Sua página tem tudo o que precisa. Fique online quando quiser.",
+   "Your page has everything it needs. Go online whenever you're ready.",
+   "Sua página tem tudo o que precisa. Entre no ar quando quiser.",
    "A sua página tem tudo o que precisa. Fique online quando quiser.",
-   "Tu página tiene todo lo necesario. Publícala cuando quieras.",
-   "Tu página tiene todo lo necesario. Publícala cuando quieras.",
+   "Tu página tiene todo lo necesario. Ponla en línea cuando quieras.",
+   "Tu página tiene todo lo necesario. Ponla en línea cuando quieras.",
    "La tua pagina ha tutto ciò che serve. Vai online quando vuoi.",
-   "Votre page a tout ce qu’il faut. Mettez-la en ligne quand vous voulez.",
+   "Votre page a tout ce qu’il faut. Passez en ligne quand vous voulez.",
    "Deine Seite hat alles, was sie braucht. Geh online, wann du willst.",
    "Sayfanızda gereken her şey var. Hazır olduğunuzda çevrimiçi olun.",
-   "Halamanmu sudah lengkap. Online kapan pun kamu siap.",
-   "आपके पेज में ज़रूरी सब कुछ है। जब चाहें ऑनलाइन जाएँ।",
-   "صفحتك فيها كل ما تحتاجه. انشريها متى شئتِ."
+   "Halamanmu sudah lengkap. Mulai online kapan pun kamu siap.",
+   "आपके पेज में ज़रूरी सब कुछ है। जब चाहें ऑनलाइन करें।",
+   "صفحتك فيها كل ما تحتاجه. يمكن تفعيلها في أي وقت."
   ]
  ]
 }
