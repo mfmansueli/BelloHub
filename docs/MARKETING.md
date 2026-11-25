@@ -4,7 +4,61 @@ Approved by the owner on 2026-10-11 (task `docs/tasks/routine-simplification.md`
 futuro"). Store listing drafts live in `docs/store/`; markets and channels in `docs/16-MARKETS.md`. Copy rules for any
 claim about privacy: `docs/06-PRIVACY-SECURITY.md` section 12.
 
-## The phrases (owner's text, pt-BR, verbatim)
+## English first (owner, 2026-11-25)
+
+Every marketing text is written in English first; that English is the master. Each other localization adapts it to
+its market: same idea, claim and structure, in that market's own words and idiom (not word for word). When the English
+idea does not land in a market, that market alone gets its own version, written down here with the reason; the English
+master is not changed for it. Marketing texts are written by the `bellohub-marketing-writer` agent; gender and
+address follow docs/07 §4 and the `bellohub-translator` (neutral wherever the reader may be a man or a woman).
+
+## The /bello presentation page (Appolium Labs site, 2026-11-25)
+
+Where: the site repo's `src/bello/text/<localization>.json` (keys `page_h1`, `page_lead`, `desc_page`,
+`f1`–`f3`, `page_note`). Status: written by the marketing writer, `needs_review` (D41: no native reader yet).
+
+**Master (en):** headline "“Any openings tomorrow?” Now you just send your link." Lead: "Bello Hub is the iPhone app
+for independent beauty and aesthetics pros. Clients book from your link at any hour, even while your hands are busy.
+And Bello Hub keeps your calendar and remembers every client in a private record." Closing: "For iPhone. Your first
+10 clients are free. After that, one plan, monthly or yearly, billed by Apple."
+
+- **Idea:** the message every independent professional gets all day ("any openings tomorrow?") and answers by hand,
+  between clients. With Bello Hub the answer is her link. Then the calendar and the record of every client.
+- **Claims it rests on (all in the build):** the booking link works in any browser with no app and no password, and
+  the client gets the confirmation by e-mail (D46, D31); calendar with working hours and free slots; the client record
+  with history, notes and before and after photos, and what she noted (an allergy) shown at the next visit (Before
+  you start); records sealed on her iPhone, no copy in iCloud (help `whereData`); the free 10 and one plan, monthly
+  or yearly, billed by Apple (D42, help `freeRegistrations`). Never: a price, a date, SMS or WhatsApp sending, a
+  reminder (WEB-13 is not decided), any health statement.
+- **Alternative master:** "Treat every client like a regular." (the record angle), adapted below.
+- **Own versions:** none. The client's question exists in every market; each language asks it the way its clients
+  write it on WhatsApp or Instagram.
+
+| Localization | Headline (on the page) | Alternative |
+|---|---|---|
+| en | “Any openings tomorrow?” Now you just send your link. | Treat every client like a regular. |
+| en-GB | “Have you got anything tomorrow?” Now you just send your link. | Treat every client like a regular. |
+| pt-BR | “Tem horário amanhã?” Agora é só mandar o seu link. | Trate cada cliente como cliente de casa. |
+| pt-PT | «Tem vaga para amanhã?» Agora basta enviar o seu link. | Trate cada cliente como um cliente da casa. |
+| es | «¿Tienes hueco mañana?» Ahora solo envías tu enlace. | Trata a cada cliente como si fuera de toda la vida. |
+| es-MX | “¿Tienes espacio para mañana?” Ahora nada más le mandas tu enlace. | Atiende a cada cliente como si fuera de toda la vida. |
+| es-419 | “¿Tienes un espacio mañana?” Ahora solo envías tu enlace. | Atiende a cada cliente como si fuera de toda la vida. |
+| it | «Hai un buco domani?» Ora ti basta mandare il tuo link. | Tratta ogni cliente come se fosse di casa. |
+| fr | « Une dispo demain ? » Désormais, il suffit d’envoyer votre lien. | Recevez chaque client comme un habitué. |
+| de | „Hast du morgen noch was frei?“ Jetzt schickst du einfach deinen Link. | Behandle jede Person wie Stammkundschaft. |
+| tr | “Yarın boş saatiniz var mı?” Artık bağlantınızı göndermeniz yeterli. | Her müşterinizi bir müdavim gibi ağırlayın. |
+| id | “Kak, besok ada slot?” Sekarang cukup kirim tautanmu. | Layani setiap klien seperti pelanggan setia. |
+| hi | “कल कोई स्लॉट खाली है?” अब बस अपना लिंक भेजिए। | हर क्लाइंट को रेगुलर क्लाइंट जैसा ख़ास महसूस कराइए। |
+| ar | «هل يوجد موعد متاح غدًا؟» الآن يكفي إرسال رابطك. | كل عميل يُستقبل كأنه من الزبائن الدائمين. |
+
+Notes for a reviewer: every headline is neutral to the reader (imperatives and impersonal forms; Arabic per COPY-01:
+"يكفي إرسال", "يُستقبل"; Hindi imperative "भेजिए", never "अकेली"). The question is the client's, in her market's words:
+es *hueco* (Spain), it *buco*, fr *dispo*, id *Kak* (how clients address a professional), hi *स्लॉट*. Address and
+terms follow the app (de *du* and *Kundschaft*, fr *vous*, tr *siz*, id *kamu*, pt-PT without *você*; glossary:
+pt-PT *marcação*, de *Akte*, fr *dossier*, id *janji temu*). The closing line follows the app's help text in each
+language (de "Registrierungen", hi and pt-BR feminine clients as in the app).
+
+## The owner's phrases (2026-10-11, pt-BR, verbatim)
 
 | Use | Phrase |
 |---|---|
@@ -15,8 +69,8 @@ claim about privacy: `docs/06-PRIVACY-SECURITY.md` section 12.
 
 - **App Store listing**: the opening line of the description (added to every `docs/store/<localization>.md` draft;
   the 170-character promotional texts are already full, see below).
-- **Landing page and social profiles**: headline or sub-headline next to what the app does (agenda, booking link,
-  client record).
+- **Social profiles**: sub-headline next to what the app does (agenda, booking link, client record). The /bello
+  page no longer uses them as its headline (2026-11-25, see above).
 - **E-mails to professionals** (welcome, newsletters, release notes): as an opening or a sign-off. The contextual
   variant fits messages about the visit flow (records, photos, follow-ups).
 - **Presentations, flyers, trade fairs.**
@@ -35,9 +89,11 @@ claim about privacy: `docs/06-PRIVACY-SECURITY.md` section 12.
 
 ## Adaptations (all `needs_review`, D41: no native reader yet)
 
-The Portuguese phrase speaks to a woman ("sozinha"), which is the owner's choice for the main audience. Where a
-language marks gender, the feminine is kept to match; a neutral line is given for copy that must also speak to men
-(barbers, tattoo artists). English, German, Turkish and Indonesian are neutral already.
+The Portuguese phrase speaks to a woman ("sozinha"), which is the owner's choice for the main audience. The feminine
+is approved for pt-BR only (owner). Everywhere else the reader may be a man or a woman (barbers, tattoo artists, the
+Gulf's men's salons), so the **neutral alternative is the line to use** and the feminine "Main" and "Contextual" cells
+below are kept only as the record of the first draft. Arabic is neutral by rule (COPY-01, docs/07 §4.1).
+English, German, Turkish and Indonesian are neutral already.
 
 | Localization | Main | Contextual | Neutral alternative | Status |
 |---|---|---|---|---|
