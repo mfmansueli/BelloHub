@@ -14,10 +14,17 @@ struct CancelPolicyView: View {
     private let editor: BookingSetupEditor
     private let localization: AppLocalization
     private let professionalName: String
+    /// The screen below this one when it is one of the two policy screens (`PolicyNavigation`).
+    private let openedFrom: PolicyNavigation.Screen?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
-    init(editor: BookingSetupEditor, localization: AppLocalization, professionalName: String) {
+    init(
+        editor: BookingSetupEditor, localization: AppLocalization, professionalName: String,
+        openedFrom: PolicyNavigation.Screen? = nil
+    ) {
+        self.openedFrom = openedFrom
         self.editor = editor
         self.localization = localization
         self.professionalName = professionalName
@@ -177,18 +184,30 @@ struct CancelPolicyView: View {
     private var related: some View {
         SettingsSection(title: "cancelPolicy.related") {
             ListCard(dividerInset: Spacing.md) {
-                NavigationLink {
-                    NoShowPolicyView(editor: editor, localization: localization, professionalName: professionalName)
-                } label: {
-                    MoreRow(
-                        icon: .shield, tint: .rose, title: Text("bookingSettings.rules.noShow"),
-                        subtitle: Text(noShowSummary), showsChevron: true
-                    )
+                switch PolicyNavigation.relatedLink(on: .cancellation, openedFrom: openedFrom) {
+                case .push:
+                    NavigationLink {
+                        NoShowPolicyView(
+                            editor: editor, localization: localization, professionalName: professionalName,
+                            openedFrom: .cancellation
+                        )
+                    } label: { noShowLabel }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("cancelPolicy.noShowRow")
+                case .back:
+                    Button { dismiss() } label: { noShowLabel }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("cancelPolicy.noShowRow")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("cancelPolicy.noShowRow")
             }
         }
+    }
+
+    private var noShowLabel: some View {
+        MoreRow(
+            icon: .shield, tint: .rose, title: Text("bookingSettings.rules.noShow"),
+            subtitle: Text(noShowSummary), showsChevron: true
+        )
     }
 
     // MARK: - Words
