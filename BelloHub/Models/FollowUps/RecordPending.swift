@@ -10,14 +10,14 @@ import Foundation
 /// replaces that booking's "nothing written" line, so a visit is never listed twice. Pure: `now`, the calendar and
 /// every input are parameters.
 struct RecordPending: Equatable, Sendable {
-    struct Item: Identifiable, Hashable, Sendable {
-        enum Kind: String, Hashable, Sendable {
-            /// A completed booking with no record yet: "Register".
-            case unwritten
-            /// A draft record: "Continue".
-            case draft
-        }
+    enum Kind: String, Hashable, Sendable {
+        /// A completed booking with no record yet: "Register".
+        case unwritten
+        /// A draft record: "Continue".
+        case draft
+    }
 
+    struct Item: Identifiable, Hashable, Sendable {
         let kind: Kind
         let clientID: UUID
         let appointmentID: UUID?

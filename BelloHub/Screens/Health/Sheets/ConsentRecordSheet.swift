@@ -7,14 +7,14 @@ import PhotosUI
 import SwiftUI
 
 /// The sheet that records a paper signed in person, a consent (D55) or her own health form (D60): what it is about,
-/// her own label, signed or not and when, a note, and an optional photo or file of the real signed paper. Editing an existing record also offers to delete it. Sealed in
-/// the vault when she saves; the paper itself stays with her.
+/// her own label, signed or not and when, a note, and an optional photo or file of the real signed paper. Editing an
+/// existing record also offers to delete it. Sealed in the vault when she saves; the paper itself stays with her.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
-    @Environment(\.dismiss) private var dismiss
-    @Environment(\.locale) private var locale
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var isImportingFile = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ScrollView {

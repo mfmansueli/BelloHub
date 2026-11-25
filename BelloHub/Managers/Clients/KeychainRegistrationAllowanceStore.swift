@@ -24,7 +24,8 @@ struct KeychainRegistrationAllowanceStore: RegistrationAllowanceStoring {
         let status = SecItemCopyMatching(query as CFDictionary, &result)
         switch status {
         case errSecSuccess:
-            guard let data = result as? Data, let count = Int(String(decoding: data, as: UTF8.self)) else {
+            guard let data = result as? Data,
+                  let text = String(bytes: data, encoding: .utf8), let count = Int(text) else {
                 logger.error("allowance item unreadable")
                 return nil
             }

@@ -59,9 +59,6 @@ struct AppDependencies {
         let appointments = AppointmentService(vault: vault)
         let timeBlocks = TimeBlockService(vault: vault)
         let subscription = makeLiveSubscription(defaults: defaults)
-        let server = RemoteInboxRepository(client: client, firestore: URLSessionFirestoreClient(tokens: tokens))
-        let inbox = InboxServices.make(repository: server, keys: keyManager, vault: vault, appointments: appointments,
-                                       pushProvider: makePushProvider())
         return AppDependencies(
             session: session,
             keyManager: keyManager,
@@ -95,10 +92,20 @@ struct AppDependencies {
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: CalendarIntegrationService(appointments: appointments, vault: vault, defaults: defaults),
             export: DataExportService(vault: vault),
-            inbox: inbox,
+            inbox: makeLiveInbox(client: client, tokens: tokens, keys: keyManager, vault: vault,
+                                 appointments: appointments),
             language: .live(defaults: defaults),
             defaults: defaults
         )
+    }
+
+    private static func makeLiveInbox(
+        client: any CallableClient, tokens: SessionIDTokenProvider, keys: KeyManager,
+        vault: VaultService, appointments: AppointmentService
+    ) -> InboxServices {
+        let server = RemoteInboxRepository(client: client, firestore: URLSessionFirestoreClient(tokens: tokens))
+        return InboxServices.make(repository: server, keys: keys, vault: vault, appointments: appointments,
+                                  pushProvider: makePushProvider())
     }
 
     /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
