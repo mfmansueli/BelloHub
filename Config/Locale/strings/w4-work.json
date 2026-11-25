@@ -61,6 +61,22 @@
    "Tutup tanpa perubahan ini",
    "इस बदलाव के बिना बंद करें",
    "الإغلاق دون هذا التغيير"
+  ],
+  [
+   "treatmentFlow.error.reuse",
+   "Visit form notice when 'Save to reuse' could not keep a quick answer, product or choice in her lists (WORK-19). %@ is the answer she typed. It is still written in this visit's record.",
+   "We could not save “%@” for next time. It is still in this visit.",
+   "Não foi possível salvar “%@” para a próxima vez. Continua neste atendimento.",
+   "Não foi possível guardar “%@” para a próxima vez. Continua nesta visita.",
+   "No pudimos guardar “%@” para la próxima vez. Sigue en esta visita.",
+   "No hemos podido guardar «%@» para la próxima vez. Sigue en esta visita.",
+   "Non è stato possibile salvare “%@” per la prossima volta. Resta in questa visita.",
+   "Impossible d'enregistrer « %@ » pour la prochaine fois. Il reste dans cette visite.",
+   "„%@“ konnte nicht für das nächste Mal gespeichert werden. In diesem Besuch bleibt es stehen.",
+   "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyarette duruyor.",
+   "“%@” tidak bisa disimpan untuk lain kali. Masih ada di kunjungan ini.",
+   "“%@” को अगली बार के लिए सहेजा नहीं जा सका। यह इस विज़िट में बना हुआ है।",
+   "تعذّر حفظ “%@” للمرة القادمة. لا يزال في هذه الزيارة."
   ]
  ]
 }

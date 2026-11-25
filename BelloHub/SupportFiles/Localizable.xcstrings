@@ -237145,6 +237145,96 @@
         }
       }
     },
+    "treatmentFlow.error.reuse" : {
+      "comment" : "Visit form notice when 'Save to reuse' could not keep a quick answer, product or choice in her lists (WORK-19). %@ is the answer she typed. It is still written in this visit's record.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر حفظ “%@” للمرة القادمة. لا يزال في هذه الزيارة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "„%@“ konnte nicht für das nächste Mal gespeichert werden. In diesem Besuch bleibt es stehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We could not save “%@” for next time. It is still in this visit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "We could not save “%@” for next time. It is still in this visit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hemos podido guardar «%@» para la próxima vez. Sigue en esta visita."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos guardar “%@” para la próxima vez. Sigue en esta visita."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos guardar “%@” para la próxima vez. Sigue en esta visita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d'enregistrer « %@ » pour la prochaine fois. Il reste dans cette visite."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“%@” को अगली बार के लिए सहेजा नहीं जा सका। यह इस विज़िट में बना हुआ है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“%@” tidak bisa disimpan untuk lain kali. Masih ada di kunjungan ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è stato possibile salvare “%@” per la prossima volta. Resta in questa visita."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível salvar “%@” para a próxima vez. Continua neste atendimento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível guardar “%@” para a próxima vez. Continua nesta visita."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyarette duruyor."
+          }
+        }
+      }
+    },
     "treatmentFlow.error.save" : {
       "comment" : "Treatment flow: saving failed",
       "extractionState" : "manual",

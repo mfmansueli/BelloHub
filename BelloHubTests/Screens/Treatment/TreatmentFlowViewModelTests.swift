@@ -252,6 +252,24 @@ struct TreatmentFlowViewModelTests {
         #expect(world.model.draft.value(for: field.key) == "Soft pressure")
     }
 
+    @Test("A quick answer that cannot be kept for next time says so and stays in this visit (WORK-19)")
+    func reuseFailureSaysSo() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        let model = TreatmentFlowViewModel(
+            request: TreatmentFlowRequest(clientID: world.client.id), repository: world.repository,
+            profile: world.model.profile, options: OptionCatalogService(vault: VaultService(repository: nil)),
+            names: .init(serviceFallback: "Treatment", notes: "Observations", recommendation: "Recommendation"),
+            autosaveDelay: .zero, now: { TestClock.now }
+        )
+        await model.load()
+        let field = TreatmentFormField(key: "technique", name: "Technique", input: .text, role: .technique)
+
+        model.addTag("Classic lift", save: true, field: field)
+
+        #expect(model.draft.value(for: field.key) == "Classic lift")
+        #expect(await Wait.untilMain { model.failure == .reuse("Classic lift") })
+    }
+
     @Test("Saving a quick answer keeps it in her template, after her profession's answers")
     func savesQuickAnswerInTemplate() async throws {
         let world = try await TreatmentFlowWorld.make()
