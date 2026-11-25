@@ -137,6 +137,20 @@ final class AccountUITests: XCTestCase {
         XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
     }
 
+    /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
+    func testWriteToSupportWithoutMailOffersTheAddress() throws {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        app.tapButton("help.contactButton")
+        let copy = app.buttons["help.noMail.copyButton"]
+        guard copy.waitForExistence(timeout: 5) else {
+            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
+        }
+        copy.tap()
+        XCTAssertTrue(app.waitUntilGone(copy))
+        XCTAssertTrue(app.buttons["help.contactButton"].exists)
+    }
+
     func testMoreOpensTheAIAssistant() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)

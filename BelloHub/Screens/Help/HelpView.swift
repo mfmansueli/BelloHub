@@ -12,6 +12,9 @@ struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
     @State private var expanded: Set<String> = []
+    /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
+    @State private var showsNoMail = false
+    private let clipboard: any ClipboardWriting = SystemClipboard()
 
     var body: some View {
         ScrollView {
@@ -27,6 +30,15 @@ struct HelpView: View {
         .background(Palette.bg)
         .navigationTitle(Text("help.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .alert(Text("help.noMail.title"), isPresented: $showsNoMail) {
+            Button { clipboard.write(SupportContact.email) } label: { Text("help.noMail.copy") }
+                .accessibilityIdentifier("help.noMail.copyButton")
+            Button(role: .cancel) {} label: { Text("common.done") }
+        } message: {
+            Text(LocalizedStringResource(
+                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any e-mail app."
+            ).localized(in: locale))
+        }
     }
 
     // MARK: - Sections
@@ -97,7 +109,9 @@ struct HelpView: View {
 
     private func mail(subject: String) {
         guard let url = SupportContact.mailURL(subject: subject) else { return }
-        openURL(url)
+        openURL(url) { accepted in
+            if !accepted { showsNoMail = true }
+        }
     }
 }
 

@@ -318,6 +318,54 @@
    "Halamanmu menampilkan %lld layanan aktif pertama",
    "आपका पेज आपकी पहली %lld सक्रिय सेवाएँ दिखाता है",
    "تعرض صفحتك أول %lld خدمة نشطة"
+  ],
+  [
+   "help.noMail.title",
+   "Help, alert when no mail app opens the support address (Mail removed or no account set up).",
+   "No mail app opened",
+   "Nenhum app de e-mail abriu",
+   "Nenhuma app de e-mail abriu",
+   "No se abrió ninguna app de correo",
+   "No se ha abierto ninguna app de correo",
+   "Nessuna app di posta si è aperta",
+   "Aucune app de messagerie ne s’est ouverte",
+   "Keine Mail-App hat sich geöffnet",
+   "Hiçbir e-posta uygulaması açılmadı",
+   "Tidak ada aplikasi email yang terbuka",
+   "कोई ईमेल ऐप नहीं खुला",
+   "لم يُفتح أي تطبيق بريد"
+  ],
+  [
+   "help.noMail.message",
+   "Help, same alert: %@ is the support e-mail address.",
+   "Write to %@ from any e-mail app.",
+   "Escreva para %@ de qualquer app de e-mail.",
+   "Escreva para %@ a partir de qualquer app de e-mail.",
+   "Escribe a %@ desde cualquier app de correo.",
+   "Escribe a %@ desde cualquier app de correo.",
+   "Scrivi a %@ da qualsiasi app di posta.",
+   "Écrivez à %@ depuis n’importe quelle app de messagerie.",
+   "Schreib an %@ aus einer beliebigen Mail-App.",
+   "Herhangi bir e-posta uygulamasından %@ adresine yazın.",
+   "Kirim email ke %@ dari aplikasi email mana pun.",
+   "किसी भी ईमेल ऐप से %@ पर लिखें।",
+   "يمكن الكتابة إلى %@ من أي تطبيق بريد."
+  ],
+  [
+   "help.noMail.copy",
+   "Help, same alert: button that copies the support address.",
+   "Copy address",
+   "Copiar endereço",
+   "Copiar endereço",
+   "Copiar dirección",
+   "Copiar dirección",
+   "Copia indirizzo",
+   "Copier l’adresse",
+   "Adresse kopieren",
+   "Adresi kopyala",
+   "Salin alamat",
+   "पता कॉपी करें",
+   "نسخ العنوان"
   ]
  ]
 }
