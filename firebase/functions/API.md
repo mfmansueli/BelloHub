@@ -677,9 +677,11 @@ mintManageLink: req { bookingId: string }
                 res { url: string /* <web>/m/<token> */; expiresAt: Instant /* the token's end: visit end + 7 days */ }
 ```
 "Message <client>" (3.6): the client's **own link to change or cancel**, for the WhatsApp message the professional sends
-herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise),
-only while it is `confirmed` or `pendingApproval` and has not ended (`BOOKING_NOT_ACTIVE` otherwise; the app then uses
-her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
+herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise):
+a `pendingApproval` request until the visit ends, and a `confirmed` (or `completed`) visit until the link lapses at
+`purgeAt` (visit end + 7 days), so the check-in, aftercare or "come back" message she sends after the visit opens the
+client's own page (WEB-03; the app adds `/checkin` for the check-in). Cancelled, declined and missed visits, and anything
+past `purgeAt`, are `BOOKING_NOT_ACTIVE` (the app then uses her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
 valid, the oldest dropped), nothing else is stored but `ownerLinkMintedAt`. **Idempotent for 30 minutes without keeping
 the token:** the token is `base64url(HMAC-SHA256(pepper, "ownerManageLink\0<bookingId>|<mintedAtMs>")[0..16])`, so a
 second call inside the window derives the same link from `ownerLinkMintedAt` (a fresh one when five newer links pushed it

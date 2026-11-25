@@ -121,14 +121,25 @@ describe('mintManageLink', () => {
     await expect(mint('no-such-booking')).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('refuses a cancelled or finished visit (BOOKING_NOT_ACTIVE): the app then uses her booking page', async () => {
+  it('refuses a cancelled visit and a visit whose link lapsed (BOOKING_NOT_ACTIVE): the app then uses her booking page', async () => {
     const cancelled = asBooked(await book(env, pro));
     await env.call(cancelBookingByOwner, { bookingId: cancelled.bookingId }, owner());
     await expect(mint(cancelled.bookingId)).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
 
     const past = asBooked(await book(env, pro, { client: { ...ANA, phone: '+5511912345678' }, startsAt: '2026-10-02T17:00:00.000Z' }));
-    env.clock.set(Date.parse(past.endsAt));
+    env.clock.set(Date.parse(past.endsAt) + 7 * 24 * 60 * MINUTE);
     await expect(mint(past.bookingId)).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
+  });
+
+  it('mints a link for a visit that took place, so the check-in she sends afterwards opens it (WEB-03)', async () => {
+    const past = asBooked(await book(env, pro, { client: { ...ANA, phone: '+5511912345678' }, startsAt: '2026-10-02T17:00:00.000Z' }));
+    env.clock.set(Date.parse(past.endsAt) + 2 * 24 * 60 * MINUTE);
+
+    const minted = await mint(past.bookingId);
+
+    const opened = (await env.call(getBooking, { token: tokenOf(minted.url) })) as { bookingId: string; phase: string };
+    expect(opened).toMatchObject({ bookingId: past.bookingId, phase: 'past' });
+    expect(Date.parse(minted.expiresAt)).toBe(Date.parse(past.endsAt) + 7 * 24 * 60 * MINUTE);
   });
 
   it('is limited per professional and needs a signed-in owner', async () => {

@@ -20,6 +20,15 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - Tests: Playwright `booking.spec.ts` (paused with and without a number, the wa.me href), `manage.spec.ts` (no-number
   rows and Cl-6), `verify-fallback.spec.ts` (the calm line in the help sheet); new mock scenarios `maria-paused-nowa`,
   `maria-strict-nowa`.
+### 2. WEB-03 the check-in link after a visit opens the check-in page
+- Server: `canMintLink` (`firebase/functions/src/lib/bookingAccess.ts`, used by `mintManageLink`): a request until the
+  visit ends; a confirmed or completed visit until its links lapse at `purgeAt` (visit end + 7 days); cancelled,
+  declined and missed visits never. API.md 6.3 updated. Tests: `test/unit/clientLinks.test.ts`, emulator
+  `manageLink.test.ts` (a past visit gets a link that opens with phase `past`; past `purgeAt` is refused).
+- App (small, additive): `ClientLinkPlan.request` keeps the client's own link for six days after a visit that took place
+  (`afterVisitInterval`, one day less than the server), and `ClientLinkPlan.messageLink` adds `/checkin` when the
+  built-in check-in reply is sent after the visit; `MessageClientViewModel.text` uses it (one line). Aftercare and
+  "come back" after the visit open the client's own page (Bk-9 with "How did it go?"). Tests: `ClientLinkPlanTests`.
 
 ## Decisions for the owner
 
