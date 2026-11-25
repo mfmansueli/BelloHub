@@ -17,6 +17,9 @@ final class LockUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["locked.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("locked.error").waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["home.greeting"].exists)
+        // ENTRY-06: one way to unlock; the system sheet offers the passcode itself.
+        XCTAssertTrue(app.buttons["locked.unlockButton"].exists)
+        XCTAssertFalse(app.buttons["locked.passcodeButton"].exists, "a second button doing the same thing")
     }
 
     func testCantOpenItSignsOutAndTheSameAccountGetsBackIn() {

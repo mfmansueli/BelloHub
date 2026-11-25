@@ -351,22 +351,6 @@
    "فتح القفل برمز المرور"
   ],
   [
-   "locked.usePasscode",
-   "Secondary button on the Locked screen.",
-   "Use passcode",
-   "Usar código",
-   "Usar código",
-   "Usar código",
-   "Usar código",
-   "Usa il codice",
-   "Utiliser le code",
-   "Code verwenden",
-   "Kodu kullan",
-   "Gunakan kode sandi",
-   "पासकोड इस्तेमाल करें",
-   "استخدام رمز المرور"
-  ],
-  [
    "locked.reason",
    "The sentence the system shows with the Face ID prompt.",
    "Open your clients and records.",
