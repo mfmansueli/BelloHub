@@ -5318,85 +5318,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتبع الأسعار إعدادات إظهار السعر لديك. لا يُحصَّل أي مبلغ داخل التطبيق."
+            "value" : "يرى العملاء سعر كل إضافة في صفحة الحجز. لا يُحصَّل أي مبلغ داخل التطبيق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Preise folgen deinen Einstellungen zur Preisanzeige. In der App wird nichts abgerechnet."
+            "value" : "Deine Kundschaft sieht den Preis jeder Zusatzleistung auf deiner Buchungsseite. In der App wird nichts abgerechnet."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prices follow your price visibility settings. Nothing is charged in the app."
+            "value" : "Clients see the price of each add-on on your booking page. Nothing is charged in the app."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prices follow your price visibility settings. Nothing is charged in the app."
+            "value" : "Clients see the price of each add-on on your booking page. Nothing is charged in the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los precios siguen tus ajustes de visibilidad de precio. En la app no se cobra nada."
+            "value" : "Tus clientes ven el precio de cada complemento en tu página de reservas. En la app no se cobra nada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los precios siguen tus ajustes de visibilidad de precio. En la app no se cobra nada."
+            "value" : "Tus clientes ven el precio de cada adicional en tu página de reservas. En la app no se cobra nada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los precios siguen tus ajustes de visibilidad de precio. En la app no se cobra nada."
+            "value" : "Tus clientes ven el precio de cada adicional en tu página de reservas. En la app no se cobra nada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les prix suivent vos réglages de visibilité des prix. Rien n'est facturé dans l'app."
+            "value" : "Vos clients voient le prix de chaque supplément sur votre page de réservation. Rien n'est facturé dans l'app."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कीमतें आपकी कीमत-दृश्यता सेटिंग के अनुसार दिखती हैं। ऐप में कुछ भी चार्ज नहीं होता।"
+            "value" : "क्लाइंट आपके बुकिंग पेज पर हर अतिरिक्त सेवा की कीमत देखते हैं। ऐप में कुछ भी चार्ज नहीं होता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Harga mengikuti pengaturan tampilan harga kamu. Tidak ada yang ditagih di aplikasi."
+            "value" : "Klien melihat harga setiap tambahan di halaman pemesananmu. Tidak ada yang ditagih di aplikasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I prezzi seguono le tue impostazioni di visibilità del prezzo. Nell'app non si addebita nulla."
+            "value" : "I clienti vedono il prezzo di ogni extra sulla tua pagina di prenotazione. Nell'app non si addebita nulla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os preços seguem suas configurações de visibilidade de preço. Nada é cobrado no app."
+            "value" : "Os clientes veem o preço de cada adicional na sua página de agendamento. Nada é cobrado no app."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os preços seguem as suas definições de visibilidade de preço. Nada é cobrado na app."
+            "value" : "Os clientes veem o preço de cada extra na sua página de marcações. Nada é cobrado na app."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiyatlar, fiyat görünürlüğü ayarlarınızı izler. Uygulamada hiçbir ödeme alınmaz."
+            "value" : "Müşterileriniz her ek hizmetin fiyatını rezervasyon sayfanızda görür. Uygulamada hiçbir ödeme alınmaz."
           }
         }
       }
@@ -7118,7 +7118,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينظّم ما قلتِه في حقول سجلك"
+            "value" : "ينظّم ما تقوله في حقول السجل"
           }
         },
         "de" : {
@@ -7208,7 +7208,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يقترح المنتجات والخطوات التي ذكرتِها"
+            "value" : "يقترح المنتجات والخطوات المذكورة"
           }
         },
         "de" : {
@@ -7298,85 +7298,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يصوغ رسالة متابعة عندما تطلبين"
+            "value" : "يكتب ملخصًا قصيرًا للزيارة للمراجعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entwirft auf Wunsch eine Nachfrage"
+            "value" : "Schreibt eine kurze Zusammenfassung des Termins zum Prüfen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Drafts a follow-up when you ask"
+            "value" : "Writes a short summary of the visit for you to check"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Drafts a follow-up when you ask"
+            "value" : "Writes a short summary of the visit for you to check"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redacta un seguimiento cuando lo pides"
+            "value" : "Escribe un breve resumen de la visita para que lo revises"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redacta un seguimiento cuando lo pides"
+            "value" : "Escribe un breve resumen de la visita para que lo revises"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redacta un seguimiento cuando lo pides"
+            "value" : "Escribe un breve resumen de la visita para que lo revises"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rédige un suivi quand vous le demandez"
+            "value" : "Rédige un court résumé de la séance à vérifier"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके कहने पर फ़ॉलो-अप का मसौदा बनाता है"
+            "value" : "विज़िट का छोटा सारांश लिखता है, जिसे आप जाँच लें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menyusun draf tindak lanjut saat kamu minta"
+            "value" : "Menulis ringkasan singkat kunjungan untuk kamu periksa"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prepara un messaggio di richiamo quando lo chiedi"
+            "value" : "Scrive un breve riepilogo della visita da controllare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rascunha um acompanhamento quando você pede"
+            "value" : "Escreve um breve resumo do atendimento para você conferir"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redige uma mensagem de seguimento quando pede"
+            "value" : "Escreve um breve resumo da visita para confirmar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İstediğinizde bir takip mesajı taslağı hazırlar"
+            "value" : "Kontrol etmeniz için ziyaretin kısa bir özetini yazar"
           }
         }
       }
@@ -102601,186 +102601,6 @@
         }
       }
     },
-    "formTemplates.placeholder.message" : {
-      "comment" : "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ستُعدَّل أسئلة استمارتك الصحية هنا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hier bearbeitest du die Fragen deines Gesundheitsfragebogens."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your health form questions will be edited here."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your health form questions will be edited here."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aquí se editarán las preguntas de tu ficha de salud."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aquí se editarán las preguntas de tu ficha de salud."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aquí se editarán las preguntas de tu ficha de salud."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous modifierez ici les questions de votre fiche santé."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके स्वास्थ्य फ़ॉर्म के सवाल यहाँ बदले जाएँगे।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pertanyaan formulir kesehatanmu akan diedit di sini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Qui modificherai le domande della tua scheda sanitaria."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As perguntas da sua ficha de saúde serão editadas aqui."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As perguntas da sua ficha de saúde serão editadas aqui."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sağlık formunuzun soruları burada düzenlenecek."
-          }
-        }
-      }
-    },
-    "formTemplates.placeholder.title" : {
-      "comment" : "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "النماذج"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulare"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Forms"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Forms"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formularios"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formularios"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formularios"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulaires"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फ़ॉर्म"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulir"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Moduli"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulários"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formulários"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Formlar"
-          }
-        }
-      }
-    },
     "formTemplates.save" : {
       "comment" : "Primary button of 6.14",
       "extractionState" : "manual",
@@ -185971,96 +185791,6 @@
         }
       }
     },
-    "products.editor.shareHint" : {
-      "comment" : "Under the share switch of the product form.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يظهر في رحلتهم بعد الزيارة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Erscheint nach einem Termin in ihrem Verlauf"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shows in their journey after a visit"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shows in their journey after a visit"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en su recorrido después de una cita"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en su recorrido después de una cita"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece en su recorrido después de una cita"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "S'affiche dans leur parcours après un rendez-vous"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "विज़िट के बाद उनकी यात्रा में दिखता है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Muncul di perjalanan mereka setelah kunjungan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compare nel loro percorso dopo una visita"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece na jornada deles depois de um atendimento"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aparece no percurso deles depois de uma visita"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bir randevudan sonra yolculuklarında görünür"
-          }
-        }
-      }
-    },
     "products.empty.message" : {
       "comment" : "Empty state message of the Products screen. Products stay in her records only (D62-5).",
       "extractionState" : "manual",
@@ -186507,96 +186237,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin."
-          }
-        }
-      }
-    },
-    "products.footer" : {
-      "comment" : "Footnote under the product list.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تظهر المنتجات المشتركة في عرض العميل نفسه. أما الخاصة فتظهر في سجلاتك فقط."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Geteilte Produkte erscheinen in der eigenen Ansicht der Person. Private erscheinen nur in deinen Unterlagen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shared products appear in the client's own view. Private ones only appear in your records."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shared products appear in the client's own view. Private ones only appear in your records."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los productos compartidos aparecen en la vista de la propia persona. Los privados solo aparecen en tus registros."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los productos compartidos aparecen en la vista de la propia persona. Los privados solo aparecen en tus registros."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Los productos compartidos aparecen en la vista de la propia persona. Los privados solo aparecen en tus registros."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les produits partagés apparaissent dans l'espace de la personne. Les produits privés n'apparaissent que dans vos fiches."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "साझा किए गए उत्पाद क्लाइंट के अपने व्यू में दिखते हैं। निजी उत्पाद सिर्फ़ आपके रिकॉर्ड में दिखते हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Produk yang dibagikan muncul di tampilan klien sendiri. Yang pribadi hanya muncul di catatan kamu."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I prodotti condivisi compaiono nella vista della persona stessa. Quelli privati compaiono solo nelle tue schede."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os produtos compartilhados aparecem na área da própria pessoa. Os privados só aparecem nos seus registros."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os produtos partilhados aparecem na área da própria pessoa. Os privados só aparecem nos seus registos."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Paylaşılan ürünler kişinin kendi görünümünde çıkar. Özel olanlar yalnızca kayıtlarınızda görünür."
           }
         }
       }
