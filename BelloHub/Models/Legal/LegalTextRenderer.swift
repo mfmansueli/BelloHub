@@ -11,10 +11,10 @@ import Foundation
 enum LegalTextRenderer {
     /// What an unfilled placeholder looks like.
     enum PendingStyle: Sendable {
-        /// `[[OPERATOR_NAME pending]]`: a debug build must never pass for a finished text.
+        /// `[[OPERATOR_NAME pending]]`: a debug build must never pass a missing value for a finished text.
         case visible
-        /// Nothing at all. A release build only ever runs with the operator fields filled (the S11 gate blocks it
-        /// otherwise); this keeps a raw `{{TOKEN}}` from ever reaching a person.
+        /// Nothing at all. Every value of a bundled notice is filled (`LegalTextValues.forNotice`, tested against
+        /// every bundled file); this only keeps a raw `{{TOKEN}}` from ever reaching a person.
         case hidden
     }
 
@@ -50,8 +50,8 @@ enum LegalTextRenderer {
 
     // MARK: - Placeholders
 
-    /// Replaces every `{{NAME}}`. A placeholder with no value (the operator's fields until H17, or a name this
-    /// version does not know) follows `pending`.
+    /// Replaces every `{{NAME}}`. A placeholder with no value (a blank one, or a name this version does not know)
+    /// follows `pending`.
     static func fill(_ body: String, values: LegalTextValues, pending: PendingStyle) -> String {
         var result = ""
         var cursor = body.startIndex
