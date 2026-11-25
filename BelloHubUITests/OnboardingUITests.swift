@@ -71,9 +71,10 @@ final class OnboardingUITests: XCTestCase {
         app.createAccountWithApple()
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
         app.tapButton("onboarding.backButton")
-        XCTAssertTrue(app.buttons["onboarding.leaveConfirmButton"].firstMatch.waitForExistence(timeout: 5), "asked first")
+        let leave = app.buttons["onboarding.leaveConfirmButton"].firstMatch
+        XCTAssertTrue(leave.waitForExistence(timeout: 5), "asked first")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
-        XCTAssertTrue(app.waitUntilGone(app.buttons["onboarding.leaveConfirmButton"].firstMatch))
+        XCTAssertTrue(app.waitUntilGone(leave))
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a tap outside keeps her in the setup")
 
         app.tapButton("onboarding.about.continueButton")

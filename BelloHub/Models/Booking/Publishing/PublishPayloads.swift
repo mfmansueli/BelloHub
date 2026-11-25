@@ -53,11 +53,10 @@ enum PublishPayloads {
         let timeZone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let pause = BookingPause.state(of: page, now: now, timeZone: timeZone)
         var booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
-        var services = offeredServices(inputs.services).prefix(servicesLimit).map(service)
+        var services = limited(offeredServices(inputs.services)).map(service)
         if services.isEmpty {
             booking.acceptingBookings = false
-            services = previousServices.isEmpty
-                ? catalog(inputs.services).prefix(servicesLimit).map(service) : previousServices
+            services = previousServices.isEmpty ? limited(catalog(inputs.services)).map(service) : previousServices
         }
 
         var rules: [String: String] = [:]
