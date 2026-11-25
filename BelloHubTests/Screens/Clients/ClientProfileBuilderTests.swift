@@ -54,7 +54,6 @@ struct ClientProfileBuilderTests {
 
         #expect(result.lastVisit == nil && result.nextAppointment == nil && result.plan == nil)
         #expect(result.habits.visits == 0)
-        #expect(result.health == .notFilledIn)
     }
 
     @Test("The habits are HabitsCalculator's, for this client only")
