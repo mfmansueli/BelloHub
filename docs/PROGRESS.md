@@ -115,6 +115,18 @@ Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs
   more.signOut Apple Account, drop "recordings" from privacy 2026-11) merges when done.
 - Per slice at the end: copywriter pass on its keys (agent notes list them), merge, strings check; at wave end fast +
   smoke, deploy dev, install on the iPhone. Owner limit: at most 5 agents at once.
+- 2026-11-26 ~01:00: all agents stopped at 95% usage. State per worktree (commits ahead / uncommitted files):
+  w4-clients: 4 commits, 75 uncommitted
+  w4-work: 15 commits, 0 uncommitted
+  w4-web: 14 commits, 6 uncommitted
+  w4-settings: 13 commits, 0 uncommitted
+  w4-home: 3 commits, 0 uncommitted
+  w4-plans: 1 commits, 0 uncommitted
+  w3-lang2: 2 commits, 0 uncommitted
+  On resume: for each, read docs/agent-notes/w4-<name>.md (w4-clients, w4-work, w4-web, w4-settings may have no final
+  notes: use git log and git status), finish or revert uncommitted edits, run fast + its UI tests, copywriter pass,
+  merge. w3-lang2 is finished (merge after a green fast). w4-plans: git apply docs/agent-notes/w4-plans.patch.
+  w4-home: run the HOME-08 tests first.
 - Wave 5 = launch readiness, wave 6 = AI after launch (D69).
 
 ## Current stage
