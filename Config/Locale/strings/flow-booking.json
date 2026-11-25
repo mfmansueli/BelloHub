@@ -236,7 +236,7 @@
    "Randevu sayfanız bu değişikliği almadı. Tekrar deneyin.",
    "Halaman pemesananmu tidak menerima perubahan ini. Coba lagi.",
    "आपके बुकिंग पेज ने यह बदलाव नहीं लिया। फिर से कोशिश करें।",
-   "لم تستقبل صفحة الحجز هذا التغيير. حاول مرة أخرى."
+   "لم تستقبل صفحة الحجز هذا التغيير. يُرجى المحاولة مرة أخرى."
   ],
   [
    "onlineBooking.status.noPhone",
@@ -300,7 +300,7 @@
    "Randevu sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın.",
    "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya.",
    "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।",
-   "صفحة الحجز غير محدّثة. راجع صفحة الحجز في المزيد."
+   "صفحة الحجز غير محدّثة. التفاصيل في «صفحة الحجز» ضمن «المزيد»."
   ],
   [
    "alerts.section.activity",

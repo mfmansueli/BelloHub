@@ -236,7 +236,7 @@
    "Kaş boyası veya el masajı gibi ekstralar ekleyin. Müşteriler randevu alırken işaretleyebilir.",
    "Tambahkan ekstra seperti pewarnaan alis atau pijat tangan. Klien bisa mencentangnya saat memesan.",
    "भौं की टिंटिंग या हाथ की मालिश जैसी अतिरिक्त चीज़ें जोड़ें। क्लाइंट बुकिंग के समय इन्हें चुन सकते हैं।",
-   "أضف إضافات مثل صبغ الحاجبين أو تدليك اليدين. يمكن للعملاء اختيارها عند الحجز."
+   "إضافات مثل صبغ الحاجبين أو تدليك اليدين، يختارها العملاء عند الحجز."
   ],
   [
    "addOns.empty.title",
@@ -268,7 +268,7 @@
    "Ek hizmetleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca tambahan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी अतिरिक्त सेवाएँ नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة إضافاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة إضافاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "addOns.error.nameTaken",
@@ -300,7 +300,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "addOns.footer",
@@ -396,7 +396,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "addOns.row.extra",
@@ -684,7 +684,7 @@
    "2024 gibi dört haneli bir yıl girin.",
    "Masukkan tahun empat digit, seperti 2024.",
    "चार अंकों का वर्ष लिखें, जैसे 2024।",
-   "أدخل سنة من أربعة أرقام، مثل 2024."
+   "يلزم إدخال سنة من أربعة أرقام، مثل 2024."
   ],
   [
    "credentials.empty",
@@ -716,7 +716,7 @@
    "Sertifikalarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca sertifikat kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके प्रमाणपत्र नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة شهاداتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة شهاداتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "credentials.error.save",
@@ -732,7 +732,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "credentials.preview",
@@ -748,7 +748,7 @@
    "Müşterilere nasıl göründüğünü gör",
    "Lihat tampilannya bagi klien",
    "देखें कि क्लाइंट को यह कैसा दिखता है",
-   "شاهد كيف تبدو للعملاء"
+   "كيف تبدو للعملاء"
   ],
   [
    "credentials.preview.done",
@@ -780,7 +780,7 @@
    "Henüz gösterilecek bir şey yok. Bir sertifika veya kaydınızı ekleyin.",
    "Belum ada yang ditampilkan. Tambahkan sertifikat atau registrasi kamu.",
    "अभी दिखाने के लिए कुछ नहीं है। कोई प्रमाणपत्र या अपना पंजीकरण जोड़ें।",
-   "لا شيء لعرضه بعد. أضف شهادة أو رقم تسجيلك."
+   "لا شيء لعرضه بعد. يمكن إضافة شهادة أو رقم تسجيلك."
   ],
   [
    "credentials.preview.hidden",
@@ -796,7 +796,7 @@
    "Sertifikalarınız randevu sayfanızda gizli. Göstermek için seçeneği açın.",
    "Sertifikat kamu disembunyikan dari halaman pemesanan. Aktifkan opsinya untuk menampilkannya.",
    "आपके प्रमाणपत्र बुकिंग पेज पर छिपे हैं। दिखाने के लिए विकल्प चालू करें।",
-   "شهاداتك مخفية عن صفحة الحجز. فعّل الخيار لإظهارها."
+   "شهاداتك مخفية عن صفحة الحجز. تفعيل الخيار يُظهرها."
   ],
   [
    "credentials.preview.title",
@@ -844,7 +844,7 @@
    "Kendinizinkini ekleyin",
    "Tambahkan milik kamu",
    "अपना जोड़ें",
-   "أضف رقمك"
+   "إضافة رقمك"
   ],
   [
    "credentials.registration.title",
@@ -892,7 +892,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "credentials.row.hint",
@@ -1116,7 +1116,7 @@
    "Bu ürünü yalnızca siz görürsünüz. Müşterilerle paylaşmak için dokunun.",
    "Hanya kamu yang melihat produk ini. Ketuk untuk membagikannya ke klien.",
    "यह उत्पाद सिर्फ़ आप देखती हैं। क्लाइंट के साथ साझा करने के लिए टैप करें।",
-   "أنت وحدك ترى هذا المنتج. اضغط لمشاركته مع العملاء."
+   "لا يرى هذا المنتج سواك. يمكن الضغط لمشاركته مع العملاء."
   ],
   [
    "products.chip.hint.shared",
@@ -1132,7 +1132,7 @@
    "Müşteriler bu ürünü görebilir. Özel yapmak için dokunun.",
    "Klien bisa melihat produk ini. Ketuk untuk menjadikannya pribadi.",
    "क्लाइंट यह उत्पाद देख सकते हैं। निजी करने के लिए टैप करें।",
-   "يمكن للعملاء رؤية هذا المنتج. اضغط لجعله خاصًا."
+   "يمكن للعملاء رؤية هذا المنتج. يمكن الضغط لجعله خاصًا."
   ],
   [
    "products.chip.private",
@@ -1452,7 +1452,7 @@
    "Kullandığınız ve önerdiğiniz ürünleri ekleyin. Paylaşana kadar her biri özel kalır.",
    "Tambahkan yang kamu pakai dan rekomendasikan. Masing-masing tetap pribadi sampai kamu membagikannya.",
    "जो आप इस्तेमाल करती हैं और सुझाती हैं, उसे जोड़ें। साझा करने तक हर उत्पाद निजी रहता है।",
-   "أضف ما تستخدمه وتوصي به. يبقى كل منتج خاصًا حتى تشاركه."
+   "يمكن إضافة المنتجات المستخدمة والموصى بها. يبقى كل منتج خاصًا حتى مشاركته."
   ],
   [
    "products.empty.title",
@@ -1484,7 +1484,7 @@
    "Ürünleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca produk kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके उत्पाद नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة منتجاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة منتجاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "products.error.nameTaken",
@@ -1516,7 +1516,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "products.footer",
@@ -1564,7 +1564,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "products.row.hint",
@@ -1596,7 +1596,7 @@
    "Kullandığınız ve önerdiğiniz ürünler. Müşterilerin hangilerini göreceğini seçin.",
    "Yang kamu pakai dan rekomendasikan. Pilih mana yang boleh dilihat klien.",
    "जो आप इस्तेमाल करती हैं और सुझाती हैं। चुनें कि क्लाइंट कौन से देख सकते हैं।",
-   "ما تستخدمه وتوصي به. اختر ما يمكن للعملاء رؤيته."
+   "المنتجات المستخدمة والموصى بها. يمكن اختيار ما يراه العملاء."
   ],
   [
    "products.title",
@@ -1644,7 +1644,7 @@
    "Randevudan sonra paylaştığınız metni yazın",
    "Tulis yang kamu bagikan setelah kunjungan",
    "विज़िट के बाद आप जो साझा करती हैं, वह लिखें",
-   "اكتب ما تشاركه بعد الزيارة"
+   "ما يُشارك بعد الزيارة"
   ],
   [
    "services.aftercare.template",
@@ -1859,7 +1859,7 @@
    "Neyle ilgili uyarılacağını seçin",
    "Pilih hal yang diberi peringatan",
    "चुनें कि किस पर चेतावनी मिले",
-   "اختر ما يستحق التحذير"
+   "اختيار ما يستحق التحذير"
   ],
   [
    "services.contra.group.client",
@@ -1923,7 +1923,7 @@
    "Bu hizmet için randevu verirken sizi uyarması gereken her şeyi işaretleyin.",
    "Centang semua hal yang perlu memberi kamu peringatan saat layanan ini dipesan.",
    "वह सब चुनें जिस पर यह सेवा बुक करते समय आपको चेतावनी मिलनी चाहिए।",
-   "حدّد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
+   "تحديد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
   ],
   [
    "services.contra.title",
@@ -2131,7 +2131,7 @@
    "Fiyatı sayı olarak girin.",
    "Masukkan harga sebagai angka.",
    "कीमत संख्या में लिखें।",
-   "أدخل السعر كرقم."
+   "يلزم إدخال السعر كرقم."
   ],
   [
    "services.editor.priceVisibility",
@@ -2179,7 +2179,7 @@
    "Sunduğunuz hizmetleri süresi, fiyatı ve takibiyle ekleyin. İstediğiniz zaman değiştirebilirsiniz.",
    "Tambahkan layanan kamu, lengkap dengan durasi, harga, dan tindak lanjut. Bisa diubah kapan saja.",
    "जो सेवाएँ आप देती हैं, उन्हें अवधि, कीमत और फ़ॉलो-अप के साथ जोड़ें। आप इन्हें कभी भी बदल सकती हैं।",
-   "أضف ما تقدّمه مع مدّته وسعره ومتابعته. يمكنك تغييره في أي وقت."
+   "إضافة الخدمات مع مدّتها وسعرها ومتابعتها. يمكن تغييرها في أي وقت."
   ],
   [
    "services.empty.title",
@@ -2211,7 +2211,7 @@
    "Hizmetleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca layanan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी सेवाएँ नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة خدماتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة خدماتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "services.error.nameTaken",
@@ -2259,7 +2259,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "services.link.addOns",
@@ -2339,7 +2339,7 @@
    "Yeni kişilerden en az %@ önceden alerji testi isteyin",
    "Minta klien baru melakukan uji alergi paling lambat %@ sebelumnya",
    "नए क्लाइंट से कम से कम %@ पहले एलर्जी टेस्ट माँगें",
-   "اطلب من الأشخاص الجدد إجراء اختبار الحساسية قبل %@ على الأقل"
+   "طلب اختبار الحساسية من الأشخاص الجدد قبل %@ على الأقل"
   ],
   [
    "services.patch.hours",
@@ -2499,7 +2499,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "services.row.hint",
@@ -2611,7 +2611,7 @@
    "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her profesyonelin kendi takvimi ve randevu saatleri vardır.",
    "Kamu pemiliknya dan selalu melihat semuanya. Setiap profesional punya kalender dan jam pemesanan sendiri.",
    "आप मालिक हैं और हमेशा सब कुछ देखती हैं। हर प्रोफ़ेशनल का अपना कैलेंडर और बुकिंग समय होता है।",
-   "أنت المالكة وترين كل شيء دائمًا. لكل متخصصة تقويمها وأوقات حجزها الخاصة."
+   "الحساب حسابك، ويظهر لك كل شيء دائمًا. لكل مختص تقويم وأوقات حجز خاصة."
   ],
   [
    "team.later.message",
@@ -2787,7 +2787,7 @@
    "Karar verebileceğiniz şeyler",
    "Hal yang bisa kamu tentukan",
    "आप क्या तय कर सकेंगी",
-   "ما ستتمكن من تحديده"
+   "ما يمكن تحديده لاحقًا"
   ],
   [
    "team.subtitle",
@@ -2803,7 +2803,7 @@
    "Profesyoneller ekleyin ve neleri görebileceklerine karar verin.",
    "Tambahkan profesional dan tentukan apa yang boleh mereka lihat.",
    "प्रोफ़ेशनल जोड़ें और तय करें कि वे क्या देख सकते हैं।",
-   "أضف متخصصين وقرّر ما يمكنهم رؤيته."
+   "إضافة مختصين وتحديد ما يمكنهم رؤيته."
   ],
   [
    "team.title",

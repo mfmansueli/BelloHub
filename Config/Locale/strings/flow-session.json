@@ -34,7 +34,7 @@
    "otherWorkspace.message",
    "Other workspace screen: why nothing opens.",
    "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one.",
-   "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este.",
+   "Os clientes e as fichas deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este.",
    "Os clientes e registos deste iPhone pertencem a outro ID Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com este.",
    "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este.",
    "Los clientes y fichas de este iPhone pertenecen a otro ID de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este.",
@@ -60,7 +60,7 @@
    "Bir kopyasını saklamak ister misiniz?",
    "Ingin menyimpan salinannya?",
    "क्या आप इसकी कॉपी रखना चाहती हैं?",
-   "هل تريد الاحتفاظ بنسخة؟"
+   "الاحتفاظ بنسخة؟"
   ],
   [
    "otherWorkspace.export.message",
@@ -76,7 +76,7 @@
    "Silmeden önce onu oluşturan Apple Kimliği ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın.",
    "Masuk dengan Apple ID yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya.",
    "मिटाने से पहले उसे बनाने वाले Apple ID से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।",
-   "سجّل الدخول بمعرّف Apple الذي أنشأها وصدّر كل شيء من الخصوصية والأمان قبل مسحها."
+   "يلزم تسجيل الدخول بمعرّف Apple الذي أنشأها وتصدير كل شيء من «الخصوصية والأمان» قبل مسحها."
   ],
   [
    "otherWorkspace.signOut",
@@ -108,7 +108,7 @@
    "Sil ve sıfırdan başla",
    "Hapus dan mulai dari awal",
    "मिटाएँ और नए सिरे से शुरू करें",
-   "امسحها وابدأ من جديد"
+   "مسحها والبدء من جديد"
   ],
   [
    "otherWorkspace.erase.confirmTitle",
@@ -124,13 +124,13 @@
    "Diğer çalışma alanı silinsin mi?",
    "Hapus ruang kerja lain?",
    "दूसरा वर्कस्पेस मिटाएँ?",
-   "هل تريد مسح مساحة العمل الأخرى؟"
+   "مسح مساحة العمل الأخرى؟"
   ],
   [
    "otherWorkspace.erase.confirmMessage",
    "Other workspace screen: confirmation message before erasing.",
    "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them.",
-   "Os clientes, registros e fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los.",
+   "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los.",
    "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com o seu ID Apple.",
    "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID.",
    "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu ID de Apple.",
@@ -210,7 +210,7 @@
    "locked.help.message",
    "Locked screen: way-out dialog message. %@ is the support e-mail address.",
    "Signing out keeps your records on this iPhone, still protected. Support can help at %@.",
-   "Sair mantém seus registros neste iPhone, ainda protegidos. O suporte pode ajudar em %@.",
+   "Sair mantém suas fichas neste iPhone, ainda protegidas. O suporte pode ajudar em %@.",
    "Terminar sessão mantém os seus registos neste iPhone, sempre protegidos. O apoio pode ajudar em %@.",
    "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@.",
    "Cerrar sesión mantiene tus fichas en este iPhone, protegidas. Soporte puede ayudarte en %@.",
@@ -236,7 +236,7 @@
    "iCloud Anahtar Zinciri açıksa ve Apple Kimliği aynıysa anahtar genellikle kendiliğinden gelir. Birkaç dakika sonra yeniden deneyin.",
    "Dengan Rantai Kunci iCloud aktif dan Apple ID yang sama, kunci biasanya datang sendiri. Coba lagi dalam beberapa menit.",
    "iCloud कीचेन चालू हो और Apple ID वही हो, तो कुंजी आम तौर पर अपने आप आ जाती है। कुछ मिनट बाद फिर कोशिश करें।",
-   "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. حاوِل مجددًا بعد بضع دقائق."
+   "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. يمكن المحاولة مجددًا بعد بضع دقائق."
   ],
   [
    "sessionExpired.title",
@@ -252,13 +252,13 @@
    "Yeniden oturum açın",
    "Masuk lagi",
    "फिर से साइन इन करें",
-   "سجّل الدخول مجددًا"
+   "تسجيل الدخول مجددًا"
   ],
   [
    "sessionExpired.message",
    "Session expired sheet: what stopped and what is safe.",
    "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone.",
-   "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: seus registros continuam neste iPhone.",
+   "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: suas fichas continuam neste iPhone.",
    "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com o mesmo ID Apple: os seus registos continuam neste iPhone.",
    "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone.",
    "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo ID de Apple: tus fichas se quedan en este iPhone.",
@@ -268,7 +268,7 @@
    "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır.",
    "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini.",
    "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।",
-   "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+   "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. يكفي تسجيل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
   ],
   [
    "sessionExpired.notNow",

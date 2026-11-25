@@ -108,7 +108,7 @@
    "Bağlantı adresinizi belirleyin",
    "Tentukan alamat tautanmu",
    "अपना बुकिंग पता चुनें",
-   "اختر عنوان حجزك"
+   "اختيار عنوان الحجز"
   ],
   [
    "bookingSettings.requirements.workplace",
@@ -172,7 +172,7 @@
    "En az bir aktif hizmet ekleyin",
    "Tambahkan minimal satu layanan aktif",
    "कम से कम एक सक्रिय सेवा जोड़ें",
-   "أضف خدمة نشطة واحدة على الأقل"
+   "إضافة خدمة نشطة واحدة على الأقل"
   ],
   [
    "bookingSettings.requirements.pendingTitle",
@@ -188,7 +188,7 @@
    "Eksik bilgileri tamamlayın",
    "Lengkapi informasi yang belum diisi",
    "ऑनलाइन होने से पहले जानकारी पूरी करें",
-   "أكمل العناصر المعلقة قبل النشر"
+   "إكمال العناصر المعلقة قبل النشر"
   ],
   [
    "bookingSettings.requirements.pendingMessage",
@@ -204,7 +204,7 @@
    "Çevrimiçi olmak için bağlantınızı seçin ve en az bir hizmeti etkinleştirin. İşletme adresi isteğe bağlıdır.",
    "Pilih link kamu dan aktifkan setidaknya satu layanan untuk online. Alamat tempat usahamu opsional.",
    "ऑनलाइन जाने के लिए अपना लिंक चुनें और कम से कम एक सेवा चालू करें। कार्यस्थल का पता वैकल्पिक है।",
-   "لتفعيل الصفحة، اختر الرابط وفعّل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
+   "لتفعيل الصفحة، يلزم اختيار الرابط وتفعيل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
   ],
   [
    "bookingSettings.requirements.readyTitle",
