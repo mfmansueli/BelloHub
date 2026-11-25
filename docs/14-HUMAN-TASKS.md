@@ -22,14 +22,14 @@ through Resend is the only automatic channel (D57); the 12-word recovery key is 
 
 In order of what unblocks the most. Times are for one person who already has the logins.
 
-1. **App Store Connect: agreements, tax and bank (👤, about 30 min).** Without the Paid Apps agreement no subscription
+1. ✅ **Done (account level, 2026-11-25): the same developer account already sells Cue Studio and Alba.** App Store Connect: agreements, tax and bank (👤, about 30 min).** Without the Paid Apps agreement no subscription
    can be bought, not even in the sandbox. Go to [appstoreconnect.apple.com](https://appstoreconnect.apple.com) →
    **Business** → accept **Paid Apps**, then fill in **Tax** (Brazil and the US forms it asks for) and **Bank account**.
    Status shows "Active" when Apple has processed it (can take a day). (H16)
-2. **Create the app record (👤, 5 min).** Apple's API cannot create it. App Store Connect → **Apps** → **+** → **New App**:
+2. ✅ **Done (2026-11-25): Apple ID 6820558484, primary language English (U.S.), SKU com.bellohub.** Create the app record (👤, 5 min).** Apple's API cannot create it. App Store Connect → **Apps** → **+** → **New App**:
    platform iOS, name **Bello Hub**, primary language Portuguese (Brazil), bundle id **com.bellohub** (it is already in
    the list), SKU `bellohub`, full access. Nothing else on that screen. (H14)
-3. **An App Store Connect API key for Claude Code (👤, 5 min).** With it Claude Code does the rest of the store work:
+3. ✅ **Done (2026-11-25): key XFAPGN7DQC "Claude code", App Manager; the Pro plans, 350 prices, grace period, categories, content rights and age rating were created with it (docs/store/README.md).** An App Store Connect API key for Claude Code (👤, 5 min).** With it Claude Code does the rest of the store work:
    the two subscription products and their prices, Billing Grace Period, metadata in every language, screenshots, review
    notes, age rating, TestFlight groups and the build upload. Steps: App Store Connect → **Users and Access** →
    **Integrations** → **App Store Connect API** → **Team Keys** (if it asks, click **Request Access** first) → **+**,
@@ -48,13 +48,13 @@ In order of what unblocks the most. Times are for one person who already has the
    bellohub.app** → **Create**. Save the token in this Mac's Keychain
    (`security add-generic-password -s bellohub-cloudflare -a claude -w`, it asks for the token without showing it) and tell
    Claude Code it is there. Afterwards you click one confirmation link Cloudflare e-mails to your Gmail. (H6, H7)
-6. **Sign in with Apple key (👤, 5 min).** [developer.apple.com/account](https://developer.apple.com/account) →
+6. ✅ **Done (2026-11-25): key A4PZ46U4AZ, private key in Secret Manager `APPLE_SIGNIN_PRIVATE_KEY` of bello-hub, `APPLE_SIGNIN_KEY_ID` set, functions deployed.** Sign in with Apple key (👤, 5 min).** [developer.apple.com/account](https://developer.apple.com/account) →
    **Certificates, IDs & Profiles** → **Keys** → **+** → name `Bello Hub Sign in with Apple`, tick **Sign in with Apple**
    → **Configure** → primary App ID **com.bellohub** → **Save** → **Continue** → **Register** → **Download** the `.p8` (only
    once). Put it in `~/.appstoreconnect/private_keys/` too and tell Claude Code its **Key ID**. Claude Code stores it in
    Secret Manager without opening it, sets `APPLE_SIGNIN_KEY_ID`, redeploys and deletes the local copy if you want.
    Without it, deleting an account does not revoke the Apple sign-in (D44). (H22)
-7. **EU trader declaration and seller name (👤, 10 min, before any EU storefront).** App Store Connect → **Business** →
+7. ✅ **Done at account level (2026-11-25, the account already sells in the EU).** EU trader declaration and seller name (👤, 10 min, before any EU storefront).** App Store Connect → **Business** →
    your account → **Compliance** → **Digital Services Act** → declare that you are a **trader** and give the same
    address, phone and e-mail as item 4; Apple shows them on the product page. Decide also whether the seller stays
    *Iago Xavier de Lima* (Individual account) or moves to a company later (needs a D-U-N-S number). (H16)
@@ -65,13 +65,13 @@ In order of what unblocks the most. Times are for one person who already has the
    [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
    **iCloud.com.bellohub** → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model changed.
    Without it TestFlight users' records do not sync. (H2)
-10. **Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
+10. ⏸ **Postponed by the owner (2026-11-25): keep using bello-hub until he resumes; he started a project and will finish later.** Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
     turns on point-in-time recovery and delete protection and keeps it), or "new project": create it in the
     [Firebase console](https://console.firebase.google.com) (Blaze plan, your billing account; create nothing else in it) and
     give Claude Code the id; Claude Code does Firestore `eur3`, rules, indexes, TTL, functions, Hosting, the iOS app and
     secrets, except **the APNs key upload** (Project settings → Cloud Messaging → upload the `.p8` you already have) and
     **a budget alert** (Billing → Budgets & alerts → 5 EUR), which stay yours. (H4)
-11. **Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
+11. ✅ **Done (2026-11-25): the owner turned the Phone provider off in the console.** Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
     the Phone provider is still on with a 19-country allow-list, which leaves a door open to SMS-pumping costs. Claude Code
     turns it off on your word. (H20)
 12. **Resend: two checks (👤, 5 min).** Accept Resend's Data Processing Agreement (linked from
