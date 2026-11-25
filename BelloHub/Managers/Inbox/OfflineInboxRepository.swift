@@ -38,6 +38,9 @@ struct OfflineInboxRepository: InboxRepository {
     }
     func removeWaitlistEntry(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func resetNoShowCount(phone: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func mailboxItems(uid: String) async throws -> [MailboxItem] { [] }
     func mailboxItem(id: String) async throws -> MailboxItem { throw BookingRepositoryError.notPublishedYet }
     func acknowledgeMailboxItem(id: String) async throws { throw BookingRepositoryError.notPublishedYet }

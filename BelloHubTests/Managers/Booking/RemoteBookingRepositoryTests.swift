@@ -86,20 +86,16 @@ struct RemoteBookingRepositoryTests {
         #expect(client.calls[1].object["timeZoneID"] as? String == "America/Sao_Paulo")
     }
 
-    @Test("Stopping online booking for a client and rotating the inbox key")
+    @Test("Rotating the inbox key")
     func smallCalls() async throws {
         let (repository, client) = make()
-        client.answer("setOnlineBookingStopped", with: #"{"ok":true}"#)
         client.answer(
             "updateInboxKey", with: #"{"keyring":[{"keyId":"AAAAAAAAAAA","createdAt":"2026-10-01T15:00:00.000Z"}]}"#
         )
-        try await repository.setOnlineBookingStopped(phone: "+5511987654321", stopped: true)
         try await repository.updateInboxKey(makeInboxKey(), compromised: false)
         try await repository.updateInboxKey(makeInboxKey(), compromised: true)
-        #expect(client.calls[0].object["phone"] as? String == "+5511987654321")
-        #expect(client.calls[0].object["stopped"] as? Bool == true)
-        #expect(client.calls[1].object["compromised"] == nil)
-        #expect(client.calls[2].object["compromised"] as? Bool == true)
+        #expect(client.calls[0].object["compromised"] == nil)
+        #expect(client.calls[1].object["compromised"] as? Bool == true)
         let key = client.calls[1].object["inboxKey"] as? [String: String]
         #expect(key == ["keyId": "AAAAAAAAAAA", "alg": "hpke-v1", "pub": makeInboxKey().pub])
     }

@@ -87,7 +87,6 @@ final class NewAppointmentViewModel {
     var availability: AvailabilitySettings { bookingSetup.availability.inTimeZone(days.calendar.timeZone) }
 
     var selectedClient: Client? { clients.first { $0.id == clientID } }
-
     var selectedService: Service? { services.first { $0.id == serviceID } }
 
     /// The clients the list shows: the chosen one first, then those that match the search, a handful at a time.
@@ -229,7 +228,8 @@ final class NewAppointmentViewModel {
     }
 
     private func registerManualVisit(_ appointment: Appointment) async -> Bool {
-        guard let client = selectedClient, let clientLinks else { return true }
+        guard let client = selectedClient, let clientLinks,
+              clientLinks.registersManualBooking(clientPhone: client.phoneE164) else { return true }
         let appLocale = profileService.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
         do {
             let link = try await clientLinks.registerManualBooking(

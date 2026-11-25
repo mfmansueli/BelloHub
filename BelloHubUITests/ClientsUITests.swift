@@ -29,6 +29,35 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(important.label.contains("Latex"))
     }
 
+    /// Stopping online booking for a client with no phone says the booking page cannot stop her: it knows clients by
+    /// phone (CLIENTS-HEALTH-02).
+    func testStoppingOnlineBookingWithoutAPhoneSaysItIsOnlyInTheApp() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Ana Costa", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+        app.type("ana@example.com", intoField: "newClient.emailField")
+        app.type("ana@example.com", intoField: "newClient.confirmEmailField")
+        app.tapButton("newClient.saveButton")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+
+        // Stop first (the phone keyboard has no key to put it away), then clear her phone.
+        app.tapButton("clientProfile.editAction")
+        let stop = app.switches["clientEdit.stopBookingToggle"]
+        XCTAssertTrue(stop.waitForExistence(timeout: 5))
+        for _ in 0 ..< 8 where !stop.isHittable { app.swipeUp() }
+        stop.tap()
+        XCTAssertTrue(app.element("clientEdit.stopReasonField").waitForExistence(timeout: 5), "the switch is off")
+        let phone = app.textFields["clientEdit.phoneField"]
+        for _ in 0 ..< 6 where !phone.isHittable { app.swipeDown() }
+        app.replaceText(inField: "clientEdit.phoneField", with: "")
+
+        XCTAssertTrue(app.element("clientEdit.onlineBookingStatus").waitForExistence(timeout: 5), "no note")
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))

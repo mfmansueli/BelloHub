@@ -164,6 +164,25 @@ final class AppointmentViewModel {
         }
     }
 
+    /// She keeps the visit at the time the booking site holds after it refused her move (CALENDAR-APPOINTMENTS-07).
+    func keepCurrentTime() {
+        Task { await keepCurrentTimeAsync() }
+    }
+
+    func keepCurrentTimeAsync() async {
+        do {
+            try await appointments.dismissMoveRefusal(id: appointmentID)
+            if let visit {
+                var kept = visit.appointment
+                kept.moveRefusal = nil
+                self.visit = VisitContext(appointment: kept, client: visit.client)
+            }
+            actionErrorMessage = nil
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
     func dismissActionError() {
         actionErrorMessage = nil
     }

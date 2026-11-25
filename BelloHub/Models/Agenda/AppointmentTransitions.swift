@@ -36,6 +36,8 @@ enum AppointmentTransitions {
         moved.reminderSentAt = nil
         moved.reminderMarkedSentAt = nil
         moved.lateByMinutes = nil
+        // A new move replaces a refused one: the server answers this one.
+        moved.moveRefusal = nil
         moved.updatedAt = now
         return moved
     }

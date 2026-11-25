@@ -410,6 +410,33 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   page row says "Not online yet" or "Needs attention" before the page exists. Identifiers:
   `bookingSettings.{notOnline,onlineStatus,goOnlineButton,stopButton,stopConfirmButton,publishError}`,
   `shareLink.{online,notOnline,goOnlineButton,publishError}`.
+- **Booking page after go-live (flow audit 2026-11-25)**: the readiness checklist gates only the first publish and asks
+  for the link and one active service; "Store location" is marked optional (D-D). A live page with every service off is
+  published as not taking bookings and shows a blocked notice (`ErrorNotice` + `Services` `.belloSecondary`,
+  `bookingSettings.publishBlocked`, `bookingSettings.blocked.servicesButton`, `shareLink.publishBlocked`); the hero line
+  reads "Online, but clients cannot book". After "Take page offline" the hero line, Share link and the More row say
+  "Offline" (kept across relaunches) instead of "Not online yet"; More says "Needs attention" also for a live page
+  whose change was refused or that is blocked.
+- **Refused move of a link visit (CALENDAR-APPOINTMENTS-07)**: the visit detail shows `MoveRefusedNotice` (warning
+  `InlineNotice` saying which time was refused, why, and where the visit stays; "Choose another time" and "Message the
+  client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
+  `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
+  (`BookingAttentionCards`, rose `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
+- **Online booking per client (CLIENTS-HEALTH-02)**: under "Stop online booking" (ClientEdit) and after "Allow online
+  booking again" (NoShowHistory) `OnlineBookingStatusNote` (Screens/Shared/OnlineBooking) says when the change still
+  waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
+  a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
+  `noShowHistory.onlineBookingStatus`.
+- **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the shortcuts) and Calendar (top
+  inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
+  changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
+  (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
+- **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
+  bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
+  (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
+  confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
+  (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
+  reschedule requests, refused moves, overlaps and new activity (`AlertsBadge`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

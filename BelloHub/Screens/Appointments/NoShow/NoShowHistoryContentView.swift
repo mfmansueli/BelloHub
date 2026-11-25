@@ -16,10 +16,11 @@ struct NoShowHistoryContentView: View {
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        setup: BookingSetupService
+        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil
     ) {
         _viewModel = State(initialValue: NoShowHistoryViewModel(
-            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup
+            clientID: clientID, vault: vault, appointments: appointments, profile: profile, setup: setup,
+            onlineBooking: onlineBooking
         ))
     }
 
@@ -74,6 +75,11 @@ struct NoShowHistoryContentView: View {
                 if viewModel.didReset {
                     InlineNotice(style: .info, title: "noShowHistory.reset.done")
                         .accessibilityIdentifier("noShowHistory.resetDone")
+                }
+                if let state = viewModel.onlineBookingState {
+                    OnlineBookingStatusNote(state: state, onRetry: viewModel.retryOnlineBooking)
+                        .accessibilityElement(children: .contain)
+                        .accessibilityIdentifier("noShowHistory.onlineBookingStatus")
                 }
                 history
                 if viewModel.offersReset { resetCard(name: name) }

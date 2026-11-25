@@ -9361,6 +9361,822 @@
         }
       }
     },
+    "alerts.activity.allSeen" : {
+      "comment" : "Alerts Booking activity: button that marks every change as seen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعليم الكل كمقروء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle als gesehen markieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mark all as seen"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mark all as seen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar todo como visto"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar todo como visto"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar todo como visto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout marquer comme vu"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी को देखा हुआ करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tandai semua sudah dilihat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segna tutto come visto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar tudo como visto"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar tudo como visto"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tümünü görüldü işaretle"
+          }
+        }
+      }
+    },
+    "alerts.activity.booked" : {
+      "comment" : "Alerts Booking activity card title: %@ is the client's name; she booked through the link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ حجز عبر الإنترنت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat online gebucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ booked online"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ booked online"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha reservado online"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ reservó en línea"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ reservó en línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a réservé en ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने ऑनलाइन बुक किया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ memesan online"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha prenotato online"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ agendou online"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ marcou online"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ çevrimiçi randevu aldı"
+          }
+        }
+      }
+    },
+    "alerts.activity.cancelled" : {
+      "comment" : "Alerts Booking activity card title: %@ is the client's name; she cancelled through her link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ألغى الموعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat abgesagt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cancelled"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ cancelled"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha cancelado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ canceló"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ canceló"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a annulé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने रद्द किया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ membatalkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha annullato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ cancelou"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ desmarcou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ iptal etti"
+          }
+        }
+      }
+    },
+    "alerts.activity.confirmed" : {
+      "comment" : "Alerts Booking activity card title: %@ is the client's name; she confirmed she is coming.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ أكّد الحضور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat bestätigt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ confirmed"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ confirmed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha confirmado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ confirmó"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ confirmó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a confirmé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने पुष्टि की"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ mengonfirmasi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha confermato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ confirmou"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ confirmou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ onayladı"
+          }
+        }
+      }
+    },
+    "alerts.activity.late" : {
+      "comment" : "Alerts Booking activity card title: %@ is the client's name; she said she is running late.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ سيتأخر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ verspätet sich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is running late"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ is running late"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ llega tarde"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ va tarde"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ va tarde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ sera en retard"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ देर से आएँगी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ akan terlambat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ è in ritardo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ vai se atrasar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ vai chegar atrasada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gecikecek"
+          }
+        }
+      }
+    },
+    "alerts.activity.more" : {
+      "comment" : "Alerts Booking activity: %lld is how many more changes are not listed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "و%lld أخرى في التقويم."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Und %lld weitere in deinem Kalender."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Und %lld weitere in deinem Kalender."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "And %lld more in your calendar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "And %lld more in your calendar."
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "And %lld more in your calendar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "And %lld more in your calendar."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Y %lld más en tu agenda."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Et %lld de plus dans votre agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Et %lld de plus dans votre agenda."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "और %lld आपके कैलेंडर में।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "और %lld आपके कैलेंडर में।"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Dan %lld lainnya di kalendermu."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E altri %lld nel tuo calendario."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E altri %lld nel tuo calendario."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E mais %lld na sua agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E mais %lld na sua agenda."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E mais %lld na sua agenda."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "E mais %lld na sua agenda."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Takviminizde %lld tane daha var."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Takviminizde %lld tane daha var."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "alerts.activity.moved" : {
+      "comment" : "Alerts Booking activity card title: %@ is the client's name; she moved her visit through her link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ أعاد جدولة الموعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat den Termin verschoben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ moved the visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ moved the visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha cambiado la cita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ cambió su cita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ cambió su cita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a déplacé le rendez-vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने समय बदला"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ menjadwalkan ulang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha spostato l'appuntamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ mudou o horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ alterou o horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ randevuyu erteledi"
+          }
+        }
+      }
+    },
     "alerts.empty.message" : {
       "comment" : "Alerts tab empty state.",
       "extractionState" : "manual",
@@ -11161,6 +11977,366 @@
         }
       }
     },
+    "alerts.moveRefused.message" : {
+      "comment" : "Alert card: %1$@ is the client's name, %2$@ the day and time she tried to move the visit to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: لم يُقبل النقل إلى %2$@ عبر الإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: Die Verschiebung auf %2$@ wurde online nicht angenommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: the move to %2$@ was not accepted online."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: the move to %2$@ was not accepted online."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: el cambio al %2$@ no se ha aceptado online."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: el cambio al %2$@ no se aceptó en línea."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: el cambio al %2$@ no se aceptó en línea."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ : le déplacement au %2$@ n’a pas été accepté en ligne."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ पर बदलाव ऑनलाइन स्वीकार नहीं हुआ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: perubahan ke %2$@ tidak diterima online."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: lo spostamento a %2$@ non è stato accettato online."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: a mudança para %2$@ não foi aceita online."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: a alteração para %2$@ não foi aceite online."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ değişikliği çevrimiçi kabul edilmedi."
+          }
+        }
+      }
+    },
+    "alerts.moveRefused.title" : {
+      "comment" : "Alert card title: the booking site refused a move she made to a link visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحفظ تغيير موعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eine Verschiebung wurde nicht gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A move was not saved"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A move was not saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cambio de hora no se ha guardado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cambio de horario no se guardó"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cambio de horario no se guardó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un déplacement n’a pas été enregistré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक समय बदलाव सेव नहीं हुआ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan jadwal tidak tersimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uno spostamento non è stato salvato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma mudança de horário não foi salva"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma alteração de horário não foi guardada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir saat değişikliği kaydedilmedi"
+          }
+        }
+      }
+    },
+    "alerts.overlap.message" : {
+      "comment" : "Alert card: %1$@ is the client's name, %2$@ the day and time she booked online, which overlaps a visit added by hand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يجب نقل أحدهما."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ hat %2$@ online gebucht, zur selben Zeit wie ein Termin, den du eingetragen hast. Verschiebe einen davon."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ha reservado %2$@ online, a la misma hora que una cita que añadiste. Cambia una de las dos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ a réservé %2$@ en ligne, en même temps qu’un rendez-vous que vous avez ajouté. Déplacez-en un."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ने %2$@ ऑनलाइन बुक किया, जो आपके जोड़े गए अपॉइंटमेंट के समय पर है। इनमें से एक का समय बदलें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Pindahkan salah satunya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ha prenotato %2$@ online, alla stessa ora di un appuntamento che hai aggiunto. Spostane uno."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Mude um deles."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Altere uma delas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ için çevrimiçi randevu aldı; eklediğiniz bir randevuyla aynı saatte. Birini erteleyin."
+          }
+        }
+      }
+    },
+    "alerts.overlap.title" : {
+      "comment" : "Alert card title: an online booking overlaps a visit she added by hand.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "موعدان في الوقت نفسه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zwei Termine zur selben Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two visits at the same time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Two visits at the same time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dos citas a la misma hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dos citas a la misma hora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dos citas a la misma hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deux rendez-vous en même temps"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक ही समय पर दो अपॉइंटमेंट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dua janji temu di waktu yang sama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Due appuntamenti alla stessa ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dois atendimentos no mesmo horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Duas marcações à mesma hora"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aynı saatte iki randevu"
+          }
+        }
+      }
+    },
     "alerts.permission.ask.action" : {
       "comment" : "Alerts: button that shows the system notification dialog.",
       "extractionState" : "manual",
@@ -12597,6 +13773,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Erteleme talebi"
+          }
+        }
+      }
+    },
+    "alerts.section.activity" : {
+      "comment" : "Alerts section header: what clients did through the booking link since she last looked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نشاط الحجوزات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buchungsaktivität"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booking activity"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Booking activity"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actividad de reservas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actividad de citas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Actividad de citas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Activité des réservations"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग गतिविधि"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aktivitas pemesanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Attività di prenotazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atividade de agendamentos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atividade de marcações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu hareketleri"
+          }
+        }
+      }
+    },
+    "alerts.section.attention" : {
+      "comment" : "Alerts section header: link visits that need her action (a move the booking site refused).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحتاج إلى انتباهك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Braucht deine Aufmerksamkeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Needs your attention"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Needs your attention"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Necesita tu atención"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Necesita tu atención"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Necesita tu atención"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À traiter"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका ध्यान चाहिए"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perlu perhatianmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Richiede la tua attenzione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Precisa da sua atenção"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Precisa da sua atenção"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlgilenmeniz gerekiyor"
           }
         }
       }
@@ -16287,6 +17643,366 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu randevu artık yok"
+          }
+        }
+      }
+    },
+    "appointment.moveRefused.keep" : {
+      "comment" : "Visit detail notice action: keep the visit at the time the booking site holds and dismiss the refused-move notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإبقاء على هذا الموعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Zeit behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep this time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keep this time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantener esta hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantener este horario"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantener este horario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Garder cet horaire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यही समय रखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tetap di waktu ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantieni questo orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Manter este horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Manter este horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu saati koru"
+          }
+        }
+      }
+    },
+    "appointment.moveRefused.refused" : {
+      "comment" : "Visit detail notice: %1$@ is the day and time she tried to move the visit to (the booking site refused it), %2$@ the day and time the visit stays at.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يقبل موقع الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The booking site did not accept the move to %1$@, so the visit stays at %2$@. Choose another time, or message the client."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The booking site did not accept the move to %1$@, so the visit stays at %2$@. Choose another time, or message the client."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La web de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El sitio de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El sitio de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le site de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग साइट ने %1$@ पर बदलाव स्वीकार नहीं किया, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Situs pemesanan tidak menerima perubahan ke %1$@, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il sito di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O site de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O site de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sitesi %1$@ değişikliğini kabul etmedi, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin."
+          }
+        }
+      }
+    },
+    "appointment.moveRefused.timeTaken" : {
+      "comment" : "Visit detail notice: %1$@ is the day and time she tried to move the visit to (someone booked it online first), %2$@ the day and time the visit stays at.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم حجز %1$@ عبر الإنترنت مسبقًا، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ wurde schon online gebucht, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time, or message the client."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ was already booked online, so the visit stays at %2$@. Choose another time, or message the client."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ya se ha reservado online, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ a déjà été réservé en ligne, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ पहले ही ऑनलाइन बुक हो चुका है, इसलिए अपॉइंटमेंट %2$@ पर ही रहेगा। कोई और समय चुनें या क्लाइंट को मैसेज करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ sudah dipesan online, jadi janji temu tetap pada %2$@. Pilih waktu lain, atau kirim pesan ke klien."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ è già stato prenotato online, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ já foi agendado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ já foi marcado online, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ zaten çevrimiçi alınmış, bu yüzden randevu %2$@ olarak kalıyor. Başka bir saat seçin veya müşteriye mesaj gönderin."
+          }
+        }
+      }
+    },
+    "appointment.moveRefused.title" : {
+      "comment" : "Visit detail notice title: the booking site refused the move she made to this link visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم يُحفظ تغيير الموعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Verschiebung wurde nicht gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your move was not saved"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your move was not saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu cambio de hora no se ha guardado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu cambio de horario no se guardó"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu cambio de horario no se guardó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le déplacement n’a pas été enregistré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "समय बदलाव सेव नहीं हुआ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perubahan jadwalmu tidak tersimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lo spostamento non è stato salvato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua mudança de horário não foi salva"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua alteração de horário não foi guardada"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saat değişikliğiniz kaydedilmedi"
           }
         }
       }
@@ -34496,91 +36212,91 @@
       }
     },
     "bookingSettings.requirements.pendingMessage" : {
-      "comment" : "Notice message explaining that requirements must be met before publishing.",
+      "comment" : "Notice message: what is still needed before the page can go online; the workplace address is optional (home-visit professionals).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يجب إكمال جميع المتطلبات أعلاه قبل تفعيل حجز متجرك عبر الإنترنت."
+            "value" : "لتفعيل الصفحة، اختر الرابط وفعّل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle oben genannten Voraussetzungen müssen erfüllt sein, um online zu gehen."
+            "value" : "Wähle deinen Link und aktiviere mindestens eine Leistung, um online zu gehen. Die Adresse deines Geschäfts ist optional."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All requirements above must be completed before putting your store online."
+            "value" : "Choose your link and switch on at least one service to go online. Your workplace address is optional."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All requirements above must be completed before putting your store online."
+            "value" : "Choose your link and switch on at least one service to go online. Your workplace address is optional."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu centro es opcional."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tous les éléments ci-dessus sont requis pour mettre votre salon en ligne."
+            "value" : "Choisissez votre lien et activez au moins un service pour passer en ligne. L’adresse de votre salon est facultative."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दुकान को ऑनलाइन करने के लिए उपरोक्त सभी आवश्यकताएं पूरी होनी चाहिए।"
+            "value" : "ऑनलाइन जाने के लिए अपना लिंक चुनें और कम से कम एक सेवा चालू करें। कार्यस्थल का पता वैकल्पिक है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua syarat di atas harus dilengkapi sebelum tokomu online."
+            "value" : "Pilih link kamu dan aktifkan setidaknya satu layanan untuk online. Alamat tempat usahamu opsional."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tutti i requisiti sopra devono essere completati prima di pubblicare il tuo negozio."
+            "value" : "Scegli il tuo link e attiva almeno un servizio per andare online. L'indirizzo del tuo locale è facoltativo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes."
+            "value" : "Escolha seu link e ative pelo menos um serviço para ficar online. O endereço do seu espaço é opcional."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes."
+            "value" : "Escolha o seu link e ative pelo menos um serviço para ficar online. A morada do seu espaço é opcional."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mağazanızı çevrimiçi yapmak için yukarıdaki tüm gereksinimler tamamlanmalıdır."
+            "value" : "Çevrimiçi olmak için bağlantınızı seçin ve en az bir hizmeti etkinleştirin. İşletme adresi isteğe bağlıdır."
           }
         }
       }
@@ -35305,92 +37021,92 @@
         }
       }
     },
-    "bookingSettings.requirements.workplaceMissing" : {
-      "comment" : "Subtitle when store location has not been configured.",
+    "bookingSettings.requirements.workplaceOptional" : {
+      "comment" : "Readiness checklist: the workplace address is not set; it is optional to go online.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف عنوان متجرك"
+            "value" : "اختياري. أضفه إذا كان العملاء يأتون إلى مكانك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Füge deine Geschäftsadresse hinzu"
+            "value" : "Optional. Füge sie hinzu, wenn deine Kundschaft zu dir kommt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add your store location address"
+            "value" : "Optional. Add it if clients come to you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add your store location address"
+            "value" : "Optional. Add it if clients come to you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade la dirección de tu centro"
+            "value" : "Opcional. Añádela si tu clientela va a tu centro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio"
+            "value" : "Opcional. Agrégala si tu clientela va a tu local."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio"
+            "value" : "Opcional. Agrégala si tu clientela va a tu local."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoutez l'adresse de votre salon"
+            "value" : "Facultatif. Ajoutez-la si votre clientèle vient chez vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दुकान का पता जोड़ें"
+            "value" : "वैकल्पिक। अगर क्लाइंट आपके पास आते हैं तो जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan alamat tokomu"
+            "value" : "Opsional. Tambahkan jika klien datang ke tempatmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi l'indirizzo del tuo locale"
+            "value" : "Facoltativo. Aggiungilo se la clientela viene da te."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione o endereço da sua loja"
+            "value" : "Opcional. Adicione se as clientes vão até você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione a morada da sua loja"
+            "value" : "Opcional. Adicione-a se as clientes vierem até si."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İşletme adresinizi ekleyin"
+            "value" : "İsteğe bağlı. Müşterileriniz size geliyorsa ekleyin."
           }
         }
       }
@@ -155419,6 +157135,276 @@
         }
       }
     },
+    "onlineBooking.status.failed" : {
+      "comment" : "Client edit / no-show history: the booking server refused her online-booking change for this client; a Try again button follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تستقبل صفحة الحجز هذا التغيير. حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Buchungsseite hat diese Änderung nicht übernommen. Versuch es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your booking page did not take this change. Try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your booking page did not take this change. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no ha recibido este cambio. Inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no recibió este cambio. Inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no recibió este cambio. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page de réservation n’a pas reçu cette modification. Réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बुकिंग पेज ने यह बदलाव नहीं लिया। फिर से कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halaman pemesananmu tidak menerima perubahan ini. Coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina di prenotazione non ha ricevuto questa modifica. Riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página de agendamento não recebeu essa mudança. Tente de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página de marcações não recebeu esta alteração. Tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sayfanız bu değişikliği almadı. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "onlineBooking.status.noPhone" : {
+      "comment" : "Client edit / no-show history: the client has no phone, and the booking page recognizes clients only by phone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بدون رقم هاتف لا تتعرّف صفحة الحجز على هذا العميل، لذا ينطبق هذا داخل التطبيق فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ohne Telefonnummer erkennt deine Buchungsseite diese Person nicht, daher gilt das nur in der App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a phone number your booking page cannot tell who this client is, so this applies only in the app."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Without a phone number your booking page cannot tell who this client is, so this applies only in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo se aplica en la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sans numéro de téléphone, votre page de réservation ne reconnaît pas cette cliente : cela ne s’applique que dans l’app."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन नंबर के बिना आपका बुकिंग पेज इस क्लाइंट को पहचान नहीं सकता, इसलिए यह सिर्फ़ ऐप में लागू होगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tanpa nomor telepon, halaman pemesananmu tidak bisa mengenali klien ini, jadi ini hanya berlaku di aplikasi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Senza un numero di telefono la tua pagina di prenotazione non riconosce questa cliente, quindi vale solo nell'app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem um número de telefone, sua página de agendamento não reconhece esta cliente, então isso vale só no app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem um número de telemóvel, a sua página de marcações não reconhece esta cliente, por isso isto aplica-se apenas na app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Telefon numarası olmadan rezervasyon sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur."
+          }
+        }
+      }
+    },
+    "onlineBooking.status.waiting" : {
+      "comment" : "Client edit / no-show history: her online-booking change for this client waits in the outbound queue for a connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار الوصول إلى صفحة الحجز. يُرسل فور الاتصال بالإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wartet darauf, deine Buchungsseite zu erreichen. Geht raus, sobald du verbunden bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente d’arriver sur votre page de réservation. L’envoi se fait dès que vous êtes connectée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बुकिंग पेज तक पहुँचने का इंतज़ार है। कनेक्ट होते ही भेज दिया जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu sampai ke halaman pemesananmu. Terkirim begitu kamu terhubung."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa di arrivare alla tua pagina di prenotazione. Parte appena sei connessa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aguardando chegar à sua página de agendamento. Vai assim que você estiver conectada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A aguardar chegar à sua página de marcações. Segue assim que estiver ligada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sayfanıza ulaşmayı bekliyor. Bağlandığınız anda gönderilir."
+          }
+        }
+      }
+    },
     "optionAdd.add" : {
       "comment" : "Add option sheet: confirm button",
       "extractionState" : "manual",
@@ -176149,6 +178135,96 @@
         }
       }
     },
+    "publish.blocked.needsService" : {
+      "comment" : "Booking page notice: the page is live but takes no bookings because every service is switched off; the button below opens Services.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صفحتك متصلة لكنها لا تستقبل مواعيد لعدم وجود خدمة مفعّلة. عند تفعيل خدمة يُعاد فتح الحجز تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Seite ist online, nimmt aber keine Termine an, weil keine Leistung aktiv ist. Aktiviere eine Leistung, dann öffnen sich die Buchungen von selbst wieder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está publicada, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se vuelven a abrir solas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page est en ligne mais ne reçoit aucun rendez-vous, car aucun service n’est activé. Activez un service et les réservations rouvrent d’elles-mêmes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका पेज ऑनलाइन है, लेकिन कोई सेवा चालू न होने से अपॉइंटमेंट नहीं ले रहा। कोई सेवा चालू करें, बुकिंग अपने आप फिर खुल जाएगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halamanmu online, tapi tidak menerima janji temu karena tidak ada layanan yang aktif. Aktifkan satu layanan dan pemesanan akan terbuka lagi dengan sendirinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina è online ma non riceve appuntamenti, perché nessun servizio è attivo. Attiva un servizio e le prenotazioni si riaprono da sole."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço e os agendamentos abrem de novo sozinhos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página está online, mas não recebe marcações porque nenhum serviço está ativo. Ative um serviço e as marcações voltam a abrir automaticamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanız çevrimiçi ama etkin hizmet olmadığı için randevu almıyor. Bir hizmeti etkinleştirdiğinizde randevular kendiliğinden yeniden açılır."
+          }
+        }
+      }
+    },
     "publish.error.addressTaken" : {
       "comment" : "Error: someone else owns the booking address she chose.",
       "extractionState" : "manual",
@@ -176685,96 +178761,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sayfanızı yayına almak için en az bir etkin hizmet ekleyin."
-          }
-        }
-      }
-    },
-    "publish.error.needsWorkplace" : {
-      "comment" : "Publishing error: professional must configure her store/workplace location address before publishing.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أضف عنوان متجرك لنشر صفحتك على الإنترنت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Füge die Adresse deines Geschäfts hinzu, um deine Seite online zu stellen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add your store location address to put your page online."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add your store location address to put your page online."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añade la dirección de tu centro para publicar tu página."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio para publicar tu página."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio para publicar tu página."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajoutez l'adresse de votre salon pour mettre votre page en ligne."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपना पेज ऑनलाइन करने के लिए अपनी दुकान का पता जोड़ें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambahkan alamat tokomu untuk mempublikasikan halaman."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aggiungi l'indirizzo del tuo locale per pubblicare la tua pagina online."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione o endereço da sua loja para colocar sua página online."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione a morada do seu espaço para colocar a sua página online."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sayfanızı çevrimiçi yapmak için işletme adresinizi ekleyin."
           }
         }
       }
@@ -177319,6 +179305,186 @@
         }
       }
     },
+    "publish.row.stopped" : {
+      "comment" : "More row and Share your link: she took her booking page offline; the link still opens a page that says she is not taking bookings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متصلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectada"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑफ़लाइन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışı"
+          }
+        }
+      }
+    },
+    "publish.status.blocked" : {
+      "comment" : "Link card status: the page is online but takes no bookings because no service is switched on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متصلة، لكن لا يمكن الحجز: لا توجد خدمة مفعّلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, aber niemand kann buchen: Keine Leistung ist aktiv."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online, but clients cannot book: no service is switched on."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, but clients cannot book: no service is switched on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publicada, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En línea, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En línea, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En ligne, mais personne ne peut réserver : aucun service n’est activé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑनलाइन है, लेकिन कोई बुक नहीं कर सकता: कोई सेवा चालू नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, tapi belum bisa dipesan: tidak ada layanan yang aktif."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, ma nessuno può prenotare: nessun servizio è attivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, mas ninguém consegue agendar: nenhum serviço está ativo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, mas ninguém consegue marcar: nenhum serviço está ativo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimiçi, ancak kimse randevu alamıyor: Etkin hizmet yok."
+          }
+        }
+      }
+    },
     "publish.status.online" : {
       "comment" : "Status line on the link card when her booking page is published.",
       "extractionState" : "manual",
@@ -177675,6 +179841,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Çevrimiçi, ancak son değişiklikleriniz henüz sayfada değil."
+          }
+        }
+      }
+    },
+    "publish.status.stopped" : {
+      "comment" : "Link card status after she took her page offline.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متصلة. من يفتح الرابط يرى أنه لا يتم قبول مواعيد حاليًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Wer den Link öffnet, sieht, dass du gerade keine Termine annimmst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline. Clients who open the link see that you are not taking bookings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Clients who open the link see that you are not taking bookings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectada. Quien abra el enlace verá que no estás aceptando citas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea. Quien abra el enlace verá que no estás recibiendo citas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea. Quien abra el enlace verá que no estás recibiendo citas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors ligne. Les personnes qui ouvrent le lien voient que vous ne prenez pas de rendez-vous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑफ़लाइन। लिंक खोलने वाले देखेंगे कि अभी अपॉइंटमेंट नहीं लिए जा रहे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Yang membuka link akan melihat kamu sedang tidak menerima janji temu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Chi apre il link vede che non stai accettando appuntamenti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Quem abrir o link vê que você não está aceitando agendamentos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Quem abrir o link vê que não está a aceitar marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışı. Bağlantıyı açanlar randevu almadığınızı görür."
           }
         }
       }
@@ -215037,6 +217293,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kayıtlarınız açılamadı"
+          }
+        }
+      }
+    },
+    "syncNotice.offline" : {
+      "comment" : "Home/Calendar banner: the phone is offline; her changes wait and are sent when the connection is back.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يوجد اتصال. تُرسل التغييرات عند عودة الاتصال."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du bist offline. Deine Änderungen gehen raus, sobald du wieder online bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You are offline. Your changes are sent when you are back online."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You are offline. Your changes are sent when you are back online."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estás sin conexión. Tus cambios se envían cuando vuelvas a tener conexión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estás sin conexión. Tus cambios se envían cuando vuelvas a tener internet."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Estás sin conexión. Tus cambios se envían cuando vuelvas a tener internet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous êtes hors ligne. Vos modifications seront envoyées dès le retour de la connexion."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप ऑफ़लाइन हैं। कनेक्शन लौटते ही आपके बदलाव भेज दिए जाएँगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu sedang offline. Perubahanmu dikirim saat kamu online lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sei offline. Le modifiche partono quando torni online."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você está offline. Suas mudanças serão enviadas quando a conexão voltar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Está offline. As suas alterações são enviadas quando a ligação voltar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışısınız. Değişiklikleriniz bağlantı gelince gönderilir."
+          }
+        }
+      }
+    },
+    "syncNotice.pageOutOfDate" : {
+      "comment" : "Home/Calendar banner: her booking page did not take her latest changes; details are in More, Booking page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صفحة الحجز غير محدّثة. راجع صفحة الحجز في المزيد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Buchungsseite ist nicht aktuell. Sieh unter Mehr bei Buchungsseite nach."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your booking page is not up to date. See Booking page in More."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your booking page is not up to date. See Booking page in More."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no está actualizada. Revisa Página de reservas en Más."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page de réservation n’est pas à jour. Voir Page de réservation dans Plus."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina di prenotazione non è aggiornata. Controlla Pagina di prenotazione in Altro."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página de agendamento não está atualizada. Veja Página de agendamento em Mais."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página de marcações não está atualizada. Veja Página de marcações em Mais."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın."
+          }
+        }
+      }
+    },
+    "syncNotice.waiting" : {
+      "comment" : "Home/Calendar banner: the server is busy; her changes wait in the queue and are retried by themselves.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بعض التغييرات بانتظار الإرسال. ستُعاد المحاولة تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Einige Änderungen warten noch auf das Senden. Wir versuchen es von selbst erneut."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some changes are waiting to be sent. We will try again by ourselves."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Some changes are waiting to be sent. We will try again by ourselves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar automáticamente."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Certaines modifications attendent d’être envoyées. Nous réessaierons automatiquement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ बदलाव भेजे जाने का इंतज़ार कर रहे हैं। हम अपने आप फिर कोशिश करेंगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beberapa perubahan menunggu dikirim. Kami akan mencoba lagi otomatis."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alcune modifiche sono in attesa di invio. Riproveremo da soli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algumas mudanças estão aguardando envio. Vamos tentar de novo sozinhos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Algumas alterações estão à espera de envio. Voltamos a tentar automaticamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bazı değişiklikler gönderilmeyi bekliyor. Kendiliğinden yeniden denenecek."
           }
         }
       }

@@ -41,9 +41,18 @@ struct AppDependencies {
 
     static func make(options: LaunchOptions = .current) -> AppDependencies {
         #if DEBUG
-        if options.isUITesting { return makeForUITests(options: options) }
+        if options.isUITesting { return makeForUITests(options: options).connected() }
         #endif
-        return makeLive()
+        return makeLive().connected()
+    }
+
+    /// Links between Services that are built apart (read on use, no ownership).
+    private func connected() -> AppDependencies {
+        // A manual visit goes to the booking site only while her page is online (D-E).
+        inbox.clientLinks.isBookingPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
+        // "Stop online booking" for a client reaches the server through the outbound queue (CLIENTS-HEALTH-02).
+        registration.onlineBooking = inbox.bookings
+        return self
     }
 
     private static func makeLive() -> AppDependencies {

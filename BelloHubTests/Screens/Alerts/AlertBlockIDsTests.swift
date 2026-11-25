@@ -22,6 +22,28 @@ struct AlertBlockIDsTests {
         #expect(ids == ["request.b1", "reschedule.r1", "waitlist", "imported", "mailbox.m1", "reachOut"])
     }
 
+    @Test("Attention cards come first and booking activity follows the requests")
+    func attentionAndActivity() {
+        let inbox = InboxAlerts(
+            bookingRequests: [makeIncomingBooking(id: "b1")], reschedules: [], waitingCount: 0, hasOpenTime: false
+        )
+        let overlap = BookingAttentionAlerts.Overlap(
+            id: "o1", clientName: "Ana", startsAt: TestClock.now, appointmentID: UUID()
+        )
+        let attention = BookingAttentionAlerts(refusedMoves: [], overlaps: [overlap])
+        let activity = BookingActivity(
+            items: [.init(id: "bk-9", kind: .booked, clientName: "Ana", startsAt: TestClock.now, visitID: nil)],
+            moreCount: 0
+        )
+
+        let ids = AlertBlockIDs.make(
+            list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: .empty, reachOut: 0, attention: attention,
+            activity: activity
+        )
+
+        #expect(ids == ["overlap.o1", "request.b1", "activity.bk-9"])
+    }
+
     @Test("Answering a request removes only its card")
     func answered() {
         let both = InboxAlerts(

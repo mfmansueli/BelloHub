@@ -126,8 +126,9 @@ final class BookingSettingsViewModel {
         services.contains(where: \.isActive)
     }
 
+    /// The go-online requirements (her address and an active service); the workplace is optional (D-D).
     var isReadyToGoOnline: Bool {
-        hasConfiguredLink && hasCompleteWorkplace && hasActiveServices
+        PublishPayloads.firstPublishBlocker(slug: setup.slug, services: services) == nil
     }
 
     var showsSkeleton: Bool { isLoading && !hasLoaded }

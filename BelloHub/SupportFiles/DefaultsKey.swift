@@ -25,6 +25,9 @@ enum DefaultsKey {
     /// signed-in
     /// user, changes to her page are published by themselves; stopping removes it.
     static let publishingOnlineUserID = "publishing.onlineUserID"
+    /// The user id whose page she took offline from this phone (`PublishingService.stop()`), so the screens keep saying
+    /// "Offline" (and not "Not online yet") after a relaunch; going online again removes it.
+    static let publishingStoppedUserID = "publishing.stoppedUserID"
     /// When she said she put her 12 words somewhere safe (a `Date`); absent until she does.
     static let recoveryKeySavedAt = "recoveryKey.savedAt"
     /// "Later" on the Home reminder to save the 12 words (a `Date`): the card returns after it.
@@ -48,7 +51,7 @@ enum DefaultsKey {
     static let clearedOnAccountDeletion = [
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, recoveryKeyReminderSnoozedUntil,
         notificationPrefs, hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
-        accountDeletionConfirmed
+        publishingStoppedUserID, accountDeletionConfirmed
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

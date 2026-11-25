@@ -42,11 +42,6 @@ struct RemoteBookingRepository: BookingRepository {
         let _: Published = try await perform("publishAvailability", request)
     }
 
-    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
-        let request = StoppedRequest(phone: phone, stopped: stopped)
-        let _: Acknowledged = try await perform("setOnlineBookingStopped", request)
-    }
-
     func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {
         let _: Keyring = try await perform(
             "updateInboxKey", InboxKeyRequest(inboxKey: key, compromised: compromised ? true : nil)
@@ -101,11 +96,6 @@ struct RemoteBookingRepository: BookingRepository {
     private struct EnsureAccountRequest: Encodable {
         let countryCode: String
         let locale: String
-    }
-
-    private struct StoppedRequest: Encodable {
-        let phone: String
-        let stopped: Bool
     }
 
     private struct InboxKeyRequest: Encodable {

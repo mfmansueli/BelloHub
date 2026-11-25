@@ -13,6 +13,7 @@ struct ClientEditBookingSection: View {
     /// The professional's first name, who the booking page tells the client to message.
     let professionalName: String
     @Environment(\.locale) private var locale
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -45,6 +46,11 @@ struct ClientEditBookingSection: View {
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
             }
+            if let state = onlineBookingState {
+                OnlineBookingStatusNote(state: state, onRetry: retryOnlineBooking)
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("clientEdit.onlineBookingStatus")
+            }
             ListCard(dividerInset: Spacing.md) {
                 ToggleRow(
                     title: text(LocalizedStringResource("clientEdit.reminders.title")),
@@ -54,6 +60,21 @@ struct ClientEditBookingSection: View {
             }
             .padding(.top, Spacing.md)
         }
+    }
+
+    /// The booking page's side of the switch: for the saved client (waiting or failed), or that a client with no
+    /// phone cannot be stopped there. Nil when there is nothing to say or no booking server.
+    private var onlineBookingState: OnlineBookingSendState? {
+        guard let inbox else { return nil }
+        let saved = viewModel.original.map { inbox.onlineBookingState(phone: $0.phoneE164) }
+        return OnlineBookingSendState.shownOnEdit(
+            draftStopped: viewModel.draft.onlineBookingStopped, draftPhone: viewModel.draft.phone, saved: saved
+        )
+    }
+
+    private func retryOnlineBooking() {
+        guard let inbox, let saved = viewModel.original, let phone = saved.phoneE164 else { return }
+        inbox.setOnlineBookingStopped(phone: phone, stopped: saved.onlineBookingStopped)
     }
 
     private var clientName: String {

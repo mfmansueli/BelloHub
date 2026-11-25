@@ -16,6 +16,8 @@ import UIKit
 /// one made without the e-mail code ("Confirm on WhatsApp", verify-fallback). `-uiInbox linkVisit` serves only Bianca's
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
+/// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
+/// (CALENDAR-APPOINTMENTS-07).
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
@@ -25,9 +27,10 @@ actor UITestInboxRepository: InboxRepository {
         case unverified
         case linkVisit
         case clientOnTheWeb
+        case refusesMove
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
-        var isLinkVisitOnly: Bool { self == .linkVisit || self == .clientOnTheWeb }
+        var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove].contains(self) }
     }
 
     private let scenario: Scenario
@@ -176,6 +179,8 @@ actor UITestInboxRepository: InboxRepository {
 
     func resetNoShowCount(phone: String) async throws {}
 
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {}
+
     func cancelBookingByOwner(id: String) async throws {
         try change(id) {
             $0.status = .cancelledByPro
@@ -186,6 +191,7 @@ actor UITestInboxRepository: InboxRepository {
     }
 
     func moveBookingByOwner(id: String, startsAt: Date) async throws {
+        if scenario == .refusesMove { throw BookingRepositoryError.conflict }
         try change(id) {
             $0.endsAt = startsAt.addingTimeInterval($0.endsAt.timeIntervalSince($0.startsAt))
             $0.startsAt = startsAt

@@ -8,16 +8,47 @@ import Foundation
 /// What the booking screens say about the state of her page, in one place so the More row, the link card and Share your
 /// link never disagree (CLAUDE.md section 9, point 6). Pure: the Views only format the resources it returns.
 enum PublishStatusText {
-    /// The line under the More row: the page summary once the page is live, "Not online yet" before, "Needs attention"
-    /// when the last publish failed and no page exists yet.
+    /// The line under the More row: the page summary once the page is live, "Not online yet" before, "Offline" after
+    /// she took it offline, and "Needs attention" when something only she can fix stops it (a failed first publish, a
+    /// live page that takes no bookings, a refused change). A failure the app retries by itself keeps the summary: the
+    /// page is still what it says.
     static func rowSubtitle(_ state: PublishState, pageSummary: LocalizedStringResource) -> LocalizedStringResource {
         switch state {
         case .notOnline, .publishing(wasOnline: false):
             LocalizedStringResource("publish.row.notOnline", defaultValue: "Not online yet")
-        case .error(_, wasOnline: false):
-            LocalizedStringResource("publish.row.attention", defaultValue: "Needs attention")
-        case .online, .paused, .publishing(wasOnline: true), .error(_, wasOnline: true):
+        case .stopped:
+            stoppedTitle
+        case .error(_, wasOnline: false), .blocked:
+            attention
+        case .error(let failure, wasOnline: true):
+            failure.isRetryable ? pageSummary : attention
+        case .online, .paused, .publishing(wasOnline: true):
             pageSummary
+        }
+    }
+
+    /// "Offline": the page she took offline.
+    static var stoppedTitle: LocalizedStringResource {
+        LocalizedStringResource("publish.row.stopped", defaultValue: "Offline")
+    }
+
+    private static var attention: LocalizedStringResource {
+        LocalizedStringResource("publish.row.attention", defaultValue: "Needs attention")
+    }
+
+    /// The notice on a live page that takes no bookings: why, and what opens bookings again.
+    static func blocked(_ reason: PublishFailure) -> LocalizedStringResource {
+        switch reason {
+        case .needsService:
+            LocalizedStringResource(
+                "publish.blocked.needsService",
+                defaultValue: """
+                Your page is online but takes no bookings, because no service is switched on. Switch a service on \
+                and bookings open again by themselves.
+                """
+            )
+        default:
+            failure(reason, wasOnline: true)
         }
     }
 
@@ -32,6 +63,15 @@ enum PublishStatusText {
             LocalizedStringResource("publish.status.paused", defaultValue: "Online, not taking bookings right now.")
         case .publishing:
             LocalizedStringResource("publish.status.publishing", defaultValue: "Updating your page…")
+        case .stopped:
+            LocalizedStringResource(
+                "publish.status.stopped",
+                defaultValue: "Offline. Clients who open the link see that you are not taking bookings."
+            )
+        case .blocked:
+            LocalizedStringResource(
+                "publish.status.blocked", defaultValue: "Online, but clients cannot book: no service is switched on."
+            )
         case .notOnline, .error(_, wasOnline: false):
             LocalizedStringResource(
                 "bookingSettings.link.notOnline", defaultValue: "Preview only. The link works once you go online."
@@ -51,11 +91,6 @@ enum PublishStatusText {
         case .needsService:
             LocalizedStringResource(
                 "publish.error.needsService", defaultValue: "Add at least one active service to put your page online."
-            )
-        case .needsWorkplace:
-            LocalizedStringResource(
-                "publish.error.needsWorkplace",
-                defaultValue: "Add your store location address to put your page online."
             )
         case .addressTaken:
             LocalizedStringResource(
@@ -107,7 +142,7 @@ enum PublishStatusText {
     /// service) or sign in again.
     static func offersRetry(_ failure: PublishFailure) -> Bool {
         switch failure {
-        case .needsAddress, .needsWorkplace, .needsService, .addressTaken, .signedOut: false
+        case .needsAddress, .needsService, .addressTaken, .signedOut: false
         case .offline, .busy, .locked, .rejected, .keyMismatch: true
         }
     }

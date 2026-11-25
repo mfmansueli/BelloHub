@@ -17,6 +17,9 @@ import Observation
 final class ClientLinkService {
     @ObservationIgnored private let repository: any InboxRepository
     @ObservationIgnored weak var outboundQueue: OutboundQueue?
+    /// Whether her booking page is online now (`PublishingService.state.isLive`), wired by `AppDependencies`. A manual
+    /// visit goes to the booking site only while it is (`ManualBookingRegistrationRule`).
+    @ObservationIgnored var isBookingPageLive: @MainActor () -> Bool = { true }
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var minted: [String: (link: ClientManageLink, fetchedAt: Date)] = [:]
 
@@ -51,6 +54,11 @@ final class ClientLinkService {
     /// Forgets every minted link (lock, sign-out).
     func clear() {
         minted = [:]
+    }
+
+    /// Whether a manual visit for a client with `clientPhone` goes to the booking site now (D-E).
+    func registersManualBooking(clientPhone: String?) -> Bool {
+        ManualBookingRegistrationRule.applies(pageIsLive: isBookingPageLive(), clientPhone: clientPhone)
     }
 
     /// A failed network attempt must survive app relaunch without persisting the client's contact details in defaults.

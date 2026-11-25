@@ -34,6 +34,18 @@ struct RemoteInboxRepositoryTests {
         var repository: RemoteInboxRepository { RemoteInboxRepository(client: client, firestore: firestore) }
     }
 
+    @Test("Stopping online booking for a client matches the server's schema")
+    func onlineBookingStopped() async throws {
+        let rig = Rig()
+        rig.client.answer("setOnlineBookingStopped", with: #"{"ok":true}"#)
+        try await rig.repository.setOnlineBookingStopped(phone: "+5511987654321", stopped: true)
+        let call = try #require(rig.client.calls.first)
+        #expect(call.function == "setOnlineBookingStopped")
+        #expect(call.object["phone"] as? String == "+5511987654321")
+        #expect(call.object["stopped"] as? Bool == true)
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+    }
+
     @Test("More bookings than one page all arrive, each once, even when several share a start")
     func pages() async throws {
         let rig = Rig()

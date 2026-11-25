@@ -5,10 +5,11 @@
 
 import SwiftUI
 
-/// Shows the professional whether her booking page has all 3 required elements to go online:
-/// 1. Her link address (slug)
-/// 2. Her store/workplace location address
-/// 3. At least one active service
+/// Shows the professional what her booking page needs to go online (the rule is
+/// `PublishPayloads.firstPublishBlocker`):
+/// 1. Her link address (slug), required
+/// 2. Her store/workplace location address, optional (D-D: home-visit professionals have none to publish)
+/// 3. At least one active service, required
 /// Only displayed when her page is not yet online, giving her a clear checklist of what is missing.
 struct BookingReadinessSection: View {
     let viewModel: BookingSettingsViewModel
@@ -68,7 +69,7 @@ struct BookingReadinessSection: View {
         Button(action: onOpenWorkplace) {
             HStack(spacing: Spacing.row) {
                 Image(icon: viewModel.hasCompleteWorkplace ? .check : .mapPin)
-                    .foregroundStyle(viewModel.hasCompleteWorkplace ? Palette.sageText : Palette.roseText)
+                    .foregroundStyle(viewModel.hasCompleteWorkplace ? Palette.sageText : Palette.ink2)
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("bookingSettings.requirements.workplace")
@@ -79,9 +80,9 @@ struct BookingReadinessSection: View {
                             .font(Typography.meta)
                             .foregroundStyle(Palette.ink2)
                     } else {
-                        Text("bookingSettings.requirements.workplaceMissing")
+                        Text("bookingSettings.requirements.workplaceOptional")
                             .font(Typography.meta)
-                            .foregroundStyle(Palette.roseText)
+                            .foregroundStyle(Palette.ink2)
                     }
                 }
                 Spacer()

@@ -45,6 +45,9 @@ protocol InboxRepository: Sendable {
     func removeWaitlistEntry(id: String) async throws
     /// `markNoShow` with `reset`: her count starts from zero and online booking opens again for her (2.10).
     func resetNoShowCount(phone: String) async throws
+    /// The "Stop online booking" switch of one client, by phone (`setOnlineBookingStopped`): that phone sees her
+    /// booking page as paused. Setting the same value again is harmless (idempotent).
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

@@ -95,6 +95,8 @@ final class PublishingService {
             // The page was online last time: assume it still is until a publish says otherwise.
             isLive = true
             state = .publishing(wasOnline: true)
+        } else if wasStopped {
+            state = .stopped
         }
         listenTask = Task { [weak self, source] in
             for await _ in source.changes() {
@@ -132,8 +134,9 @@ final class PublishingService {
 
     /// Sign-out: also forgets that she was online, so the next person to sign in on this phone starts offline.
     func clearForSignOut(userID: String) {
-        if defaults.string(forKey: DefaultsKey.publishingOnlineUserID) == userID {
-            defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+        for key in [DefaultsKey.publishingOnlineUserID, DefaultsKey.publishingStoppedUserID]
+        where defaults.string(forKey: key) == userID {
+            defaults.removeObject(forKey: key)
         }
         clear()
     }
@@ -149,6 +152,7 @@ final class PublishingService {
         guard let userID else { return }
         wantsOnline = true
         defaults.set(userID, forKey: DefaultsKey.publishingOnlineUserID)
+        defaults.removeObject(forKey: DefaultsKey.publishingStoppedUserID)
         await syncNow()
     }
 
@@ -165,7 +169,8 @@ final class PublishingService {
 
     /// Takes the page out of service: it stays at its address but says it is not taking bookings, and changes are no
     /// longer published. Returns whether the server accepted it; on a failure she is still online and the state says
-    /// why.
+    /// why. It never depends on what she has switched on: a page with no active service is taken offline with the
+    /// services it already shows (BUSINESS-SETUP-02).
     @discardableResult
     func stop() async -> Bool {
         guard userID != nil else { return false }
@@ -173,25 +178,26 @@ final class PublishingService {
         debounceTask?.cancel()
         if !isLive {
             forgetWanting()
-            state = .notOnline
+            state = wasStopped ? .stopped : .notOnline
             return true
         }
         state = .publishing(wasOnline: true)
         do {
             let inputs = try await source.inputs(now: now())
-            var request = PublishPayloads.profile(inputs, now: now())
-            request.profile.booking.acceptingBookings = false
-            request.profile.booking.pausedUntil = nil
+            let request = PublishPayloads.offlineProfile(
+                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
+            )
             try await repository.publishProfile(request)
         } catch {
             state = .error(Self.failure(for: error), wasOnline: true)
             return false
         }
         forgetWanting()
+        if let userID { defaults.set(userID, forKey: DefaultsKey.publishingStoppedUserID) }
         isLive = false
         lastProfile = nil
         lastAvailability = nil
-        state = .notOnline
+        state = .stopped
         return true
     }
 
@@ -239,11 +245,14 @@ final class PublishingService {
         state = .publishing(wasOnline: isLive)
         do {
             let inputs = try await source.inputs(now: now())
-            if let blocker = PublishPayloads.blocker(inputs) {
+            // The go-online requirements gate only the first publish; a live page always gets her latest changes.
+            if let blocker = PublishPayloads.blocker(inputs, pageExists: isLive) {
                 state = .error(blocker, wasOnline: isLive)
                 return
             }
-            let profile = PublishPayloads.profile(inputs, now: now())
+            let profile = PublishPayloads.profile(
+                inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
+            )
             let availability = PublishPayloads.availability(inputs, now: now())
             try await ensureAccountAndAddress(inputs)
             if profile != lastProfile {
@@ -259,8 +268,12 @@ final class PublishingService {
             isLive = true
             attempt = 0
             lastPublishedAt = now()
-            state = profile.profile.booking.acceptingBookings
-                ? .online : .paused(until: profile.profile.booking.pausedUntil)
+            if let reason = PublishPayloads.closedReason(inputs) {
+                state = .blocked(reason)
+            } else {
+                state = profile.profile.booking.acceptingBookings
+                    ? .online : .paused(until: profile.profile.booking.pausedUntil)
+            }
         } catch {
             fail(with: Self.failure(for: error))
         }
@@ -303,6 +316,12 @@ final class PublishingService {
             guard !Task.isCancelled else { return }
             Task { await self?.syncNow() }
         }
+    }
+
+    /// She took this page offline from this phone, and has not gone online since.
+    private var wasStopped: Bool {
+        guard let userID else { return false }
+        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
     }
 
     private func forgetWanting() {

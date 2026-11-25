@@ -80,6 +80,17 @@ struct AppointmentContentView: View {
                 if let issue = visit.appointment.manualBookingSyncIssue, visit.appointment.status.holdsTime {
                     manualBookingNotice(issue, appointmentID: visit.appointment.id)
                 }
+                if let refusal = visit.appointment.moveRefusal, visit.appointment.status.holdsTime {
+                    MoveRefusedNotice(
+                        refusal: refusal, currentStart: visit.appointment.startsAt, formatters: formatters,
+                        onChooseTime: { sheet = .reschedule(appointmentID: visit.appointment.id) },
+                        onMessage: { sheet = .message(appointmentID: visit.appointment.id) },
+                        onKeep: viewModel.keepCurrentTime
+                    )
+                    // A container, so its buttons keep their own identifiers.
+                    .accessibilityElement(children: .contain)
+                    .accessibilityIdentifier("appointment.moveRefused")
+                }
                 if let checklist = viewModel.checklist {
                     if !checklist.allergies.isEmpty { allergyNotice(checklist) }
                     PreVisitChecksCard(

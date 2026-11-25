@@ -25,6 +25,9 @@ final class ClientRegistrationService: ClientRegistering {
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let subscription: any SubscriptionStatusProviding
     @ObservationIgnored private let allowance: any RegistrationAllowanceStoring
+    /// Where her "Stop online booking" switch goes when a save changes it (`BookingSyncService`, wired by
+    /// `AppDependencies`); nil without a booking server.
+    @ObservationIgnored weak var onlineBooking: (any OnlineBookingSwitching)?
 
     /// The app passes `KeychainRegistrationAllowanceStore`; UI-test launches, previews and tests keep the count in
     /// memory.
@@ -49,10 +52,12 @@ final class ClientRegistrationService: ClientRegistering {
     func register(_ client: Client) async throws -> RegistrationOutcome {
         let repository = try openRepository()
         let existing = try await repository.allClients()
+        let previous = existing.first { $0.id == client.id }
         if let match = ClientDuplicateRules.existing(matching: client, in: existing) {
             // The same id is an edit; the same phone under another id is a duplicate and saves nothing.
             guard match.id == client.id else { return .duplicate(existingID: match.id) }
             try await repository.save(client)
+            sendOnlineBooking(from: previous, to: client)
             return .updated
         }
         let ledger = try await repository.registrationLedger()
@@ -62,6 +67,7 @@ final class ClientRegistrationService: ClientRegistering {
             return .needsSubscription
         }
         try await repository.save(client)
+        sendOnlineBooking(from: previous, to: client)
         // An id the ledger already holds (a deleted client's, coming back) was counted the first time.
         count(newClients: ledger.contains { $0.clientID == client.id } ? 0 : 1, before: current.used)
         await refreshUsage()
@@ -115,6 +121,13 @@ final class ClientRegistrationService: ClientRegistering {
     private func count(newClients: Int, before used: Int) {
         guard newClients > 0 else { return }
         allowance.save(max(allowance.load() ?? 0, used + newClients))
+    }
+
+    /// The server knows clients by phone: a save that changes her switch (or the phone of a stopped client) sends it.
+    private func sendOnlineBooking(from previous: Client?, to client: Client) {
+        for change in OnlineBookingSwitch.changes(from: previous, to: client) {
+            onlineBooking?.setOnlineBookingStopped(phone: change.phone, stopped: change.stopped)
+        }
     }
 
     private func openRepository() throws -> any ClientRecordRepository {

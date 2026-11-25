@@ -88,6 +88,11 @@ struct BookingSettingsContentView: View {
             PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
                 .accessibilityIdentifier("bookingSettings.publishError")
         }
+        if case .blocked(let reason) = publishing.state {
+            PublishBlockedNotice(reason: reason)
+                .accessibilityElement(children: .contain)
+                .accessibilityIdentifier("bookingSettings.publishBlocked")
+        }
     }
 
     private var linkSection: some View {

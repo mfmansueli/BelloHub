@@ -10,12 +10,14 @@ import Foundation
 enum AlertBlockIDs {
     static func make(
         list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int,
-        toClose: [Appointment] = []
+        toClose: [Appointment] = [], attention: BookingAttentionAlerts = .empty, activity: BookingActivity = .empty
     ) -> [String] {
-        var ids: [String] = []
+        var ids: [String] = attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
+        ids += attention.overlaps.map { "overlap.\($0.id)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
         ids += inbox.reschedules.map { "reschedule.\($0.id)" }
         if inbox.waitingCount > 0 { ids.append("waitlist") }
+        ids += activity.items.map { "activity.\($0.id)" }
         if mailbox.importedCount > 0 { ids.append("imported") }
         ids += mailbox.items.map { "mailbox.\($0.id)" }
         ids += toClose.map { "toClose.\($0.id.uuidString)" }
