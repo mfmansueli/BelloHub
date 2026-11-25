@@ -39,6 +39,12 @@ enum AccountRules {
         return hasPhone || method != .apple
     }
 
+    /// Whether the delete sheet says that Apple keeps billing until she cancels (App Store guideline 5.1.1(v)): only
+    /// with a plan; without one there is nothing to cancel and the line would only worry her.
+    static func showsSubscriptionNotice(hasActivePlan: Bool) -> Bool {
+        hasActivePlan
+    }
+
     /// Whether the form holds something different from the stored profile.
     static func hasChanges(displayName: String, businessName: String, profile: ProfessionalProfile?) -> Bool {
         guard let profile else { return false }

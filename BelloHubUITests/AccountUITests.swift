@@ -115,6 +115,28 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["welcome.phoneButton"].waitForExistence(timeout: 8))
     }
 
+    /// ENTRY-03: with a plan, the delete sheet says Apple keeps billing and offers Manage subscription; without one,
+    /// it says nothing about it.
+    func testDeletingWithAPlanPointsToTheSubscription() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "active"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        app.bringIntoView(app.buttons["account.deleteButton"])
+        app.tapButton("account.deleteButton")
+        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].exists)
+        app.tapButton("deleteAccount.keepButton")
+
+        app.terminate()
+        let free = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
+        openMore(free)
+        free.tapButton("more.accountRow")
+        free.bringIntoView(free.buttons["account.deleteButton"])
+        free.tapButton("account.deleteButton")
+        XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
+    }
+
     func testMoreOpensTheAIAssistant() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)

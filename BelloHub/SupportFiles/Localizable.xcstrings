@@ -1621,6 +1621,186 @@
         }
       }
     },
+    "account.delete.subscription.message" : {
+      "comment" : "Delete account sheet: deleting the account does not cancel the App Store subscription; she cancels it in her subscriptions (button below: Manage subscription).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف الحساب لا يلغي الاشتراك. يُرجى إلغاؤه من اشتراكات App Store لتجنّب أي رسوم جديدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn du dein Konto löschst, endet das Abo nicht. Kündige es in deinen App Store-Abos, damit nichts mehr abgebucht wird."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleting your account does not cancel it. Cancel it in your App Store subscriptions so you are not billed again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deleting your account does not cancel it. Cancel it in your App Store subscriptions so you are not billed again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer votre compte ne le résilie pas. Résiliez-le dans vos abonnements App Store pour éviter de nouveaux prélèvements."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए इसे App Store की सदस्यताओं में रद्द करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menghapus akun tidak membatalkan langganan. Batalkan di langganan App Store agar tidak ditagih lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminare l’account non la annulla. Annullala nei tuoi abbonamenti dell’App Store per non ricevere altri addebiti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Excluir sua conta não cancela a assinatura. Cancele nas suas assinaturas da App Store para evitar novas cobranças."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar a conta não cancela a subscrição. Cancele-a nas suas subscrições da App Store para evitar novas cobranças."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hesabınızı silmek aboneliği iptal etmez. Tekrar ücret alınmaması için App Store aboneliklerinizden iptal edin."
+          }
+        }
+      }
+    },
+    "account.delete.subscription.title" : {
+      "comment" : "Delete account sheet, offer step, shown only with an active plan (App Store guideline 5.1.1(v)): Apple keeps billing until she cancels.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تتولى Apple تحصيل رسوم Bello Hub Pro"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro wird über Apple abgerechnet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bello Hub Pro is billed by Apple"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro is billed by Apple"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple cobra Bello Hub Pro"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple cobra Bello Hub Pro"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple cobra Bello Hub Pro"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro est facturé par Apple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro का बिल Apple से आता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro ditagih oleh Apple"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro è addebitato da Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Bello Hub Pro é cobrado pela Apple"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Bello Hub Pro é cobrado pela Apple"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro, Apple tarafından faturalandırılır"
+          }
+        }
+      }
+    },
     "account.delete.subtitle" : {
       "comment" : "Account: subtitle of the delete row.",
       "extractionState" : "manual",

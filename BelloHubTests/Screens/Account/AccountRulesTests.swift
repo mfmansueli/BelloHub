@@ -34,6 +34,12 @@ struct AccountRulesTests {
         #expect(AccountRules.showsSignInPhone(method: .phone, phoneE164: nil), "a phone account always has the row")
     }
 
+    @Test("The delete sheet mentions Apple's billing only with a plan (App Store guideline 5.1.1(v))")
+    func subscriptionNotice() {
+        #expect(AccountRules.showsSubscriptionNotice(hasActivePlan: true))
+        #expect(!AccountRules.showsSubscriptionNotice(hasActivePlan: false))
+    }
+
     @Test("Changes are measured against the stored profile after cleaning")
     func changes() {
         let profile = makeProfile(name: "Maria Silva", business: "Glow")
