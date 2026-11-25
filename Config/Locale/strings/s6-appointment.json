@@ -177,7 +177,7 @@
   [
    "appointment.status.cancelled",
    "Status chip of a visit: it was cancelled.",
-   "Cancelled",
+   "Canceled",
    "Cancelado",
    "Desmarcada",
    "Cancelada",
@@ -785,7 +785,7 @@
   [
    "cancelAppointment.closed",
    "Notice in the cancel sheet when the visit is already closed.",
-   "This appointment can no longer be cancelled.",
+   "This appointment can no longer be canceled.",
    "Este agendamento não pode mais ser cancelado.",
    "Esta marcação já não pode ser desmarcada.",
    "Esta cita ya no se puede cancelar.",
@@ -801,7 +801,7 @@
   [
    "cancelAppointment.who",
    "Heading above the choice of who cancels.",
-   "Who is cancelling?",
+   "Who is canceling?",
    "Quem está cancelando?",
    "Quem está a desmarcar?",
    "¿Quién cancela?",
@@ -817,7 +817,7 @@
   [
    "cancelAppointment.who.me",
    "Choice: the professional cancels.",
-   "I am cancelling",
+   "I am canceling",
    "Eu estou cancelando",
    "Sou eu a desmarcar",
    "Yo cancelo",
@@ -849,7 +849,7 @@
   [
    "cancelAppointment.who.client",
    "Choice: the client cancels. %@ is her first name.",
-   "%@ is cancelling",
+   "%@ is canceling",
    "%@ está cancelando",
    "%@ está a desmarcar",
    "%@ cancela",
@@ -881,7 +881,7 @@
   [
    "cancelAppointment.notice.professional",
    "Notice: she cancels, so it does not count (D13). %@ is the client's first name.",
-   "Cancelled by you, so it does not count against %@.",
+   "Canceled by you, so it does not count against %@.",
    "Cancelado por você, então não conta contra %@.",
    "Desmarcada por si, por isso não conta contra %@.",
    "Cancelada por ti, así que no cuenta en contra de %@.",
@@ -897,7 +897,7 @@
   [
    "cancelAppointment.notice.inTime",
    "Notice: the client cancels in time. %1$@ her first name, %2$@ the free window such as '24 h'.",
-   "%1$@ is cancelling in time (free up to %2$@ before). Nothing is noted.",
+   "%1$@ is canceling in time (free up to %2$@ before). Nothing is noted.",
    "%1$@ está cancelando a tempo (grátis até %2$@ antes). Nada é registrado.",
    "%1$@ está a desmarcar a tempo (sem encargos até %2$@ antes). Nada fica registado.",
    "%1$@ cancela a tiempo (gratis hasta %2$@ antes). No se anota nada.",
@@ -993,7 +993,7 @@
   [
    "cancelAppointment.done.title",
    "Confirmation after the visit was cancelled.",
-   "Appointment cancelled.",
+   "Appointment canceled.",
    "Agendamento cancelado.",
    "Marcação desmarcada.",
    "Cita cancelada.",
@@ -1025,7 +1025,7 @@
   [
    "cancelAppointment.error.save",
    "Error: the cancellation could not be saved.",
-   "The appointment was not cancelled. Try again.",
+   "The appointment was not canceled. Try again.",
    "O agendamento não foi cancelado. Tente de novo.",
    "A marcação não foi desmarcada. Tente novamente.",
    "La cita no se canceló. Inténtalo de nuevo.",
@@ -2128,7 +2128,7 @@
    "Behandlungsplan",
    "Tedavi planı",
    "Rencana perawatan",
-   "उपचार योजना",
+   "ट्रीटमेंट प्लान",
    "خطة العلاج"
   ],
   [

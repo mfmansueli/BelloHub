@@ -67,7 +67,7 @@ Bello Hub tidak mengirim apa pun dari berkas klien ke layanan kecerdasan buatan 
 Anda berhak memperoleh informasi, akses dan salinan, memperbaiki, menghapus atau memusnahkan, membatasi, mengajukan keberatan atas pemrosesan, dan menarik persetujuan kapan saja, sesuai UU No. 27 Tahun 2022. Klien dapat memakai halaman "Informasi Anda" dari pemesanannya atau menghubungi profesional, yang menjadi pengendali datanya; kami membantu profesional menjawab. Profesional dapat memakai aplikasi atau menulis ke {{OPERATOR_EMAIL}}. Anda tidak akan dirugikan karena menggunakan hak Anda.
 
 ## 13. Anak-anak
-Layanan ini untuk profesional dan klien berusia 18 tahun ke atas. Orang tua atau wali yang sah dapat memesan untuk anak; dalam hal ini formulir kesehatan hanya menanyakan nama anak tersebut, dan persetujuan untuk perawatannya diambil profesional secara langsung.
+Layanan ini untuk profesional dan klien berusia 18 tahun ke atas. Orang tua atau wali yang sah dapat memesan untuk anak dan mengisi formulir kesehatan untuknya, dengan mencantumkan nama anak tersebut; persetujuan untuk perawatannya diminta langsung oleh profesional.
 
 ## 14. Perubahan
 Jika kami mengubah kebijakan ini secara signifikan, kami memberi tahu di aplikasi dan di halaman ini sebelum berlaku, dan menyimpan versi lama.

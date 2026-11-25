@@ -52,7 +52,9 @@ less than the law needs in the market. When the code changes one of them, the te
 5. **Sealed envelopes.** The online health form (after booking, or on the per-client link the professional sends, D62-6),
    the aftercare check-in and data requests are sealed in the client's browser with the professional's key
    (`web/src/routes/form/IntakePage.tsx`), deleted when her iPhone receives them and at the latest after **30 days**
-   (`firebase/functions/src/jobs/steps/expireEnvelopes.ts`).
+   (`firebase/functions/src/jobs/steps/expireEnvelopes.ts`). For someone under 18, the parent or guardian fills in the
+   health form for them and gives the young person's name; the form keeps its questions and asks no consent or
+   signature (`web/src/routes/form/payload.ts`, D55).
 6. **In the browser.** The language; after a code-verified booking a trusted-device token (90 days, cleared by "Forget
    this device") with the e-mail it was issued for; the booking draft in tab storage (`web/src/app/booking/store.ts`).
    No cookies; no health answer, code or personal link is ever stored.

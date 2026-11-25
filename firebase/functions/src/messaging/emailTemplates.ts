@@ -1,11 +1,15 @@
 // Transactional email texts: booking facts and a link, never anything clinical (docs/06 section 8, D31).
 // Written natively for each language (D41: no reviewer yet, so every text is `needs_review` in spirit). `es-419` reads
-// as `es-MX` and `en-GB` as `en`, the same derivation the app's string catalog uses.
+// as `es-MX` and `en-GB` as `en` in British spelling (britishSpelling.ts), the same derivation the app's string catalog
+// uses. `en` is American English (D65): canceled, canceling. Arabic speaks to nobody by gender (docs/07 section 4.1):
+// يمكن / يُرجى + verbal noun, never a masculine or feminine command; test/unit/emailLanguage.test.ts checks every text
+// with the client rules of scripts/check-strings.py.
 //
 // Placeholders: {code} {professional} {service} {when} {link}. `{when}` is a date and time already formatted for the
 // reader in the professional's time zone.
 
 import type { LocaleId } from '../contracts/common.js';
+import { britishSpelling } from './britishSpelling.js';
 
 export type EmailTemplateId =
   | 'verificationCode'
@@ -292,12 +296,12 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       body: '{professional} could not confirm your request for {service} on {when}. You can choose another time here:\n{link}'
     },
     bookingCancelled: {
-      subject: 'Your appointment with {professional} was cancelled',
-      body: '{professional} cancelled your {service} appointment on {when}. You can choose another time here:\n{link}'
+      subject: 'Your appointment with {professional} was canceled',
+      body: '{professional} canceled your {service} appointment on {when}. You can choose another time here:\n{link}'
     },
     bookingCancelledClosed: {
-      subject: 'Your appointment with {professional} was cancelled',
-      body: '{professional} cancelled your {service} appointment on {when} and is no longer taking bookings online, so your personal link no longer works. To book again, contact {professional} directly.'
+      subject: 'Your appointment with {professional} was canceled',
+      body: '{professional} canceled your {service} appointment on {when} and is no longer taking bookings online, so your personal link no longer works. To book again, contact {professional} directly.'
     },
     bookingMoved: {
       subject: 'Your appointment with {professional} was moved',
@@ -651,11 +655,11 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
   ar: {
     verificationCode: {
       subject: '{code} هو رمز التحقق الخاص بك',
-      body: 'رمز التحقق الخاص بك هو {code}. صالح لمدة 30 دقيقة. إذا لم تطلبه، تجاهل هذه الرسالة.'
+      body: 'رمز التحقق الخاص بك هو {code}. صالح لمدة 30 دقيقة. إذا لم يكن هذا الطلب منك، يمكن تجاهل هذه الرسالة.'
     },
     bookingConfirmed: {
       subject: 'تم تأكيد موعدك مع {professional}',
-      body: '{service} مع {professional}: {when}.\n\nلتغيير الموعد أو إلغائه، استخدم رابطك الشخصي:\n{link}\n\nاحتفظ بهذه الرسالة: الرابط هو مدخلك.'
+      body: '{service} مع {professional}: {when}.\n\nلتغيير الموعد أو إلغائه، يمكن استخدام رابطك الشخصي:\n{link}\n\nيُرجى الاحتفاظ بهذه الرسالة: الرابط هو مدخلك.'
     },
     bookingPending: {
       subject: 'استلمنا طلبك لدى {professional}',
@@ -663,7 +667,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     bookingApproved: {
       subject: 'أكّد {professional} موعدك',
-      body: '{service} مع {professional}: {when}.\n\nلتغيير الموعد أو إلغائه، استخدم رابطك الشخصي:\n{link}'
+      body: '{service} مع {professional}: {when}.\n\nلتغيير الموعد أو إلغائه، يمكن استخدام رابطك الشخصي:\n{link}'
     },
     bookingDeclined: {
       subject: 'تعذّر على {professional} تأكيد طلبك',
@@ -679,7 +683,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     bookingMoved: {
       subject: 'تم تغيير موعدك مع {professional}',
-      body: 'نقل {professional} موعد {service} الخاص بك إلى {when}.\n\nإذا لم يناسبك هذا الوقت، استخدم رابطك الشخصي لتغييره أو إلغائه:\n{link}'
+      body: 'نقل {professional} موعد {service} الخاص بك إلى {when}.\n\nإذا لم يناسبك هذا الوقت، يمكن استخدام رابطك الشخصي لتغييره أو إلغائه:\n{link}'
     },
     bookingRestored: {
       subject: 'عاد موعدك مع {professional}',
@@ -691,11 +695,11 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     bookingReminder: {
       subject: 'غدًا: {service} مع {professional}',
-      body: 'تذكير: {service} مع {professional}، {when}.\n\nهل تحتاج إلى تغيير الموعد أو إلغائه؟ استخدم رابطك الشخصي:\n{link}'
+      body: 'تذكير: {service} مع {professional}، {when}.\n\nتغيير الموعد أو إلغاؤه؟ يمكن استخدام رابطك الشخصي:\n{link}'
     },
     rescheduleDeclined: {
       subject: 'تعذّر على {professional} تغيير موعدك',
-      body: 'تعذّر على {professional} نقل موعد {service} إلى الوقت الذي طلبته. يبقى موعدك في {when}.\n\nلعرضه أو طلب تغيير آخر، استخدم رابطك الشخصي:\n{link}'
+      body: 'تعذّر على {professional} نقل موعد {service} إلى الوقت المطلوب. يبقى موعدك في {when}.\n\nلعرضه أو طلب تغيير آخر، يمكن استخدام رابطك الشخصي:\n{link}'
     },
     requestExpired: {
       subject: 'لم يُؤكَّد طلبك لدى {professional} في الوقت المناسب',
@@ -733,10 +737,21 @@ export const EMAIL_LABELS: Record<WrittenLocale, EmailLabels> = {
 
 export function emailLabelsFor(locale: LocaleId): EmailLabels {
   const written: WrittenLocale = locale === 'es-419' || locale === 'en-GB' ? EMAIL_LOCALE_FALLBACK[locale] : locale;
-  return EMAIL_LABELS[written];
+  const labels = EMAIL_LABELS[written];
+  if (locale !== 'en-GB') return labels;
+  return {
+    place: britishSpelling(labels.place),
+    appleMaps: labels.appleMaps,
+    googleMaps: labels.googleMaps,
+    changeOrCancel: britishSpelling(labels.changeOrCancel)
+  };
 }
 
 export function emailTextsFor(locale: LocaleId): EmailTexts {
   const written: WrittenLocale = locale === 'es-419' || locale === 'en-GB' ? EMAIL_LOCALE_FALLBACK[locale] : locale;
-  return EMAIL_TEXTS[written];
+  const texts = EMAIL_TEXTS[written];
+  if (locale !== 'en-GB') return texts;
+  return Object.fromEntries(
+    EMAIL_TEMPLATE_IDS.map((id) => [id, { subject: britishSpelling(texts[id].subject), body: britishSpelling(texts[id].body) }])
+  ) as EmailTexts;
 }

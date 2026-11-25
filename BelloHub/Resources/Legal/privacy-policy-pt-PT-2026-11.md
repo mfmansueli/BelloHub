@@ -74,7 +74,7 @@ O Bello Hub não envia nada das fichas a nenhum serviço de inteligência artifi
 Pode pedir acesso, retificação, apagamento, limitação, portabilidade e opor-se ao tratamento, e pode retirar um consentimento a qualquer momento, sem afetar o que foi feito antes. Um cliente pode usar a página "As suas informações" da marcação ou falar com o profissional, que é o responsável pelos seus dados; nós ajudamos o profissional a responder. Os profissionais podem usar a aplicação ou escrever para {{OPERATOR_EMAIL}}. Respondemos no prazo de um mês. Pode apresentar reclamação à autoridade de controlo indicada na Parte B. Exercer os seus direitos nunca tem consequências negativas para si.
 
 ## A13. Menores
-O serviço destina-se a profissionais e a clientes com 18 anos ou mais. Um pai, uma mãe ou um tutor pode marcar por um menor; a ficha de saúde pede então apenas o nome do menor, e o consentimento para o tratamento de um menor é recolhido pelo profissional, pessoalmente.
+O serviço destina-se a profissionais e a clientes com 18 anos ou mais. Um pai, uma mãe ou um tutor pode marcar por um menor e preenche por ele a ficha de saúde, indicando o nome do menor; o consentimento para o tratamento de um menor é recolhido pelo profissional, pessoalmente.
 
 ## A14. Alterações
 Quando alterarmos esta política de forma relevante, avisamos na aplicação e nesta página antes de a alteração se aplicar, e guardamos as versões anteriores.

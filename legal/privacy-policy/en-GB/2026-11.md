@@ -74,7 +74,7 @@ Bello Hub sends nothing from the records to any artificial-intelligence service.
 You may ask for access, rectification, erasure, restriction, portability and to object, and you may withdraw a consent at any time without affecting what was done before. A client can use the "Your information" page of their booking or ask the professional, who is the controller of their information; we help the professional answer. Professionals can use the app or write to {{OPERATOR_EMAIL}}. We answer within one month. You may complain to the supervisory authority named in Part B. We never treat you worse for using your rights.
 
 ## A13. Children
-The service is for professionals and for clients aged 18 or over. A parent or guardian may book for a minor; the health form then asks only the young person's name, and any consent for a minor's treatment is collected by the professional in person.
+The service is for professionals and for clients aged 18 or over. A parent or guardian may book for a minor and then fills in the health form for them, giving the young person's name; any consent for a minor's treatment is collected by the professional in person.
 
 ## A14. Changes
 When we change this policy in a way that matters, we say so in the app and on this page before the change applies, and we keep earlier versions.

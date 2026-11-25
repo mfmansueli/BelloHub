@@ -67,7 +67,7 @@ Bello Hub müşteri dosyalarından hiçbir şeyi bir yapay zekâ hizmetine gönd
 KVKK madde 11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı üçüncü kişileri öğrenme, düzeltme, silme veya yok etme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz; açık rızanızı dilediğiniz zaman geri alabilirsiniz. Müşteriler randevularının "Bilgileriniz" sayfasını kullanabilir veya verilerinin sorumlusu olan uzmanla iletişime geçebilir; uzmanın yanıt vermesine yardımcı oluruz. Uzmanlar uygulamayı kullanabilir veya {{OPERATOR_EMAIL}} adresine yazabilir. Talepler en geç 30 gün içinde yanıtlanır. Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
 
 ## 13. Çocuklar
-Hizmet uzmanlar ve 18 yaşını doldurmuş müşteriler içindir. Bir ebeveyn veya yasal vasi, reşit olmayan biri adına randevu alabilir; sağlık formu bu durumda yalnızca o kişinin adını sorar ve işlem için onamı uzman yüz yüze alır.
+Hizmet uzmanlar ve 18 yaşını doldurmuş müşteriler içindir. Bir ebeveyn veya yasal vasi, reşit olmayan biri adına randevu alabilir ve sağlık formunu da o kişinin adını belirterek onun yerine doldurur; işlem için onamı uzman yüz yüze alır.
 
 ## 14. Değişiklikler
 Bu politikayı önemli şekilde değiştirdiğimizde, yürürlüğe girmeden önce uygulamada ve bu sayfada bilgi verir, eski sürümleri saklarız.

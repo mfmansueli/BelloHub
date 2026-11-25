@@ -6,16 +6,35 @@
 
 `es-419` is `es-MX` plus the overrides of src/i18n/overrides/es-419.json; `en-GB` is `en` plus
 src/i18n/overrides/en-GB.json. A key missing from an override file means "same as the parent". Keep the override
-files small. Standard library only (Python 3.9+).
+files small. en-GB also gets British spelling for the words in ../Config/Locale/en-GB-spelling.json (canceled ->
+cancelled ...), the list the app catalog and the e-mails share. Standard library only (Python 3.9+).
 """
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
 I18N = Path(__file__).resolve().parent.parent / "src" / "i18n"
+SPELLING = Path(__file__).resolve().parents[2] / "Config" / "Locale" / "en-GB-spelling.json"
 DERIVED = {"es-419": "es-MX", "en-GB": "en"}
+
+
+def respell(value, words: dict):
+    """American -> British whole words, first-letter case kept; plural objects are respelled per category."""
+    if isinstance(value, dict):
+        return {key: respell(item, words) for key, item in value.items()}
+    if not isinstance(value, str):
+        return value
+
+    def swap(match: re.Match) -> str:
+        word = match.group(0)
+        british = words[word.lower()]
+        return british[0].upper() + british[1:] if word[0].isupper() else british
+
+    pattern = r"\b(" + "|".join(sorted(words, key=len, reverse=True)) + r")\b"
+    return re.sub(pattern, swap, value, flags=re.IGNORECASE)
 
 
 def load(path: Path) -> dict:
@@ -29,7 +48,11 @@ def derive(child: str, parent: str) -> dict:
     unknown = sorted(set(overrides) - set(base))
     if unknown:
         raise SystemExit(f"error: {overrides_path.name} overrides keys the parent {parent} does not have: {', '.join(unknown)}")
-    return {key: overrides.get(key, value) for key, value in base.items()}
+    merged = {key: overrides.get(key, value) for key, value in base.items()}
+    if child == "en-GB":
+        words = load(SPELLING)["words"]
+        merged = {key: respell(value, words) for key, value in merged.items()}
+    return merged
 
 
 def render(document: dict) -> str:

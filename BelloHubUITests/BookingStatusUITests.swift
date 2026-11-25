@@ -42,7 +42,7 @@ final class BookingStatusUITests: XCTestCase {
         app.tapButton("cancelAppointment.doneButton")
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
         XCTAssertTrue(chip.waitForExistence(timeout: 8))
-        XCTAssertEqual(chip.label, "Cancelled")
+        XCTAssertEqual(chip.label, "Canceled")
 
         leaveAndComeBack(app)
 
@@ -52,11 +52,11 @@ final class BookingStatusUITests: XCTestCase {
         let reverted = expectation(for: confirmed, evaluatedWith: nil)
         reverted.isInverted = true
         wait(for: [reverted], timeout: 5)
-        XCTAssertEqual(chip.label, "Cancelled")
+        XCTAssertEqual(chip.label, "Canceled")
     }
 
     /// WORK-06: she cancelled a link visit by mistake and undid it right away; the booking site restores it, so the
-    /// foreground sync does not bring "Cancelled" back.
+    /// foreground sync does not bring "Canceled" back.
     func testHerCancelOfALinkVisitIsUndoneAndStaysOpen() throws {
         let app = try launchedWithBiancaNext(scenario: "linkVisit")
         app.tapButton("home.next.open")
@@ -75,7 +75,7 @@ final class BookingStatusUITests: XCTestCase {
 
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
         XCTAssertTrue(chip.waitForExistence(timeout: 20), "the visit screen did not come back")
-        let cancelled = NSPredicate { _, _ in chip.exists && chip.label == "Cancelled" }
+        let cancelled = NSPredicate { _, _ in chip.exists && chip.label == "Canceled" }
         let reverted = expectation(for: cancelled, evaluatedWith: nil)
         reverted.isInverted = true
         wait(for: [reverted], timeout: 5)

@@ -74,7 +74,7 @@ Bello Hub non invia nulla delle schede a nessun servizio di intelligenza artific
 Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opporti al trattamento, e puoi revocare un consenso in qualsiasi momento senza pregiudicare quanto fatto prima. Un cliente può usare la pagina "Le tue informazioni" della propria prenotazione o rivolgersi al professionista, che è il titolare dei suoi dati; noi aiutiamo il professionista a rispondere. I professionisti possono usare l'app o scrivere a {{OPERATOR_EMAIL}}. Rispondiamo entro un mese. Puoi proporre reclamo all'autorità di controllo indicata nella Parte B. Esercitare i tuoi diritti non ha mai conseguenze negative per te.
 
 ## A13. Minori
-Il servizio è per professionisti e per clienti dai 18 anni in su. Un genitore o un tutore può prenotare per un minore; la scheda sanitaria chiede allora solo il nome del minore, e il consenso per il trattamento di un minore è raccolto di persona dal professionista.
+Il servizio è per professionisti e per clienti dai 18 anni in su. Un genitore o un tutore può prenotare per un minore e compilare al suo posto la scheda sanitaria, indicandone il nome; il consenso per il trattamento di un minore è raccolto di persona dal professionista.
 
 ## A14. Modifiche
 Quando modifichiamo questa informativa in modo rilevante, lo diciamo nell'app e in questa pagina prima che la modifica si applichi, e conserviamo le versioni precedenti.
