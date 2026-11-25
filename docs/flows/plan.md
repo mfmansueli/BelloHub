@@ -1,0 +1,22 @@
+# Implementation plan for the flow maps
+
+Living file: one line per wave, updated when a wave is merged. The items and their state live in the area maps
+(clients.md, client-web.md, daily-work.md, business-settings.md) and backlog.md; this file says who does what and when.
+Every wave ends the same way: copywriter pass on its strings, merge into flow-completeness, scripts/test.sh full and
+check-warnings, deploy to dev (bello-hub), install on the owner's iPhone.
+
+Count on 2026-11-25: 101 items (maps A and B: CLI 25, WEB 20, WORK 28, SET 25; backlog COPY 3).
+P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner in D62.
+
+| Wave | What | Items | State |
+|---|---|---|---|
+| 1 | Copy and safety texts, D61 free-allowance gate online, D63 lighter security, human task list | COPY-01..03, gate, lighter | merged, deployed |
+| 2 | flow/mailbox: client messages become actions (check-in, health form, data request, aftercare, records-owed route, reaction follow-up) | audit HOME-INBOX-02/16, CLIENTS-HEALTH-03/04/09, RECORDS-TREATMENT-03/10/14, CLI-01 | running |
+| 2 | flow/work: daily work | WORK-02, 03, 05, 06, CLI-03, CLI-05, then every P1/P2 of daily-work and clients with no decision | running |
+| 2 | flow/settings: business settings | SET-02, 03, 04, then every P2/P3 of business-settings with no decision | running |
+| 2 | flow/web: server and booking page, D62 1/4/6/8/10/12 | WEB-01..04, 07, 08, 13, 15, SET-01, 05, 10, WORK-08 | running |
+| 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | running |
+| 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | next |
+| 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
+| 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
+| 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
