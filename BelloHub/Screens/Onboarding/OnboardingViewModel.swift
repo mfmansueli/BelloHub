@@ -33,6 +33,8 @@ final class OnboardingViewModel {
     private let bookingSetup: BookingSetupService?
     /// Her sign-in phone, which the WhatsApp field starts with; nil for Sign in with Apple.
     let signInPhone: String?
+    /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
+    let signInMethod: SignInMethod?
     let regions: RegionCatalog
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
@@ -48,6 +50,7 @@ final class OnboardingViewModel {
         progress: OnboardingProgressStore? = nil,
         bookingSetup: BookingSetupService? = nil,
         signInPhone: String? = nil,
+        signInMethod: SignInMethod? = nil,
         deviceTimeZoneID: String = TimeZone.current.identifier,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
@@ -62,6 +65,7 @@ final class OnboardingViewModel {
         self.progress = progress
         self.bookingSetup = bookingSetup
         self.signInPhone = signInPhone
+        self.signInMethod = signInMethod
         self.deviceTimeZoneID = deviceTimeZoneID
         self.now = now
         self.makeID = makeID

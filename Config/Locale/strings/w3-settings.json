@@ -222,6 +222,54 @@
    "Menghapus akun tidak membatalkan langganan. Batalkan di langganan App Store agar tidak ditagih lagi.",
    "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए इसे App Store की सदस्यताओं में रद्द करें।",
    "حذف الحساب لا يلغي الاشتراك. يُرجى إلغاؤه من اشتراكات App Store لتجنّب أي رسوم جديدة."
+  ],
+  [
+   "onb.leave.apple.title",
+   "Setup, Back on About you (ENTRY-07): she signed in with Apple; going back signs her out so she can use another Apple ID.",
+   "Use another Apple ID?",
+   "Usar outro Apple ID?",
+   "Usar outro ID Apple?",
+   "¿Usar otro Apple ID?",
+   "¿Usar otro ID de Apple?",
+   "Usare un altro ID Apple?",
+   "Utiliser un autre identifiant Apple ?",
+   "Andere Apple-ID verwenden?",
+   "Başka bir Apple Kimliği kullanılsın mı?",
+   "Gunakan ID Apple lain?",
+   "दूसरी Apple ID इस्तेमाल करें?",
+   "استخدام Apple ID آخر؟"
+  ],
+  [
+   "onb.leave.phone.title",
+   "Setup, Back on About you (ENTRY-07): she signed in with her phone; going back signs her out so she can use another number.",
+   "Use another phone number?",
+   "Usar outro número de telefone?",
+   "Usar outro número de telemóvel?",
+   "¿Usar otro número de teléfono?",
+   "¿Usar otro número de teléfono?",
+   "Usare un altro numero di telefono?",
+   "Utiliser un autre numéro de téléphone ?",
+   "Andere Telefonnummer verwenden?",
+   "Başka bir telefon numarası kullanılsın mı?",
+   "Gunakan nomor telepon lain?",
+   "दूसरा फ़ोन नंबर इस्तेमाल करें?",
+   "استخدام رقم هاتف آخر؟"
+  ],
+  [
+   "onb.leave.message",
+   "Setup, Back on About you: what signing out does here (back to the start, sign in again).",
+   "You go back to the start and sign in again.",
+   "Você volta ao início e entra de novo.",
+   "Volta ao início e inicia sessão novamente.",
+   "Vuelves al inicio e inicias sesión de nuevo.",
+   "Vuelves al inicio e inicias sesión de nuevo.",
+   "Torni all’inizio e accedi di nuovo.",
+   "Vous revenez au début et vous vous reconnectez.",
+   "Du kehrst zum Anfang zurück und meldest dich neu an.",
+   "Başa dönersiniz ve yeniden giriş yaparsınız.",
+   "Kamu kembali ke awal dan masuk lagi.",
+   "आप शुरुआत पर लौटकर फिर से साइन इन करेंगे।",
+   "تتم العودة إلى البداية لتسجيل الدخول من جديد."
   ]
  ]
 }

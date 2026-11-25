@@ -15,7 +15,7 @@ struct SetupView: View {
     init(
         profile: ProfileService, regions: RegionCatalog, suggestedName: String? = nil,
         progress: OnboardingProgressStore? = nil, bookingSetup: BookingSetupService? = nil, signInPhone: String? = nil,
-        onFinished: @escaping @MainActor () -> Void,
+        signInMethod: SignInMethod? = nil, onFinished: @escaping @MainActor () -> Void,
         onExit: @escaping () -> Void
     ) {
         self.onFinished = onFinished
@@ -36,7 +36,8 @@ struct SetupView: View {
         _viewModel = State(initialValue: catalog.map {
             OnboardingViewModel(
                 draft: draft, catalog: $0, profile: profile, regions: regions, progress: progress,
-                bookingSetup: bookingSetup, signInPhone: signInPhone, onFinished: onFinished
+                bookingSetup: bookingSetup, signInPhone: signInPhone, signInMethod: signInMethod,
+                onFinished: onFinished
             )
         })
     }
