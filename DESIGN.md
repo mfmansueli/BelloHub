@@ -897,7 +897,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Before you start**: the bottom bar offers Register visit (or Continue a draft) from an hour before the start,
   primary until the visit can be marked completed, then secondary above Mark completed.
 - **Accessibility identifiers on containers**: a section identifier goes on a `.contain` element (or before a
-  `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info section).
+  `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info and History
+  sections, the visit's Change history).
 - **New appointment with no active service** (WORK-05): under "No active services" an "Open Services" secondary button
   opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
   once, so a new professional is never stuck.

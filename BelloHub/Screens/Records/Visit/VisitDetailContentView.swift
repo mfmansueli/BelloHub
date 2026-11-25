@@ -181,6 +181,8 @@ struct VisitDetailContentView: View {
         .tint(Palette.ink2)
         .padding(Spacing.md)
         .belloCard()
+        // A container, so the identifier names the card and leaves each trail row its own ("recordHistory.trail.…").
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("visitDetail.history")
     }
 

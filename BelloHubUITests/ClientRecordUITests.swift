@@ -33,7 +33,8 @@ final class ClientRecordUITests: XCTestCase {
     func testVisitDetailsShowEveryFieldAndTheChangeHistory() {
         let app = XCUIApplication.launchedOnSeededProfile()
         let card = app.element("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
-        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        // Two days old, it sits below the screen in the lazy timeline, which builds a card only once it scrolls near.
+        XCTAssertTrue(app.scrollUntilExists(card))
         app.scrollAboveBottomBar(card)
         card.tap()
 
@@ -54,7 +55,8 @@ final class ClientRecordUITests: XCTestCase {
     func testReuseOffersOnlyDescriptiveParts() {
         let app = XCUIApplication.launchedOnSeededProfile()
         let card = app.element("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
-        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        // Two days old, it sits below the screen in the lazy timeline, which builds a card only once it scrolls near.
+        XCTAssertTrue(app.scrollUntilExists(card))
         app.scrollAboveBottomBar(card)
         card.tap()
         app.tapRow("visitDetail.reuseButton", expecting: "reuseVisit.part.technique")
@@ -69,7 +71,8 @@ final class ClientRecordUITests: XCTestCase {
     func testLockedVisitIsCorrectedNotEdited() {
         let app = XCUIApplication.launchedOnSeededProfile()
         let card = app.element("clientRecord.visit.\(XCUIApplication.lockedRecordID)")
-        XCTAssertTrue(card.waitForExistence(timeout: 10))
+        // Two days old, it sits below the screen in the lazy timeline, which builds a card only once it scrolls near.
+        XCTAssertTrue(app.scrollUntilExists(card))
         app.scrollAboveBottomBar(card)
         card.tap()
         app.tapRow("visitDetail.completeButton", expecting: "recordHistory.correction.form")

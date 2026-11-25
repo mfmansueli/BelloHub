@@ -50,6 +50,9 @@ struct ClientHistorySection: View {
                 }
             }
         }
+        // A container, so the identifier names the section and leaves the cards inside it their own: without it the
+        // last visit's card was renamed "clientRecord.history" and the UI tests could not find it.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.history")
     }
 
