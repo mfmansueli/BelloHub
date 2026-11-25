@@ -22,6 +22,15 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
   and its string removed. Checklist row says "Optional. Add it if clients come to you."; pending message rewritten.
 - Server: location is already optional in contracts/profile.ts (PublicProfileInputSchema location optional). No change.
 
+## Item 3: D-E + CALENDAR-APPOINTMENTS-03 / CROSS-SYSTEM-03 (done)
+- ManualBookingRegistrationRule.applies(pageIsLive:clientPhone:) is the one rule; ClientLinkService.registersManualBooking
+  reads it with isBookingPageLive (wired in AppDependencies.connected() to PublishingService.state.isLive).
+- NewAppointmentViewModel skips registration silently; the queued retry (InboxServices.retryManualBooking) drops the
+  action and clears the issue; InboxServices.clearSkippedManualBookings() (RootView, stage .app, after publishing.start)
+  clears stuck warnings on visits from a year back to two years ahead (AppointmentService.clearManualBookingIssues).
+- Tests: ManualBookingRegistrationRuleTests, ManualBookingSkipTests.
+- Not done (out of D-E scope): registering earlier unlinked manual visits when she goes online later.
+
 ## Assumptions
 - ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
   du for app texts (the task text said "Sie", which would fail the check).

@@ -14,6 +14,7 @@ struct InboxServices {
         let repository: any InboxRepository
         let vault: VaultService
         let appointments: AppointmentService
+        let clientLinks: ClientLinkService
     }
 
     let queue: OutboundQueue
@@ -24,6 +25,7 @@ struct InboxServices {
     let clientDeletion: ClientDataDeletionService
     /// The client's own link to change or cancel, for the messages she sends.
     let clientLinks: ClientLinkService
+    private let manualBookings: ManualBookingDependencies
 
     /// Wires the Services over one inbox server. The defaults are the live ones; UI tests pass short retry delays, no
     /// polling and a notifier that never asks iOS.
@@ -33,7 +35,10 @@ struct InboxServices {
         retryDelays: [Duration] = [.seconds(15), .seconds(60), .seconds(300)], pollInterval: Duration? = .seconds(90),
         notifier: any ImmediateNotifying = UserNotificationPoster()
     ) -> InboxServices {
-        let manualBooking = ManualBookingDependencies(repository: repository, vault: vault, appointments: appointments)
+        let clientLinks = ClientLinkService(repository: repository)
+        let manualBooking = ManualBookingDependencies(
+            repository: repository, vault: vault, appointments: appointments, clientLinks: clientLinks
+        )
         let queue = OutboundQueue(
             repository: repository,
             registerManualBooking: { id, timeZoneID, locale in
@@ -43,7 +48,6 @@ struct InboxServices {
             },
             defaults: defaults, retryDelays: retryDelays
         )
-        let clientLinks = ClientLinkService(repository: repository)
         clientLinks.outboundQueue = queue
         let bookings = BookingSyncService(
             repository: repository, queue: queue, appointments: appointments, vault: vault, defaults: defaults,
@@ -59,8 +63,21 @@ struct InboxServices {
         return InboxServices(
             queue: queue, bookings: bookings, mailbox: mailbox, push: push,
             clientDeletion: ClientDataDeletionService(vault: vault, queue: queue),
-            clientLinks: clientLinks
+            clientLinks: clientLinks, manualBookings: manualBooking
         )
+    }
+
+    /// Clears the booking-site warning from manual visits that no longer go to the booking site (D-E: her page is not
+    /// online, or the client has no phone), so a visit added while she used the app as an agenda only never says it
+    /// failed. Silent, and nothing is retried. Run when the app opens unlocked, after publishing started.
+    func clearSkippedManualBookings(now: Date = Date()) async {
+        let dependencies = manualBookings
+        let year: TimeInterval = 366 * 86_400
+        let range = DateInterval(start: now.addingTimeInterval(-year), duration: 3 * year)
+        _ = try? await dependencies.appointments.clearManualBookingIssues(in: range) { visit in
+            let client = try? await dependencies.vault.repository?.client(id: visit.clientID)
+            return dependencies.clientLinks.registersManualBooking(clientPhone: client?.phoneE164)
+        }
     }
 
     private static func retryManualBooking(
@@ -78,6 +95,11 @@ struct InboxServices {
             return
         }
         guard let client = try await store.client(id: visit.clientID) else { throw BookingRepositoryError.rejected }
+        guard dependencies.clientLinks.registersManualBooking(clientPhone: client.phoneE164) else {
+            // Her page went offline, or the client has no phone: the visit stays on the iPhone, silently (D-E).
+            try? await appointments.clearManualBookingIssue(id: id)
+            return
+        }
         let registration = ManualBookingRegistration(
             appointment: visit, timeZoneID: timeZoneID,
             client: .init(name: client.name, phone: client.phoneE164 ?? "", email: client.email, locale: locale)

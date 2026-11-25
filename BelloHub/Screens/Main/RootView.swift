@@ -154,6 +154,7 @@ struct RootView: View {
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
                 publishing.start(userID: userID)
+                Task { await dependencies.inbox.clearSkippedManualBookings() }
                 // The inbox follows the unlocked session: bookings first (the mailbox matches forms to them).
                 bookingSync.startListening(userId: userID)
                 mailbox.startListening(userId: userID)

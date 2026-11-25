@@ -75,6 +75,34 @@ final class AppointmentService {
         try await repository.save(visit)
     }
 
+    /// Clears the booking-site warning from the manual visits in `range` that no longer go to the booking site
+    /// (`registers` says false: her page is not online, or the client has no phone, D-E). Silent: no warning stays and
+    /// nothing is retried. Returns how many visits it cleared.
+    @discardableResult
+    func clearManualBookingIssues(
+        in range: DateInterval, unless registers: @MainActor (Appointment) async -> Bool
+    ) async throws -> Int {
+        let repository = try requireRepository()
+        var cleared = 0
+        for visit in try await repository.loadAppointments(in: range)
+        where visit.manualBookingSyncIssue != nil && visit.bookingID == nil {
+            guard await !registers(visit) else { continue }
+            var quiet = visit
+            quiet.manualBookingSyncIssue = nil
+            try await repository.save(quiet)
+            cleared += 1
+        }
+        return cleared
+    }
+
+    /// Clears the booking-site warning of one manual visit that does not go to the booking site (D-E).
+    func clearManualBookingIssue(id: UUID) async throws {
+        let repository = try requireRepository()
+        guard var visit = try await repository.appointment(id: id), visit.manualBookingSyncIssue != nil else { return }
+        visit.manualBookingSyncIssue = nil
+        try await repository.save(visit)
+    }
+
     /// Remove only the unlinked manual visit just created when the server definitively rejects its time.
     func discardUnlinkedManualBooking(id: UUID) async throws {
         let repository = try requireRepository()
