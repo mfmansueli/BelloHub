@@ -9,17 +9,17 @@ import Foundation
 /// and `AppointmentService.edit` stores what `edited` returns.
 ///
 /// A visit is editable while it holds its time (booked or confirmed); once completed, cancelled or a no-show it is
-/// history. The time is changed through Reschedule, which already tells the booking site. The **service** changes only
-/// while the booking site does not know the visit (`bookingID == nil`): the server has no call that changes the
-/// service of a booking, so a link visit keeps the service the client booked. Her **private note** is hers only: it is
-/// stored encrypted in the vault and never sent to the server or the client.
+/// history. The time is changed through Reschedule, which already tells the booking site. The **service** changes on
+/// any editable visit; for one the booking site knows, the new service reaches the server (`updateBookingByOwner`,
+/// which re-checks her calendar) and the client is e-mailed. Her **private note** is hers only: it is stored encrypted
+/// in the vault and never sent to the server or the client.
 enum AppointmentEditRules {
     static func canEdit(_ appointment: Appointment) -> Bool {
         appointment.status.holdsTime
     }
 
     static func canChangeService(_ appointment: Appointment) -> Bool {
-        canEdit(appointment) && appointment.bookingID == nil
+        canEdit(appointment)
     }
 
     /// The note as stored: trimmed, and nil when she left nothing.
@@ -37,7 +37,8 @@ enum AppointmentEditRules {
         guard let service, service.id != appointment.serviceID, canChangeService(appointment) else { return result }
         let minutes = VisitDuration.totalMinutes(
             serviceMinutes: service.durationMinutes, addOnMinutes: appointment.addOns.map(\.minutes),
-            guests: appointment.guests.count
+            // A link visit can carry guests the client booked with no names on the phone (`guestCount`).
+            guests: appointment.numberOfGuests
         )
         result.serviceID = service.id
         result.serviceName = service.name

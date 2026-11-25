@@ -244,6 +244,31 @@ actor UITestInboxRepository: InboxRepository {
 
     func forgiveNoShow(phone: String, markId: UUID) async throws {}
 
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        guard let index = bookings.firstIndex(where: { $0.id == bookingId && $0.status == .noShow }) else { return }
+        bookings[index].status = .confirmed
+        bookings[index].updatedAt = Date()
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        guard bookings[index].status != .confirmed else { return }
+        guard bookings[index].status == .cancelledByPro else { throw BookingRepositoryError.rejected }
+        bookings[index].status = .confirmed
+        bookings[index].cancelledBy = nil
+        bookings[index].cancelledAt = nil
+        bookings[index].updatedAt = Date()
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        try self.change(change.bookingId) {
+            $0.serviceName = change.serviceName
+            $0.serviceId = change.serviceId ?? $0.serviceId
+            $0.durationMinutes = Int(change.endsAt.timeIntervalSince($0.startsAt) / 60)
+            $0.endsAt = change.endsAt
+        }
+    }
+
     /// Like the server: only a booking that still holds time changes (`BOOKING_NOT_ACTIVE` otherwise).
     private func change(_ id: String, _ update: (inout IncomingBooking) -> Void) throws {
         guard let index = bookings.firstIndex(where: { $0.id == id }), bookings[index].status.holdsTime else {

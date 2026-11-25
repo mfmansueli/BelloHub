@@ -22957,182 +22957,92 @@
         }
       }
     },
-    "appointmentEdit.service.locked" : {
-      "comment" : "Edit appointment sheet: under the service of a visit the client booked through her link; the service cannot be changed.",
+    "appointmentEdit.service.onPage" : {
+      "comment" : "Edit appointment sheet: under the service of a visit her booking page holds (booked through her link or registered there). Changing the service updates the booking on the server and e-mails the client when they gave an address.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجز العميل هذه الخدمة عبر رابطك، لذا تبقى كما حُجزت."
+            "value" : "هذا الموعد موجود في صفحة الحجز. إذا غيّرت الخدمة تتغير هناك أيضًا، ويتلقى العميل رسالة بريد إلكتروني إن ترك عنوانه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kundschaft hat diese Leistung über deinen Link gebucht, deshalb bleibt sie wie gebucht."
+            "value" : "Dieser Termin steht auf deiner Buchungsseite. Wenn du die Leistung änderst, ändert sie sich dort auch, und deine Kundschaft bekommt eine E-Mail, falls eine Adresse hinterlegt ist."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "This visit is on your booking page. If you change the service, it changes there too, and the client gets an e-mail if they left an address."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "This visit is on your booking page. If you change the service, it changes there too, and the client gets an e-mail if they left an address."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia allí, y el cliente recibe un correo si dejó su dirección."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia ahí, y el cliente recibe un correo si dejó su dirección."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia ahí, y el cliente recibe un correo si dejó su dirección."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le client a réservé cette prestation via votre lien : elle reste telle quelle."
+            "value" : "Ce rendez-vous est sur votre page de réservation. Si vous changez la prestation, elle change aussi là-bas, et le client reçoit un e-mail s'il a laissé son adresse."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट ने यह सेवा आपके लिंक से बुक की है, इसलिए यह वैसी ही रहती है।"
+            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है। अगर आप सेवा बदलते हैं, तो वहाँ भी बदल जाती है, और अगर क्लाइंट ने ईमेल पता दिया है तो उन्हें ईमेल मिलता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien memesan layanan ini lewat tautanmu, jadi tetap seperti yang dipesan."
+            "value" : "Janji temu ini ada di halaman pemesananmu. Jika kamu mengganti layanan, di sana juga berubah, dan klien menerima email jika meninggalkan alamat."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il cliente ha prenotato questo servizio dal tuo link, quindi resta come prenotato."
+            "value" : "Questo appuntamento è sulla tua pagina di prenotazione. Se cambi il servizio, cambia anche lì, e il cliente riceve un'e-mail se ha lasciato l'indirizzo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente agendou este serviço pelo seu link, então ele fica como foi agendado."
+            "value" : "Este atendimento está na sua página de agendamento. Se você mudar o serviço, ele muda lá também, e o cliente recebe um e-mail se deixou o endereço."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente marcou este serviço pelo seu link, por isso fica como foi marcado."
+            "value" : "Esta marcação está na sua página de marcações. Se mudar o serviço, muda lá também, e o cliente recebe um e-mail se deixou o endereço."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri bu hizmeti bağlantınız üzerinden rezerve etti, bu yüzden rezerve edildiği gibi kalır."
-          }
-        }
-      }
-    },
-    "appointmentEdit.service.lockedOnPage" : {
-      "comment" : "Edit appointment sheet: under the service of a visit she booked herself that her booking page already holds (registered on the server); the service cannot be changed.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "هذا الموعد موجود بالفعل في صفحة الحجز، لذا تبقى الخدمة كما حُجزت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dieser Termin steht schon auf deiner Buchungsseite, deshalb bleibt die Leistung wie gebucht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se reservó."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce rendez-vous est déjà sur votre page de réservation : la prestation reste telle quelle."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर पहले से है, इसलिए सेवा वैसी ही रहती है जैसी बुक हुई थी।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Janji temu ini sudah ada di halaman pemesananmu, jadi layanannya tetap seperti yang dipesan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questo appuntamento è già sulla tua pagina di prenotazione, quindi il servizio resta come prenotato."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Este atendimento já está na sua página de agendamento, então o serviço fica como foi agendado."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta marcação já está na sua página de marcações, por isso o serviço fica como foi marcado."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu randevu zaten randevu sayfanızda, bu yüzden hizmet alındığı gibi kalır."
+            "value" : "Bu randevu randevu sayfanızda. Hizmeti değiştirirseniz orada da değişir ve müşteri bir adres bıraktıysa e-posta alır."
           }
         }
       }

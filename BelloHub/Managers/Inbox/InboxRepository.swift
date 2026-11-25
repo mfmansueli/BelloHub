@@ -33,6 +33,13 @@ protocol InboxRepository: Sendable {
     func markNoShow(phone: String, markId: UUID, markedAt: Date, bookingId: String) async throws
     /// `markNoShow` `forgive`: that mark no longer counts.
     func forgiveNoShow(phone: String, markId: UUID) async throws
+    /// `markNoShow` `unmark` (WORK-06): she undid the no-show; the mark goes and the booking is confirmed again.
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws
+    /// WORK-06 (`restoreBookingByOwner`): she undid her cancel; `conflict` when the time was taken meanwhile,
+    /// `rejected` when it is too late or was not her cancel.
+    func restoreBookingByOwner(id: String) async throws
+    /// WORK-07 (`updateBookingByOwner`): the new service of a visit the server knows; the start stays.
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome
     func respondRescheduleRequest(id: String, accept: Bool) async throws -> RescheduleOutcome

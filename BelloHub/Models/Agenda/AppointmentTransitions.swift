@@ -80,13 +80,16 @@ enum AppointmentTransitions {
     /// a mistaken tap, not as a way to rewrite history days later.
     static let undoWindow: TimeInterval = 15 * 60
 
-    /// A close she just made can be undone. A cancelled visit from her link (or registered on the booking site) cannot:
-    /// the server has already freed the time and told the client, and there is no server call that restores it.
+    /// A close she just made can be undone. A cancelled visit the booking site knows is undone on the server too
+    /// (`restoreBookingByOwner`, WORK-06), which takes only her own cancel: one the client made on her page
+    /// (`cancelledBy == .client`) is not offered. The server re-checks that the time is still free; when it was taken,
+    /// the next sync shows the visit cancelled again.
     static func canReopen(_ appointment: Appointment, now: Date) -> Bool {
         guard !appointment.status.holdsTime else { return false }
         let elapsed = now.timeIntervalSince(appointment.updatedAt)
         guard elapsed >= 0, elapsed <= undoWindow else { return false }
-        return appointment.status != .cancelled || appointment.bookingID == nil
+        guard appointment.status == .cancelled, appointment.bookingID != nil else { return true }
+        return appointment.cancelledBy == .professional
     }
 
     /// Undoes a close: the visit holds its time again, as confirmed when the client had confirmed it. The cancel and

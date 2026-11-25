@@ -116,12 +116,10 @@ struct EditAppointmentContent: View {
                     .accessibilityIdentifier("appointmentEdit.overlap")
             }
         } footer: {
-            if !viewModel.canChangeService, let current = viewModel.appointment {
-                // A visit she booked herself can be on the booking page too: never say the client booked it. A key,
-                // not a String: a ternary of literals would be a String and show the key itself.
-                let locked: LocalizedStringKey = current.origin == .bookingLink
-                    ? "appointmentEdit.service.locked" : "appointmentEdit.service.lockedOnPage"
-                Text(locked)
+            if viewModel.canChangeService, viewModel.appointment?.bookingID != nil {
+                // WORK-07: the booking page holds this visit, so a new service reaches it and the client.
+                Text("appointmentEdit.service.onPage")
+                    .accessibilityIdentifier("appointmentEdit.service.onPage")
             }
         }
         .listRowBackground(Palette.surface)

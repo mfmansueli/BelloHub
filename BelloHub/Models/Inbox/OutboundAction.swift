@@ -45,14 +45,23 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case forgiveNoShow(bookingId: String, phone: String, markId: UUID)
         /// D62-8: she marked that the client confirmed ("She confirmed") on a link visit (`markClientConfirmed`).
         case markClientConfirmed(bookingId: String)
+        /// WORK-06: she undid that no-show (`markNoShow` `unmark`): the mark goes and the booking is confirmed again.
+        case unmarkNoShow(bookingId: String, phone: String, markId: UUID)
+        /// WORK-06: she undid her cancel of a link visit (`restoreBookingByOwner`).
+        case restoreBookingByOwner(bookingId: String)
+        /// WORK-07: she changed the service of a link visit (`updateBookingByOwner`). Her catalog only.
+        case updateBookingByOwner(BookingServiceChange)
 
         /// The link booking whose state this action changes on the server. Until the server took it, a sync must not
         /// put the server's older state back over her change (`BookingImporter`).
         var changedBookingID: String? {
             switch self {
             case .cancelBookingByOwner(let id), .moveBookingByOwner(let id, _), .markNoShow(let id, _, _, _),
-                 .forgiveNoShow(let id, _, _), .markClientConfirmed(let id):
+                 .forgiveNoShow(let id, _, _), .markClientConfirmed(let id), .unmarkNoShow(let id, _, _),
+                 .restoreBookingByOwner(let id):
                 id
+            case .updateBookingByOwner(let change):
+                change.bookingId
             default:
                 nil
             }
@@ -76,8 +85,10 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         switch kind {
         case .respondBookingRequest(let bookingId, _), .cancelBookingByOwner(let bookingId),
              .moveBookingByOwner(let bookingId, _), .markNoShow(let bookingId, _, _, _),
-             .forgiveNoShow(let bookingId, _, _), .markClientConfirmed(let bookingId):
+             .forgiveNoShow(let bookingId, _, _), .markClientConfirmed(let bookingId),
+             .unmarkNoShow(let bookingId, _, _), .restoreBookingByOwner(let bookingId):
             "booking:\(bookingId)"
+        case .updateBookingByOwner(let change): "booking:\(change.bookingId)"
         case .respondRescheduleRequest(let requestId, _): "reschedule:\(requestId)"
         case .acknowledgeMailboxItem(let itemId): "mailbox:\(itemId)"
         case .removeWaitlistEntry(let waitlistId): "waitlist:\(waitlistId)"

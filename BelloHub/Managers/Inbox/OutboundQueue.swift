@@ -170,7 +170,8 @@ final class OutboundQueue {
         case .registerManualBooking(let id, let timeZoneID, let locale):
             guard let registerManualBooking else { throw BookingRepositoryError.notPublishedYet }
             try await registerManualBooking(id, timeZoneID, locale)
-        case .cancelBookingByOwner, .moveBookingByOwner, .markNoShow, .forgiveNoShow, .markClientConfirmed:
+        case .cancelBookingByOwner, .moveBookingByOwner, .markNoShow, .forgiveNoShow, .markClientConfirmed,
+             .unmarkNoShow, .restoreBookingByOwner, .updateBookingByOwner:
             try await performLinkChange(action.kind)
         default:
             try await performWrite(action.kind)
@@ -191,6 +192,12 @@ final class OutboundQueue {
             try await repository.forgiveNoShow(phone: phone, markId: markId)
         case .markClientConfirmed(let bookingId):
             try await repository.markClientConfirmed(bookingId: bookingId)
+        case .unmarkNoShow(let bookingId, let phone, let markId):
+            try await repository.unmarkNoShow(phone: phone, markId: markId, bookingId: bookingId)
+        case .restoreBookingByOwner(let bookingId):
+            try await repository.restoreBookingByOwner(id: bookingId)
+        case .updateBookingByOwner(let change):
+            try await repository.updateBookingByOwner(change)
         default:
             break
         }
