@@ -55,6 +55,15 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   `LinkVisitChange.clientConfirmed` (a link visit that gains `clientConfirmedAt`) -> `BookingSyncService` enqueues
   `OutboundAction.Kind.markClientConfirmed` -> `OutboundQueue` -> `InboxRepository.markClientConfirmed` (Remote,
   Offline, UITest, Fake). Test: `LinkVisitChangeTests.clientConfirmed`.
+### 5. WEB-07 / WEB-08 / CROSS-SYSTEM-09: no WhatsApp promises; a declined change is told
+- Copy: `bk10.sentText`, `cl3.sentText`, `cl9.doneAskedText` now say what really happens (the answer comes by
+  e-mail, and on the appointment page for a change), in all fourteen localizations (es-419 override updated too).
+- Server: `respondRescheduleRequest` decline mints one more manage token (when there is an address) and sends the new
+  `rescheduleDeclined` e-mail ("Your appointment stays on {when}" + her link). Emulator test in `ownerBookings.test.ts`.
+- Web: Bk-9 shows "{name} could not move it to {when}. Your appointment stays at the time below." (`declined-move`)
+  while the visit is active and the last request was declined (`declinedRequest` in ManagePage.tsx). Mock seed option
+  `declinedMoveMinutes`; Playwright test in `manage.spec.ts`.
+- Not done: Bk-10 still shows no personal link on screen (WEB-08 first half); the pending e-mail carries it.
 
 ## Decisions for the owner
 
@@ -65,5 +74,6 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 ## Keys for the copywriter (all fourteen localizations drafted, client address: tu/você, Sie, vous, siz, Anda)
 - `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)
 - E-mail templates (firebase/functions/src/messaging/emailTemplates.ts): `bookingReminder`, `rescheduleDeclined`, `requestExpired` (new, all twelve written languages)
+- `bk10.sentText`, `cl3.sentText`, `cl9.doneAskedText` (rewritten: no WhatsApp promise), `bk9.declinedMove` (new)
 
 ## Left for the coordinator

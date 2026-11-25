@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name} meets every new client by confirming the first booking personally. It usually takes a few hours. After that you can book freely.",
   "bk10.request": "Your request",
   "bk10.sent": "Request sent.",
-  "bk10.sentText": "{name} will answer on WhatsApp, usually within a few hours. Nothing is booked until then. When {name} confirms, your personal link arrives on WhatsApp so you can change or cancel any time.",
+  "bk10.sentText": "{name} usually answers within a few hours. Nothing is booked until then. The answer comes by email, with your personal link to change or cancel any time.",
   "bk10.title": "{name} will confirm this one.",
   "bk10.wa.expires": "If {name} has not confirmed by {date} at {time}, the time is released.",
   "bk10.wa.reference": "Your reference",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "Online booking is paused for now. Message {name} and you will be booked in.",
   "cl3.pickFirst": "Choose a time",
   "cl3.rebook": "Rebook {when}",
-  "cl3.sentText": "{name} will confirm your {service} on WhatsApp. Nothing is booked until then.",
+  "cl3.sentText": "{name} will confirm your {service}. Nothing is booked until then. The answer comes by email.",
   "cl3.sentTitle": "Request sent.",
   "cl3.sub": "Your details are saved. Just choose a time.",
   "cl3.time": "Choose a time",
@@ -375,7 +375,7 @@
   "cl9.current": "Your current time",
   "cl9.day": "Choose a day",
   "cl9.doneAsked": "Request sent.",
-  "cl9.doneAskedText": "{name} will answer on WhatsApp. Your current time ({when}) stays booked until then.",
+  "cl9.doneAskedText": "{name} will answer soon. Your current time ({when}) stays booked until then. The answer shows on your appointment page and comes by email.",
   "cl9.doneMoved": "Your appointment moved.",
   "cl9.doneMovedText": "{name} has been told. Your link stays the same.",
   "cl9.hold.ask": "Your current time stays booked until {name} says yes.",
@@ -455,5 +455,6 @@
   "wait.title": "Join the waiting list",
   "wait.to": "To",
   "wa.sealFailed": "Hello {name}, I tried to send you something from your page, but it did not go through.",
-  "common.noMessageNumber": "{name} has not added a number for messages on this page yet. Please contact {name} the way you usually do."
+  "common.noMessageNumber": "{name} has not added a number for messages on this page yet. Please contact {name} the way you usually do.",
+  "bk9.declinedMove": "{name} could not move it to {when}. Your appointment stays at the time below."
 }

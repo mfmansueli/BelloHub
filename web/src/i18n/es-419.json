@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name} confirma personalmente la primera cita de cada cliente. Suele tardar unas horas. Después podrás reservar con libertad.",
   "bk10.request": "Tu solicitud",
   "bk10.sent": "Solicitud enviada.",
-  "bk10.sentText": "{name} responde por WhatsApp, normalmente en pocas horas. No queda nada reservado hasta entonces. Cuando {name} confirme, tu enlace personal llega por WhatsApp para que puedas cambiar o cancelar cuando quieras.",
+  "bk10.sentText": "{name} suele responder en pocas horas. No queda nada reservado hasta entonces. La respuesta te llega por correo, con tu enlace personal para cambiar o cancelar cuando quieras.",
   "bk10.title": "{name} va a confirmar esta cita.",
   "bk10.wa.expires": "Si {name} no confirma a más tardar el {date} a las {time}, el horario se libera.",
   "bk10.wa.reference": "Tu referencia",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "La reserva en línea está en pausa por ahora. Escribe a {name} y te hará un espacio.",
   "cl3.pickFirst": "Elige un horario",
   "cl3.rebook": "Reservar {when}",
-  "cl3.sentText": "{name} confirmará tu {service} por WhatsApp. No queda nada reservado hasta entonces.",
+  "cl3.sentText": "{name} confirmará tu {service}. No queda nada reservado hasta entonces. La respuesta te llega por correo.",
   "cl3.sentTitle": "Solicitud enviada.",
   "cl3.sub": "Tus datos están guardados. Solo elige un horario.",
   "cl3.time": "Elige la hora",
@@ -375,7 +375,7 @@
   "cl9.current": "Tu horario actual",
   "cl9.day": "Elige el día",
   "cl9.doneAsked": "Solicitud enviada.",
-  "cl9.doneAskedText": "{name} responderá por WhatsApp. Tu horario actual ({when}) sigue reservado hasta entonces.",
+  "cl9.doneAskedText": "{name} te responderá pronto. Tu horario actual ({when}) sigue agendado hasta entonces. La respuesta aparece en la página de tu cita y te llega por correo.",
   "cl9.doneMoved": "Tu cita se movió.",
   "cl9.doneMovedText": "Ya le avisamos a {name}. Tu enlace sigue siendo el mismo.",
   "cl9.hold.ask": "Tu horario actual sigue reservado hasta que {name} diga que sí.",
@@ -455,5 +455,6 @@
   "wait.title": "Unirme a la lista de espera",
   "wait.to": "Hasta",
   "wa.sealFailed": "Hola, {name}, intenté enviarte algo desde tu página, pero no se pudo.",
-  "common.noMessageNumber": "{name} aún no agregó un número para mensajes en esta página. Contacta a {name} como lo haces siempre."
+  "common.noMessageNumber": "{name} aún no agregó un número para mensajes en esta página. Contacta a {name} como lo haces siempre.",
+  "bk9.declinedMove": "{name} no pudo moverla al {when}. Tu cita sigue en el horario de abajo."
 }

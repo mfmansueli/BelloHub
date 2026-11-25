@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name}, her yeni müşterinin ilk randevusunu kendisi onaylar. Bu genellikle birkaç saat sürer. Sonrasında özgürce randevu alabilirsiniz.",
   "bk10.request": "Talebiniz",
   "bk10.sent": "Talep gönderildi.",
-  "bk10.sentText": "{name} WhatsApp'tan yanıt verir, genellikle birkaç saat içinde. O zamana kadar hiçbir şey ayrılmış olmaz. {name} onayladığında kişisel bağlantınız WhatsApp'tan gelir; istediğiniz zaman değiştirebilir veya iptal edebilirsiniz.",
+  "bk10.sentText": "{name} genellikle birkaç saat içinde yanıt verir. O zamana kadar hiçbir şey ayrılmaz. Yanıt, istediğiniz zaman ertelemeniz veya iptal etmeniz için kişisel bağlantınızla birlikte e-postayla gelir.",
   "bk10.title": "{name} bu randevuyu onaylayacak.",
   "bk10.wa.expires": "{name}, {date} {time} saatine kadar onaylamazsa bu saat serbest kalır.",
   "bk10.wa.reference": "Referansınız",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "Çevrimiçi randevu şimdilik duraklatıldı. {name} ile yazışın, size yer açılır.",
   "cl3.pickFirst": "Bir saat seçin",
   "cl3.rebook": "{when} için randevu al",
-  "cl3.sentText": "{name}, {service} randevunuzu WhatsApp'tan onaylayacak. O zamana kadar hiçbir şey ayrılmış olmaz.",
+  "cl3.sentText": "{name} {service} randevunuzu onaylayacak. O zamana kadar hiçbir şey ayrılmaz. Yanıt e-postayla gelir.",
   "cl3.sentTitle": "Talep gönderildi.",
   "cl3.sub": "Bilgileriniz kayıtlı. Yalnızca bir saat seçmeniz yeter.",
   "cl3.time": "Saati seçin",
@@ -375,7 +375,7 @@
   "cl9.current": "Mevcut saatiniz",
   "cl9.day": "Günü seçin",
   "cl9.doneAsked": "Talep gönderildi.",
-  "cl9.doneAskedText": "{name} WhatsApp'tan yanıt verecek. Mevcut saatiniz ({when}) o zamana kadar ayrılmış kalır.",
+  "cl9.doneAskedText": "{name} yakında yanıt verecek. Mevcut saatiniz ({when}) o zamana kadar ayrılmış kalır. Yanıt randevu sayfanızda görünür ve e-postayla gelir.",
   "cl9.doneMoved": "Randevunuz taşındı.",
   "cl9.doneMovedText": "{name} haberdar edildi. Bağlantınız aynı kalır.",
   "cl9.hold.ask": "Mevcut saatiniz, {name} evet diyene kadar ayrılmış kalır.",
@@ -455,5 +455,6 @@
   "wait.title": "Bekleme listesine katıl",
   "wait.to": "Bitiş",
   "wa.sealFailed": "Merhaba {name}, sayfanızdan size bir şey göndermeye çalıştım ama gitmedi.",
-  "common.noMessageNumber": "{name} bu sayfaya henüz mesaj için bir numara eklemedi. Lütfen {name} ile her zamanki yoldan iletişime geçin."
+  "common.noMessageNumber": "{name} bu sayfaya henüz mesaj için bir numara eklemedi. Lütfen {name} ile her zamanki yoldan iletişime geçin.",
+  "bk9.declinedMove": "{name} randevuyu {when} saatine taşıyamadı. Randevunuz aşağıdaki saatte kalıyor."
 }

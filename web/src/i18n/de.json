@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name} bestätigt den ersten Termin jeder neuen Kundschaft persönlich. Das dauert meist ein paar Stunden. Danach können Sie frei buchen.",
   "bk10.request": "Ihre Anfrage",
   "bk10.sent": "Anfrage gesendet.",
-  "bk10.sentText": "{name} antwortet per WhatsApp, meist innerhalb weniger Stunden. Bis dahin ist nichts gebucht. Sobald {name} bestätigt, kommt Ihr persönlicher Link per WhatsApp, damit Sie jederzeit ändern oder absagen können.",
+  "bk10.sentText": "{name} antwortet meist innerhalb weniger Stunden. Bis dahin ist nichts gebucht. Die Antwort kommt per E-Mail, mit Ihrem persönlichen Link, um jederzeit zu verschieben oder abzusagen.",
   "bk10.title": "{name} bestätigt diesen Termin.",
   "bk10.wa.expires": "Bestätigt {name} nicht bis {date} um {time}, wird der Termin wieder frei.",
   "bk10.wa.reference": "Ihre Referenz",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "Die Online-Buchung ist vorerst pausiert. Schreiben Sie {name}, dann wird ein Platz für Sie gefunden.",
   "cl3.pickFirst": "Zeit wählen",
   "cl3.rebook": "{when} buchen",
-  "cl3.sentText": "{name} bestätigt Ihren Termin ({service}) per WhatsApp. Bis dahin ist nichts gebucht.",
+  "cl3.sentText": "{name} bestätigt Ihren Termin für {service}. Bis dahin ist nichts gebucht. Die Antwort kommt per E-Mail.",
   "cl3.sentTitle": "Anfrage gesendet.",
   "cl3.sub": "Ihre Daten sind gespeichert. Sie müssen nur noch eine Zeit wählen.",
   "cl3.time": "Uhrzeit wählen",
@@ -375,7 +375,7 @@
   "cl9.current": "Ihre aktuelle Zeit",
   "cl9.day": "Tag wählen",
   "cl9.doneAsked": "Anfrage gesendet.",
-  "cl9.doneAskedText": "{name} antwortet per WhatsApp. Ihre aktuelle Zeit ({when}) bleibt bis dahin reserviert.",
+  "cl9.doneAskedText": "{name} antwortet bald. Ihre aktuelle Zeit ({when}) bleibt bis dahin reserviert. Die Antwort erscheint auf der Seite Ihres Termins und kommt per E-Mail.",
   "cl9.doneMoved": "Ihr Termin wurde verschoben.",
   "cl9.doneMovedText": "{name} hat die Nachricht erhalten. Ihr Link bleibt derselbe.",
   "cl9.hold.ask": "Ihre aktuelle Zeit bleibt reserviert, bis {name} zusagt.",
@@ -455,5 +455,6 @@
   "wait.title": "In die Warteliste eintragen",
   "wait.to": "Bis",
   "wa.sealFailed": "Hallo {name}, ich wollte Ihnen über Ihre Seite etwas schicken, aber es hat nicht geklappt.",
-  "common.noMessageNumber": "{name} hat auf dieser Seite noch keine Nummer für Nachrichten hinterlegt. Bitte erreichen Sie {name} wie gewohnt."
+  "common.noMessageNumber": "{name} hat auf dieser Seite noch keine Nummer für Nachrichten hinterlegt. Bitte erreichen Sie {name} wie gewohnt.",
+  "bk9.declinedMove": "{name} konnte den Termin nicht auf {when} verschieben. Ihr Termin bleibt zur Zeit unten."
 }

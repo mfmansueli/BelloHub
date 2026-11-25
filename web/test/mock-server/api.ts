@@ -925,7 +925,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues> },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -948,6 +948,8 @@ export class MockApi {
       policy: { ...profile.policy, ...input.policy },
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
+      // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.
+      ...(input.declinedMoveMinutes === undefined ? {} : { pendingReschedule: { requestedStart: iso(start + input.declinedMoveMinutes * MINUTE), status: 'declined' as const } }),
     };
     this.bookings.set(stored.id, stored);
     const manageToken = token();

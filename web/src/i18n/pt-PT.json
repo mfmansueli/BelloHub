@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name} confirma pessoalmente a primeira marcação de cada cliente. Costuma demorar algumas horas. Depois disso, pode marcar livremente.",
   "bk10.request": "O seu pedido",
   "bk10.sent": "Pedido enviado.",
-  "bk10.sentText": "{name} responde pelo WhatsApp, normalmente em poucas horas. Nada fica marcado até lá. Quando {name} confirmar, o seu link pessoal chega pelo WhatsApp para poder alterar ou desmarcar quando quiser.",
+  "bk10.sentText": "{name} costuma responder em poucas horas. Nada fica marcado até lá. A resposta chega por e-mail, com o seu link pessoal para alterar ou desmarcar quando quiser.",
   "bk10.title": "{name} vai confirmar esta marcação.",
   "bk10.wa.expires": "Se {name} não confirmar até {date} às {time}, o horário fica livre.",
   "bk10.wa.reference": "A sua referência",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "A marcação online está em pausa por agora. Envie mensagem a {name} e será encaixado.",
   "cl3.pickFirst": "Escolha um horário",
   "cl3.rebook": "Marcar {when}",
-  "cl3.sentText": "{name} confirma o seu {service} pelo WhatsApp. Nada fica marcado até lá.",
+  "cl3.sentText": "{name} vai confirmar o seu {service}. Nada fica marcado até lá. A resposta chega por e-mail.",
   "cl3.sentTitle": "Pedido enviado.",
   "cl3.sub": "Os seus dados estão guardados. Basta escolher um horário.",
   "cl3.time": "Escolha a hora",
@@ -375,7 +375,7 @@
   "cl9.current": "O seu horário atual",
   "cl9.day": "Escolha o dia",
   "cl9.doneAsked": "Pedido enviado.",
-  "cl9.doneAskedText": "{name} responde pelo WhatsApp. O seu horário atual ({when}) continua reservado até lá.",
+  "cl9.doneAskedText": "{name} vai responder em breve. A sua hora atual ({when}) mantém-se até lá. A resposta aparece na página da sua marcação e chega por e-mail.",
   "cl9.doneMoved": "A sua marcação mudou.",
   "cl9.doneMovedText": "{name} recebeu o aviso. O seu link continua o mesmo.",
   "cl9.hold.ask": "O seu horário atual continua reservado até {name} dizer que sim.",
@@ -455,5 +455,6 @@
   "wait.title": "Entrar na lista de espera",
   "wait.to": "Até",
   "wa.sealFailed": "Olá, {name}, tentei enviar-lhe algo pela sua página, mas não foi possível.",
-  "common.noMessageNumber": "{name} ainda não adicionou um número para mensagens nesta página. Contacte {name} da forma habitual."
+  "common.noMessageNumber": "{name} ainda não adicionou um número para mensagens nesta página. Contacte {name} da forma habitual.",
+  "bk9.declinedMove": "{name} não pôde passar para {when}. A sua marcação mantém-se na hora abaixo."
 }

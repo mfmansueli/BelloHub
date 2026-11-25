@@ -28,6 +28,7 @@ export interface SeedInput {
   readonly guests?: number;
   readonly checkIn?: boolean;
   readonly policy?: Record<string, unknown>;
+  readonly declinedMoveMinutes?: number;
 }
 
 export interface Seeded {

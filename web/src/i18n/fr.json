@@ -19,7 +19,7 @@
   "bk10.reason.newClient": "{name} confirme en personne le premier rendez-vous de chaque nouveau client. Cela prend en général quelques heures. Ensuite, vous pourrez réserver librement.",
   "bk10.request": "Votre demande",
   "bk10.sent": "Demande envoyée.",
-  "bk10.sentText": "{name} répond sur WhatsApp, en général en quelques heures. Rien n'est réservé d'ici là. Quand {name} confirmera, votre lien personnel arrivera sur WhatsApp pour modifier ou annuler quand vous voulez.",
+  "bk10.sentText": "{name} répond en général en quelques heures. Rien n’est réservé d’ici là. La réponse arrive par e-mail, avec votre lien personnel pour déplacer ou annuler à tout moment.",
   "bk10.title": "{name} va confirmer ce rendez-vous.",
   "bk10.wa.expires": "Si {name} n'a pas confirmé d'ici le {date} à {time}, l'horaire est libéré.",
   "bk10.wa.reference": "Votre référence",
@@ -259,7 +259,7 @@
   "cl3.pausedGate": "La réservation en ligne est en pause pour le moment. Écrivez à {name} et un créneau vous sera trouvé.",
   "cl3.pickFirst": "Choisissez un créneau",
   "cl3.rebook": "Réserver {when}",
-  "cl3.sentText": "{name} confirmera votre {service} sur WhatsApp. Rien n'est réservé d'ici là.",
+  "cl3.sentText": "{name} confirmera votre {service}. Rien n’est réservé d’ici là. La réponse arrive par e-mail.",
   "cl3.sentTitle": "Demande envoyée.",
   "cl3.sub": "Vos informations sont enregistrées. Il ne reste qu'à choisir un créneau.",
   "cl3.time": "Choisissez l'heure",
@@ -375,7 +375,7 @@
   "cl9.current": "Votre créneau actuel",
   "cl9.day": "Choisissez le jour",
   "cl9.doneAsked": "Demande envoyée.",
-  "cl9.doneAskedText": "{name} répondra sur WhatsApp. Votre créneau actuel ({when}) reste réservé d'ici là.",
+  "cl9.doneAskedText": "{name} vous répondra bientôt. Votre horaire actuel ({when}) reste réservé d’ici là. La réponse s’affiche sur la page de votre rendez-vous et arrive par e-mail.",
   "cl9.doneMoved": "Votre rendez-vous a été déplacé.",
   "cl9.doneMovedText": "{name} a reçu l'avis. Votre lien reste le même.",
   "cl9.hold.ask": "Votre créneau actuel reste réservé jusqu'à ce que {name} dise oui.",
@@ -455,5 +455,6 @@
   "wait.title": "Rejoindre la liste d'attente",
   "wait.to": "Au",
   "wa.sealFailed": "Bonjour {name}, j'ai essayé de vous envoyer quelque chose depuis votre page, mais cela n'a pas fonctionné.",
-  "common.noMessageNumber": "{name} n'a pas encore ajouté de numéro pour les messages sur cette page. Contactez {name} comme d'habitude."
+  "common.noMessageNumber": "{name} n'a pas encore ajouté de numéro pour les messages sur cette page. Contactez {name} comme d'habitude.",
+  "bk9.declinedMove": "{name} n’a pas pu le déplacer au {when}. Votre rendez-vous reste à l’horaire ci-dessous."
 }
