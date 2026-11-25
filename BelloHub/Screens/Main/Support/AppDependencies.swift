@@ -169,12 +169,19 @@ struct AppDependencies {
     static let uiTestSeed = Data(repeating: 0x42, count: 16)
     static let uiTestSuite = "app.bellohub.uitests"
 
+    /// In memory; with `-uiStorageUnavailable` it fails at launch and opens on Try again (ENTRY-08).
+    private static func uiTestVault(options: LaunchOptions) -> VaultService {
+        options.storageUnavailable
+            ? VaultService(repository: nil, open: { InMemoryClientRecordRepository() })
+            : VaultService(repository: InMemoryClientRecordRepository())
+    }
+
     private static func makeForUITests(options: LaunchOptions) -> AppDependencies {
         let defaults = UserDefaults(suiteName: uiTestSuite) ?? .standard
         if !options.keepsState { defaults.removePersistentDomain(forName: uiTestSuite) }
         let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
-        let vault = VaultService(repository: InMemoryClientRecordRepository())
+        let vault = uiTestVault(options: options)
         let profile = ProfileService(vault: vault)
         let permissions = PermissionService(provider: UITestPermissionProvider())
         let appointments = AppointmentService(vault: vault)
@@ -210,8 +217,8 @@ struct AppDependencies {
             subscription: subscription,
             recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
-                vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: OfflineAccountDeleter(),
-                defaults: defaults
+                vault: vault, keyManager: keyManager, keyStore: keyStore,
+                deleter: OfflineAccountDeleter(upcomingBookings: options.uiUpcomingBookings ?? 0), defaults: defaults
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),

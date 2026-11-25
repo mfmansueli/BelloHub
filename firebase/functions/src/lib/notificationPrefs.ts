@@ -12,7 +12,8 @@ export interface NotificationPrefsDoc {
   newBookings: boolean;
   /** A client's cancellation. One for a visit today is never skipped. */
   cancellations: boolean;
-  /** D66-3 / D67: her "Client check-ins" switch. Off, a new check-in only wakes the app (no alert). Absent means on. */
+  /** D66-3 / D67: her "Client check-ins" switch. Off, a new check-in only wakes the app (no alert); a data request still
+   * rings (D71). Absent means on. */
   clientCheckIns?: boolean;
   /** Her quiet hours, in minutes from local midnight in `timeZoneID`; `from` after `until` crosses midnight. */
   quietHours?: { fromMinutes: number; untilMinutes: number };
@@ -59,8 +60,9 @@ export function isToday(startsAt: number, timeZone: string, now: number): boolea
  * (`today`: a booking, a request, a move or a cancellation for today rings at any hour, because it changes the day she
  * is working). Otherwise "New bookings" off skips a new confirmed booking, "Cancellations" off skips a client's
  * cancellation; a request, a move, a confirmation, a reschedule request and the waitlist always come. A new mailbox
- * item (D67) always wakes the app; a check-in with her "Client check-ins" off rings nothing (`silent`). Inside her
- * quiet hours what comes is passive. Pure: `now` is a parameter.
+ * item (D67) always wakes the app; a check-in with her "Client check-ins" off rings nothing (`silent`), while a data
+ * request rings whatever that switch says (D71: it starts a legal deadline). Inside her quiet hours what comes is
+ * passive. Pure: `now` is a parameter.
  */
 export function pushDelivery(prefs: NotificationPrefsDoc | undefined, message: PushMessage, now: number, context: PushContext = {}): PushDelivery {
   if (message.kind === 'bookingLate') return 'alert';

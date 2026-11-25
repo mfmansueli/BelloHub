@@ -145,21 +145,13 @@ struct HomeContentView: View {
         let records = viewModel.records(now: now)
         let toClose = viewModel.toClose(now: now)
         let reachOut = viewModel.reachOut(now: now)
+        let showsPageOffer = viewModel.showsPageOffer
         // One container for the blocks that come and go, so a visit that is confirmed, moved or cancelled enters or
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         VStack(alignment: .leading, spacing: Spacing.lg) {
-            if digest.isDayClear {
-                EmptyState(icon: .calendar, title: "home.empty.title", message: "home.empty.message")
-                    .accessibilityIdentifier("home.empty")
-                    .motionRow()
-            } else if let next = digest.nextVisit {
-                HomeNextVisitCard(
-                    digest: digest, visit: next, formatters: formatters,
-                    onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
-                    onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) }
-                )
-                .motionRow()
-            }
+            // First day: nothing brings a first online booking closer than putting her page online (HOME-01).
+            if showsPageOffer { HomePageOfflineCard(onPutOnline: openBookingPage).motionRow() }
+            lead(digest)
             if !pending.isEmpty {
                 HomeTodayCard(
                     pending: pending, formatters: formatters,
@@ -190,8 +182,33 @@ struct HomeContentView: View {
             weekRow(digest)
         }
         .motionRows(ids: HomeBlockIDs.make(
-            digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose
+            digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose,
+            showsPageOffer: showsPageOffer
         ))
+    }
+
+    /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.
+    private func openBookingPage() {
+        guard let navigation else { return }
+        navigation.morePath = QuickAccessItem.bookingPage.path
+        navigation.selection = .more
+    }
+
+    /// The clear day, or the next visit on the hero card.
+    @ViewBuilder
+    private func lead(_ digest: AgendaDigest) -> some View {
+        if digest.isDayClear {
+            EmptyState(icon: .calendar, title: "home.empty.title", message: "home.empty.message")
+                .accessibilityIdentifier("home.empty")
+                .motionRow()
+        } else if let next = digest.nextVisit {
+            HomeNextVisitCard(
+                digest: digest, visit: next, formatters: formatters,
+                onBeforeYouStart: { agendaSheet = .beforeYouStart(appointmentID: next.appointment.id) },
+                onRunningLate: { agendaSheet = .runningLate(appointmentID: next.appointment.id) }
+            )
+            .motionRow()
+        }
     }
 
     private func restOfToday(_ digest: AgendaDigest) -> some View {

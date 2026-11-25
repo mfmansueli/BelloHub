@@ -54,3 +54,13 @@ Wave 3 slices (2026-11-25), one worktree each under .claude/worktrees/, branch f
 - w3-legal: legal texts version 2026-11 written by the copywriter, facts checked against the code.
 - w3-map-c: audit of entry and account, Home, Alerts, Privacy and journeys.md (docs only); merged, 24 rows.
 - w3-entry: Home, Alerts badge, booking request answers, notification permission, Locked, Storage unavailable, Privacy (map C rows).
+
+Wave 4 slices (2026-11-26, started while wave 3 closes, owner: "pode ativar mais agents"), one worktree each under
+.claude/worktrees/, branch flow/w4-<name>:
+- w4-clients: CLI-04, 06..09, 11..13, 15..21, 24, the rest of CLI-25, WORK-11 (photo viewer), D70.
+- w4-work: WORK-04, 09, 10, 12..17, 19..22, 28.
+- w4-web: WEB-05, 06, 09..12, 14, 16..20.
+- w4-settings: SET-06, 07, 08, 13, 14, 15 rest, 20, 23, one owner for the 365-day redirect.
+- w4-plans: treatment plans (WORK-01, WORK-18).
+- w4-journeys: the four unmapped journeys (docs only), JOURNEY-02 and on.
+- w4-home (after flow/w3-entry is merged): HOME-05..09, PRIV-04, ENTRY-05, JOURNEY-01, StoreKit edge states.

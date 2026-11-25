@@ -19,6 +19,8 @@ struct NotificationRouteTests {
         #expect(route(["kind": "rescheduleRequest", "id": "b4"]) == .rescheduleRequest(bookingID: "b4"))
         #expect(route(["kind": "waitlist", "id": "w1"]) == .waitlist)
         #expect(route(["kind": "mailbox"]) == .alerts)
+        // D67: the server's "Something new from a client" opens the item's card once the phone opened it.
+        #expect(route(["kind": "mailbox", "id": "ck-1", "alerted": "1"]) == .mailboxItem(id: "ck-1"))
         #expect(route(["kind": "booking"]) == .alerts, "no id: Alerts")
         #expect(route(["aps": "x"]) == nil)
     }
