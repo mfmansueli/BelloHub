@@ -109,11 +109,8 @@ final class ProductsViewModel {
         }
     }
 
-    /// Entry point for the Shared/Private chip; `setSharedAsync` is what tests await.
-    func setShared(_ isShared: Bool, for product: Product) {
-        Task { await setSharedAsync(isShared, for: product) }
-    }
-
+    /// Shares a product with clients or keeps it private. No screen offers it in v1 (D62-5: no client view shows
+    /// products yet); kept, with its tests, for when the client portal ships.
     func setSharedAsync(_ isShared: Bool, for product: Product) async {
         guard let repository, product.sharedWithClient != isShared else { return }
         let changed = ProductRules.setting(product, shared: isShared)

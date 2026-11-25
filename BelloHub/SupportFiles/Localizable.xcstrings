@@ -36038,7 +36038,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ساعات مقترحة. راجعيها قبل أن تحجز العميلات."
+            "value" : "ساعات مقترحة. يُرجى مراجعتها قبل أن يبدأ العملاء بالحجز."
           }
         },
         "de" : {
@@ -72722,7 +72722,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن للعميلات الحجز والتغيير والإلغاء ضمن قواعدك، لكن لا يمكنهن مراسلتك من الصفحة. احفظي رقمًا لتمنحيهن هذه الوسيلة."
+            "value" : "يمكن للعملاء الحجز والتغيير والإلغاء ضمن قواعدك، لكن لا يمكنهم المراسلة من الصفحة. يمكن حفظ رقم لمنحهم هذه الوسيلة."
           }
         },
         "de" : {
@@ -72992,7 +72992,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "العميلات اللواتي يرغبن في مراسلتك أو طلب تغيير أو تأكيد حجز يضغطن زرًا في صفحتك يفتح محادثة واتساب مع هذا الرقم."
+            "value" : "عندما يرغب العملاء في مراسلتك أو طلب تغيير أو تأكيد حجز، يضغطون زرًا في صفحتك يفتح محادثة واتساب مع هذا الرقم."
           }
         },
         "de" : {
@@ -73352,7 +73352,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كيف تتواصل معك العميلات"
+            "value" : "كيف يتواصل معك العملاء"
           }
         },
         "de" : {
@@ -73442,7 +73442,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "واتساب للعميلات"
+            "value" : "واتساب للعملاء"
           }
         },
         "de" : {
@@ -144533,37 +144533,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "عميلات حان موعد عودتهن: %lld"
+                  "value" : "عملاء حان موعد عودتهم: %lld"
                 }
               }
             }
@@ -147788,7 +147788,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنتظر التذكيرات وأعياد الميلاد والملخصات والسجلات والمتابعات ورسائل العميلات حتى ينتهي. أما الحجوزات والتغييرات والإلغاءات من صفحتك فتصل فورًا: للهدوء التام، استخدمي وضع التركيز على iPhone."
+            "value" : "تنتظر التذكيرات وأعياد الميلاد والملخصات والسجلات والمتابعات ورسائل العملاء حتى ينتهي. أما الحجوزات والتغييرات والإلغاءات من صفحتك فتصل فورًا: للهدوء التام، يمكن استخدام وضع التركيز على iPhone."
           }
         },
         "de" : {
@@ -177602,91 +177602,91 @@
       }
     },
     "products.empty.message" : {
-      "comment" : "Empty state message of the Products screen.",
+      "comment" : "Empty state message of the Products screen. Products stay in her records only (D62-5).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن إضافة المنتجات المستخدمة والموصى بها. يبقى كل منتج خاصًا حتى مشاركته."
+            "value" : "يمكن إضافة المنتجات المستخدمة والموصى بها. هذه القائمة لا يراها غيرك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Füge hinzu, was du verwendest und empfiehlst. Jedes bleibt privat, bis du es teilst."
+            "value" : "Füge hinzu, was du verwendest und empfiehlst. Nur du siehst diese Liste."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add what you use and recommend. Each one stays private until you share it."
+            "value" : "Add what you use and recommend. Only you see this list."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add what you use and recommend. Each one stays private until you share it."
+            "value" : "Add what you use and recommend. Only you see this list."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade lo que usas y recomiendas. Cada uno es privado hasta que lo compartas."
+            "value" : "Añade lo que usas y recomiendas. Solo tú ves esta lista."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega lo que usas y recomiendas. Cada uno es privado hasta que lo compartas."
+            "value" : "Agrega lo que usas y recomiendas. Solo tú ves esta lista."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega lo que usas y recomiendas. Cada uno es privado hasta que lo compartas."
+            "value" : "Agrega lo que usas y recomiendas. Solo tú ves esta lista."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoutez ce que vous utilisez et recommandez. Chacun reste privé tant que vous ne le partagez pas."
+            "value" : "Ajoutez ce que vous utilisez et recommandez. Cette liste n'est visible que par vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो आप इस्तेमाल करती हैं और सुझाती हैं, उसे जोड़ें। साझा करने तक हर उत्पाद निजी रहता है।"
+            "value" : "जो आप इस्तेमाल करती हैं और सुझाती हैं, उसे जोड़ें। यह सूची सिर्फ़ आप देखती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan yang kamu pakai dan rekomendasikan. Masing-masing tetap pribadi sampai kamu membagikannya."
+            "value" : "Tambahkan yang kamu pakai dan rekomendasikan. Hanya kamu yang melihat daftar ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi ciò che usi e consigli. Ognuno resta privato finché non lo condividi."
+            "value" : "Aggiungi ciò che usi e consigli. Questa lista la vedi solo tu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione o que você usa e indica. Cada um fica privado até você compartilhar."
+            "value" : "Adicione o que você usa e indica. Só você vê esta lista."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione o que usa e recomenda. Cada um fica privado até o partilhar."
+            "value" : "Adicione o que usa e recomenda. Esta lista é só sua."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kullandığınız ve önerdiğiniz ürünleri ekleyin. Paylaşana kadar her biri özel kalır."
+            "value" : "Kullandığınız ve önerdiğiniz ürünleri ekleyin. Bu listeyi yalnızca siz görürsünüz."
           }
         }
       }
@@ -178412,91 +178412,91 @@
       }
     },
     "products.subtitle" : {
-      "comment" : "Line under the title of the Products screen.",
+      "comment" : "Line under the title of the Products screen. Products stay in her records only (client sharing hidden in v1, D62-5).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المنتجات المستخدمة والموصى بها. يمكن اختيار ما يراه العملاء."
+            "value" : "المنتجات المستخدمة والموصى بها. هذه القائمة لا يراها غيرك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was du verwendest und empfiehlst. Leg fest, welche deine Kundschaft sehen kann."
+            "value" : "Was du verwendest und empfiehlst. Nur du siehst diese Liste."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What you use and recommend. Choose which ones clients can see."
+            "value" : "What you use and recommend. This list is only for you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What you use and recommend. Choose which ones clients can see."
+            "value" : "What you use and recommend. This list is only for you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que usas y recomiendas. Elige cuáles pueden ver los clientes."
+            "value" : "Lo que usas y recomiendas. Esta lista es solo tuya."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que usas y recomiendas. Elige cuáles pueden ver los clientes."
+            "value" : "Lo que usas y recomiendas. Esta lista es solo tuya."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que usas y recomiendas. Elige cuáles pueden ver los clientes."
+            "value" : "Lo que usas y recomiendas. Esta lista es solo tuya."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce que vous utilisez et recommandez. Choisissez ce que les clients peuvent voir."
+            "value" : "Ce que vous utilisez et recommandez. Cette liste n'est visible que par vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो आप इस्तेमाल करती हैं और सुझाती हैं। चुनें कि क्लाइंट कौन से देख सकते हैं।"
+            "value" : "जो आप इस्तेमाल करती हैं और सुझाती हैं। यह सूची सिर्फ़ आप देखती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yang kamu pakai dan rekomendasikan. Pilih mana yang boleh dilihat klien."
+            "value" : "Yang kamu pakai dan rekomendasikan. Hanya kamu yang melihat daftar ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciò che usi e consigli. Scegli quali possono vedere i clienti."
+            "value" : "Ciò che usi e consigli. Questa lista la vedi solo tu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que você usa e indica. Escolha quais os clientes podem ver."
+            "value" : "O que você usa e indica. Esta lista é só sua."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que usa e recomenda. Escolha quais os clientes podem ver."
+            "value" : "O que usa e recomenda. Esta lista é só sua."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kullandığınız ve önerdiğiniz ürünler. Müşterilerin hangilerini göreceğini seçin."
+            "value" : "Kullandığınız ve önerdiğiniz ürünler. Bu listeyi yalnızca siz görürsünüz."
           }
         }
       }
@@ -181388,7 +181388,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسلت عميلة رسالة متابعة بعد زيارتها."
+            "value" : "أرسل أحد العملاء رسالة متابعة بعد زيارة."
           }
         },
         "de" : {
