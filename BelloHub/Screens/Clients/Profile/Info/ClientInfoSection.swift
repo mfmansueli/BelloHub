@@ -31,6 +31,8 @@ struct ClientInfoSection: View {
             habitsHeader
             HabitsCard(habits: snapshot.habits, source: snapshot.client.source)
         }
+        // A container, so the identifier names the section and leaves the Edit buttons inside it their own.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.info")
     }
 

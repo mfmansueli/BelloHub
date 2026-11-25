@@ -819,6 +819,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   one, also once locked (the link changes no word of it).
 - **Before you start**: the bottom bar offers Register visit (or Continue a draft) from an hour before the start,
   primary until the visit can be marked completed, then secondary above Mark completed.
+- **Accessibility identifiers on containers**: a section identifier goes on a `.contain` element (or before a
+  `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info section).
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.

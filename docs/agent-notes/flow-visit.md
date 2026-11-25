@@ -71,3 +71,11 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
 - HomeUITests.testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm fails with "no client picker" also on the base
   commit c27cc66 (checked in a temporary worktree, removed after): after the visit form is cancelled, Register visit
   does not present the client picker sheet.
+
+## UI tests (coordinator request)
+- HomeUITests: testAPastVisitStillBookedIsClosedFromHome (`-uiVisitToClose` seeds Larissa's visit of yesterday
+  still booked), testTheRecordStartsFromBeforeYouStartAheadOfTheBookedTime, testBookReturnFromTheSavedStepOpensNewAppointment.
+- ClientsUITests: testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile.
+- Root causes they found: the "beforeYouStart.overview" identifier set after safeAreaInset renamed the bottom bar's
+  buttons; ClientInfoSection's "clientRecord.info" identifier renamed every button in the section (now a .contain
+  element). Both fixed in the views.

@@ -109,8 +109,9 @@ struct BeforeYouStartContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .safeAreaInset(edge: .bottom) { bottomBar }
+        // The identifier goes on the scroll view before the inset: after it, it would rename the bar's buttons too.
         .accessibilityIdentifier("beforeYouStart.overview")
+        .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
     private func hasImportant(_ checklist: PreVisitChecklist) -> Bool {

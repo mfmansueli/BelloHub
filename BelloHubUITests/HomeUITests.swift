@@ -82,6 +82,8 @@ final class HomeUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         // Camila's visit starts in half an hour: Before you start already opens her record on the booking.
         app.tapButton("home.next.beforeYouStart")
+        XCTAssertTrue(app.element("beforeYouStart.overview").waitForExistence(timeout: 10), "no Before you start")
+        XCTAssertTrue(app.buttons["beforeYouStart.startButton"].waitForExistence(timeout: 10), "no Start")
         app.tapButton("beforeYouStart.startButton")
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
     }

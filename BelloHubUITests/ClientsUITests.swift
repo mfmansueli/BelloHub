@@ -15,9 +15,8 @@ final class ClientsUITests: XCTestCase {
     func testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile() {
         let app = XCUIApplication.launchedOnHome()
         app.openClientsTab()
-        let row = app.descendants(matching: .any)["clients.row.A9902200-0000-4000-8000-000000000001"]
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "no row for Julia")
-        row.tap()
+        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 5), "no clients")
+        app.clientRows.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
         app.showRecordSection(2)
         app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
