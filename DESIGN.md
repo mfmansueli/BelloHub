@@ -947,6 +947,31 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Welcome**: "Organize your agenda. Follow every client." with a sample record card; voice and the assistant are
   shown as optional, never as active.
 
+### Daily work, wave 3 (2026-11-25, `docs/agent-notes/w3-work.md`)
+
+- **Patch tests**: each saved row is a button (chevron, hint `health.patch.openHint`) that opens the patch-test sheet
+  on that test, titled "Edit patch test", with every field as saved; Save changes stays off until something changes.
+- **Incidents**: rows in the record history and on Visit details open **Incident detail** (`RecordRoute.incidentDetail`,
+  sheet): severity chip, what / area / what she did / the visit, the **Follow up** toggle (her to-do, still editable
+  after the 24-hour lock), "Message {name}" (primary) and "Book a check" (secondary). A pending follow-up shows the
+  chip "To follow up" on the row. Saving with Follow up on schedules a generic reminder for tomorrow at 10:00 when
+  notifications are on; without them the toggle subtitle says it only marks the note.
+- **Edit appointment**: add-ons (toggles) and guests (name fields, Remove, "Add a guest", up to 4) next to the
+  service; the length row follows. On a visit the booking page holds, the footer says the change reaches it.
+- **Send health form**: in the record's menu and, on the appointment, under the pre-visit checks when there is no
+  health form or one is due for review (`.belloSecondary`). The client-message sheet carries the client's own form
+  link; with none it shows an info notice ("No link for the form yet") with the next step and no send button.
+- **Aftercare message**: only her service's aftercare text; with none, an info line under the preview for her eyes
+  ("This service has no aftercare text…"). The check-in line goes when the visit has no check-in link.
+- **Running late**: from 30 minutes each row has "Reschedule" (opens 3.4 over the sheet).
+- **No-show done**: "Book a new time" (primary), "See no-show history" (secondary), Done (tertiary). A closed visit
+  says it is already closed.
+- **Calendar**: an empty or closed day and an empty week show "Add an appointment" (chip).
+- **Visit form, locked**: "Open visit details" (secondary) under the locked notice.
+- **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
+  on a chip that leaves no one.
+- An undo tapped after its 15 minutes says "This can only be undone right after the change."
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty

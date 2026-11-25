@@ -240,6 +240,14 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.notify()
     }
 
+    func setFollowUp(incidentID: UUID, needsFollowUp: Bool) throws {
+        guard var incident = incidentsByID[incidentID] else { throw VaultRepositoryError.notFound }
+        guard incident.needsFollowUp != needsFollowUp else { return }
+        incident.needsFollowUp = needsFollowUp
+        incidentsByID[incidentID] = incident
+        changes.notify()
+    }
+
     func photos(for clientID: UUID) -> [Photo] {
         photosByID.values.filter { $0.clientID == clientID }.sorted { $0.takenAt < $1.takenAt }
     }

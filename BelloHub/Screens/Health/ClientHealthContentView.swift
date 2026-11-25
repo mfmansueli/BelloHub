@@ -58,7 +58,8 @@ struct ClientHealthContentView: View {
             if let form = viewModel.latestForm { answersSection(form) }
             consentSection
             PatchTestCard(
-                patchTests: viewModel.patchTests, formatters: viewModel.formatters, onRecord: viewModel.startPatchTest
+                patchTests: viewModel.patchTests, formatters: viewModel.formatters, onRecord: viewModel.startPatchTest,
+                onOpen: viewModel.open
             )
         }
     }

@@ -54,7 +54,6 @@ struct ClientProfileBuilderTests {
 
         #expect(result.lastVisit == nil && result.nextAppointment == nil && result.plan == nil)
         #expect(result.habits.visits == 0)
-        #expect(result.health == .notFilledIn)
     }
 
     @Test("The habits are HabitsCalculator's, for this client only")
@@ -89,30 +88,6 @@ struct ClientProfileBuilderTests {
         let done = makeAppointment(clientID: client.id, daysFromNow: -20, sessionPlanID: finished.id)
 
         #expect(snapshot(appointments: [done], plans: [finished]).plan == nil)
-    }
-
-    // MARK: - Health line
-
-    @Test("The health line shows the most recent signature of a form or a consent")
-    func healthSummary() {
-        let form = HealthForm(
-            id: UUID(), clientID: client.id, formVersion: 1, filledBy: .client, isForMinor: false,
-            signedAt: TestClock.days(-40), importedFromItemID: nil, answers: [:], minorName: nil
-        )
-        let consent = ConsentRecord(
-            id: UUID(), clientID: client.id, kind: .treatment, isSigned: true, signedAt: TestClock.days(-10),
-            createdAt: TestClock.days(-10)
-        )
-        var unsigned = consent
-        unsigned.isSigned = false
-        unsigned.signedAt = nil
-        unsigned.createdAt = TestClock.days(-1)
-
-        #expect(ClientHealthSummary.make(forms: [form], consents: []) == .signed(TestClock.days(-40)))
-        #expect(ClientHealthSummary.make(forms: [form], consents: [consent]) == .signed(TestClock.days(-10)))
-        #expect(ClientHealthSummary.make(forms: [form], consents: [unsigned]) == .signed(TestClock.days(-40)),
-                "a record she has not marked signed is not a signature (D55)")
-        #expect(ClientHealthSummary.make(forms: [], consents: []) == .notFilledIn)
     }
 
     // MARK: - Chips

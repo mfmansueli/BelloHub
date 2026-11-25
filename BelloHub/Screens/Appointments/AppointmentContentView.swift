@@ -106,11 +106,7 @@ struct AppointmentContentView: View {
                     .accessibilityIdentifier("appointment.moveRefused")
                 }
                 if let checklist = viewModel.checklist {
-                    if !checklist.allergies.isEmpty { allergyNotice(checklist) }
-                    PreVisitChecksCard(
-                        checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters,
-                        now: now
-                    )
+                    checks(checklist, visit: visit, formatters: formatters, now: now)
                     reminderRow(visit, formatters: formatters, now: now)
                     if let previous = viewModel.previousVisit {
                         AppointmentPreviousVisitCard(
@@ -228,6 +224,35 @@ struct AppointmentContentView: View {
                 .localized(in: locale))
         )
         .accessibilityIdentifier("appointment.allergyNotice")
+    }
+
+    /// The allergies, the pre-visit checks and, when there is no health form or it is time to ask again,
+    /// "Send health form".
+    @ViewBuilder
+    private func checks(
+        _ checklist: PreVisitChecklist, visit: VisitContext, formatters: Formatters, now: Date
+    ) -> some View {
+        if !checklist.allergies.isEmpty { allergyNotice(checklist) }
+        PreVisitChecksCard(
+            checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now
+        )
+        if HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now) {
+            sendHealthFormButton(visit)
+        }
+    }
+
+    /// D62-6: the client's own link on the health form, from the message sheet (which says so when no link can be
+    /// made).
+    private func sendHealthFormButton(_ visit: VisitContext) -> some View {
+        Button {
+            sheet = .clientMessage(ClientMessageRequest(
+                clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
+            ))
+        } label: {
+            Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("appointment.sendHealthFormButton")
     }
 
     private func reminderRow(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {

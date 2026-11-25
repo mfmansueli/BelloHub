@@ -166,6 +166,14 @@ final class ClientHealthViewModel {
         patchSheet = PatchTestViewModel(clientID: clientID, repository: repository, now: now, makeID: makeID)
     }
 
+    /// A saved patch test opened to be changed (CLI-05): the result she read later, the date, a note.
+    func open(_ patchTest: PatchTest) {
+        guard let repository, patchSheet == nil else { return }
+        patchSheet = PatchTestViewModel(
+            clientID: clientID, existing: patchTest, repository: repository, now: now, makeID: makeID
+        )
+    }
+
     /// A new record of a paper signed in person (D55, D60): a health form or a consent. The sheet starts signed,
     /// dated today, on the kind she tapped.
     func startConsent(kind: ConsentKind = .treatment) {

@@ -61,7 +61,8 @@ enum LinkVisitChange: Equatable, Sendable {
             return .clientConfirmed(bookingID: bookingID)
         }
         if after.status.holdsTime, after.serviceName != before.serviceName || after.serviceID != before.serviceID
-            || after.endsAt != before.endsAt, let change = BookingServiceChange(appointment: after) {
+            || after.endsAt != before.endsAt || after.addOns != before.addOns
+            || after.numberOfGuests != before.numberOfGuests, let change = BookingServiceChange(appointment: after) {
             return .serviceChanged(change)
         }
         return nil

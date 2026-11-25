@@ -39,7 +39,9 @@ struct AftercareMessageTests {
     func builtIn(localization: AppLocalization) {
         let text = BuiltInQuickReply.aftercare.text(in: localization)
         #expect(text.contains("\n{aftercare}\n"), "\(localization.rawValue)")
-        #expect(text.hasSuffix("\n{link}"), "\(localization.rawValue)")
+        #expect(text.hasSuffix("{link}"), "\(localization.rawValue)")
+        let lastLine = text.components(separatedBy: "\n").last ?? ""
+        #expect(lastLine.count > "{link}".count, "the check-in invitation and its link share the last line")
         let previous = BuiltInQuickReply.aftercare.previousText(in: localization)
         #expect(previous?.isEmpty == false && previous != text)
     }
@@ -52,10 +54,43 @@ struct AftercareMessageTests {
         #expect(upgraded.first?.text == BuiltInQuickReply.aftercare.text(in: .ptBR))
     }
 
-    @Test("The service's own words fill {aftercare}; without them, the general advice")
+    @Test("The service's own words fill {aftercare}; without them, no care tips at all (D66)")
     func aftercareText() {
-        #expect(AppointmentMessageComposer.aftercare(service: " Ice for 10 min. ", in: .en) == "Ice for 10 min.")
-        #expect(AppointmentMessageComposer.aftercare(service: nil, in: .en)
-            == "Keep the area clean and avoid heat and direct sun today.")
+        #expect(AppointmentMessageComposer.aftercare(service: " Ice for 10 min. ") == "Ice for 10 min.")
+        #expect(AppointmentMessageComposer.aftercare(service: nil) == nil)
+        #expect(AppointmentMessageComposer.aftercare(service: "  \n ") == nil)
+    }
+
+    @Test("Without a check-in link the Aftercare reply drops its check-in line; other replies keep their link")
+    func noCheckInLine() {
+        let aftercare = AppointmentMessageComposer.template(of: reply(.aftercare), hasCheckInLink: false)
+        #expect(!aftercare.text.contains("{link}") && !aftercare.text.contains("tell me how you feel"))
+        #expect(aftercare.text.contains("If anything feels off, message me."))
+        let filled = QuickReplyRenderer.render(
+            aftercare.text, values: QuickReplyValues(name: "Ana", service: "Peel", link: "https://bellohub.app/maria"),
+            formatters: formatters
+        )
+        #expect(filled == "Hi Ana! After your Peel:\nIf anything feels off, message me.")
+        #expect(AppointmentMessageComposer.template(of: reply(.aftercare), hasCheckInLink: true) == reply(.aftercare))
+        #expect(AppointmentMessageComposer.template(of: reply(.confirm), hasCheckInLink: false) == reply(.confirm))
+    }
+
+    @Test("Only the client's own link after the visit opens the check-in page")
+    func checkInLink() {
+        let end = TestClock.now
+        let own = ClientLinkChoice(source: .manageLink, link: "https://bellohub.app/m/abc")
+        let page = ClientLinkChoice(source: .bookingPage(.addedByHand), link: "https://bellohub.app/maria")
+        #expect(ClientLinkPlan.linksToCheckIn(own, endsAt: end, now: end.addingTimeInterval(60)))
+        #expect(!ClientLinkPlan.linksToCheckIn(own, endsAt: end, now: end.addingTimeInterval(-60)))
+        #expect(!ClientLinkPlan.linksToCheckIn(page, endsAt: end, now: end.addingTimeInterval(60)))
+    }
+
+    @Test("A reply on the second wording is brought up to the current one")
+    func upgradeFromSecondWording() throws {
+        var stored = reply(.aftercare)
+        stored.text = BuiltInQuickReply.aftercare.previousTexts(in: .en)[0]
+        #expect(stored.text.contains("one tap:\n{link}"))
+        let upgraded = QuickReplyUpgrade.upgraded([stored], localization: .en, now: TestClock.now)
+        #expect(upgraded.first?.text == BuiltInQuickReply.aftercare.text(in: .en))
     }
 }

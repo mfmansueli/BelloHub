@@ -15,6 +15,8 @@ struct ClientHistorySection: View {
     let onOpenVisit: (VisitSummary) -> Void
     let onFillPending: (Appointment) -> Void
     let onOrganizePhotos: () -> Void
+    /// Opens a reaction note (WORK-03).
+    var onOpenIncident: (Incident) -> Void = { _ in }
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -75,7 +77,7 @@ struct ClientHistorySection: View {
         case .notHeld(let appointment):
             TimelineBookingRow(appointment: appointment, formatters: formatters, now: now)
         case .incident(let incident):
-            IncidentRow(incident: incident, formatters: formatters)
+            IncidentRow(incident: incident, formatters: formatters, onOpen: { onOpenIncident(incident) })
                 .belloCard(cornerRadius: Radius.tile)
         }
     }

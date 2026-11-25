@@ -23,18 +23,24 @@ final class ClientMessageViewModel {
     private(set) var isWorking = false
     /// How the last "Open" ended; nil before she presses it.
     private(set) var outcome: MessageService.Outcome?
+    /// "Send health form" and the server could not give the client's own link (no visit from the booking page,
+    /// offline): the sheet says so instead of sending her booking page (D62-6).
+    private(set) var hasNoFormLink = false
 
     private let appointments: AppointmentService
     private let vault: VaultService
     private let profile: ProfileService
     private let setup: BookingSetupService
     private let messages: MessageService
+    private let links: ClientLinkService?
     private let now: @Sendable () -> Date
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, now: @escaping @Sendable () -> Date = { Date() }
+        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.links = links
         self.request = request
         self.appointments = appointments
         self.vault = vault
@@ -78,8 +84,13 @@ final class ClientMessageViewModel {
             try await setup.loadQuickReplies(localization: business.localization)
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             let history = (try? await appointments.appointments(for: loaded.id)) ?? []
+            var link = setup.setup.slug.map { BookingLink(slug: $0).messageText }
+            if case .healthForm(let appointmentID) = request.kind {
+                link = await formLink(appointmentID: appointmentID, history: history)
+                hasNoFormLink = link == nil
+            }
             client = loaded
-            if draft.isEmpty { draft = text(for: loaded, history: history) }
+            if draft.isEmpty, !hasNoFormLink { draft = text(for: loaded, history: history, link: link) }
             errorMessage = nil
             isLoading = false
         } catch {
@@ -104,9 +115,19 @@ final class ClientMessageViewModel {
 
     // MARK: - Private
 
-    private func text(for client: Client, history: [Appointment]) -> String {
+    /// The client's own link on the health form: from the visit she sent it from, else the client's next visit from
+    /// the booking page. Nil when the server can make none.
+    private func formLink(appointmentID: UUID?, history: [Appointment]) async -> String? {
+        guard let links else { return nil }
+        if let appointmentID, let visit = history.first(where: { $0.id == appointmentID }),
+           let link = await links.formLink(for: visit) {
+            return link
+        }
+        return await links.formLink(forVisits: history)
+    }
+
+    private func text(for client: Client, history: [Appointment], link: String?) -> String {
         let comeBack = setup.quickReplies.first { $0.builtInKey == BuiltInQuickReply.comeBack.rawValue }
-        let link = setup.setup.slug.map { BookingLink(slug: $0).messageText }
         let values = ClientMessageComposer.values(
             for: request.kind, client: client, lastServiceName: ClientMessageComposer.lastServiceName(in: history),
             link: link, location: setup.setup.location

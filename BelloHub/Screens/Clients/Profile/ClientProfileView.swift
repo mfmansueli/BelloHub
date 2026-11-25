@@ -139,7 +139,8 @@ struct ClientProfileView: View {
                 timeline: viewModel.timeline, formatters: formatters, now: now,
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
                 onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
-                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) }
+                onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
+                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) }
             )
         case .photos:
             ClientPhotosSection(
@@ -174,6 +175,12 @@ struct ClientProfileView: View {
                 Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
             }
             .accessibilityIdentifier("clientRecord.menu.book")
+            Button {
+                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
+            } label: {
+                Label { Text("clientRecord.menu.sendHealthForm") } icon: { Image(icon: .document) }
+            }
+            .accessibilityIdentifier("clientRecord.menu.sendHealthForm")
             Button { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) } label: {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
             }

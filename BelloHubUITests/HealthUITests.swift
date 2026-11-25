@@ -63,6 +63,21 @@ final class HealthUITests: XCTestCase {
         XCTAssertTrue(patch.label.contains("Inner arm"), patch.label)
         XCTAssertTrue(patch.label.contains("Mild reaction"), patch.label)
         XCTAssertFalse(app.staticTexts["health.patch.empty"].exists)
+
+        // The saved test opens again (CLI-05): she changes the result she read later, and the same row says so.
+        app.scrollUntilHittable(patch)
+        patch.tap()
+        XCTAssertTrue(app.buttons["patch.saveButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["patch.result.mildReaction"].isSelected, "it opens with what she saved")
+        XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
+        app.selectChip("patch.result.noReaction")
+        app.tapButton("patch.saveButton")
+        XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitForExistence(timeout: 20))
+        let edited = app.element(withPrefix: "health.patchTest.")
+        XCTAssertTrue(edited.label.contains("No reaction"), edited.label)
+        XCTAssertEqual(app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH 'health.patchTest.'")
+        ).count, 1, "the same test, not a second one")
     }
 
     func testNoteAConsentThenEditItToNotSigned() {

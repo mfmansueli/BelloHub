@@ -159,38 +159,6 @@
    "كل من تضيفه أو يحجز عبر الإنترنت سيظهر هنا."
   ],
   [
-   "calendar.empty.title",
-   "Calendar tab empty state.",
-   "No appointments yet",
-   "Nenhum agendamento ainda",
-   "Ainda sem marcações",
-   "Aún no hay citas",
-   "Todavía no hay citas",
-   "Ancora nessun appuntamento",
-   "Aucun rendez-vous pour l'instant",
-   "Noch keine Termine",
-   "Henüz randevu yok",
-   "Belum ada janji temu",
-   "अभी कोई अपॉइंटमेंट नहीं",
-   "لا مواعيد بعد"
-  ],
-  [
-   "calendar.empty.message",
-   "Calendar tab empty state.",
-   "Appointments you create, or that clients book, will show up here.",
-   "Os agendamentos que você criar, ou que os clientes fizerem, vão aparecer aqui.",
-   "As marcações que criar, ou que os clientes fizerem, vão aparecer aqui.",
-   "Las citas que crees, o que reserven tus clientes, aparecerán aquí.",
-   "Las citas que crees, o que reserven tus clientes, aparecerán aquí.",
-   "Gli appuntamenti che crei, o che prenotano i clienti, compariranno qui.",
-   "Les rendez-vous que vous créez, ou que vos clients réservent, apparaîtront ici.",
-   "Termine, die du anlegst oder die deine Kundschaft bucht, erscheinen hier.",
-   "Oluşturduğunuz veya müşterilerinizin aldığı randevular burada görünecek.",
-   "Janji temu yang kamu buat, atau yang dipesan klien, akan muncul di sini.",
-   "आप जो अपॉइंटमेंट बनाते हैं, या क्लाइंट जो बुक करते हैं, वे यहाँ दिखेंगे।",
-   "المواعيد التي تنشئها أو يحجزها العملاء ستظهر هنا."
-  ],
-  [
    "alerts.empty.title",
    "Alerts tab empty state.",
    "No alerts",
