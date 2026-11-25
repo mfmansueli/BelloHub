@@ -1,0 +1,15 @@
+{
+ "_comment": "en is American (D65); en-GB is derived from it. These whole words are rewritten to British spelling in every derived en-GB text: the app catalog (scripts/derive-locales.py), the booking pages (web/scripts/derive-locales.py) and the e-mails (firebase/functions/src/messaging/britishSpelling.ts). Case of the first letter is kept. Anything not covered here goes in the en-GB override files.",
+ "words": {
+  "canceled": "cancelled",
+  "canceling": "cancelling",
+  "labeled": "labelled",
+  "labeling": "labelling",
+  "traveled": "travelled",
+  "traveling": "travelling",
+  "traveler": "traveller",
+  "travelers": "travellers",
+  "modeled": "modelled",
+  "modeling": "modelling"
+ }
+}

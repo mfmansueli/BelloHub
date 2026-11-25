@@ -506,7 +506,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका खाता, आपकी क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।"
+            "value" : "आपका खाता, आपके क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।"
           }
         },
         "id" : {
@@ -548,7 +548,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تريدين حذف كل شيء؟"
+            "value" : "حذف كل شيء؟"
           }
         },
         "de" : {
@@ -818,7 +818,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، افتحي الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
+            "value" : "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، يمكن فتح الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
           }
         },
         "de" : {
@@ -956,7 +956,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।"
+            "value" : "आपके क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।"
           }
         },
         "id" : {
@@ -1046,7 +1046,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका वर्कस्पेस, आपकी क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।"
+            "value" : "आपका वर्कस्पेस, आपके क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।"
           }
         },
         "id" : {
@@ -1178,7 +1178,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حذف حسابك. تحققي من الاتصال وحاولي مرة أخرى."
+            "value" : "تعذّر حذف حسابك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -1988,7 +1988,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخلي اسمك."
+            "value" : "يُرجى إدخال الاسم."
           }
         },
         "de" : {
@@ -2168,7 +2168,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+            "value" : "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -9740,7 +9740,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ cancelled"
+            "value" : "%@ canceled"
           }
         },
         "en-GB" : {
@@ -21716,7 +21716,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled"
+            "value" : "Canceled"
           }
         },
         "en-GB" : {
@@ -29186,7 +29186,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled by you, so it never counts against a client."
+            "value" : "Canceled by you, so it never counts against a client."
           }
         },
         "en-GB" : {
@@ -30002,7 +30002,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some appointments could not be cancelled"
+            "value" : "Some appointments could not be canceled"
           }
         },
         "en-GB" : {
@@ -46766,7 +46766,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled"
+            "value" : "Canceled"
           }
         },
         "en-GB" : {
@@ -47762,7 +47762,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This appointment can no longer be cancelled."
+            "value" : "This appointment can no longer be canceled."
           }
         },
         "en-GB" : {
@@ -47942,7 +47942,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Appointment cancelled."
+            "value" : "Appointment canceled."
           }
         },
         "en-GB" : {
@@ -48122,7 +48122,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The appointment was not cancelled. Try again."
+            "value" : "The appointment was not canceled. Try again."
           }
         },
         "en-GB" : {
@@ -48392,7 +48392,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ is cancelling in time (free up to %2$@ before). Nothing is noted."
+            "value" : "%1$@ is canceling in time (free up to %2$@ before). Nothing is noted."
           }
         },
         "en-GB" : {
@@ -48662,7 +48662,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled by you, so it does not count against %@."
+            "value" : "Canceled by you, so it does not count against %@."
           }
         },
         "en-GB" : {
@@ -48842,7 +48842,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Who is cancelling?"
+            "value" : "Who is canceling?"
           }
         },
         "en-GB" : {
@@ -48932,7 +48932,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is cancelling"
+            "value" : "%@ is canceling"
           }
         },
         "en-GB" : {
@@ -49112,7 +49112,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "I am cancelling"
+            "value" : "I am canceling"
           }
         },
         "en-GB" : {
@@ -73256,7 +73256,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cancelled booking"
+            "value" : "Canceled booking"
           }
         },
         "en-GB" : {
@@ -80600,7 +80600,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, उपचार की फ़ोटो की तरह।"
+            "value" : "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, ट्रीटमेंट की फ़ोटो की तरह।"
           }
         },
         "id" : {
@@ -88112,7 +88112,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احفظي في «الملفات» أو شاركي. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
+            "value" : "يمكن الحفظ في «الملفات» أو المشاركة. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
           }
         },
         "de" : {
@@ -88202,7 +88202,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تجهيز التصدير. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+            "value" : "تعذّر تجهيز التصدير. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -88340,7 +88340,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।"
+            "value" : "आपके क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।"
           }
         },
         "id" : {
@@ -104912,7 +104912,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार सहमति"
+            "value" : "ट्रीटमेंट की सहमति"
           }
         },
         "id" : {
@@ -109196,7 +109196,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تحتاجين إلى شخص؟"
+            "value" : "التحدث مع شخص؟"
           }
         },
         "de" : {
@@ -110276,85 +110276,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
+            "value" : "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert."
+            "value" : "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. It only helps if iCloud Keychain is off or you switch Apple Accounts. You find it in Privacy and security, under Advanced."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. It only helps if iCloud Keychain is off or you switch Apple Accounts. You find it in Privacy and security, under Advanced."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad, en Avanzado."
+            "value" : "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé."
+            "value" : "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez de compte Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।"
+            "value" : "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple खाता बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan, bagian Lanjutan."
+            "value" : "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple. Ada di Privasi dan keamanan, bagian Lanjutan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza, sotto Avanzate."
+            "value" : "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi Account Apple. La trovi in Privacy e sicurezza, sotto Avanzate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança, em Avançado."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple. Fica em Privacidade e segurança, em Avançado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança, em Avançado."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple. Está em Privacidade e segurança, em Avançado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir."
+            "value" : "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir."
           }
         }
       }
@@ -127580,7 +127580,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضيفي رابط الحجز"
+            "value" : "إضافة رابط الحجز"
           }
         },
         "de" : {
@@ -129110,7 +129110,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+            "value" : "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -130238,7 +130238,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट को संदेश"
+            "value" : "आपके क्लाइंट को संदेश"
           }
         },
         "id" : {
@@ -132800,85 +132800,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. يمكن المحاولة مجددًا بعد بضع دقائق."
+            "value" : "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس حساب Apple، يصل المفتاح عادةً وحده. يمكن المحاولة مجددًا بعد بضع دقائق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit aktivem iCloud-Schlüsselbund und derselben Apple-ID kommt der Schlüssel meist von selbst. Versuche es in ein paar Minuten noch einmal."
+            "value" : "Mit aktivem iCloud-Schlüsselbund und demselben Apple Account kommt der Schlüssel meist von selbst. Versuche es in ein paar Minuten noch einmal."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With iCloud Keychain on and the same Apple ID, the key usually arrives on its own. Try again in a few minutes."
+            "value" : "With iCloud Keychain on and the same Apple Account, the key usually arrives on its own. Try again in a few minutes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With iCloud Keychain on and the same Apple ID, the key usually arrives on its own. Try again in a few minutes."
+            "value" : "With iCloud Keychain on and the same Apple Account, the key usually arrives on its own. Try again in a few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el Llavero de iCloud activado y el mismo ID de Apple, la clave suele llegar sola. Vuelve a intentarlo en unos minutos."
+            "value" : "Con el Llavero de iCloud activado y la misma Cuenta de Apple, la clave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el Llavero de iCloud activado y el mismo Apple ID, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
+            "value" : "Con el Llavero de iCloud activado y la misma Cuenta de Apple, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el Llavero de iCloud activado y el mismo Apple ID, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
+            "value" : "Con el Llavero de iCloud activado y la misma Cuenta de Apple, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avec le trousseau iCloud activé et le même identifiant Apple, la clé arrive en général toute seule. Réessayez dans quelques minutes."
+            "value" : "Avec le trousseau iCloud activé et le même compte Apple, la clé arrive en général toute seule. Réessayez dans quelques minutes."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud कीचेन चालू हो और Apple ID वही हो, तो कुंजी आम तौर पर अपने आप आ जाती है। कुछ मिनट बाद फिर कोशिश करें।"
+            "value" : "iCloud कीचेन चालू हो और Apple खाता वही हो, तो कुंजी आम तौर पर अपने आप आ जाती है। कुछ मिनट बाद फिर कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dengan Rantai Kunci iCloud aktif dan Apple ID yang sama, kunci biasanya datang sendiri. Coba lagi dalam beberapa menit."
+            "value" : "Dengan Rantai Kunci iCloud aktif dan Akun Apple yang sama, kunci biasanya datang sendiri. Coba lagi dalam beberapa menit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con il Portachiavi iCloud attivo e lo stesso ID Apple, la chiave di solito arriva da sola. Riprova tra qualche minuto."
+            "value" : "Con il Portachiavi iCloud attivo e lo stesso Account Apple, la chiave di solito arriva da sola. Riprova tra qualche minuto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com as Chaves do iCloud ativadas e o mesmo ID Apple, a chave costuma chegar sozinha. Tente de novo em alguns minutos."
+            "value" : "Com as Chaves do iCloud ativadas e a mesma Conta Apple, a chave costuma chegar sozinha. Tente de novo em alguns minutos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com o Porta-chaves em iCloud ativado e o mesmo ID Apple, a chave costuma chegar sozinha. Tente novamente dentro de alguns minutos."
+            "value" : "Com o Porta-chaves em iCloud ativado e a mesma Conta Apple, a chave costuma chegar sozinha. Tente novamente dentro de alguns minutos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Anahtar Zinciri açıksa ve Apple Kimliği aynıysa anahtar genellikle kendiliğinden gelir. Birkaç dakika sonra yeniden deneyin."
+            "value" : "iCloud Anahtar Zinciri açıksa ve Apple Hesabı aynıysa anahtar genellikle kendiliğinden gelir. Birkaç dakika sonra yeniden deneyin."
           }
         }
       }
@@ -142310,7 +142310,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नया उपचार"
+            "value" : "नया ट्रीटमेंट"
           }
         },
         "id" : {
@@ -152336,7 +152336,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब कोई क्लाइंट बताए कि वह कैसा महसूस कर रही है"
+            "value" : "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं"
           }
         },
         "id" : {
@@ -152558,7 +152558,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. حاولي مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -154766,7 +154766,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट के लिए"
+            "value" : "आपके क्लाइंट के लिए"
           }
         },
         "id" : {
@@ -154808,7 +154808,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لكِ"
+            "value" : "لك"
           }
         },
         "de" : {
@@ -155036,7 +155036,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चुनें कि आप तक क्या पहुँचे और आपकी क्लाइंट तक क्या।"
+            "value" : "चुनें कि आप तक क्या पहुँचे और आपके क्लाइंट तक क्या।"
           }
         },
         "id" : {
@@ -156878,85 +156878,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدام Apple ID آخر؟"
+            "value" : "استخدام حساب Apple آخر؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Andere Apple-ID verwenden?"
+            "value" : "Anderen Apple Account verwenden?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Use another Apple ID?"
+            "value" : "Use another Apple Account?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use another Apple ID?"
+            "value" : "Use another Apple Account?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Usar otro ID de Apple?"
+            "value" : "¿Usar otra Cuenta de Apple?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Usar otro Apple ID?"
+            "value" : "¿Usar otra Cuenta de Apple?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Usar otro Apple ID?"
+            "value" : "¿Usar otra Cuenta de Apple?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Utiliser un autre identifiant Apple ?"
+            "value" : "Utiliser un autre compte Apple ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरी Apple ID इस्तेमाल करें?"
+            "value" : "दूसरा Apple खाता इस्तेमाल करें?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gunakan ID Apple lain?"
+            "value" : "Gunakan Akun Apple lain?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usare un altro ID Apple?"
+            "value" : "Usare un altro Account Apple?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usar outro Apple ID?"
+            "value" : "Usar outra Conta Apple?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usar outro ID Apple?"
+            "value" : "Usar outra Conta Apple?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir Apple Kimliği kullanılsın mı?"
+            "value" : "Başka bir Apple Hesabı kullanılsın mı?"
           }
         }
       }
@@ -167138,85 +167138,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بمعرّف Apple الخاص بك."
+            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بحساب Apple الخاص بك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deiner Apple-ID lassen sie sich nicht exportieren."
+            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deinem Apple Account lassen sie sich nicht exportieren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them."
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple Account, you cannot export them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them."
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple Account, you cannot export them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu ID de Apple."
+            "value" : "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Cuenta de Apple."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre identifiant Apple."
+            "value" : "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre compte Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple ID से एक्सपोर्ट नहीं किया जा सकता।"
+            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple खाते से एक्सपोर्ट नहीं किया जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Apple ID kamu."
+            "value" : "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Akun Apple kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo ID Apple."
+            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo Account Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los."
+            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com esta Conta Apple, não é possível exportá-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com o seu ID Apple."
+            "value" : "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com a sua Conta Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Kimliğinizle dışa aktarılamazlar."
+            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Hesabınızla dışa aktarılamazlar."
           }
         }
       }
@@ -167408,85 +167408,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم تسجيل الدخول بمعرّف Apple الذي أنشأها وتصدير كل شيء من «الخصوصية والأمان» قبل مسحها."
+            "value" : "يلزم تسجيل الدخول بحساب Apple الذي أنشأها وتصدير كل شيء من «الخصوصية والأمان» قبل مسحها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melde dich mit der Apple-ID an, die ihn erstellt hat, und exportiere alles unter Datenschutz und Sicherheit, bevor du ihn löschst."
+            "value" : "Melde dich mit dem Apple Account an, der ihn erstellt hat, und exportiere alles unter Datenschutz und Sicherheit, bevor du ihn löschst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+            "value" : "Sign in with the Apple Account that created it and export everything in Privacy and security before you erase it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+            "value" : "Sign in with the Apple Account that created it and export everything in Privacy and security before you erase it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inicia sesión con el ID de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+            "value" : "Inicia sesión con la Cuenta de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+            "value" : "Inicia sesión con la Cuenta de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+            "value" : "Inicia sesión con la Cuenta de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Connectez-vous avec l'identifiant Apple qui l'a créé et exportez tout dans Confidentialité et sécurité avant de l'effacer."
+            "value" : "Connectez-vous avec le compte Apple qui l'a créé et exportez tout dans Confidentialité et sécurité avant de l'effacer."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मिटाने से पहले उसे बनाने वाले Apple ID से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।"
+            "value" : "मिटाने से पहले उसे बनाने वाले Apple खाते से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masuk dengan Apple ID yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya."
+            "value" : "Masuk dengan Akun Apple yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accedi con l'ID Apple che l'ha creato ed esporta tutto da Privacy e sicurezza prima di cancellarlo."
+            "value" : "Accedi con l'Account Apple che l'ha creato ed esporta tutto da Privacy e sicurezza prima di cancellarlo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entre com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de apagar."
+            "value" : "Entre com a Conta Apple que o criou e exporte tudo em Privacidade e segurança antes de apagar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inicie sessão com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de o apagar."
+            "value" : "Inicie sessão com a Conta Apple que o criou e exporte tudo em Privacidade e segurança antes de o apagar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silmeden önce onu oluşturan Apple Kimliği ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın."
+            "value" : "Silmeden önce onu oluşturan Apple Hesabı ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın."
           }
         }
       }
@@ -167588,85 +167588,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "العملاء والسجلات على هذا iPhone تخص معرّف Apple آخر. لحمايتها، تبقى مغلقة ما دام تسجيل الدخول بهذا المعرّف."
+            "value" : "العملاء والسجلات على هذا iPhone تخص حساب Apple آخر. لحمايتها، تبقى مغلقة ما دام تسجيل الدخول بهذا الحساب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kundschaft und die Daten auf diesem iPhone gehören zu einer anderen Apple-ID. Zu ihrem Schutz bleiben sie geschlossen, solange du mit dieser angemeldet bist."
+            "value" : "Die Kundschaft und die Daten auf diesem iPhone gehören zu einem anderen Apple Account. Zu ihrem Schutz bleiben sie geschlossen, solange du mit diesem angemeldet bist."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+            "value" : "The clients and records on this iPhone belong to another Apple Account. To protect them, they stay closed while you are signed in with this one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+            "value" : "The clients and records on this iPhone belong to another Apple Account. To protect them, they stay closed while you are signed in with this one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los clientes y fichas de este iPhone pertenecen a otro ID de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+            "value" : "Los clientes y fichas de este iPhone pertenecen a otra Cuenta de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con esta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+            "value" : "Los clientes y registros de este iPhone pertenecen a otra Cuenta de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con esta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+            "value" : "Los clientes y registros de este iPhone pertenecen a otra Cuenta de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con esta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les clients et les données de cet iPhone appartiennent à un autre identifiant Apple. Pour les protéger, ils restent fermés avec cet identifiant-ci."
+            "value" : "Les clients et les données de cet iPhone appartiennent à un autre compte Apple. Pour les protéger, ils restent fermés avec ce compte-ci."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone के क्लाइंट और रिकॉर्ड किसी दूसरे Apple ID के हैं। उनकी सुरक्षा के लिए, जब तक आप इस ID से साइन इन हैं, वे बंद रहते हैं।"
+            "value" : "इस iPhone के क्लाइंट और रिकॉर्ड किसी दूसरे Apple खाते के हैं। उनकी सुरक्षा के लिए, जब तक आप इस खाते से साइन इन हैं, वे बंद रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien dan catatan di iPhone ini milik Apple ID lain. Untuk melindunginya, semuanya tetap tertutup selama kamu masuk dengan Apple ID ini."
+            "value" : "Klien dan catatan di iPhone ini milik Akun Apple lain. Untuk melindunginya, semuanya tetap tertutup selama kamu masuk dengan Akun Apple ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I clienti e i dati su questo iPhone appartengono a un altro ID Apple. Per proteggerli, restano chiusi finché hai effettuato l'accesso con questo."
+            "value" : "I clienti e i dati su questo iPhone appartengono a un altro Account Apple. Per proteggerli, restano chiusi finché hai effettuato l'accesso con questo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes e as fichas deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este."
+            "value" : "Os clientes e as fichas deste iPhone pertencem a outra Conta Apple. Para protegê-los, eles ficam fechados enquanto você usar esta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes e registos deste iPhone pertencem a outro ID Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com este."
+            "value" : "Os clientes e registos deste iPhone pertencem a outra Conta Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com esta."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone'daki müşteriler ve kayıtlar başka bir Apple Kimliği'ne ait. Onları korumak için bu kimlikle oturum açıkken kapalı kalırlar."
+            "value" : "Bu iPhone'daki müşteriler ve kayıtlar başka bir Apple Hesabına ait. Onları korumak için bu hesapla oturum açıkken kapalı kalırlar."
           }
         }
       }
@@ -167678,85 +167678,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تسجيل الدخول بمعرّف Apple آخر"
+            "value" : "تسجيل الدخول بحساب Apple آخر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit einer anderen Apple-ID anmelden"
+            "value" : "Mit einem anderen Apple Account anmelden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sign in with another Apple ID"
+            "value" : "Sign in with another Apple Account"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sign in with another Apple ID"
+            "value" : "Sign in with another Apple Account"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iniciar sesión con otro ID de Apple"
+            "value" : "Iniciar sesión con otra Cuenta de Apple"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iniciar sesión con otro Apple ID"
+            "value" : "Iniciar sesión con otra Cuenta de Apple"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iniciar sesión con otro Apple ID"
+            "value" : "Iniciar sesión con otra Cuenta de Apple"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se connecter avec un autre identifiant Apple"
+            "value" : "Se connecter avec un autre compte Apple"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दूसरे Apple ID से साइन इन करें"
+            "value" : "दूसरे Apple खाते से साइन इन करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masuk dengan Apple ID lain"
+            "value" : "Masuk dengan Akun Apple lain"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accedi con un altro ID Apple"
+            "value" : "Accedi con un altro Account Apple"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entrar com outro ID Apple"
+            "value" : "Entrar com outra Conta Apple"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Iniciar sessão com outro ID Apple"
+            "value" : "Iniciar sessão com outra Conta Apple"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir Apple Kimliği ile oturum aç"
+            "value" : "Başka bir Apple Hesabı ile oturum aç"
           }
         }
       }
@@ -171008,7 +171008,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري خطة"
+            "value" : "اختيار خطة"
           }
         },
         "de" : {
@@ -171098,7 +171098,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر على App Store عرض الخطط الآن. تحققي من الاتصال وحاولي مرة أخرى."
+            "value" : "تعذّر على App Store عرض الخطط الآن. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -172178,7 +172178,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر على App Store إتمام ذلك. حاولي مرة أخرى بعد قليل."
+            "value" : "تعذّر على App Store إتمام ذلك. يُرجى المحاولة مرة أخرى بعد قليل."
           }
         },
         "de" : {
@@ -172274,7 +172274,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kein Kauf zum Wiederherstellen mit diesem Apple-Account."
+            "value" : "Kein Kauf zum Wiederherstellen mit diesem Apple Account."
           }
         },
         "en" : {
@@ -172448,7 +172448,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنتِ الآن على Bello Hub Pro. شكرًا لك."
+            "value" : "حسابك الآن على Bello Hub Pro. شكرًا لك."
           }
         },
         "de" : {
@@ -173168,7 +173168,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري طريقة الدفع"
+            "value" : "اختيار طريقة الدفع"
           }
         },
         "de" : {
@@ -180758,85 +180758,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple"
+            "value" : "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst"
+            "value" : "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only needed if iCloud Keychain is off or you change Apple ID"
+            "value" : "Only needed if iCloud Keychain is off or you switch Apple Accounts"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only needed if iCloud Keychain is off or you change Apple ID"
+            "value" : "Only needed if iCloud Keychain is off or you switch Apple Accounts"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de ID de Apple"
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Apple ID"
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Apple ID"
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Utile seulement si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple"
+            "value" : "Utile seulement si le trousseau iCloud est désactivé ou si vous changez de compte Apple"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple ID बदलें"
+            "value" : "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple खाता बदलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID"
+            "value" : "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serve solo se il Portachiavi iCloud è disattivato o se cambi ID Apple"
+            "value" : "Serve solo se il Portachiavi iCloud è disattivato o se cambi Account Apple"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple"
+            "value" : "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple"
+            "value" : "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz gerekir"
+            "value" : "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz gerekir"
           }
         }
       }
@@ -181886,7 +181886,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई एनालिटिक्स या विज्ञापन आपकी क्लाइंट का डेटा नहीं पढ़ता"
+            "value" : "कोई एनालिटिक्स या विज्ञापन आपके क्लाइंट का डेटा नहीं पढ़ता"
           }
         },
         "id" : {
@@ -203798,85 +203798,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
+            "value" : "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst."
+            "value" : "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
+            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you switch Apple Accounts."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
+            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you switch Apple Accounts."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple."
+            "value" : "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
+            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
+            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple."
+            "value" : "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez de compte Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।"
+            "value" : "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple खाता बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID."
+            "value" : "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple."
+            "value" : "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi Account Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple."
+            "value" : "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de Conta Apple."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple."
+            "value" : "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de Conta Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar."
+            "value" : "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar."
           }
         }
       }
@@ -219470,85 +219470,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. يكفي تسجيل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. يكفي تسجيل الدخول بحساب Apple نفسه: تبقى سجلاتك على هذا iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit derselben Apple-ID an: Deine Daten bleiben auf diesem iPhone."
+            "value" : "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit demselben Apple Account an: Deine Daten bleiben auf diesem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple Account: your records stay on this iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple Account: your records stay on this iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo ID de Apple: tus fichas se quedan en este iPhone."
+            "value" : "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con la misma Cuenta de Apple: tus fichas se quedan en este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con la misma Cuenta de Apple: tus registros se quedan en este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con la misma Cuenta de Apple: tus registros se quedan en este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même identifiant Apple : vos données restent sur cet iPhone."
+            "value" : "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même compte Apple : vos données restent sur cet iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।"
+            "value" : "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple खाते से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini."
+            "value" : "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Akun Apple yang sama: catatanmu tetap di iPhone ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso ID Apple: i tuoi dati restano su questo iPhone."
+            "value" : "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso Account Apple: i tuoi dati restano su questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: suas fichas continuam neste iPhone."
+            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com a mesma Conta Apple: suas fichas continuam neste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com o mesmo ID Apple: os seus registos continuam neste iPhone."
+            "value" : "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com a mesma Conta Apple: os seus registos continuam neste iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır."
+            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Hesabı ile oturum açın: kayıtlarınız bu iPhone'da kalır."
           }
         }
       }
@@ -221318,7 +221318,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार योजना"
+            "value" : "ट्रीटमेंट प्लान"
           }
         },
         "id" : {
@@ -229196,7 +229196,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her profesyonelin kendi takvimi ve randevu saatleri vardır."
+            "value" : "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her uzmanın kendi takvimi ve randevu saatleri vardır."
           }
         }
       }
@@ -229286,7 +229286,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu sürümde Bello Hub tek bir profesyonel içindir, bu yüzden burada henüz bir şey değiştirilemez."
+            "value" : "Bu sürümde Bello Hub tek bir uzman içindir, bu yüzden burada henüz bir şey değiştirilemez."
           }
         }
       }
@@ -230276,7 +230276,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Profesyoneller ekleyin ve neleri görebileceklerine karar verin."
+            "value" : "Uzman ekleyin ve neleri görebileceklerine karar verin."
           }
         }
       }
@@ -248450,7 +248450,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार"
+            "value" : "ट्रीटमेंट"
           }
         },
         "id" : {
@@ -254930,7 +254930,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार का विवरण"
+            "value" : "ट्रीटमेंट का विवरण"
           }
         },
         "id" : {
