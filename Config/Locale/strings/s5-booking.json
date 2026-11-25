@@ -382,55 +382,55 @@
    "policy.rule.noShowPause",
    "Client-facing rule line: after this many missed appointments online booking pauses for the client. %lld is 1 to 5. Keep {professional}.",
    {
-    "one": "After %lld missed appointment without a message, online booking pauses and {professional} contacts you.",
-    "other": "After %lld missed appointments without a message, online booking pauses and {professional} contacts you."
+    "one": "After %lld missed appointment without a message, online booking pauses and you can book by writing to {professional}.",
+    "other": "After %lld missed appointments without a message, online booking pauses and you can book by writing to {professional}."
    },
    {
-    "one": "Após %lld falta sem aviso, o agendamento online é pausado e {professional} entra em contato com você.",
-    "other": "Após %lld faltas sem aviso, o agendamento online é pausado e {professional} entra em contato com você."
+    "one": "Após %lld falta sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}.",
+    "other": "Após %lld faltas sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}."
    },
    {
-    "one": "Após %lld falta sem aviso, a marcação online é suspensa e {professional} entra em contacto consigo.",
-    "other": "Após %lld faltas sem aviso, a marcação online é suspensa e {professional} entra em contacto consigo."
+    "one": "Após %lld falta sem aviso, a marcação online é suspensa e pode marcar falando diretamente com {professional}.",
+    "other": "Após %lld faltas sem aviso, a marcação online é suspensa e pode marcar falando diretamente com {professional}."
    },
    {
-    "one": "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo.",
-    "other": "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+    "one": "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}.",
+    "other": "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
    },
    {
-    "one": "Tras %lld cita no atendida sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo.",
-    "other": "Tras %lld citas no atendidas sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+    "one": "Tras %lld cita no atendida sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}.",
+    "other": "Tras %lld citas no atendidas sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
    },
    {
-    "one": "Dopo %lld mancata presentazione senza avviso, la prenotazione online viene sospesa e {professional} ti contatta.",
-    "other": "Dopo %lld mancate presentazioni senza avviso, la prenotazione online viene sospesa e {professional} ti contatta."
+    "one": "Dopo %lld mancata presentazione senza avviso, la prenotazione online viene sospesa e puoi prenotare scrivendo direttamente a {professional}.",
+    "other": "Dopo %lld mancate presentazioni senza avviso, la prenotazione online viene sospesa e puoi prenotare scrivendo direttamente a {professional}."
    },
    {
-    "one": "Après %lld rendez-vous manqué sans message, la réservation en ligne est suspendue et {professional} vous contacte.",
-    "other": "Après %lld rendez-vous manqués sans message, la réservation en ligne est suspendue et {professional} vous contacte."
+    "one": "Après %lld rendez-vous manqué sans message, la réservation en ligne est suspendue et vous pouvez réserver en écrivant directement à {professional}.",
+    "other": "Après %lld rendez-vous manqués sans message, la réservation en ligne est suspendue et vous pouvez réserver en écrivant directement à {professional}."
    },
    {
-    "one": "Nach %lld nicht wahrgenommenem Termin ohne Nachricht wird die Online-Buchung pausiert, und {professional} meldet sich bei Ihnen.",
-    "other": "Nach %lld nicht wahrgenommenen Terminen ohne Nachricht wird die Online-Buchung pausiert, und {professional} meldet sich bei Ihnen."
+    "one": "Nach %lld nicht wahrgenommenem Termin ohne Nachricht wird die Online-Buchung pausiert, und Sie können direkt bei {professional} buchen.",
+    "other": "Nach %lld nicht wahrgenommenen Terminen ohne Nachricht wird die Online-Buchung pausiert, und Sie können direkt bei {professional} buchen."
    },
    {
-    "one": "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır ve {professional} sizinle iletişime geçer.",
-    "other": "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır ve {professional} sizinle iletişime geçer."
+    "one": "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır; randevu için doğrudan {professional} ile iletişime geçebilirsiniz.",
+    "other": "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır; randevu için doğrudan {professional} ile iletişime geçebilirsiniz."
    },
    {
-    "other": "Setelah %lld janji temu terlewat tanpa kabar, pemesanan online dijeda dan {professional} akan menghubungi Anda."
+    "other": "Setelah %lld janji temu terlewat tanpa kabar, pemesanan online dijeda dan Anda bisa memesan dengan menghubungi {professional} langsung."
    },
    {
-    "one": "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और {professional} आपसे संपर्क करते हैं।",
-    "other": "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और {professional} आपसे संपर्क करते हैं।"
+    "one": "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और आप सीधे {professional} को लिखकर बुक कर सकते हैं।",
+    "other": "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और आप सीधे {professional} को लिखकर बुक कर सकते हैं।"
    },
    {
-    "zero": "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}.",
-    "one": "بعد موعد واحد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}.",
-    "two": "بعد موعدين فائتين دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}.",
-    "few": "بعد %lld مواعيد فائتة دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}.",
-    "many": "بعد %lld موعدًا فائتًا دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}.",
-    "other": "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+    "zero": "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}.",
+    "one": "بعد موعد واحد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}.",
+    "two": "بعد موعدين فائتين دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}.",
+    "few": "بعد %lld مواعيد فائتة دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}.",
+    "many": "بعد %lld موعدًا فائتًا دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}.",
+    "other": "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
    }
   ],
   [
@@ -3767,18 +3767,18 @@
   [
    "noShowPolicy.action.tell.subtitle",
    "Subtitle of the Just tell me choice.",
-   "You get an alert. Online booking stays open.",
-   "Você recebe um alerta. O agendamento online continua aberto.",
-   "Recebe um alerta. As marcações online continuam abertas.",
-   "Recibes una alerta. La reserva en línea sigue abierta.",
-   "Recibes una alerta. La reserva en línea sigue abierta.",
-   "Ricevi un avviso. La prenotazione online resta aperta.",
-   "Vous recevez une alerte. La réservation en ligne reste ouverte.",
-   "Du erhältst einen Hinweis. Die Online-Buchung bleibt offen.",
-   "Bir bildirim alırsınız. Çevrimiçi randevu açık kalır.",
-   "Kamu mendapat peringatan. Pemesanan online tetap terbuka.",
-   "आपको अलर्ट मिलता है। ऑनलाइन बुकिंग खुली रहती है।",
-   "يصلك تنبيه. يبقى الحجز عبر الإنترنت متاحًا."
+   "You see it on the client's appointments when they reach it. Online booking stays open.",
+   "Você vê nos agendamentos do cliente quando ele chega ao limite. O agendamento online continua aberto.",
+   "Vê nas marcações do cliente quando chega ao limite. As marcações online continuam abertas.",
+   "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta.",
+   "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta.",
+   "Lo vedi negli appuntamenti della persona quando raggiunge il limite. La prenotazione online resta aperta.",
+   "Vous le voyez dans les rendez-vous de la personne quand elle atteint la limite. La réservation en ligne reste ouverte.",
+   "Du siehst es an den Terminen der Person, sobald sie die Grenze erreicht. Die Online-Buchung bleibt offen.",
+   "Müşteri sınıra ulaştığında bunu randevularında görürsünüz. Çevrimiçi randevu açık kalır.",
+   "Kamu melihatnya di janji temu klien saat mereka mencapai batas. Pemesanan online tetap terbuka.",
+   "क्लाइंट के सीमा तक पहुँचने पर आपको उनके अपॉइंटमेंट में दिखता है। ऑनलाइन बुकिंग खुली रहती है।",
+   "يظهر ذلك في مواعيد العميل عند بلوغ الحد. يبقى الحجز عبر الإنترنت متاحًا."
   ],
   [
    "noShowPolicy.action.approve.title",

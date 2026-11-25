@@ -149384,85 +149384,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يصلك تنبيه. يبقى الحجز عبر الإنترنت متاحًا."
+            "value" : "يظهر ذلك في مواعيد العميل عند بلوغ الحد. يبقى الحجز عبر الإنترنت متاحًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du erhältst einen Hinweis. Die Online-Buchung bleibt offen."
+            "value" : "Du siehst es an den Terminen der Person, sobald sie die Grenze erreicht. Die Online-Buchung bleibt offen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You get an alert. Online booking stays open."
+            "value" : "You see it on the client's appointments when they reach it. Online booking stays open."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You get an alert. Online booking stays open."
+            "value" : "You see it on the client's appointments when they reach it. Online booking stays open."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibes una alerta. La reserva en línea sigue abierta."
+            "value" : "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibes una alerta. La reserva en línea sigue abierta."
+            "value" : "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibes una alerta. La reserva en línea sigue abierta."
+            "value" : "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous recevez une alerte. La réservation en ligne reste ouverte."
+            "value" : "Vous le voyez dans les rendez-vous de la personne quand elle atteint la limite. La réservation en ligne reste ouverte."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपको अलर्ट मिलता है। ऑनलाइन बुकिंग खुली रहती है।"
+            "value" : "क्लाइंट के सीमा तक पहुँचने पर आपको उनके अपॉइंटमेंट में दिखता है। ऑनलाइन बुकिंग खुली रहती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu mendapat peringatan. Pemesanan online tetap terbuka."
+            "value" : "Kamu melihatnya di janji temu klien saat mereka mencapai batas. Pemesanan online tetap terbuka."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ricevi un avviso. La prenotazione online resta aperta."
+            "value" : "Lo vedi negli appuntamenti della persona quando raggiunge il limite. La prenotazione online resta aperta."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você recebe um alerta. O agendamento online continua aberto."
+            "value" : "Você vê nos agendamentos do cliente quando ele chega ao limite. O agendamento online continua aberto."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recebe um alerta. As marcações online continuam abertas."
+            "value" : "Vê nas marcações do cliente quando chega ao limite. As marcações online continuam abertas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir bildirim alırsınız. Çevrimiçi randevu açık kalır."
+            "value" : "Müşteri sınıra ulaştığında bunu randevularında görürsünüz. Çevrimiçi randevu açık kalır."
           }
         }
       }
@@ -177695,37 +177695,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد %lld مواعيد فائتة دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد %lld مواعيد فائتة دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد %lld موعدًا فائتًا دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد %lld موعدًا فائتًا دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد موعد واحد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد موعد واحد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد موعدين فائتين دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد موعدين فائتين دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت ويتواصل معك {professional}."
+                  "value" : "بعد %lld موعد فائت دون رسالة، يتوقف الحجز عبر الإنترنت، ويمكن الحجز بالتواصل مباشرةً مع {professional}."
                 }
               }
             }
@@ -177737,13 +177737,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Nach %lld nicht wahrgenommenem Termin ohne Nachricht wird die Online-Buchung pausiert, und {professional} meldet sich bei Ihnen."
+                  "value" : "Nach %lld nicht wahrgenommenem Termin ohne Nachricht wird die Online-Buchung pausiert, und Sie können direkt bei {professional} buchen."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Nach %lld nicht wahrgenommenen Terminen ohne Nachricht wird die Online-Buchung pausiert, und {professional} meldet sich bei Ihnen."
+                  "value" : "Nach %lld nicht wahrgenommenen Terminen ohne Nachricht wird die Online-Buchung pausiert, und Sie können direkt bei {professional} buchen."
                 }
               }
             }
@@ -177755,13 +177755,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "After %lld missed appointment without a message, online booking pauses and {professional} contacts you."
+                  "value" : "After %lld missed appointment without a message, online booking pauses and you can book by writing to {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "After %lld missed appointments without a message, online booking pauses and {professional} contacts you."
+                  "value" : "After %lld missed appointments without a message, online booking pauses and you can book by writing to {professional}."
                 }
               }
             }
@@ -177773,13 +177773,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "After %lld missed appointment without a message, online booking pauses and {professional} contacts you."
+                  "value" : "After %lld missed appointment without a message, online booking pauses and you can book by writing to {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "After %lld missed appointments without a message, online booking pauses and {professional} contacts you."
+                  "value" : "After %lld missed appointments without a message, online booking pauses and you can book by writing to {professional}."
                 }
               }
             }
@@ -177791,13 +177791,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Tras %lld cita no atendida sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Tras %lld cita no atendida sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Tras %lld citas no atendidas sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Tras %lld citas no atendidas sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               }
             }
@@ -177809,13 +177809,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               }
             }
@@ -177827,13 +177827,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Después de %lld inasistencia sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y {professional} se pondrá en contacto contigo."
+                  "value" : "Después de %lld inasistencias sin aviso, la reserva en línea se pausa y puedes reservar escribiendo directamente a {professional}."
                 }
               }
             }
@@ -177845,13 +177845,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Après %lld rendez-vous manqué sans message, la réservation en ligne est suspendue et {professional} vous contacte."
+                  "value" : "Après %lld rendez-vous manqué sans message, la réservation en ligne est suspendue et vous pouvez réserver en écrivant directement à {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Après %lld rendez-vous manqués sans message, la réservation en ligne est suspendue et {professional} vous contacte."
+                  "value" : "Après %lld rendez-vous manqués sans message, la réservation en ligne est suspendue et vous pouvez réserver en écrivant directement à {professional}."
                 }
               }
             }
@@ -177863,13 +177863,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और {professional} आपसे संपर्क करते हैं।"
+                  "value" : "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और आप सीधे {professional} को लिखकर बुक कर सकते हैं।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और {professional} आपसे संपर्क करते हैं।"
+                  "value" : "बिना सूचना %lld अपॉइंटमेंट छूटने के बाद ऑनलाइन बुकिंग रुक जाती है और आप सीधे {professional} को लिखकर बुक कर सकते हैं।"
                 }
               }
             }
@@ -177881,7 +177881,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Setelah %lld janji temu terlewat tanpa kabar, pemesanan online dijeda dan {professional} akan menghubungi Anda."
+                  "value" : "Setelah %lld janji temu terlewat tanpa kabar, pemesanan online dijeda dan Anda bisa memesan dengan menghubungi {professional} langsung."
                 }
               }
             }
@@ -177893,13 +177893,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Dopo %lld mancata presentazione senza avviso, la prenotazione online viene sospesa e {professional} ti contatta."
+                  "value" : "Dopo %lld mancata presentazione senza avviso, la prenotazione online viene sospesa e puoi prenotare scrivendo direttamente a {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Dopo %lld mancate presentazioni senza avviso, la prenotazione online viene sospesa e {professional} ti contatta."
+                  "value" : "Dopo %lld mancate presentazioni senza avviso, la prenotazione online viene sospesa e puoi prenotare scrivendo direttamente a {professional}."
                 }
               }
             }
@@ -177911,13 +177911,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Após %lld falta sem aviso, o agendamento online é pausado e {professional} entra em contato com você."
+                  "value" : "Após %lld falta sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Após %lld faltas sem aviso, o agendamento online é pausado e {professional} entra em contato com você."
+                  "value" : "Após %lld faltas sem aviso, o agendamento online é pausado e você pode agendar falando direto com {professional}."
                 }
               }
             }
@@ -177929,13 +177929,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Após %lld falta sem aviso, a marcação online é suspensa e {professional} entra em contacto consigo."
+                  "value" : "Após %lld falta sem aviso, a marcação online é suspensa e pode marcar falando diretamente com {professional}."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Após %lld faltas sem aviso, a marcação online é suspensa e {professional} entra em contacto consigo."
+                  "value" : "Após %lld faltas sem aviso, a marcação online é suspensa e pode marcar falando diretamente com {professional}."
                 }
               }
             }
@@ -177947,13 +177947,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır ve {professional} sizinle iletişime geçer."
+                  "value" : "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır; randevu için doğrudan {professional} ile iletişime geçebilirsiniz."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır ve {professional} sizinle iletişime geçer."
+                  "value" : "Haber verilmeden %lld randevuya gelinmezse çevrimiçi rezervasyon duraklatılır; randevu için doğrudan {professional} ile iletişime geçebilirsiniz."
                 }
               }
             }
@@ -192009,6 +192009,96 @@
     },
     "quickReplies.default.comeBack.text" : {
       "comment" : "Built-in reply: invites a client who has not been for a while. Keep {name} {service} {link}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. لدي بعض المواعيد المتاحة هذا الشهر. هل أحجز لك موعدًا؟ {link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Ich habe diesen Monat noch ein paar freie Termine. Soll ich Ihnen einen reservieren? {link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos huecos libres este mes. ¿Quieres que te reserve uno? {link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. J'ai quelques créneaux libres ce mois-ci. Souhaitez-vous que je vous en réserve un ? {link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। इस महीने मेरे पास कुछ समय खाली हैं। क्या मैं आपके लिए एक समय रोक दूँ? {link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Bulan ini saya punya beberapa slot kosong. Mau saya simpankan satu waktu? {link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Ho qualche posto libero questo mese. Vuoi che ti tenga da parte un orario? {link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Tenho alguns horários livres neste mês. Quer que eu reserve um para você? {link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Tenho algumas vagas este mês. Quer que lhe guarde uma hora? {link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Bu ay birkaç boş saatim var. Sizin için bir saat ayırmamı ister misiniz? {link}"
+          }
+        }
+      }
+    },
+    "quickReplies.default.comeBack.text.v1" : {
+      "comment" : "The Come back soon reply before 2026-11 (JOURNEY-20), kept so a reply she never edited is upgraded to the new wording. Not shown.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
