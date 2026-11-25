@@ -135,3 +135,14 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - `bk2.patchTest` (new; pt-BR uses "agendar", pt-PT "marcar")
 
 ## Left for the coordinator
+- Merged `flow-completeness` (8a427d9) before the final checks; `scripts/check-strings.sh --final` passed (2700 keys). Web
+  Arabic `bk10.sentText` reworded to the neutral "في أي وقت".
+- Per the owner's test cadence, `scripts/check-warnings.sh` was stopped and not run; app tests: `scripts/test.sh fast`.
+  No UI was touched by this slice, so there are no UI tests to run with `only`.
+- Web e2e `chooseSlot` (web/test/e2e/flows.ts) depended on the time of day (the mock answers from the real clock);
+  it now takes the last free time shown when fewer than asked are left. The calendar arrow-key test read the focus
+  before the month turned (late in a month); it now waits for it. `scripts/test-web.sh full`: 246 passed, 15 skipped,
+  that one failure, fixed afterwards and rerun green on its own.
+- Not done: Bk-10 shows no on-screen personal link (WEB-08 first half); the form link buttons, the "She confirmed"
+  button, the WhatsApp number in Business setup and the slug change warning are app UI left to the other slices
+  (see above).
