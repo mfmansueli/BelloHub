@@ -86,3 +86,21 @@ replace it with a key of its own for Bello Hub; then update this section.
 Nothing is created yet: Claude Code's permission check refused the first App Store Connect write (the subscription group)
 twice, even after the owner's yes. The ready plan, the price points per storefront, the localizations and the age-rating
 answers are in `docs/agent-notes/flow-store.md`.
+
+## Created in App Store Connect (2026-11-25, by the coordinator with the owner's yes, key XFAPGN7DQC)
+
+| Item | Value |
+|---|---|
+| Subscription group | "Bello Hub Pro", id 22620005; localized name "Bello Hub Pro" in 13 store locales |
+| Monthly | com.bellohub.pro.monthly, id 6839296900, ONE_MONTH, level 1, family sharing off, no offer or trial |
+| Yearly | com.bellohub.pro.yearly, id 6839296902, ONE_YEAR, level 1, family sharing off, no offer or trial |
+| Display names / description | Monthly / Yearly, "Unlimited client registrations", from the app's own strings, in 13 store locales |
+| Availability of the subscriptions | all 175 territories, available in new territories (the app's own availability is untouched: still the owner's, D43) |
+| Prices (350, every territory) | USD 14.99 / 149.99 (US); BRL 39.90 / 399.90; EUR 14.99 / 149.99 in the 21 euro-zone storefronts plus BIH, MNE, SRB, XKS (owner); the rest Apple's equalization of the USD price |
+| Billing Grace Period | on, 16 days, all renewals, sandbox on |
+| Content rights | does not use third-party content |
+| Categories | primary Business, secondary Productivity |
+| Age rating | every descriptor NONE / false (expected 4+) |
+
+Still to do before the first submission: each subscription's review screenshot and review note (needs a build; the
+review note waits for the copywriter), App Privacy (no API, docs/14 item 8), app availability (owner).
