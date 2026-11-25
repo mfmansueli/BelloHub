@@ -81,6 +81,12 @@ final class AlertsViewModel {
         )
     }
 
+    /// Link visits that need her: moves the booking site refused; empty when there is no inbox.
+    var attentionAlerts: BookingAttentionAlerts {
+        guard let inbox else { return .empty }
+        return BookingAttentionAlerts.make(refusedMoves: inbox.refusedMoves, clientNames: clientNames)
+    }
+
     /// What her clients sent through the sealed mailbox; empty when there is no mailbox.
     var mailboxAlerts: MailboxAlerts {
         guard let mailbox else { return .empty }
@@ -92,7 +98,7 @@ final class AlertsViewModel {
     func phase(now: Date) -> ScreenPhase {
         source.phase(
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
-                && mailboxAlerts.isEmpty && records(now: now).isEmpty
+                && mailboxAlerts.isEmpty && records(now: now).isEmpty && attentionAlerts.isEmpty
         )
     }
 
@@ -109,6 +115,11 @@ final class AlertsViewModel {
     func start() {
         source.service.startListening()
         Task { await permissions.refresh() }
+    }
+
+    /// Back on the tab (a visit she opened from here may have changed): the attention list is read again.
+    func appear() {
+        Task { await inbox?.refreshRefusedMoves() }
     }
 
     func retry() {

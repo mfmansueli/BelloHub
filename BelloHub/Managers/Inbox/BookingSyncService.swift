@@ -32,6 +32,9 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var slotTaken: Set<String> = []
     /// The last write the server refused for good.
     private(set) var lastFailure: BookingRepositoryError?
+    /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
+    /// +RefusedMoves.
+    var refusedMoves: [Appointment] = []
 
     /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
     static let lookBack: TimeInterval = 14 * 86_400
@@ -40,7 +43,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
 
     @ObservationIgnored let repository: any InboxRepository
     @ObservationIgnored let queue: OutboundQueue
-    @ObservationIgnored private let appointments: AppointmentService
+    @ObservationIgnored let appointments: AppointmentService
     @ObservationIgnored let vault: VaultService
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
@@ -112,6 +115,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         userID = nil
         snapshot = InboxSnapshot()
         conflicts = []
+        refusedMoves = []
         answering = []
         needsSubscription = []
         slotTaken = []
@@ -221,6 +225,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
             for visit in plan.appointments { try await appointments.book(visit) }
             for id in plan.removals { try await repository.deleteAppointment(id: id) }
             conflicts = plan.conflicts
+            await refreshRefusedMoves()
         } catch {
             errorMessage = Self.text(for: error)
         }
@@ -302,6 +307,8 @@ extension BookingSyncService {
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
             lastFailure = failure
+        case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
+            didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:
             // Taken, or refused for good (the booking had already changed there, BOOKING_NOT_ACTIVE): either way the
             // server now holds the truth, and the visit shows it after this sync. A refusal is not `lastFailure`: that

@@ -31,6 +31,16 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
 - Tests: ManualBookingRegistrationRuleTests, ManualBookingSkipTests.
 - Not done (out of D-E scope): registering earlier unlinked manual visits when she goes online later.
 
+## Item 4: CALENDAR-APPOINTMENTS-07 / CROSS-SYSTEM-04 (done, unit tests only)
+- Appointment.moveRefusal (LinkMoveRefusal: attemptedStart, reason timeTaken/refused, refusedAt), cleared by a new move
+  (AppointmentTransitions.rescheduled) or "Keep this time".
+- BookingSyncService.didFinish routes (.moveBookingByOwner, .failed) to +RefusedMoves.didRefuseMove: marks the visit
+  (AppointmentService.markMoveRefused), refreshes refusedMoves, syncs (the importer restores the server time).
+- MoveRefusedNotice on the visit detail; Alerts "Needs your attention" (BookingAttentionAlerts + BookingAttentionCards),
+  refreshed on appear; the section counts in the Alerts empty state.
+- Tests: BookingSyncRefusedMoveTests. No UI test (needs a fake-server scenario that refuses a move): left for later.
+- ASSUMPTION-3: "an alert is raised" = an Alerts tab card (and, in item 6, the tab badge), not a local notification.
+
 ## Assumptions
 - ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
   du for app texts (the task text said "Sie", which would fail the check).

@@ -9,9 +9,10 @@ import Foundation
 /// leaves where she can see it, and a new one enters from above (docs/09-MOTION.md section 3.10). Pure.
 enum AlertBlockIDs {
     static func make(
-        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int
+        list: AlertsList, inbox: InboxAlerts, mailbox: MailboxAlerts, records: RecordPending = .empty, reachOut: Int,
+        attention: BookingAttentionAlerts = .empty
     ) -> [String] {
-        var ids: [String] = []
+        var ids: [String] = attention.refusedMoves.map { "moveRefused.\($0.id.uuidString)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
         ids += inbox.reschedules.map { "reschedule.\($0.id)" }
         if inbox.waitingCount > 0 { ids.append("waitlist") }

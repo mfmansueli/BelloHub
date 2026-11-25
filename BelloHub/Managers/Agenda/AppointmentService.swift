@@ -103,6 +103,31 @@ final class AppointmentService {
         try await repository.save(visit)
     }
 
+    /// Keeps on the link visit of `bookingID` that the booking site refused her move (CALENDAR-APPOINTMENTS-07).
+    func markMoveRefused(bookingID: String, refusal: LinkMoveRefusal) async throws {
+        let repository = try requireRepository()
+        guard var visit = try await repository.linkedAppointments().first(where: { $0.bookingID == bookingID }) else {
+            return
+        }
+        visit.moveRefusal = refusal
+        try await repository.save(visit)
+    }
+
+    /// She keeps the visit at the time the booking site holds: the refused move is forgotten.
+    func dismissMoveRefusal(id: UUID) async throws {
+        let repository = try requireRepository()
+        guard var visit = try await repository.appointment(id: id), visit.moveRefusal != nil else { return }
+        visit.moveRefusal = nil
+        try await repository.save(visit)
+    }
+
+    /// Link visits that still hold time and whose last move the booking site refused, soonest first.
+    func refusedMoves() async throws -> [Appointment] {
+        try await requireRepository().linkedAppointments()
+            .filter { $0.moveRefusal != nil && $0.status.holdsTime }
+            .sorted { $0.startsAt < $1.startsAt }
+    }
+
     /// Remove only the unlinked manual visit just created when the server definitively rejects its time.
     func discardUnlinkedManualBooking(id: UUID) async throws {
         let repository = try requireRepository()

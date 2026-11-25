@@ -409,6 +409,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   reads "Online, but clients cannot book". After "Take page offline" the hero line, Share link and the More row say
   "Offline" (kept across relaunches) instead of "Not online yet"; More says "Needs attention" also for a live page
   whose change was refused or that is blocked.
+- **Refused move of a link visit (CALENDAR-APPOINTMENTS-07)**: the visit detail shows `MoveRefusedNotice` (warning
+  `InlineNotice` saying which time was refused, why, and where the visit stays; "Choose another time" and "Message the
+  client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
+  `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
+  (`BookingAttentionCards`, rose `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

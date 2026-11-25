@@ -53,6 +53,7 @@ struct AlertsContentView: View {
         .navigationBarTitleDisplayMode(.large)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
+        .onAppear { viewModel.appear() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
     }
@@ -63,9 +64,11 @@ struct AlertsContentView: View {
         let mailbox = viewModel.mailboxAlerts
         let count = viewModel.reachOutCount(now: now)
         let records = viewModel.records(now: now)
+        let attention = viewModel.attentionAlerts
         // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
+            if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
             if !mailbox.isEmpty {
                 MailboxAlertCards(
@@ -88,7 +91,7 @@ struct AlertsContentView: View {
             }
         }
         .motionRows(ids: AlertBlockIDs.make(
-            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count
+            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, attention: attention
         ))
     }
 
