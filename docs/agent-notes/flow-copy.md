@@ -69,3 +69,10 @@ What I would change there, for whoever owns them next:
 - ar: second person to the professional is mixed across the catalog (masculine "حاول", "اختر" ~90 times, feminine
   "حاولي", "اختاري" ~35). docs/07 asks for noun and infinitive forms. A one-pass ar cleanup is worth its own slice.
 - pt-BR uses both "ficha" and "registro" for the client record (52 and 89 values); the glossary says "Registro".
+
+## Final state (2026-11-25)
+- Commits: 0afb82c (health copy), 37cdb4c (branch copy review), plus this notes update.
+- merge-strings: 2713 strings. check-strings.sh --final: passed. web npm run i18n: 14 localizations, 434 keys, 0 problems
+  (npm ci was run in web/ of this worktree; node_modules is ignored).
+- scripts/test.sh fast: passed, 2646 tests, 0 failed.
+- Not run: check-warnings.sh and UI tests (no code changed).
