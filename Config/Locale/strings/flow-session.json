@@ -34,7 +34,7 @@
    "otherWorkspace.message",
    "Other workspace screen: why nothing opens.",
    "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one.",
-   "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você estiver conectado com este.",
+   "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este.",
    "Os clientes e registos deste iPhone pertencem a outro ID Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com este.",
    "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este.",
    "Los clientes y fichas de este iPhone pertenecen a otro ID de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este.",
@@ -129,8 +129,8 @@
   [
    "otherWorkspace.erase.confirmMessage",
    "Other workspace screen: confirmation message before erasing.",
-   "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID.",
-   "Os clientes, registros e fotos dele são apagados deste iPhone para sempre. Não dá para exportá-los com o seu ID Apple.",
+   "Its clients, records and photos are deleted from this iPhone for good. Signed in with this Apple ID, you cannot export them.",
+   "Os clientes, registros e fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los.",
    "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com o seu ID Apple.",
    "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID.",
    "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu ID de Apple.",
@@ -161,8 +161,8 @@
   [
    "otherWorkspace.erase.error",
    "Other workspace screen: the vault could not be emptied.",
-   "We could not erase this iPhone's workspace. Try again.",
-   "Não conseguimos apagar o espaço de trabalho deste iPhone. Tente novamente.",
+   "Could not erase the other workspace. Try again.",
+   "Não foi possível apagar o outro espaço de trabalho. Tente de novo.",
    "Não foi possível apagar o espaço de trabalho deste iPhone. Tente de novo.",
    "No pudimos borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo.",
    "No hemos podido borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo.",
@@ -172,7 +172,7 @@
    "Bu iPhone'un çalışma alanını silemedik. Tekrar deneyin.",
    "Kami tidak bisa menghapus ruang kerja iPhone ini. Coba lagi.",
    "हम इस iPhone का वर्कस्पेस नहीं मिटा सके। फिर कोशिश करें।",
-   "تعذّر علينا مسح مساحة عمل هذا iPhone. حاول مرة أخرى."
+   "تعذّر مسح مساحة العمل الأخرى. يُرجى المحاولة مرة أخرى."
   ],
   [
    "locked.help.button",
@@ -265,7 +265,7 @@
    "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso ID Apple: i tuoi dati restano su questo iPhone.",
    "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même identifiant Apple : vos données restent sur cet iPhone.",
    "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit derselben Apple-ID an: Deine Daten bleiben auf diesem iPhone.",
-   "Oturumunuz sona erdi, bu yüzden randevularınız ve rezervasyon sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır.",
+   "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır.",
    "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini.",
    "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।",
    "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
