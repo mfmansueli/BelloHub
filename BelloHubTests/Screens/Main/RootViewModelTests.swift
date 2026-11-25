@@ -111,6 +111,24 @@ struct RootViewModelTests {
         #expect(rig.model.stage == .app)
     }
 
+    @Test("A lock left by the previous session never hides the next professional's setup")
+    func signOutFromLockedThenNewSetup() async throws {
+        let rig = makeRig(userID: "fake-apple-user")
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+        #expect(rig.model.stage == .locked)
+        await rig.model.signOut()
+        rig.defaults.removeObject(forKey: DefaultsKey.setupCompletedUserID)
+        rig.defaults.removeObject(forKey: DefaultsKey.workspaceOwnerUserID)
+        rig.session.reloadWorkspaceFlags()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .setup)
+    }
+
     @Test("Sign-out hands her id to the push unregister while the session still exists")
     func signOutUnregistersFirst() async {
         var seen: [(String, Bool)] = []

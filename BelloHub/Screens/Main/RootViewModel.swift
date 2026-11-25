@@ -142,6 +142,7 @@ final class RootViewModel {
     func signOut() async {
         if let userID = session.user?.id { await beforeSignOut(userID) }
         keyManager.lock()
+        appLock.clearForSignOut()
         profile.clear()
         await session.signOut()
         signInMode = nil

@@ -114,3 +114,16 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   queue on Birthdays (one notification can cover several clients).
 - Not done: no UI test drives a real notification tap (XCUITest cannot tap a local notification reliably); the routing
   is covered by unit tests.
+
+## UI tests (coordinator request)
+- OtherWorkspaceUITests (D-B: Locked -> Can't open it? -> sign out -> Apple stub = another account -> blocked -> erase
+  -> onboarding), LockUITests.testCantOpenItSignsOutAndTheSameAccountGetsBackIn, SessionExpiredUITests,
+  NotificationTapUITests. New DEBUG launch arguments: -uiNotificationTap <kind>, -uiSessionExpired
+  (SupportFiles/SessionUITestSeeding). UISmoke uses skippedTests, so the new classes are in it with no plan edit.
+- Bug found by the OtherWorkspace UI test and fixed: a lock left from the previous session (sign-out from Locked) put
+  the next professional's onboarding behind Locked, since the lock now wins over the setup. `AppLockService.clearForSignOut`
+  runs in RootViewModel.signOut; RootViewModelTests.signOutFromLockedThenNewSetup.
+- UI runs: HomeUITests, AccountUITests, LockUITests, OnboardingUITests, InterfaceLanguageUITests, MoreUITests: all
+  passed except AccountUITests.testPlanScreenAndPaywall (paywall did not show after the 11th client) and
+  MoreUITests.testManagingTagsAndRecordFields (expects "7 fields on", the app shows 8). Neither touches code of this
+  slice as far as I can tell; NOT verified on the base commit (coordinator: please check on flow-completeness).
