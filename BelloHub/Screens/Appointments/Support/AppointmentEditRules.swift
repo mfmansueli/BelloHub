@@ -67,8 +67,13 @@ enum AppointmentEditRules {
         let extras = canChangeExtras(appointment)
         let names = change.guests.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         if extras {
-            result.guests = names
-            if appointment.guestCount != nil { result.guestCount = names.count }
+            if appointment.guestCount != nil {
+                // A web booking counts its guests in `guestCount`; unnamed fields are not names to store.
+                result.guestCount = names.count
+                result.guests = names.allSatisfy(\.isEmpty) && appointment.guests.isEmpty ? [] : names
+            } else {
+                result.guests = names
+            }
             result.addOns = change.addOns
         } else {
             // The number stays as booked; only the names she typed are kept, and nothing is stored when every field

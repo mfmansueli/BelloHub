@@ -160,7 +160,7 @@
   ],
   [
    "appointment.error.undoTooLate",
-   "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancellation after the 15 minutes the undo is offered.",
+   "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancelation after the 15 minutes the undo is offered.",
    "This can only be undone right after the change.",
    "Isso só pode ser desfeito logo depois da mudança.",
    "Isto só pode ser anulado logo a seguir à alteração.",
@@ -400,7 +400,7 @@
   ],
   [
    "noShowMark.unavailable.closed",
-   "No-show sheet opened on a visit that is already closed (completed, cancelled or already marked).",
+   "No-show sheet opened on a visit that is already closed (completed, canceled or already marked).",
    "This visit is already closed, so it cannot be marked as a no-show.",
    "Este atendimento já foi encerrado, então não dá para marcar falta.",
    "Este atendimento já está encerrado, por isso não é possível marcar falta.",
