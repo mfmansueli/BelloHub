@@ -1,7 +1,7 @@
 # Daily work (flow map)
 
-Calendar, Appointment and its sheets, New appointment, the visit record flow and the follow-up queue. Home and
-Alerts are mapped later in this file by another pass. Measured against the rulers in `README.md` on branch
+Calendar, Appointment and its sheets, New appointment, the visit record flow and the follow-up queue. Home,
+Alerts, the inbox and the notifications are mapped in `home-and-alerts.md`. Measured against the rulers in `README.md` on branch
 `flow/map-b` (base `flow-completeness` at `ee84e72`, after wave 1). Paths are relative to `BelloHub/Screens/`
 unless they start with `BelloHub/`. Audit ids (CA = CALENDAR-APPOINTMENTS, RT = RECORDS-TREATMENT, BS =
 BUSINESS-SETUP) point to `docs/review/flow-audit-2026-11-25/`.
