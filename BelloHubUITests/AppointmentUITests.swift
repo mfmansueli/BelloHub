@@ -50,6 +50,24 @@ final class AppointmentUITests: XCTestCase {
     }
 
     /// WORK-07: a guest is added to a booked visit she made herself; the length follows and the name is kept.
+    /// WORK-24: a long delay offers Reschedule on each client's row, over the running-late sheet.
+    func testRunningLateOffersReschedule() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.scrollToAndTap("appointment.runningLateButton")
+        XCTAssertTrue(app.element("runningLate.form").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.button(withPrefix: "runningLate.reschedule.").exists, "a short delay only tells")
+        app.tapButton("runningLate.delay.30")
+        let reschedule = app.button(withPrefix: "runningLate.reschedule.")
+        XCTAssertTrue(reschedule.waitForExistence(timeout: 5))
+        reschedule.tap()
+        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 10), "Reschedule did not open")
+        app.tapButton("reschedule.closeButton")
+        XCTAssertTrue(app.element("runningLate.form").waitForExistence(timeout: 5), "back on the running-late sheet")
+    }
+
     func testAddAGuestToABookedVisit() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.upcoming")
@@ -99,6 +117,11 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("noShowMark.confirmButton")
 
         XCTAssertTrue(app.element("noShowMark.done").waitForExistence(timeout: 10))
+        // WORK-23: the done screen leads on: a new time, or the client's no-show history.
+        XCTAssertTrue(app.buttons["noShowMark.done.bookButton"].exists)
+        app.tapButton("noShowMark.done.historyButton")
+        XCTAssertTrue(app.element("noShowMark.done").waitForNonExistence(timeout: 8), "the history did not open")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("noShowMark.doneButton")
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
     }
