@@ -53,10 +53,11 @@ enum PublishPayloads {
         let timeZone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let pause = BookingPause.state(of: page, now: now, timeZone: timeZone)
         var booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
-        var services = offeredServices(inputs.services).map(service)
+        var services = offeredServices(inputs.services).prefix(servicesLimit).map(service)
         if services.isEmpty {
             booking.acceptingBookings = false
-            services = previousServices.isEmpty ? catalog(inputs.services).map(service) : previousServices
+            services = previousServices.isEmpty
+                ? catalog(inputs.services).prefix(servicesLimit).map(service) : previousServices
         }
 
         var rules: [String: String] = [:]
@@ -116,6 +117,16 @@ enum PublishPayloads {
     }
 
     /// Active services, in her order. A service whose price she hides is still offered, only without a price.
+    /// The most services a page lists, equal to `services.max(60)` in firebase/functions/src/contracts/profile.ts: more
+    /// would be refused with a generic error, so the page takes the first ones in her order and Booking page says so
+    /// (SET-15).
+    static let servicesLimit = 60
+
+    /// Whether some active services stay off the page because of `servicesLimit`.
+    static func leavesServicesOut(_ services: [Service]) -> Bool {
+        offeredServices(services).count > servicesLimit
+    }
+
     static func offeredServices(_ services: [Service]) -> [Service] {
         catalog(services).filter(\.isActive)
     }

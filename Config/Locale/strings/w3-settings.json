@@ -302,6 +302,22 @@
    "Tambahkan juga WhatsApp untuk klien di sana, agar klien bisa mengirim pesan.",
    "वहीं क्लाइंट के लिए WhatsApp भी जोड़ें, ताकि क्लाइंट आपको मैसेज कर सकें।",
    "يمكن أيضًا إضافة واتساب للعملاء هناك ليتمكن العملاء من مراسلتك."
+  ],
+  [
+   "bookingSettings.servicesLimit",
+   "Booking page, notice when she has more than 60 active services (SET-15): the page lists only the first 60, in the order of her services list. %lld is 60.",
+   "Your page lists your first %lld active services",
+   "Sua página mostra seus primeiros %lld serviços ativos",
+   "A sua página mostra os primeiros %lld serviços ativos",
+   "Tu página muestra tus primeros %lld servicios activos",
+   "Tu página muestra tus primeros %lld servicios activos",
+   "La tua pagina mostra i primi %lld servizi attivi",
+   "Votre page affiche vos %lld premiers services actifs",
+   "Deine Seite zeigt deine ersten %lld aktiven Leistungen",
+   "Sayfanız ilk %lld etkin hizmetinizi gösterir",
+   "Halamanmu menampilkan %lld layanan aktif pertama",
+   "आपका पेज आपकी पहली %lld सक्रिय सेवाएँ दिखाता है",
+   "تعرض صفحتك أول %lld خدمة نشطة"
   ]
  ]
 }

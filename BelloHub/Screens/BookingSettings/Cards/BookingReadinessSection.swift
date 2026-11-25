@@ -183,5 +183,15 @@ struct BookingReadinessSection: View {
             )
             .accessibilityIdentifier("bookingSettings.requirements.readyNotice")
         }
+        if viewModel.leavesServicesOut {
+            InlineNotice(
+                style: .info,
+                title: Text(LocalizedStringResource(
+                    "bookingSettings.servicesLimit",
+                    defaultValue: "Your page lists your first \(PublishPayloads.servicesLimit) active services"
+                ).localized(in: locale))
+            )
+            .accessibilityIdentifier("bookingSettings.servicesLimitNotice")
+        }
     }
 }

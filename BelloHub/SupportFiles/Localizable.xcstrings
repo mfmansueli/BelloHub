@@ -42151,6 +42151,96 @@
         }
       }
     },
+    "bookingSettings.servicesLimit" : {
+      "comment" : "Booking page, notice when she has more than 60 active services (SET-15): the page lists only the first 60, in the order of her services list. %lld is 60.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعرض صفحتك أول %lld خدمة نشطة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Seite zeigt deine ersten %lld aktiven Leistungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page lists your first %lld active services"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your page lists your first %lld active services"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld servicios activos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld servicios activos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld servicios activos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page affiche vos %lld premiers services actifs"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका पेज आपकी पहली %lld सक्रिय सेवाएँ दिखाता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halamanmu menampilkan %lld layanan aktif pertama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina mostra i primi %lld servizi attivi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página mostra seus primeiros %lld serviços ativos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página mostra os primeiros %lld serviços ativos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanız ilk %lld etkin hizmetinizi gösterir"
+          }
+        }
+      }
+    },
     "bookingSettings.slotStep.every" : {
       "comment" : "Menu option: start times offered every N minutes. %lld is a number of minutes.",
       "extractionState" : "manual",
