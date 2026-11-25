@@ -8,7 +8,7 @@ check-strings style rules and one Swift defaultValue (BookingRequestContentView,
 - [x] 4. flow/lighter backup-key, lock and COPY-03 texts (347e904; coordinator task, mid-slice)
 - [x] 2. COPY-01 and COPY-02: rules in docs/07 §4.1 and §4.2, glossary rows "client record" and "backup key",
       check-strings rules COPY-01 / COPY-02 with a shrinking COPY_PENDING set, applied in every free batch file
-- [ ] 3. merge, check-strings --final (passed), test.sh fast, check-warnings: see Final checks
+- [x] 3. merge, check-strings --final, test.sh fast, check-warnings: see Final checks
 
 ## Files other agents were changing (checked 2026-11-25 15:24, branches and worktrees)
 - flow/settings: s10-account.json (notificationSettings.* only), flow-settings.json
@@ -58,3 +58,10 @@ verb forms to the professional in some strings (e.g. visitForm.leave.message "�
 - privacy.where.icloud "Not in iCloud": true for Bello Hub's own storage, but with iCloud Backup on, her encrypted
   records travel in her iPhone backup (docs/06 §4.3). The subtitle now says "Bello Hub keeps no copy there"; the title
   could become "No Bello Hub copy in iCloud" if the owner wants it exact.
+
+## Final checks (2026-11-25)
+- merge-strings: 2700 strings, 53 batches. scripts/check-strings.sh --final: passed (web style included; web files
+  not touched, so npm run check:i18n not needed).
+- scripts/test.sh fast: Passed, 2658 tests, 0 failed.
+- scripts/check-warnings.sh: zero warnings on simulator, device, Release and the test targets.
+- Not run: UI tests (no code path changed; one Swift defaultValue).
