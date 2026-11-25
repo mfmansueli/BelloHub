@@ -73,7 +73,6 @@ struct ClientFormFields: View {
     }
 
     private var emailErrorMessage: LocalizedStringKey? {
-        if viewModel.emailMissing { return "clientForm.email.missing" }
         if viewModel.emailIssue != nil { return "clientForm.email.invalid" }
         return nil
     }

@@ -70,3 +70,9 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
 - Tests: ClientMergerConflictsTests (new), ClientMergeViewModelTests, RepositoryClientMergeContractTests,
   ClientsUITests.testMergingProfilesWithTwoPhonesAsksWhichToKeep.
 - ASSUMPTION: the value she does not choose is dropped (her choice); it is not copied into the private note.
+
+## 6. CLI-02 / D62-2: e-mail optional (done)
+- `ClientFormRules`: `.emailMissing` removed; the phone stays required (typed twice) for a new client; an e-mail she
+  types is still checked lightly and must match its confirm field. Field labels already matched (Email "Optional",
+  phone with no "Optional"). String `clientForm.email.missing` removed (s4-clients-ui.json, merge --prune).
+- Tests: ClientFormRulesTests, ClientFormViewModelTests, ClientsUITests.testANewClientWithoutAnEmailSaves.

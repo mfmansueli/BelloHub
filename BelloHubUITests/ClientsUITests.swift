@@ -88,6 +88,22 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.element("clientEdit.onlineBookingStatus").waitForExistence(timeout: 5), "no note")
     }
 
+    /// D62-2 (CLI-02): the e-mail is optional; a client with a confirmed phone and no e-mail saves.
+    func testANewClientWithoutAnEmailSaves() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Bia Souza", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+        app.tapButton("newClient.saveButton")
+
+        let name = app.staticTexts["clientProfile.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5), "a client without an e-mail did not save")
+        XCTAssertEqual(name.label, "Bia Souza")
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))

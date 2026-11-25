@@ -2451,22 +2451,6 @@
    "كرر البريد الإلكتروني"
   ],
   [
-   "clientForm.email.missing",
-   "Form: email is required.",
-   "Email is required.",
-   "E-mail é obrigatório.",
-   "E-mail é obrigatório.",
-   "El correo electrónico es obligatorio.",
-   "El correo electrónico es obligatorio.",
-   "L'email è obbligatoria.",
-   "L'e-mail est requis.",
-   "E-Mail-Adresse ist erforderlich.",
-   "E-posta gereklidir.",
-   "Email wajib diisi.",
-   "ईमेल आवश्यक है।",
-   "البريد الإلكتروني مطلوب."
-  ],
-  [
    "clientForm.email.mismatch",
    "Form: email addresses do not match.",
    "Email addresses do not match.",
