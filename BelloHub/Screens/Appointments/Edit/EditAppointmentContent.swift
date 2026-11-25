@@ -1,0 +1,177 @@
+//
+//  EditAppointmentContent.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// The body of the Edit appointment sheet: a native form with the service, the time (changed in Reschedule) and her
+/// private note. A link visit shows its service without a picker: the client booked it and the booking site cannot
+/// change it. A longer service that runs into another visit is said before Save, which then stays off.
+struct EditAppointmentContent: View {
+    @State private var viewModel: EditAppointmentViewModel
+    private let settings: CalendarSettings
+    private let onChangeTime: () -> Void
+
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    init(viewModel: EditAppointmentViewModel, settings: CalendarSettings, onChangeTime: @escaping () -> Void) {
+        _viewModel = State(initialValue: viewModel)
+        self.settings = settings
+        self.onChangeTime = onChangeTime
+    }
+
+    private var formatters: Formatters { settings.formatters(locale: locale) }
+
+    var body: some View {
+        NavigationStack {
+            Group {
+                switch viewModel.phase {
+                case .loading:
+                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .accessibilityIdentifier("appointmentEdit.loading")
+                case .notFound: message(viewModel.errorMessage.map { Text(verbatim: $0) }
+                    ?? Text("appointmentEdit.notFound"), identifier: "appointmentEdit.notFound")
+                case .closed: message(Text("appointmentEdit.closed"), identifier: "appointmentEdit.closed")
+                case .editing: form
+                }
+            }
+            .background(Palette.bg)
+            .navigationTitle(Text("appointmentEdit.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { toolbar }
+        }
+        .task { await viewModel.loadAsync() }
+        .onChange(of: viewModel.didSave) { _, saved in if saved { dismiss() } }
+        .alert(Text("appointment.error.actionTitle"), isPresented: saveFailed) {
+            Button(role: .cancel) {} label: { Text("common.close") }
+        } message: {
+            Text(verbatim: viewModel.saveErrorMessage ?? "")
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var toolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button { dismiss() } label: { Text("common.cancel") }
+                .accessibilityIdentifier("appointmentEdit.cancelButton")
+        }
+        if viewModel.phase == .editing {
+            ToolbarItem(placement: .confirmationAction) {
+                Button { viewModel.save() } label: { Text("appointmentEdit.save") }
+                    .disabled(!viewModel.canSave)
+                    .accessibilityIdentifier("appointmentEdit.saveButton")
+            }
+        }
+    }
+
+    // MARK: - Form
+
+    private var form: some View {
+        Form {
+            serviceSection
+            timeSection
+            noteSection
+        }
+        .scrollContentBackground(.hidden)
+        .accessibilityIdentifier("appointmentEdit.form")
+    }
+
+    private var serviceSection: some View {
+        Section {
+            if viewModel.canChangeService {
+                Picker(selection: $viewModel.serviceID) {
+                    if viewModel.keepsUnlistedService, let current = viewModel.appointment {
+                        Text(verbatim: current.serviceName).tag(UUID?.none)
+                    }
+                    ForEach(viewModel.services) { service in
+                        Text(verbatim: service.name).tag(Optional(service.id))
+                    }
+                } label: {
+                    Text("appointmentEdit.service")
+                }
+                .accessibilityIdentifier("appointmentEdit.servicePicker")
+            } else if let current = viewModel.appointment {
+                LabeledContent {
+                    Text(verbatim: current.serviceName)
+                } label: {
+                    Text("appointmentEdit.service")
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("appointmentEdit.serviceLocked")
+            }
+            if let preview = viewModel.preview {
+                LabeledContent {
+                    Text(verbatim: formatters.duration(minutes: preview.totalMinutes))
+                } label: {
+                    Text("appointmentEdit.length")
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("appointmentEdit.length")
+            }
+            if !viewModel.overlaps.isEmpty {
+                InlineNotice(style: .warning, title: "appointmentEdit.overlap")
+                    .listRowBackground(Color.clear)
+                    .accessibilityIdentifier("appointmentEdit.overlap")
+            }
+        } footer: {
+            if !viewModel.canChangeService {
+                Text("appointmentEdit.service.locked")
+            }
+        }
+        .listRowBackground(Palette.surface)
+    }
+
+    private var timeSection: some View {
+        Section {
+            if let preview = viewModel.preview {
+                LabeledContent {
+                    Text(verbatim: formatters.timeSpan(from: preview.startsAt, to: preview.endsAt))
+                } label: {
+                    Text(verbatim: formatters.visitDay(
+                        preview.startsAt, now: Date(),
+                        today: LocalizedStringResource("appointment.today").resolved(in: locale),
+                        tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
+                    ))
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("appointmentEdit.time")
+            }
+            Button(action: onChangeTime) { Text("appointmentEdit.changeTime") }
+                .accessibilityIdentifier("appointmentEdit.changeTimeButton")
+        }
+        .listRowBackground(Palette.surface)
+    }
+
+    private var noteSection: some View {
+        Section {
+            TextField(text: $viewModel.note, prompt: Text("appointmentEdit.note.prompt"), axis: .vertical) {
+                Text("appointment.note.title")
+            }
+            .lineLimit(3 ... 8)
+            .accessibilityIdentifier("appointmentEdit.noteField")
+        } header: {
+            Label { Text("appointment.note.title") } icon: { Image(icon: .lock) }
+        } footer: {
+            Text("appointmentEdit.note.footer")
+        }
+        .listRowBackground(Palette.surface)
+    }
+
+    // MARK: - States
+
+    private func message(_ text: Text, identifier: String) -> some View {
+        text
+            .font(Typography.body)
+            .foregroundStyle(Palette.ink2)
+            .multilineTextAlignment(.center)
+            .padding(Spacing.gutter)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .accessibilityIdentifier(identifier)
+    }
+
+    private var saveFailed: Binding<Bool> {
+        Binding(get: { viewModel.saveErrorMessage != nil }, set: { if !$0 { viewModel.dismissSaveError() } })
+    }
+}

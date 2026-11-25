@@ -13,6 +13,8 @@ enum AgendaSheet: Hashable, Identifiable, Sendable {
     case newAppointment(clientID: UUID?, startsAt: Date?, prefill: NewAppointmentPrefill = NewAppointmentPrefill())
     /// 3.4 Reschedule.
     case reschedule(appointmentID: UUID)
+    /// Edit appointment: the service and her private note of a visit that still holds its time (D62-7).
+    case editAppointment(appointmentID: UUID)
     /// 3.5 CancelAppointment.
     case cancel(appointmentID: UUID)
     /// 3.6 MessageClient.

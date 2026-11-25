@@ -76,3 +76,19 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
   types is still checked lightly and must match its confirm field. Field labels already matched (Email "Optional",
   phone with no "Optional"). String `clientForm.email.missing` removed (s4-clients-ui.json, merge --prune).
 - Tests: ClientFormRulesTests, ClientFormViewModelTests, ClientsUITests.testANewClientWithoutAnEmailSaves.
+
+## 7. WORK-07 / D62-7: edit a booked visit (code done, tests running)
+- Toolbar "Edit" on 3.2 Appointment while the visit holds its time → `EditAppointmentView` (Screens/Appointments/Edit/):
+  service picker, length, overlap warning, time + "Change time" (switches the sheet to Reschedule, which already
+  tells the server), private note. Rules: `AppointmentEditRules` (Support/); store: `AppointmentService.edit`.
+- The service changes only while `bookingID == nil` (the server does not know the visit yet; a queued
+  registerManualBooking reads the visit when it is sent, and a failed one is retried). A link visit or a registered
+  manual visit keeps its service. The private note is stored in the vault (sealed key `privateNote`), never sent.
+- FOR THE SERVER AGENT (firebase/): to change the service of a visit the server knows, either let
+  `registerManualBooking` update an existing doc that the app re-sends (the app skips it today when bookingID is set),
+  or add `updateBookingByOwner { bookingId, serviceId, serviceName, serviceMinutes, addOns, timing }` with the same
+  occupancy check as moveBookingByOwner and a client e-mail. Then `AppointmentEditRules.canChangeService` drops the
+  bookingID condition.
+- ASSUMPTION: add-ons and guests stay as booked when the service changes; a longer service that overlaps another
+  visit cannot be saved (change the time first).
+- Tests: AppointmentEditRulesTests, EditAppointmentViewModelTests, AppointmentUITests.testEditABookedVisitAndWriteHerPrivateNote.

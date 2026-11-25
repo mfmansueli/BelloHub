@@ -31,6 +31,7 @@ struct AppointmentContentView: View {
             .background(Palette.bg)
             .navigationTitle(Text("appointment.title"))
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar { editButton }
             .task { viewModel.startListening() }
             .agendaSheet(item: $sheet)
             .treatmentFlow(item: $visitFlow)
@@ -52,6 +53,19 @@ struct AppointmentContentView: View {
             } message: {
                 Text(verbatim: viewModel.actionErrorMessage ?? "")
             }
+    }
+
+    /// Edit appointment (D62-7): the service and her private note, while the visit still holds its time.
+    @ToolbarContentBuilder
+    private var editButton: some ToolbarContent {
+        if let visit = viewModel.visit, AppointmentEditRules.canEdit(visit.appointment) {
+            ToolbarItem(placement: .primaryAction) {
+                Button { sheet = .editAppointment(appointmentID: visit.appointment.id) } label: {
+                    Text("appointment.editButton")
+                }
+                .accessibilityIdentifier("appointment.editButton")
+            }
+        }
     }
 
     // MARK: - States

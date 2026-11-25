@@ -29,6 +29,26 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
     }
 
+    /// D62-7 (WORK-07): a booked visit is edited from its detail; her private note shows on it.
+    func testEditABookedVisitAndWriteHerPrivateNote() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.tapButton("appointment.editButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForExistence(timeout: 8), "Edit did not open")
+        let note = app.element("appointmentEdit.noteField")
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        note.tap()
+        note.typeText("Bring the serum")
+        app.tapButton("appointmentEdit.saveButton")
+
+        let shown = app.element("appointment.privateNote")
+        for _ in 0 ..< 6 where !shown.exists { app.swipeUp() }
+        XCTAssertTrue(shown.waitForExistence(timeout: 8), "the note is not on the visit")
+        XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
+    }
+
     func testMarkAMissedVisitAsANoShow() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")

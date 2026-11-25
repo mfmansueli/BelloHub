@@ -142,6 +142,19 @@ final class AppointmentService {
         try await change(id, onlyWhileOpen: true) { AppointmentTransitions.rescheduled($0, to: start, now: now) }
     }
 
+    /// Her edit of a visit that still holds its time (D62-7): `edit` returns the visit to store
+    /// (`AppointmentEditRules.edited`). Throws `AppointmentTransitions.Refusal.closed` once it no longer holds its time.
+    @discardableResult
+    func edit(
+        id: UUID, now: Date = Date(), _ edit: (Appointment) -> Appointment
+    ) async throws -> Appointment {
+        try await change(id, onlyWhileOpen: true) { current in
+            var edited = edit(current)
+            if edited != current { edited.updatedAt = now }
+            return edited
+        }
+    }
+
     /// `policy` is the one that applied when the visit was booked (a snapshot), never today's policy (D47). Throws
     /// `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
