@@ -226,6 +226,7 @@
   "cal.file": "Takvim dosyası (.ics)",
   "cal.google": "Google Takvim",
   "cal.inApp": "Bu uygulama indirmeleri engelleyebilir. Dosya kaydedilmezse bu sayfayı tarayıcıda açın veya Google Takvim'i kullanın.",
+  "cal.loading": "Boş saatler aranıyor…",
   "cal.nextMonth": "Sonraki ay",
   "cal.prevMonth": "Önceki ay",
   "cal.saved": "Takvim dosyası kaydedildi.",

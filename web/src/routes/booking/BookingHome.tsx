@@ -2,12 +2,13 @@
 // booked? Find my appointment", and the notice when she has paused online booking.
 
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { navigate, slugRoute } from '../../app/router';
-import { dispatchBooking } from '../../app/booking/store';
+import { bookingStore, dispatchBooking } from '../../app/booking/store';
+import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
 import { Button, Link } from '../../components/Button';
@@ -32,6 +33,15 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   useDocumentTitle(profile.displayName);
 
   const accepting = profile.booking.acceptingBookings;
+
+  // A page with one service: the free times she will see two screens later are already certain, so ask for them now
+  // (slotsPrefetch.ts). With several services the service step asks once she picks one.
+  useEffect(() => {
+    if (profile.services.length !== 1) return;
+    const { draft } = bookingStore(profile.slug, profile.regionCode).get();
+    const choice = prefetchChoice(profile, draft);
+    if (choice !== null) prefetchSlots(profile, choice, draft);
+  }, [profile]);
   const credentials = profile.credentials;
 
   const pauseText =
