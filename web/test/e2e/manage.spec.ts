@@ -1,3 +1,5 @@
+import type { Page } from '@playwright/test';
+
 import { expect, mainText, noHorizontalScroll, open, test } from './support';
 
 const HOUR = 60;
@@ -184,6 +186,50 @@ test.describe('after the visit: book again (WEB-06)', () => {
     await missed.getByTestId('book-again').click();
     await expect(page).toHaveURL(new RegExp(`/m/${token}/rebook$`));
     await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
+  });
+});
+
+test.describe('the reschedule and book-again calendars reach the whole window (WEB-10)', () => {
+  /** The last free day the calendar offers, turning to the next month while it can. */
+  async function lastFreeDay(page: Page): Promise<string> {
+    await expect(page.locator('[data-state="free"]').first()).toBeVisible();
+    for (;;) {
+      const next = page.getByTestId('cal-next');
+      if ((await next.getAttribute('aria-disabled')) === 'true') break;
+      await next.click();
+    }
+    // The last month of the window may hold no free day of it: step back until one shows.
+    while ((await page.locator('[data-state="free"]').count()) === 0) await page.getByTestId('cal-prev').click();
+    const id = (await page.locator('[data-state="free"]').last().getAttribute('data-testid')) ?? '';
+    return id.replace('day-', '');
+  }
+
+  test('a client can move her visit to a day three weeks out, past the first ten days with free time', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/reschedule`);
+    const target = await lastFreeDay(page);
+    expect(Date.parse(target) - Date.now(), 'a day well beyond the old strip of ten').toBeGreaterThan(18 * 24 * 3_600_000);
+    await page.getByTestId(`day-${target}`).click();
+    const slot = page.locator('[data-testid^="slot-"]').first();
+    await expect(slot).toBeVisible();
+    const startsAt = ((await slot.getAttribute('data-testid')) ?? '').replace('slot-', '');
+    await slot.click();
+    await page.getByTestId('confirm-reschedule').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    expect((await mock.bookings(slug))[0]?.startsAt).toBe(new Date(startsAt).toISOString());
+  });
+
+  test('book again offers every day of its five weeks too', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -3 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}/rebook`);
+    const target = await lastFreeDay(page);
+    expect(Date.parse(target) - Date.now()).toBeGreaterThan(25 * 24 * 3_600_000);
+    await page.getByTestId(`day-${target}`).click();
+    await page.locator('[data-testid^="slot-"]').first().click();
+    await page.getByTestId('rebook').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
   });
 });
 

@@ -116,6 +116,23 @@ export function addMonths(year: number, month: number, months: number): { year: 
   return { year: Math.floor(index / 12), month: (index % 12) + 1 };
 }
 
+/**
+ * WEB-10: a month calendar over a window of days (reschedule: 28 days, book again: 35) opens on the month of a day,
+ * and moves only between the months the window touches.
+ */
+export function monthOfDay(day: DateKey): { year: number; month: number } {
+  const { year, month } = parseDateKey(day);
+  return { year, month };
+}
+
+export function monthMoves(view: { year: number; month: number }, first: DateKey, last: DateKey): { canPrev: boolean; canNext: boolean } {
+  const next = addMonths(view.year, view.month, 1);
+  return {
+    canPrev: compareDateKeys(toDateKey(view.year, view.month, 1), first) > 0,
+    canNext: compareDateKeys(toDateKey(next.year, next.month, 1), last) <= 0,
+  };
+}
+
 export function daysInMonth(year: number, month: number): number {
   return new Date(Date.UTC(year, month, 0)).getUTCDate();
 }
