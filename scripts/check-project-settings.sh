@@ -44,3 +44,34 @@ if ! plutil -extract UIBackgroundModes json -o - "$plist" | grep -q remote-notif
     exit 1
 fi
 echo "Info.plist fragment lists the fourteen localizations and remote-notification"
+
+# A plan that names a test that was renamed or removed runs without it (or no longer skips it) and says nothing.
+root="$(cd "$(dirname "$0")/.." && pwd)"
+missing="$(python3 - "$root" <<'EOF'
+import glob, json, os, re, sys
+root = sys.argv[1]
+declared = {}
+for plan in sorted(glob.glob(os.path.join(root, "Config", "TestPlans", "*.xctestplan"))):
+    for entry in json.load(open(plan)).get("testTargets", []):
+        target = entry.get("target", {}).get("name", "")
+        if target not in declared:
+            types, funcs = set(), set()
+            for path in glob.glob(os.path.join(root, target, "**", "*.swift"), recursive=True):
+                text = open(path, encoding="utf-8").read()
+                types.update(re.findall(r"\b(?:class|struct|enum|actor)\s+(\w+)", text))
+                funcs.update(re.findall(r"\bfunc\s+(\w+)\s*\(", text))
+            declared[target] = (types, funcs)
+        types, funcs = declared[target]
+        for test in entry.get("selectedTests", []) + entry.get("skippedTests", []):
+            suite, _, function = test.partition("/")
+            function = function.split("(")[0]
+            if suite not in types or (function and function not in funcs):
+                print(f"{os.path.basename(plan)}: {target}/{test}")
+EOF
+)"
+if [[ -n "$missing" ]]; then
+    echo "error: test plans name tests that don't exist:" >&2
+    printf '%s\n' "$missing" | sed 's/^/    /' >&2
+    exit 1
+fi
+echo "test plans name only tests that exist"

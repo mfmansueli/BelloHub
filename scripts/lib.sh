@@ -3,25 +3,59 @@
 #
 # Rules it enforces (see CLAUDE.md, section 7):
 #  - one DerivedData per checkout, inside the repo (build/DerivedData)
-#  - one xcodebuild at a time per checkout
-#  - only errors, warnings and failures are printed; the full log goes to build/logs/
-#  - no simulator is ever created: an existing one is picked
+#  - one xcodebuild at a time on this Mac: a run waits for the one already going (another session or worktree) instead
+#    of competing with it for memory and cores (the CueStudio scripts measured a 3-minute build taking 29 that way)
+#  - package checkouts shared by every checkout (~/Library/Caches/BelloHub/SourcePackages): Firebase is fetched once
+#  - only errors, warnings and failures are printed; the full log goes to build/logs/, result bundles to build/results/
+#  - no simulator is ever created by hand: an existing one is picked (parallel UI runs use xcodebuild's own clones and
+#    delete them at the end, see scripts/test.sh)
 
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DERIVED_DATA="$ROOT/build/DerivedData"
 LOG_DIR="$ROOT/build/logs"
-LOCK_DIR="$ROOT/build/.xcodebuild.lock"
+RESULTS_DIR="$ROOT/build/results"
+SHARED="$HOME/Library/Caches/BelloHub"
+PACKAGES="$SHARED/SourcePackages"
+LOCK_DIR="$SHARED/xcodebuild.lock"
 LAST_LOG=""
 LOCK_HELD=0
+CLONES_BEFORE=""
 
 # Xcode's App Intents extractor prints "warning: Metadata extraction skipped" for every target of
 # an app that doesn't use App Intents. It is log noise, not an Xcode issue, and no setting silences
 # it (LM_FILTER_WARNINGS does not), so it is dropped here. Remove this once App Intents are adopted.
 TOOL_NOISE='appintentsmetadataprocessor'
 
-mkdir -p "$LOG_DIR"
+mkdir -p "$LOG_DIR" "$RESULTS_DIR" "$SHARED"
+
+# Runs on every exit of a script that sourced this file: frees the Mac-wide lock and deletes the simulator clones a
+# parallel test run made (only those: another project's run keeps its own).
+cleanup() {
+    if [[ -n "$CLONES_BEFORE" ]]; then
+        python3 - "$CLONES_BEFORE" <<'PY' || true
+import json, subprocess, sys
+before = set(sys.argv[1].split(","))
+listing = json.loads(subprocess.run(["xcrun", "simctl", "--set", "testing", "list", "devices", "-j"],
+                                    capture_output=True, text=True).stdout or "{}")
+for devices in listing.get("devices", {}).values():
+    for device in devices:
+        if device["udid"] not in before:
+            subprocess.run(["xcrun", "simctl", "--set", "testing", "delete", device["udid"]], capture_output=True)
+PY
+    fi
+    if [[ "$LOCK_HELD" == 1 ]]; then rm -rf "$LOCK_DIR"; fi
+}
+trap cleanup EXIT
+
+# remember_clones: records the simulator clones that exist now, so cleanup deletes only the ones this run adds.
+remember_clones() {
+    CLONES_BEFORE="$(xcrun simctl --set testing list devices -j 2>/dev/null | python3 -c '
+import json, sys
+data = json.load(sys.stdin) if sys.stdin.readable() else {}
+print(",".join(d["udid"] for ds in data.get("devices", {}).values() for d in ds) or "none")' 2>/dev/null || echo none)"
+}
 
 # Prints the xcodebuild destination. Override with SIM_UDID, or SIM_NAME (default "iPhone 17").
 # Among simulators with that name it picks the oldest runtime >= iOS 26, our minimum.
@@ -60,22 +94,26 @@ if found:
     echo "platform=iOS Simulator,id=$udid"
 }
 
+# acquire_lock: takes the Mac-wide xcodebuild lock for the rest of this script, waiting while another checkout holds it.
 acquire_lock() {
     [[ "$LOCK_HELD" == 1 ]] && return
-    mkdir -p "$ROOT/build"
-    if ! mkdir "$LOCK_DIR" 2>/dev/null; then
-        local pid
+    local told=0 pid owner
+    until mkdir "$LOCK_DIR" 2>/dev/null; do
         pid="$(cat "$LOCK_DIR/pid" 2>/dev/null || true)"
-        if [[ -n "$pid" ]] && kill -0 "$pid" 2>/dev/null; then
-            echo "error: another xcodebuild is running in this checkout (pid $pid)" >&2
-            exit 1
+        owner="$(cat "$LOCK_DIR/root" 2>/dev/null || true)"
+        if [[ -n "$pid" ]] && ! kill -0 "$pid" 2>/dev/null; then
+            rm -rf "$LOCK_DIR"
+            continue
         fi
-        rm -rf "$LOCK_DIR"
-        mkdir "$LOCK_DIR"
-    fi
+        if [[ "$told" == 0 ]]; then
+            echo "Another xcodebuild is running on this Mac (pid ${pid:-?}, ${owner:-another checkout}): waiting for it..."
+            told=1
+        fi
+        sleep 5
+    done
     echo $$ > "$LOCK_DIR/pid"
+    echo "$ROOT" > "$LOCK_DIR/root"
     LOCK_HELD=1
-    trap 'rm -rf "$LOCK_DIR"' EXIT
 }
 
 # run_xcodebuild <log-name> <xcodebuild arguments...>
@@ -95,7 +133,8 @@ run_xcodebuild() {
 
     xcodebuild "$@" \
         -project "$ROOT/BelloHub.xcodeproj" \
-        -derivedDataPath "$DERIVED_DATA" > "$LAST_LOG" 2>&1 &
+        -derivedDataPath "$DERIVED_DATA" \
+        -clonedSourcePackagesDirPath "$PACKAGES" > "$LAST_LOG" 2>&1 &
     local build_pid=$!
 
     local last_size=-1 idle_since=$SECONDS size hung=0
@@ -136,4 +175,43 @@ test_run_finished() {
 # real_warnings <log>: the warnings in a full log, minus the known tool noise.
 real_warnings() {
     grep -E 'warning:' "$1" | grep -v "$TOOL_NOISE" || true
+}
+
+# summarize <xcresult>: one line of counts and every failure with its message, read from the result bundle (the log's
+# own lines can hide a failure among thousands of passing ones).
+summarize() {
+    [[ -d "$1" ]] || return 0
+    xcrun xcresulttool get test-results summary --path "$1" 2>/dev/null | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+seconds = d.get("finishTime", 0) - d.get("startTime", 0)
+print("Result: %s: %d passed, %d failed, %d skipped, %d expected failures in %.0f s" % (
+    d.get("result"), d.get("passedTests", 0), d.get("failedTests", 0), d.get("skippedTests", 0),
+    d.get("expectedFailures", 0), seconds))
+for failure in d.get("testFailures", []):
+    print("  failed: " + (failure.get("testIdentifierString") or failure.get("testName") or "?"))
+    print("    " + failure.get("failureText", "").replace("\n", "\n    "))
+' || true
+    echo "Result bundle: ${1#"$ROOT"/}"
+    # Keep the ten newest bundles: they are large.
+    ls -1dt "$RESULTS_DIR"/*.xcresult 2>/dev/null | tail -n +11 | while read -r old; do rm -rf "$old"; done
+}
+
+# relaunches <log>: fails when a test process was started again in the middle of a run. A test past its time allowance
+# makes Xcode kill the whole process; the tests still waiting in it never run and are counted nowhere (the CueStudio
+# scripts lost a third of their unit tests that way for two weeks, under a summary with one failure).
+relaunches() {
+    [[ -f "$1" ]] || return 0
+    python3 - "$1" <<'PY'
+import re, sys
+processes = {}
+for line in open(sys.argv[1], errors="replace"):
+    for name, pid in re.findall(r" on '(.+?) \((\d+)\)'", line):
+        processes.setdefault(name, set()).add(pid)
+again = {name: pids for name, pids in processes.items() if len(pids) > 1}
+for name, pids in again.items():
+    print("error: the test process on %s was started %d times: a test ran past its time allowance and Xcode killed it." % (name, len(pids)))
+    print("  The tests waiting in it never ran and are not in the counts above. Fix the test that ran out of time.")
+sys.exit(1 if again else 0)
+PY
 }
