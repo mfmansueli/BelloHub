@@ -55,6 +55,13 @@ export interface AccountDoc {
   plan: { state: PlanState; expiresAt?: Timestamp; source?: 'appStore' };
   /** Written by functions only. Never decremented. */
   registrations: { count: number; freeLimit: number };
+  /**
+   * D61: new phones booking online wait for her approval (`freeRegistrationsUsed`). Written by her iPhone through
+   * `setHoldNewClients` on purpose: since D59 the plan is decided on the iPhone, so this is NOT a server-owned sensitive
+   * field like `plan` (a modified app could leave it off, as it could skip the in-app gate). Absent means off.
+   */
+  holdNewClients?: boolean;
+  holdNewClientsAt?: Timestamp;
   inboxKeyring: InboxKeyringEntry[];
   /** When the cleanup job should drop retired keys that no envelope can reference any more (absent: nothing to drop). */
   inboxKeyringPruneAt?: Timestamp;

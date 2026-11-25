@@ -4,11 +4,13 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
 import { AppError } from '../../src/lib/errors.js';
 import { ts, refs } from '../../src/lib/store.js';
+import { respondBookingRequest } from '../../src/owner/respondBookingRequest.js';
+import { setHoldNewClients } from '../../src/owner/setHoldNewClients.js';
 import { holdSlot } from '../../src/public/holdSlot.js';
 import { ANA, BIA, asBooked, book, bookingDoc } from '../support/booking.js';
 import type { Outcome } from '../support/booking.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
-import { ADDON, FRIDAY_10, SERVICE, seedProfessional, captureWorld, restoreWorld } from '../support/seed.js';
+import { ADDON, FRIDAY_10, SERVICE, ownerContext, seedProfessional, captureWorld, restoreWorld } from '../support/seed.js';
 import type { Professional, World } from '../support/seed.js';
 
 const env = createTestEnv();
@@ -356,6 +358,95 @@ describe('createBooking: the free registrations (D42)', () => {
     expect(results.map((result) => asBooked(result).status)).toEqual(['confirmed', 'confirmed']);
     expect(await registrations()).toBe(11);
   }, 60_000);
+});
+
+describe('createBooking: new clients wait while her iPhone holds them (D61)', () => {
+  const owner = () => ownerContext(pro.uid);
+  const setHold = (hold: boolean) => env.call(setHoldNewClients, { hold }, owner());
+
+  it('holds a new phone for her approval with the free-registration reason, even when the page confirms by itself', async () => {
+    expect(await setHold(true)).toEqual({ ok: true });
+
+    const outcome = asBooked(await book(env, pro, { client: BIA }));
+
+    expect(outcome.status).toBe('pendingApproval');
+    const stored = await bookingDoc(env, outcome.bookingId);
+    expect(stored.pendingReason).toBe('freeRegistrationsUsed');
+    // The client's page learns nothing about plans or limits: the answer carries no reason at all.
+    expect(Object.keys(outcome)).not.toContain('pendingReason');
+    expect(JSON.stringify(outcome)).not.toMatch(/registration|plan|subscription/i);
+    // Nothing is counted until she approves.
+    expect(await registrations()).toBe(0);
+  });
+
+  it('never holds a client she already has', async () => {
+    asBooked(await book(env, pro, { startsAt: '2026-10-02T12:00:00.000Z' }));
+    await setHold(true);
+
+    const again = asBooked(await book(env, pro, { startsAt: '2026-10-02T17:00:00.000Z' }));
+
+    expect(again.status).toBe('confirmed');
+    expect((await bookingDoc(env, again.bookingId)).pendingReason).toBeUndefined();
+  });
+
+  it('confirms new clients as before while the flag is off, or after her iPhone turns it off', async () => {
+    const first = asBooked(await book(env, pro, { startsAt: '2026-10-02T12:00:00.000Z' }));
+    expect(first.status).toBe('confirmed');
+
+    await setHold(true);
+    await setHold(false);
+    const second = asBooked(await book(env, pro, { client: BIA, startsAt: '2026-10-02T17:00:00.000Z' }));
+
+    expect(second.status).toBe('confirmed');
+    expect(await registrations()).toBe(2);
+  });
+
+  it('keeps her own "confirm new clients" switch as it was when the flag is off', async () => {
+    await refs(env.deps.db).profile(pro.slug).update({ 'booking.requiresApproval': true });
+
+    const outcome = asBooked(await book(env, pro, { client: BIA }));
+
+    expect((await bookingDoc(env, outcome.bookingId)).pendingReason).toBe('newClient');
+  });
+
+  it('lets her approve a held client: the server never refuses for the plan', async () => {
+    await setHold(true);
+    const held = asBooked(await book(env, pro, { client: BIA }));
+
+    const answer = await env.call(respondBookingRequest, { bookingId: held.bookingId, decision: 'approve' }, owner());
+
+    expect(answer).toEqual({ status: 'confirmed' });
+    expect((await bookingDoc(env, held.bookingId)).pendingReason).toBeUndefined();
+    expect(await registrations()).toBe(1);
+  });
+});
+
+describe('setHoldNewClients: the flag write (D61)', () => {
+  const account = async () => (await refs(env.deps.db).account(pro.uid).get()).data() as { holdNewClients?: boolean; holdNewClientsAt?: unknown };
+
+  it('stores the flag on her account, and the same value twice changes nothing', async () => {
+    await env.call(setHoldNewClients, { hold: true }, ownerContext(pro.uid));
+    await env.call(setHoldNewClients, { hold: true }, ownerContext(pro.uid));
+    expect((await account()).holdNewClients).toBe(true);
+    expect((await account()).holdNewClientsAt).toBeDefined();
+
+    await env.call(setHoldNewClients, { hold: false }, ownerContext(pro.uid));
+    expect((await account()).holdNewClients).toBe(false);
+  });
+
+  it('creates her account when she has none yet, so the flag is there when she goes online', async () => {
+    await env.call(setHoldNewClients, { hold: true }, ownerContext('pro-not-online'));
+
+    const created = (await refs(env.deps.db).account('pro-not-online').get()).data() as { holdNewClients?: boolean };
+    expect(created.holdNewClients).toBe(true);
+  });
+
+  it('is for the signed-in owner only, with a strict boolean input', async () => {
+    await expect(env.call(setHoldNewClients, { hold: true })).rejects.toMatchObject({ code: 'UNAUTHENTICATED' });
+    await expect(env.call(setHoldNewClients, { hold: 'yes' }, ownerContext(pro.uid))).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(env.call(setHoldNewClients, { hold: true, uid: 'someone-else' }, ownerContext(pro.uid))).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+    await expect(env.call(setHoldNewClients, {}, ownerContext(pro.uid))).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
+  });
 });
 
 describe('createBooking: holds', () => {

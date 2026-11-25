@@ -104,10 +104,11 @@ describe('no-show counting (D13)', () => {
   });
 });
 
-describe('who waits for approval (D13, D15, D42)', () => {
+describe('who waits for approval (D13, D15, D42, D61)', () => {
   const base = {
     confirmNewClients: false,
     isNewClient: true,
+    holdNewClients: false,
     noShowAction: undefined,
     noShowLimitReached: false
   } as const;
@@ -121,9 +122,18 @@ describe('who waits for approval (D13, D15, D42)', () => {
     expect(approvalReason({ ...base, confirmNewClients: true, isNewClient: false })).toBeNull();
   });
 
-  it('never holds a new client for the free registrations (D59: the plan is checked on her iPhone)', () => {
+  it('holds a new client for the free registrations only when her iPhone set the flag (D61)', () => {
     expect(approvalReason(base)).toBeNull();
-    expect(approvalReason({ ...base, isNewClient: false })).toBeNull();
+    expect(approvalReason({ ...base, holdNewClients: true })).toBe('freeRegistrationsUsed');
+    // The free-registration reason wins over her own switch, so the app knows to offer the plan.
+    expect(approvalReason({ ...base, holdNewClients: true, confirmNewClients: true })).toBe('freeRegistrationsUsed');
+    // A returning client (a phone she already has) keeps booking freely.
+    expect(approvalReason({ ...base, holdNewClients: true, isNewClient: false })).toBeNull();
+  });
+
+  it('puts the no-show limit before the free registrations', () => {
+    const noShow = { noShowLimitReached: true, noShowAction: 'approveNewBookings' } as const;
+    expect(approvalReason({ ...base, ...noShow, holdNewClients: true })).toBe('noShowLimit');
   });
 
   it('waits when the no-show limit is reached with the approve action, new or not', () => {
