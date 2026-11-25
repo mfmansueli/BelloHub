@@ -811,8 +811,11 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Home and Alerts**: "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
   every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit. An
   optional evening notification says only a count.
-- **Options**: "+ Add" chips on techniques, products, her fields' choices and the client's preferences, sensitivities
-  and recurring requests open `OptionAddSheet` (suggestions while typing, create and select, "Only this time" or "Save
+- **Client knowledge (4.4)**: the private note, then four lists: allergies (first, rose chips on the profile; they feed
+  the allergy notices on the profile, the appointment, Before you start and the export), sensitivities, preferences
+  and recurring requests.
+- **Options**: "+ Add" chips on techniques, products, her fields' choices and the client's allergies, preferences,
+  sensitivities and recurring requests open `OptionAddSheet` (suggestions while typing, create and select, "Only this time" or "Save
   to reuse"). More → Personalization renames, reorders, archives and restores; written records keep their words.
 - **Documents**: four parts, private documentation, sent by the client, sharing with the client and portfolio use; a
   consent can name the visit it belongs to.

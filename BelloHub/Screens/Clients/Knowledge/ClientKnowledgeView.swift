@@ -132,7 +132,9 @@ struct ClientKnowledgeView: View {
                 } header: {
                     header(section.title)
                 } footer: {
-                    if section == .recurringRequests {
+                    if section == .allergies {
+                        Text("clientKnowledge.allergies.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    } else if section == .recurringRequests {
                         Text(footer).font(Typography.footnote).foregroundStyle(Palette.ink2)
                     }
                 }

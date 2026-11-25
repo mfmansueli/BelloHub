@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// "Client knowledge" on the profile: what she wrote about this client in three short lists, as quiet chips. With
+/// "Client knowledge" on the profile: what she wrote about this client in short lists, as quiet chips. With
 /// nothing written it says so and offers the way in. Editing is a separate screen (`ClientKnowledgeView`).
 struct KnowledgeSummaryCard: View {
     let client: Client
@@ -43,14 +43,14 @@ struct KnowledgeSummaryCard: View {
         KnowledgeSection.allCases.contains { !$0.entries(of: client).isEmpty }
     }
 
-    /// Sensitivities are the ones to be careful about, so they take the rose wash; the rest are quiet.
+    /// Allergies and sensitivities are the ones to be careful about, so they take the rose wash; the rest are quiet.
     private func chip(_ entry: String, section: KnowledgeSection) -> some View {
-        let isSensitivity = section == .sensitivities
+        let isCareful = section == .allergies || section == .sensitivities
         return Text(verbatim: entry)
             .font(Typography.meta)
-            .foregroundStyle(isSensitivity ? Palette.roseDeepText : Palette.ink)
+            .foregroundStyle(isCareful ? Palette.roseDeepText : Palette.ink)
             .padding(.horizontal, Spacing.row)
             .frame(minHeight: 32)
-            .background(isSensitivity ? Palette.roseWash : Palette.sunken, in: Capsule())
+            .background(isCareful ? Palette.roseWash : Palette.sunken, in: Capsule())
     }
 }

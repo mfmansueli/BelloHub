@@ -9,6 +9,7 @@ extension KnowledgeSection {
     /// The heading of the list, in the reader's language.
     var title: LocalizedStringKey {
         switch self {
+        case .allergies: "clientKnowledge.section.allergies"
         case .sensitivities: "clientKnowledge.section.sensitivities"
         case .preferences: "clientKnowledge.section.preferences"
         case .recurringRequests: "clientKnowledge.section.recurringRequests"
