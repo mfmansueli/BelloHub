@@ -47,6 +47,23 @@ final class AccountUITests: XCTestCase {
         XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
     }
 
+    /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
+    func testLanguageAndRegionShowsTheTimeZoneAndAsksBeforeDroppingChanges() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        app.tapButton("account.languageRegionRow")
+        XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitForExistence(timeout: 5)
+            || app.element("languageRegion.timeZoneMenu").waitForExistence(timeout: 2), "the time zone is shown")
+        XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
+
+        app.tapButton("languageRegion.region.DE")
+        app.tapButton("languageRegion.cancelButton")
+        app.tapButton("languageRegion.discardButton")
+        XCTAssertTrue(app.buttons["account.languageRegionRow"].waitForExistence(timeout: 5), "back on Account")
+        XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
+    }
+
     /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
     func testTheBackupKeyIsOptionalAndRevealsBehindFaceID() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
@@ -82,6 +99,9 @@ final class AccountUITests: XCTestCase {
         openMore(app)
         app.tapButton("more.accountRow")
         XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        // Apple gives no phone: no empty "Sign-in phone" fact (the profession fact is there).
+        XCTAssertTrue(app.element("account.professionRow").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("account.phoneRow").exists, "an Apple account has no sign-in phone to show")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
@@ -95,12 +115,61 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["welcome.phoneButton"].waitForExistence(timeout: 8))
     }
 
+    /// ENTRY-03: with a plan, the delete sheet says Apple keeps billing and offers Manage subscription; without one,
+    /// it says nothing about it.
+    func testDeletingWithAPlanPointsToTheSubscription() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "active"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        app.bringIntoView(app.buttons["account.deleteButton"])
+        app.tapButton("account.deleteButton")
+        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].exists)
+        app.tapButton("deleteAccount.keepButton")
+
+        app.terminate()
+        let free = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
+        openMore(free)
+        free.tapButton("more.accountRow")
+        free.bringIntoView(free.buttons["account.deleteButton"])
+        free.tapButton("account.deleteButton")
+        XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
+    }
+
+    /// SET-20: with no mail app (the Simulator has none), Write to support says so and offers to copy the address.
+    func testWriteToSupportWithoutMailOffersTheAddress() throws {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        app.tapButton("help.contactButton")
+        let copy = app.buttons["help.noMail.copyButton"].firstMatch
+        guard copy.waitForExistence(timeout: 5) else {
+            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
+        }
+        copy.tap()
+        XCTAssertTrue(app.waitUntilGone(copy))
+        XCTAssertTrue(app.buttons["help.contactButton"].exists)
+    }
+
     func testMoreOpensTheAIAssistant() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
         app.bringIntoView(app.buttons["more.aiSettingsRow"])
         app.tapButton("more.aiSettingsRow")
         XCTAssertTrue(app.element("aiSettings.screen").waitForExistence(timeout: 30))
+
+        // SET-17: Record fields from here can limit a field to some services too.
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["aiSettings.fieldsRow"]))
+        app.tapButton("aiSettings.fieldsRow")
+        let field = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.field.'")).firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 8))
+        field.swipeLeft()
+        let action = app.buttons
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.services.action.'")).firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 5))
+        action.tap()
+        XCTAssertTrue(app.buttons["recordTemplate.services.save"].waitForExistence(timeout: 5), "the services sheet")
     }
 
     func testPlanScreenAndPaywall() {

@@ -13,6 +13,8 @@ enum MoreRoute: Hashable, Sendable {
     case products
     /// 6.7 BookingSettings (6.8 ShareLink, 6.15 NoShowPolicy and 6.16 CancelPolicy open from it).
     case bookingPage
+    /// 6.8 Share your link on its own, for doors outside the booking page (Integrations' Instagram bio link, SET-19).
+    case shareLink
     /// 6.5 Availability.
     case availability
     /// 6.10 Credentials.
@@ -60,7 +62,7 @@ enum MoreRoute: Hashable, Sendable {
 
     var section: Section {
         switch self {
-        case .services, .products, .bookingPage, .availability, .credentials, .team: .business
+        case .services, .products, .bookingPage, .shareLink, .availability, .credentials, .team: .business
         case .tags, .recordTemplate, .formTemplates, .personalization: .clients
         case .quickReplies: .messages
         case .plan, .notifications, .aiSettings, .integrations, .privacy, .exportAll, .recoveryKey, .help: .preferences

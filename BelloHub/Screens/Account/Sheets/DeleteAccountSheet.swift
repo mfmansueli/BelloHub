@@ -14,6 +14,8 @@ struct DeleteAccountSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.colorScheme) private var colorScheme
+    /// Optional so previews without a store still build; the app always provides one.
+    @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @State private var showsExport = false
 
     var body: some View {
@@ -59,12 +61,31 @@ struct DeleteAccountSheet: View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
             Text("account.delete.offer.message").font(Typography.body).foregroundStyle(Palette.ink)
             InlineNotice(style: .warning, title: "account.delete.offer.warning")
+            if AccountRules.showsSubscriptionNotice(hasActivePlan: subscription?.hasActivePlan ?? false) {
+                subscriptionNotice
+            }
             Button { showsExport = true } label: { Text("account.delete.exportFirst") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("deleteAccount.exportButton")
             Button { viewModel.send(.proceeded) } label: { Text("account.delete.continue") }
                 .buttonStyle(.belloDestructive)
                 .accessibilityIdentifier("deleteAccount.continueButton")
+        }
+    }
+
+    /// App Store guideline 5.1.1(v), ENTRY-03: deleting the account does not stop Apple's billing, so with a plan the
+    /// sheet says so and opens her App Store subscriptions.
+    private var subscriptionNotice: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(
+                style: .info, title: "account.delete.subscription.title", message: "account.delete.subscription.message"
+            )
+            .accessibilityIdentifier("deleteAccount.subscriptionNotice")
+            Button { Task { await subscription?.manageSubscription() } } label: {
+                Text("plan.manage")
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("deleteAccount.manageSubscriptionButton")
         }
     }
 

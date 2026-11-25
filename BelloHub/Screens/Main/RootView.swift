@@ -267,7 +267,8 @@ extension RootView {
             case .setup:
                 SetupView(
                     profile: profile, regions: regions, suggestedName: session.user?.displayName,
-                    progress: setupProgress,
+                    progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
+                    signInMethod: session.user?.method,
                     onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )

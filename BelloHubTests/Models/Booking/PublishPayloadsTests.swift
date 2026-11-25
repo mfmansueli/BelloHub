@@ -17,6 +17,19 @@ struct PublishPayloadsTests {
 
     // MARK: - Readiness
 
+    @Test("A page lists at most 60 services, the first in her order, as the server allows (SET-15)")
+    func servicesLimit() {
+        let many = (0..<61).map { Service(name: "S\($0)", durationMinutes: 30, isActive: true, position: $0) }
+        #expect(PublishPayloads.leavesServicesOut(many))
+        #expect(!PublishPayloads.leavesServicesOut(Array(many.prefix(60))))
+        let extraInactive = Array(many.prefix(60)) + [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        #expect(!PublishPayloads.leavesServicesOut(extraInactive))
+        let sent = profile(makePublishInputs(services: many)).services
+        #expect(sent.count == 60)
+        #expect(sent.first?.name == "S0")
+        #expect(sent.last?.name == "S59")
+    }
+
     @Test("A page needs an address and at least one active service; the workplace is optional")
     func blockers() {
         #expect(PublishPayloads.blocker(makePublishInputs()) == nil)

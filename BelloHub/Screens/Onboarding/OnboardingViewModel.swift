@@ -25,8 +25,16 @@ final class OnboardingViewModel {
     private(set) var isSaving = false
     private(set) var errorMessage: String?
     private(set) var result: OnboardingResult?
+    /// Why the "WhatsApp for clients" number cannot be right; set when she tries to continue, cleared as she types.
+    private(set) var clientWhatsAppFailure: PhoneNormalizer.Failure?
 
     private let profile: ProfileService
+    /// Where the setup stores her "WhatsApp for clients" choice (the booking setup); nil in tests that do not need it.
+    private let bookingSetup: BookingSetupService?
+    /// Her sign-in phone, which the WhatsApp field starts with; nil for Sign in with Apple.
+    let signInPhone: String?
+    /// How she signed in: Back on About you asks "Use another Apple ID?" or "Use another phone number?".
+    let signInMethod: SignInMethod?
     let regions: RegionCatalog
     private let progress: OnboardingProgressStore?
     private let deviceTimeZoneID: String
@@ -40,6 +48,9 @@ final class OnboardingViewModel {
         profile: ProfileService,
         regions: RegionCatalog = RegionCatalog(presets: []),
         progress: OnboardingProgressStore? = nil,
+        bookingSetup: BookingSetupService? = nil,
+        signInPhone: String? = nil,
+        signInMethod: SignInMethod? = nil,
         deviceTimeZoneID: String = TimeZone.current.identifier,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
@@ -52,6 +63,9 @@ final class OnboardingViewModel {
         self.profile = profile
         self.regions = regions
         self.progress = progress
+        self.bookingSetup = bookingSetup
+        self.signInPhone = signInPhone
+        self.signInMethod = signInMethod
         self.deviceTimeZoneID = deviceTimeZoneID
         self.now = now
         self.makeID = makeID
@@ -64,6 +78,7 @@ final class OnboardingViewModel {
 
     func goNext() {
         guard canContinue, let next = step.next else { return }
+        if step == .about, !checkClientWhatsApp() { return }
         isMovingForward = true
         step = next
     }
@@ -84,6 +99,51 @@ final class OnboardingViewModel {
 
     func setRegion(_ preset: RegionPreset) {
         draft.changeRegion(to: preset, deviceTimeZoneID: deviceTimeZoneID)
+    }
+
+    // MARK: - WhatsApp for clients
+
+    /// What the field shows: what she typed, else her sign-in phone written the international way, else nothing.
+    var clientWhatsAppText: String {
+        if let typed = draft.clientWhatsApp { return typed }
+        guard let signInPhone else { return "" }
+        return PhoneFormatter(catalog: regions).international(signInPhone)
+    }
+
+    func setClientWhatsApp(_ text: String) {
+        draft.clientWhatsApp = text
+        clientWhatsAppFailure = nil
+    }
+
+    /// The number in E.164 in her business region, or why it cannot be right. Empty is fine: the field is optional.
+    private var normalizedClientWhatsApp: Result<String, PhoneNormalizer.Failure>? {
+        guard let typed = draft.clientWhatsApp, !typed.trimmingCharacters(in: .whitespaces).isEmpty,
+              let region else { return nil }
+        return PhoneNormalizer(catalog: regions).normalize(typed, defaultRegion: region)
+    }
+
+    /// False (with the reason on the field) when she typed a number that cannot be right.
+    private func checkClientWhatsApp() -> Bool {
+        if case .failure(let reason) = normalizedClientWhatsApp {
+            clientWhatsAppFailure = reason
+            return false
+        }
+        clientWhatsAppFailure = nil
+        return true
+    }
+
+    /// What is left before clients can book her, for the Ready screen (ENTRY-01).
+    var readyNextSteps: [ReadyNextSteps.Item] {
+        ReadyNextSteps.items(whatsAppChoice: clientWhatsAppChoice, signInPhone: signInPhone)
+    }
+
+    /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
+    var clientWhatsAppChoice: String? {
+        var normalized: String?
+        if case .success(let e164) = normalizedClientWhatsApp { normalized = e164 }
+        return ClientWhatsApp.setupChoice(
+            typed: draft.clientWhatsApp, normalized: normalized, signInPhone: signInPhone
+        )
     }
 
     // MARK: - Profession
@@ -200,6 +260,7 @@ final class OnboardingViewModel {
         let built = OnboardingBuilder.build(draft: draft, catalog: catalog, now: now(), makeID: makeID)
         do {
             try await profile.saveOnboarding(built)
+            await storeClientWhatsApp(timeZoneID: built.profile.timeZoneID)
             result = built
             progress?.clear()
             onFinished()
@@ -212,6 +273,20 @@ final class OnboardingViewModel {
     }
 
     // MARK: - Private
+
+    /// Best effort: the workspace is saved already, and a number that did not reach the booking setup is one she sets
+    /// again in More, Booking page, WhatsApp for clients; failing the whole setup over it would be worse.
+    private func storeClientWhatsApp(timeZoneID: String) async {
+        guard let choice = clientWhatsAppChoice, let bookingSetup else { return }
+        do {
+            if !bookingSetup.hasLoaded { try await bookingSetup.load(timeZoneID: timeZoneID) }
+            var setup = bookingSetup.setup
+            setup.clientWhatsAppE164 = choice
+            try await bookingSetup.saveSetup(setup)
+        } catch {
+            return
+        }
+    }
 
     private func saveProgress() {
         guard result == nil else { return }

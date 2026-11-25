@@ -142,6 +142,9 @@ final class BookingSettingsViewModel {
         PublishPayloads.firstPublishBlocker(slug: setup.slug, services: services) == nil
     }
 
+    /// More active services than a page lists: Booking page says only the first ones show (SET-15).
+    var leavesServicesOut: Bool { PublishPayloads.leavesServicesOut(services) }
+
     var showsSkeleton: Bool { isLoading && !hasLoaded }
 
     var saveErrorMessage: String? { editor.saveErrorMessage ?? availabilityErrorMessage }
