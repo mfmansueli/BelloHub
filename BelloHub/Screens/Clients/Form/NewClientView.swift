@@ -71,7 +71,7 @@ struct NewClientView: View {
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isDirty)
-        .sheet(isPresented: $model.showsPaywall) { PaywallSheet() }
+        .sheet(isPresented: $model.showsPaywall, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
         .sheet(isPresented: $showsImport) {
             ImportClientsView(onViewClients: {
                 showsImport = false

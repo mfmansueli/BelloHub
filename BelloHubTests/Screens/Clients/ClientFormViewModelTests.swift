@@ -107,6 +107,33 @@ struct ClientFormViewModelTests {
         #expect(model.showsPaywall && model.finish == nil)
     }
 
+    @Test("A plan bought on the paywall lets the save go on by itself; closing it without one does nothing (CLI-13)")
+    func paywallClosedContinuesTheSave() async throws {
+        let world = try await ClientsWorld.make()
+        let registrar = FakeClientRegistrar()
+        registrar.outcome = .needsSubscription
+        registrar.needsPlan = true
+        let model = newModel(world, registrar: registrar)
+        model.draft.name = "Ana"
+        fillValidContact(model)
+        await model.saveAsync()
+        #expect(model.showsPaywall)
+
+        // Closed without buying: nothing is saved again and the paywall stays closed.
+        model.showsPaywall = false
+        await model.paywallClosedAsync()
+        #expect(registrar.registered.count == 1 && model.finish == nil && !model.showsPaywall)
+
+        // Bought: the next close saves the client and opens her profile.
+        await model.saveAsync()
+        model.showsPaywall = false
+        registrar.needsPlan = false
+        registrar.outcome = .registered
+        await model.paywallClosedAsync()
+        #expect(registrar.registered.count == 3)
+        #expect(model.finish == .registered(fixedID))
+    }
+
     @Test("A number another client has shows a notice with her id, until the number is changed")
     func duplicateNumber() async throws {
         let world = try await ClientsWorld.make()

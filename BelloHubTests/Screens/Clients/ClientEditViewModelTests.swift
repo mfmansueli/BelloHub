@@ -124,6 +124,22 @@ struct ClientEditViewModelTests {
         #expect(stored.isArchived && stored.email == "ana@example.com")
     }
 
+    @Test("Archiving with a field that has a problem says so instead of doing nothing (CLI-11)")
+    func archiveWithAProblemSaysSo() async throws {
+        let world = try await ClientsWorld.make()
+        let ana = makeListedClient(name: "Ana Costa")
+        try await world.repository.save(ana)
+        let model = await editModel(world, ana, registrar: ClientRegistrationService(vault: world.vault))
+        model.draft.email = "not an e-mail"
+        model.draft.confirmEmail = "not an e-mail"
+
+        model.setArchived(true)
+        #expect(await Wait.untilMain { model.errorMessage != nil }, "the archive did nothing and said nothing")
+
+        #expect(model.finish == nil && model.emailIssue != nil)
+        #expect(try await world.repository.client(id: ana.id)?.isArchived == false)
+    }
+
     @Test("Restoring brings an archived client back to the lists")
     func restore() async throws {
         let world = try await ClientsWorld.make()
