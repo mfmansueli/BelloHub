@@ -367,22 +367,6 @@
    "مرحبًا {name}! بعد {service}: يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم، ومراسلتي إذا بدا أي شيء غير معتاد."
   ],
   [
-   "clientText.aftercareGeneral",
-   "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
-   "Keep the area clean and avoid heat and direct sun today.",
-   "Mantenha a região limpa e evite calor e sol direto hoje.",
-   "Mantenha a zona limpa e evite calor e sol direto hoje.",
-   "Mantén la zona limpia y evita el calor y el sol directo hoy.",
-   "Mantén la zona limpia y evita el calor y el sol directo hoy.",
-   "Tieni la zona pulita ed evita calore e sole diretto oggi.",
-   "Gardez la zone propre et évitez la chaleur et le soleil direct aujourd'hui.",
-   "Halten Sie den Bereich sauber und meiden Sie heute Hitze und direkte Sonne.",
-   "Bölgeyi temiz tutun ve bugün sıcaktan ve doğrudan güneşten kaçının.",
-   "Jaga area tetap bersih dan hindari panas serta sinar matahari langsung hari ini.",
-   "उस जगह को साफ़ रखें और आज गर्मी और सीधी धूप से बचें।",
-   "يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم."
-  ],
-  [
    "treatmentFlow.saved.aftercare.message",
    "Saved step after a visit: offer to send the service's standard aftercare text (never what the record says about this client) with the check-in link.",
    "Send this service's aftercare and a check-in link.",

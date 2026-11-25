@@ -80,7 +80,11 @@ final class MessageClientViewModel {
     /// The text as it will open, filled in for this visit. Until the client's own link is ready it shows her booking
     /// page; Open waits for the link.
     var text: String? {
-        guard let visit, let reply = selectedReply else { return nil }
+        guard let visit, let selected = selectedReply else { return nil }
+        let opensCheckIn = linkChoice.map {
+            ClientLinkPlan.linksToCheckIn($0, endsAt: visit.appointment.endsAt, now: now())
+        } ?? false
+        let reply = AppointmentMessageComposer.template(of: selected, hasCheckInLink: opensCheckIn)
         let link = linkChoice.flatMap {
             ClientLinkPlan.messageLink($0, builtInKey: reply.builtInKey, endsAt: visit.appointment.endsAt, now: now())
         } ?? bookingPage?.messageText
@@ -88,11 +92,17 @@ final class MessageClientViewModel {
             client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
             businessName: effectiveBusinessName
         )
-        values.aftercare = AppointmentMessageComposer.aftercare(service: serviceAftercare, in: business.localization)
+        values.aftercare = AppointmentMessageComposer.aftercare(service: serviceAftercare)
         return AppointmentMessageComposer.text(
             for: .quickReply(reply), values: values,
             localization: business.localization, formatters: business.messageFormatters
         )
+    }
+
+    /// The Aftercare reply is chosen and the service has no aftercare text of hers: the sheet tells her (for her eyes
+    /// only) that the message carries no care tips, and where to add them.
+    var lacksServiceAftercare: Bool {
+        selectedReply?.builtIn == .aftercare && AppointmentMessageComposer.aftercare(service: serviceAftercare) == nil
     }
 
     private var effectiveBusinessName: String? {
@@ -177,7 +187,7 @@ final class MessageClientViewModel {
         linkChoice = await links.choice(for: appointment, bookingPage: bookingPage)
     }
 
-    /// A service list that cannot be read only costs the service's own words: the general advice fills in.
+    /// A service list that cannot be read only costs the service's own words: the message then has no care tips.
     private func aftercareText(of appointment: Appointment) async -> String? {
         guard let serviceID = appointment.serviceID, let repository = vault.repository else { return nil }
         return (try? await repository.services())?.first { $0.id == serviceID }?.aftercareTemplate

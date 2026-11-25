@@ -55,6 +55,11 @@ enum ClientLinkPlan {
         return link.hasSuffix("/") ? link + checkInPath : link + "/" + checkInPath
     }
 
+    /// Whether the message's link opens the client's check-in page: the client's own link, after the visit.
+    static func linksToCheckIn(_ choice: ClientLinkChoice, endsAt: Date, now: Date) -> Bool {
+        choice.source == .manageLink && choice.link != nil && endsAt <= now
+    }
+
     /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the
     /// booking site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her)
     /// that still holds its time, the soonest first. `nil` when she has none: a visit added by hand and kept off the

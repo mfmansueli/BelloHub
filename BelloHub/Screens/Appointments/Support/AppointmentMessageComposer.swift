@@ -68,13 +68,20 @@ enum AppointmentMessageComposer {
         )
     }
 
-    /// `{aftercare}`: the service's own aftercare text, or the general advice when it has none.
-    static func aftercare(service template: String?, in localization: AppLocalization) -> String {
+    /// `{aftercare}`: the aftercare text she wrote for the service, or nothing (D66): Bello Hub gives no care advice of
+    /// its own, so without her words the message carries no care tips and the word goes with its line.
+    static func aftercare(service template: String?) -> String? {
         let own = template?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard own.isEmpty else { return own }
-        return LocalizedStringResource(
-            "clientText.aftercareGeneral", defaultValue: "Keep the area clean and avoid heat and direct sun today."
-        ).resolved(in: localization.locale)
+        return own.isEmpty ? nil : own
+    }
+
+    /// The Aftercare reply's `{link}` is the check-in invitation (the client tells how they feel in one tap). A visit
+    /// with no check-in link drops that whole line, so the message never invites a check-in it cannot open.
+    static func template(of reply: QuickReply, hasCheckInLink: Bool) -> QuickReply {
+        guard reply.builtIn == .aftercare, !hasCheckInLink else { return reply }
+        var trimmed = reply
+        trimmed.text = QuickReplyRenderer.withoutLines(of: .link, in: reply.text)
+        return trimmed
     }
 
     private static func isolated(_ value: String, _ localization: AppLocalization) -> String {

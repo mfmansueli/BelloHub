@@ -76,7 +76,7 @@
    "Kapatana kadar dosyada işaretli kalır",
    "Tetap ditandai di berkas sampai kamu mematikannya",
    "जब तक आप बंद न करें, रिकॉर्ड में चिह्नित रहता है",
-   "يبقى معلَّمًا في السجل حتى توقفه"
+   "يبقى معلَّمًا في السجل حتى إيقافه"
   ],
   [
    "incident.followUp.pending",
@@ -140,7 +140,7 @@
    "Haber aldıktan sonra kapat",
    "Matikan setelah kamu menghubungi klien",
    "हालचाल पूछने के बाद इसे बंद करें",
-   "أوقفه بعد أن تسأل عن العميل"
+   "يُرجى إيقافه بعد السؤال عن العميل"
   ],
   [
    "incidentDetail.message",
@@ -194,12 +194,12 @@
    "clientMessage.healthForm.noLink.title",
    "Health form message sheet: the server could not give the client's own link (no visit booked on her booking page, or offline).",
    "No link for the form yet",
-   "Ainda não há link para a ficha",
-   "Ainda não há link para a ficha",
-   "Aún no hay enlace para la ficha",
-   "Aún no hay enlace para la ficha",
-   "Ancora nessun link per la scheda",
-   "Pas encore de lien pour la fiche",
+   "Ainda não há link para a ficha de saúde",
+   "Ainda não há link para a ficha de saúde",
+   "Aún no hay enlace para la ficha de salud",
+   "Aún no hay enlace para la ficha de salud",
+   "Ancora nessun link per la scheda sanitaria",
+   "Pas encore de lien pour la fiche santé",
    "Noch kein Link für den Fragebogen",
    "Form için henüz bağlantı yok",
    "Belum ada tautan untuk formulir",
@@ -210,17 +210,17 @@
    "clientMessage.healthForm.noLink.message",
    "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept in Health and consents).",
    "The form opens from the client's own link, which comes with a visit booked on your booking page. Until then, fill in your form together at the visit and keep it in Health and consents.",
-   "A ficha abre pelo link do próprio cliente, que vem com um atendimento agendado na sua página de agendamento. Até lá, preencham a ficha juntos no atendimento e guarde em Saúde e consentimentos.",
-   "A ficha abre pelo link do próprio cliente, que chega com uma marcação feita na sua página de marcações. Até lá, preencham a ficha juntos na marcação e guarde-a em Saúde e consentimentos.",
-   "La ficha se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, llénenla juntos en la cita y guárdala en Salud y consentimientos.",
-   "La ficha se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, rellenadla juntos en la cita y guárdala en Salud y consentimientos.",
-   "La scheda si apre dal link personale del cliente, che arriva con un appuntamento prenotato sulla tua pagina di prenotazione. Fino ad allora, compilatela insieme all'appuntamento e conservala in Salute e consensi.",
-   "La fiche s'ouvre depuis le lien personnel du client, qui arrive avec un rendez-vous réservé sur votre page de réservation. D'ici là, remplissez-la ensemble au rendez-vous et gardez-la dans Santé et consentements.",
-   "Der Fragebogen öffnet sich über den eigenen Link der Kundschaft, der mit einem Termin über deine Buchungsseite kommt. Bis dahin füllt ihn beim Termin gemeinsam aus und bewahre ihn unter Gesundheit und Einwilligungen auf.",
-   "Form, müşterinin kendi bağlantısından açılır; bu bağlantı randevu sayfandan alınan bir randevuyla gelir. O zamana kadar formu randevuda birlikte doldurun ve Sağlık ve onaylar bölümünde sakla.",
+   "A ficha de saúde abre pelo link do próprio cliente, que vem com um atendimento agendado na sua página de agendamento. Até lá, preencha a ficha de saúde no atendimento, com o cliente, e guarde em Saúde e consentimentos.",
+   "A ficha de saúde abre pelo link do próprio cliente, que chega com uma marcação feita na sua página de marcações. Até lá, preencha a ficha de saúde na marcação, com o cliente, e guarde-a em Saúde e consentimentos.",
+   "La ficha de salud se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, llénala en la cita con el cliente y guárdala en Salud y consentimientos.",
+   "La ficha de salud se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, rellénala en la cita con el cliente y guárdala en Salud y consentimientos.",
+   "La scheda sanitaria si apre dal link personale del cliente, che arriva con un appuntamento prenotato sulla tua pagina di prenotazione. Fino ad allora, compilala all'appuntamento con il cliente e conservala in Salute e consensi.",
+   "La fiche santé s'ouvre depuis le lien personnel du client, qui arrive avec un rendez-vous réservé sur votre page de réservation. D'ici là, remplissez-la ensemble au rendez-vous et gardez-la dans Santé et consentements.",
+   "Der Fragebogen öffnet sich über den eigenen Link der Person, der mit einem Termin über deine Buchungsseite kommt. Bis dahin füll ihn beim Termin gemeinsam aus und bewahre ihn unter Gesundheit und Einwilligungen auf.",
+   "Form, müşterinin kendi bağlantısından açılır; bu bağlantı randevu sayfandan alınan bir randevuyla gelir. O zamana kadar formu randevuda birlikte doldur ve Sağlık ve onaylar bölümünde sakla.",
    "Formulir dibuka dari tautan klien sendiri, yang datang bersama kunjungan yang dipesan di halaman pemesananmu. Sampai saat itu, isi formulir bersama saat kunjungan dan simpan di Kesehatan dan persetujuan.",
    "फ़ॉर्म क्लाइंट के अपने लिंक से खुलता है, जो आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है। तब तक विज़िट पर साथ मिलकर फ़ॉर्म भरें और उसे स्वास्थ्य और सहमतियाँ में रखें।",
-   "يُفتح النموذج من رابط العميل الخاص، الذي يصل مع موعد محجوز عبر صفحة الحجز. حتى ذلك الحين، املآ النموذج معًا في الموعد واحفظه في الصحة والموافقات."
+   "يُفتح النموذج من رابط العميل الخاص، الذي يصل مع موعد محجوز عبر صفحة الحجز. حتى ذلك الحين، يمكن تعبئة النموذج معًا في الموعد وحفظه في الصحة والموافقات."
   ],
   [
    "appointment.sendHealthForm",
@@ -253,6 +253,38 @@
    "Kirim formulir kesehatan",
    "हेल्थ फ़ॉर्म भेजें",
    "إرسال نموذج الصحة"
+  ],
+  [
+   "quickReplies.default.aftercare.text.v2",
+   "The second wording of the built-in Aftercare reply, kept so an unedited reply is upgraded. Keep {name} {service} {aftercare} {link}.",
+   "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}",
+   "Oi, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo parecer estranho, me avise. Daqui a um ou dois dias, me conte com um toque como você está:\n{link}",
+   "Olá, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo lhe parecer estranho, avise-me. Daqui a um ou dois dias, diga-me com um toque como está:\n{link}",
+   "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}",
+   "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}",
+   "Ciao {name}! Dopo {service}:\n{aftercare}\nSe noti qualcosa di strano, scrivimi. Tra un giorno o due, dimmi con un tocco come ti senti:\n{link}",
+   "Bonjour {name} ! Après {service} :\n{aftercare}\nSi quelque chose vous semble inhabituel, écrivez-moi. Dans un jour ou deux, dites-moi en un seul geste comment vous vous sentez :\n{link}",
+   "Hallo {name}! Nach {service}:\n{aftercare}\nFalls Ihnen etwas ungewöhnlich vorkommt, schreiben Sie mir. Sagen Sie mir in ein, zwei Tagen mit einem Tipp, wie es Ihnen geht:\n{link}",
+   "Merhaba {name}! {service} sonrası:\n{aftercare}\nBir şey normal gelmezse bana yazın. Bir iki gün içinde nasıl hissettiğinizi tek dokunuşla bildirin:\n{link}",
+   "Halo {name}! Setelah {service}:\n{aftercare}\nJika ada yang terasa tidak biasa, kabari saya. Dalam satu atau dua hari, beri tahu saya perasaan Anda dengan satu ketukan:\n{link}",
+   "नमस्ते {name}! {service} के बाद:\n{aftercare}\nकुछ भी ठीक न लगे तो मुझे संदेश करें। एक-दो दिन में एक टैप में बताइए कि आप कैसा महसूस कर रहे हैं:\n{link}",
+   "مرحبًا {name}! بعد {service}:\n{aftercare}\nإذا بدا أي شيء غير معتاد، يُرجى مراسلتي. وبعد يوم أو يومين، يمكنك إخباري بنقرة واحدة كيف حالك:\n{link}"
+  ],
+  [
+   "messageClient.aftercare.none",
+   "Message sheet, under the preview of the Aftercare reply, for her eyes only: the visit's service has no aftercare text of hers, so the message carries no care tips (the app gives no advice of its own).",
+   "This service has no aftercare text, so the message has no care tips. You can write them in Services.",
+   "Este serviço não tem texto de cuidados, então a mensagem vai sem dicas de cuidados. Você pode escrevê-las em Serviços.",
+   "Este serviço não tem texto de cuidados, por isso a mensagem segue sem dicas de cuidados. Pode escrevê-las em Serviços.",
+   "Este servicio no tiene texto de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes escribirlos en Servicios.",
+   "Este servicio no tiene texto de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes escribirlos en Servicios.",
+   "Questo servizio non ha un testo di cura, quindi il messaggio non contiene consigli. Puoi scriverli in Servizi.",
+   "Cette prestation n'a pas de texte de soins : le message ne contient donc pas de conseils. Vous pouvez les écrire dans Prestations.",
+   "Diese Leistung hat keinen Pflegetext, deshalb enthält die Nachricht keine Pflegetipps. Du kannst sie unter Leistungen schreiben.",
+   "Bu hizmetin bakım metni yok, bu yüzden mesajda bakım önerisi yok. Bunları Hizmetler bölümünde yazabilirsin.",
+   "Layanan ini belum punya teks perawatan, jadi pesannya tanpa tips perawatan. Kamu bisa menulisnya di Layanan.",
+   "इस सेवा का कोई आफ़्टरकेयर टेक्स्ट नहीं है, इसलिए संदेश में देखभाल के सुझाव नहीं हैं। आप इन्हें सेवाएँ में लिख सकते हैं।",
+   "لا يوجد نص عناية لهذه الخدمة، لذا لا تتضمن الرسالة نصائح عناية. يمكنك كتابتها في الخدمات."
   ]
  ]
 }
