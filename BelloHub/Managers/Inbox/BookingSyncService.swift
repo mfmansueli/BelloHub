@@ -189,6 +189,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
             snapshot.bookings = fetchedBookings
             snapshot.rescheduleRequests = fetchedRequests
             snapshot.waitlist = fetchedWaitlist
+            snapshot.dropExpiredOffers(now: now())
             snapshot.syncedAt = now()
             answering = answering.filter { id in
                 fetchedBookings.contains { $0.id == id && $0.isPendingRequest }
@@ -271,29 +272,16 @@ final class BookingSyncService: LinkVisitChangeReporting {
         queue.enqueue(.resetNoShowCount(phone: phone))
     }
 
-    /// Offers a time to somebody waiting (2.9). Needs the server's answer now, so it is not queued.
-    func offer(_ offer: WaitlistOffer) async throws -> WaitlistOfferOutcome {
-        let outcome = try await repository.offerWaitlistSlot(offer)
-        if case .offered = outcome, let index = snapshot.waitlist.firstIndex(where: { $0.id == offer.waitlistId }) {
-            snapshot.waitlist[index].status = .offered
-            snapshot.waitlist[index].offeredAt = now()
-            persist()
-        }
-        return outcome
-    }
-
-    /// "Suggest another time": needs the server's answer at once (the held time and its key), so it is not queued.
-    /// The request reads as declined as soon as the server took the suggestion.
-    func suggest(bookingID: String, startsAt: Date) async throws -> BookingSuggestionOutcome {
-        let outcome = try await repository.suggestBookingTime(bookingId: bookingID, startsAt: startsAt)
-        if case .suggested = outcome { update(booking: bookingID) { $0.status = .declined } }
-        return outcome
-    }
-
     func removeWaitlistEntry(id: String) {
         snapshot.waitlist.removeAll { $0.id == id }
         persist()
         queue.enqueue(.removeWaitlistEntry(waitlistId: id))
+    }
+
+    /// The one way the extensions change the snapshot (`+Offers`): the change is kept in the per-user cache at once.
+    func changeSnapshot(_ change: (inout InboxSnapshot) -> Void) {
+        change(&snapshot)
+        persist()
     }
 
     /// She looked at a booking's last change: it leaves the "new" list.

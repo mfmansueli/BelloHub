@@ -35,7 +35,7 @@ struct WaitlistContentView: View {
                         )
                         .accessibilityIdentifier("waitlist.error")
                     }
-                    states(board)
+                    states(board, now: context.date)
                 }
                 // A person who is offered, sent or removed leaves the list where she can see it; the first list
                 // never animates (docs/09-MOTION.md section 3.10).
@@ -60,7 +60,7 @@ struct WaitlistContentView: View {
     // MARK: - States
 
     @ViewBuilder
-    private func states(_ board: WaitlistBoard) -> some View {
+    private func states(_ board: WaitlistBoard, now: Date) -> some View {
         if viewModel.isLoading {
             ListLoadingView(rows: 3).accessibilityIdentifier("waitlist.loading")
         } else if board.isEmpty {
@@ -76,12 +76,12 @@ struct WaitlistContentView: View {
             }
             if !board.forThatDay.isEmpty {
                 SectionHeader(title: "waitlist.section.thatDay")
-                people(board.forThatDay, canOffer: true)
+                people(board.forThatDay, canOffer: true, now: now)
                 FooterNote(text: "waitlist.footnote", icon: .info)
             }
             if !board.others.isEmpty {
                 SectionHeader(title: board.openTime == nil ? "waitlist.section.waiting" : "waitlist.section.others")
-                people(board.others, canOffer: false)
+                people(board.others, canOffer: false, now: now)
             }
         }
     }
@@ -115,13 +115,14 @@ struct WaitlistContentView: View {
         }
     }
 
-    private func people(_ entries: [WaitlistRequest], canOffer: Bool) -> some View {
+    private func people(_ entries: [WaitlistRequest], canOffer: Bool, now: Date) -> some View {
         ListCard {
             ForEach(entries) { entry in
                 WaitlistPersonRow(
                     entry: entry, formatters: formatters, canOffer: canOffer && !viewModel.isTimeTaken,
                     cancelsOften: viewModel.cancelsOften(entry),
-                    isOffering: viewModel.offering.contains(entry.id), result: viewModel.results[entry.id],
+                    isOffering: viewModel.offering.contains(entry.id), result: viewModel.result(for: entry, now: now),
+                    canOfferAgain: viewModel.canOfferAgain(entry, now: now),
                     canSend: viewModel.canSend, isSent: viewModel.sent.contains(entry.id),
                     onOffer: { viewModel.offer(entry) }, onSend: { viewModel.send(entry) },
                     onRemove: { viewModel.remove(entry) }

@@ -11,6 +11,8 @@ import Testing
 @Suite("WaitlistViewModel")
 struct WaitlistViewModelTests {
     private let cancelled = makeIncomingBooking(id: "bk-c", status: .cancelledByClient, daysAhead: 3, hour: 15)
+    /// What `FakeInboxRepository` answers: the server holds an offer for three hours.
+    private static let heldUntil = TestClock.now.addingTimeInterval(3 * 3_600)
 
     private func makeModel(
         waitlist: [WaitlistRequest] = [makeWaitlistRequest(id: "a", daysAgo: 5), makeWaitlistRequest(id: "b")]
@@ -28,7 +30,7 @@ struct WaitlistViewModelTests {
         await model.offerAsync(entry, now: TestClock.now)
         let sent = try #require(await rig.repository.offers.first)
         #expect(sent.waitlistId == "a" && sent.serviceId == "svc-glow" && sent.startsAt == cancelled.startsAt)
-        #expect(model.results["a"] == .offered(until: TestClock.now, holdKey: "hold"))
+        #expect(model.result(for: entry, now: TestClock.now) == .offered(until: Self.heldUntil, holdKey: "hold"))
         #expect(!model.canSend, "without her booking address there is no link to send")
         #expect(model.board(now: TestClock.now).offerable.map(\.id) == ["b"], "an offered person is not offerable")
     }
@@ -58,6 +60,46 @@ struct WaitlistViewModelTests {
         #expect(model.sent.contains("a") && model.shareText == nil)
     }
 
+    @Test("HOME-05: an offer outlives the screen; Send works from a new visit of it until the hold expires")
+    func offerSurvivesLeaving() async throws {
+        let (first, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        let entry = try #require(first.board(now: TestClock.now).offerable.first)
+        await first.offerAsync(entry, now: TestClock.now)
+
+        let again = WaitlistViewModel(
+            sync: rig.sync, timeZone: TestClock.saoPaulo, messages: MessageService(
+                repository: InMemoryClientRecordRepository(clock: { TestClock.now }), sender: FakeMessageSender()
+            ),
+            link: BookingLink(slug: "maria"), business: AgendaBusinessContext(profile: nil), now: { TestClock.now }
+        )
+        let offered = try #require(again.board(now: TestClock.now).forThatDay.first { $0.id == entry.id })
+        #expect(again.result(for: offered, now: TestClock.now) == .offered(until: Self.heldUntil, holdKey: "hold"))
+        let text = try #require(again.offerText(for: offered, now: TestClock.now))
+        #expect(text.hasSuffix("\nhttps://bellohub.app/maria/time?offer=hold"))
+        #expect(!again.canOfferAgain(offered, now: TestClock.now), "the hold still runs")
+
+        let later = Self.heldUntil.addingTimeInterval(60)
+        #expect(again.result(for: offered, now: later) == nil && again.offerText(for: offered, now: later) == nil)
+        #expect(again.canOfferAgain(offered, now: later), "the hold ran out without a booking: Offer again")
+    }
+
+    @Test("HOME-05: Offer again sends a new offer once the earlier hold expired")
+    func offerAgain() async throws {
+        let cancelledLater = makeIncomingBooking(id: "bk-c", status: .cancelledByClient, daysAhead: 3, hour: 15)
+        var offered = makeWaitlistRequest(id: "a", daysAgo: 5)
+        offered.status = .offered
+        let rig = InboxRig(repository: FakeInboxRepository(bookings: [cancelledLater], waitlist: [offered]))
+        await rig.start()
+        defer { rig.cleanUp() }
+        let model = WaitlistViewModel(sync: rig.sync, timeZone: TestClock.saoPaulo)
+        let entry = try #require(model.board(now: TestClock.now).forThatDay.first)
+        #expect(model.canOfferAgain(entry, now: TestClock.now), "no hold is known on this iPhone")
+        await model.offerAsync(entry, now: TestClock.now)
+        #expect(await rig.repository.offers.map(\.waitlistId) == ["a"])
+        #expect(model.result(for: entry, now: TestClock.now) == .offered(until: Self.heldUntil, holdKey: "hold"))
+    }
+
     @Test("Offer to everyone reaches everybody waiting for that day, oldest first")
     func offerAll() async {
         let (model, rig) = await makeModel()
@@ -83,7 +125,8 @@ struct WaitlistViewModelTests {
         await rig.repository.setWriteFailure(.unreachable)
         let entry = try #require(model.board(now: TestClock.now).offerable.first)
         await model.offerAsync(entry, now: TestClock.now)
-        #expect(model.errorMessage != nil && model.results.isEmpty && model.offering.isEmpty)
+        #expect(model.errorMessage != nil && model.result(for: entry, now: TestClock.now) == nil)
+        #expect(model.offering.isEmpty && rig.sync.snapshot.offers.isEmpty)
         model.dismissError()
         #expect(model.errorMessage == nil)
     }

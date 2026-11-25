@@ -17,7 +17,9 @@ actor FakeInboxRepository: InboxRepository {
     private var writeFailure: BookingRepositoryError?
     private var approvalOutcome: BookingRequestOutcome = .confirmed
     private var rescheduleOutcome: RescheduleOutcome?
-    private var offerOutcome: WaitlistOfferOutcome = .offered(holdKey: "hold", expiresAt: TestClock.now)
+    private var offerOutcome: WaitlistOfferOutcome = .offered(
+        holdKey: "hold", expiresAt: TestClock.now.addingTimeInterval(3 * 3_600)
+    )
     /// Every write, as `name:argument`, in order.
     private(set) var writes: [String] = []
     private(set) var offers: [WaitlistOffer] = []
@@ -135,7 +137,9 @@ actor FakeInboxRepository: InboxRepository {
     }
 
     /// What a suggestion answers; `.suggested` declines the request like the server does.
-    private var suggestionOutcome: BookingSuggestionOutcome = .suggested(holdKey: "held", expiresAt: TestClock.now)
+    private var suggestionOutcome: BookingSuggestionOutcome = .suggested(
+        holdKey: "held", expiresAt: TestClock.now.addingTimeInterval(3 * 3_600)
+    )
 
     func setSuggestionOutcome(_ outcome: BookingSuggestionOutcome) {
         suggestionOutcome = outcome

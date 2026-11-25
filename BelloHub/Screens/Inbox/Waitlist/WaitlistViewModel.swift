@@ -12,7 +12,7 @@ import Observation
 @MainActor
 @Observable
 final class WaitlistViewModel {
-    /// What happened to an offer she made from this screen.
+    /// Where an offer to one person stands.
     enum OfferResult: Equatable, Sendable {
         /// The server holds the time for this person until `until`; `holdKey` makes their one-time link.
         case offered(until: Date, holdKey: String)
@@ -20,7 +20,8 @@ final class WaitlistViewModel {
     }
 
     private(set) var offering: Set<String> = []
-    private(set) var results: [String: OfferResult] = [:]
+    /// People whose offer the server refused because the time is gone (this visit of the screen).
+    private(set) var takenFor: Set<String> = []
     private(set) var errorMessage: String?
     /// Phones of her clients who cancel often (`CancelsOftenLookup`), for the chip on their rows.
     private(set) var cancelsOftenPhones: Set<String> = []
@@ -81,7 +82,20 @@ final class WaitlistViewModel {
     private static let anyTime = DateInterval(start: .distantPast, end: .distantFuture)
 
     /// The time was given to somebody else, or the server said it is gone: no more offers.
-    var isTimeTaken: Bool { results.values.contains(.slotTaken) }
+    var isTimeTaken: Bool { !takenFor.isEmpty }
+
+    /// HOME-05: an offer held on the server is read from the inbox snapshot, so it survives leaving the screen and
+    /// ends when its hold expires.
+    func result(for entry: WaitlistRequest, now: Date) -> OfferResult? {
+        if takenFor.contains(entry.id) { return .slotTaken }
+        guard let held = sync.snapshot.liveOffer(.waitlist, targetID: entry.id, now: now) else { return nil }
+        return .offered(until: held.expiresAt, holdKey: held.holdKey)
+    }
+
+    /// Offered before, and the hold ran out without a booking: the person can be offered again.
+    func canOfferAgain(_ entry: WaitlistRequest, now: Date) -> Bool {
+        entry.status == .offered && result(for: entry, now: now) == nil
+    }
 
     // MARK: - Actions
 
@@ -90,7 +104,8 @@ final class WaitlistViewModel {
     }
 
     func offerAsync(_ entry: WaitlistRequest, now: Date = Date()) async {
-        guard let open = board(now: now).openTime, entry.isWaiting, !offering.contains(entry.id), !isTimeTaken else {
+        guard let open = board(now: now).openTime, entry.isWaiting || canOfferAgain(entry, now: now),
+              !offering.contains(entry.id), !isTimeTaken else {
             return
         }
         offering.insert(entry.id)
@@ -98,10 +113,8 @@ final class WaitlistViewModel {
         defer { offering.remove(entry.id) }
         do {
             let offer = WaitlistOffer(waitlistId: entry.id, serviceId: open.serviceID, startsAt: open.startsAt)
-            switch try await sync.offer(offer) {
-            case .offered(let holdKey, let expiresAt): results[entry.id] = .offered(until: expiresAt, holdKey: holdKey)
-            case .slotTaken: results[entry.id] = .slotTaken
-            }
+            let outcome = try await sync.offer(offer, serviceName: open.serviceName)
+            if case .slotTaken = outcome { takenFor.insert(entry.id) }
         } catch {
             errorMessage = BookingSyncService.text(for: error)
         }
@@ -124,11 +137,11 @@ final class WaitlistViewModel {
 
     /// The offer's text for this person, or nil before the server held the time (or without her booking address).
     func offerText(for entry: WaitlistRequest, now: Date) -> String? {
-        guard case .offered(let until, let holdKey)? = results[entry.id], let link, let business,
-              let open = board(now: now).openTime else { return nil }
+        guard let held = sync.snapshot.liveOffer(.waitlist, targetID: entry.id, now: now), let link, let business
+        else { return nil }
         let input = WaitlistOfferMessage.Input(
-            personName: entry.name, serviceName: open.serviceName, startsAt: open.startsAt, heldUntil: until,
-            link: BookingSuggestionOutcome.offerURL(link: link, holdKey: holdKey)
+            personName: entry.name, serviceName: held.serviceName, startsAt: held.startsAt, heldUntil: held.expiresAt,
+            link: held.url(link: link)
         )
         return WaitlistOfferMessage.text(
             input, localization: business.localization, formatters: business.messageFormatters

@@ -15,6 +15,8 @@ struct WaitlistPersonRow: View {
     var cancelsOften = false
     let isOffering: Bool
     let result: WaitlistViewModel.OfferResult?
+    /// HOME-05: the earlier offer's hold ran out without a booking.
+    var canOfferAgain = false
     var canSend = false
     var isSent = false
     let onOffer: () -> Void
@@ -37,8 +39,8 @@ struct WaitlistPersonRow: View {
             Spacer(minLength: Spacing.sm)
             if isOffering {
                 ProgressView().frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-            } else if canOffer, entry.isWaiting, result == nil {
-                Button(action: onOffer) { Text("waitlist.offer") }
+            } else if canOffer, entry.isWaiting || canOfferAgain, result == nil {
+                Button(action: onOffer) { Text(canOfferAgain ? "waitlist.offerAgain" : "waitlist.offer") }
                     .buttonStyle(.belloChip(selected: false))
                     .fixedSize()
                     .accessibilityIdentifier("waitlist.offer.\(entry.id)")
