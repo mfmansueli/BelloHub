@@ -38,8 +38,8 @@ final class NotificationSettingsService {
         hideNamesOnLockScreen = Self.hidesNames(in: defaults)
     }
 
-    /// Whether names stay off the lock screen (on until she switches it off). The Apple Calendar write-through reads
-    /// the same choice, because the iPhone shows the next event on the lock screen too.
+    /// "Hide names in Apple Calendar" (on until she switches it off, PRIV-02): the Apple Calendar write-through is the
+    /// only reader, since notifications never carry names; the iPhone shows the next event on the lock screen too.
     nonisolated static func hidesNames(in defaults: UserDefaults) -> Bool {
         defaults.object(forKey: DefaultsKey.hideNamesOnLockScreen) as? Bool ?? true
     }

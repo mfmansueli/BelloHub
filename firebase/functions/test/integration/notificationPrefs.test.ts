@@ -90,11 +90,14 @@ describe('setNotificationPrefs (SET-02)', () => {
     await env.call(setNotificationPrefs, { newBookings: true, cancellations: true, clientCheckIns: false, timeZoneID: 'America/Sao_Paulo' }, owner());
     await handleInboxItemCreated(env.deps, pro.uid, 'item-2', 'checkin');
     await handleInboxItemCreated(env.deps, pro.uid, 'item-3', 'intake');
+    // D71: a data request starts a legal deadline, so it rings with the check-ins switch off.
+    await handleInboxItemCreated(env.deps, pro.uid, 'item-4', 'datarequest');
 
     expect(env.push.messages()).toEqual([
       { kind: 'mailbox', id: 'item-1' },
       { kind: 'mailbox', id: 'item-2', silent: true },
-      { kind: 'mailbox', id: 'item-3' }
+      { kind: 'mailbox', id: 'item-3' },
+      { kind: 'mailbox', id: 'item-4' }
     ]);
   });
 
