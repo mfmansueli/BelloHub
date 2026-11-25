@@ -87,8 +87,8 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
             LocalizedStringResource("quickReplies.default.aftercare.text", defaultValue: """
                 Hi {name}! After your {service}:
                 {aftercare}
-                If anything feels off, message me. In a day or two, tell me how you feel in one tap:
-                {link}
+                If anything feels off, message me.
+                In a day or two, tell me how you feel in one tap: {link}
                 """)
         case .checkIn:
             LocalizedStringResource("quickReplies.default.checkIn.text", defaultValue: """
@@ -124,10 +124,18 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                 Hi {name}, I need to move your {service}. Here are new times: {link}
                 """), in: localization)]
         case .aftercare:
-            [resolve(LocalizedStringResource("quickReplies.default.aftercare.text.v1", defaultValue: """
-                Hi {name}! After your {service}: keep the area clean, avoid heat and direct sun today, \
-                and message me if anything feels off.
-                """), in: localization)]
+            [
+                resolve(LocalizedStringResource("quickReplies.default.aftercare.text.v2", defaultValue: """
+                    Hi {name}! After your {service}:
+                    {aftercare}
+                    If anything feels off, message me. In a day or two, tell me how you feel in one tap:
+                    {link}
+                    """), in: localization),
+                resolve(LocalizedStringResource("quickReplies.default.aftercare.text.v1", defaultValue: """
+                    Hi {name}! After your {service}: keep the area clean, avoid heat and direct sun today, \
+                    and message me if anything feels off.
+                    """), in: localization)
+            ]
         case .late, .checkIn, .comeBack:
             []
         }

@@ -33,6 +33,8 @@ extension View {
             switch sheet {
             case .incident(let clientID, let appointmentID, let recordID):
                 IncidentView(clientID: clientID, appointmentID: appointmentID, recordID: recordID)
+            case .incidentDetail(let clientID, let incidentID):
+                IncidentDetailView(clientID: clientID, incidentID: incidentID)
             case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
             case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
             }

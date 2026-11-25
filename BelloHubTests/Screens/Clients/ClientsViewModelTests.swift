@@ -153,6 +153,31 @@ struct ClientsViewModelTests {
         #expect(model.count == 2 && !model.isSearching)
     }
 
+    @Test("An empty search offers Clear search and the archived clients it would have found")
+    func searchFindsArchived() async throws {
+        let world = try await ClientsWorld.make()
+        try await world.repository.save(makeListedClient(name: "Beatriz"))
+        try await world.repository.save(makeListedClient(name: "Carla Old", isArchived: true))
+        let model = makeModel(world)
+        model.startListening()
+        defer { model.stopListening() }
+        #expect(await loaded(model))
+
+        model.setSearchText("carla")
+        #expect(model.hasNoMatches && model.archivedMatchCount == 1)
+
+        model.showArchived()
+        #expect(model.filter == .archived && model.visible.map(\.client.name) == ["Carla Old"])
+        #expect(model.archivedMatchCount == 0, "the Archived chip itself is not a hint")
+
+        model.clearSearch()
+        #expect(!model.isSearching && model.count == 1)
+
+        model.showAll()
+        model.setSearchText("nobody")
+        #expect(model.hasNoMatches && model.archivedMatchCount == 0)
+    }
+
     @Test("The haven't-been-back strip shows on the plain list only")
     func winBackStrip() async throws {
         let world = try await ClientsWorld.make()

@@ -113,7 +113,7 @@ struct VisitDetailContentView: View {
                 )
                 VisitFieldsCard(values: values, entries: viewModel.entries)
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
-                               onReportIncident: reportIncident)
+                               onReportIncident: reportIncident, onOpenIncident: openIncident)
                 actions(state: state)
                 changeHistory
             }
@@ -247,6 +247,10 @@ struct VisitDetailContentView: View {
     private func reportIncident() {
         guard let record = viewModel.record else { return }
         recordSheet = .incident(clientID: record.clientID, appointmentID: record.appointmentID, recordID: record.id)
+    }
+
+    private func openIncident(_ incident: Incident) {
+        recordSheet = .incidentDetail(clientID: incident.clientID, incidentID: incident.id)
     }
 
     private var formatters: Formatters {

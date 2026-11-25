@@ -14,6 +14,14 @@ import Foundation
 enum FollowUpPlanner {
     /// "Haven't returned" starts at this many days since the last visit.
     static let winBackDays = 60
+    /// A service with a longer return interval is "not back" only this long after its return was due, so a client
+    /// on a 12-week service is never chased as lost while she is not even due (WORK-27).
+    static let winBackGraceDays = 30
+
+    /// The days away from which a client counts as "not back", given the return interval of her last visit.
+    static func winBackThreshold(returnWeeks: Int?) -> Int {
+        max(winBackDays, (returnWeeks ?? 0) * 7 + winBackGraceDays)
+    }
 
     /// Clients whose last visit is at least its return interval ago and who have nothing booked. Most overdue first.
     /// Archived clients and clients who asked not to be messaged are left out.
@@ -38,18 +46,29 @@ enum FollowUpPlanner {
         .sorted { $0.dueSince < $1.dueSince }
     }
 
-    /// Clients whose last visit was at least `winBackDays` ago and who have nothing booked. Longest away first.
+    /// Clients whose last visit was at least `winBackThreshold` ago (60 days, later for a long return interval) and
+    /// who have nothing booked. Longest away first.
     static func winBack(
-        clients: [Client], appointments: [Appointment], marks: [RecordMark] = [], now: Date, calendar: Calendar
+        clients: [Client], appointments: [Appointment], services: [Service] = [], marks: [RecordMark] = [],
+        now: Date, calendar: Calendar
     ) -> [WinBackCandidate] {
+        let weeksByService = Dictionary(
+            services.compactMap { service in service.followUpWeeks.map { (service.id, $0) } },
+            uniquingKeysWith: { first, _ in first }
+        )
         let marksByClient = Dictionary(grouping: marks, by: \.clientID)
         return reachable(clients).compactMap { client -> WinBackCandidate? in
             let own = appointments.filter { $0.clientID == client.id }
             guard let last = lastVisit(own, marks: marksByClient[client.id] ?? []), !hasUpcoming(own, now: now)
             else { return nil }
             let elapsed = days(from: last.date, to: now, calendar: calendar)
-            guard elapsed >= winBackDays else { return nil }
-            return WinBackCandidate(clientID: client.id, lastVisit: last.date, daysSinceLastVisit: elapsed)
+            let threshold = winBackThreshold(
+                returnWeeks: last.returnWeeks ?? last.serviceID.flatMap { weeksByService[$0] }
+            )
+            guard elapsed >= threshold else { return nil }
+            return WinBackCandidate(
+                clientID: client.id, lastVisit: last.date, daysSinceLastVisit: elapsed, thresholdDays: threshold
+            )
         }
         .sorted { $0.daysSinceLastVisit > $1.daysSinceLastVisit }
     }

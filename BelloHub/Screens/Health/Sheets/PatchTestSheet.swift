@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The sheet that records a patch test: the product, where it was tried, when, how long the skin was watched and what
-/// happened. Sealed in the vault when she saves.
+/// happened. A saved test opens in the same sheet to be changed (CLI-05). Sealed in the vault when she saves.
 struct PatchTestSheet: View {
     @Bindable var viewModel: PatchTestViewModel
     @Environment(\.dismiss) private var dismiss
@@ -16,7 +16,8 @@ struct PatchTestSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 SheetHeader(
-                    title: "health.patch.record", subtitle: "health.private", closeLabel: "common.close",
+                    title: viewModel.isEditing ? "patch.edit.title" : "health.patch.record", subtitle: "health.private",
+                    closeLabel: "common.close",
                     closeIdentifier: "patch.closeButton", onClose: { dismiss() }
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -57,6 +58,9 @@ struct PatchTestSheet: View {
     }
 
     // MARK: - Parts
+
+    /// A key, not a String: a ternary of literals would be a String and show the key itself.
+    private var saveTitle: LocalizedStringKey { viewModel.isEditing ? "patch.saveChanges" : "patch.save" }
 
     private var hoursChips: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -112,7 +116,11 @@ struct PatchTestSheet: View {
                     .accessibilityIdentifier("patch.error")
             }
             Button { viewModel.save() } label: {
-                if viewModel.isSaving { ProgressView() } else { Text("patch.save") }
+                if viewModel.isSaving {
+                    ProgressView()
+                } else {
+                    Text(saveTitle)
+                }
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)

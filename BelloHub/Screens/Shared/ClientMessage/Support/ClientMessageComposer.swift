@@ -26,6 +26,11 @@ enum ClientMessageComposer {
         case .general:
             return LocalizedStringResource("clientMessage.general", defaultValue: "Hi {name}! ")
                 .resolved(in: localization.locale)
+        case .healthForm:
+            return LocalizedStringResource(
+                "clientMessage.healthForm",
+                defaultValue: "Hi {name}! Before your visit, please fill in the health form here:\n{link}"
+            ).resolved(in: localization.locale)
         }
     }
 

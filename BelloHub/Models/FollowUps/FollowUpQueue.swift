@@ -142,7 +142,7 @@ struct FollowUpQueue: Equatable, Sendable {
     private static func notBack(_ input: Input) -> [FollowUpItem] {
         input.digest.winBack.map { candidate in
             let lastDay = input.calendar.startOfDay(for: candidate.lastVisit)
-            let due = input.calendar.date(byAdding: .day, value: FollowUpPlanner.winBackDays, to: lastDay)
+            let due = input.calendar.date(byAdding: .day, value: candidate.thresholdDays, to: lastDay)
                 ?? candidate.lastVisit
             return FollowUpItem(
                 kind: .notBack, clientID: candidate.clientID,

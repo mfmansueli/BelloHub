@@ -26,6 +26,9 @@ protocol TreatmentRepository: Sendable {
     func incidents(for clientID: UUID) async throws -> [Incident]
     /// Same lock as a record: an incident past `lockedAt` throws `recordLocked`.
     func save(_ incident: Incident) async throws
+    /// Switches "Follow up with the client" of a saved incident (WORK-03), also after its lock: the flag is her to-do,
+    /// not part of the note, so the note itself never changes. Throws `notFound` for an unknown id.
+    func setFollowUp(incidentID: UUID, needsFollowUp: Bool) async throws
 
     func photos(for clientID: UUID) async throws -> [Photo]
     /// The photo's bytes are encrypted before they reach the store.

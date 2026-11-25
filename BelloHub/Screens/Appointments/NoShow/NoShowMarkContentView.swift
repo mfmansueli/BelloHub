@@ -12,6 +12,8 @@ struct NoShowMarkContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(BookingSetupService.self) private var setup
+    /// "Book a new time" from the done screen (WORK-23).
+    @State private var sheet: AgendaSheet?
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
@@ -37,6 +39,7 @@ struct NoShowMarkContentView: View {
                 }
         }
         .task { await viewModel.loadAsync() }
+        .agendaSheet(item: $sheet)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -84,7 +87,7 @@ struct NoShowMarkContentView: View {
                     }
                     note(name: name)
                 } else {
-                    InlineNotice(style: .info, title: "noShowMark.unavailable")
+                    InlineNotice(style: .info, title: unavailableTitle(visit))
                         .accessibilityIdentifier("noShowMark.unavailable")
                 }
             }
@@ -181,13 +184,40 @@ struct NoShowMarkContentView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("noShowMark.done.title")
                 if let message = done.message { messageOutcome(message) }
+                if let visit = viewModel.visit { nextSteps(visit) }
                 Button { dismiss() } label: { Text("appointment.done") }
-                    .buttonStyle(.belloPrimary)
+                    .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("noShowMark.doneButton")
             }
             .padding(.horizontal, Spacing.gutter)
         }
         .accessibilityIdentifier("noShowMark.done")
+    }
+
+    /// What usually comes next after a missed visit: a new time for the same service, or the client's no-show history.
+    private func nextSteps(_ visit: VisitContext) -> some View {
+        VStack(spacing: Spacing.sm) {
+            Button {
+                sheet = .newAppointment(
+                    clientID: visit.client.id, startsAt: nil,
+                    prefill: NewAppointmentPrefill(serviceID: visit.appointment.serviceID)
+                )
+            } label: {
+                Text("noShowMark.done.book")
+            }
+            .buttonStyle(.belloPrimary)
+            .accessibilityIdentifier("noShowMark.done.bookButton")
+            NavigationLink { NoShowHistoryView(clientID: visit.client.id) } label: {
+                Text("noShowMark.done.history")
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("noShowMark.done.historyButton")
+        }
+    }
+
+    /// A visit that has not started yet, or one already closed (completed, cancelled, marked): each says its own why.
+    private func unavailableTitle(_ visit: VisitContext) -> LocalizedStringKey {
+        visit.appointment.status.holdsTime ? "noShowMark.unavailable" : "noShowMark.unavailable.closed"
     }
 
     @ViewBuilder

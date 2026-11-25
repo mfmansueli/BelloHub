@@ -101,8 +101,8 @@ struct AgendaDigest: Equatable, Sendable {
                 marks: input.recordMarks, now: now, calendar: calendar
             ),
             winBack: FollowUpPlanner.winBack(
-                clients: input.clients, appointments: input.appointments, marks: input.recordMarks, now: now,
-                calendar: calendar
+                clients: input.clients, appointments: input.appointments, services: input.services,
+                marks: input.recordMarks, now: now, calendar: calendar
             ),
             birthdays: FollowUpPlanner.birthdays(clients: input.clients, now: now, calendar: calendar),
             clientsByID: byID
