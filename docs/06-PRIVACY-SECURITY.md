@@ -154,7 +154,7 @@ The honest limit: **the server serves the code that encrypts.** A compromised or
 
 - **AI** is on-device (D23, `12-AI-AND-VOICE.md`). No transcript or text leaves the phone. There is no cloud AI in v1; the interface that could host it is disabled by a flag and any future use must ask the professional first and exclude identifying data.
 - **Push and local notifications:** generic text and ids only ("New booking", "A client sent a form"). Lock-screen names are never shown (also not when she turns the privacy toggle off; the toggle only controls whether names show **inside** the app's alerts list).
-- **WhatsApp/SMS/email to clients:** booking facts only (service, date, time, link, rules). Never allergies, results, aftercare details or photos. Aftercare is delivered through the portal link, which opens a page the professional chose to publish.
+- **WhatsApp/SMS/email to clients:** booking facts only (service, date, time, link, rules). Never allergies, results, anything from the client's record or photos. The one exception is the aftercare text she wrote for the service itself (D66): the same words for every client of that service, never what her record says about this client. When the service has none, the message carries no care tips: the app gives no procedure advice of its own.
 - **Logs/crashes:** `os.Logger` with `.private`; no analytics SDK; MetricKit only.
 
 ## 9. Regions, roles and laws (engineering view, `LEGAL-REVIEW`)
