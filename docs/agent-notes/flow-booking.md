@@ -53,6 +53,19 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
   NoShowHistoryViewModelTests (new case), RemoteInboxRepositoryTests (schema).
 - Server: owner/setOnlineBookingStopped.ts and markNoShow reset exist; no change needed.
 
+## Item 6: T7 visibility (CROSS-SYSTEM-13, HOME-INBOX-15, CALENDAR-APPOINTMENTS-08, HOME-INBOX-07, 10, 17) (done)
+- SyncNotice (pure) + SyncNoticeBanner (OfflineBanner gained an `icon` parameter) on Home and Calendar. Built from
+  OutboundQueue.waitingOn/pending and PublishingService.state. SyncStatusService was not reused: it tracks the vault's
+  iCloud sync, which is off (D-C).
+- Alerts: BookingActivity (pure, from InboxSnapshot.unseenChanges, 7-day window, 8 items) + BookingActivityCards;
+  BookingAttentionAlerts.adding(conflicts:snapshot:) for overlaps (BookingSyncService.conflicts); AlertsBadge (pure)
+  on the Alerts tab in MainView (one `.badge` and one optional environment read).
+- BookingSyncService: `visitIDs` (booking id -> visit) from the last import; after her own outbound change is
+  taken, a sync then markSeen so it never shows as activity.
+- No routing/push work.
+- Tests: SyncNoticeTests, BookingActivityTests (kinds, window, limit, seen, badge, overlaps), AlertBlockIDsTests,
+  BookingSyncServiceTests.ownChangeIsSeen.
+
 ## Assumptions
 - ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
   du for app texts (the task text said "Sie", which would fail the check).

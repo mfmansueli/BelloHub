@@ -65,11 +65,18 @@ struct AlertsContentView: View {
         let count = viewModel.reachOutCount(now: now)
         let records = viewModel.records(now: now)
         let attention = viewModel.attentionAlerts
+        let activity = viewModel.activity(now: now)
         // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
+            if !activity.isEmpty {
+                BookingActivityCards(
+                    activity: activity, formatters: formatters, onSeen: viewModel.markSeen,
+                    onAllSeen: viewModel.markAllActivitySeen
+                )
+            }
             if !mailbox.isEmpty {
                 MailboxAlertCards(
                     alerts: mailbox, onResolve: viewModel.resolve, onImportsSeen: viewModel.markImportsSeen
@@ -91,7 +98,8 @@ struct AlertsContentView: View {
             }
         }
         .motionRows(ids: AlertBlockIDs.make(
-            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, attention: attention
+            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, attention: attention,
+            activity: activity
         ))
     }
 

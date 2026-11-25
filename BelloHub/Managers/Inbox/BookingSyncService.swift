@@ -38,6 +38,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Phones whose last online-booking switch or count reset the server refused for good. Set only by
     /// +OnlineBooking.
     var onlineBookingFailures: Set<String> = []
+    /// Her calendar visit of each link booking, by booking id, as of the last import (Alerts opens it).
+    private(set) var visitIDs: [String: UUID] = [:]
 
     /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
     static let lookBack: TimeInterval = 14 * 86_400
@@ -120,6 +122,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         conflicts = []
         refusedMoves = []
         onlineBookingFailures = []
+        visitIDs = [:]
         answering = []
         needsSubscription = []
         slotTaken = []
@@ -229,6 +232,10 @@ final class BookingSyncService: LinkVisitChangeReporting {
             for visit in plan.appointments { try await appointments.book(visit) }
             for id in plan.removals { try await repository.deleteAppointment(id: id) }
             conflicts = plan.conflicts
+            visitIDs = Dictionary(
+                (linked + plan.appointments).compactMap { visit in visit.bookingID.map { ($0, visit.id) } },
+                uniquingKeysWith: { _, newer in newer }
+            )
             await refreshRefusedMoves()
         } catch {
             errorMessage = Self.text(for: error)
@@ -320,8 +327,13 @@ extension BookingSyncService {
             // Taken, or refused for good (the booking had already changed there, BOOKING_NOT_ACTIVE): either way the
             // server now holds the truth, and the visit shows it after this sync. A refusal is not `lastFailure`: that
             // one is the request screens' error line, and this was no answer to a request.
-            if let bookingID = kind.changedBookingID { ledger.noteChange(of: bookingID) }
-            syncNow()
+            guard let bookingID = kind.changedBookingID else { return }
+            ledger.noteChange(of: bookingID)
+            // Her own change is no news for her: once the server's version is read it leaves "Booking activity".
+            Task {
+                await syncAsync()
+                markSeen(bookingID: bookingID)
+            }
         case (_, .failed(let failure)):
             lastFailure = failure
         default:

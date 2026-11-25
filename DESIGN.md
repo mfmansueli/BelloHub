@@ -419,6 +419,16 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
   a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
   `noShowHistory.onlineBookingStatus`.
+- **What has not reached the server (CROSS-SYSTEM-13, HOME-INBOX-15)**: Home (under the shortcuts) and Calendar (top
+  inset) show one `SyncNoticeBanner`, an `OfflineBanner` (amber, never blocking) for offline (`syncNotice.offline`),
+  changes waiting in the queue (clock, `syncNotice.waiting`) or a live booking page that did not take her changes
+  (triangle, `syncNotice.pageOutOfDate`); nothing when all is sent. Rule: `SyncNotice` (Screens/Shared/Sync/Support).
+- **Alerts, booking site (HOME-INBOX-07, 10, 17, CALENDAR-APPOINTMENTS-08)**: "Needs your attention" also lists online
+  bookings that overlap a visit she added (`alerts.overlap.<id>`, Open pushes her visit). A "Booking activity" section
+  (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
+  confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
+  (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
+  reschedule requests, refused moves, overlaps and new activity (`AlertsBadge`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

@@ -253,6 +253,248 @@
    "Tanpa nomor telepon, halaman pemesananmu tidak bisa mengenali klien ini, jadi ini hanya berlaku di aplikasi.",
    "फ़ोन नंबर के बिना आपका बुकिंग पेज इस क्लाइंट को पहचान नहीं सकता, इसलिए यह सिर्फ़ ऐप में लागू होगा।",
    "بدون رقم هاتف لا تتعرّف صفحة الحجز على هذا العميل، لذا ينطبق هذا داخل التطبيق فقط."
+  ],
+  [
+   "syncNotice.offline",
+   "Home/Calendar banner: the phone is offline; her changes wait and are sent when the connection is back.",
+   "You are offline. Your changes are sent when you are back online.",
+   "Você está offline. Suas mudanças serão enviadas quando a conexão voltar.",
+   "Está offline. As suas alterações são enviadas quando a ligação voltar.",
+   "Estás sin conexión. Tus cambios se envían cuando vuelvas a tener internet.",
+   "Estás sin conexión. Tus cambios se envían cuando vuelvas a tener conexión.",
+   "Sei offline. Le modifiche partono quando torni online.",
+   "Vous êtes hors ligne. Vos modifications seront envoyées dès le retour de la connexion.",
+   "Du bist offline. Deine Änderungen gehen raus, sobald du wieder online bist.",
+   "Çevrimdışısınız. Değişiklikleriniz bağlantı gelince gönderilir.",
+   "Kamu sedang offline. Perubahanmu dikirim saat kamu online lagi.",
+   "आप ऑफ़लाइन हैं। कनेक्शन लौटते ही आपके बदलाव भेज दिए जाएँगे।",
+   "لا يوجد اتصال. تُرسل التغييرات عند عودة الاتصال."
+  ],
+  [
+   "syncNotice.waiting",
+   "Home/Calendar banner: the server is busy; her changes wait in the queue and are retried by themselves.",
+   "Some changes are waiting to be sent. We will try again by ourselves.",
+   "Algumas mudanças estão aguardando envio. Vamos tentar de novo sozinhos.",
+   "Algumas alterações estão à espera de envio. Voltamos a tentar automaticamente.",
+   "Algunos cambios están pendientes de envío. Lo volveremos a intentar solos.",
+   "Algunos cambios están pendientes de envío. Lo volveremos a intentar automáticamente.",
+   "Alcune modifiche sono in attesa di invio. Riproveremo da soli.",
+   "Certaines modifications attendent d’être envoyées. Nous réessaierons automatiquement.",
+   "Einige Änderungen warten noch auf das Senden. Wir versuchen es von selbst erneut.",
+   "Bazı değişiklikler gönderilmeyi bekliyor. Kendiliğinden yeniden denenecek.",
+   "Beberapa perubahan menunggu dikirim. Kami akan mencoba lagi otomatis.",
+   "कुछ बदलाव भेजे जाने का इंतज़ार कर रहे हैं। हम अपने आप फिर कोशिश करेंगे।",
+   "بعض التغييرات بانتظار الإرسال. ستُعاد المحاولة تلقائيًا."
+  ],
+  [
+   "syncNotice.pageOutOfDate",
+   "Home/Calendar banner: her booking page did not take her latest changes; details are in More, Booking page.",
+   "Your booking page is not up to date. See Booking page in More.",
+   "Sua página de agendamento não está atualizada. Veja Página de agendamento em Mais.",
+   "A sua página de marcações não está atualizada. Veja Página de marcações em Mais.",
+   "Tu página de reservas no está actualizada. Revisa Página de reservas en Más.",
+   "Tu página de reservas no está actualizada. Revisa Página de reservas en Más.",
+   "La tua pagina di prenotazione non è aggiornata. Controlla Pagina di prenotazione in Altro.",
+   "Votre page de réservation n’est pas à jour. Voir Page de réservation dans Plus.",
+   "Deine Buchungsseite ist nicht aktuell. Sieh unter Mehr bei Buchungsseite nach.",
+   "Rezervasyon sayfanız güncel değil. Daha fazla bölümündeki Randevu sayfası'na bakın.",
+   "Halaman pemesananmu belum diperbarui. Lihat Halaman pemesanan di Lainnya.",
+   "आपका बुकिंग पेज अपडेट नहीं है। ‘और’ में बुकिंग पेज देखें।",
+   "صفحة الحجز غير محدّثة. راجع صفحة الحجز في المزيد."
+  ],
+  [
+   "alerts.section.activity",
+   "Alerts section header: what clients did through the booking link since she last looked.",
+   "Booking activity",
+   "Atividade de agendamentos",
+   "Atividade de marcações",
+   "Actividad de citas",
+   "Actividad de reservas",
+   "Attività di prenotazione",
+   "Activité des réservations",
+   "Buchungsaktivität",
+   "Randevu hareketleri",
+   "Aktivitas pemesanan",
+   "बुकिंग गतिविधि",
+   "نشاط الحجوزات"
+  ],
+  [
+   "alerts.activity.allSeen",
+   "Alerts Booking activity: button that marks every change as seen.",
+   "Mark all as seen",
+   "Marcar tudo como visto",
+   "Marcar tudo como visto",
+   "Marcar todo como visto",
+   "Marcar todo como visto",
+   "Segna tutto come visto",
+   "Tout marquer comme vu",
+   "Alle als gesehen markieren",
+   "Tümünü görüldü işaretle",
+   "Tandai semua sudah dilihat",
+   "सभी को देखा हुआ करें",
+   "تعليم الكل كمقروء"
+  ],
+  [
+   "alerts.activity.more",
+   "Alerts Booking activity: %lld is how many more changes are not listed.",
+   {
+    "one": "And %lld more in your calendar.",
+    "other": "And %lld more in your calendar."
+   },
+   {
+    "one": "E mais %lld na sua agenda.",
+    "other": "E mais %lld na sua agenda."
+   },
+   {
+    "one": "E mais %lld na sua agenda.",
+    "other": "E mais %lld na sua agenda."
+   },
+   {
+    "one": "Y %lld más en tu agenda.",
+    "other": "Y %lld más en tu agenda."
+   },
+   {
+    "one": "Y %lld más en tu agenda.",
+    "other": "Y %lld más en tu agenda."
+   },
+   {
+    "one": "E altri %lld nel tuo calendario.",
+    "other": "E altri %lld nel tuo calendario."
+   },
+   {
+    "one": "Et %lld de plus dans votre agenda.",
+    "other": "Et %lld de plus dans votre agenda."
+   },
+   {
+    "one": "Und %lld weitere in deinem Kalender.",
+    "other": "Und %lld weitere in deinem Kalender."
+   },
+   {
+    "one": "Takviminizde %lld tane daha var.",
+    "other": "Takviminizde %lld tane daha var."
+   },
+   {
+    "other": "Dan %lld lainnya di kalendermu."
+   },
+   {
+    "one": "और %lld आपके कैलेंडर में।",
+    "other": "और %lld आपके कैलेंडर में।"
+   },
+   {
+    "*": "و%lld أخرى في التقويم."
+   }
+  ],
+  [
+   "alerts.activity.booked",
+   "Alerts Booking activity card title: %@ is the client's name; she booked through the link.",
+   "%@ booked online",
+   "%@ agendou online",
+   "%@ marcou online",
+   "%@ reservó en línea",
+   "%@ ha reservado online",
+   "%@ ha prenotato online",
+   "%@ a réservé en ligne",
+   "%@ hat online gebucht",
+   "%@ çevrimiçi randevu aldı",
+   "%@ memesan online",
+   "%@ ने ऑनलाइन बुक किया",
+   "%@ حجز عبر الإنترنت"
+  ],
+  [
+   "alerts.activity.cancelled",
+   "Alerts Booking activity card title: %@ is the client's name; she cancelled through her link.",
+   "%@ cancelled",
+   "%@ cancelou",
+   "%@ desmarcou",
+   "%@ canceló",
+   "%@ ha cancelado",
+   "%@ ha annullato",
+   "%@ a annulé",
+   "%@ hat abgesagt",
+   "%@ iptal etti",
+   "%@ membatalkan",
+   "%@ ने रद्द किया",
+   "%@ ألغى الموعد"
+  ],
+  [
+   "alerts.activity.moved",
+   "Alerts Booking activity card title: %@ is the client's name; she moved her visit through her link.",
+   "%@ moved the visit",
+   "%@ mudou o horário",
+   "%@ alterou o horário",
+   "%@ cambió su cita",
+   "%@ ha cambiado la cita",
+   "%@ ha spostato l'appuntamento",
+   "%@ a déplacé le rendez-vous",
+   "%@ hat den Termin verschoben",
+   "%@ randevuyu erteledi",
+   "%@ menjadwalkan ulang",
+   "%@ ने समय बदला",
+   "%@ أعاد جدولة الموعد"
+  ],
+  [
+   "alerts.activity.confirmed",
+   "Alerts Booking activity card title: %@ is the client's name; she confirmed she is coming.",
+   "%@ confirmed",
+   "%@ confirmou",
+   "%@ confirmou",
+   "%@ confirmó",
+   "%@ ha confirmado",
+   "%@ ha confermato",
+   "%@ a confirmé",
+   "%@ hat bestätigt",
+   "%@ onayladı",
+   "%@ mengonfirmasi",
+   "%@ ने पुष्टि की",
+   "%@ أكّد الحضور"
+  ],
+  [
+   "alerts.activity.late",
+   "Alerts Booking activity card title: %@ is the client's name; she said she is running late.",
+   "%@ is running late",
+   "%@ vai se atrasar",
+   "%@ vai chegar atrasada",
+   "%@ va tarde",
+   "%@ llega tarde",
+   "%@ è in ritardo",
+   "%@ sera en retard",
+   "%@ verspätet sich",
+   "%@ gecikecek",
+   "%@ akan terlambat",
+   "%@ देर से आएँगी",
+   "%@ سيتأخر"
+  ],
+  [
+   "alerts.overlap.title",
+   "Alert card title: an online booking overlaps a visit she added by hand.",
+   "Two visits at the same time",
+   "Dois atendimentos no mesmo horário",
+   "Duas marcações à mesma hora",
+   "Dos citas a la misma hora",
+   "Dos citas a la misma hora",
+   "Due appuntamenti alla stessa ora",
+   "Deux rendez-vous en même temps",
+   "Zwei Termine zur selben Zeit",
+   "Aynı saatte iki randevu",
+   "Dua janji temu di waktu yang sama",
+   "एक ही समय पर दो अपॉइंटमेंट",
+   "موعدان في الوقت نفسه"
+  ],
+  [
+   "alerts.overlap.message",
+   "Alert card: %1$@ is the client's name, %2$@ the day and time she booked online, which overlaps a visit added by hand.",
+   "%1$@ booked %2$@ online, at the same time as a visit you added. Move one of them.",
+   "%1$@ agendou %2$@ online, no mesmo horário de um atendimento que você adicionou. Mude um deles.",
+   "%1$@ marcou %2$@ online, à mesma hora de uma marcação que adicionou. Altere uma delas.",
+   "%1$@ reservó %2$@ en línea, a la misma hora que una cita que agregaste. Cambia una de las dos.",
+   "%1$@ ha reservado %2$@ online, a la misma hora que una cita que añadiste. Cambia una de las dos.",
+   "%1$@ ha prenotato %2$@ online, alla stessa ora di un appuntamento che hai aggiunto. Spostane uno.",
+   "%1$@ a réservé %2$@ en ligne, en même temps qu’un rendez-vous que vous avez ajouté. Déplacez-en un.",
+   "%1$@ hat %2$@ online gebucht, zur selben Zeit wie ein Termin, den du eingetragen hast. Verschiebe einen davon.",
+   "%1$@, %2$@ için çevrimiçi randevu aldı; eklediğiniz bir randevuyla aynı saatte. Birini erteleyin.",
+   "%1$@ memesan %2$@ online, bersamaan dengan janji temu yang kamu tambahkan. Pindahkan salah satunya.",
+   "%1$@ ने %2$@ ऑनलाइन बुक किया, जो आपके जोड़े गए अपॉइंटमेंट के समय पर है। इनमें से एक का समय बदलें।",
+   "حجز %1$@ موعد %2$@ عبر الإنترنت في وقت موعد أضفته. يجب نقل أحدهما."
   ]
  ]
 }

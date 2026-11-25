@@ -85,6 +85,13 @@ final class AlertsViewModel {
     var attentionAlerts: BookingAttentionAlerts {
         guard let inbox else { return .empty }
         return BookingAttentionAlerts.make(refusedMoves: inbox.refusedMoves, clientNames: clientNames)
+            .adding(conflicts: inbox.conflicts, snapshot: inbox.snapshot)
+    }
+
+    /// What her clients did through the link since she last looked; empty when there is no inbox.
+    func activity(now: Date) -> BookingActivity {
+        guard let inbox else { return .empty }
+        return BookingActivity.make(changes: inbox.snapshot.unseenChanges, visitIDs: inbox.visitIDs, now: now)
     }
 
     /// What her clients sent through the sealed mailbox; empty when there is no mailbox.
@@ -99,6 +106,7 @@ final class AlertsViewModel {
         source.phase(
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
                 && mailboxAlerts.isEmpty && records(now: now).isEmpty && attentionAlerts.isEmpty
+                && activity(now: now).isEmpty
         )
     }
 
@@ -141,6 +149,15 @@ final class AlertsViewModel {
         } else {
             mailbox?.dismissUndecryptable(id: item.id)
         }
+    }
+
+    /// She opened (or dismissed) one change: it leaves "Booking activity".
+    func markSeen(bookingID: String) {
+        inbox?.markSeen(bookingID: bookingID)
+    }
+
+    func markAllActivitySeen() {
+        inbox?.markAllSeen()
     }
 
     func markImportsSeen() {

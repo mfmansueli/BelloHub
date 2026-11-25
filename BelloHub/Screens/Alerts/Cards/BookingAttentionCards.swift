@@ -5,8 +5,8 @@
 
 import SwiftUI
 
-/// The "Needs your attention" section of Alerts: link visits whose move the booking site refused, each opening the
-/// visit, where she chooses another time, messages the client or keeps the time.
+/// The "Needs your attention" section of Alerts: link visits whose move the booking site refused, and online bookings
+/// that overlap a visit she added by hand, each opening the visit she can move.
 struct BookingAttentionCards: View {
     let alerts: BookingAttentionAlerts
     let formatters: Formatters
@@ -16,6 +16,24 @@ struct BookingAttentionCards: View {
     var body: some View {
         SectionHeader(title: "alerts.section.attention").motionRow()
         ForEach(alerts.refusedMoves) { move in refusedCard(move).motionRow() }
+        ForEach(alerts.overlaps) { overlap in overlapCard(overlap).motionRow() }
+    }
+
+    private func overlapCard(_ overlap: BookingAttentionAlerts.Overlap) -> some View {
+        let who = BidiIsolate.wrap(overlap.clientName)
+        let when = "\(formatters.weekdayDayMonth(overlap.startsAt)), \(formatters.time(overlap.startsAt))"
+        return AlertCard(
+            icon: .calendar, tone: .rose, title: Text("alerts.overlap.title"),
+            message: Text(LocalizedStringResource(
+                "alerts.overlap.message",
+                defaultValue: "\(who) booked \(when) online, at the same time as a visit you added. Move one of them."
+            ).localized(in: locale)),
+            identifier: "alerts.overlap.\(overlap.id)"
+        ) {
+            NavigationLink(value: AgendaRoute.appointment(id: overlap.appointmentID)) { Text("home.next.open") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("alerts.overlap.\(overlap.id).action")
+        }
     }
 
     private func refusedCard(_ move: BookingAttentionAlerts.RefusedMove) -> some View {

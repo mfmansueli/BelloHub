@@ -36,6 +36,7 @@ struct HomeContentView: View {
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     header(now: context.date)
                     shortcuts
+                    SyncNoticeBanner()
                     // The iPhone's zone differs from the business zone: say so before the day (tz-mismatch-notice).
                     TimeZoneNoticeView(placement: .card, formatters: formatters, now: context.date)
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {

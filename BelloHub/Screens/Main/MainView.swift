@@ -18,6 +18,7 @@ struct MainView: View {
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(MainNavigation.self) private var navigation
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
 
     var body: some View {
         @Bindable var navigation = navigation
@@ -52,6 +53,7 @@ struct MainView: View {
             } label: {
                 Label("main.tab.alerts", systemImage: Icon.bell.symbolName)
             }
+            .badge(alertsBadge)
             .accessibilityIdentifier("main.tab.alerts")
 
             Tab(value: MainTab.more) {
@@ -76,6 +78,15 @@ struct MainView: View {
                 Task { await calendar.sync() }
             }
         }
+    }
+
+    /// What waits in Alerts from the booking site; zero hides the badge.
+    private var alertsBadge: Int {
+        guard let inbox else { return 0 }
+        return AlertsBadge.count(
+            snapshot: inbox.snapshot, refusedMoves: inbox.refusedMoves.count, conflicts: inbox.conflicts.count,
+            now: Date()
+        )
     }
 }
 
