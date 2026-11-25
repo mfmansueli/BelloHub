@@ -46,6 +46,37 @@ struct RescheduleViewModelTests {
         #expect(model.offeredDays.first?.slots.first == TestClock.date("2026-10-01 13:30"))
     }
 
+    @Test("A completed or no-show visit opens as closed and cannot be confirmed")
+    func closedVisit() async throws {
+        let world = try await CalendarWorld.make()
+        let done = try await bookVisit(world)
+        let missed = try await bookVisit(world)
+        try await world.appointments.complete(id: done.id, now: TestClock.now)
+        try await world.appointments.markNoShow(id: missed.id, forgive: false, now: TestClock.now)
+        for id in [done.id, missed.id] {
+            let model = makeModel(world, id: id)
+            await model.loadAsync()
+            #expect(model.phase == .closed)
+            model.selectStart(friday("16:00"))
+            #expect(!model.canConfirm)
+            #expect(await model.confirmAsync() == false)
+        }
+        #expect(try await world.appointments.appointment(id: done.id)?.status == .completed)
+    }
+
+    @Test("A visit closed while the sheet is open says so instead of asking to try again")
+    func closedWhileChoosing() async throws {
+        let world = try await CalendarWorld.make()
+        let visit = try await bookVisit(world)
+        let model = makeModel(world, id: visit.id)
+        await model.loadAsync()
+        model.selectStart(friday("16:00"))
+        try await world.appointments.complete(id: visit.id, now: TestClock.now)
+        #expect(await model.confirmAsync() == false)
+        #expect(model.phase == .closed && model.saveErrorMessage == nil)
+        #expect(try await world.appointments.appointment(id: visit.id)?.status == .completed)
+    }
+
     @Test("A visit that does not exist is not found")
     func notFound() async throws {
         let world = try await CalendarWorld.make()

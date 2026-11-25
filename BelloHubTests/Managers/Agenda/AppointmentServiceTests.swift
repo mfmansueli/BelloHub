@@ -37,6 +37,28 @@ struct AppointmentServiceTests {
         #expect(try await service.appointment(id: booked.id)?.status == .cancelled)
     }
 
+    @Test("A completed visit or a no-show cannot be moved or cancelled, and stays as it was")
+    func closedVisitsRefuseMoveAndCancel() async throws {
+        let service = AppointmentService(repository: InMemoryClientRecordRepository())
+        let done = makeAppointment()
+        let missed = makeAppointment()
+        try await service.book(done)
+        try await service.book(missed)
+        try await service.complete(id: done.id, now: now)
+        try await service.markNoShow(id: missed.id, forgive: false, now: now)
+        for id in [done.id, missed.id] {
+            await #expect(throws: AppointmentTransitions.Refusal.closed) {
+                try await service.reschedule(id: id, to: now.addingTimeInterval(86_400), now: now)
+            }
+            await #expect(throws: AppointmentTransitions.Refusal.closed) {
+                try await service.cancel(id: id, by: .professional, policy: .standard, now: now)
+            }
+        }
+        #expect(try await service.appointment(id: done.id)?.status == .completed)
+        let stored = try #require(try await service.appointment(id: missed.id))
+        #expect(stored.status == .noShow && stored.startsAt == missed.startsAt && stored.rescheduleCount == 0)
+    }
+
     @Test("Opening the reminder chat and her own mark of sending are stored apart")
     func reminderStates() async throws {
         let service = AppointmentService(repository: InMemoryClientRecordRepository())

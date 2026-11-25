@@ -29,6 +29,7 @@ struct RescheduleContent: View {
                 switch viewModel.phase {
                 case .loading: loading
                 case .notFound: notFound
+                case .closed: closed
                 case .choosing: choosing
                 case .moved(let moved): movedView(moved)
                 }
@@ -62,6 +63,13 @@ struct RescheduleContent: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text("scheduling.loading"))
         .accessibilityIdentifier("reschedule.loading")
+    }
+
+    private var closed: some View {
+        InlineNotice(style: .info, title: "reschedule.closed")
+            .accessibilityIdentifier("reschedule.closed")
+            .padding(Spacing.gutter)
+            .frame(maxHeight: .infinity, alignment: .top)
     }
 
     private var notFound: some View {

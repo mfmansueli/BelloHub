@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "reschedule.closed",
+   "Reschedule: the visit is completed, a no-show or cancelled, so it cannot be moved.",
+   "This appointment is closed and can no longer be moved.",
+   "Este agendamento já foi encerrado e não pode mais ser remarcado.",
+   "Esta marcação já foi encerrada e já não pode ser alterada.",
+   "Esta cita ya se cerró y ya no se puede mover.",
+   "Esta cita ya se ha cerrado y ya no se puede cambiar.",
+   "Questo appuntamento è chiuso e non può più essere spostato.",
+   "Ce rendez-vous est clos et ne peut plus être déplacé.",
+   "Dieser Termin ist abgeschlossen und kann nicht mehr verschoben werden.",
+   "Bu randevu kapandı ve artık taşınamaz.",
+   "Janji temu ini sudah ditutup dan tidak dapat dipindahkan lagi.",
+   "यह अपॉइंटमेंट बंद हो चुकी है और अब इसका समय नहीं बदला जा सकता।",
+   "هذا الموعد مغلق ولم يعد من الممكن نقله."
+  ]
+ ]
+}

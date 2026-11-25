@@ -192895,6 +192895,96 @@
         }
       }
     },
+    "reschedule.closed" : {
+      "comment" : "Reschedule: the visit is completed, a no-show or cancelled, so it cannot be moved.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الموعد مغلق ولم يعد من الممكن نقله."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Termin ist abgeschlossen und kann nicht mehr verschoben werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This appointment is closed and can no longer be moved."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This appointment is closed and can no longer be moved."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya se ha cerrado y ya no se puede cambiar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya se cerró y ya no se puede mover."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya se cerró y ya no se puede mover."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce rendez-vous est clos et ne peut plus être déplacé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह अपॉइंटमेंट बंद हो चुकी है और अब इसका समय नहीं बदला जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Janji temu ini sudah ditutup dan tidak dapat dipindahkan lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo appuntamento è chiuso e non può più essere spostato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este agendamento já foi encerrado e não pode mais ser remarcado."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta marcação já foi encerrada e já não pode ser alterada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu randevu kapandı ve artık taşınamaz."
+          }
+        }
+      }
+    },
     "reschedule.confirm" : {
       "comment" : "Reschedule: primary button.",
       "extractionState" : "manual",

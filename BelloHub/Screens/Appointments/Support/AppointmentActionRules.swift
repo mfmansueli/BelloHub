@@ -14,7 +14,8 @@ enum AppointmentActionRules {
         for appointment: Appointment, record: AppointmentRecordState = .none, now: Date
     ) -> AppointmentActionLayout {
         let documentAction = record.action
-        guard appointment.status.holdsTime else {
+        // Reschedule and Cancel appear only below this guard (`AppointmentTransitions.canMoveOrCancel`).
+        guard AppointmentTransitions.canMoveOrCancel(appointment) else {
             guard appointment.status == .completed else {
                 return AppointmentActionLayout(primary: nil, quick: [.message], secondary: [])
             }
