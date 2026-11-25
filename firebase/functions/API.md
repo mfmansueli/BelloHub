@@ -196,6 +196,7 @@ type PublicProfile = {
     id: Uuid; name: string; category?: string; durationMinutes: number; price?: Money;
     prepMinutes?: number; cleanupMinutes?: number;                 // 0...60, D56: blocked before / after, not shown
     processingStartMinutes?: number; processingMinutes?: number;   // D56: she is free inside the visit; start + length <= durationMinutes
+    patchTestHoursBefore?: number;   // D62-12: 1..336; the page says a patch test is asked this long before the first visit (information, never a block)
   }[];                                                              // active services only, <= 60
   addOns: { id: Uuid; name: string; minutes: number; priceText?: string }[];                          // offered add-ons, <= 30
   booking: { acceptingBookings: boolean; pausedUntil?: Instant; requiresApproval: boolean; maxGuests: 0 | 1 | 2; maxDaysAhead: number };
@@ -340,8 +341,9 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
 - One Firestore transaction (D32) checks the pause switch, the no-show action, the slot against everything that occupies time,
   and creates the booking. **Two simultaneous requests for one slot: exactly one wins, the other gets `slotTaken`.**
 - `pendingApproval` (-> Bk-10) when: the professional confirms new clients and this phone is new to her; or this phone
-  is new and her **10 free registrations are used and she has no plan (D42)**; or the no-show limit is reached with the
-  action "approve new bookings" (D13). The response never says which. A new phone that books and is confirmed is
+  is new and her iPhone set `holdNewClients` (**her 10 free registrations are used and she has no plan**, D42, D61,
+  6.3 `setHoldNewClients`); or the no-show limit is reached with the action "approve new bookings" (D13). The response
+  never says which, and nothing on the page mentions plans or limits. A new phone that books and is confirmed is
   registered at once (it counts toward the 10, and the app's later `reserveRegistration` for the same phone does not count twice).
 - `manageToken` is returned **once**; the server keeps only its SHA-256. The page stores it nowhere: the URL is the key.
   Retrying with the same `idempotencyKey` and the same request returns the same booking with an **additional** token,
@@ -537,9 +539,9 @@ All owner calls use the signed-in professional's uid. The app reads her own docu
 > **D59 (2026-10-12): `reserveRegistration`, `reserveRegistrations` and `syncPlan` are unused by the app since D59
 > and can be removed after v1** (they stay deployed meanwhile). The app counts the free registrations on the iPhone
 > (vault ledger and Keychain) and verifies the plan with StoreKit 2; it no longer reads `appAccountToken` from
-> `ensureAccount` (the call itself stays: publishing uses it). Note that `createBooking` and `respondBookingRequest`
-> still apply D42 with `accounts/{uid}.registrations.count` and `accounts/{uid}.plan`, which no longer learns about
-> purchases: see `docs/agent-notes/plan-on-device.md`.
+> `ensureAccount` (the call itself stays: publishing uses it). Since D61 `createBooking` and `respondBookingRequest`
+> no longer read `registrations.count` or `plan` to decide anything: the iPhone decides the free registrations and
+> keeps `accounts/{uid}.holdNewClients` in step through `setHoldNewClients` (6.3).
 
 ```ts
 ensureAccount:  req { countryCode: string; locale: LocaleId }
@@ -579,7 +581,7 @@ Apple root certificates and App Store settings (H14).
 
 ```ts
 isSlugAvailable: req { slug: string }    res { available: boolean; reason?: "taken" | "reserved" | "invalid" }
-claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed).
+claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed; the old slug stays hers for 365 days and getPublicPage on it answers with the new page, whose profile.slug the web shows instead, D62-10; taking an old slug back makes it her page again).
 publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updatedAt: Instant }
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional
@@ -612,7 +614,7 @@ publishAvailability: req {
   busy: { startsAt: Instant; endsAt: Instant; kind: "appointment" | "block";
           prepMinutes?: number; cleanupMinutes?: number; processingStartMinutes?: number; processingMinutes?: number /* appointments only, D56 */ }[];   // her own agenda minus link bookings; "appointment" gets the buffer, "block" does not; no names, no reasons; <= 600; the past is dropped
   noShow: { isOn: boolean; limit: 1...5; action: "tell" | "approveNewBookings" | "pauseOnline"; lateCancelCounts: boolean; countingMonths: 3 | 6 | 12 };
-  reminderHourLocal?: number;          // 0...23, default 18, used only when WhatsApp automation is on
+  reminderHourLocal?: number;          // 0...23, default 18: the hour of the client's reminder the day before
 }
 res { updatedAt: Instant }
 ```
@@ -636,9 +638,10 @@ same key again changes nothing; an older, uncompromised key can be made current 
 respondBookingRequest: req { bookingId: string; decision: "approve" | "decline" }
                        res { status: "confirmed" | "declined" | "needsSubscription" }
 ```
-`pendingApproval` -> `confirmed` or `declined`. Approving a **new** phone registers the client (D42): with the free
-registrations used and no plan the answer is `needsSubscription` and the booking **stays pending** (show the paywall,
-then call again). The client gets an email when she gave one. Approving an **unverified** request (`verification:
+`pendingApproval` -> `confirmed` or `declined`. Approving a **new** phone registers the client in the server ledger. Since
+D59/D61 the server **never refuses an approval for the plan**: the app checks the free registrations on the iPhone and
+shows the paywall before it sends the approval. `needsSubscription` stays in the schema for older apps and is never
+answered. The client gets an email when she gave one. Approving an **unverified** request (`verification:
 "whatsapp"`, 5.8) adds a new manage token and the email carries her personal link (no email went out when it was made);
 the app shows such a request with a "Not verified" badge and its `reference` so she checks the WhatsApp message first.
 
@@ -647,9 +650,14 @@ respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline
                           res { status: "accepted" | "declined" | "slotTaken" }
 cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
+markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
 ```
 A cancellation by the professional never counts against the client. `moveBookingByOwner` does not check her own
-rules (she may book outside her hours); the client is emailed if she gave an email.
+rules (she may book outside her hours); the client is emailed if she gave an email. `markClientConfirmed` (D62-8, "She
+confirmed"): the client said yes to her and she marks it in the app; the booking gets `clientConfirmedAt` (and
+`confirmedBy: "professional"`) as if the client had confirmed on her page, so Bk-9 shows "You will be there". Only a
+`confirmed` booking of hers that has not ended (`BOOKING_NOT_ACTIVE` otherwise); idempotent (the first instant stays);
+`lastClientAction` is untouched, so no push goes back to her.
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
@@ -675,9 +683,11 @@ mintManageLink: req { bookingId: string }
                 res { url: string /* <web>/m/<token> */; expiresAt: Instant /* the token's end: visit end + 7 days */ }
 ```
 "Message <client>" (3.6): the client's **own link to change or cancel**, for the WhatsApp message the professional sends
-herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise),
-only while it is `confirmed` or `pendingApproval` and has not ended (`BOOKING_NOT_ACTIVE` otherwise; the app then uses
-her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
+herself (the app cannot build it: the server keeps only token hashes). Only her own booking (`NOT_FOUND` otherwise):
+a `pendingApproval` request until the visit ends, and a `confirmed` (or `completed`) visit until the link lapses at
+`purgeAt` (visit end + 7 days), so the check-in, aftercare or "come back" message she sends after the visit opens the
+client's own page (WEB-03; the app adds `/checkin` for the check-in). Cancelled, declined and missed visits, and anything
+past `purgeAt`, are `BOOKING_NOT_ACTIVE` (the app then uses her booking page). It reuses the manage-token machinery: the new token's SHA-256 joins `manageTokenHashes` (at most five
 valid, the oldest dropped), nothing else is stored but `ownerLinkMintedAt`. **Idempotent for 30 minutes without keeping
 the token:** the token is `base64url(HMAC-SHA256(pepper, "ownerManageLink\0<bookingId>|<mintedAtMs>")[0..16])`, so a
 second call inside the window derives the same link from `ownerLinkMintedAt` (a fresh one when five newer links pushed it
@@ -707,6 +717,18 @@ setOnlineBookingStopped: req { phone: E164; stopped: boolean }   res { ok: true 
 `mark` (needs `markId`, idempotent, and `markedAt`) / `forgive` (needs `markId`) / `reset` start her count from zero.
 `bookingId` also sets that booking's status to `noShow`. Marks are per professional; the server counts them within
 `noShow.countingMonths`. `setOnlineBookingStopped` is the "Stop online booking" switch of the client record.
+
+```ts
+setHoldNewClients: req { hold: boolean }   res { ok: true }
+```
+D61: her iPhone says whether new clients who book online wait for her. `hold` is on while her free registrations are
+used (D42) and she has no plan (proven on the iPhone, D59), off otherwise; the app sends it when the count or the plan
+changes and at every start of the session, through its offline queue. While it is on, `createBooking` makes a booking
+from a **new phone** (not yet registered for her) `pendingApproval` with `pendingReason: "freeRegistrationsUsed"`, even
+when her page confirms by itself; known clients are never held, and the client's page only sees "she will confirm
+this one" (5.8: the reason never leaves the server). Idempotent; creates `accounts/{uid}` when it does not exist yet.
+**Owner-written on purpose**: a modified app could leave it off, exactly as it could skip the in-app gate (D59 threat
+model), so it is not a server-owned field like `plan`.
 
 ### 6.4 Portal
 
@@ -798,7 +820,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 
 | Path | Read | Contents (selected fields) |
 |---|---|---|
-| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
+| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `createdAt`, `updatedAt`, `purgeAt` |
@@ -833,7 +855,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
 portals, waitlist, audit, unfinished deletions, dead retired inbox keys),
-`sendReminders` (every 5 minutes, only when `WHATSAPP_AUTOMATION` is on), `appStoreNotifications` (HTTPS POST from Apple,
+`sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
 
@@ -845,8 +867,8 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
-`registerManualBooking` `setOnlineBookingStopped` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
+`cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `deleteClientServerData` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

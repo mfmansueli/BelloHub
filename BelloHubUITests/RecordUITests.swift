@@ -98,10 +98,9 @@ final class RecordUITests: XCTestCase {
         review.tap()
         XCTAssertEqual(review.value as? String, "1")
 
-        let voice = app.switches["aiSettings.voiceToggle"]
-        XCTAssertTrue(app.scrollUntilVisible(voice))
-        let before = voice.value as? String
-        app.flip(voice)
-        XCTAssertNotEqual(voice.value as? String, before)
+        // D62-11: the switches nothing reads are not offered.
+        for hidden in ["aiSettings.voiceToggle", "aiSettings.aiToggle", "aiSettings.deleteToggle"] {
+            XCTAssertFalse(app.switches[hidden].exists, hidden)
+        }
     }
 }

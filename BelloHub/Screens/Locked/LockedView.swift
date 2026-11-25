@@ -77,12 +77,13 @@ struct LockedView: View {
             biometryTile
             if let failure = lock.failure { failureNotice(failure) }
             if lock.failure == .keyMissing, recoveryKey != nil {
-                // The restore flow of 7.9: a phone that lost its seed types the 12 words back (ASSUMPTION-29).
-                Button { showsRestore = true } label: { Text("locked.restoreKey") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("locked.restoreKeyButton")
+                // The key normally arrives with her iCloud Keychain (D63), so Unlock (which reads it again) stays the
+                // main action; the 12 words of 7.9 are the secondary way for an iPhone that cannot get it from there.
                 FooterNote(text: "locked.noWords", icon: .lock)
                     .accessibilityIdentifier("locked.noWords")
+                Button { showsRestore = true } label: { Text("locked.restoreKey") }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("locked.restoreKeyButton")
             }
             Spacer(minLength: Spacing.xl)
             actions

@@ -141,6 +141,10 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("setOnlineBookingStopped", request)
     }
 
+    func setHoldNewClients(_ hold: Bool) async throws {
+        let _: Acknowledged = try await perform("setHoldNewClients", HoldNewClientsRequest(hold: hold))
+    }
+
     func mailboxItem(id: String) async throws -> MailboxItem {
         let answer: MailboxItemAnswer = try await perform("getMailboxItem", ItemIDRequest(itemId: id))
         return MailboxItem(
@@ -250,6 +254,10 @@ struct RemoteInboxRepository: InboxRepository {
         let stopped: Bool
     }
 
+    private struct HoldNewClientsRequest: Encodable {
+        let hold: Bool
+    }
+
     /// Absent optionals are left out (never `null`): the server's schema is strict.
     private struct NoShowRequest: Encodable {
         let phone: String
@@ -265,6 +273,8 @@ struct RemoteInboxRepository: InboxRepository {
     }
 
     private struct CancelAnswer: Decodable { let status: String }
+
+    private struct ConfirmedAnswer: Decodable { let clientConfirmedAt: Date }
 
     private struct MoveAnswer: Decodable {
         let startsAt: Date
@@ -309,6 +319,10 @@ struct RemoteInboxRepository: InboxRepository {
 extension RemoteInboxRepository {
     func cancelBookingByOwner(id: String) async throws {
         let _: CancelAnswer = try await perform("cancelBookingByOwner", BookingIDRequest(bookingId: id))
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        let _: ConfirmedAnswer = try await perform("markClientConfirmed", BookingIDRequest(bookingId: bookingId))
     }
 
     func moveBookingByOwner(id: String, startsAt: Date) async throws {

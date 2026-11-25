@@ -14,17 +14,21 @@ struct VaultPublishingSource: PublishingSource {
     private let keys: any InboxKeyProviding
     private let catalogs: any HealthFormCatalogProviding
     private let windowDays: Int
+    private let signInPhone: @MainActor () -> String?
 
+    /// `signInPhone` reads her sign-in phone from the session, the stand-in for her clients' WhatsApp (D62-1).
     init(
         vault: VaultService,
         keys: any InboxKeyProviding,
         catalogs: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        windowDays: Int = 400
+        windowDays: Int = 400,
+        signInPhone: @escaping @MainActor () -> String? = { nil }
     ) {
         self.vault = vault
         self.keys = keys
         self.catalogs = catalogs
         self.windowDays = windowDays
+        self.signInPhone = signInPhone
     }
 
     func inputs(now: Date) async throws -> PublishInputs {
@@ -48,7 +52,8 @@ struct VaultPublishingSource: PublishingSource {
             appointments: try await repository.loadAppointments(in: range),
             blocks: try await repository.loadTimeBlocks(in: range),
             inboxKey: inboxKey,
-            healthForm: try await healthForm(profile: profile, repository: repository, now: now)
+            healthForm: try await healthForm(profile: profile, repository: repository, now: now),
+            signInPhoneE164: signInPhone()
         )
     }
 

@@ -32,7 +32,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Booking page (120) | 6.7 Booking settings | yes | ✅ | Subtitle: Online / Offline / Needs attention / Not online yet (🔧 308dfd9) |
 | Availability (126) | 6.5 Availability | yes | ✅ | Subtitle sums her hours |
 | Credentials (132) | 6.10 Credentials | yes | ✅ | |
-| Team (135) | 6.11 Team (static "later") | no, honest deferral | ✅ | A row for a v1 non-feature takes a slot in the first section 💡 |
+| Team (135) | 6.11 Team (static "later") | no, honest deferral | 🔧 3500a6b | Row hidden until teams exist (D62-13); TeamView stays |
 | Record fields (160) | 6.13 Record template | yes | ✅ | |
 | Forms (166) | 6.14 Form templates | yes | ✅ | |
 | Personalization (172) | Personalization (option lists) | yes | ✅ | |
@@ -58,7 +58,7 @@ Taps from Home / appointment / client: 2.
 |---|---|---|---|---|
 | Name, business name (AccountContentView.swift:91-99) | saved with Save | yes | ✅ | Republished to the page through PublishingService |
 | Photo (avatar) | none | no | 💡 | "Your initials stand in for a photo for now." Honest; no photo on the page either |
-| Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | ⛔ | It is her sign-in phone, not published: PublishProfileRequest.Profile has no WhatsApp field (Models/Booking/Publishing/PublishProfileRequest.swift). Every "message her" on the web is a dead end (BS-03) |
+| Phone, labelled "WhatsApp number" (105-186) | read-only fact | no | 🔧 1a7e010 | Labelled "Sign-in phone" now; the number clients reach is "WhatsApp for clients" in Booking page (D62-1) |
 | Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
@@ -134,10 +134,10 @@ Next step shown: + toolbar (Products/ProductsContentView.swift:27), empty CTA (5
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | + (27), empty CTA (56), new row (129) | product editor | yes | ✅ | |
-| Row share toggle (115) | `sharedWithClient` | no | ❓ | Nothing publishes it: no caller of `publishPortal` (BS-04) |
+| Row share toggle (115) | `sharedWithClient` | no | 🔧 3500a6b | Hidden in v1 (D62-5); `sharedWithClient` kept for the portal |
 | Swipe delete (120) + confirm (40-44) | delete | yes | ✅ | |
 | Editor: name, brand, category, note (Products/Sheets/ProductEditorSheet.swift:37-104) | saved | yes | ✅ | |
-| Editor: Share with clients (49-51) | nothing | no | ❓ | Same as above |
+| Editor: Share with clients (49-51) | nothing | no | 🔧 3500a6b | Hidden in v1 with the list chip and the footer (D62-5) |
 | Editor Cancel (65) | dismiss | yes | 🟡 | No discard check (BS-17) |
 States: empty ✅ · loading · error retry (91) · save error (99) · offline local.
 Friction: none beyond the dead share switch.
@@ -162,12 +162,12 @@ Taps from Home / appointment / client: 2.
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
 | Link card: Go online (87) | publish | yes | ✅ | Enabled even when the checklist is not ready; then the failure notice explains (`publish.error.needsService`) 🟡 |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
-| View my page | missing | no | ⛔ | No `openURL`/`Link` in BookingSettings: she cannot see what clients see (BS-12) |
+| View my page | missing | no | 🔧 1a7e010 | Link card (once live) and Share your link open her page in an in-app browser (SafariView) |
 | Share your link row (112) | 6.8 | yes | ✅ | |
 | Take page offline (118-126) + confirmation (64-72) | stop | yes | 🔧 308dfd9 | Works with no active service now |
 | Readiness: Booking link address row (Cards/BookingReadinessSection.swift:39) | 6.8 | yes | ✅ | |
 | Readiness: Store location row (69) | Workplace | yes | 🔧 8577195 | Optional now |
-| Readiness: Offered services row (98-121) | none | no | ⛔ | Plain HStack, no tap, while it is the item that blocks going online (BS-09) |
+| Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
 | Readiness: hours | missing | no | 💡 | The page can go online with the unconfirmed Mon-Fri 09-18 starter week (BS-18) |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |
 | Pause details: return date, clear, choose date, Open bookings again (206-256) | publish | yes | ✅ | |
@@ -437,9 +437,9 @@ Purpose: choose which alerts reach her and when, and the client reminder list.
 Next step shown: Allow (when not asked yet, NotificationSettings/NotificationSettingsContentView.swift:55); Open Settings when denied (67) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | nothing | no | ⛔ | `newBookings`, `cancellations`, `clientCheckIns`, `followUpsDue` are read nowhere outside the model (Models/Policy/NotificationPrefs.swift); server pushes ignore them (ENTRY-ACCOUNT-05) |
+| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | nothing | no | 🔧 b07b872 | `newBookings`, `cancellations`, `clientCheckIns`, `followUpsDue` are read nowhere outside the model (Models/Policy/NotificationPrefs.swift); server pushes ignore them (ENTRY-ACCOUNT-05) |
 | Birthdays (87), Daily summary (89), Records to complete (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
-| Quiet hours + from / until (100-115) | local notifications only | partly | 🟡 | Server pushes do not know them (only "running late" is marked urgent, firebase/functions/src/push/fcmMessage.ts:36); the text says everything else waits (ENTRY-ACCOUNT-13) |
+| Quiet hours + from / until (100-115) | local notifications only | partly | 🔧 b07b872 | Server pushes do not know them (only "running late" is marked urgent, firebase/functions/src/push/fcmMessage.ts:36); the text says everything else waits (ENTRY-ACCOUNT-13) |
 | Reminders sent to clients + time (123-127) | "Reminders ready" list | yes | 🟡 | The app never sends by itself (Models/Agenda/RemindersReady.swift:8-10): she opens each chat |
 | Open Privacy and security (136) | 7.7 | out of scope | | |
 States: permission ask / denied / granted ✅ · error (27) ✅.
@@ -454,7 +454,7 @@ Next step shown: none - 🟡
 |---|---|---|---|---|
 | Device status chip (66-70) | info | yes | ✅ | |
 | Cloud help (77, `.constant(false)`) | none | no | ✅ | Honest "Not available yet" |
-| Voice notes (130), Organize with the assistant (134), Delete recordings (139) | UserDefaults only | no | ❓ | `AIPreferences` is read only by this screen (store used only at AISettingsContentView.swift:17); the visit form ignores them (RT-08) |
+| Voice notes (130), Organize with the assistant (134), Delete recordings (139) | UserDefaults only | no | 🔧 3500a6b | Hidden until something reads them (D62-11); values stay in `AIPreferences` |
 | Review before saving (157, constant) | info | yes | ✅ | Locked on, honest |
 | Voice language (175-186) | info | yes | ✅ | |
 | Record fields (144) | 6.13 without services | partly | 🟡 | See 6.13 |
@@ -496,22 +496,22 @@ The photo reminder switch and the aftercare template of the service editor are t
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| SET-01 | Booking page | Her client-facing WhatsApp number is never published and has no field (Account shows the sign-in phone as "WhatsApp number", read-only). Every "message me" path on the web is a dead end: late cancel and move "Ask them to message me", paused page, no-show "Pause online booking" (BS-03, T11). Needs: where the number lives and whether "message me" options require it | P1 | ❓ decision | docs/flows/business-settings.md |
-| SET-02 | Notifications | New bookings, Cancellations, Client check-ins and Follow-ups due switches change nothing; quiet hours apply only to local notifications while the text promises server behaviour (ENTRY-ACCOUNT-05, 13). Filter pushes on the server by the prefs or remove the switches | P2 | open | docs/flows/business-settings.md |
-| SET-03 | Booking page | Readiness "Offered services" row is not tappable although it is the item that blocks going online; no hours item while the starter week goes online unconfirmed (BS-09, BS-18) | P2 | open | docs/flows/business-settings.md |
-| SET-04 | Booking page | No "View my page": she cannot open what clients see (BS-12) | P2 | open | docs/flows/business-settings.md |
-| SET-05 | Booking page | Changing the address while live gives no warning: shared links and QR break and the old address is freed (BS-07); Q5 whether the old address should redirect for a while | P2 | ❓ decision | docs/flows/business-settings.md |
+| SET-01 | Booking page | Her client-facing WhatsApp number is never published and has no field (Account shows the sign-in phone as "WhatsApp number", read-only). Every "message me" path on the web is a dead end: late cancel and move "Ask them to message me", paused page, no-show "Pause online booking" (BS-03, T11). Needs: where the number lives and whether "message me" options require it | P1 | 🔧 1a7e010 (D62-1) | docs/flows/business-settings.md |
+| SET-02 | Notifications | New bookings, Cancellations, Client check-ins and Follow-ups due switches change nothing; quiet hours apply only to local notifications while the text promises server behaviour (ENTRY-ACCOUNT-05, 13). Filter pushes on the server by the prefs or remove the switches | P2 | 🔧 b07b872 (check-ins and follow-ups wired, booking switches hidden behind an honest line, quiet-hours copy; server filter in docs/agent-notes/flow-settings.md) | docs/flows/business-settings.md |
+| SET-03 | Booking page | Readiness "Offered services" row is not tappable although it is the item that blocks going online; no hours item while the starter week goes online unconfirmed (BS-09, BS-18) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
+| SET-04 | Booking page | No "View my page": she cannot open what clients see (BS-12) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
+| SET-05 | Booking page | Changing the address while live gives no warning: shared links and QR break and the old address is freed (BS-07); Q5 whether the old address should redirect for a while | P2 | 🔧 381be29 (redirect for 365 days; the app warning is flow-settings') | docs/flows/business-settings.md |
 | SET-06 | Availability | Closing a weekday, shortening hours or adding days off over booked visits says nothing and offers nothing; reuse Block time's cancel-or-invite (BS-08) | P2 | open | docs/flows/business-settings.md |
 | SET-07 | Plan | The paywall does not continue the interrupted save, import or approval after a purchase; no "x of 10 used" on the Plan screen or the More row (ENTRY-ACCOUNT-06, T17) | P2 | open | docs/flows/business-settings.md |
 | SET-08 | Messages | Messages and the quick-reply preview carry her link even when the page is not online, and the preview falls back to `bellohub.app/maria` (BS-10) | P2 | open | docs/flows/business-settings.md |
-| SET-09 | AI | Voice notes, Organize with the assistant and Delete recordings are saved but read by nothing (RT-08): wire them into the visit form or show them as information only | P2 | ❓ decision | docs/flows/business-settings.md |
-| SET-10 | Catalog | Patch test requirement is not published to the web, so new clients book without knowing (BS-11, Q4: information only or enforce) | P2 | ❓ decision | docs/flows/business-settings.md |
-| SET-11 | Catalog | Product "Share with clients" has no effect; the client portal is never published (BS-04, Q3: portal in v1 or hide the switch) | P2 | ❓ decision | docs/flows/business-settings.md |
+| SET-09 | AI | Voice notes, Organize with the assistant and Delete recordings are saved but read by nothing (RT-08): wire them into the visit form or show them as information only | P2 | 🔧 3500a6b (D62-11: hidden) | docs/flows/business-settings.md |
+| SET-10 | Catalog | Patch test requirement is not published to the web, so new clients book without knowing (BS-11, Q4: information only or enforce) | P2 | 🔧 9d0f432 | docs/flows/business-settings.md |
+| SET-11 | Catalog | Product "Share with clients" has no effect; the client portal is never published (BS-04, Q3: portal in v1 or hide the switch) | P2 | 🔧 3500a6b (D62-5: hidden; the app never offered the portal) | docs/flows/business-settings.md |
 | SET-12 | Language | Business time zone is never shown or editable (ENTRY-ACCOUNT-12) | P2 | open | docs/flows/business-settings.md |
 | SET-13 | Copy | Copy issues listed per screen for the copywriter: "WhatsApp number" (7.1), "store" / "Store location" (6.7), "can write to you" and "opens WhatsApp" (6.7, 6.15, 6.16), `addOns.footer` (BS-13), `products.editor.shareHint` / `products.footer`, client reminders read as automatic, quiet hours urgent note (7.4), `aiSettings.does.*` (7.5), unused `formTemplates.placeholder.*` | P2 | open | docs/flows/business-settings.md |
 | SET-14 | Catalog | Editors close without a discard check (service, add-on, product, credential, quick reply, record field); deleting a service does not say how many future visits or waitlist entries use it (BS-17) | P3 | open | docs/flows/business-settings.md |
 | SET-15 | Catalog | Silent caps: services not capped while the server rejects more than 60 with a generic error; add-ons cut to 30 and credentials to 20 without a word (BS-14) | P3 | open | docs/flows/business-settings.md |
-| SET-16 | Booking page | "Go online" is enabled while the checklist is not ready; it fails into a notice instead of pointing at the missing item | P3 | open | docs/flows/business-settings.md |
+| SET-16 | Booking page | "Go online" is enabled while the checklist is not ready; it fails into a notice instead of pointing at the missing item | P3 | 🔧 1a7e010 ("Add a service" replaces Go online while no service is active) | docs/flows/business-settings.md |
 | SET-17 | Record fields | Opened from AI settings, Record fields has no services list, so "Only for these services" cannot be set there | P3 | open | docs/flows/business-settings.md |
 | SET-18 | Booking page | Cancel policy and No-show policy push each other, so the stack can grow in a loop | P3 | open | docs/flows/business-settings.md |
 | SET-19 | Integrations | "Instagram bio link" opens Booking page; the Instagram bio copy is one level deeper in Share your link | P3 | open | docs/flows/business-settings.md |
@@ -520,7 +520,7 @@ The photo reminder switch and the aftercare template of the service editor are t
 | SET-22 | Language | Leaving Language and region with unsaved changes drops them silently (Save in the toolbar only) | P3 | open | docs/flows/business-settings.md |
 | SET-23 | Record fields | Empty state "Nothing to set up yet" has no action; catalog quick answers cannot be removed; forms take no question of her own | P3 | open | docs/flows/business-settings.md |
 | SET-24 | Settings | Several settings formatters use a fixed `currencyCode: "EUR"`; check none of them shows money in another currency | P3 | open | docs/flows/business-settings.md |
-| SET-25 | More | Team row (a v1 non-feature) sits in the Business section; no "Import clients" row in the clients section although the comment says so | P3 | ❓ decision | docs/flows/business-settings.md |
+| SET-25 | More | Team row (a v1 non-feature) sits in the Business section; no "Import clients" row in the clients section although the comment says so | P3 | 🔧 3500a6b (D62-13: Team hidden; Import clients row not added) | docs/flows/business-settings.md |
 
 ## Not covered
 - Privacy and security, Lock now, recovery key and Export all (7.7 to 7.9): being changed in parallel.

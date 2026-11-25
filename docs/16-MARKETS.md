@@ -2,9 +2,9 @@
 
 Bello Hub is built for **many markets from the first commit** and **opened to the public one market at a time**. The code supports every market in this file; what is *open* is decided in App Store Connect (D36) and recorded in `legal/STATUS.md`.
 
-**First markets: Brazil and Europe, both top priority, opened together (wave 1).** Everything in the product is first written, read and judged in `pt-BR`; the European languages of wave 1 (`pt-PT`, `es`, `it`, `fr`, `de`, `en`, `en-GB`) get the same care. Then the rest.
+**Market priority (owner, 2026-11-25, D65): English first, then Brazil, then every other localization.** (1) The English-speaking markets (`en` for the United States, `en-GB` for the United Kingdom, Ireland, Australia, New Zealand and South Africa) are the main market: everything is first written, read and judged in English (English first, CLAUDE.md section 5), and the App Store record's primary language is English (U.S.). (2) Brazil (`pt-BR`) comes second. (3) Then every other localization (`pt-PT`, `es`, `es-MX`, `es-419`, `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`). This replaces the earlier "Brazil and Europe first".
 
-Why these markets: they are large Apple-device markets where **WhatsApp is the everyday business channel** between a professional and her clients (D14, D31). Markets where another app dominates (China, Japan, South Korea) are out of scope for v1.
+Why: English reaches the most iPhone professionals with one language and is where the App Store listing starts; Brazil is a large Apple-device market where **WhatsApp is the everyday business channel** between a professional and her clients (D14, D31), as in most of the other markets. In the United States she uses Messages more often, so the booking link and reminders must work as well there without WhatsApp. Markets where another app dominates (China, Japan, South Korea) are out of scope for v1.
 
 Language and formatting rules live in `07-LOCALIZATION.md`. Legal texts live in `legal/` (`07-LOCALIZATION.md` §8). This file is about *regions*.
 
@@ -42,10 +42,13 @@ If the device region is not in the table, use the closest preset by language (fo
 
 | Wave | Markets | Ready to open when |
 |---|---|---|
-| 1 | **Brazil and Europe**: Brazil; Portugal, Spain, Italy, France, Germany/Austria/Switzerland, United Kingdom, Ireland | for Brazil: `pt-BR` read by a native (Iago) and the LGPD texts reviewed by a lawyer. For Europe: `pt-PT`, `es`, `it`, `fr`, `de`, `en`, `en-GB` each read by a native, and the European legal set (common GDPR core plus national annexes PT, ES, IT, FR, DE, UK) reviewed by a lawyer; EU trader declaration done in App Store Connect (H16). For both: two real iPhones tested sync and voice; the web link tested inside WhatsApp and Instagram in-app browsers (H8). Brazil and Europe may open on different days if one is ready first; neither waits for waves 2 to 4 |
-| 2 | Mexico, United States, Spanish-speaking Latin America, Australia, New Zealand, South Africa | each language read by a native; each legal set reviewed |
-| 3 | India, Turkey, Indonesia | same; plus the notes in the table |
-| 4 | Saudi Arabia, United Arab Emirates | same; plus a written residency opinion; right-to-left screens reviewed by a native |
+| 1 | **English-speaking markets (D65)**: United States, United Kingdom, Ireland, Australia, New Zealand, South Africa | `en` and `en-GB` read as the masters; the US and UK legal sets; the EU trader declaration (already done at account level). Earlier text of this row, kept for the legal notes: |
+| 2 | **Brazil** (D65) | |
+| 3 | **Every other localization** (D65): Portugal, Spain, Italy, France, Germany/Austria/Switzerland, Mexico and Spanish-speaking Latin America, India, Turkey, Indonesia, Saudi Arabia and the UAE (the residency notes of the table still apply) | |
+| (old 1) | Brazil and Europe: Brazil; Portugal, Spain, Italy, France, Germany/Austria/Switzerland, United Kingdom, Ireland | for Brazil: `pt-BR` read by a native (Iago) and the LGPD texts reviewed by a lawyer. For Europe: `pt-PT`, `es`, `it`, `fr`, `de`, `en`, `en-GB` each read by a native, and the European legal set (common GDPR core plus national annexes PT, ES, IT, FR, DE, UK) reviewed by a lawyer; EU trader declaration done in App Store Connect (H16). For both: two real iPhones tested sync and voice; the web link tested inside WhatsApp and Instagram in-app browsers (H8). Brazil and Europe may open on different days if one is ready first; neither waits for waves 2 to 4 |
+| (old 2) | Mexico, United States, Spanish-speaking Latin America, Australia, New Zealand, South Africa | each language read by a native; each legal set reviewed |
+| (old 3) | India, Turkey, Indonesia | same; plus the notes in the table |
+| (old 4) | Saudi Arabia, United Arab Emirates | same; plus a written residency opinion; right-to-left screens reviewed by a native |
 
 How it is enforced: **App Store Connect → Pricing and Availability → countries and regions** lists only the open markets (H15). The code does not gate sign-up. `legal/STATUS.md` (you create and maintain it; `scripts/check-legal-status.sh` prints it) lists every legal document × localization with `draft | reviewed`, the reviewer and the date. `PROGRESS.md` shows the same table at the top as "Market readiness".
 

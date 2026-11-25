@@ -4,10 +4,12 @@
 //
 
 /// The one rule that decides which screen is shown: signed out goes to welcome or sign-in, signed in without a setup
-/// goes to the onboarding, a set-up workspace is locked or open. The lock wins over the onboarding too: locking clears
-/// the vault keys, so a setup shown while locked could not save anything sealed. A workspace that belongs to another
-/// Apple ID comes before everything else: nothing of it is opened, shown or overwritten (D-B). Pure, so every
-/// combination is tested.
+/// goes to the onboarding, a set-up workspace is locked or open. The time lock never runs during the onboarding
+/// (`RootViewModel.sceneDidLeave`), so a lock there means its keys are missing (restore) or the Keychain did not
+/// answer; it still wins over the onboarding, which could not save anything sealed without them. A sign-out clears the
+/// lock, so a previous session's lock never hides the next professional's setup (`AppLockService.clearForSignOut`).
+/// A workspace that belongs to another Apple ID comes before everything else: nothing of it is opened, shown or
+/// overwritten (D-B). Pure, so every combination is tested.
 enum RootGate {
     static func stage(
         sessionState: SessionService.State,

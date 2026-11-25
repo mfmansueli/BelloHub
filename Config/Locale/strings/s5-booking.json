@@ -147,7 +147,7 @@
    "Bundan sonra ertelemek için talebinizi {professional} ile paylaşın.",
    "Untuk menjadwalkan ulang setelah itu, kirim permintaan ke {professional}.",
    "इसके बाद समय बदलने के लिए {professional} को अनुरोध भेजें।",
-   "لإعادة الجدولة بعد ذلك، أرسل طلبًا إلى {professional}."
+   "لإعادة الجدولة بعد ذلك، يمكن إرسال طلب إلى {professional}."
   ],
   [
    "policy.rule.rescheduleMessage",
@@ -463,7 +463,7 @@
    "{date} tarihinde geri dönecek. Mesaj gönderin, yanıt alacaksınız.",
    "Kembali pada {date}. Kirim pesan dan Anda akan mendapat balasan.",
    "{date} को वापसी। मैसेज भेजें, आपको जवाब मिलेगा।",
-   "العودة في {date}. أرسل رسالة وستتلقى ردًا."
+   "العودة في {date}. يمكن إرسال رسالة وسيصل الرد."
   ],
   [
    "policy.rule.pausedNoDate",
@@ -479,7 +479,7 @@
    "Mesaj gönderin, en kısa sürede yanıt alırsınız.",
    "Kirim pesan dan Anda akan mendapat balasan secepatnya.",
    "मैसेज भेजें, आपको जल्द से जल्द जवाब मिलेगा।",
-   "أرسل رسالة وستتلقى ردًا في أقرب وقت ممكن."
+   "يمكن إرسال رسالة وسيصل الرد في أقرب وقت ممكن."
   ],
   [
    "bookingSetup.error.load",
@@ -495,7 +495,7 @@
    "Rezervasyon ayarlarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca pengaturan pemesanan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी बुकिंग सेटिंग नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة إعدادات الحجز. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة إعدادات الحجز. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "bookingSetup.error.save",
@@ -511,7 +511,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yeterli alan olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu memiliki ruang kosong, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة كافية على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة كافية على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "bookingSetup.retry",
@@ -527,7 +527,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "bookingSetup.dismiss",
@@ -959,7 +959,7 @@
    "Bu saatler bir öneridir. Herhangi bir şeyi değiştirdiğinizde kaydedilir.",
    "Jam ini hanya saran. Ubah apa saja dan jam akan tersimpan.",
    "ये घंटे सिर्फ़ एक सुझाव हैं। कुछ भी बदलें, तो ये सहेज लिए जाते हैं।",
-   "هذه الساعات مجرد اقتراح. غيّر أي شيء وسيتم حفظها."
+   "هذه الساعات مجرد اقتراح. أي تغيير يُحفظ تلقائيًا."
   ],
   [
    "availability.error.load",
@@ -975,7 +975,7 @@
    "Müsaitliğiniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca ketersediaan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपकी उपलब्धता नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة أوقات عملك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة أوقات عملك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "availability.footer",
@@ -1503,7 +1503,7 @@
    "Adresinizi seçin",
    "Pilih alamat kamu",
    "अपना वेब पता चुनें",
-   "اختر عنوانك"
+   "اختيار عنوانك"
   ],
   [
    "bookingSettings.link.subtitle",
@@ -2228,7 +2228,7 @@
    "Bağlantınızı paylaşın",
    "Bagikan tautan kamu",
    "अपना लिंक शेयर करें",
-   "شارك رابطك"
+   "مشاركة رابطك"
   ],
   [
    "shareLink.subtitle",
@@ -2388,7 +2388,7 @@
    "En az 3 karakter kullanın.",
    "Gunakan minimal 3 karakter.",
    "कम से कम 3 अक्षर रखें।",
-   "استخدم 3 أحرف على الأقل."
+   "3 أحرف على الأقل."
   ],
   [
    "shareLink.address.issue.tooLong",
@@ -2404,7 +2404,7 @@
    "En fazla 30 karakter kullanın.",
    "Gunakan maksimal 30 karakter.",
    "ज़्यादा से ज़्यादा 30 अक्षर रखें।",
-   "استخدم 30 حرفًا على الأكثر."
+   "30 حرفًا على الأكثر."
   ],
   [
    "shareLink.address.issue.characters",
@@ -2420,7 +2420,7 @@
    "Yalnızca harf, rakam ve tire kullanın.",
    "Gunakan hanya huruf, angka, dan tanda hubung.",
    "सिर्फ़ अक्षर, अंक और हाइफ़न रखें।",
-   "استخدم الأحرف والأرقام والشرطات فقط."
+   "أحرف وأرقام وشرطات فقط."
   ],
   [
    "shareLink.address.issue.hyphenEdges",
@@ -2436,7 +2436,7 @@
    "Harf veya rakamla başlayıp bitirin.",
    "Mulai dan akhiri dengan huruf atau angka.",
    "शुरुआत और अंत अक्षर या अंक से करें।",
-   "ابدأ وانتهِ بحرف أو رقم."
+   "البداية والنهاية بحرف أو رقم."
   ],
   [
    "shareLink.address.issue.doubleHyphen",
@@ -2452,7 +2452,7 @@
    "Bir seferde yalnızca bir tire kullanın.",
    "Jangan gunakan dua tanda hubung berturut-turut.",
    "एक बार में एक ही हाइफ़न रखें।",
-   "استخدم شرطة واحدة في كل مرة."
+   "شرطة واحدة في كل مرة."
   ],
   [
    "shareLink.address.issue.reserved",
@@ -2548,7 +2548,7 @@
    "Sayfanız, çevrimiçi olduğunuzda müşterilere açılır. O zamana kadar bağlantı çalışmaz.",
    "Halaman kamu terbuka untuk klien setelah kamu online. Sebelum itu, tautan belum berfungsi.",
    "आपका पेज ऑनलाइन होते ही क्लाइंट के लिए खुल जाएगा। तब तक लिंक काम नहीं करेगा।",
-   "تُفتح صفحتك للعملاء عند اتصالك بالإنترنت. إلى ذلك الحين لا يعمل الرابط."
+   "تُفتح صفحتك للعملاء بعد نشرها. إلى ذلك الحين لا يعمل الرابط."
   ],
   [
    "shareLink.qr.caption",
@@ -2564,7 +2564,7 @@
    "%@ ile randevu almak için tarayın",
    "Pindai untuk memesan dengan %@",
    "%@ के साथ बुक करने के लिए स्कैन करें",
-   "امسح الرمز للحجز لدى %@"
+   "مسح الرمز للحجز لدى %@"
   ],
   [
    "shareLink.qr.label",
@@ -2660,7 +2660,7 @@
    "%@ ile randevu alın",
    "Pesan bersama %@",
    "%@ के साथ बुक करें",
-   "احجز لدى %@"
+   "الحجز لدى %@"
   ],
   [
    "shareLink.card.subtitle",
@@ -2724,7 +2724,7 @@
    "Benimle randevu alın: %@",
    "Pesan bersama saya: %@",
    "मेरे साथ बुक करें: %@",
-   "احجز معي: %@"
+   "للحجز معي: %@"
   ],
   [
    "shareLink.whatsapp.title",
@@ -2820,7 +2820,7 @@
    "%@ ile randevu alın",
    "Pesan bersama %@",
    "%@ के साथ बुक करें",
-   "احجز لدى %@"
+   "الحجز لدى %@"
   ],
   [
    "cancelPolicy.title",
@@ -2852,7 +2852,7 @@
    "Kuralları bir kez belirleyin. Müşteriler randevu almadan önce okur.",
    "Atur aturannya sekali saja. Klien membacanya sebelum memesan.",
    "नियम एक बार तय करें। क्लाइंट बुकिंग से पहले इन्हें पढ़ते हैं।",
-   "حدّد القواعد مرة واحدة. يقرأها العملاء قبل الحجز."
+   "القواعد تُحدَّد مرة واحدة، ويقرؤها العملاء قبل الحجز."
   ],
   [
    "cancelPolicy.free.title",
@@ -3051,7 +3051,7 @@
    "Son saatler en zor olanlardır. Müşterilerin kendi başlarına neler yapabileceğini seçin.",
    "Beberapa jam terakhir adalah yang tersulit. Pilih apa yang boleh dilakukan klien sendiri.",
    "आख़िरी घंटे सबसे मुश्किल होते हैं। चुनें कि क्लाइंट खुद क्या कर सकते हैं।",
-   "الساعات الأخيرة هي الأصعب. اختر ما يمكن للعملاء فعله بأنفسهم."
+   "الساعات الأخيرة هي الأصعب. هنا يُحدَّد ما يمكن للعملاء فعله بأنفسهم."
   ],
   [
    "cancelPolicy.cancelling",
@@ -3115,7 +3115,7 @@
    "Bana yazmalarını iste",
    "Minta mereka mengirim pesan",
    "मुझे संदेश भेजने को कहें",
-   "اطلب منهم مراسلتي"
+   "طلب مراسلتي"
   ],
   [
    "cancelPolicy.cancel.message.subtitle",
@@ -3243,7 +3243,7 @@
    "Bana yazmalarını iste",
    "Minta mereka mengirim pesan",
    "मुझे संदेश भेजने को कहें",
-   "اطلب منهم مراسلتي"
+   "طلب مراسلتي"
   ],
   [
    "cancelPolicy.move.message.subtitle",
@@ -3291,7 +3291,7 @@
    "Müşterilerden onay iste",
    "Minta klien mengonfirmasi",
    "क्लाइंट से पुष्टि माँगें",
-   "اطلب من العملاء التأكيد"
+   "طلب التأكيد من العملاء"
   ],
   [
    "cancelPolicy.reminder.on",
@@ -3874,7 +3874,7 @@
    "Gönderdiğiniz mesajları düzenleyin",
    "Ubah pesan yang kamu kirim",
    "आप जो संदेश भेजते हैं, उन्हें बदलें",
-   "عدّل الرسائل التي ترسلها"
+   "تعديل الرسائل المرسلة"
   ],
   [
    "noShowPolicy.read.title",
@@ -4034,7 +4034,7 @@
    "Hızlı yanıtlarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca balasan cepat kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके त्वरित जवाब नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة ردودك السريعة. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة ردودك السريعة. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "quickReplies.editor.addTitle",
@@ -4306,7 +4306,7 @@
    "Önce bir mesaj yazın.",
    "Tulis pesan terlebih dahulu.",
    "पहले एक संदेश लिखें।",
-   "اكتب رسالة أولًا."
+   "يلزم كتابة رسالة أولًا."
   ],
   [
    "quickReplies.editor.error.name",

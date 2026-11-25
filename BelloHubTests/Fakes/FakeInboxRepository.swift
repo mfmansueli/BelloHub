@@ -171,6 +171,10 @@ actor FakeInboxRepository: InboxRepository {
         try write("setOnlineBookingStopped:\(phone):\(stopped)")
     }
 
+    func setHoldNewClients(_ hold: Bool) async throws {
+        try write("setHoldNewClients:\(hold)")
+    }
+
     /// Bookings `bookings(uid:since:)` leaves out, as if they sat outside the window (still served by id).
     private var unlisted: Set<String> = []
 
@@ -181,6 +185,13 @@ actor FakeInboxRepository: InboxRepository {
     func booking(uid: String, id: String) async throws -> IncomingBooking? {
         try read("booking:\(id)")
         return bookings.first { $0.id == id }
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        try write("markClientConfirmed:\(bookingId)")
+        try changeActive(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = TestClock.now }
+        }
     }
 
     func cancelBookingByOwner(id: String) async throws {

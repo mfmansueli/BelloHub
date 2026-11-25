@@ -5,7 +5,7 @@
 //   {{WEB_BASE_URL}}, {{OPERATOR_NAME}}, {{OPERATOR_EMAIL}}, {{OPERATOR_ADDRESS}}, {{EFFECTIVE_DATE}}
 //       filled at build time from the environment (BELLO_WEB_BASE_URL, BELLO_OPERATOR_NAME, BELLO_OPERATOR_EMAIL,
 //       BELLO_OPERATOR_ADDRESS) or Config/Legal/operator.json when it exists. A missing operator value stays visible
-//       as [OPERATOR_...] and the build says so; BELLO_STRICT_LEGAL=1 makes it fail (release builds).
+//       as [OPERATOR_...] and the build says so; BELLO_STRICT_LEGAL=1 makes it fail (`npm run build`, so every deploy).
 //   {{PROFESSIONAL_NAME}}
 //       kept as a node of its own: only the page knows it, from the professional's public profile.
 //

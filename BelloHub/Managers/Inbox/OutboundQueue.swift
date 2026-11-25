@@ -170,7 +170,7 @@ final class OutboundQueue {
         case .registerManualBooking(let id, let timeZoneID, let locale):
             guard let registerManualBooking else { throw BookingRepositoryError.notPublishedYet }
             try await registerManualBooking(id, timeZoneID, locale)
-        case .cancelBookingByOwner, .moveBookingByOwner, .markNoShow, .forgiveNoShow:
+        case .cancelBookingByOwner, .moveBookingByOwner, .markNoShow, .forgiveNoShow, .markClientConfirmed:
             try await performLinkChange(action.kind)
         default:
             try await performWrite(action.kind)
@@ -189,6 +189,8 @@ final class OutboundQueue {
             try await repository.markNoShow(phone: phone, markId: markId, markedAt: markedAt, bookingId: bookingId)
         case .forgiveNoShow(_, let phone, let markId):
             try await repository.forgiveNoShow(phone: phone, markId: markId)
+        case .markClientConfirmed(let bookingId):
+            try await repository.markClientConfirmed(bookingId: bookingId)
         default:
             break
         }
@@ -226,6 +228,8 @@ final class OutboundQueue {
             try await repository.resetNoShowCount(phone: phone)
         case .setOnlineBookingStopped(let phone, let stopped):
             try await repository.setOnlineBookingStopped(phone: phone, stopped: stopped)
+        case .setHoldNewClients(let hold):
+            try await repository.setHoldNewClients(hold)
         case .registerDevice(let fcmToken, let locale):
             try await repository.registerDevice(fcmToken: fcmToken, locale: locale)
         case .unregisterDevice(let fcmToken):

@@ -55,3 +55,43 @@ The per-language "What to test" notes are in each file. For the build itself (H1
 6. Known limits to tell testers: sign-in is Apple only; voice notes say "not available yet"; the booking link is the
    preview address `https://bello-hub.web.app/<slug>` until the domain exists (H6, D54); e-mail confirmations are off
    until the e-mail provider key is set (H7).
+
+## App Store Connect record (exists, checked by the owner on 2026-11-25)
+
+| Field | Value |
+|---|---|
+| Name | Bello Hub |
+| Bundle ID | com.bellohub ("XC com bellohub") |
+| SKU | com.bellohub |
+| Apple ID (App Store id) | 6820558484 → https://apps.apple.com/app/id6820558484 once it is live |
+| Primary language | English (U.S.), which fits the English-first rule (CLAUDE.md section 5) |
+| State | 1.0 Prepare for Submission; subtitle, category, content rights, App Privacy, pricing and in-app purchases still empty |
+
+The account already sells other apps (Cue Studio, Alba), so the Paid Apps agreement, tax, bank and the EU trader
+declaration are in place at account level. What is still missing for the store work is the App Store Connect API key
+(docs/14 item 3).
+
+## App Store Connect API key (checked 2026-11-25)
+
+Key ID `XFAPGN7DQC` ("Claude code", Team key, App Manager), issuer `abe9afd2-7f7e-47d9-b09a-27fe2ad99c27`, created by the
+owner for Bello Hub's store work. The private key is `~/.appstoreconnect/private_keys/AuthKey_XFAPGN7DQC.p8` on the owner's
+Mac (mode 600), never in the repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200.
+The other key on the account, `63C526Z998` ("AppLocalizer", Admin), belongs to another tool: do not use it.
+
+## Created in App Store Connect (2026-11-25, by the coordinator with the owner's yes, key XFAPGN7DQC)
+
+| Item | Value |
+|---|---|
+| Subscription group | "Bello Hub Pro", id 22620005; localized name "Bello Hub Pro" in 13 store locales |
+| Monthly | com.bellohub.pro.monthly, id 6839296900, ONE_MONTH, level 1, family sharing off, no offer or trial |
+| Yearly | com.bellohub.pro.yearly, id 6839296902, ONE_YEAR, level 1, family sharing off, no offer or trial |
+| Display names / description | Monthly / Yearly, "Unlimited client registrations", from the app's own strings, in 13 store locales |
+| Availability of the subscriptions | all 175 territories, available in new territories (the app's own availability is untouched: still the owner's, D43) |
+| Prices (350, every territory) | USD 14.99 / 149.99 (US); BRL 39.90 / 399.90; EUR 14.99 / 149.99 in the 21 euro-zone storefronts plus BIH, MNE, SRB, XKS (owner); the rest Apple's equalization of the USD price |
+| Billing Grace Period | on, 16 days, all renewals, sandbox on |
+| Content rights | does not use third-party content |
+| Categories | primary Business, secondary Productivity |
+| Age rating | every descriptor NONE / false (expected 4+) |
+
+Still to do before the first submission: each subscription's review screenshot and review note (needs a build; the
+review note waits for the copywriter), App Privacy (no API, docs/14 item 8), app availability (owner).

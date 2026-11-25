@@ -141,9 +141,11 @@ test.describe('keyboard', () => {
     await days.first().focus();
     const start = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
     await page.keyboard.press('ArrowDown');
-    const week = await page.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
-    expect(week).not.toBe(start);
-    expect(Date.parse(week.replace('day-', '')) - Date.parse(start.replace('day-', ''))).toBe(7 * 24 * 3_600_000);
+    // A week ahead can be in the next month: the calendar turns the page first and focuses the day just after, so
+    // wait for the focus instead of reading it at once (late in a month the read raced the turn).
+    const focusedDay = async (on: typeof page): Promise<number> =>
+      Date.parse((await on.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '')).replace('day-', ''));
+    await expect.poll(async () => (await focusedDay(page)) - Date.parse(start.replace('day-', ''))).toBe(7 * 24 * 3_600_000);
 
     const arabic = await browser.newContext({ locale: 'ar', viewport: page.viewportSize() ?? { width: 390, height: 844 } });
     const rtlPage = await arabic.newPage();
@@ -152,9 +154,8 @@ test.describe('keyboard', () => {
     await rtlPage.locator('button.cal-day:not([aria-disabled="true"])').first().focus();
     const first = await rtlPage.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
     await rtlPage.keyboard.press('ArrowLeft');
-    const next = await rtlPage.evaluate(() => document.activeElement?.getAttribute('data-testid') ?? '');
     // In a right-to-left page the left arrow goes to the NEXT day.
-    expect(Date.parse(next.replace('day-', '')) - Date.parse(first.replace('day-', ''))).toBe(24 * 3_600_000);
+    await expect.poll(async () => (await focusedDay(rtlPage)) - Date.parse(first.replace('day-', ''))).toBe(24 * 3_600_000);
     await arabic.close();
   });
 

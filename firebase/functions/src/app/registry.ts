@@ -9,6 +9,7 @@ import { deleteClientServerData } from '../owner/deleteClientServerData.js';
 import { ensureAccount } from '../owner/ensureAccount.js';
 import { getMailboxItem } from '../owner/getMailboxItem.js';
 import { isSlugAvailable } from '../owner/isSlugAvailable.js';
+import { markClientConfirmed } from '../owner/markClientConfirmed.js';
 import { markNoShow } from '../owner/markNoShow.js';
 import { moveBookingByOwner } from '../owner/moveBookingByOwner.js';
 import { offerWaitlistSlot } from '../owner/offerWaitlistSlot.js';
@@ -21,6 +22,7 @@ import { reserveRegistration } from '../owner/reserveRegistration.js';
 import { reserveRegistrations } from '../owner/reserveRegistrations.js';
 import { respondBookingRequest } from '../owner/respondBookingRequest.js';
 import { respondRescheduleRequest } from '../owner/respondRescheduleRequest.js';
+import { setHoldNewClients } from '../owner/setHoldNewClients.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
@@ -58,8 +60,8 @@ export const USE_CASES: readonly AnyUseCase[] = [
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
-  moveBookingByOwner, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
-  setOnlineBookingStopped, publishPortal,
+  moveBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
+  setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, deleteClientServerData, deleteAccount
 ];
 

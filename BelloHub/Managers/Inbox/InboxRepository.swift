@@ -24,6 +24,9 @@ protocol InboxRepository: Sendable {
     /// She cancelled a link visit in the app (`cancelBookingByOwner`): the booking becomes `cancelledByPro` and the
     /// client is told. `BOOKING_NOT_ACTIVE` (`rejected`) when it no longer holds time on the server.
     func cancelBookingByOwner(id: String) async throws
+    /// D62-8 "She confirmed": the client said yes to her, so her page shows the visit as confirmed
+    /// (`markClientConfirmed`).
+    func markClientConfirmed(bookingId: String) async throws
     /// She moved a link visit in the app (`moveBookingByOwner`); the server keeps the booking's length.
     func moveBookingByOwner(id: String, startsAt: Date) async throws
     /// `markNoShow` `mark` with the booking: her count for that phone, and the booking's status becomes `noShow`.
@@ -48,6 +51,9 @@ protocol InboxRepository: Sendable {
     /// The "Stop online booking" switch of one client, by phone (`setOnlineBookingStopped`): that phone sees her
     /// booking page as paused. Setting the same value again is harmless (idempotent).
     func setOnlineBookingStopped(phone: String, stopped: Bool) async throws
+    /// D61 (`setHoldNewClients`): while `hold` is on, a new phone that books online waits for her approval. Her iPhone
+    /// decides it (D59); setting the same value again is harmless.
+    func setHoldNewClients(_ hold: Bool) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

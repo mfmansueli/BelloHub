@@ -83,7 +83,10 @@ enum PublishPayloads {
             rulesText: rules,
             inboxKey: inputs.inboxKey,
             intake: inputs.healthForm.flatMap { intake($0, locales: locales) },
-            location: inputs.setup.location.flatMap(location)
+            location: inputs.setup.location.flatMap(location),
+            whatsappE164: ClientWhatsApp.published(
+                stored: inputs.setup.clientWhatsAppE164, signInPhone: inputs.signInPhoneE164
+            )
         ))
     }
 
@@ -218,7 +221,8 @@ enum PublishPayloads {
             prepMinutes: timing.prepMinutes,
             cleanupMinutes: timing.cleanupMinutes,
             processingStartMinutes: timing.processingStartMinutes,
-            processingMinutes: timing.processingMinutes
+            processingMinutes: timing.processingMinutes,
+            patchTestHoursBefore: service.requiresPatchTest ? min(max(service.patchTestHoursBefore, 1), 336) : nil
         )
     }
 

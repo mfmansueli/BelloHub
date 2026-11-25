@@ -127,19 +127,9 @@ struct AISettingsContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             sectionTitle("aiSettings.settings")
             ListCard(dividerInset: Spacing.md) {
-                ToggleRow(
-                    title: text("aiSettings.voice.title"), subtitle: text("aiSettings.voice.detail"),
-                    isOn: $viewModel.voiceEnabled, identifier: "aiSettings.voiceToggle"
-                )
-                ToggleRow(
-                    title: text("aiSettings.ai.title"), subtitle: text("aiSettings.ai.detail"),
-                    isOn: $viewModel.aiEnabled, identifier: "aiSettings.aiToggle"
-                )
+                // Voice notes, Organize with the assistant and Delete recordings are hidden until something reads them
+                // (D62-11): a switch that changes nothing would lie. Their values stay in `AIPreferences`.
                 reviewRow
-                ToggleRow(
-                    title: text("aiSettings.delete.title"), subtitle: text("aiSettings.delete.detail"),
-                    isOn: $viewModel.deleteRecordings, identifier: "aiSettings.deleteToggle"
-                )
                 languageRow
                 NavigationLink {
                     RecordTemplateView(profile: profile)
@@ -206,9 +196,5 @@ struct AISettingsContentView: View {
 
     private func sectionTitle(_ key: LocalizedStringKey) -> some View {
         Text(key).font(Typography.section).foregroundStyle(Palette.ink).accessibilityAddTraits(.isHeader)
-    }
-
-    private func text(_ key: StaticString) -> String {
-        LocalizedStringResource(key, defaultValue: String.LocalizationValue(key.description)).resolved(in: locale)
     }
 }

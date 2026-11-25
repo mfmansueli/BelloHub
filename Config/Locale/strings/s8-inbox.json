@@ -44,7 +44,7 @@
    "Sunucu meşgul. Birazdan tekrar deneyin.",
    "Server sedang sibuk. Coba lagi sebentar lagi.",
    "सर्वर व्यस्त है। थोड़ी देर में फिर कोशिश करें।",
-   "الخادم مشغول. حاول مرة أخرى بعد قليل."
+   "الخادم مشغول. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "inbox.error.signIn",
@@ -60,7 +60,7 @@
    "Randevularınızı görmek için yeniden giriş yapın.",
    "Masuk lagi untuk melihat booking kamu.",
    "अपनी बुकिंग देखने के लिए फिर से साइन इन करें।",
-   "سجّل الدخول مرة أخرى لترى حجوزاتك."
+   "لعرض حجوزاتك، يلزم تسجيل الدخول مرة أخرى."
   ],
   [
    "inbox.error.generic",
@@ -76,7 +76,7 @@
    "Randevularınız okunamadı. Tekrar deneyin.",
    "Booking kamu tidak dapat dibaca. Coba lagi.",
    "आपकी बुकिंग पढ़ी नहीं जा सकीं। फिर कोशिश करें।",
-   "تعذّرت قراءة حجوزاتك. حاول مرة أخرى."
+   "تعذّرت قراءة حجوزاتك. يُرجى المحاولة مرة أخرى."
   ],
   [
    "push.mailbox.form.title",
@@ -396,7 +396,7 @@
    "Yanıtlandı ya da geri çekildi. Yenilemek için aşağı çekin.",
    "Sudah dijawab atau ditarik. Tarik ke bawah untuk memuat ulang.",
    "इसका जवाब दिया जा चुका है या इसे वापस लिया गया। ताज़ा करने के लिए नीचे खींचें।",
-   "تمت الإجابة عنه أو سُحب. اسحب للأسفل للتحديث."
+   "تمت الإجابة عنه أو سُحب. السحب للأسفل يحدّث القائمة."
   ],
   [
    "bookingRequest.title",
@@ -479,38 +479,6 @@
    "عرض السجل"
   ],
   [
-   "bookingRequest.reason.freeRegistrations.title",
-   "2.10 notice title: the request waits because her free registrations are used (D42).",
-   "Your free registrations are used",
-   "Seus cadastros gratuitos acabaram",
-   "Os seus registos gratuitos acabaram",
-   "Ya usaste tus registros gratuitos",
-   "Ya has usado tus registros gratuitos",
-   "Hai usato le registrazioni gratuite",
-   "Vos inscriptions gratuites sont utilisées",
-   "Deine kostenlosen Registrierungen sind aufgebraucht",
-   "Ücretsiz kayıtlarınız bitti",
-   "Pendaftaran gratis kamu sudah habis",
-   "आपके मुफ़्त रजिस्ट्रेशन खत्म हो गए",
-   "استُخدمت تسجيلاتك المجانية"
-  ],
-  [
-   "bookingRequest.reason.freeRegistrations.message",
-   "2.10 notice under the free-registrations title.",
-   "Approving a new client needs a plan.",
-   "Aprovar um novo cliente precisa de um plano.",
-   "Aprovar um novo cliente requer um plano.",
-   "Aprobar a un cliente nuevo requiere un plan.",
-   "Aprobar a un cliente nuevo requiere un plan.",
-   "Per approvare un nuovo cliente serve un piano.",
-   "Accepter un nouveau client nécessite un abonnement.",
-   "Für eine neue Person brauchst du ein Abo.",
-   "Yeni bir müşteriyi onaylamak için plan gerekir.",
-   "Menyetujui klien baru memerlukan paket.",
-   "नए क्लाइंट को मंज़ूरी देने के लिए प्लान चाहिए।",
-   "الموافقة على عميل جديد تتطلب اشتراكًا."
-  ],
-  [
    "bookingRequest.reason.newClient.title",
    "2.10 notice title: a first-time client.",
    "A new client",
@@ -556,7 +524,7 @@
    "Sayımı sıfırla",
    "Mulai hitungan dari nol",
    "गिनती शून्य से शुरू करें",
-   "ابدأ العدّ من الصفر"
+   "بدء العدّ من الصفر"
   ],
   [
    "bookingRequest.resetCount.detail",
@@ -621,54 +589,6 @@
    "Ditolak. Tidak ada yang dipesan.",
    "मना किया गया। कुछ भी बुक नहीं हुआ।",
    "تم الرفض. لم يُحجز شيء."
-  ],
-  [
-   "bookingRequest.needsPlan.title",
-   "2.10 notice: approving needs a plan (D42).",
-   "This approval needs a plan",
-   "Esta aprovação precisa de um plano",
-   "Esta aprovação requer um plano",
-   "Esta aprobación requiere un plan",
-   "Esta aprobación requiere un plan",
-   "Per questa approvazione serve un piano",
-   "Cette acceptation nécessite un abonnement",
-   "Für diese Zusage brauchst du ein Abo",
-   "Bu onay için plan gerekir",
-   "Persetujuan ini memerlukan paket",
-   "इस मंज़ूरी के लिए प्लान चाहिए",
-   "تتطلب هذه الموافقة اشتراكًا"
-  ],
-  [
-   "bookingRequest.needsPlan.message",
-   "2.10 notice message under bookingRequest.needsPlan.title.",
-   "Your free registrations are used. Choose a plan, then approve again.",
-   "Seus cadastros gratuitos acabaram. Escolha um plano e aprove de novo.",
-   "Os seus registos gratuitos acabaram. Escolha um plano e aprove novamente.",
-   "Ya usaste tus registros gratuitos. Elige un plan y vuelve a aprobar.",
-   "Ya has usado tus registros gratuitos. Elige un plan y vuelve a aprobar.",
-   "Hai usato le registrazioni gratuite. Scegli un piano e approva di nuovo.",
-   "Vos inscriptions gratuites sont utilisées. Choisissez un abonnement, puis acceptez à nouveau.",
-   "Deine kostenlosen Registrierungen sind aufgebraucht. Wähle ein Abo und sag dann noch einmal zu.",
-   "Ücretsiz kayıtlarınız bitti. Bir plan seçin, sonra tekrar onaylayın.",
-   "Pendaftaran gratis kamu sudah habis. Pilih paket, lalu setujui lagi.",
-   "आपके मुफ़्त रजिस्ट्रेशन खत्म हो गए। प्लान चुनें, फिर दोबारा मंज़ूर करें।",
-   "استُخدمت تسجيلاتك المجانية. اختر اشتراكًا ثم وافق مرة أخرى."
-  ],
-  [
-   "bookingRequest.seePlans",
-   "2.10 button: opens the plan (paywall).",
-   "See plans",
-   "Ver planos",
-   "Ver planos",
-   "Ver planes",
-   "Ver planes",
-   "Vedi i piani",
-   "Voir les abonnements",
-   "Abos ansehen",
-   "Planları gör",
-   "Lihat paket",
-   "प्लान देखें",
-   "عرض الاشتراكات"
   ],
   [
    "rescheduleRequest.title",
@@ -844,7 +764,7 @@
    "Önce başkası aldı. Randevu saatinde kalır; talebi reddedin.",
    "Sudah dipesan lebih dulu. Janji tetap; tolak permintaannya.",
    "वह पहले बुक हो गया। विज़िट का समय वही रहेगा; अनुरोध मना करें।",
-   "حُجز قبل ذلك. يبقى الموعد في وقته؛ ارفض الطلب."
+   "حُجز قبل ذلك. يبقى الموعد في وقته؛ يمكن رفض الطلب."
   ],
   [
    "waitlist.title",

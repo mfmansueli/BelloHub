@@ -7,28 +7,6 @@
 import Foundation
 import Testing
 
-/// A gate that fails, for the "something went wrong" path.
-@MainActor
-private final class FailingRegistrar: ClientRegistering {
-    struct Failure: Error {}
-
-    var usage = RegistrationUsage.unknown
-
-    func refreshUsage() async {}
-
-    func register(_ client: Client) async throws -> RegistrationOutcome {
-        throw Failure()
-    }
-
-    func knownClients() async throws -> [Client] {
-        throw Failure()
-    }
-
-    func importClients(_ clients: [Client]) async throws -> ClientImportResult {
-        throw Failure()
-    }
-}
-
 @MainActor
 @Suite("ClientFormViewModel", .serialized)
 struct ClientFormViewModelTests {
@@ -154,7 +132,7 @@ struct ClientFormViewModelTests {
     @Test("A gate that fails shows an error, keeps the draft and can be tried again")
     func gateFailure() async throws {
         let world = try await ClientsWorld.make()
-        let model = newModel(world, registrar: FailingRegistrar())
+        let model = newModel(world, registrar: FailingClientRegistrar())
         model.draft.name = "Ana"
         fillValidContact(model)
 

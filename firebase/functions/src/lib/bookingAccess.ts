@@ -3,6 +3,7 @@ import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 import { MAX_MANAGE_TOKENS_PER_BOOKING } from '../config/limits.js';
 import { base64url, keyedDigest, sha256Hex } from './crypto.js';
 import type { BookingDoc } from './docs.js';
+import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import { AppError } from './errors.js';
 import type { Reader } from './store.js';
 import { ms, refs } from './store.js';
@@ -41,6 +42,17 @@ export async function findBookingByToken(reader: Reader, db: Firestore, token: s
  */
 export function ownerLinkToken(pepper: string, bookingId: string, mintedAtMs: number): string {
   return base64url(keyedDigest(pepper, 'ownerManageLink', `${bookingId}|${mintedAtMs}`).subarray(0, 16));
+}
+
+/**
+ * WEB-03: whether her app may get the client's link for this booking now (`mintManageLink`): a request until the visit
+ * ends, a confirmed or completed visit until its links lapse (`purgeAt`), so a message after the visit (check-in,
+ * aftercare, "come back") opens the client's own page. Cancelled, declined and missed visits never.
+ */
+export function canMintLink(booking: Pick<BookingDoc, 'status' | 'endsAt' | 'purgeAt'>, now: number): boolean {
+  if (now >= ms(booking.purgeAt)) return false;
+  if (booking.status === 'confirmed' || booking.status === 'completed') return true;
+  return ACTIVE_BOOKING_STATUSES.includes(booking.status) && now < ms(booking.endsAt);
 }
 
 /** The hashes after adding one: at most five tokens stay valid, the oldest is dropped (findBookings mints more). */

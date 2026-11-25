@@ -13,6 +13,8 @@ final class FailingClientRegistrar: ClientRegistering {
 
     func refreshUsage() async {}
 
+    func needsPlanForNewClient() async -> Bool { false }
+
     func register(_ client: Client) async throws -> RegistrationOutcome {
         throw VaultRepositoryError.unavailable
     }

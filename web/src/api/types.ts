@@ -32,6 +32,8 @@ export interface PublicService {
   readonly category?: string;
   readonly durationMinutes: number;
   readonly price?: Money;
+  /** D62-12: she asks for a patch test this many hours before the first visit. Information only, never a block. */
+  readonly patchTestHoursBefore?: number;
 }
 
 export interface PublicAddOn {

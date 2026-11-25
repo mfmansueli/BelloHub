@@ -73,7 +73,7 @@ final class AccountAuditUITests: XCTestCase {
 
     private func walkNotificationsAndIntegrations(_ app: XCUIApplication, tag: String) throws {
         try walk(
-            app, row: "more.notificationsRow", first: app.switches["notificationSettings.newBookingsSwitch"],
+            app, row: "more.notificationsRow", first: app.switches["notificationSettings.checkInsSwitch"],
             tag: "\(tag) notifications"
         ) {
             // At AX5 the row stacks the label over the switch, so the flip tries several points until the pickers show.
@@ -90,11 +90,12 @@ final class AccountAuditUITests: XCTestCase {
 
     private func walkPrivacy(_ app: XCUIApplication, tag: String) throws {
         try walk(app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy") {
+            app.bringIntoView(app.buttons["privacy.recoveryKeyRow"])
             app.tapButton("privacy.recoveryKeyRow")
             XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitForExistence(timeout: 5))
             try self.audit(app, "\(tag) recovery key, masked")
             app.tapButton("recoveryKey.revealButton")
-            XCTAssertTrue(app.buttons["recoveryKey.confirmButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["recoveryKey.saveToFilesButton"].waitForExistence(timeout: 5))
             try self.audit(app, "\(tag) recovery key, revealed")
             self.back(app)
             app.bringIntoView(app.buttons["privacy.exportAllRow"])

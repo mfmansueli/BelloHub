@@ -128,6 +128,12 @@ export const cancelBookingByOwner = {
   output: z.strictObject({ status: z.literal('cancelled') })
 };
 
+/** D62-8: she marks that the client confirmed she is coming. */
+export const markClientConfirmed = {
+  input: z.strictObject({ bookingId: DocId }),
+  output: z.strictObject({ clientConfirmedAt: Instant })
+};
+
 export const moveBookingByOwner = {
   input: z.strictObject({ bookingId: DocId, startsAt: Instant }),
   output: z.strictObject({ startsAt: Instant, endsAt: Instant })
@@ -218,6 +224,15 @@ export const markNoShow = {
 
 export const setOnlineBookingStopped = {
   input: z.strictObject({ phone: E164, stopped: z.boolean() }),
+  output: OkSchema
+};
+
+/**
+ * D61: her free registrations are used and she has no plan, as her iPhone decides it (D59). While `hold` is on, a booking
+ * from a new phone waits for her as `pendingApproval` (`freeRegistrationsUsed`) instead of being confirmed.
+ */
+export const setHoldNewClients = {
+  input: z.strictObject({ hold: z.boolean() }),
   output: OkSchema
 };
 

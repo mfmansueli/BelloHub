@@ -52,6 +52,30 @@ final class InboxUITests: XCTestCase {
         XCTAssertFalse(app.element("bookingRequest.unverified").exists, "the badge stayed after the answer")
     }
 
+    /// D61: Lara books online after the first 10 free clients and the professional has no plan. Approve opens the
+    /// paywall; once she buys, Lara is accepted without another tap on the request.
+    func testANewClientAfterTheFreeTenIsAcceptedOnceSheHasThePlan() {
+        let app = XCUIApplication.launchedForUITests(arguments: [
+            "-uiSeed", "onboarded", "-uiInbox", "newClientHeld", "-uiRegisteredClients", "10", "-uiPlan", "none"
+        ])
+        app.openAlertsTab()
+        XCTAssertTrue(app.element("alerts.request.req-lara").waitForExistence(timeout: 10), "the inbox did not sync")
+        app.scrollToAndTap(prefix: "alerts.request.req-lara.action")
+        XCTAssertTrue(
+            app.element("bookingRequest.reason.planNeeded").waitForExistence(timeout: 5), "the plan notice is missing"
+        )
+
+        app.tapButton("bookingRequest.acceptButton")
+        XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5), "Approve did not open the plan")
+        app.bringIntoView(app.buttons["plan.buyButton"])
+        app.tapButton("plan.buyButton")
+        XCTAssertTrue(app.element("plan.notice").waitForExistence(timeout: 5), "the purchase did not finish")
+        app.tapButton("paywall.closeButton")
+
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "Lara was not accepted")
+        XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
+    }
+
     func testAcceptingARescheduleRequest() {
         let app = launchedOnAlerts()
         app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila.action")

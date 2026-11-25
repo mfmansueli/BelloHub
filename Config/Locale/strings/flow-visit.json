@@ -65,9 +65,9 @@
   [
    "clientKnowledge.allergies.footer",
    "Client knowledge: footer under the allergies list.",
-   "Shown as a warning on her profile, before every appointment and in the export.",
-   "Aparece como alerta no perfil dela, antes de cada atendimento e na exportação.",
-   "Aparece como alerta no perfil dela, antes de cada marcação e na exportação.",
+   "Shown as a warning on the client's profile, before every appointment and in the export.",
+   "Aparece como alerta no perfil, antes de cada atendimento e na exportação.",
+   "Aparece como alerta no perfil, antes de cada marcação e na exportação.",
    "Aparece como alerta en su perfil, antes de cada cita y en la exportación.",
    "Aparece como aviso en su perfil, antes de cada cita y en la exportación.",
    "Compare come avviso sul suo profilo, prima di ogni appuntamento e nell'esportazione.",

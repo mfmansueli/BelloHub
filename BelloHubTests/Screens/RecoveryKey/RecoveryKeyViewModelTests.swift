@@ -14,44 +14,29 @@ struct RecoveryKeyViewModelTests {
         let service: RecoveryKeyService
         let printer: FakeDocumentPrinter
         let viewModel: RecoveryKeyViewModel
-        let defaults: UserDefaults
-        let suite: String
     }
 
     private func makeWorld(biometrics: [BiometricResult] = [.success]) throws -> World {
-        let suite = "recovery-vm-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite) ?? .standard
         let manager = KeyManager(store: InMemoryKeyStore(seed: VaultVectors.entropy))
         try manager.prepare(createIfMissing: false)
-        let service = RecoveryKeyService(
-            keyManager: manager, biometrics: FakeBiometrics(biometrics), defaults: defaults, now: { TestClock.now }
-        )
+        let service = RecoveryKeyService(keyManager: manager, biometrics: FakeBiometrics(biometrics))
         let printer = FakeDocumentPrinter()
         let viewModel = RecoveryKeyViewModel(service: service, printer: printer, businessName: "Glow Studio")
-        return World(service: service, printer: printer, viewModel: viewModel, defaults: defaults, suite: suite)
+        return World(service: service, printer: printer, viewModel: viewModel)
     }
 
-    @Test("The grid is masked until Face ID reveals it, and confirming needs the words shown plus the switch")
-    func revealAndConfirm() async throws {
+    @Test("The grid is masked until Face ID reveals it, and the words leave memory with the screen")
+    func revealAndClear() async throws {
         let world = try makeWorld()
-        defer { world.defaults.removePersistentDomain(forName: world.suite) }
         let viewModel = world.viewModel
         #expect(viewModel.cells.count == 12)
         #expect(viewModel.cells.allSatisfy { $0.text == RecoveryWordsPresentation.mask })
-        viewModel.confirmsSafe = true
-        #expect(!viewModel.canConfirm, "she cannot confirm what she has not seen")
-        viewModel.confirmSaved()
-        #expect(viewModel.status == .notSaved)
 
         await viewModel.revealAsync()
 
         #expect(viewModel.isRevealed)
         #expect(viewModel.cells.map(\.text).joined(separator: " ") == VaultVectors.mnemonic)
         #expect(viewModel.cells.map(\.position) == Array(1...12))
-        #expect(viewModel.canConfirm)
-        viewModel.confirmSaved()
-        #expect(viewModel.done)
-        #expect(viewModel.status == .saved(on: TestClock.now))
 
         viewModel.clear()
         #expect(!viewModel.isRevealed, "the words leave memory with the screen")
@@ -60,18 +45,13 @@ struct RecoveryKeyViewModelTests {
     @Test("A failed Face ID shows the notice; a missing key names the restore path")
     func revealNotices() async throws {
         let world = try makeWorld(biometrics: [.failed])
-        defer { world.defaults.removePersistentDomain(forName: world.suite) }
         await world.viewModel.revealAsync()
         #expect(world.viewModel.revealNotice == .notRecognized)
         #expect(!world.viewModel.isRevealed)
 
-        let suite = "recovery-vm-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite) ?? .standard
-        defer { defaults.removePersistentDomain(forName: suite) }
         let noKey = RecoveryKeyViewModel(
             service: RecoveryKeyService(
-                keyManager: KeyManager(store: InMemoryKeyStore()), biometrics: FakeBiometrics([.success]),
-                defaults: defaults
+                keyManager: KeyManager(store: InMemoryKeyStore()), biometrics: FakeBiometrics([.success])
             ),
             printer: FakeDocumentPrinter(), businessName: ""
         )
@@ -82,7 +62,6 @@ struct RecoveryKeyViewModelTests {
     @Test("Save to Files writes a protected text file with the numbered words; print sends the same text")
     func fileAndPrint() async throws {
         let world = try makeWorld()
-        defer { world.defaults.removePersistentDomain(forName: world.suite) }
         let viewModel = world.viewModel
         #expect(viewModel.prepareFile(locale: Locale(identifier: "en")) == nil, "nothing before the reveal")
         await viewModel.revealAsync()
@@ -91,9 +70,9 @@ struct RecoveryKeyViewModelTests {
         let text = try String(contentsOf: url, encoding: .utf8)
 
         #expect(url.lastPathComponent == RecoveryWordsPresentation.fileName)
-        #expect(text.hasPrefix("Bello Hub recovery key\nGlow Studio\n\n1. abandon\n2. math\n"))
+        #expect(text.hasPrefix("Bello Hub backup key\nGlow Studio\n\n1. abandon\n2. math\n"))
         #expect(text.contains("12. young\n"))
-        #expect(text.contains("Keep this away from your iPhone."))
+        #expect(text.contains("Anyone with these words can read your records."))
         viewModel.printKey(locale: Locale(identifier: "en"))
         #expect(world.printer.jobs.first?.text == text)
         #expect(world.printer.jobs.first?.jobName == RecoveryWordsPresentation.fileName)
@@ -104,14 +83,11 @@ struct RecoveryKeyViewModelTests {
 
     @Test("Restore counts the typed words, names a bad one by position, and installs a good phrase")
     func restore() throws {
-        let suite = "restore-vm-\(UUID().uuidString)"
-        let defaults = UserDefaults(suiteName: suite) ?? .standard
-        defer { defaults.removePersistentDomain(forName: suite) }
         let store = InMemoryKeyStore()
         let manager = KeyManager(store: store)
         try manager.prepare(createIfMissing: false)
         let viewModel = RestoreKeyViewModel(service: RecoveryKeyService(
-            keyManager: manager, biometrics: FakeBiometrics([.success]), defaults: defaults
+            keyManager: manager, biometrics: FakeBiometrics([.success])
         ))
 
         viewModel.text = "abandon math mimic"

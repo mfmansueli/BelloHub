@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// What fills the `{{PLACEHOLDERS}}` of a legal notice. The operator fields come from the owner's configuration,
-/// which does not exist yet (human task H17), so they are nil until then and render as pending.
+/// What fills the `{{PLACEHOLDERS}}` of a legal notice. The app's notices take `forNotice(_:webBaseURL:)`, where each
+/// value has one owner; a value left nil (only in tests or a future placeholder) renders as pending.
 struct LegalTextValues: Equatable, Sendable {
     var operatorName: String?
     var operatorEmail: String?
@@ -23,6 +23,19 @@ struct LegalTextValues: Equatable, Sendable {
         self.operatorAddress = operatorAddress
         self.webBaseURL = webBaseURL
         self.effectiveDate = effectiveDate
+    }
+
+    /// Every value of a bundled notice: the operator from `LegalOperator` (`Config/Legal/operator.json`), the booking
+    /// site's address from the build (`ServerConfig.webBaseURL`, without a trailing slash, as the web build writes it)
+    /// and the month the version took effect, in the notice's own language (`LegalEffectiveDate`).
+    static func forNotice(_ text: LegalNoticeText, webBaseURL: URL) -> LegalTextValues {
+        var address = webBaseURL.absoluteString
+        while address.hasSuffix("/") { address.removeLast() }
+        return LegalTextValues(
+            operatorName: LegalOperator.name, operatorEmail: LegalOperator.email,
+            operatorAddress: LegalOperator.address, webBaseURL: address,
+            effectiveDate: LegalEffectiveDate.text(version: text.version, localization: text.localization)
+        )
     }
 
     /// The value of a placeholder name (`OPERATOR_NAME`), or nil when it is unknown or not filled in.

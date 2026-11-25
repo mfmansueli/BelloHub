@@ -14,6 +14,7 @@ import { setOnlineBookingStopped } from '../../src/owner/setOnlineBookingStopped
 import { suggestBookingTime } from '../../src/owner/suggestBookingTime.js';
 import { getHold } from '../../src/public/getHold.js';
 import { joinWaitlist } from '../../src/public/joinWaitlist.js';
+import { getBooking } from '../../src/token/getBooking.js';
 import { requestReschedule } from '../../src/token/requestReschedule.js';
 import { ANA, asBooked, BIA, book, bookingDoc, type Outcome } from '../support/booking.js';
 import { createTestEnv, PEPPER, resetEmulators } from '../support/env.js';
@@ -234,11 +235,18 @@ describe('respondRescheduleRequest', () => {
     expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'pending' });
   });
 
-  it('declines: the booking stays where it was', async () => {
+  it('declines: the booking stays where it was, and the client is told by e-mail and on her page (CROSS-SYSTEM-09)', async () => {
     const booked = await requested();
+    const before = env.mail.sent.length;
 
     expect(await env.call(respondRescheduleRequest, { requestId: booked.bookingId, decision: 'decline' }, owner())).toEqual({ status: 'declined' });
     expect((await bookingDoc(env, booked.bookingId)).startsAt.toMillis()).toBe(Date.parse(START));
+    const declined = env.mail.sent.slice(before);
+    expect(declined).toHaveLength(1);
+    expect(declined[0]?.to).toBe('ana@example.com');
+    expect(declined[0]?.subject).toMatch(/não pôde mudar/);
+    const token = /\/m\/([A-Za-z0-9_-]{22})/.exec(declined[0]?.text ?? '')?.[1];
+    expect(await env.call(getBooking, { token })).toMatchObject({ pendingReschedule: { status: 'declined' } });
     await expect(env.call(respondRescheduleRequest, { requestId: booked.bookingId, decision: 'accept' }, owner())).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
   });
 

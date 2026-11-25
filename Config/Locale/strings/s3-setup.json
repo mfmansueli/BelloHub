@@ -172,7 +172,7 @@
    "Geçerli olan her şeyi seçin. Bello Hub çalışma şeklinize uyum sağlar.",
    "Pilih semua yang sesuai. Bello Hub menyesuaikan dengan cara kerja kamu.",
    "जो भी लागू हो सब चुनें। Bello Hub आपके काम के तरीक़े के हिसाब से ढल जाता है।",
-   "اختر كل ما ينطبق. يتكيّف Bello Hub مع طريقة عملك."
+   "يمكن اختيار كل ما ينطبق. يتكيّف Bello Hub مع طريقة عملك."
   ],
   [
    "onb.services.yourService",
@@ -220,7 +220,7 @@
    "Bu hizmeti kaldırmak için dokunun.",
    "Ketuk untuk menghapus layanan ini.",
    "इस सेवा को हटाने के लिए टैप करें।",
-   "اضغط لإزالة هذه الخدمة."
+   "يزيل هذه الخدمة."
   ],
   [
    "onb.service.title",
@@ -408,7 +408,7 @@
    "Compartir una plantilla con el cliente",
    "Condividi un modello con il cliente",
    "Partager un modèle avec le client",
-   "Eine Vorlage mit der Kundschaft teilen",
+   "Eine Vorlage mit der Person teilen",
    "Müşteriyle bir şablon paylaş",
    "Bagikan templat kepada klien",
    "क्लाइंट के साथ टेम्पलेट साझा करें",
@@ -518,12 +518,12 @@
    "Registo de atendimento",
    "Registro de atención",
    "Registro de tratamiento",
-   "Scheda del trattamento",
+   "Scheda trattamento",
    "Fiche de soin",
    "Behandlungseintrag",
-   "İşlem kaydı",
+   "Uygulama kaydı",
    "Catatan perawatan",
-   "उपचार रिकॉर्ड",
+   "ट्रीटमेंट रिकॉर्ड",
    "سجل الخدمة"
   ],
   [
@@ -556,7 +556,7 @@
    "Bu alanları yalnızca bir ziyareti kaydederken görürsünüz. Tamamlamak için gerekli olarak işaretlemedikleriniz isteğe bağlıdır.",
    "Kamu hanya melihat kolom ini saat mencatat kunjungan. Semuanya opsional, kecuali yang kamu tandai wajib untuk menyelesaikan.",
    "आप ये फ़ील्ड केवल विज़िट दर्ज करते समय देखते हैं। सभी वैकल्पिक हैं, जब तक आप उन्हें पूरा करने के लिए ज़रूरी न बताएँ।",
-   "لا ترين هذه الحقول إلا عند تسجيل زيارة. كلها اختيارية ما لم تحدّديها ضرورية لإنهاء السجل."
+   "لا تظهر هذه الحقول إلا عند تسجيل زيارة. كلها اختيارية ما لم تُحدَّد ضرورية لإنهاء السجل."
   ],
   [
    "onb.record.intake",
@@ -668,7 +668,7 @@
    "Tarih, ürün ve sonucu kaydedin",
    "Catat tanggal, produk, dan hasil",
    "तारीख़, प्रोडक्ट और नतीजा दर्ज करें",
-   "سجّل التاريخ والمنتج والنتيجة"
+   "التاريخ والمنتج والنتيجة"
   ],
   [
    "onb.ready.title",
@@ -796,7 +796,7 @@
    "Çalışma alanınız kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Ruang kerja kamu tidak dapat disimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
    "आपका वर्कस्पेस सेव नहीं हो सका। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ مساحة عملك. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
+   "تعذّر حفظ مساحة عملك. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
   ]
  ]
 }

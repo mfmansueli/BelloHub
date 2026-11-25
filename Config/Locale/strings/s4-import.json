@@ -60,7 +60,7 @@
    "İsimler ve telefon numaralarıyla başlayın. Geçmiş, bir sonraki ziyaretten itibaren oluşur.",
    "Mulai dari nama dan nomor telepon. Riwayat tiap orang bertambah mulai kunjungan berikutnya.",
    "नाम और फ़ोन नंबर से शुरू करें। हर व्यक्ति का इतिहास अगली विज़िट से बनना शुरू होगा।",
-   "ابدأ بالأسماء وأرقام الهاتف. يبدأ سجلّ كل شخص بالنمو من الزيارة القادمة."
+   "البداية بالأسماء وأرقام الهاتف. يبدأ سجلّ كل شخص بالنمو من الزيارة القادمة."
   ],
   [
    "import.source.contacts.title",
@@ -92,7 +92,7 @@
    "Aktarılacak kişileri seçin",
    "Pilih siapa yang dibawa",
    "चुनें कि किसे लाना है",
-   "اختر من تريد إحضارهم"
+   "اختيار الأشخاص المطلوب نقلهم"
   ],
   [
    "import.source.spreadsheet.title",
@@ -172,7 +172,7 @@
    "Verileriniz Excel veya Numbers'da mı? Dosyayı önce CSV olarak dışa aktarın, sonra buradan seçin.",
    "Data kamu ada di Excel atau Numbers? Ekspor file sebagai CSV, lalu pilih di sini.",
    "आपका डेटा Excel या Numbers में है? फ़ाइल को पहले CSV के रूप में एक्सपोर्ट करें, फिर यहाँ चुनें।",
-   "بياناتك في Excel أو Numbers؟ صدّر الملف بصيغة CSV أولًا ثم اخترْه هنا."
+   "بياناتك في Excel أو Numbers؟ يلزم تصدير الملف بصيغة CSV أولًا، ثم اختياره هنا."
   ],
   [
    "import.sources.privacy",
@@ -252,7 +252,7 @@
    "20 MB'tan küçük bir CSV dosyası olduğundan emin olun ve yeniden seçin. Excel veya Numbers'da CSV olarak dışa aktarın.",
    "Pastikan file CSV berukuran di bawah 20 MB, lalu pilih lagi. Di Excel atau Numbers, gunakan Ekspor ke CSV.",
    "जाँचें कि यह 20 MB से छोटी CSV फ़ाइल है, फिर दोबारा चुनें। Excel या Numbers में CSV के रूप में एक्सपोर्ट करें।",
-   "تأكد من أنه ملف CSV أصغر من 20 ميغابايت ثم اخترْه مجددًا. في Excel أو Numbers استخدم التصدير بصيغة CSV."
+   "يُرجى التأكد من أنه ملف CSV أصغر من 20 ميغابايت، ثم اختياره مجددًا. في Excel أو Numbers يُستخدم التصدير بصيغة CSV."
   ],
   [
    "import.problem.fileEmpty.title",
@@ -284,7 +284,7 @@
    "Verilerin ilk satırın altında başladığından emin olun ve dosyayı yeniden seçin.",
    "Pastikan data dimulai di bawah baris pertama, lalu pilih file lagi.",
    "जाँचें कि डेटा पहली पंक्ति के नीचे से शुरू होता है, फिर फ़ाइल दोबारा चुनें।",
-   "تأكد من أن البيانات تبدأ تحت الصف الأول ثم اخترْ الملف مجددًا."
+   "يُرجى التأكد من أن البيانات تبدأ تحت الصف الأول، ثم اختيار الملف مجددًا."
   ],
   [
    "import.problem.contactsRestricted.title",
@@ -316,7 +316,7 @@
    "Bu iPhone'daki bir kısıtlama tüm uygulamalar için kişileri engelliyor. Bunun yerine bir tablo içe aktarın veya kısıtlamayı Ayarlar'dan değiştirin.",
    "Pembatasan di iPhone ini memblokir kontak untuk semua aplikasi. Impor spreadsheet, atau ubah pembatasan di Pengaturan.",
    "इस iPhone पर लगी एक पाबंदी सभी ऐप के लिए कॉन्टैक्ट रोकती है। इसके बजाय स्प्रेडशीट इम्पोर्ट करें, या सेटिंग में पाबंदी बदलें।",
-   "يمنع قيد على هذا الـ iPhone جهات الاتصال عن كل التطبيقات. استورد جدول بيانات بدلًا من ذلك أو غيّر القيد من الإعدادات."
+   "يمنع قيد على هذا iPhone جهات الاتصال عن كل التطبيقات. يمكن استيراد جدول بيانات بدلًا من ذلك، أو تغيير القيد من الإعدادات."
   ],
   [
    "import.problem.importFailed.title",
@@ -348,7 +348,7 @@
    "iPhone'unuzda boş yer olduğundan emin olun ve yeniden deneyin. Kaydedilmiş olanlar listenizde kalır.",
    "Pastikan iPhone punya ruang kosong, lalu coba lagi. Yang sudah tersimpan tetap ada di daftar kamu.",
    "जाँचें कि iPhone में खाली जगह है, फिर दोबारा कोशिश करें। जो पहले सहेजे जा चुके हैं वे आपकी सूची में रहेंगे।",
-   "تأكد من وجود مساحة فارغة على الـ iPhone ثم حاول مجددًا. من حُفظ بالفعل يبقى في قائمتك."
+   "يُرجى التأكد من وجود مساحة فارغة على iPhone ثم المحاولة مجددًا. من حُفظ بالفعل يبقى في قائمتك."
   ],
   [
    "import.problem.unavailable.title",
@@ -380,7 +380,7 @@
    "Uygulamayı kapatıp yeniden açın. Sorun sürerse destekle iletişime geçin.",
    "Tutup aplikasi lalu buka lagi. Jika terus terjadi, hubungi dukungan.",
    "ऐप बंद करके दोबारा खोलें। अगर यह बार-बार हो, तो सहायता से संपर्क करें।",
-   "أغلق التطبيق وافتحه من جديد. إذا استمرت المشكلة فتواصل مع الدعم."
+   "يُرجى إغلاق التطبيق وفتحه من جديد. إذا استمرت المشكلة، يمكن التواصل مع الدعم."
   ],
   [
    "import.mapping.title",
@@ -412,7 +412,7 @@
    "Her sütunun doğru olduğunu kontrol edin. Sorunlu satırlar atlanır.",
    "Pastikan setiap kolom sudah benar. Baris bermasalah akan dilewati.",
    "जाँचें कि हर कॉलम सही है। गड़बड़ वाली पंक्तियाँ छोड़ दी जाती हैं।",
-   "تحقق من صحة كل عمود. تُتخطى الصفوف التي بها مشكلة."
+   "يُرجى التحقق من صحة كل عمود. تُتخطى الصفوف التي بها مشكلة."
   ],
   [
    "import.mapping.rows",
@@ -606,7 +606,7 @@
    "İsimlerin bulunduğu sütunu seçin.",
    "Pilih kolom yang berisi nama.",
    "वह कॉलम चुनें जिसमें नाम हैं।",
-   "اختر العمود الذي يحتوي على الأسماء."
+   "يلزم اختيار العمود الذي يحتوي على الأسماء."
   ],
   [
    "import.continue",
@@ -654,7 +654,7 @@
    "Seçin: %@",
    "Pilih %@",
    "%@ चुनें",
-   "اختر %@"
+   "اختيار %@"
   ],
   [
    "import.selectAll",
@@ -734,7 +734,7 @@
    "Geri dönüp başka bir dosya veya başka kişiler seçin.",
    "Kembali dan pilih file atau kontak lain.",
    "वापस जाकर कोई दूसरी फ़ाइल या दूसरे कॉन्टैक्ट चुनें।",
-   "ارجع واختر ملفًا آخر أو جهات اتصال أخرى."
+   "يمكن الرجوع واختيار ملف آخر أو جهات اتصال أخرى."
   ],
   [
    "import.skipped.title",
@@ -766,7 +766,7 @@
    "Bunları dosyanızda veya kişilerinizde düzeltip yeniden içe aktarın.",
    "Perbaiki di file atau kontak kamu, lalu impor lagi.",
    "इन्हें अपनी फ़ाइल या कॉन्टैक्ट में ठीक करें और फिर से इम्पोर्ट करें।",
-   "صحّحها في ملفك أو جهات اتصالك ثم أعد الاستيراد."
+   "يمكن تصحيحها في الملف أو جهات الاتصال ثم إعادة الاستيراد."
   ],
   [
    "import.skipped.row",
@@ -878,7 +878,7 @@
    "En az bir kişi seçin",
    "Pilih minimal satu orang",
    "कम से कम एक व्यक्ति चुनें",
-   "اختر شخصًا واحدًا على الأقل"
+   "اختيار شخص واحد على الأقل"
   ],
   [
    "import.working",
@@ -924,8 +924,8 @@
     "other": "%lld nuove registrazioni"
    },
    {
-    "one": "%lld nouvelle fiche",
-    "other": "%lld nouvelles fiches"
+    "one": "%lld nouveau dossier",
+    "other": "%lld nouveaux dossiers"
    },
    {
     "one": "%lld neue Registrierung",
@@ -976,7 +976,7 @@
    "%@ listeniz güncel. İstediğiniz zaman etiket ve not ekleyin.",
    "Daftar %@ kamu sudah diperbarui. Tambahkan label dan catatan kapan saja.",
    "आपकी %@ सूची अपडेट हो गई है। जब चाहें टैग और नोट जोड़ें।",
-   "قائمة %@ لديك محدّثة. أضف وسومًا وملاحظات متى شئت."
+   "قائمة %@ لديك محدّثة. يمكن إضافة وسوم وملاحظات في أي وقت."
   ],
   [
    "import.result.duplicates",
@@ -1101,12 +1101,12 @@
    "Tus registros gratis se agotaron. Elige un plan para agregar el resto.",
    "Tus registros gratuitos se han agotado. Elige un plan para añadir el resto.",
    "Le tue registrazioni gratuite sono finite. Scegli un piano per aggiungere gli altri.",
-   "Vos fiches gratuites sont épuisées. Choisissez un abonnement pour ajouter les autres.",
+   "Vos dossiers gratuits sont épuisés. Choisissez un abonnement pour ajouter les autres.",
    "Deine kostenlosen Registrierungen sind aufgebraucht. Wähle ein Abo, um die übrigen hinzuzufügen.",
    "Ücretsiz kayıtlarınız bitti. Geri kalanları eklemek için bir plan seçin.",
    "Pendaftaran gratis kamu sudah habis. Pilih paket untuk menambahkan sisanya.",
    "आपके मुफ़्त रजिस्ट्रेशन पूरे हो गए हैं। बाक़ी जोड़ने के लिए एक प्लान चुनें।",
-   "انتهت تسجيلاتك المجانية. اختر خطة لإضافة الباقين."
+   "انتهت تسجيلاتك المجانية. لإضافة الباقين، يلزم اختيار خطة."
   ],
   [
    "import.result.seePlans",

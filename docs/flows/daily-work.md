@@ -382,7 +382,7 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | WORK-05 | New appointment | "No active services. Switch one on in Services." has no link: the sheet is a dead end for a new professional | P1 | 🔧 dadc9ba | docs/flows/daily-work.md |
 | WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | 🔧 257c523 (undo of a link-visit cancel waits for a server call) | docs/flows/daily-work.md |
 | WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | 🔧 8c0b498 (D62-7: service while the server does not know the visit, note, time via Reschedule; add-ons/guests and a link visit's service wait for a server call) | docs/flows/daily-work.md |
-| WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | ❓ decision (send to the server for link visits?) | docs/flows/daily-work.md |
+| WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue; the button is flow-work's) | docs/flows/daily-work.md |
 | WORK-09 | Cancel, Block time | Done screens never offer the freed time to the waitlist; Cancel has no "Reschedule instead" and no private reason (CA-09) | P2 | open | docs/flows/daily-work.md |
 | WORK-10 | Visit form | Closing a finalized record whose last edit failed loses it silently (RT-05) | P2 | open | docs/flows/daily-work.md |
 | WORK-11 | Visit details | Photo tiles cannot be opened, shared or re-classified after a consent (RT-06) | P2 | open | docs/flows/daily-work.md |

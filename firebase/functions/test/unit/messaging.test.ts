@@ -392,7 +392,7 @@ describe('emailHtml (the HTML part of every email)', () => {
 });
 
 describe('ResendEmailProvider (mocked vendor, H7)', () => {
-  const config = { apiKey: 're_secret', from: 'Bello Hub <no-reply@bellohub.app>' };
+  const config = { apiKey: 're_secret', from: 'Bello Hub <agenda@mail.bellohub.app>' };
   const message = { to: 'ana@example.com', subject: 'Your visit', text: 'Friday 10:00. https://bellohub.app/m/x' };
 
   it('posts one message, text and HTML, with the key in the header and the sender from the configuration', async () => {
@@ -437,12 +437,21 @@ describe('ResendEmailProvider (mocked vendor, H7)', () => {
       bodies.push(JSON.parse(init.body) as Record<string, unknown>);
       return Promise.resolve({ ok: true, status: 200 });
     };
-    await ResendEmailProvider.ifConfigured({ ...config, replyTo: ' maria@studio.example ' }, fetchFn)?.send({ ...message, html: '<p>x</p>' });
+    await ResendEmailProvider.ifConfigured({ ...config, replyTo: ' appolium.labs@gmail.com ' }, fetchFn)?.send({ ...message, html: '<p>x</p>' });
     await ResendEmailProvider.ifConfigured({ ...config, replyTo: '' }, fetchFn)?.send(message);
 
-    expect(bodies[0]?.reply_to).toBe('maria@studio.example');
+    expect(bodies[0]?.reply_to).toBe('appolium.labs@gmail.com');
     expect(bodies[0]?.html).toBe('<p>x</p>');
     expect(bodies[1]).not.toHaveProperty('reply_to');
+  });
+
+  it('replies in dev go to the operator address of Config/Legal/operator.json while bellohub.app receives no mail (D64)', () => {
+    const env = readFileSync(fileURLToPath(new URL('../../.env.bello-hub', import.meta.url)), 'utf8');
+    const operator = JSON.parse(readFileSync(fileURLToPath(new URL('../../../../Config/Legal/operator.json', import.meta.url)), 'utf8')) as {
+      email: string;
+    };
+    expect(/^EMAIL_REPLY_TO=(.*)$/m.exec(env)?.[1]).toBe(operator.email);
+    expect(/^EMAIL_FROM=(.*)$/m.exec(env)?.[1]).toBe('"Bello Hub <agenda@mail.bellohub.app>"');
   });
 
   it('exists only when both the key and the sender are set, so createDeps keeps email disabled otherwise', () => {

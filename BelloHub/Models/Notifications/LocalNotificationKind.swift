@@ -12,6 +12,7 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
     case dailySummary
     case remindersReady
     case recordsToWrite
+    case followUpsDue
 
     /// What quiet hours decide on (`QuietHours`).
     var alertKind: AlertKind {
@@ -22,6 +23,7 @@ enum LocalNotificationKind: String, CaseIterable, Sendable {
         case .remindersReady: .remindersReady
         // Not urgent, like "reminders ready": quiet hours hold it.
         case .recordsToWrite: .remindersReady
+        case .followUpsDue: .followUpsDue
         }
     }
 

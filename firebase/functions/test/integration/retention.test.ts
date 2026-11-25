@@ -267,12 +267,14 @@ describe('client reminders (only when WhatsApp automation is on, D31)', () => {
     expect(await runReminders(env.deps, dueAt)).toMatchObject({ sent: 0 });
   });
 
-  it('does nothing at all when automation is off', async () => {
+  it('sends no WhatsApp message when automation is off (the e-mail reminder takes over, reminderEmail.test.ts)', async () => {
     asBooked(await book(env, pro, { startsAt: START }));
     env.whatsapp.enabled = false;
     env.deps.settings.whatsAppAutomation = false;
 
-    expect(await runReminders(env.deps, dueAt)).toEqual({ skipped: true, sent: 0, failed: 0 });
+    expect(await runReminders(env.deps, dueAt)).toEqual({ skipped: false, sent: 0, failed: 0 });
+    expect(env.whatsapp.sent).toHaveLength(0);
     env.deps.settings.whatsAppAutomation = true;
+    env.whatsapp.enabled = true;
   });
 });

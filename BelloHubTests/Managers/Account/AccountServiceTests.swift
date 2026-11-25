@@ -30,7 +30,6 @@ struct AccountServiceTests {
         try keyManager.prepare(createIfMissing: true)
         _ = try await repository.save(makeClient(name: "Ana Costa"))
         defaults.set("dev-1", forKey: DefaultsKey.setupCompletedUserID)
-        defaults.set(Date(), forKey: DefaultsKey.recoveryKeySavedAt)
         defaults.set(60, forKey: DefaultsKey.lockGraceSeconds)
         let service = AccountService(
             vault: VaultService(repository: repository), keyManager: keyManager, keyStore: keyStore,
@@ -72,7 +71,6 @@ struct AccountServiceTests {
         #expect(try world.keyStore.loadSeed() == nil)
         #expect(world.keyManager.status != .unlocked)
         #expect(world.defaults.object(forKey: DefaultsKey.setupCompletedUserID) == nil)
-        #expect(world.defaults.object(forKey: DefaultsKey.recoveryKeySavedAt) == nil)
         #expect(world.defaults.integer(forKey: DefaultsKey.lockGraceSeconds) == 60, "device settings stay")
         #expect(world.service.errorMessage == nil)
         #expect(world.service.completedDeletion == .deleted, "the root ends the session and shows the done screen")

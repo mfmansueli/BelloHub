@@ -39,7 +39,9 @@ export async function chooseService(page: Page, slug: string, input: BookingInpu
 export async function chooseSlot(page: Page, slotIndex = 0): Promise<string> {
   const slots = page.locator('[data-testid^="slot-"]');
   await expect(slots.first()).toBeVisible();
-  const slot = slots.nth(slotIndex);
+  // The mock answers from the real clock: late in the day the first day can have fewer free times than the index asks
+  // for (a time already booked is gone from the list), so take the last one shown rather than wait for ever.
+  const slot = slots.nth(Math.min(slotIndex, (await slots.count()) - 1));
   const testId = (await slot.getAttribute('data-testid')) ?? '';
   await slot.click();
   await page.getByTestId('continue').click();

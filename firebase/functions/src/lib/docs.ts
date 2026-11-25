@@ -55,6 +55,13 @@ export interface AccountDoc {
   plan: { state: PlanState; expiresAt?: Timestamp; source?: 'appStore' };
   /** Written by functions only. Never decremented. */
   registrations: { count: number; freeLimit: number };
+  /**
+   * D61: new phones booking online wait for her approval (`freeRegistrationsUsed`). Written by her iPhone through
+   * `setHoldNewClients` on purpose: since D59 the plan is decided on the iPhone, so this is NOT a server-owned sensitive
+   * field like `plan` (a modified app could leave it off, as it could skip the in-app gate). Absent means off.
+   */
+  holdNewClients?: boolean;
+  holdNewClientsAt?: Timestamp;
   inboxKeyring: InboxKeyringEntry[];
   /** When the cleanup job should drop retired keys that no envelope can reference any more (absent: nothing to drop). */
   inboxKeyringPruneAt?: Timestamp;
@@ -74,6 +81,13 @@ export interface RegistrationDoc {
 export interface SlugDoc {
   ownerUid: string;
   claimedAt: Timestamp;
+  /**
+   * D62-10: an address she left for `movedTo`. It stays hers (nobody else can claim it) and the page follows it to the
+   * new one until `expiresAt` (`MOVED_SLUG_DAYS`), when the cleanup job releases it.
+   */
+  movedTo?: string;
+  movedAt?: Timestamp;
+  expiresAt?: Timestamp;
 }
 
 /**
@@ -226,6 +240,8 @@ export interface BookingDoc extends TimingFields {
   /** D47: what the no-show policy meant for this client at booking time. Absent on bookings made before the snapshot. */
   noShowPolicy?: { isOn: boolean; limit: number; lateCancelCounts: boolean };
   clientConfirmedAt?: Timestamp;
+  /** D62-8: who set `clientConfirmedAt`. Absent: the client herself on her page. */
+  confirmedBy?: 'professional';
   lateByMinutes?: number;
   lateReportedAt?: Timestamp;
   rescheduleCount: number;

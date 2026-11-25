@@ -12,7 +12,8 @@ import UIKit
 /// health form for Helena, sealed at first read to the test key (`InMemoryKeyStore` seed), so the whole
 /// open-and-import path runs on the simulator. Answers change the data like the server would. DEBUG only.
 ///
-/// `-uiInbox paywall` makes the approval answer `needsSubscription` (D42). `-uiInbox unverified` makes Ana's request
+/// `-uiInbox newClientHeld` adds Lara's request, held by the server because her iPhone said the free registrations are
+/// used (D61: `freeRegistrationsUsed`, a phone she does not have yet). `-uiInbox unverified` makes Ana's request
 /// one made without the e-mail code ("Confirm on WhatsApp", verify-fallback). `-uiInbox linkVisit` serves only Bianca's
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
@@ -23,7 +24,7 @@ import UIKit
 actor UITestInboxRepository: InboxRepository {
     enum Scenario: String {
         case fixtures
-        case paywall
+        case newClientHeld
         case unverified
         case linkVisit
         case clientOnTheWeb
@@ -43,6 +44,8 @@ actor UITestInboxRepository: InboxRepository {
     private var sealed = false
     private(set) var acknowledged: [String] = []
     private(set) var devices: [String] = []
+    /// What the app last sent with `setHoldNewClients` (D61).
+    private(set) var holdsNewClients: Bool?
 
     init(
         scenario: Scenario, publicKey: @escaping @Sendable @MainActor () throws -> InboxPublicKey,
@@ -57,6 +60,7 @@ actor UITestInboxRepository: InboxRepository {
             waitlist = []
         } else {
             bookings = UITestInboxFixtures.bookings(now: now, unverified: scenario == .unverified)
+            if scenario == .newClientHeld { bookings.append(UITestInboxFixtures.heldNewClient(now: now)) }
             requests = UITestInboxFixtures.requests(now: now)
             waitlist = UITestInboxFixtures.waitlist(now: now)
         }
@@ -119,7 +123,6 @@ actor UITestInboxRepository: InboxRepository {
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
-        if approve, scenario == .paywall { return .needsSubscription }
         bookings[index].status = approve ? .confirmed : .declined
         bookings[index].pendingReason = nil
         bookings[index].updatedAt = Date()
@@ -180,6 +183,16 @@ actor UITestInboxRepository: InboxRepository {
     func resetNoShowCount(phone: String) async throws {}
 
     func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {}
+
+    func setHoldNewClients(_ hold: Bool) async throws {
+        holdsNewClients = hold
+    }
+
+    func markClientConfirmed(bookingId: String) async throws {
+        try change(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = Date() }
+        }
+    }
 
     func cancelBookingByOwner(id: String) async throws {
         try change(id) {
