@@ -18,6 +18,8 @@ import {
 } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
+import { firestoreOf } from './modular.js';
+
 // The emulator tests ARE the specification of firestore.rules (docs/11-BACKEND-FIREBASE.md section 5). Every rule has
 // an allow case and a deny case; every privacy claim of docs/06 section 7 about the database has a test here.
 
@@ -29,9 +31,9 @@ let env: RulesTestEnvironment;
 const ALICE = 'alice-uid';
 const BOB = 'bob-uid';
 
-const alice = () => env.authenticatedContext(ALICE).firestore();
-const bob = () => env.authenticatedContext(BOB).firestore();
-const anonymous = () => env.unauthenticatedContext().firestore();
+const alice = () => firestoreOf(env.authenticatedContext(ALICE));
+const bob = () => firestoreOf(env.authenticatedContext(BOB));
+const anonymous = () => firestoreOf(env.unauthenticatedContext());
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({ projectId: PROJECT_ID, firestore: { rules: readFileSync(rulesPath, 'utf8') } });
@@ -44,7 +46,7 @@ afterAll(async () => {
 beforeEach(async () => {
   await env.clearFirestore();
   await env.withSecurityRulesDisabled(async (context) => {
-    const db = context.firestore();
+    const db = firestoreOf(context);
     const now = Timestamp.fromMillis(Date.UTC(2026, 9, 8));
     await setDoc(doc(db, 'accounts', ALICE), {
       slug: 'alice',
@@ -103,8 +105,8 @@ describe('professionals cannot read each other', () => {
   });
 
   it('needs no phone number on the token: an Apple sign-in reads her own account and bookings (D44)', async () => {
-    const appleAlice = env.authenticatedContext(ALICE, { firebase: { sign_in_provider: 'apple.com' }, email: 'a@privaterelay.appleid.com' }).firestore();
-    const appleBob = env.authenticatedContext(BOB, { firebase: { sign_in_provider: 'apple.com' } }).firestore();
+    const appleAlice = firestoreOf(env.authenticatedContext(ALICE, { firebase: { sign_in_provider: 'apple.com' }, email: 'a@privaterelay.appleid.com' }));
+    const appleBob = firestoreOf(env.authenticatedContext(BOB, { firebase: { sign_in_provider: 'apple.com' } }));
 
     await assertSucceeds(getDoc(doc(appleAlice, 'accounts', ALICE)));
     await assertSucceeds(getDoc(doc(appleAlice, 'bookings', 'booking-alice')));

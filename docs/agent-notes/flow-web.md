@@ -109,6 +109,14 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - Web: Bk-2 shows a quiet notice under the services when the chosen one asks for it (`patch-test`, new key
   `bk2.patchTest`, "This service asks for a patch test 48 hours before the first visit. You can book now; {name} will
   arrange the test with you."); Continue stays enabled. Mock: Protocol 360. Playwright `booking.spec.ts`.
+### 10. npm audit in firebase/functions
+- `npm audit fix` (no `--force`, lockfile only, every fix inside the declared ranges): 17 advisories (2 high: re2js,
+  body-parser; 14 moderate: minimatch through eslint / typescript-eslint, glob, rimraf, gaxios; 1 low: fast-xml-parser)
+  -> 0. typescript-eslint 8.71 -> 8.74 brought the new `no-unsafe-class-instance-assignment` (115 hits, all in the
+  rules tests passing the compat Firestore of `@firebase/rules-unit-testing` to modular calls) and one
+  `no-deprecated` (zod `message` -> `error` in `contracts/profile.ts`). Fixed in code, no rule disabled: one named
+  conversion in `test/rules/modular.ts` (`firestoreOf`, `storageOf`).
+- `scripts/test-firebase.sh all`: lint, typecheck, build, audit (0), unit 1014, rules 67 + use cases 353, transport 19.
 
 ## Decisions for the owner
 - CROSS-SYSTEM-12: an unanswered verified booking request is released 48 hours after it was made, or at the visit start if sooner; the client gets an e-mail "not confirmed in time" with her booking page. Change `VERIFIED_REQUEST_HOURS` in firebase/functions/src/config/limits.ts to tune it.
