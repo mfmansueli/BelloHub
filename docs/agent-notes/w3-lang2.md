@@ -16,6 +16,7 @@ bellohub-translator. Source list: docs/agent-notes/w3-lang.md, "Apply after wave
 | s5-booking.json | cancelPolicy.cancelling (en) | Cancelling | Canceling (en-GB derives Cancelling) | LANG-05 |
 | s5-booking.json | noShowPolicy.counts.late.title (en) | Cancelled inside %@ | Canceled inside %@ (en-GB Cancelled) | LANG-05 |
 | s4-clients-ui.json | clientProfile.habits.cancelled (en) | Cancelled | Canceled (en-GB Cancelled) | LANG-05 |
+| legal/privacy-policy/en/2026-11.md (draft) | §"Booking emails", line 32 | … a visit moved or cancelled; … | … a visit moved or canceled; … (en-GB keeps cancelled; bundled copy re-synced) | LANG-05, found by the new rule through check-legal-status.py |
 
 Not applied, no longer needed: s7-record clientProfile.record.history.detail no longer exists (w3-work removed the key);
 web/src/i18n/hi.json had no उपचार left (applied in the w3-lang third pass). No Swift defaultValue changed.
