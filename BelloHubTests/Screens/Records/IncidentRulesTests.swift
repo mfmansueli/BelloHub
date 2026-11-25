@@ -12,15 +12,21 @@ struct IncidentRulesTests {
     private let clientID = UUID()
     private let resolve: (LocalizedStringResource) -> String = { String(describing: $0.key) }
 
-    @Test("The prototype's defaults are a note that can be saved")
-    func defaultsCanBeSaved() {
-        #expect(IncidentRules.canSave(IncidentDraft()))
+    @Test("Nothing about what happened is chosen for her, so an untouched sheet cannot be saved")
+    func nothingPrefilled() {
+        let draft = IncidentDraft()
+        #expect(draft.symptoms.isEmpty && draft.severity == nil && draft.area == nil && draft.actions.isEmpty)
+        #expect(IncidentRules.canSave(draft) == false)
     }
 
-    @Test("With no symptom there is nothing to save")
-    func needsASymptom() {
+    @Test("A symptom and the severity she chose make a note that can be saved")
+    func needsASymptomAndASeverity() {
         var draft = IncidentDraft()
-        draft.symptoms = []
+        draft.severity = .mild
+        #expect(IncidentRules.canSave(draft) == false)
+        draft.symptoms = [.redness]
+        #expect(IncidentRules.canSave(draft))
+        draft.severity = nil
         #expect(IncidentRules.canSave(draft) == false)
     }
 
@@ -53,6 +59,8 @@ struct IncidentRulesTests {
     @Test("Notes follow the symptoms in the same field, trimmed; blank notes add nothing")
     func notes() {
         var draft = IncidentDraft()
+        draft.symptoms = [.redness]
+        draft.severity = .mild
         draft.notes = "  Appeared an hour later  "
         let withNotes = IncidentRules.incident(
             from: draft, clientID: clientID, id: UUID(), now: TestClock.now, resolve: resolve
@@ -68,8 +76,8 @@ struct IncidentRulesTests {
     @Test("No area and no action are stored as nothing")
     func optionalParts() {
         var draft = IncidentDraft()
-        draft.area = nil
-        draft.actions = []
+        draft.symptoms = [.redness]
+        draft.severity = .mild
         let incident = IncidentRules.incident(
             from: draft, clientID: clientID, id: UUID(), now: TestClock.now, resolve: resolve
         )

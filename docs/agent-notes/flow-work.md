@@ -42,3 +42,18 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
 - Tests: AppointmentReopenTests (new), AppointmentActionRulesTests, AppointmentViewModelTests (+ RecordingLinkChanges
   fake), AppointmentUITests.testANoShowOffersANewTimeAndCanBeUndone / testAMistakenCompleteIsUndone. All unit tests
   passed in the same run. Note: on iOS 26 "Register this visit now?" is a popover whose Later is the tap outside.
+
+## 4. CLI-05 + prefilled choices (done)
+- Patch test: `PatchTestDraft.result` starts nil; `PatchTestRules.canSave` needs it; the sheet says "Choose the result
+  you saw." (`patch.result.choose`) while none is chosen.
+- Incident (only the prefill part of WORK-03): `IncidentDraft` starts with no symptom, no severity
+  (`IncidentSeverity?`), no area, no action; `canSave` needs a symptom and a severity. The "Follow up" toggle default
+  (on) is left to flow-mailbox, who owns that feature.
+- Visit result (WORK-26 second half): a result she did not pick is stored as the new `RecordResult.notRecorded`
+  (chip "Not recorded"), never as neutral; it reads back as no pick; the picker shows `RecordResult.choices` only.
+  Older records saved with no pick stay "neutral" (cannot be told apart). An older app version reads "notRecorded"
+  as its fallback (neutral).
+- Not done: saved patch-test rows still cannot be opened or edited (second half of CLI-05's text).
+- Tests: PatchTestRulesTests, PatchTestViewModelTests, IncidentRulesTests, IncidentViewModelTests,
+  TreatmentRecordBuilderTests; UI: HealthUITests (Save waits for the result), RecordUITests incident (Save waits),
+  HealthAudit/RecordAudit adapted. All unit tests + HealthUITests, RecordUITests incident and TreatmentFlowUITests pass.

@@ -44,7 +44,7 @@
    "Yeni saat ayarla",
    "Pesan waktu baru",
    "नया समय बुक करें",
-   "احجزي موعدًا جديدًا"
+   "حجز موعد جديد"
   ],
   [
    "appointment.action.undoComplete",
@@ -93,6 +93,38 @@
    "Batalkan pembatalan",
    "रद्द करना वापस लें",
    "تراجع عن الإلغاء"
+  ],
+  [
+   "patch.result.choose",
+   "Record patch test sheet: hint under the result chips while none is chosen. Nothing is chosen for her; she picks what she saw.",
+   "Choose the result you saw.",
+   "Escolha o resultado que você observou.",
+   "Escolha o resultado que observou.",
+   "Elige el resultado que observaste.",
+   "Elige el resultado que has observado.",
+   "Scegli il risultato che hai osservato.",
+   "Choisissez le résultat observé.",
+   "Wähle das Ergebnis, das du gesehen hast.",
+   "Gördüğün sonucu seç.",
+   "Pilih hasil yang kamu lihat.",
+   "जो नतीजा आपने देखा, वह चुनें।",
+   "لم يتم اختيار النتيجة بعد."
+  ],
+  [
+   "treatmentFlow.result.notRecorded",
+   "Visit result chip on a saved visit when she chose no result. Never a judgment.",
+   "Not recorded",
+   "Não registrado",
+   "Não registado",
+   "Sin registrar",
+   "Sin registrar",
+   "Non registrato",
+   "Non indiqué",
+   "Nicht erfasst",
+   "Kaydedilmedi",
+   "Tidak dicatat",
+   "दर्ज नहीं",
+   "غير مسجّل"
   ]
  ]
 }

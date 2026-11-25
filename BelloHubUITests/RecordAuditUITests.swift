@@ -63,6 +63,9 @@ final class RecordAuditUITests: XCTestCase {
 
         app.chooseRecordMenuItem("clientRecord.menu.incident", expecting: "incident.form")
         try audit(app, "\(tag) incident")
+        // Nothing is chosen for her (CLI-05): a symptom and the severity before saving.
+        app.selectChip("incident.symptom.redness")
+        app.selectChip("incident.severity.mild")
         app.swipeUp()
         try audit(app, "\(tag) incident, lower half")
         app.tapButton("incident.saveButton")

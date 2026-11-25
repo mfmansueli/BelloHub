@@ -63,7 +63,7 @@ enum TreatmentRecordBuilder {
             id: context.id, clientID: context.clientID, appointmentID: context.appointmentID,
             serviceID: context.serviceID, serviceName: context.serviceName, createdAt: context.createdAt,
             performedAt: context.performedAt, status: context.status, source: context.source,
-            result: draft.result ?? .neutral, aiAssisted: context.aiAssisted
+            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted
         )
         carry(context.carried, into: &record, fields: fields)
         var entries: [RecordFieldEntry] = []

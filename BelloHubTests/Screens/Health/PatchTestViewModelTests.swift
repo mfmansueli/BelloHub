@@ -14,13 +14,15 @@ struct PatchTestViewModelTests {
         PatchTestViewModel(clientID: clientID, repository: repository, now: { TestClock.now }, makeID: { UUID() })
     }
 
-    @Test("The sheet starts today, with 24 hours and no reaction, and cannot be saved without a product")
+    @Test("The sheet starts today, with 24 hours and no result chosen, and needs a product and a result")
     func startsOnToday() {
         let model = makeModel(FlakyHealthRepository(), clientID: UUID())
         #expect(model.draft.testedAt == TestClock.now && model.draft.observedHours == 24)
-        #expect(model.draft.result == .noReaction)
+        #expect(model.draft.result == nil)
         #expect(!model.canSave)
         model.draft.product = "Calming serum"
+        #expect(!model.canSave)
+        model.draft.result = .noReaction
         #expect(model.canSave)
     }
 
@@ -49,6 +51,7 @@ struct PatchTestViewModelTests {
         let clientID = UUID()
         let model = makeModel(repository, clientID: clientID)
         model.draft.product = "Serum"
+        model.draft.result = .noReaction
         await repository.fail(.patchTest)
 
         await model.saveAsync()
