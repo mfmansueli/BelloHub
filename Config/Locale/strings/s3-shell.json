@@ -252,7 +252,7 @@
    "Hiçbir şey silinmedi. Uygulamayı kapatıp yeniden açın. Sorun devam ederse iPhone'unuzu yeniden başlatın.",
    "Tidak ada yang terhapus. Tutup aplikasi lalu buka lagi. Jika terus terjadi, nyalakan ulang iPhone kamu.",
    "कुछ भी मिटाया नहीं गया। ऐप बंद करके फिर खोलें। अगर ऐसा होता रहे तो iPhone रीस्टार्ट करें।",
-   "لم يُحذف شيء. أغلق التطبيق وافتحه من جديد. إن تكرر ذلك فأعد تشغيل iPhone."
+   "لم يُحذف شيء. يُرجى إغلاق التطبيق وفتحه من جديد. إن تكرر ذلك، يُرجى إعادة تشغيل iPhone."
   ],
   [
    "locked.title",
@@ -524,7 +524,7 @@
    "Kayıtlarınız bu iPhone’da mühürlü kalır. Onları açmak için aynı Apple Kimliği ile yeniden oturum açın.",
    "Catatan kamu tetap tersegel di iPhone ini. Masuk lagi dengan Apple ID yang sama untuk membukanya.",
    "आपके रिकॉर्ड इस iPhone पर सील रहते हैं। उन्हें खोलने के लिए उसी Apple ID से फिर साइन इन करें।",
-   "تبقى سجلاتك مختومة على هذا iPhone. سجّلي الدخول مجددًا بمعرّف Apple نفسه لفتحها."
+   "تبقى سجلاتك مختومة على هذا iPhone. لفتحها، يلزم تسجيل الدخول مجددًا بمعرّف Apple نفسه."
   ],
   [
    "more.signOut.confirm",

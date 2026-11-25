@@ -650,7 +650,7 @@
    "Sağlık kaydı yüklenemedi. Tekrar deneyin.",
    "Catatan kesehatan tidak dapat dimuat. Coba lagi.",
    "स्वास्थ्य रिकॉर्ड लोड नहीं हो सका। फिर कोशिश करें।",
-   "تعذّر تحميل السجل الصحي. حاول مرة أخرى."
+   "تعذّر تحميل السجل الصحي. يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.error.save",
@@ -666,7 +666,7 @@
    "Kaydedilemedi. Hiçbir şey kaybolmadı, tekrar deneyin.",
    "Tidak dapat menyimpan. Tidak ada yang hilang, coba lagi.",
    "सेव नहीं हो सका। कुछ खोया नहीं है, फिर कोशिश करें।",
-   "تعذّر الحفظ. لم يضع شيء، حاول مرة أخرى."
+   "تعذّر الحفظ. لم يضع شيء، يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.retry",
@@ -1057,7 +1057,7 @@
    "Müşteri formları yüklenemedi. Tekrar deneyin.",
    "Formulir klien tidak dapat dimuat. Coba lagi.",
    "क्लाइंट फ़ॉर्म लोड नहीं हो सके। फिर कोशिश करें।",
-   "تعذّر تحميل نماذج العملاء. حاول مرة أخرى."
+   "تعذّر تحميل نماذج العملاء. يُرجى المحاولة مرة أخرى."
   ],
   [
    "health.consent.other",
@@ -1560,7 +1560,7 @@
    "Bu fotoğraf veya dosya kullanılamadı. Başka birini deneyin.",
    "Foto atau berkas ini tidak dapat digunakan. Coba yang lain.",
    "यह फ़ोटो या फ़ाइल उपयोग नहीं की जा सकी। कोई और आज़माएँ।",
-   "تعذّر استخدام هذه الصورة أو هذا الملف. جرّبي غيره."
+   "تعذّر استخدام هذه الصورة أو هذا الملف. يمكن تجربة غيره."
   ],
   [
    "consent.document.tooLarge",
@@ -1624,7 +1624,7 @@
    "Bu onay kaydı silinsin mi? Onunla saklanan fotoğraf veya dosya da silinir.",
    "Hapus catatan persetujuan ini? Foto atau berkas yang disimpan bersamanya juga dihapus.",
    "यह सहमति रिकॉर्ड हटाएँ? इसके साथ रखी फ़ोटो या फ़ाइल भी हट जाएगी।",
-   "هل تريدين حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
+   "حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
   ]
  ]
 }

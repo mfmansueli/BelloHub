@@ -353,7 +353,7 @@
    "Kişileri daha hızlı bulmak için VIP veya Hassas cilt gibi birkaç etiket oluşturun.",
    "Buat beberapa label, seperti VIP atau Kulit sensitif, agar lebih cepat menemukan orang.",
    "लोगों को जल्दी ढूँढने के लिए VIP या संवेदनशील त्वचा जैसे कुछ टैग बनाएँ।",
-   "أنشئ بعض التصنيفات، مثل VIP أو بشرة حساسة، لتجد الأشخاص بسرعة أكبر."
+   "بعض التصنيفات، مثل VIP أو بشرة حساسة، تساعد في إيجاد الأشخاص بسرعة أكبر."
   ],
   [
    "tags.retry",
@@ -369,7 +369,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاول مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "tags.dismiss",
@@ -401,7 +401,7 @@
    "Etiketleriniz okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca label kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके टैग नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة تصنيفاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة تصنيفاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "tags.error.save",
@@ -417,7 +417,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "tags.error.duplicate",
@@ -792,7 +792,7 @@
    "Her %@ hakkında hatırlamak istedikleriniz. Bunlarla başlayın, istediğiniz zaman değiştirin.",
    "Hal yang ingin kamu ingat tentang setiap %@. Mulai dengan ini dan ubah kapan saja.",
    "हर %@ के बारे में आप क्या याद रखना चाहते हैं। इनसे शुरू करें और जब चाहें बदलें।",
-   "ما تريد تذكّره عن كل %@. ابدئي بهذه وعدّليها متى شئتِ."
+   "ما يستحق التذكّر عن كل %@. يمكن البدء بهذه وتعديلها في أي وقت."
   ],
   [
    "recordTemplate.section.yours",
@@ -824,7 +824,7 @@
    "Kendi alanınızı ekleyin",
    "Tambah kolom kamu sendiri",
    "अपना फ़ील्ड जोड़ें",
-   "أضف حقلك الخاص"
+   "إضافة حقل خاص بك"
   ],
   [
    "recordTemplate.offNote",
@@ -952,7 +952,7 @@
    "Kayıt alanlarınız okunamadı. iPhone'unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat membaca kolom catatan kamu. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "हम आपके रिकॉर्ड फ़ील्ड नहीं पढ़ सके। जाँचें कि आपका iPhone अनलॉक है, फिर दोबारा कोशिश करें।",
-   "تعذّرت قراءة حقول سجلّك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+   "تعذّرت قراءة حقول سجلّك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
   ],
   [
    "recordTemplate.error.save",
@@ -968,7 +968,7 @@
    "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
    "Kami tidak dapat menyimpan perubahan ini. Pastikan iPhone kamu punya ruang, lalu coba lagi.",
    "हम यह बदलाव सहेज नहीं सके। जाँचें कि आपके iPhone में जगह है, फिर दोबारा कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
   ],
   [
    "recordTemplate.kind.text",
@@ -1144,7 +1144,7 @@
    "Bir alan, doldurulma biçimini korur. Değiştirmek için yeni bir alan ekleyin.",
    "Sebuah kolom mempertahankan cara pengisiannya. Untuk mengubahnya, tambahkan kolom baru.",
    "फ़ील्ड भरने का तरीका नहीं बदलता। बदलने के लिए नया फ़ील्ड जोड़ें।",
-   "يحتفظ الحقل بطريقة تعبئته. لتغييرها، أضف حقلًا جديدًا."
+   "يحتفظ الحقل بطريقة تعبئته. لتغييرها، يلزم إضافة حقل جديد."
   ],
   [
    "fieldEditor.options",
@@ -1176,7 +1176,7 @@
    "Her satıra bir seçenek yazın",
    "Ketik satu opsi per baris",
    "हर पंक्ति में एक विकल्प लिखें",
-   "اكتب خيارًا واحدًا في كل سطر"
+   "خيار واحد في كل سطر"
   ],
   [
    "fieldEditor.optionsHint",
@@ -1192,7 +1192,7 @@
    "Her satıra bir seçenek. En az iki tane ekleyin.",
    "Satu opsi per baris. Tambahkan minimal dua.",
    "हर पंक्ति में एक विकल्प। कम से कम दो जोड़ें।",
-   "خيار واحد في كل سطر. أضف خيارين على الأقل."
+   "خيار واحد في كل سطر. يلزم خياران على الأقل."
   ],
   [
    "fieldEditor.unit",
@@ -1400,7 +1400,7 @@
    "En az iki farklı seçenek ekleyin.",
    "Tambahkan minimal dua opsi yang berbeda.",
    "कम से कम दो अलग विकल्प जोड़ें।",
-   "أضف خيارين مختلفين على الأقل."
+   "يلزم خياران مختلفان على الأقل."
   ],
   [
    "fieldEditor.error.unitTooLong",

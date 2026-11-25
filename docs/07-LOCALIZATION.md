@@ -8,7 +8,7 @@ Localization is not translation at the end: **every string is written in all fou
 
 | Id | Language | Where it is used | Direction | Address and tone | How it is made |
 |---|---|---|---|---|---|
-| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct. **The reference voice.** | Written natively first |
+| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct. **The reference voice.** *Ficha* is the client record, *registro* one visit (§4.2) | Written natively first |
 | `pt-PT` | Portuguese (Portugal) | Portugal | LTR | warm and polite, **avoids "você"** ("a sua marcação") | Written natively (not a copy of pt-BR) |
 | `es-MX` | Spanish (Mexico) | Mexico, US Spanish speakers | LTR | *tú*, friendly | Written natively |
 | `es-419` | Spanish (Latin America) | Argentina, Colombia, Chile, Peru, rest of Latin America | LTR | *tú*-neutral (voseo is **not** used in v1) | **Derived** from `es-MX` (§2.3) |
@@ -21,7 +21,7 @@ Localization is not translation at the end: **every string is written in all fou
 | `tr` | Turkish | Turkey | LTR | polite *siz* | Written natively |
 | `id` | Indonesian | Indonesia | LTR | app: *kamu*; client web pages: *Anda* | Written natively |
 | `hi` | Hindi (Devanagari) | India | LTR | polite *आप*; common English loanwords written in Devanagari where Hindi equivalents sound stiff (*अपॉइंटमेंट*, *क्लाइंट*) | Written natively |
-| `ar` | Arabic (Modern Standard, Gulf-friendly vocabulary) | Saudi Arabia, UAE (and any Arabic device) | **RTL** | polite, plain; avoid gendered second-person forms by using noun and infinitive constructions where natural | Written natively |
+| `ar` | Arabic (Modern Standard, Gulf-friendly vocabulary) | Saudi Arabia, UAE (and any Arabic device) | **RTL** | polite, plain; **no gendered second person** to anyone (COPY-01, §4.1): verbal nouns and impersonal forms |  Written natively |
 
 Rules for every language: no machine-translation tone; no literal copies of English sentence structure; same warmth and brevity as `01-PRODUCT.md` voice; errors say what happened and how to fix it. Ask yourself of each string: *would a professional in that country say it this way to a client?*
 
@@ -71,6 +71,41 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 `docs/strings/glossary.csv` is the **single source** for product terms. It currently has columns for `pt-BR, pt-PT, es-MX, es, en` (46 terms). **In S1 extend it** with columns `es-419` (derived), `en-GB` (derived), `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`, writing each term natively in the product voice, and keep the file the one place where a product term is decided. Rules: one term, one translation, everywhere (app, web, emails, templates).
 
 Fixed choices (do not drift): `pt-PT` *marcação, desmarcar, telemóvel*; `pt-BR` *agendamento, cancelar, celular*; Spain *cita, móvil*; Mexico *cita, celular, inasistencia* (no-show); Italian *appuntamento, annullare, spostare*; French *rendez-vous, annuler, déplacer*; German *Termin, absagen, verschieben*; Turkish *randevu, iptal et, ertele*; Indonesian *janji temu, batalkan, jadwalkan ulang*; Hindi *अपॉइंटमेंट, रद्द करें, समय बदलें*; Arabic *موعد، إلغاء، إعادة جدولة*. The profession's own term for the person she serves (client, patient, student) is chosen in onboarding (`Onb-5-Terminology`) and overrides "client" throughout the **professional** app; the public page uses neutral wording.
+
+### 4.1 Arabic address (COPY-01, decided 2026-11-25)
+
+Arabic speaks to nobody by gender, in the app and in client texts. The catalog had both masculine (حاول، اختر) and
+feminine (حاولي، اختاري) commands to the professional. Neither fits: most professionals are women, but the Gulf markets
+have many men (barbers, men's salons), and a masculine "generic" to a woman reads cold in an app this personal.
+Modern Standard Arabic has a natural neutral register, already the rule of §1, so it is the one rule:
+
+- **Buttons and row titles: the verbal noun** (حفظ، إرسال، إعادة المحاولة، اختيار صورتين، تسجيل الدخول مجددًا).
+- **Instructions: يُرجى / يمكن / يلزم + verbal noun** ("يُرجى المحاولة مرة أخرى."، "يمكن اختيار وقت آخر."، "يلزم إدخال
+  حرفين على الأقل.")، or a passive / impersonal sentence ("تُحفظ التغييرات تلقائيًا.").
+- **Questions: the verbal noun with ؟** ("حذف سجل الموافقة هذا؟"، "الاحتفاظ بهذه المسودة؟"), never هل تريد / هل تريدين.
+- Unvoweled pronoun suffixes (ـك، لك، يمكنك، بنفسك) are neutral and fine; never write the kasra or fatha that genders
+  them (لكِ، أنتِ، قمتِ). No gendered adjectives about her (متأكدة، متفرغة): rephrase.
+- Third person about the client keeps the glossary noun (العميل); this rule is about who the text speaks to.
+
+`check-strings.sh --final` fails on the gendered commands and second-person verbs it can see (both genders, with or
+without harakat; `COPY-01` rule in scripts/check-strings.py), in the app and on the booking pages.
+
+### 4.2 Brazilian record terms (COPY-02, decided 2026-11-25)
+
+pt-BR used *ficha*, *registro* and *prontuário* for the same thing. Brazilian beauty professionals say "a ficha da
+cliente" for everything they keep about a client; *prontuário* is the clinical word (doctors, clinics) and contradicts
+"organizer, not clinician". So, as in the glossary rows "client record" and "treatment record":
+
+- **ficha** = the client's whole record (profile, visits, photos, forms): "Abre a ficha da cliente", "A ficha é mantida".
+  In the plural it is everything she keeps about her clients: "Suas fichas continuam seladas neste iPhone".
+- **registro** = what she writes about one visit (the treatment record, its fields, drafts, lock and history:
+  "Campos do registro", "Este registro está bloqueado"), and a log entry ("registro de consentimento").
+- **ficha de saúde** stays the health form (glossary); a form on the web is *formulário*.
+- Never *prontuário*; sealed is *selado*, never *lacrado*.
+
+`check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente" and "ficha do atendimento"
+(`COPY-02` rules). Keys still waiting for this pass are listed in `COPY_PENDING` in scripts/check-strings.py and in
+docs/agent-notes/flow-copy2.md; that set only shrinks.
 
 ## 5. Profession catalog
 

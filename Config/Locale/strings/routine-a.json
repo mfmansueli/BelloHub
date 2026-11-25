@@ -812,7 +812,7 @@
    "Randevu ver",
    "Pesan",
    "बुक करें",
-   "احجز"
+   "حجز"
   ],
   [
    "followUpQueue.action.restore",
@@ -908,7 +908,7 @@
    "Kaydedilemedi. iPhone’unuzun kilidinin açık olduğundan emin olup tekrar deneyin.",
    "Tidak bisa disimpan. Pastikan iPhone kamu tidak terkunci, lalu coba lagi.",
    "सेव नहीं हो सका। देखें कि आपका iPhone अनलॉक है और फिर से कोशिश करें।",
-   "تعذّر الحفظ. تأكد من أن الـ iPhone غير مقفل ثم حاول مجددًا."
+   "تعذّر الحفظ. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
   ],
   [
    "alerts.reachOut.message",

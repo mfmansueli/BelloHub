@@ -60,7 +60,7 @@
    "Bir kopyasını saklamak ister misiniz?",
    "Ingin menyimpan salinannya?",
    "क्या आप इसकी कॉपी रखना चाहती हैं?",
-   "هل تريد الاحتفاظ بنسخة؟"
+   "الاحتفاظ بنسخة؟"
   ],
   [
    "otherWorkspace.export.message",
@@ -76,7 +76,7 @@
    "Silmeden önce onu oluşturan Apple Kimliği ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın.",
    "Masuk dengan Apple ID yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya.",
    "मिटाने से पहले उसे बनाने वाले Apple ID से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।",
-   "سجّل الدخول بمعرّف Apple الذي أنشأها وصدّر كل شيء من الخصوصية والأمان قبل مسحها."
+   "يلزم تسجيل الدخول بمعرّف Apple الذي أنشأها وتصدير كل شيء من «الخصوصية والأمان» قبل مسحها."
   ],
   [
    "otherWorkspace.signOut",
@@ -108,7 +108,7 @@
    "Sil ve sıfırdan başla",
    "Hapus dan mulai dari awal",
    "मिटाएँ और नए सिरे से शुरू करें",
-   "امسحها وابدأ من جديد"
+   "مسحها والبدء من جديد"
   ],
   [
    "otherWorkspace.erase.confirmTitle",
@@ -124,7 +124,7 @@
    "Diğer çalışma alanı silinsin mi?",
    "Hapus ruang kerja lain?",
    "दूसरा वर्कस्पेस मिटाएँ?",
-   "هل تريد مسح مساحة العمل الأخرى؟"
+   "مسح مساحة العمل الأخرى؟"
   ],
   [
    "otherWorkspace.erase.confirmMessage",
@@ -252,7 +252,7 @@
    "Yeniden oturum açın",
    "Masuk lagi",
    "फिर से साइन इन करें",
-   "سجّل الدخول مجددًا"
+   "تسجيل الدخول مجددًا"
   ],
   [
    "sessionExpired.message",
@@ -268,7 +268,7 @@
    "Oturumunuz sona erdi, bu yüzden randevularınız ve randevu sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır.",
    "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini.",
    "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।",
-   "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+   "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. يكفي تسجيل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
   ],
   [
    "sessionExpired.notNow",

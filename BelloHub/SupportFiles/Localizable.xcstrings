@@ -188,7 +188,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تتمكن Apple من تأكيد أنكِ أنتِ. حاولي مرة أخرى."
+            "value" : "لم تتمكن Apple من تأكيد هويتك. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -278,7 +278,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّلتِ الدخول عبر Apple، لذا تطلب Apple تأكيدًا مرة أخرى. وبمجرد التأكيد يُحذف حسابك."
+            "value" : "تم تسجيل الدخول عبر Apple، لذا تطلب Apple تأكيدًا مرة أخرى. وبمجرد التأكيد يُحذف حسابك."
           }
         },
         "de" : {
@@ -4688,7 +4688,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف إضافات مثل صبغ الحاجبين أو تدليك اليدين. يمكن للعملاء اختيارها عند الحجز."
+            "value" : "إضافات مثل صبغ الحاجبين أو تدليك اليدين، يختارها العملاء عند الحجز."
           }
         },
         "de" : {
@@ -4868,7 +4868,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة إضافاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة إضافاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -5048,7 +5048,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -5588,7 +5588,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -12524,7 +12524,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابقَ على اطلاع بيومك"
+            "value" : "يومك تحت نظرك دائمًا"
           }
         },
         "de" : {
@@ -14504,7 +14504,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ في %2$@. راجع المهم قبل أن تبدأ."
+            "value" : "%1$@ في %2$@. مراجعة المهم قبل البدء."
           }
         },
         "de" : {
@@ -16034,7 +16034,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ التغيير. حاول مرة أخرى."
+            "value" : "تعذّر حفظ التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -16394,7 +16394,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -16844,7 +16844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد محفوظ على iPhone، لكن موقع الحجز رفض هذا الوقت. استخدم إعادة الجدولة أدناه ثم أكّد الوقت الجديد مع العميل."
+            "value" : "هذا الموعد محفوظ على iPhone، لكن موقع الحجز رفض هذا الوقت. يمكن استخدام «إعادة الجدولة» أدناه ثم تأكيد الوقت الجديد مع العميل."
           }
         },
         "de" : {
@@ -17024,7 +17024,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد محفوظ على iPhone، لكنه لم يُضف إلى موقع الحجز. تحقّق من حسابك ثم حاول مرة أخرى قبل أن تعد العميل برابط."
+            "value" : "هذا الموعد محفوظ على iPhone، لكنه لم يُضف إلى موقع الحجز. يُرجى التحقق من حسابك ثم المحاولة مرة أخرى قبل وعد العميل برابط."
           }
         },
         "de" : {
@@ -17204,7 +17204,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! أعتذر، اضطررت إلى إلغاء موعدك ({service}) يوم {date} الساعة {time}. أخبرني بالوقت الجديد الذي يناسبك."
+            "value" : "مرحبًا {name}! أعتذر، اضطررت إلى إلغاء موعدك ({service}) يوم {date} الساعة {time}. يسعدني معرفة الوقت الجديد الذي يناسبك."
           }
         },
         "de" : {
@@ -18824,7 +18824,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تسجلين هذه الزيارة الآن؟"
+            "value" : "تسجيل هذه الزيارة الآن؟"
           }
         },
         "de" : {
@@ -23054,7 +23054,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة أوقات عملك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة أوقات عملك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -23774,7 +23774,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذه الساعات مجرد اقتراح. غيّر أي شيء وسيتم حفظها."
+            "value" : "هذه الساعات مجرد اقتراح. أي تغيير يُحفظ تلقائيًا."
           }
         },
         "de" : {
@@ -26390,7 +26390,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حظر الوقت. افتح تلك المواعيد لإلغائها واحدًا واحدًا."
+            "value" : "تم حظر الوقت. يمكن فتح تلك المواعيد لإلغائها واحدًا واحدًا."
           }
         },
         "de" : {
@@ -26840,7 +26840,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "افتح رسالة لكل عميل. تقرأها أولًا ثم ترسلها بنفسك."
+            "value" : "تُفتح رسالة لكل عميل، تُقرأ أولًا ثم تُرسل يدويًا."
           }
         },
         "de" : {
@@ -27200,7 +27200,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة تقويمك. تأكد من أن الـ iPhone غير مقفل وحاول مجددًا."
+            "value" : "تعذّرت قراءة تقويمك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
           }
         },
         "de" : {
@@ -27290,7 +27290,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حظر هذا الوقت. لم يتغيّر شيء. حاول مجددًا."
+            "value" : "تعذّر حظر هذا الوقت. لم يتغيّر شيء. يُرجى المحاولة مجددًا."
           }
         },
         "de" : {
@@ -27470,7 +27470,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أغلق تقويمك عندما لا تستطيع العمل. تتوقف صفحة الحجز عن عرض هذه الأوقات."
+            "value" : "إغلاق التقويم في أوقات التوقف عن العمل يوقف عرض هذه الأوقات في صفحة الحجز."
           }
         },
         "de" : {
@@ -30080,91 +30080,91 @@
       }
     },
     "bookingRequest.reason.planNeeded.message" : {
-      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button.",
+      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button. Approve opens the plan; once she subscribes, the approval goes out by itself (the notice says so, so she knows there is no second step).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل العملاء الجدد بعد ذلك. اضغط على موافقة لعرض الاشتراك."
+            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل العملاء الجدد من الآن فصاعدًا. يفتح زر «موافقة» صفحة الاشتراك، وبمجرد الاشتراك تتم الموافقة على الطلب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Personen annehmen. Tippe auf Zusagen, um das Abo zu sehen."
+            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Personen annehmen. Tippe auf Zusagen, um das Abo zu sehen. Sobald es aktiv ist, ist die Anfrage zugesagt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With Bello Hub Pro you can accept %@ and every new client after. Tap Approve to see the plan."
+            "value" : "Bello Hub Pro lets you accept %@ and every new client from now on. Tap Approve to see the plan; once you subscribe, the request is approved."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With Bello Hub Pro you can accept %@ and every new client after. Tap Approve to see the plan."
+            "value" : "Bello Hub Pro lets you accept %@ and every new client from now on. Tap Approve to see the plan; once you subscribe, the request is approved."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos a partir de ahora. Toca Aprobar para ver el plan: al suscribirte, la solicitud queda aprobada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos de aquí en adelante. Toca Aprobar para ver el plan: al suscribirte, la solicitud queda aprobada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos de aquí en adelante. Toca Aprobar para ver el plan: al suscribirte, la solicitud queda aprobada."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous les nouveaux clients suivants. Touchez Accepter pour voir l'abonnement."
+            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous vos nouveaux clients à partir de maintenant. Touchez Accepter pour voir l'abonnement : dès qu'il est actif, la demande est acceptée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub Pro के साथ आप %@ और आगे के सभी नए क्लाइंट स्वीकार कर सकते हैं। प्लान देखने के लिए मंज़ूर करें पर टैप करें।"
+            "value" : "Bello Hub Pro के साथ आप %@ और अब से आने वाले सभी नए क्लाइंट स्वीकार कर सकते हैं। प्लान देखने के लिए मंज़ूर करें पर टैप करें। सदस्यता लेते ही अनुरोध मंज़ूर हो जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua klien baru berikutnya. Ketuk Setujui untuk melihat paketnya."
+            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua klien baru mulai sekarang. Ketuk Setujui untuk melihat paketnya. Begitu kamu berlangganan, permintaannya langsung disetujui."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi clienti dopo. Tocca Approva per vedere il piano."
+            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi clienti da ora in poi. Tocca Approva per vedere il piano: appena ti abboni, la richiesta è approvata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos clientes depois. Toque em Aprovar para ver o plano."
+            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos clientes daqui em diante. Toque em Aprovar para ver o plano: ao assinar, o pedido é aprovado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos clientes a seguir. Toque em Aprovar para ver o plano."
+            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos clientes a partir de agora. Toque em Aprovar para ver o plano: ao subscrever, o pedido fica aprovado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub Pro ile %@ ve sonraki tüm yeni müşterileri kabul edebilirsiniz. Planı görmek için Onayla'ya dokunun."
+            "value" : "Bello Hub Pro ile %@ ve bundan sonraki tüm yeni müşterileri kabul edebilirsiniz. Planı görmek için Onayla'ya dokunun. Abone olduğunuzda talep onaylanır."
           }
         }
       }
@@ -30356,7 +30356,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ العدّ من الصفر"
+            "value" : "بدء العدّ من الصفر"
           }
         },
         "de" : {
@@ -30536,7 +30536,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل الرابط ليحجز العميل. تم رفض الطلب."
+            "value" : "إرسال الرابط يتيح للعميل الحجز. تم رفض الطلب."
           }
         },
         "de" : {
@@ -30716,7 +30716,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر وقتًا يناسبك. يُرفض الطلب ويُحجز هذا الوقت للعميل لمدة 3 ساعات. ثم أرسل الرابط."
+            "value" : "اختيار وقت مناسب لك: يُرفض الطلب ويُحجز هذا الوقت للعميل لمدة 3 ساعات، ثم يُرسل الرابط."
           }
         },
         "de" : {
@@ -30806,7 +30806,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجز هذا الوقت"
+            "value" : "حجز هذا الوقت"
           }
         },
         "de" : {
@@ -31076,7 +31076,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الوقت غير متاح. اختر وقتًا آخر."
+            "value" : "هذا الوقت غير متاح. يمكن اختيار وقت آخر."
           }
         },
         "de" : {
@@ -31436,7 +31436,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يصل الرمز إلى صاحب الطلب. تحقّق من أن رسالة واتساب واردة من %1$@ وتذكر الرقم المرجعي %2$@."
+            "value" : "لم يصل الرمز إلى صاحب الطلب. يُرجى التحقق من أن رسالة واتساب واردة من %1$@ وتذكر الرقم المرجعي %2$@."
           }
         },
         "de" : {
@@ -31526,7 +31526,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يصل الرمز إلى صاحب الطلب. تحقّق من أن رسالة واتساب واردة من %@."
+            "value" : "لم يصل الرمز إلى صاحب الطلب. يُرجى التحقق من أن رسالة واتساب واردة من %@."
           }
         },
         "de" : {
@@ -33422,7 +33422,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر عنوانك"
+            "value" : "اختيار عنوانك"
           }
         },
         "de" : {
@@ -35138,7 +35138,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضيفي ساعات عملك لتري الأوقات التي تظهر للعميلات."
+            "value" : "بإضافة ساعات العمل تظهر الأوقات المتاحة للعميلات."
           }
         },
         "de" : {
@@ -35228,7 +35228,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد أوقات متاحة في هذا اليوم لهذه الخدمة. راجعي ساعات عملك واستراحاتك."
+            "value" : "لا توجد أوقات متاحة في هذا اليوم لهذه الخدمة. يُرجى مراجعة ساعات العمل والاستراحات."
           }
         },
         "de" : {
@@ -35858,7 +35858,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر عنوان حجزك"
+            "value" : "اختيار عنوان الحجز"
           }
         },
         "de" : {
@@ -35948,7 +35948,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لتفعيل الصفحة، اختر الرابط وفعّل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
+            "value" : "لتفعيل الصفحة، يلزم اختيار الرابط وتفعيل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
           }
         },
         "de" : {
@@ -36038,7 +36038,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أكمل العناصر المعلقة قبل النشر"
+            "value" : "إكمال العناصر المعلقة قبل النشر"
           }
         },
         "de" : {
@@ -36488,7 +36488,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف خدمة نشطة واحدة على الأقل"
+            "value" : "إضافة خدمة نشطة واحدة على الأقل"
           }
         },
         "de" : {
@@ -37298,7 +37298,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اجعل يومي متصلًا"
+            "value" : "إبقاء يومي متصلًا"
           }
         },
         "de" : {
@@ -39008,7 +39008,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدمي هذه"
+            "value" : "استخدام هذه"
           }
         },
         "de" : {
@@ -39554,7 +39554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة إعدادات الحجز. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة إعدادات الحجز. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -39644,7 +39644,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة كافية على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة كافية على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -39824,7 +39824,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -40274,7 +40274,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت إزالة الحظر. حاول مجددًا."
+            "value" : "تعذّرت إزالة الحظر. يُرجى المحاولة مجددًا."
           }
         },
         "de" : {
@@ -41174,7 +41174,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تقويمك غير متاح. تأكد من أن الـ iPhone غير مقفل وحاول مجددًا."
+            "value" : "تقويمك غير متاح. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
           }
         },
         "de" : {
@@ -43334,7 +43334,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تفضل عرضًا أكبر؟ افتح عرض اليوم."
+            "value" : "عرض أكبر؟ عرض اليوم متاح."
           }
         },
         "de" : {
@@ -44060,7 +44060,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُلغَ الموعد. حاول مرة أخرى."
+            "value" : "لم يُلغَ الموعد. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -45230,7 +45230,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الساعات الأخيرة هي الأصعب. اختر ما يمكن للعملاء فعله بأنفسهم."
+            "value" : "الساعات الأخيرة هي الأصعب. هنا يُحدَّد ما يمكن للعملاء فعله بأنفسهم."
           }
         },
         "de" : {
@@ -45680,7 +45680,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب منهم مراسلتي"
+            "value" : "طلب مراسلتي"
           }
         },
         "de" : {
@@ -46670,7 +46670,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب منهم مراسلتي"
+            "value" : "طلب مراسلتي"
           }
         },
         "de" : {
@@ -47570,7 +47570,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب من العملاء التأكيد"
+            "value" : "طلب التأكيد من العملاء"
           }
         },
         "de" : {
@@ -48020,7 +48020,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حدّد القواعد مرة واحدة. يقرأها العملاء قبل الحجز."
+            "value" : "القواعد تُحدَّد مرة واحدة، ويقرؤها العملاء قبل الحجز."
           }
         },
         "de" : {
@@ -49376,7 +49376,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخل حرفين على الأقل."
+            "value" : "يلزم إدخال حرفين على الأقل."
           }
         },
         "de" : {
@@ -49892,7 +49892,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus registros ficam selados neste iPhone."
+            "value" : "Suas fichas ficam seladas neste iPhone."
           }
         },
         "pt-PT" : {
@@ -50186,7 +50186,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدم منتجات خالية من العطور في كل زيارة."
+            "value" : "منتجات خالية من العطور في كل زيارة."
           }
         },
         "de" : {
@@ -52442,7 +52442,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حذف البيانات. حاول مرة أخرى."
+            "value" : "تعذّر حذف البيانات. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -52778,7 +52778,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um PDF do prontuário quando pedem uma cópia"
+            "value" : "Um PDF da ficha quando pedem uma cópia"
           }
         },
         "pt-PT" : {
@@ -53612,7 +53612,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب ملاحظة"
+            "value" : "كتابة ملاحظة"
           }
         },
         "de" : {
@@ -54242,7 +54242,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر اليوم والشهر معًا."
+            "value" : "يلزم اختيار اليوم والشهر معًا."
           }
         },
         "de" : {
@@ -54422,7 +54422,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من السنة."
+            "value" : "يُرجى التحقق من السنة."
           }
         },
         "de" : {
@@ -55682,7 +55682,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من عنوان البريد الإلكتروني."
+            "value" : "يُرجى التحقق من عنوان البريد الإلكتروني."
           }
         },
         "de" : {
@@ -56042,7 +56042,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل هذا الملف. حاول مرة أخرى."
+            "value" : "تعذّر تحميل هذا الملف. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -56132,7 +56132,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ شيء. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
+            "value" : "لم يُحفظ شيء. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -56582,7 +56582,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف اسمًا."
+            "value" : "يلزم إضافة اسم."
           }
         },
         "de" : {
@@ -56852,7 +56852,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مهم أن تعرف"
+            "value" : "مهم معرفته"
           }
         },
         "de" : {
@@ -57032,7 +57032,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحساسيات والتفضيلات وكل ما لا تريد نسيانه أبدًا"
+            "value" : "الحساسيات والتفضيلات وكل ما يجب ألّا يُنسى"
           }
         },
         "de" : {
@@ -57662,7 +57662,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف شيئًا لتتذكره"
+            "value" : "إضافة شيء للتذكّر"
           }
         },
         "de" : {
@@ -58022,7 +58022,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل هذا الملف. حاول مرة أخرى."
+            "value" : "تعذّر تحميل هذا الملف. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -58112,7 +58112,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ شيء. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
+            "value" : "لم يُحفظ شيء. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -58292,7 +58292,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تريد تذكّره عن %@ بكلماتك. أنت وحدك من يراه."
+            "value" : "ما يستحق التذكّر عن %@، بكلماتك. لا يراه أحد سواك."
           }
         },
         "de" : {
@@ -59078,7 +59078,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, fotos e anotações de %1$@ passam para %2$@. Esse perfil é removido. Não é possível desfazer."
+            "value" : "Registros, fotos e anotações de %1$@ passam para %2$@. Esse perfil é removido. Não é possível desfazer."
           }
         },
         "pt-PT" : {
@@ -59372,7 +59372,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل الملفات. حاول مرة أخرى."
+            "value" : "تعذّر تحميل الملفات. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -59552,7 +59552,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر الملف الذي سيُدمج في %1$@. تنتقل السجلات والصور والملاحظات إلى %2$@."
+            "value" : "يمكنك اختيار الملف الذي سيُدمج في %1$@. تنتقل السجلات والصور والملاحظات إلى %2$@."
           }
         },
         "de" : {
@@ -59618,7 +59618,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha o perfil que será combinado com %1$@. Fichas, fotos e anotações passam para %2$@."
+            "value" : "Escolha o perfil que será combinado com %1$@. Registros, fotos e anotações passam para %2$@."
           }
         },
         "pt-PT" : {
@@ -59642,7 +59642,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابحث في الملفات"
+            "value" : "البحث في الملفات"
           }
         },
         "de" : {
@@ -60182,7 +60182,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اقرأها وعدّلها إن شئت ثم افتح واتساب."
+            "value" : "قراءتها وتعديلها عند الحاجة، ثم فتح واتساب."
           }
         },
         "de" : {
@@ -60362,7 +60362,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضيفي العميلة أولًا، ثم سجّلي الزيارة."
+            "value" : "يلزم إضافة العميلة أولًا، ثم تسجيل الزيارة."
           }
         },
         "de" : {
@@ -60542,7 +60542,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقّقي من الكتابة أو ابحثي برقم الهاتف."
+            "value" : "يُرجى التحقق من الكتابة أو البحث برقم الهاتف."
           }
         },
         "de" : {
@@ -61808,7 +61808,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة سجلاتك. حاول مرة أخرى بعد قليل."
+            "value" : "تعذّرت قراءة سجلاتك. يُرجى المحاولة مرة أخرى بعد قليل."
           }
         },
         "de" : {
@@ -61874,7 +61874,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível ler seus registros. Tente de novo daqui a pouco."
+            "value" : "Não foi possível ler suas fichas. Tente de novo daqui a pouco."
           }
         },
         "pt-PT" : {
@@ -61898,7 +61898,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أعد المحاولة"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -63704,7 +63704,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مهم أن تعرف"
+            "value" : "مهم معرفته"
           }
         },
         "de" : {
@@ -63884,7 +63884,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد ملاحظات بعد. أضف ما تريد تذكّره."
+            "value" : "لا توجد ملاحظات بعد. يمكن إضافة ما يستحق التذكّر."
           }
         },
         "de" : {
@@ -66944,7 +66944,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ملأتِها أنتِ"
+            "value" : "مُلئت من جهتك"
           }
         },
         "de" : {
@@ -69554,7 +69554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "املئي"
+            "value" : "ملء"
           }
         },
         "de" : {
@@ -69824,7 +69824,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحفظ هنا الصور التي تلتقطينها أثناء الزيارة، مرتبة حسب الزيارة وخاصة."
+            "value" : "تُحفظ هنا الصور الملتقطة أثناء الزيارة، مرتبة حسب الزيارة وخاصة."
           }
         },
         "de" : {
@@ -70184,7 +70184,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري صورتين (%lld من 2)"
+            "value" : "اختيار صورتين (%lld من 2)"
           }
         },
         "de" : {
@@ -70994,7 +70994,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُفظت قبل تسجيل الزيارة. ضعي كل صورة في زيارتها؛ لا يُربط شيء حسب التاريخ."
+            "value" : "حُفظت قبل تسجيل الزيارة. يمكن وضع كل صورة في زيارتها؛ لا يُربط شيء حسب التاريخ."
           }
         },
         "de" : {
@@ -72722,7 +72722,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة سجلاتك. حاول مرة أخرى بعد قليل."
+            "value" : "تعذّرت قراءة سجلاتك. يُرجى المحاولة مرة أخرى بعد قليل."
           }
         },
         "de" : {
@@ -72788,7 +72788,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível ler seus registros. Tente de novo daqui a pouco."
+            "value" : "Não foi possível ler suas fichas. Tente de novo daqui a pouco."
           }
         },
         "pt-PT" : {
@@ -72902,7 +72902,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أعد المحاولة"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -74072,7 +74072,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابحث في %@"
+            "value" : "البحث في %@"
           }
         },
         "de" : {
@@ -74972,7 +74972,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تريدين حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
+            "value" : "حذف سجل الموافقة هذا؟ ستُحذف معه الصورة أو الملف المحفوظ أيضًا."
           }
         },
         "de" : {
@@ -75332,7 +75332,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر استخدام هذه الصورة أو هذا الملف. جرّبي غيره."
+            "value" : "تعذّر استخدام هذه الصورة أو هذا الملف. يمكن تجربة غيره."
           }
         },
         "de" : {
@@ -78482,7 +78482,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخل سنة من أربعة أرقام، مثل 2024."
+            "value" : "يلزم إدخال سنة من أربعة أرقام، مثل 2024."
           }
         },
         "de" : {
@@ -78662,7 +78662,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة شهاداتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة شهاداتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -78752,7 +78752,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -78842,7 +78842,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شاهد كيف تبدو للعملاء"
+            "value" : "كيف تبدو للعملاء"
           }
         },
         "de" : {
@@ -79022,7 +79022,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء لعرضه بعد. أضف شهادة أو رقم تسجيلك."
+            "value" : "لا شيء لعرضه بعد. يمكن إضافة شهادة أو رقم تسجيلك."
           }
         },
         "de" : {
@@ -79112,7 +79112,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شهاداتك مخفية عن صفحة الحجز. فعّل الخيار لإظهارها."
+            "value" : "شهاداتك مخفية عن صفحة الحجز. تفعيل الخيار يُظهرها."
           }
         },
         "de" : {
@@ -79382,7 +79382,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف رقمك"
+            "value" : "إضافة رقمك"
           }
         },
         "de" : {
@@ -79652,7 +79652,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -91262,7 +91262,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف خيارين مختلفين على الأقل."
+            "value" : "يلزم خياران مختلفان على الأقل."
           }
         },
         "de" : {
@@ -91622,7 +91622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتفظ الحقل بطريقة تعبئته. لتغييرها، أضف حقلًا جديدًا."
+            "value" : "يحتفظ الحقل بطريقة تعبئته. لتغييرها، يلزم إضافة حقل جديد."
           }
         },
         "de" : {
@@ -91982,7 +91982,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خيار واحد في كل سطر. أضف خيارين على الأقل."
+            "value" : "خيار واحد في كل سطر. يلزم خياران على الأقل."
           }
         },
         "de" : {
@@ -92072,7 +92072,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب خيارًا واحدًا في كل سطر"
+            "value" : "خيار واحد في كل سطر"
           }
         },
         "de" : {
@@ -92432,7 +92432,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجز"
+            "value" : "حجز"
           }
         },
         "de" : {
@@ -93782,7 +93782,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر الحفظ. تأكد من أن الـ iPhone غير مقفل ثم حاول مجددًا."
+            "value" : "تعذّر الحفظ. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
           }
         },
         "de" : {
@@ -96032,7 +96032,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل نماذج العملاء. حاول مرة أخرى."
+            "value" : "تعذّر تحميل نماذج العملاء. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -96098,7 +96098,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível carregar as fichas dos clientes. Tente de novo."
+            "value" : "Não foi possível carregar os formulários. Tente de novo."
           }
         },
         "pt-PT" : {
@@ -97184,7 +97184,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas dos clientes"
+            "value" : "Formulários"
           }
         },
         "pt-PT" : {
@@ -99464,7 +99464,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تحميل السجل الصحي. حاول مرة أخرى."
+            "value" : "تعذّر تحميل السجل الصحي. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -99530,7 +99530,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível carregar o registro de saúde. Tente de novo."
+            "value" : "Não foi possível carregar as informações de saúde. Tente de novo."
           }
         },
         "pt-PT" : {
@@ -99554,7 +99554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر الحفظ. لم يضع شيء، حاول مرة أخرى."
+            "value" : "تعذّر الحفظ. لم يضع شيء، يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -99734,7 +99734,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد استمارات صحية محفوظة بعد. استخدمي استمارتك الخاصة أثناء الموعد، ووقّعيها معها، واحفظي هنا صورة أو ملفًا منها."
+            "value" : "لا توجد استمارات صحية محفوظة بعد. يمكن استخدام استمارتك الخاصة أثناء الموعد وتوقيعها مع العميلة، ثم حفظ صورة أو ملف منها هنا."
           }
         },
         "de" : {
@@ -104426,85 +104426,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا إذا كانت سلسلة مفاتيح iCloud متوقفة أو تغيّر معرّف Apple. تجدها في الخصوصية والأمان."
+            "value" : "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit."
+            "value" : "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité."
+            "value" : "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह निजता और सुरक्षा में है।"
+            "value" : "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan."
+            "value" : "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan, bagian Lanjutan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza."
+            "value" : "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza, sotto Avanzate."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança, em Avançado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança, em Avançado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik bölümündedir."
+            "value" : "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir."
           }
         }
       }
@@ -104606,85 +104606,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "على هذا iPhone فقط، مختومة بحيث لا يقرؤها سواك؛ لا توجد نسخة من السجلات في iCloud بعد. المفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+            "value" : "على هذا iPhone، مختومة بحيث لا يقرؤها سواك. لا يحتفظ Bello Hub بأي نسخة في iCloud: تنتقل السجلات إلى iPhone جديد مع النسخة الاحتياطية لجهازك أو عند نقله، والمفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst; eine Kopie der Akten in iCloud gibt es noch nicht. Der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen."
+            "value" : "Auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst. Bello Hub legt keine Kopie in iCloud ab: Sie kommen mit dem Backup oder der Übertragung deines iPhone auf ein neues iPhone, und der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only on this iPhone, sealed so only you can read them; there is no iCloud copy of the records yet. The key that opens them is kept in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
+            "value" : "On this iPhone, sealed so only you can read them. Bello Hub keeps no copy in iCloud: they move to a new iPhone with your iPhone backup or transfer, and the key that opens them is in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only on this iPhone, sealed so only you can read them; there is no iCloud copy of the records yet. The key that opens them is kept in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
+            "value" : "On this iPhone, sealed so only you can read them. Bello Hub keeps no copy in iCloud: they move to a new iPhone with your iPhone backup or transfer, and the key that opens them is in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con la copia de seguridad o la transferencia de tu iPhone, y la clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone, y la llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone, y la llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uniquement sur cet iPhone, scellées pour n’être lisibles que par vous ; il n’y a pas encore de copie des fiches dans iCloud. La clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations."
+            "value" : "Sur cet iPhone, scellées pour n’être lisibles que par vous. Bello Hub n’en garde aucune copie dans iCloud : elles passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone, et la clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ इस iPhone पर, सील करके ताकि केवल आप पढ़ सकें; अभी रिकॉर्ड की कोई कॉपी iCloud में नहीं है। उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
+            "value" : "इसी iPhone पर, सील करके ताकि केवल आप पढ़ सकें। Bello Hub iCloud में कोई कॉपी नहीं रखता: रिकॉर्ड आपके iPhone के बैकअप या ट्रांसफ़र के साथ नए iPhone पर जाते हैं, और उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya di iPhone ini, disegel agar hanya kamu yang bisa membacanya; belum ada salinan catatan di iCloud. Kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan."
+            "value" : "Di iPhone ini, disegel agar hanya kamu yang bisa membacanya. Bello Hub tidak menyimpan salinan di iCloud: catatan pindah ke iPhone baru lewat cadangan atau transfer iPhone kamu, dan kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo su questo iPhone, sigillate perché solo tu possa leggerle; per ora non c’è una copia delle schede in iCloud. La chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni."
+            "value" : "Su questo iPhone, sigillate perché solo tu possa leggerle. Bello Hub non ne tiene copie in iCloud: passano a un nuovo iPhone con il backup o il trasferimento del tuo iPhone, e la chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só neste iPhone, seladas para que só você as leia; ainda não há cópia das fichas no iCloud. A chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos."
+            "value" : "Neste iPhone, seladas para que só você as leia. O Bello Hub não guarda cópia no iCloud: elas passam para um iPhone novo com o backup ou a transferência do seu iPhone, e a chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só neste iPhone, seladas para que só possam ser lidas por si; ainda não há cópia das fichas no iCloud. A chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações."
+            "value" : "Neste iPhone, seladas para que só possam ser lidas por si. O Bello Hub não guarda cópia em iCloud: passam para um iPhone novo com a cópia de segurança ou a transferência do seu iPhone, e a chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü; kayıtların henüz iCloud kopyası yok. Onları açan anahtar iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar."
+            "value" : "Bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Bello Hub iCloud’da kopya tutmaz: kayıtlar iPhone yedeğiniz veya aktarımınızla yeni iPhone’a geçer, onları açan anahtar da iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar."
           }
         }
       }
@@ -107762,7 +107762,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر شخصًا واحدًا على الأقل"
+            "value" : "اختيار شخص واحد على الأقل"
           }
         },
         "de" : {
@@ -108032,7 +108032,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ارجع واختر ملفًا آخر أو جهات اتصال أخرى."
+            "value" : "يمكن الرجوع واختيار ملف آخر أو جهات اتصال أخرى."
           }
         },
         "de" : {
@@ -108212,7 +108212,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر %@"
+            "value" : "اختيار %@"
           }
         },
         "de" : {
@@ -109562,7 +109562,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر العمود الذي يحتوي على الأسماء."
+            "value" : "يلزم اختيار العمود الذي يحتوي على الأسماء."
           }
         },
         "de" : {
@@ -110018,7 +110018,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من صحة كل عمود. تُتخطى الصفوف التي بها مشكلة."
+            "value" : "يُرجى التحقق من صحة كل عمود. تُتخطى الصفوف التي بها مشكلة."
           }
         },
         "de" : {
@@ -111458,7 +111458,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "جرّب بمجموعة صغيرة"
+            "value" : "تجربة مجموعة صغيرة"
           }
         },
         "de" : {
@@ -111728,7 +111728,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمنع قيد على هذا الـ iPhone جهات الاتصال عن كل التطبيقات. استورد جدول بيانات بدلًا من ذلك أو غيّر القيد من الإعدادات."
+            "value" : "يمنع قيد على هذا iPhone جهات الاتصال عن كل التطبيقات. يمكن استيراد جدول بيانات بدلًا من ذلك، أو تغيير القيد من الإعدادات."
           }
         },
         "de" : {
@@ -111908,7 +111908,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تأكد من أن البيانات تبدأ تحت الصف الأول ثم اخترْ الملف مجددًا."
+            "value" : "يُرجى التأكد من أن البيانات تبدأ تحت الصف الأول، ثم اختيار الملف مجددًا."
           }
         },
         "de" : {
@@ -112088,7 +112088,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تأكد من أنه ملف CSV أصغر من 20 ميغابايت ثم اخترْه مجددًا. في Excel أو Numbers استخدم التصدير بصيغة CSV."
+            "value" : "يُرجى التأكد من أنه ملف CSV أصغر من 20 ميغابايت، ثم اختياره مجددًا. في Excel أو Numbers يُستخدم التصدير بصيغة CSV."
           }
         },
         "de" : {
@@ -112268,7 +112268,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تأكد من وجود مساحة فارغة على الـ iPhone ثم حاول مجددًا. من حُفظ بالفعل يبقى في قائمتك."
+            "value" : "يُرجى التأكد من وجود مساحة فارغة على iPhone ثم المحاولة مجددًا. من حُفظ بالفعل يبقى في قائمتك."
           }
         },
         "de" : {
@@ -112448,7 +112448,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أغلق التطبيق وافتحه من جديد. إذا استمرت المشكلة فتواصل مع الدعم."
+            "value" : "يُرجى إغلاق التطبيق وفتحه من جديد. إذا استمرت المشكلة، يمكن التواصل مع الدعم."
           }
         },
         "de" : {
@@ -112718,7 +112718,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "انتهت تسجيلاتك المجانية. اختر خطة لإضافة الباقين."
+            "value" : "انتهت تسجيلاتك المجانية. لإضافة الباقين، يلزم اختيار خطة."
           }
         },
         "de" : {
@@ -113078,7 +113078,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استورد الباقين (%lld)"
+            "value" : "استيراد الباقين (%lld)"
           }
         },
         "de" : {
@@ -113624,7 +113624,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "قائمة %@ لديك محدّثة. أضف وسومًا وملاحظات متى شئت."
+            "value" : "قائمة %@ لديك محدّثة. يمكن إضافة وسوم وملاحظات في أي وقت."
           }
         },
         "de" : {
@@ -114350,7 +114350,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صحّحها في ملفك أو جهات اتصالك ثم أعد الاستيراد."
+            "value" : "يمكن تصحيحها في الملف أو جهات الاتصال ثم إعادة الاستيراد."
           }
         },
         "de" : {
@@ -114710,7 +114710,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر من تريد إحضارهم"
+            "value" : "اختيار الأشخاص المطلوب نقلهم"
           }
         },
         "de" : {
@@ -115340,7 +115340,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بياناتك في Excel أو Numbers؟ صدّر الملف بصيغة CSV أولًا ثم اخترْه هنا."
+            "value" : "بياناتك في Excel أو Numbers؟ يلزم تصدير الملف بصيغة CSV أولًا، ثم اختياره هنا."
           }
         },
         "de" : {
@@ -115430,7 +115430,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ بالأسماء وأرقام الهاتف. يبدأ سجلّ كل شخص بالنمو من الزيارة القادمة."
+            "value" : "البداية بالأسماء وأرقام الهاتف. يبدأ سجلّ كل شخص بالنمو من الزيارة القادمة."
           }
         },
         "de" : {
@@ -115880,7 +115880,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الخادم مشغول. حاول مرة أخرى بعد قليل."
+            "value" : "الخادم مشغول. يُرجى المحاولة مرة أخرى بعد قليل."
           }
         },
         "de" : {
@@ -115970,7 +115970,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة حجوزاتك. حاول مرة أخرى."
+            "value" : "تعذّرت قراءة حجوزاتك. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -116150,7 +116150,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل الدخول مرة أخرى لترى حجوزاتك."
+            "value" : "لعرض حجوزاتك، يلزم تسجيل الدخول مرة أخرى."
           }
         },
         "de" : {
@@ -116240,7 +116240,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت الإجابة عنه أو سُحب. اسحب للأسفل للتحديث."
+            "value" : "تمت الإجابة عنه أو سُحب. السحب للأسفل يحدّث القائمة."
           }
         },
         "de" : {
@@ -125540,13 +125540,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene la llave de tus registros."
+            "value" : "Este iPhone todavía no tiene la llave de tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene la llave de tus registros."
+            "value" : "Este iPhone todavía no tiene la llave de tus fichas."
           }
         },
         "fr" : {
@@ -125576,13 +125576,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem a chave dos seus registros."
+            "value" : "Este iPhone ainda não tem a chave das suas fichas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem a chave dos seus registos."
+            "value" : "Este iPhone ainda não tem a chave das suas fichas."
           }
         },
         "tr" : {
@@ -125690,7 +125690,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى أو استخدم رمز المرور."
+            "value" : "يمكن المحاولة مرة أخرى أو استخدام رمز المرور."
           }
         },
         "de" : {
@@ -126026,7 +126026,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sair mantém seus registros neste iPhone, ainda protegidos. O suporte pode ajudar em %@."
+            "value" : "Sair mantém suas fichas neste iPhone, ainda protegidas. O suporte pode ajudar em %@."
           }
         },
         "pt-PT" : {
@@ -126140,7 +126140,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. حاوِل مجددًا بعد بضع دقائق."
+            "value" : "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. يمكن المحاولة مجددًا بعد بضع دقائق."
           }
         },
         "de" : {
@@ -126296,7 +126296,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abrir seus clientes e registros."
+            "value" : "Abrir seus clientes e fichas."
           }
         },
         "pt-PT" : {
@@ -128480,7 +128480,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر رسالة وراجعها ثم افتح واتساب."
+            "value" : "اختيار رسالة ومراجعتها، ثم فتح واتساب."
           }
         },
         "de" : {
@@ -128570,7 +128570,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد رقم محفوظ لهذا العميل. اختر رسالة وراجعها ثم شاركها بطريقة أخرى."
+            "value" : "لا يوجد رقم محفوظ لهذا العميل. يمكن اختيار رسالة ومراجعتها، ثم مشاركتها بطريقة أخرى."
           }
         },
         "de" : {
@@ -131156,7 +131156,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos da ficha"
+            "value" : "Campos do registro"
           }
         },
         "pt-PT" : {
@@ -132542,7 +132542,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى سجلاتك مختومة على هذا iPhone. سجّلي الدخول مجددًا بمعرّف Apple نفسه لفتحها."
+            "value" : "تبقى سجلاتك مختومة على هذا iPhone. لفتحها، يلزم تسجيل الدخول مجددًا بمعرّف Apple نفسه."
           }
         },
         "de" : {
@@ -132608,7 +132608,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus registros continuam selados neste iPhone. Entre de novo com o mesmo ID Apple para abri-los."
+            "value" : "Suas fichas continuam seladas neste iPhone. Entre de novo com o mesmo ID Apple para abri-las."
           }
         },
         "pt-PT" : {
@@ -133352,7 +133352,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد عملاء بعد. أضف الأول."
+            "value" : "لا يوجد عملاء بعد. يمكن إضافة أول عميل."
           }
         },
         "de" : {
@@ -133442,7 +133442,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابحث عن العملاء"
+            "value" : "البحث عن العملاء"
           }
         },
         "de" : {
@@ -133802,7 +133802,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة عملائك وخدماتك. تأكد من أن الـ iPhone غير مقفل."
+            "value" : "تعذّرت قراءة عملائك وخدماتك. يُرجى التأكد من أن iPhone غير مقفل."
           }
         },
         "de" : {
@@ -133892,7 +133892,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا الموعد. لم يتغيّر شيء. حاول مجددًا."
+            "value" : "تعذّر حفظ هذا الموعد. لم يتغيّر شيء. يُرجى المحاولة مجددًا."
           }
         },
         "de" : {
@@ -135062,7 +135062,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد خدمات مفعّلة. فعّل واحدة من الخدمات."
+            "value" : "لا توجد خدمات مفعّلة. يمكن تفعيل واحدة من «الخدمات»."
           }
         },
         "de" : {
@@ -136778,7 +136778,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ التغيير. حاول مرة أخرى."
+            "value" : "لم يُحفظ التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -137408,7 +137408,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ من الصفر"
+            "value" : "البدء من الصفر"
           }
         },
         "de" : {
@@ -138758,7 +138758,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ. حاول مرة أخرى."
+            "value" : "لم يُحفظ عدم الحضور. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -141638,7 +141638,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عدّل الرسائل التي ترسلها"
+            "value" : "تعديل الرسائل المرسلة"
           }
         },
         "de" : {
@@ -142724,7 +142724,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "افتح Bello Hub لترى من هو وترسل تهانيك."
+            "value" : "التفاصيل وإرسال التهاني في Bello Hub."
           }
         },
         "de" : {
@@ -143270,7 +143270,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "افتح Bello Hub لترى ما يجب تحضيره."
+            "value" : "في Bello Hub ما يلزم تحضيره."
           }
         },
         "de" : {
@@ -147692,7 +147692,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخل حرفين على الأقل."
+            "value" : "يلزم إدخال حرفين على الأقل."
           }
         },
         "de" : {
@@ -148232,7 +148232,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تسجيل الدخول باستخدام Apple. حاول مرة أخرى أو استخدم رقم هاتفك."
+            "value" : "تعذّر تسجيل الدخول باستخدام Apple. يمكن المحاولة مرة أخرى أو استخدام رقم الهاتف."
           }
         },
         "de" : {
@@ -149312,7 +149312,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر كل ما ينطبق. يتكيّف Bello Hub مع طريقة عملك."
+            "value" : "يمكن اختيار كل ما ينطبق. يتكيّف Bello Hub مع طريقة عملك."
           }
         },
         "de" : {
@@ -149828,7 +149828,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Etiquetas, campos da ficha e como você chama quem atende começam pela sua profissão. Mude quando quiser em Mais."
+            "value" : "Etiquetas, campos do registro e como você chama quem atende começam pela sua profissão. Mude quando quiser em Mais."
           }
         },
         "pt-PT" : {
@@ -150032,7 +150032,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ مساحة عملك. تأكد من وجود مساحة على iPhone وحاول مرة أخرى."
+            "value" : "تعذّر حفظ مساحة عملك. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -150482,7 +150482,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا ترين هذه الحقول إلا عند تسجيل زيارة. كلها اختيارية ما لم تحدّديها ضرورية لإنهاء السجل."
+            "value" : "لا تظهر هذه الحقول إلا عند تسجيل زيارة. كلها اختيارية ما لم تُحدَّد ضرورية لإنهاء السجل."
           }
         },
         "de" : {
@@ -151112,7 +151112,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل التاريخ والمنتج والنتيجة"
+            "value" : "التاريخ والمنتج والنتيجة"
           }
         },
         "de" : {
@@ -152462,7 +152462,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اضغط لإزالة هذه الخدمة."
+            "value" : "يزيل هذه الخدمة."
           }
         },
         "de" : {
@@ -152822,7 +152822,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخل الرمز للمتابعة."
+            "value" : "إدخال الرمز للمتابعة."
           }
         },
         "de" : {
@@ -152912,7 +152912,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من هاتفك."
+            "value" : "الرمز في طريقه إليك."
           }
         },
         "de" : {
@@ -153092,7 +153092,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنشئ مساحة عملك"
+            "value" : "إنشاء مساحة عملك"
           }
         },
         "de" : {
@@ -153272,7 +153272,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنشئ مساحة عملك."
+            "value" : "إنشاء مساحة عملك."
           }
         },
         "de" : {
@@ -153452,7 +153452,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يعمل هذا الرمز. تحقق منه وحاول مرة أخرى."
+            "value" : "لم يعمل هذا الرمز. يُرجى التحقق منه والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -153542,7 +153542,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد اتصال. تحقق من الإنترنت وحاول مرة أخرى."
+            "value" : "لا يوجد اتصال. يُرجى التحقق من الإنترنت والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -153632,7 +153632,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تحقق من رقم الهاتف وحاول مرة أخرى."
+            "value" : "يُرجى التحقق من رقم الهاتف والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -153812,7 +153812,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "محاولات كثيرة. انتظر بضع دقائق ثم حاول مرة أخرى."
+            "value" : "محاولات كثيرة. يُرجى الانتظار بضع دقائق ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -154532,7 +154532,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل الدخول لترى يومك وعملاءك."
+            "value" : "تسجيل الدخول يعرض يومك وعملاءك."
           }
         },
         "de" : {
@@ -155252,7 +155252,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ"
+            "value" : "البدء"
           }
         },
         "de" : {
@@ -156152,7 +156152,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجزي الزيارات، ودوّني ما قمتِ به، وشاهدي سجل كل عميلة وصورها وعنايتها في ملف خاص."
+            "value" : "حجز الزيارات وتدوين ما أُنجز، مع تاريخ كل عميل وصوره وعنايته في ملف خاص."
           }
         },
         "de" : {
@@ -156242,7 +156242,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نظّمي مواعيدك. تابعي كل عميلة."
+            "value" : "مواعيدك منظّمة. وعملاؤك في متابعة دائمة."
           }
         },
         "de" : {
@@ -156422,7 +156422,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تستقبل صفحة الحجز هذا التغيير. حاول مرة أخرى."
+            "value" : "لم تستقبل صفحة الحجز هذا التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -156962,7 +156962,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتبي للبحث أو الإنشاء"
+            "value" : "الكتابة هنا للبحث أو الإنشاء"
           }
         },
         "de" : {
@@ -158222,7 +158222,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة الصور. حاولي مرة أخرى."
+            "value" : "تعذّرت قراءة الصور. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -158312,7 +158312,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر وضع الصورة. حاولي مرة أخرى."
+            "value" : "تعذّر وضع الصورة. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -158402,7 +158402,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ضعي كل صورة في الزيارة التي جاءت منها. تبقى الصورة التي تتركينها هنا محفوظة وخاصة."
+            "value" : "يمكن وضع كل صورة في الزيارة التي جاءت منها. أي صورة تبقى هنا تظل محفوظة وخاصة."
           }
         },
         "de" : {
@@ -158672,7 +158672,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "امسحها وابدأ من جديد"
+            "value" : "مسحها والبدء من جديد"
           }
         },
         "de" : {
@@ -158918,7 +158918,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes, registros e fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los."
+            "value" : "Os clientes, as fichas e as fotos desse espaço são apagados deste iPhone para sempre. Com este ID Apple, não é possível exportá-los."
           }
         },
         "pt-PT" : {
@@ -158942,7 +158942,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تريد مسح مساحة العمل الأخرى؟"
+            "value" : "مسح مساحة العمل الأخرى؟"
           }
         },
         "de" : {
@@ -159122,7 +159122,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل الدخول بمعرّف Apple الذي أنشأها وصدّر كل شيء من الخصوصية والأمان قبل مسحها."
+            "value" : "يلزم تسجيل الدخول بمعرّف Apple الذي أنشأها وتصدير كل شيء من «الخصوصية والأمان» قبل مسحها."
           }
         },
         "de" : {
@@ -159212,7 +159212,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تريد الاحتفاظ بنسخة؟"
+            "value" : "الاحتفاظ بنسخة؟"
           }
         },
         "de" : {
@@ -159368,7 +159368,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este."
+            "value" : "Os clientes e as fichas deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você usar este."
           }
         },
         "pt-PT" : {
@@ -160382,7 +160382,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر خطة لمتابعة إضافة عملاء جدد."
+            "value" : "لمتابعة إضافة عملاء جدد، يلزم اختيار خطة."
           }
         },
         "de" : {
@@ -160538,7 +160538,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus clientes, agendamentos e registros atuais continuam disponíveis e editáveis."
+            "value" : "Seus clientes, agendamentos e fichas atuais continuam disponíveis e editáveis."
           }
         },
         "pt-PT" : {
@@ -161012,7 +161012,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا شيء محفوظ بعد. استخدمي «إضافة» هنا أو في الزيارة."
+            "value" : "لا شيء محفوظ بعد. يمكن استخدام «إضافة» هنا أو في الزيارة."
           }
         },
         "de" : {
@@ -161192,7 +161192,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ التغيير. حاولي مرة أخرى."
+            "value" : "تعذّر حفظ التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -161462,7 +161462,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أعيدي التسمية أو الترتيب أو الأرشفة. لا يتغير ما كُتب في السجلات ولدى العميلات."
+            "value" : "يمكنك إعادة التسمية أو الترتيب أو الأرشفة. لا يتغير ما كُتب في السجلات ولدى العميلات."
           }
         },
         "de" : {
@@ -163262,7 +163262,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتجدد Bello Hub Pro تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى تلغي الاشتراك. ألغي الاشتراك قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
+            "value" : "يتجدد Bello Hub Pro تلقائيًا بالسعر المعروض، كل شهر أو كل سنة، حتى إلغاء الاشتراك. يجب الإلغاء قبل انتهاء الفترة بـ24 ساعة على الأقل من اشتراكات App Store."
           }
         },
         "de" : {
@@ -167516,7 +167516,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "العودة في {date}. أرسل رسالة وستتلقى ردًا."
+            "value" : "العودة في {date}. يمكن إرسال رسالة وسيصل الرد."
           }
         },
         "de" : {
@@ -167606,7 +167606,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسل رسالة وستتلقى ردًا في أقرب وقت ممكن."
+            "value" : "يمكن إرسال رسالة وسيصل الرد في أقرب وقت ممكن."
           }
         },
         "de" : {
@@ -168146,7 +168146,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لإعادة الجدولة بعد ذلك، أرسل طلبًا إلى {professional}."
+            "value" : "لإعادة الجدولة بعد ذلك، يمكن إرسال طلب إلى {professional}."
           }
         },
         "de" : {
@@ -172202,7 +172202,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يلزم إلا إذا كانت سلسلة مفاتيح iCloud متوقفة أو تغيّر معرّف Apple"
+            "value" : "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple"
           }
         },
         "de" : {
@@ -173462,85 +173462,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى السجلات على هذا iPhone؛ ومفتاحها فقط محفوظ في سلسلة مفاتيح iCloud"
+            "value" : "لا يحتفظ Bello Hub بنسخة هناك؛ مفتاح سجلاتك فقط محفوظ في سلسلة مفاتيح iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akten bleiben auf diesem iPhone; nur ihr Schlüssel liegt in deinem iCloud-Schlüsselbund"
+            "value" : "Bello Hub legt dort keine Kopie ab; nur der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records stay on this iPhone; only their key is kept in your iCloud Keychain"
+            "value" : "Bello Hub keeps no copy there; only the key to your records is in your iCloud Keychain"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records stay on this iPhone; only their key is kept in your iCloud Keychain"
+            "value" : "Bello Hub keeps no copy there; only the key to your records is in your iCloud Keychain"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas se quedan en este iPhone; solo su clave se guarda en el Llavero de iCloud"
+            "value" : "Bello Hub no guarda copia ahí; solo la clave de tus fichas está en el Llavero de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas se quedan en este iPhone; solo su llave se guarda en el Llavero de iCloud"
+            "value" : "Bello Hub no guarda copia ahí; solo la llave de tus fichas está en el Llavero de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas se quedan en este iPhone; solo su llave se guarda en el Llavero de iCloud"
+            "value" : "Bello Hub no guarda copia ahí; solo la llave de tus fichas está en el Llavero de iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les fiches restent sur cet iPhone ; seule leur clé est gardée dans le trousseau iCloud"
+            "value" : "Bello Hub n’y garde aucune copie ; seule la clé de vos fiches est dans le trousseau iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड इसी iPhone पर रहते हैं; सिर्फ़ उनकी कुंजी आपके iCloud कीचेन में रहती है"
+            "value" : "Bello Hub वहाँ कोई कॉपी नहीं रखता; सिर्फ़ आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan tetap di iPhone ini; hanya kuncinya yang disimpan di Rantai Kunci iCloud"
+            "value" : "Bello Hub tidak menyimpan salinan di sana; hanya kunci catatanmu yang ada di Rantai Kunci iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le schede restano su questo iPhone; solo la loro chiave è nel Portachiavi iCloud"
+            "value" : "Bello Hub non ci tiene copie; solo la chiave delle tue schede è nel Portachiavi iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas ficam neste iPhone; só a chave delas fica nas Chaves do iCloud"
+            "value" : "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica nas Chaves do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas ficam neste iPhone; só a chave delas fica no Porta-chaves em iCloud"
+            "value" : "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica no Porta-chaves em iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlar bu iPhone’da kalır; yalnızca anahtarları iCloud Anahtar Zinciri’nde durur"
+            "value" : "Bello Hub orada kopya tutmaz; yalnızca kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur"
           }
         }
       }
@@ -174362,7 +174362,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنت وحدك ترى هذا المنتج. اضغط لمشاركته مع العملاء."
+            "value" : "لا يرى هذا المنتج سواك. يمكن الضغط لمشاركته مع العملاء."
           }
         },
         "de" : {
@@ -174452,7 +174452,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن للعملاء رؤية هذا المنتج. اضغط لجعله خاصًا."
+            "value" : "يمكن للعملاء رؤية هذا المنتج. يمكن الضغط لجعله خاصًا."
           }
         },
         "de" : {
@@ -176252,7 +176252,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف ما تستخدمه وتوصي به. يبقى كل منتج خاصًا حتى تشاركه."
+            "value" : "يمكن إضافة المنتجات المستخدمة والموصى بها. يبقى كل منتج خاصًا حتى مشاركته."
           }
         },
         "de" : {
@@ -176432,7 +176432,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة منتجاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة منتجاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -176612,7 +176612,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -176882,7 +176882,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -177062,7 +177062,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تستخدمه وتوصي به. اختر ما يمكن للعملاء رؤيته."
+            "value" : "المنتجات المستخدمة والموصى بها. يمكن اختيار ما يراه العملاء."
           }
         },
         "de" : {
@@ -177512,7 +177512,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا العنوان مستخدم. اختر عنوانًا آخر."
+            "value" : "هذا العنوان مستخدم. يمكن اختيار عنوان آخر."
           }
         },
         "de" : {
@@ -177692,7 +177692,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعرض صفحة الحجز مفتاح نموذج يختلف عن مفتاح هذا الـ iPhone، لذلك توقف النشر. حاول مرة أخرى؛ وإذا ظهرت هذه الرسالة مجددًا فتواصل مع الدعم."
+            "value" : "تعرض صفحة الحجز مفتاح نموذج يختلف عن مفتاح هذا iPhone، لذلك توقف النشر. يُرجى المحاولة مرة أخرى؛ وإذا ظهرت هذه الرسالة مجددًا، يمكن التواصل مع الدعم."
           }
         },
         "de" : {
@@ -177782,7 +177782,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "افتح قفل Bello Hub لنشر صفحتك."
+            "value" : "لنشر صفحتك، يلزم فتح قفل Bello Hub."
           }
         },
         "de" : {
@@ -177872,7 +177872,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر عنوانك أولًا."
+            "value" : "يلزم اختيار عنوانك أولًا."
           }
         },
         "de" : {
@@ -177962,7 +177962,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف خدمة نشطة واحدة على الأقل لتفعيل صفحتك."
+            "value" : "لتفعيل صفحتك، يلزم إضافة خدمة نشطة واحدة على الأقل."
           }
         },
         "de" : {
@@ -178052,7 +178052,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد اتصال. صفحتك ليست متصلة بعد. حاول مرة أخرى عند عودة الاتصال."
+            "value" : "لا يوجد اتصال. صفحتك ليست منشورة بعد. يُرجى المحاولة مرة أخرى عند عودة الاتصال."
           }
         },
         "de" : {
@@ -178232,7 +178232,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر نشر صفحتك. تحقق من بياناتك وحاول مرة أخرى."
+            "value" : "تعذّر نشر صفحتك. يُرجى التحقق من بياناتك والمحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -178322,7 +178322,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل الدخول مرة أخرى لنشر صفحتك."
+            "value" : "لنشر صفحتك، يلزم تسجيل الدخول مرة أخرى."
           }
         },
         "de" : {
@@ -182462,7 +182462,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب رسالة أولًا."
+            "value" : "يلزم كتابة رسالة أولًا."
           }
         },
         "de" : {
@@ -183722,7 +183722,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة ردودك السريعة. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة ردودك السريعة. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -191102,7 +191102,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف حقلك الخاص"
+            "value" : "إضافة حقل خاص بك"
           }
         },
         "de" : {
@@ -191348,7 +191348,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os campos da sua ficha aparecem aqui quando o seu espaço de trabalho estiver pronto."
+            "value" : "Os campos do seu registro aparecem aqui quando o seu espaço de trabalho estiver pronto."
           }
         },
         "pt-PT" : {
@@ -191462,7 +191462,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة حقول سجلّك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة حقول سجلّك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -191528,7 +191528,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não conseguimos ler os campos da sua ficha. Confira se o iPhone está desbloqueado e tente de novo."
+            "value" : "Não conseguimos ler os campos do seu registro. Confira se o iPhone está desbloqueado e tente de novo."
           }
         },
         "pt-PT" : {
@@ -191552,7 +191552,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -193262,7 +193262,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تريد تذكّره عن كل %@. ابدئي بهذه وعدّليها متى شئتِ."
+            "value" : "ما يستحق التذكّر عن كل %@. يمكن البدء بهذه وتعديلها في أي وقت."
           }
         },
         "de" : {
@@ -193418,7 +193418,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos da ficha"
+            "value" : "Campos do registro"
           }
         },
         "pt-PT" : {
@@ -193442,7 +193442,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استعيديه أولًا من كلماتك الـ 12 على شاشة القفل."
+            "value" : "تجب استعادته أولًا من الكلمات الـ 12 على شاشة القفل."
           }
         },
         "de" : {
@@ -193622,7 +193622,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاولي مرة أخرى أو استخدمي رمز الدخول."
+            "value" : "يمكن المحاولة مرة أخرى أو استخدام رمز الدخول."
           }
         },
         "de" : {
@@ -194792,85 +194792,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا حاجة إلى فعل أي شيء: مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
+            "value" : "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du musst nichts tun: Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sie sich von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst."
+            "value" : "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You don't need to do anything: the key to your records is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, they open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
+            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You don't need to do anything: the key to your records is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, they open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
+            "value" : "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada: la clave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple."
+            "value" : "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada: la llave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
+            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No necesitas hacer nada: la llave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
+            "value" : "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous n’avez rien à faire : la clé de vos fiches est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, elles s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple."
+            "value" : "Vous n’avez rien à faire. La clé de vos fiches est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपको कुछ करने की ज़रूरत नहीं: आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर वे अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।"
+            "value" : "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu tidak perlu melakukan apa pun: kunci catatanmu disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatan terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID."
+            "value" : "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non devi fare nulla: la chiave delle tue schede è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple."
+            "value" : "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você não precisa fazer nada: a chave das suas fichas fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple elas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple."
+            "value" : "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não precisa de fazer nada: a chave das suas fichas fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple."
+            "value" : "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir şey yapmanız gerekmez: kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kendiliğinden açılırlar. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar."
+            "value" : "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar."
           }
         }
       }
@@ -195242,7 +195242,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لحفظ نسخة، دوّني الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
+            "value" : "لحفظ نسخة، يُرجى تدوين الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
           }
         },
         "de" : {
@@ -196418,7 +196418,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة هذا الموعد. تأكد من أن الـ iPhone غير مقفل وحاول مجددًا."
+            "value" : "تعذّرت قراءة هذا الموعد. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
           }
         },
         "de" : {
@@ -196508,7 +196508,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت إعادة جدولة هذا الموعد. لم يتغيّر شيء. حاول مجددًا."
+            "value" : "تعذّرت إعادة جدولة هذا الموعد. لم يتغيّر شيء. يُرجى المحاولة مجددًا."
           }
         },
         "de" : {
@@ -197678,7 +197678,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُجز قبل ذلك. يبقى الموعد في وقته؛ ارفض الطلب."
+            "value" : "حُجز قبل ذلك. يبقى الموعد في وقته؛ يمكن رفض الطلب."
           }
         },
         "de" : {
@@ -198398,7 +198398,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تشكّل هذه الكلمات مفتاحًا صالحًا. تحققي من الترتيب."
+            "value" : "لا تشكّل هذه الكلمات مفتاحًا صالحًا. يُرجى التحقق من الترتيب."
           }
         },
         "de" : {
@@ -198488,7 +198488,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تخزين المفتاح على هذا iPhone. حاولي مرة أخرى."
+            "value" : "تعذّر تخزين المفتاح على هذا iPhone. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -198578,7 +198578,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الكلمة %lld ليست في القائمة. تحققي من تهجئتها."
+            "value" : "الكلمة %lld ليست في القائمة. يُرجى التحقق من تهجئتها."
           }
         },
         "de" : {
@@ -198668,7 +198668,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتكون المفتاح من 12 كلمة؛ كتبتِ %lld."
+            "value" : "يتكون المفتاح من 12 كلمة، وعدد الكلمات المكتوبة %lld."
           }
         },
         "de" : {
@@ -198938,7 +198938,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
+            "value" : "يُرجى كتابة كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
           }
         },
         "de" : {
@@ -199118,7 +199118,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري ما يُنسخ إلى الزيارة الجديدة. تراجعين كل شيء قبل إنهائها."
+            "value" : "يمكنك اختيار ما يُنسخ إلى الزيارة الجديدة، ومراجعة كل شيء قبل إنهائها."
           }
         },
         "de" : {
@@ -199838,7 +199838,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا انتظار طويل. اعرض إعادة الجدولة إن تعذّر على أحدهم البقاء."
+            "value" : "هذا انتظار طويل. يمكن عرض إعادة الجدولة إن تعذّر على أحدهم البقاء."
           }
         },
         "de" : {
@@ -200018,7 +200018,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أخبر العملاء التاليين قبل وصولهم. يبقى تقويمك كما هو."
+            "value" : "إبلاغ العملاء التاليين قبل وصولهم. يبقى تقويمك كما هو."
           }
         },
         "de" : {
@@ -200738,7 +200738,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد أوقات متاحة في هذا اليوم. اختر يومًا أو وقتًا آخر."
+            "value" : "لا توجد أوقات متاحة في هذا اليوم. يمكن اختيار يوم أو وقت آخر."
           }
         },
         "de" : {
@@ -201098,7 +201098,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مجددًا"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -203978,7 +203978,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتب ما تشاركه بعد الزيارة"
+            "value" : "ما يُشارك بعد الزيارة"
           }
         },
         "de" : {
@@ -205154,7 +205154,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختر ما يستحق التحذير"
+            "value" : "اختيار ما يستحق التحذير"
           }
         },
         "de" : {
@@ -205514,7 +205514,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حدّد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
+            "value" : "تحديد كل ما يجب أن ينبّهك عند حجز هذه الخدمة."
           }
         },
         "de" : {
@@ -206684,7 +206684,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخل السعر كرقم."
+            "value" : "يلزم إدخال السعر كرقم."
           }
         },
         "de" : {
@@ -206954,7 +206954,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف ما تقدّمه مع مدّته وسعره ومتابعته. يمكنك تغييره في أي وقت."
+            "value" : "إضافة الخدمات مع مدّتها وسعرها ومتابعتها. يمكن تغييرها في أي وقت."
           }
         },
         "de" : {
@@ -207134,7 +207134,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة خدماتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة خدماتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -207404,7 +207404,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -207854,7 +207854,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب من الأشخاص الجدد إجراء اختبار الحساسية قبل %@ على الأقل"
+            "value" : "طلب اختبار الحساسية من الأشخاص الجدد قبل %@ على الأقل"
           }
         },
         "de" : {
@@ -208754,7 +208754,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -209474,7 +209474,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مثال: صبغة مدتها 75 دقيقة مع 30 دقيقة معالجة تتيح لكِ قصّ غرّة في 20 دقيقة خلالها."
+            "value" : "مثال: صبغة مدتها 75 دقيقة مع 30 دقيقة معالجة تتيح لك قصّ غرّة في 20 دقيقة خلالها."
           }
         },
         "de" : {
@@ -209924,7 +209924,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تكونين متفرغة أثناء مفعوله، مثل تفاعل الصبغة. يمكن خدمة عميلة أخرى في هذا الوقت."
+            "value" : "وقت المفعول وقت فراغ لك، مثل تفاعل الصبغة. يمكن خدمة عميلة أخرى في هذا الوقت."
           }
         },
         "de" : {
@@ -210374,7 +210374,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. يكفي تسجيل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
           }
         },
         "de" : {
@@ -210440,7 +210440,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: seus registros continuam neste iPhone."
+            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: suas fichas continuam neste iPhone."
           }
         },
         "pt-PT" : {
@@ -210554,7 +210554,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّل الدخول مجددًا"
+            "value" : "تسجيل الدخول مجددًا"
           }
         },
         "de" : {
@@ -210734,7 +210734,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تُحفظ الخطة. حاول مرة أخرى."
+            "value" : "لم تُحفظ الخطة. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -212624,7 +212624,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدم الأحرف والأرقام والشرطات فقط."
+            "value" : "أحرف وأرقام وشرطات فقط."
           }
         },
         "de" : {
@@ -212714,7 +212714,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدم شرطة واحدة في كل مرة."
+            "value" : "شرطة واحدة في كل مرة."
           }
         },
         "de" : {
@@ -212804,7 +212804,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدأ وانتهِ بحرف أو رقم."
+            "value" : "البداية والنهاية بحرف أو رقم."
           }
         },
         "de" : {
@@ -212984,7 +212984,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدم 30 حرفًا على الأكثر."
+            "value" : "30 حرفًا على الأكثر."
           }
         },
         "de" : {
@@ -213074,7 +213074,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استخدم 3 أحرف على الأقل."
+            "value" : "3 أحرف على الأقل."
           }
         },
         "de" : {
@@ -214064,7 +214064,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجز لدى %@"
+            "value" : "الحجز لدى %@"
           }
         },
         "de" : {
@@ -214514,7 +214514,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجز معي: %@"
+            "value" : "للحجز معي: %@"
           }
         },
         "de" : {
@@ -214694,7 +214694,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجز لدى %@"
+            "value" : "الحجز لدى %@"
           }
         },
         "de" : {
@@ -214784,7 +214784,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُفتح صفحتك للعملاء عند اتصالك بالإنترنت. إلى ذلك الحين لا يعمل الرابط."
+            "value" : "تُفتح صفحتك للعملاء بعد نشرها. إلى ذلك الحين لا يعمل الرابط."
           }
         },
         "de" : {
@@ -215144,7 +215144,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "امسح الرمز للحجز لدى %@"
+            "value" : "مسح الرمز للحجز لدى %@"
           }
         },
         "de" : {
@@ -215594,7 +215594,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "شارك رابطك"
+            "value" : "مشاركة رابطك"
           }
         },
         "de" : {
@@ -215954,7 +215954,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحذف شيء. أغلق التطبيق وافتحه من جديد. إن تكرر ذلك فأعد تشغيل iPhone."
+            "value" : "لم يُحذف شيء. يُرجى إغلاق التطبيق وفتحه من جديد. إن تكرر ذلك، يُرجى إعادة تشغيل iPhone."
           }
         },
         "de" : {
@@ -216110,7 +216110,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não conseguimos abrir os seus registros"
+            "value" : "Não conseguimos abrir as suas fichas"
           }
         },
         "pt-PT" : {
@@ -216224,7 +216224,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "صفحة الحجز غير محدّثة. راجع صفحة الحجز في المزيد."
+            "value" : "صفحة الحجز غير محدّثة. التفاصيل في «صفحة الحجز» ضمن «المزيد»."
           }
         },
         "de" : {
@@ -218210,7 +218210,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنشئ بعض التصنيفات، مثل VIP أو بشرة حساسة، لتجد الأشخاص بسرعة أكبر."
+            "value" : "بعض التصنيفات، مثل VIP أو بشرة حساسة، تساعد في إيجاد الأشخاص بسرعة أكبر."
           }
         },
         "de" : {
@@ -218480,7 +218480,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة تصنيفاتك. تأكد من أن iPhone غير مقفل ثم حاول مرة أخرى."
+            "value" : "تعذّرت قراءة تصنيفاتك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -218570,7 +218570,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. تأكد من وجود مساحة على iPhone ثم حاول مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى التأكد من وجود مساحة على iPhone ثم المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -218840,7 +218840,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاول مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -219566,7 +219566,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أنت المالكة وترين كل شيء دائمًا. لكل متخصصة تقويمها وأوقات حجزها الخاصة."
+            "value" : "الحساب حسابك، ويظهر لك كل شيء دائمًا. لكل مختص تقويم وأوقات حجز خاصة."
           }
         },
         "de" : {
@@ -220556,7 +220556,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما ستتمكن من تحديده"
+            "value" : "ما يمكن تحديده لاحقًا"
           }
         },
         "de" : {
@@ -220646,7 +220646,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف متخصصين وقرّر ما يمكنهم رؤيته."
+            "value" : "إضافة مختصين وتحديد ما يمكنهم رؤيته."
           }
         },
         "de" : {
@@ -222830,7 +222830,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تغيير المنطقة الزمنية. حاول مرة أخرى."
+            "value" : "تعذّر تغيير المنطقة الزمنية. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -223886,7 +223886,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados na ficha"
+            "value" : "Cuidados no registro"
           }
         },
         "pt-PT" : {
@@ -223976,7 +223976,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica na ficha privada deste atendimento."
+            "value" : "Fica no registro privado deste atendimento."
           }
         },
         "pt-PT" : {
@@ -224066,7 +224066,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora, uma mudança é uma correção e fica no histórico da ficha."
+            "value" : "Agora, uma mudança é uma correção e fica no histórico do registro."
           }
         },
         "pt-PT" : {
@@ -224156,7 +224156,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha está bloqueada"
+            "value" : "Este registro está bloqueado"
           }
         },
         "pt-PT" : {
@@ -224336,7 +224336,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem é o seu texto geral de cuidados das Respostas rápidas, nunca o que está na ficha."
+            "value" : "A mensagem é o seu texto geral de cuidados das Respostas rápidas, nunca o que está no registro."
           }
         },
         "pt-PT" : {
@@ -226250,7 +226250,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يحتوي هذا الجهاز على كاميرا يستطيع Bello استخدامها. أضيفي صورة من مكتبتك بدلًا من ذلك."
+            "value" : "لا يحتوي هذا الجهاز على كاميرا يستطيع Bello استخدامها. يمكن إضافة صورة من المكتبة بدلًا من ذلك."
           }
         },
         "de" : {
@@ -227330,7 +227330,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح هذا السجل. حاولي مرة أخرى."
+            "value" : "تعذّر فتح هذا السجل. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -227510,7 +227510,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر استخدام هذه الصورة. جرّبي صورة أخرى."
+            "value" : "تعذّر استخدام هذه الصورة. يمكن تجربة صورة أخرى."
           }
         },
         "de" : {
@@ -227600,7 +227600,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا السجل. لم يضِع شيء: حاولي مرة أخرى."
+            "value" : "تعذّر حفظ هذا السجل. لم يضِع شيء: يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -227870,7 +227870,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتبي أو اختاري شيئًا قبل الحفظ."
+            "value" : "يلزم كتابة شيء أو اختياره قبل الحفظ."
           }
         },
         "de" : {
@@ -227960,7 +227960,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أدخلي رقمًا، مثل 2.5."
+            "value" : "يلزم إدخال رقم، مثل 2.5."
           }
         },
         "de" : {
@@ -228140,7 +228140,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تتركينه فارغًا يبقى فارغًا. لا يُخمَّن أي شيء ولا يُملأ عنكِ."
+            "value" : "الحقل الفارغ يبقى فارغًا. لا يُخمَّن أي شيء ولا يُملأ نيابةً عنك."
           }
         },
         "de" : {
@@ -228410,7 +228410,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضيفي منتجًا"
+            "value" : "إضافة منتج"
           }
         },
         "de" : {
@@ -229130,7 +229130,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابدئي بالكلام. ستظهر كلماتك هنا."
+            "value" : "يمكن بدء الكلام. ستظهر الكلمات هنا."
           }
         },
         "de" : {
@@ -229220,7 +229220,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا قدر كبير من التفاصيل. اضغطي «انتهيت من الكلام» عندما تكونين مستعدة."
+            "value" : "هذا قدر كبير من التفاصيل. عند الانتهاء، يكفي الضغط على «انتهيت من الكلام»."
           }
         },
         "de" : {
@@ -229940,7 +229940,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احجزي الآن"
+            "value" : "الحجز الآن"
           }
         },
         "de" : {
@@ -230276,7 +230276,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ficha está bloqueada, então a sugestão não entra nela. Você ainda pode agendar."
+            "value" : "O registro está bloqueado, então a sugestão não entra nele. Você ainda pode agendar."
           }
         },
         "pt-PT" : {
@@ -230840,7 +230840,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أقوم بتوزيع ما قلتِه على حقول سجلك. ستراجعين كل حقل قبل حفظ أي شيء."
+            "value" : "أقوم بتوزيع ما قيل على حقول سجلك. تتم مراجعة كل حقل قبل حفظ أي شيء."
           }
         },
         "de" : {
@@ -233720,7 +233720,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتبي سجل هذه الزيارة"
+            "value" : "كتابة سجل هذه الزيارة"
           }
         },
         "de" : {
@@ -234440,7 +234440,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اضغطي على الميكروفون وأخبريني عن الزيارة. ستراجعين كل شيء قبل الحفظ."
+            "value" : "بالضغط على الميكروفون يمكن الحديث عن الزيارة. تتم مراجعة كل شيء قبل الحفظ."
           }
         },
         "de" : {
@@ -234980,7 +234980,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاولي مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -235430,7 +235430,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احتفظي بكل حقل أو عدّليه أو استبعديه. لا يُحفظ شيء حتى تقرري بشأنها جميعًا."
+            "value" : "لكل حقل: إبقاء أو تعديل أو استبعاد. لا يُحفظ شيء قبل البت في الحقول كلها."
           }
         },
         "de" : {
@@ -235790,7 +235790,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استبعدتِ كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
+            "value" : "استُبعد كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
           }
         },
         "de" : {
@@ -236510,7 +236510,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجعي ما فهمته"
+            "value" : "مراجعة ما فهمته"
           }
         },
         "de" : {
@@ -239570,7 +239570,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة السجل على هذا iPhone. حاولي مرة أخرى."
+            "value" : "تعذّرت قراءة السجل على هذا iPhone. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -240830,7 +240830,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ربما حُذفت مع بيانات العميلة. ارجعي إلى السجل."
+            "value" : "ربما حُذفت مع بيانات العميلة. يمكن الرجوع إلى السجل."
           }
         },
         "de" : {
@@ -243170,7 +243170,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هل تحتفظين بهذه المسودة؟"
+            "value" : "الاحتفاظ بهذه المسودة؟"
           }
         },
         "de" : {
@@ -243260,7 +243260,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يزال بإمكانك إضافة صور. لتغيير المكتوب، أضيفي تصحيحًا من تفاصيل الزيارة."
+            "value" : "لا يزال بإمكانك إضافة صور. لتغيير المكتوب، يمكن إضافة تصحيح من تفاصيل الزيارة."
           }
         },
         "de" : {
@@ -243530,7 +243530,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة: لا يراها غيرك. التقطي أو استوردي في أي وقت."
+            "value" : "خاصة: لا يراها غيرك. يمكن التقاطها أو استيرادها في أي وقت."
           }
         },
         "de" : {
@@ -243890,7 +243890,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "املئي هذا لإنهاء السجل. المسودة محفوظة."
+            "value" : "يلزم ملء هذا لإنهاء السجل. المسودة محفوظة."
           }
         },
         "de" : {
@@ -247040,7 +247040,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة أسبوعك. تأكد من أن الـ iPhone غير مقفل وحاول مجددًا."
+            "value" : "تعذّرت قراءة أسبوعك. يُرجى التأكد من أن iPhone غير مقفل ثم المحاولة مجددًا."
           }
         },
         "de" : {
