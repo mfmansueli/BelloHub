@@ -39,8 +39,11 @@ struct NotificationRouteTests {
         #expect(route(.remindersReady) == .followUps(.reminders))
         #expect(route(.recordsToWrite) == .recordsOwed)
         #expect(route(.followUpsDue) == .followUps(.returns))
-        let checkIn = NotificationRoute.userInfo(local: NotificationRoute.checkInKind)
-        #expect(NotificationRoute(userInfo: checkIn) == .alerts)
+        let reminded = UUID()
+        let reminder = NotificationRoute.userInfo(
+            local: LocalNotificationKind.checkInReminder.rawValue, id: reminded.uuidString
+        )
+        #expect(NotificationRoute(userInfo: reminder) == .client(id: reminded))
         let client = UUID()
         let form = NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: client.uuidString)
         #expect(NotificationRoute(userInfo: form) == .client(id: client))
