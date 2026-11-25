@@ -114,6 +114,19 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25 (later): wave 1 merged on `flow-completeness` (not on main, nothing pushed).** Branches flow/session,
+flow/visit and flow/booking merged (`ffce8a7`, `943f595`, `5286c32`); notes in `docs/agent-notes/flow-{session,visit,booking}.md`.
+Approved decisions D-A..D-E applied (D-A: the server no longer holds online approvals for the free registrations).
+Test scripts now follow CueStudio (`427b5a7`: Mac-wide xcodebuild lock, shared packages, modes ui/only, --parallel,
+xcresult summary). Debug app installed on the owner's iPhone. **Deployed to dev (bello-hub):** all functions and
+Hosting, smoke OK (page 200, unknown slug NOT_FOUND). Full + check-warnings on the merged head were paused for the
+install and still have to run. Three UI tests already failed before the merge (paywall after the 11th client, "8 fields
+on", Register visit client picker). Owner rules added today (memory + CLAUDE.md section 5): every text by the
+`bellohub-copywriter` agent; organizer, not clinical; lighter security (no double entry, lock after 5 min, the 12
+words leave the everyday path and rely on iCloud Keychain). In progress: worktrees flow-copy (copywriter: health
+texts without verdicts, review of wave-1 texts) and flow-lighter (lighter security, the three failing tests, dialog
+inventory). Next: merge both, Full + check-warnings, deploy, reinstall, then the deep flow map in `docs/flows/`.
+
 **2026-11-25: flow-completeness audit on `main` at `fc50aa8`** (owner: "no dead ends until each function reaches its
 purpose"). Consolidated themes T1-T20 and phases in `docs/review/flow-audit-2026-11-25.md`; area reports with file:line
 evidence in `docs/review/flow-audit-2026-11-25/`. Same day: `check-warnings.sh` zero warnings on all four builds (the
