@@ -98,3 +98,13 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
   3.2 Appointment (`appointment.sheConfirmedButton`) → `AppointmentViewModel.markClientConfirmed` →
   `AppointmentService.markClientConfirmed` (a link visit reports `LinkVisitChange.clientConfirmed`).
 - Tests: AppointmentViewModelTests.sheConfirmed, AppointmentUITests.testSheConfirmedEndsNoAnswerYet.
+
+## Final state (2026-11-25)
+- flow-completeness merged in (abb6f2c, one conflict in docs/flows/daily-work.md resolved: ours for WORK-05/06/07,
+  theirs for WORK-08). scripts/check-strings.sh --final: no errors (strings rewritten: neutral client, siz in Turkish,
+  kamu in Indonesian; nothing added to COPY_PENDING).
+- test.sh fast: 2721 passed, 0 failed. UI (only): AppointmentUITests (all), ClientsUITests merge + no-email,
+  HealthUITests, RecordUITests incident, TreatmentFlowUITests, CalendarUITests no-active-services: passed.
+- Not run, per the owner's cadence: full, ui, check-warnings.sh (after the last wave).
+- Left: CLI-05 second half (open/edit saved patch-test rows); WORK-03 follow-up and opening incident rows
+  (flow-mailbox); server asks in sections 3 and 7.
