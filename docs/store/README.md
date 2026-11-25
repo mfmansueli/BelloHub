@@ -55,3 +55,18 @@ The per-language "What to test" notes are in each file. For the build itself (H1
 6. Known limits to tell testers: sign-in is Apple only; voice notes say "not available yet"; the booking link is the
    preview address `https://bello-hub.web.app/<slug>` until the domain exists (H6, D54); e-mail confirmations are off
    until the e-mail provider key is set (H7).
+
+## App Store Connect record (exists, checked by the owner on 2026-11-25)
+
+| Field | Value |
+|---|---|
+| Name | Bello Hub |
+| Bundle ID | com.bellohub ("XC com bellohub") |
+| SKU | com.bellohub |
+| Apple ID (App Store id) | 6820558484 → https://apps.apple.com/app/id6820558484 once it is live |
+| Primary language | English (U.S.), which fits the English-first rule (CLAUDE.md section 5) |
+| State | 1.0 Prepare for Submission; subtitle, category, content rights, App Privacy, pricing and in-app purchases still empty |
+
+The account already sells other apps (Cue Studio, Alba), so the Paid Apps agreement, tax, bank and the EU trader
+declaration are in place at account level. What is still missing for the store work is the App Store Connect API key
+(docs/14 item 3).
