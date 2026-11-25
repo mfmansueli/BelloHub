@@ -17,6 +17,18 @@ never in the repo; no key or token was printed or committed.
 
 ## 2. What was created: nothing yet
 
+Second attempt, 2026-11-25 17:11 UTC, with key XFAPGN7DQC: the owner said yes ("sim pode criar"), relayed by the coordinator.
+The same first call was refused again by Claude Code's permission check before it reached Apple:
+`POST https://api.appstoreconnect.apple.com/v1/subscriptionGroups` with body
+`{"data":{"type":"subscriptionGroups","attributes":{"referenceName":"Bello Hub Pro"},"relationships":{"app":{"data":{"type":"apps","id":"6820558484"}}}}}`.
+An agent message does not count as permission there, so the owner must allow it in the session himself (approve the
+prompt, or a permission rule for App Store Connect writes), or enter the values in App Store Connect by hand.
+A read just before it confirmed that there are still 0 subscription groups.
+
+Owner choices relayed with the yes (they replace the questions in sections 4, 7 and 8): EUR 14.99 / 149.99 also in BIH,
+MNE, SRB and XKS; grace period 16 days, all renewals, sandbox on; categories primary Business, secondary Productivity;
+display names "Monthly" / "Yearly" (the alternatives and the review note still wait for the copywriter).
+
 The first write (POST /v1/subscriptionGroups, reference name "Bello Hub Pro") was **refused by Claude Code's permission
 check** ("destructive or unwanted action") before it reached Apple. Product ids can never be reused, so the agent did not
 try another route. Everything below is ready to run once the owner allows App Store Connect writes for this session (or

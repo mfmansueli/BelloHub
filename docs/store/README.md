@@ -77,3 +77,12 @@ Key ID `63C526Z998` (named "AppLocalizer" in App Store Connect, Team key, Admin)
 The private key is `~/.appstoreconnect/private_keys/AuthKey_63C526Z998.p8` on the owner's Mac (mode 600), never in the
 repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200 with this app. The owner may later
 replace it with a key of its own for Bello Hub; then update this section.
+
+**Since 2026-11-25 the store agent uses its own key** `XFAPGN7DQC` ("Claude code", App Manager, same issuer,
+`~/.appstoreconnect/private_keys/AuthKey_XFAPGN7DQC.p8`); `63C526Z998` belongs to another tool.
+
+## Subscriptions, prices, App Information (status 2026-11-25)
+
+Nothing is created yet: Claude Code's permission check refused the first App Store Connect write (the subscription group)
+twice, even after the owner's yes. The ready plan, the price points per storefront, the localizations and the age-rating
+answers are in `docs/agent-notes/flow-store.md`.
