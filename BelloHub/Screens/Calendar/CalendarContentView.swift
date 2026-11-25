@@ -149,6 +149,7 @@ struct CalendarContentView: View {
                     .padding(.horizontal, Spacing.gutter)
                     .accessibilityIdentifier("calendar.day.empty")
             }
+            if visits.isEmpty || layout.isClosed { addOnThisDay(day) }
             if typeSize.isAccessibilitySize {
                 DayAgendaList(
                     layout: layout, appointments: visits, blocks: viewModel.blocks,
@@ -170,6 +171,17 @@ struct CalendarContentView: View {
                 .padding(.top, Spacing.sm)
             }
         }
+    }
+
+    /// An empty or closed day says what she can do and gives the button for it, not only the hint to tap an hour
+    /// (WORK-25): a closed day has no free hour to tap at all.
+    private func addOnThisDay(_ day: Date) -> some View {
+        Button { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) } label: {
+            Label { Text("calendar.day.add") } icon: { Image(icon: .plus) }
+        }
+        .buttonStyle(.belloChip(selected: false))
+        .padding(.horizontal, Spacing.gutter)
+        .accessibilityIdentifier("calendar.day.addButton")
     }
 
     private func closedNotice(_ layout: CalendarDayLayout) -> some View {
@@ -197,6 +209,13 @@ struct CalendarContentView: View {
                 )
             }
             VStack(alignment: .leading, spacing: Spacing.sm) {
+                if viewModel.selectedWeekIsEmpty {
+                    Text("calendar.week.empty")
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .padding(.horizontal, Spacing.gutter)
+                        .accessibilityIdentifier("calendar.week.empty")
+                    addOnThisDay(viewModel.selectedDay)
+                }
                 WeekGridView(
                     layouts: layouts, appointments: viewModel.appointments, clientName: viewModel.clientName(of:),
                     now: now, formatters: formatters, hourHeight: weekHourHeight, onSelectDay: openDay,
