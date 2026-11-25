@@ -81,7 +81,7 @@ describe('slugs', () => {
 
     await moveTo('maria');
 
-    expect((await refs(env.deps.db).slug('maria').get()).data()?.['movedTo']).toBeUndefined();
+    expect((await refs(env.deps.db).slug('maria').get()).data()?.movedTo).toBeUndefined();
     expect((await refs(env.deps.db).slug('maria-new').get()).data()).toMatchObject({ movedTo: 'maria' });
     expect(await env.call(getPublicPage, { slug: 'maria-third' })).toMatchObject({ profile: { slug: 'maria' } });
   });
