@@ -77,3 +77,21 @@ Key ID `XFAPGN7DQC` ("Claude code", Team key, App Manager), issuer `abe9afd2-7f7
 owner for Bello Hub's store work. The private key is `~/.appstoreconnect/private_keys/AuthKey_XFAPGN7DQC.p8` on the owner's
 Mac (mode 600), never in the repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200.
 The other key on the account, `63C526Z998` ("AppLocalizer", Admin), belongs to another tool: do not use it.
+
+## Created in App Store Connect (2026-11-25, by the coordinator with the owner's yes, key XFAPGN7DQC)
+
+| Item | Value |
+|---|---|
+| Subscription group | "Bello Hub Pro", id 22620005; localized name "Bello Hub Pro" in 13 store locales |
+| Monthly | com.bellohub.pro.monthly, id 6839296900, ONE_MONTH, level 1, family sharing off, no offer or trial |
+| Yearly | com.bellohub.pro.yearly, id 6839296902, ONE_YEAR, level 1, family sharing off, no offer or trial |
+| Display names / description | Monthly / Yearly, "Unlimited client registrations", from the app's own strings, in 13 store locales |
+| Availability of the subscriptions | all 175 territories, available in new territories (the app's own availability is untouched: still the owner's, D43) |
+| Prices (350, every territory) | USD 14.99 / 149.99 (US); BRL 39.90 / 399.90; EUR 14.99 / 149.99 in the 21 euro-zone storefronts plus BIH, MNE, SRB, XKS (owner); the rest Apple's equalization of the USD price |
+| Billing Grace Period | on, 16 days, all renewals, sandbox on |
+| Content rights | does not use third-party content |
+| Categories | primary Business, secondary Productivity |
+| Age rating | every descriptor NONE / false (expected 4+) |
+
+Still to do before the first submission: each subscription's review screenshot and review note (needs a build; the
+review note waits for the copywriter), App Privacy (no API, docs/14 item 8), app availability (owner).
