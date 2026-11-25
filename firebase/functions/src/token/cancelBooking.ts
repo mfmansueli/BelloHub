@@ -8,6 +8,7 @@ import type { ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { lateCancelCounts } from '../lib/rules.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -41,6 +42,7 @@ export const cancelBooking = defineUseCase({
       }
       const isLate = actions.cancel === 'allowedWithWarning';
       const contact = dataOf<ContactDoc>(await reader.doc(r.contact(booking.data.ownerUid, booking.data.phoneHash)));
+      const openRequest = await readOpenRequest(reader, deps.db, booking.id);
 
       tx.update(booking.ref, {
         status: 'cancelledByClient',
@@ -51,6 +53,7 @@ export const cancelBooking = defineUseCase({
         lastClientAction: { kind: 'cancelled', at: ts(now) },
         updatedAt: ts(now)
       });
+      closeOpenRequest(tx, openRequest, now);
       if (isLate && lateCancelCounts(booking.data.noShowPolicy)) {
         const marks = withMark(contact?.marks, { id: `lc_${booking.id}`, at: now, kind: 'lateCancel' });
         writeContact(tx, r, booking.data.ownerUid, booking.data.phoneHash, contact, { marks }, now);

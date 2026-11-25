@@ -194,6 +194,18 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     expect(stored.clientConfirmedAt).toBeUndefined();
   });
 
+  it('closes a waiting reschedule request when she moves the visit herself, so an Accept cannot move it again (JOURNEY-16)', async () => {
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: LATER });
+
+    await env.call(moveBookingByOwner, { bookingId: booked.bookingId, startsAt: '2026-10-04T13:00:00.000Z' }, owner());
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    const page = (await env.call(getBooking, { token: booked.manageToken })) as { pendingReschedule?: unknown };
+    expect(page.pendingReschedule).toBeUndefined();
+  });
+
   it('cannot touch another professional\'s booking', async () => {
     const booked = asBooked(await book(env, pro, { startsAt: START }));
 

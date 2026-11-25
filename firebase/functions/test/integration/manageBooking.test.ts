@@ -384,6 +384,28 @@ describe('rescheduleBooking (direct) and requestReschedule', () => {
     expect((await view(booked.manageToken)).pendingReschedule?.status).toBe('pending');
   });
 
+  it('closes a waiting request when she cancels the visit, and her page stops showing it (JOURNEY-16)', async () => {
+    const booked = await bookFriday();
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+
+    await env.call(cancelBooking, { token: booked.manageToken, acceptLateWarning: true });
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    expect((await view(booked.manageToken)).pendingReschedule).toBeUndefined();
+  });
+
+  it('closes a waiting request when the professional cancels or moves the visit (JOURNEY-16)', async () => {
+    const booked = await bookFriday();
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, ownerContext(pro.uid));
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    expect((await view(booked.manageToken)).pendingReschedule).toBeUndefined();
+  });
+
   it('only accepts a request when the policy allows one, and a free time', async () => {
     const booked = await bookFriday();
     await expect(env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' })).rejects.toMatchObject({ code: 'NOT_ALLOWED' });

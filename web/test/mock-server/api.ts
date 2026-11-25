@@ -795,6 +795,8 @@ export class MockApi {
     if (verdict === 'askByMessage' || verdict === 'unavailable') throw new MockError('NOT_ALLOWED', { action: 'message' });
     if (verdict === 'allowedWithWarning' && input['acceptLateWarning'] !== true) throw new MockError('CONFIRMATION_REQUIRED');
     booking.status = 'cancelledByClient';
+    // JOURNEY-16: a waiting request ends with its visit.
+    if (booking.pendingReschedule?.status === 'pending') delete booking.pendingReschedule;
     return { status: 'cancelled', isLateCancellation: verdict === 'allowedWithWarning' };
   }
 

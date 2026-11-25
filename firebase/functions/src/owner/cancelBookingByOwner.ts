@@ -6,6 +6,7 @@ import type { PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
@@ -31,6 +32,7 @@ export const cancelBookingByOwner = defineUseCase({
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
       const profile = dataOf<PublicProfileDoc>(await reader.doc(refs(deps.db).profile(booking.data.slug)));
+      const openRequest = await readOpenRequest(reader, deps.db, booking.id);
       tx.update(booking.ref, {
         status: 'cancelledByPro',
         cancelledBy: 'professional',
@@ -39,6 +41,7 @@ export const cancelBookingByOwner = defineUseCase({
         ...(reason ? { cancelReason: reason } : {}),
         updatedAt: ts(now)
       });
+      closeOpenRequest(tx, openRequest, now);
       return { booking: booking.data, name: profile?.displayName ?? '' };
     });
 

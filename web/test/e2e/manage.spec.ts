@@ -167,6 +167,23 @@ test.describe('rescheduling (Cl-9)', () => {
     await expect(page.getByTestId('booking-card')).toContainText(new RegExp(String(new Date(target).getUTCDate())));
   });
 
+  test('a request sent and then the visit canceled: Bk-9 no longer says the move is waiting (JOURNEY-16)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR });
+    await open(page, `/m/${token}/reschedule`);
+    await page.locator('[data-testid^="slot-"]').first().click();
+    await page.getByTestId('confirm-reschedule').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('asked-move')).toBeVisible();
+    await open(page, `/m/${token}/cancel`);
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('asked-move')).toHaveCount(0);
+  });
+
   test('after the free window it sends a request the professional answers, and the current time stays held', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
     const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR });

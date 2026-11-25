@@ -268,7 +268,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
       ) : null}
 
       {((request) =>
-        request === undefined ? null : (
+        // JOURNEY-16: a request is about a visit still to come; over a canceled or past one it says nothing true.
+        request === undefined || !active ? null : (
           <Notice kind="warning" icon="clock" testId="asked-move">
             {t('bk9.askedMove', { when: `${format.weekdayDate(request.requestedStart)} · ${format.time(request.requestedStart)}`, name: pro.firstName })}
           </Notice>

@@ -11,6 +11,7 @@ import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { clientActions } from '../lib/clientActions.js';
 import { purgeAtFor } from '../lib/rules.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -44,6 +45,7 @@ export const rescheduleBooking = defineUseCase({
         excludeBookingId: booking.id
       });
       if (!check.free) return { status: 'slotTaken' as const, alternatives: check.alternatives.map(iso) };
+      const openRequest = await readOpenRequest(reader, deps.db, booking.id);
 
       const endsAt = startsAt + booking.data.durationMinutes * 60_000;
       tx.update(booking.ref, {
@@ -58,6 +60,7 @@ export const rescheduleBooking = defineUseCase({
         lastClientAction: { kind: 'rescheduled', at: ts(now) },
         updatedAt: ts(now)
       });
+      closeOpenRequest(tx, openRequest, now);
       bumpCalendarLock(tx, deps.db, booking.data.ownerUid);
       return {
         status: 'moved' as const,
