@@ -10,3 +10,5 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
   "reschedule.closed") on load and when a confirm is refused; CancelAppointmentViewModel and AppointmentActionRules
   call the same rule.
 - Tests: AppointmentTransitionsTests, AppointmentServiceTests, RescheduleViewModelTests.
+- Fast run: everything passed except timing-based suites (BookingSyncService, PublishingService, Policy ViewModels;
+  24 s Wait.until timeouts while other agents load the Mac); those three suites pass when run alone.

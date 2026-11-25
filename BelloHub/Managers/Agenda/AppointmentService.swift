@@ -95,7 +95,9 @@ final class AppointmentService {
     func cancel(
         id: UUID, by who: CancelledBy, policy: CancellationPolicy, now: Date = Date()
     ) async throws -> Appointment {
-        try await change(id, onlyWhileOpen: true) { AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now) }
+        try await change(id, onlyWhileOpen: true) {
+            AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now)
+        }
     }
 
     @discardableResult
