@@ -167,6 +167,11 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 [role='gridcell'][aria-selected='true'] > .cal-day { background: var(--selection-fill); color: var(--selection-ink); box-shadow: inset 0 0 0 1.5px var(--selection-ink); }
 .cal-day[aria-disabled='true'] { opacity: 0.5; font-weight: 400; cursor: default; }
 .cal-day.today { box-shadow: inset 0 0 0 1.5px var(--field-border); }
+/* While the free days load: regular weight at full strength, between a free day (bold) and a closed one (dim), and
+   never the dim "unavailable" look; not choosable yet. */
+.cal-day.pending { font-weight: 400; cursor: progress; }
+.cal-status { margin-block-start: var(--space-sm); text-align: center; }
+.cal-status:empty { margin-block-start: 0; }
 .slots-more { display: inline-flex; align-items: center; min-block-size: 44px; }
 .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
 .slot { display: flex; align-items: center; justify-content: center; min-block-size: 48px; border-radius: var(--radius-tile); background: var(--surface); border: 1.5px solid var(--field-border); font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -249,6 +254,9 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
   .list-row:active, .option:active { transform: scale(var(--press-scale-row)); }
   .btn, .chip, .slot, .day, .list-row, .option, .cal-day { transition: transform var(--dur-press) var(--ease), background-color var(--dur-press) ease, color var(--dur-press) ease, border-color var(--dur-press) ease; }
   .skeleton { animation: pulse 1.4s ease-in-out infinite alternate; }
+  /* The fill breathes behind the number; the number itself keeps its contrast (ink on sunken is a measured pair). */
+  [role='gridcell']:not([aria-selected='true']) > .cal-day.pending { animation: pending-fill 1.4s ease-in-out infinite alternate; }
+  @keyframes pending-fill { from { background-color: transparent; } to { background-color: var(--sunken); } }
   @keyframes pulse { from { opacity: 0.55; } to { opacity: 1; } }
 }
 

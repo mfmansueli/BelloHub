@@ -2,7 +2,7 @@
 // screen as in the prototype, because they add time and the times offered on the next screen depend on the total.
 
 import type { JSX } from 'preact';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import type { PublicProfile } from '../../api/types';
 import { useFormatter } from '../../app/context';
@@ -10,6 +10,7 @@ import { navigate, slugRoute } from '../../app/router';
 import { useBooking } from '../../app/booking/store';
 import { priceText } from '../../app/booking/priceText';
 import { selectedAddOns, servicePrice, totals } from '../../app/booking/summary';
+import { prefetchChoice, prefetchSlots } from '../../app/booking/slotsPrefetch';
 import { FLOW_STEPS } from '../../app/booking/machine';
 import { Button } from '../../components/Button';
 import { Chip, Option } from '../../components/Choices';
@@ -29,6 +30,15 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
   const chosenAddOns = selectedAddOns(profile.addOns, draft.addOnIds);
   const summary = service === undefined ? null : totals(service, chosenAddOns, draft.guests);
   const maxGuests = profile.booking.maxGuests;
+
+  // Ask for the next screen's free times now, while she reads the add-ons: a cold server takes seconds to answer, and
+  // the month should not wait for it (slotsPrefetch.ts). A change of add-ons or guests asks for its own answer.
+  const addOnKey = draft.addOnIds.join(',');
+  useEffect(() => {
+    const choice = prefetchChoice(profile, draft);
+    if (choice !== null) prefetchSlots(profile, choice, draft);
+    // The request depends on exactly these values.
+  }, [draft.serviceId, addOnKey, draft.guests, draft.startsAt]);
 
   const bar = (
     <>

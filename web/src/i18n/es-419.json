@@ -226,6 +226,7 @@
   "cal.file": "Archivo de calendario (.ics)",
   "cal.google": "Google Calendar",
   "cal.inApp": "Esta app puede bloquear descargas. Si el archivo no se guarda, abre esta página en tu navegador o usa Google Calendar.",
+  "cal.loading": "Buscando horarios libres…",
   "cal.nextMonth": "Mes siguiente",
   "cal.prevMonth": "Mes anterior",
   "cal.saved": "Archivo de calendario guardado.",

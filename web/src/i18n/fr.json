@@ -226,6 +226,7 @@
   "cal.file": "Fichier de calendrier (.ics)",
   "cal.google": "Google Agenda",
   "cal.inApp": "Cette appli peut bloquer les téléchargements. Si le fichier n'est pas enregistré, ouvrez cette page dans votre navigateur ou utilisez Google Agenda.",
+  "cal.loading": "Recherche des créneaux libres…",
   "cal.nextMonth": "Mois suivant",
   "cal.prevMonth": "Mois précédent",
   "cal.saved": "Fichier de calendrier enregistré.",
