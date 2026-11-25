@@ -15,7 +15,8 @@ enum DefaultsKey {
     static let workspaceOwnerUserID = "workspace.ownerUserID"
     /// Whether the app asks for Face ID or the passcode after it was in the background. Default on.
     static let lockEnabled = "lock.enabled"
-    /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 60.
+    /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 300
+    /// (`LockPolicy.defaultGraceSeconds`).
     static let lockGraceSeconds = "lock.graceSeconds"
     /// The signed-in dummy user of `LocalDevAuthProvider`. Exists only in DEBUG builds.
     static let localDevUser = "session.localDevUser"

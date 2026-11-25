@@ -125,7 +125,7 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
 ### 4.4 At-rest protections on the device
 
 - Store files with `NSFileProtectionComplete` (`completeUntilFirstUserAuthentication` for the SwiftData store, which must stay available to background sync; verify and record the choice).
-- Face ID/passcode lock with a configurable grace period; content hidden in the app switcher; "Locked" screen shows no client data.
+- Face ID/passcode lock with a configurable grace period (0, 30 s, 1, 5 or 15 min; default 5 min, a choice she stored is kept); a cold launch of a set-up workspace always locks and Face ID starts by itself on the Locked screen. No time lock during the onboarding (no client exists yet; the setup keeps its keys); a lock there only means the key is missing or the Keychain did not answer. Content hidden in the app switcher; "Locked" screen shows no client data.
 - Temp files (PDF exports, share-sheet items) in a protected temp directory, deleted after use.
 - Photos never in the camera roll. The pasteboard is never used for clinical text; for sharing, use `ShareLink`/share sheet with a file.
 

@@ -106,6 +106,21 @@ final class RootViewModel {
         await profile.load()
     }
 
+    // MARK: - Scene
+
+    /// The app went to the background. Only a set-up workspace starts the grace period: during the onboarding there is
+    /// no client yet, and locking would clear the keys the setup is sealing with (leaving for longer than the grace
+    /// period used to put her setup behind Locked). A setup resumed after a relaunch gets its keys back in `start`.
+    func sceneDidLeave() {
+        guard session.hasCompletedSetup else { return }
+        appLock.sceneDidLeave()
+    }
+
+    /// Back in the foreground: locks if she was away longer than the grace period (`AppLockService.sceneDidReturn`).
+    func sceneDidReturn() {
+        appLock.sceneDidReturn()
+    }
+
     // MARK: - Vault keys
 
     /// The app was killed (or reinstalled) during the onboarding: only `didSignIn` used to install the keys, so the
