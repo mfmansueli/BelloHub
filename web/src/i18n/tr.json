@@ -453,5 +453,7 @@
   "wait.submit": "Bekleme listesine katıl",
   "wait.text": "{name} kişisine hangi günlerin uygun olduğunu söyleyin. Bir saat boşalırsa mesaj alırsınız.",
   "wait.title": "Bekleme listesine katıl",
-  "wait.to": "Bitiş"
+  "wait.to": "Bitiş",
+  "wa.sealFailed": "Merhaba {name}, sayfanızdan size bir şey göndermeye çalıştım ama gitmedi.",
+  "common.noMessageNumber": "{name} bu sayfaya henüz mesaj için bir numara eklemedi. Lütfen {name} ile her zamanki yoldan iletişime geçin."
 }

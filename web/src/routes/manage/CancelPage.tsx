@@ -14,6 +14,7 @@ import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Chip } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { freeUntil, lateCancelCountsAgainst } from '../../lib/policy';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -90,11 +91,12 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
 
   if (mode === 'message') {
     return (
-      <Screen top={top} bar={message === null ? undefined : <ExternalLink href={message} variant="primary" testId="message-pro">{t('bk1.messageWa', { name: pro.firstName })}</ExternalLink>}>
+      <Screen top={top} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}>
         <div class="stack">
           <Title>{t('cl6.title.message', { name: pro.firstName })}</Title>
           <p class="lead">{t('cl6.sub.message', { name: pro.firstName, deadline })}</p>
         </div>
+        {message === null ? <NoMessageNumber name={pro.firstName} /> : null}
       </Screen>
     );
   }

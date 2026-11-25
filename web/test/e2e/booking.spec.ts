@@ -240,6 +240,15 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('paused')).toBeVisible();
     await expect(page.getByTestId('book')).toHaveCount(0);
     await expect(page.getByTestId('message-pro')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveAttribute('href', /^https:\/\/wa\.me\/5511987654321\?text=/);
+    await expect(page.getByTestId('no-number')).toHaveCount(0);
+  });
+
+  test('a paused page without her number says so calmly instead of showing nothing (D62-1)', async ({ page, slugFor }) => {
+    await open(page, `/${slugFor('maria-paused-nowa')}`);
+    await expect(page.getByTestId('paused')).toBeVisible();
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
+    await expect(page.getByTestId('no-number')).toBeVisible();
   });
 });
 

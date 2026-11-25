@@ -453,5 +453,7 @@
   "wait.submit": "Entrar na lista de espera",
   "wait.text": "Diga a {name} quais dias servem para você. Se surgir um horário, você recebe uma mensagem.",
   "wait.title": "Entrar na lista de espera",
-  "wait.to": "Até"
+  "wait.to": "Até",
+  "wa.sealFailed": "Olá, {name}, tentei te enviar algo pela sua página, mas não foi.",
+  "common.noMessageNumber": "{name} ainda não colocou um número para mensagens nesta página. Fale com {name} pelo caminho de sempre."
 }

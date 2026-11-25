@@ -188,6 +188,22 @@ export function scenarios(): Scenario[] {
       noShow: {},
     },
     {
+      // D62-1: paused and with no number for messages: the page says so calmly instead of a dead button.
+      slug: 'maria-paused-nowa',
+      profile: (key) =>
+        withoutWhatsApp(base('maria-paused-nowa', key, { booking: { acceptingBookings: false, requiresApproval: false, maxGuests: 0, maxDaysAhead: 60 } })),
+      knownClients: known,
+      noShow: {},
+    },
+    {
+      // D62-1: changes go through her, and she has no number for messages: no inert row with a chevron.
+      slug: 'maria-strict-nowa',
+      profile: (key) =>
+        withoutWhatsApp(base('maria-strict-nowa', key, {}, { ...DEFAULT_POLICY, clientCanReschedule: false, afterWindowCancel: 'message', afterWindowReschedule: 'message' })),
+      knownClients: known,
+      noShow: {},
+    },
+    {
       slug: 'maria-done',
       profile: (key) => base('maria-done', key),
       knownClients: known,

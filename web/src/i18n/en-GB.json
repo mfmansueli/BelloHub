@@ -453,5 +453,7 @@
   "wait.submit": "Join the waiting list",
   "wait.text": "Tell {name} which days suit you. If a time opens up, you will get a message.",
   "wait.title": "Join the waiting list",
-  "wait.to": "To"
+  "wait.to": "To",
+  "wa.sealFailed": "Hello {name}, I tried to send you something from your page, but it did not go through.",
+  "common.noMessageNumber": "{name} has not added a number for messages on this page yet. Please contact {name} the way you usually do."
 }

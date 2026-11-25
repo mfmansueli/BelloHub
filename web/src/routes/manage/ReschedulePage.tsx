@@ -11,13 +11,14 @@ import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
 import { groupByDay } from '../../app/booking/slotDays';
-import { Button, ExternalLink, LinkButton } from '../../components/Button';
+import { Button, LinkButton } from '../../components/Button';
 import { DayStrip } from '../../components/Calendar';
 import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton, MessagePro, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
 import { freeUntil, reschedulesLeft } from '../../lib/policy';
@@ -134,7 +135,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
   if (mode === 'message') {
     const why = !booking.policy.clientCanReschedule ? t('cl9.msg.noSelf', { name: pro.firstName }) : left === 0 ? t('cl9.msg.limit', { name: pro.firstName }) : t('cl9.msg.ended', { name: pro.firstName, deadline: `${format.shortDate(freeUntil(startsAt, booking.policy))} · ${format.time(freeUntil(startsAt, booking.policy))}` });
     return (
-      <Screen top={backTop} bar={message === null ? undefined : <ExternalLink href={message} variant="primary" testId="message-pro">{t('bk1.messageWa', { name: pro.firstName })}</ExternalLink>}>
+      <Screen top={backTop} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}>
         <div class="stack">
           <Title>{t('cl9.title.msg', { name: pro.firstName })}</Title>
         </div>
@@ -142,6 +143,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           <h2 class="strong">{t('cl9.msg.title', { name: pro.firstName })}</h2>
           <p class="meta" data-testid="why">{why}</p>
         </section>
+        {message === null ? <NoMessageNumber name={pro.firstName} /> : null}
       </Screen>
     );
   }
@@ -184,7 +186,10 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
       ) : load.status === 'loading' ? (
         <div class="skeleton skeleton-block" aria-busy="true" />
       ) : days.length === 0 ? (
-        <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+        <div class="stack-sm">
+          <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+          <MessagePro url={message} name={pro.firstName} variant="secondary" />
+        </div>
       ) : (
         <>
           <div class="stack-sm">

@@ -20,6 +20,8 @@ import { Icon, type IconName } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
 import { LegalDocumentView } from '../../components/Legal';
 import { Sheet } from '../../components/Sheet';
+import { MessagePro } from '../../components/MessagePro';
+import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { normalizePhone, phoneRegion } from '../../lib/phone';
@@ -188,7 +190,12 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
         <TextField label={t('cl7.form.name')} value={name} onInput={(value) => { envelope.current = null; setName(value); }} sensitive error={errors.name} testId="request-name" />
         <PhoneField label={t('cl7.form.phone')} countryLabel={t('bk5.phoneCountry')} country={country} input={phone} defaultCountry={pro.regionCode} error={errors.phone} testId="request-phone" onChange={(c, p) => { envelope.current = null; setCountry(c); setPhone(p); }} />
         <TextArea label={t('cl7.form.note')} optional value={note} onInput={(value) => { envelope.current = null; setNote(value); }} sensitive maxLength={500} rows={3} testId="request-note" />
-        {sealFailed ? <Notice kind="warning" icon="alert" live="assertive">{t('cl4.err.key', { name: pro.firstName })}</Notice> : null}
+        {sealFailed ? (
+        <div class="stack-sm">
+          <Notice kind="warning" icon="alert" live="assertive">{t('cl4.err.key', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
         <ErrorNotice error={failure} />
         <Button type="submit" busy={busy} testId="send-request">{t('cl7.send')}</Button>
         <Button variant="tertiary" onClick={onClose} testId="cancel-request">{t('common.cancel')}</Button>

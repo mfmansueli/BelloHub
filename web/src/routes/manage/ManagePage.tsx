@@ -211,8 +211,14 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
     const klass = `list-row${options.danger === true ? ' row-danger' : ''}`;
     if ('to' in content) return <Link to={content.to} class={klass} testId={options.testId}>{inner}</Link>;
     if ('href' in content) {
+      // D62-1: a "message her" row without her WhatsApp number says so instead of being a dead row with a chevron.
       return content.href === null ? (
-        <span class={klass}>{inner}</span>
+        <span class="list-row" data-testid={`${options.testId}-no-number`}>
+          <span class="grow">
+            <b>{title}</b>
+            <span class="sub">{t('common.noMessageNumber', { name: pro.firstName })}</span>
+          </span>
+        </span>
       ) : (
         <ExternalLink href={content.href} class={klass} testId={options.testId}>
           {inner}

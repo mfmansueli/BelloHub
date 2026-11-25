@@ -453,5 +453,7 @@
   "wait.submit": "Iscrivimi alla lista d'attesa",
   "wait.text": "Dì a {name} quali giorni ti vanno bene. Se si libera un orario, riceverai un messaggio.",
   "wait.title": "Iscriviti alla lista d'attesa",
-  "wait.to": "Al"
+  "wait.to": "Al",
+  "wa.sealFailed": "Ciao {name}, ho provato a inviarti qualcosa dalla tua pagina, ma non è andato a buon fine.",
+  "common.noMessageNumber": "{name} non ha ancora aggiunto un numero per i messaggi su questa pagina. Contatta {name} come fai di solito."
 }

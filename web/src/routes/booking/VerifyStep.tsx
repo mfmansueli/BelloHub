@@ -19,6 +19,7 @@ import { ErrorNotice } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { Sheet } from '../../components/Sheet';
+import { NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { isEmail } from '../../lib/email';
@@ -210,7 +211,9 @@ export function VerifyStep({ profile }: { profile: PublicProfile }): JSX.Element
               </Button>
               <ErrorNotice error={waFailure} testId="whatsapp-error" />
             </section>
-          ) : null}
+          ) : (
+            <NoMessageNumber name={profile.firstName} testId="help-no-number" />
+          )}
         </div>
       </Sheet>
     </Screen>

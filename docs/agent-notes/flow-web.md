@@ -1,0 +1,32 @@
+# flow-web: server and client web side of the flow map and D62
+
+Slice owner of `firebase/` and `web/` in this wave (branch `flow/web`, worktree `.claude/worktrees/flow-web`).
+Source items: docs/flows/client-web.md, clients.md, daily-work.md; docs/review/flow-audit-2026-11-25/web-client.md and
+cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pushed.
+
+## Done, item by item
+### 1. D62-1 "message her" on every web dead end (WEB-01, WEB-02, WEB-04)
+- The server already carried the number end to end: `whatsappE164` is in the publish schema
+  (`firebase/functions/src/contracts/profile.ts`), the public page, `getBooking` and `getPortal`; the web reads it
+  from the public page for every page (`ProfessionalLite`), including the sealed ones. Only the app never sent it.
+- New `web/src/components/MessagePro.tsx`: `MessageButton` (the wa.me link, or nothing in a bar), `NoMessageNumber`
+  (a calm quiet notice "{name} has not added a number for messages on this page yet. Please contact {name} the way you
+  usually do.") and `MessagePro` (one or the other, never nothing).
+- Wired: Bk-1 paused (bar, or the notice), Bk-6 "I didn't get the code" (WhatsApp block, or the notice), Bk-10 paused
+  and unverified request, Bk-11, Bk-9 Reschedule / Cancel rows in message mode (no inert row with a chevron any more:
+  a plain row that says there is no number), Cl-9 message mode and "no free times" (now with a button), Cl-6 message
+  mode, Cl-3 paused, and the seal failures of Cl-4 / Cl-5 / Cl-7 (new prefilled `wa.sealFailed`, a neutral text with no
+  health word in it).
+- Tests: Playwright `booking.spec.ts` (paused with and without a number, the wa.me href), `manage.spec.ts` (no-number
+  rows and Cl-6), `verify-fallback.spec.ts` (the calm line in the help sheet); new mock scenarios `maria-paused-nowa`,
+  `maria-strict-nowa`.
+
+## Decisions for the owner
+
+## App changes left to the other slices
+- flow-settings: publish the "WhatsApp for clients" number as `profile.whatsappE164` (E.164, optional) in the existing `publishProfile` payload; nothing else is needed on the server or the web. No Swift code writes it yet.
+
+## Keys for the copywriter (all fourteen localizations drafted, client address: tu/você, Sie, vous, siz, Anda)
+- `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)
+
+## Left for the coordinator
