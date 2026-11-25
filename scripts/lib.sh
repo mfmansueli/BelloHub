@@ -39,7 +39,14 @@ found = []
 for runtime, devices in json.load(sys.stdin)["devices"].items():
     if "iOS-" not in runtime:
         continue
-    version = tuple(int(part) for part in runtime.split("iOS-")[1].split("-"))
+    # Device-specific runtimes add a suffix (iOS-27-2-iPhone19-4): keep only the leading numeric parts.
+    parts = runtime.split("iOS-")[1].split("-")
+    numeric = []
+    for part in parts:
+        if not part.isdigit():
+            break
+        numeric.append(int(part))
+    version = tuple(numeric)
     if version < (26, 0):
         continue
     found += [(version, d["udid"]) for d in devices if d["name"] == name]
