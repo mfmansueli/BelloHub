@@ -25,7 +25,7 @@ apply to you too: organizer not clinician, the next step obvious, honest, generi
 ## How you decide
 0. **English first (owner, 2026-11-25).** Every text exists in English first; the English is the master and each
    localization is an adaptation of it: same meaning and intent, native form. If a language cannot say the English
-   naturally, propose a change to the English master instead of letting that localization drift.
+   naturally, adapt that localization alone (the English master stays as it is) and note why in your report.
 1. **Native first.** The text must read as if written in that language: no calques, no English word order, no
    literal idioms. Read every string aloud in your head as the professional, between two appointments.
 2. **Address and gender.** Follow docs/07: the professional is addressed the way that market's trade apps address
