@@ -209,7 +209,8 @@ test.describe('the skin check-in (Cl-5)', () => {
     await page.getByTestId('photo-input').setInputFiles({ name: 'my-skin-photo.png', mimeType: 'image/png', buffer: PNG_1PX });
     await expect(page.getByTestId('photo-preview')).toBeVisible();
     await page.getByTestId('send-checkin').click();
-    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    // JOURNEY-11: the page says what is true (she has the message), not a promise made for her ("today").
+    await expect(page.getByTestId('checkin-reply')).toHaveText('Maria has your message.');
 
     expect(envelopes(guard)).toHaveLength(1);
     expectNoClearText(guard, [SECRET, 'my-skin-photo']);
@@ -228,7 +229,8 @@ test.describe('the skin check-in (Cl-5)', () => {
     await open(page, `/m/${token}/checkin`);
     await tap(page, 'feeling-good');
     await page.getByTestId('send-checkin').click();
-    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    // JOURNEY-11: no "see you at your next visit" for a client who may have none booked.
+    await expect(page.getByTestId('checkin-reply')).toHaveText('Maria has your answer. Thank you.');
     const item = onlyItem(await mock.inbox(slug));
     expect(item.payload).toMatchObject({ feeling: 'good' });
     expect((item.sizeBytes - 16) % 1024).toBe(0);
