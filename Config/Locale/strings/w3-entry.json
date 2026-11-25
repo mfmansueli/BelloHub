@@ -1,0 +1,228 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "home.pageOffline.title",
+   "Home: card title on the first days, while her booking page is not online yet (never published). Goes away once the page is live.",
+   "Your booking page is not online yet",
+   "Sua página de agendamento ainda não está no ar",
+   "A sua página de marcações ainda não está online",
+   "Tu página de reservas aún no está en línea",
+   "Tu página de reservas aún no está en línea",
+   "La tua pagina di prenotazione non è ancora online",
+   "Votre page de réservation n’est pas encore en ligne",
+   "Deine Buchungsseite ist noch nicht online",
+   "Randevu sayfanız henüz yayında değil",
+   "Halaman pemesananmu belum online",
+   "आपका बुकिंग पेज अभी ऑनलाइन नहीं है",
+   "صفحة الحجز لم تُفعَّل بعد"
+  ],
+  [
+   "home.pageOffline.message",
+   "Home: line under \"Your booking page is not online yet\". Says what going online gives her.",
+   "Once it is online, clients can book you from your link, any time.",
+   "Quando estiver no ar, os clientes agendam com você pelo seu link, a qualquer hora.",
+   "Quando estiver online, os clientes marcam consigo pelo seu link, a qualquer hora.",
+   "Cuando esté en línea, tus clientes podrán reservar desde tu enlace a cualquier hora.",
+   "Cuando esté en línea, tus clientes podrán reservar desde tu enlace a cualquier hora.",
+   "Quando sarà online, i clienti potranno prenotare dal tuo link, a qualsiasi ora.",
+   "Une fois en ligne, vos clients pourront réserver depuis votre lien, à toute heure.",
+   "Sobald sie online ist, kann deine Kundschaft jederzeit über deinen Link buchen.",
+   "Yayına girdiğinde müşterileriniz bağlantınızdan istedikleri zaman randevu alabilir.",
+   "Setelah online, klien bisa memesan lewat link-mu kapan saja.",
+   "ऑनलाइन होते ही क्लाइंट आपके लिंक से कभी भी बुकिंग कर सकेंगे।",
+   "بعد تفعيلها، يمكن للعملاء الحجز من رابطك في أي وقت."
+  ],
+  [
+   "home.pageOffline.action",
+   "Home: the button of the \"not online yet\" card. Opens the booking page settings, where Go online is.",
+   "Put my page online",
+   "Colocar minha página no ar",
+   "Pôr a minha página online",
+   "Poner mi página en línea",
+   "Poner mi página en línea",
+   "Metti online la mia pagina",
+   "Mettre ma page en ligne",
+   "Meine Seite online stellen",
+   "Sayfamı yayına al",
+   "Online-kan halamanku",
+   "मेरा पेज ऑनलाइन करें",
+   "تفعيل صفحتي"
+  ],
+  [
+   "push.mailbox.dataRequest.title",
+   "Lock-screen alert title when a client sends a data request (a copy or the deletion of their data) through the booking link. Generic: never the name, never which request.",
+   "Data request received",
+   "Pedido de dados recebido",
+   "Pedido de dados recebido",
+   "Solicitud de datos recibida",
+   "Solicitud de datos recibida",
+   "Richiesta di dati ricevuta",
+   "Demande de données reçue",
+   "Datenanfrage erhalten",
+   "Veri talebi alındı",
+   "Permintaan data diterima",
+   "डेटा अनुरोध मिला",
+   "وصل طلب بيانات"
+  ],
+  [
+   "push.mailbox.dataRequest.body",
+   "Lock-screen alert body under \"Data request received\". Generic: no name, not whether a copy or a deletion is asked.",
+   "A client sent a request about their data.",
+   "Um cliente enviou um pedido sobre os próprios dados.",
+   "Um cliente enviou um pedido sobre os seus dados.",
+   "Un cliente envió una solicitud sobre sus datos.",
+   "Un cliente ha enviado una solicitud sobre sus datos.",
+   "Un cliente ha inviato una richiesta sui propri dati.",
+   "Un client a envoyé une demande concernant ses données.",
+   "Jemand hat eine Anfrage zu den eigenen Daten geschickt.",
+   "Bir müşteri verileriyle ilgili bir talep gönderdi.",
+   "Seorang klien mengirim permintaan tentang datanya.",
+   "एक क्लाइंट ने अपने डेटा के बारे में अनुरोध भेजा।",
+   "أرسل أحد العملاء طلبًا بشأن بياناته."
+  ],
+  [
+   "bookingRequest.next.openVisit",
+   "Booking request screen, after she approved it: button that opens the visit now on her calendar.",
+   "Open visit",
+   "Abrir atendimento",
+   "Abrir marcação",
+   "Abrir cita",
+   "Abrir cita",
+   "Apri appuntamento",
+   "Ouvrir le rendez-vous",
+   "Termin öffnen",
+   "Randevuyu aç",
+   "Buka janji temu",
+   "विज़िट खोलें",
+   "فتح الموعد"
+  ],
+  [
+   "bookingRequest.decline.confirmTitle",
+   "Booking request: title of the confirmation shown when she taps Decline. %@ is the client's first name.",
+   "Decline %@'s request?",
+   "Recusar o pedido de %@?",
+   "Recusar o pedido de %@?",
+   "¿Rechazar la solicitud de %@?",
+   "¿Rechazar la solicitud de %@?",
+   "Rifiutare la richiesta di %@?",
+   "Refuser la demande de %@ ?",
+   "Anfrage von %@ ablehnen?",
+   "%@ adlı kişinin talebi reddedilsin mi?",
+   "Tolak permintaan %@?",
+   "%@ का अनुरोध मना करें?",
+   "رفض طلب %@؟"
+  ],
+  [
+   "bookingRequest.decline.confirmMessage",
+   "Booking request: message of the decline confirmation. %@ is the client's first name. The decline e-mail (with a link to choose another time) goes only to a client who gave an e-mail: a request confirmed on WhatsApp may have none.",
+   "Nothing is booked. If %@ gave an e-mail, we send them a link to choose another time.",
+   "Nada é agendado. Se %@ deixou um e-mail, enviamos um link para escolher outro horário.",
+   "Nada fica marcado. Se %@ deixou um e-mail, enviamos um link para escolher outro horário.",
+   "No se reserva nada. Si %@ dejó un correo, le enviamos un enlace para elegir otro horario.",
+   "No se reserva nada. Si %@ dejó un correo, le enviamos un enlace para elegir otra hora.",
+   "Non viene prenotato nulla. Se %@ ha lasciato un’e-mail, inviamo un link per scegliere un altro orario.",
+   "Rien n’est réservé. Si %@ a laissé un e-mail, nous envoyons un lien pour choisir un autre horaire.",
+   "Es wird nichts gebucht. Hat %@ eine E-Mail-Adresse angegeben, schicken wir einen Link, um eine andere Zeit zu wählen.",
+   "Randevu oluşturulmaz. %@ e-posta bıraktıysa başka bir saat seçmesi için bağlantı göndeririz.",
+   "Tidak ada yang dipesan. Jika %@ memberikan e-mail, kami kirimkan tautan untuk memilih waktu lain.",
+   "कुछ भी बुक नहीं होगा। अगर %@ ने ईमेल दिया है, तो हम दूसरा समय चुनने का लिंक भेजते हैं।",
+   "لن يُحجز شيء. إن ترك %@ بريدًا إلكترونيًا، نرسل رابطًا لاختيار وقت آخر."
+  ],
+  [
+   "bookingRequest.decline.suggestInstead",
+   "Booking request: option in the decline confirmation that opens \"Suggest another time\" instead of declining.",
+   "Suggest another time instead",
+   "Sugerir outro horário",
+   "Sugerir outro horário",
+   "Mejor sugerir otro horario",
+   "Mejor sugerir otra hora",
+   "Proponi un altro orario",
+   "Proposer plutôt un autre horaire",
+   "Lieber andere Zeit vorschlagen",
+   "Bunun yerine başka saat öner",
+   "Sarankan waktu lain saja",
+   "इसके बजाय दूसरा समय सुझाएँ",
+   "اقتراح وقت آخر بدلًا من ذلك"
+  ],
+  [
+   "account.delete.upcoming.title",
+   "Delete account, first step: how many confirmed online bookings still to come will be cancelled if she deletes the account. %lld is the count (never zero).",
+   {
+    "one": "%lld upcoming online visit will be canceled",
+    "other": "%lld upcoming online visits will be canceled"
+   },
+   {
+    "one": "%lld agendamento online futuro será cancelado",
+    "other": "%lld agendamentos online futuros serão cancelados"
+   },
+   {
+    "one": "%lld marcação online futura será cancelada",
+    "other": "%lld marcações online futuras serão canceladas"
+   },
+   {
+    "one": "Se cancelará %lld cita en línea próxima",
+    "other": "Se cancelarán %lld citas en línea próximas"
+   },
+   {
+    "one": "Se cancelará %lld cita online próxima",
+    "other": "Se cancelarán %lld citas online próximas"
+   },
+   {
+    "one": "Verrà annullato %lld appuntamento online in programma",
+    "other": "Verranno annullati %lld appuntamenti online in programma"
+   },
+   {
+    "one": "%lld rendez-vous en ligne à venir sera annulé",
+    "other": "%lld rendez-vous en ligne à venir seront annulés"
+   },
+   {
+    "one": "%lld kommender Online-Termin wird abgesagt",
+    "other": "%lld kommende Online-Termine werden abgesagt"
+   },
+   {
+    "one": "Yaklaşan %lld online randevu iptal edilecek",
+    "other": "Yaklaşan %lld online randevu iptal edilecek"
+   },
+   {
+    "other": "%lld janji temu online mendatang akan dibatalkan"
+   },
+   {
+    "one": "%lld आने वाला ऑनलाइन अपॉइंटमेंट रद्द होगा",
+    "other": "%lld आने वाले ऑनलाइन अपॉइंटमेंट रद्द होंगे"
+   },
+   {
+    "*": "المواعيد القادمة عبر الإنترنت التي ستُلغى: %lld"
+   }
+  ],
+  [
+   "account.delete.upcoming.message",
+   "Delete account, under the count of online visits that will be canceled: those clients are e-mailed that their visit is canceled, only those who gave an e-mail.",
+   "We let each of those clients know by e-mail, if they gave one.",
+   "Avisamos por e-mail cada cliente que deixou um e-mail.",
+   "Avisamos por e-mail cada cliente que deixou um e-mail.",
+   "Avisamos por correo a cada cliente que dejó uno.",
+   "Avisamos por correo a cada cliente que haya dejado uno.",
+   "Avvisiamo via e-mail ogni cliente che ne ha lasciata una.",
+   "Nous prévenons par e-mail chaque client qui en a laissé un.",
+   "Wir informieren alle Betroffenen per E-Mail, wenn sie eine Adresse angegeben haben.",
+   "E-posta bırakan her müşteriye e-postayla haber veririz.",
+   "Kami memberi tahu lewat e-mail setiap klien yang memberikan alamat e-mail.",
+   "जिन क्लाइंट ने ईमेल दिया है, उन्हें हम ईमेल से बता देते हैं।",
+   "نُبلغ بالبريد الإلكتروني كل عميل ترك عنوان بريده."
+  ]
+ ]
+}

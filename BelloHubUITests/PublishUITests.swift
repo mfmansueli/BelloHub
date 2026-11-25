@@ -58,6 +58,28 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Offline"))
     }
 
+    /// ENTRY-02: once her page is online, Share your link and the booking page settings offer notifications with the
+    /// Home offer's words, so the first booking request does not arrive without a sound. Never before.
+    func testGoingOnlineOffersNotifications() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
+        app.openMoreRow("more.bookingPageRow")
+        XCTAssertTrue(app.element("bookingSettings.notOnline").waitForExistence(timeout: 8))
+        XCTAssertFalse(app.element("bookingSettings.notificationOffer").exists, "offered before the page is online")
+        app.tapButton("bookingSettings.chooseAddressButton")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        let save = app.buttons["shareLink.saveAddressButton"]
+        XCTAssertTrue(waitUntilEnabled(save))
+        save.tap()
+        app.tapButton("shareLink.goOnlineButton")
+        XCTAssertTrue(app.element("shareLink.online").waitForExistence(timeout: 10))
+
+        let offer = app.buttons["shareLink.notificationOffer.button"]
+        XCTAssertTrue(offer.waitForExistence(timeout: 5), "no notification offer once online")
+        app.scrollUntilHittable(offer)
+        offer.tap()
+        XCTAssertTrue(app.waitUntilGone(offer), "the offer stayed after she said yes")
+    }
+
     /// SET-05: once the page is online, a new address asks first and says the old links keep working for a while.
     func testChangingTheAddressWhileOnlineWarnsFirst() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])

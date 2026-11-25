@@ -103,6 +103,20 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 ## Baseline (untouched scaffold, before any S0 edit)
 `scripts/test.sh full`: `** TEST SUCCEEDED **`. 9 unit tests in 4 suites (Swift Testing) and 1 UI test (`LaunchUITests`), 0 failures.
 
+## RESUME HERE (2026-11-26, flow waves; supersedes older resume notes below)
+Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs/flows/plan.md, decisions D61-D71.
+- Wave 3 merged (w3-server, w3-settings, w3-work, w3-entry, w3-legal, w3-lang, w3-lang2, w3-webcal): fast 2832/0,
+  firebase unit 1041, web quick ok; functions + hosting deployed to bello-hub dev 2026-11-26. Smoke and the device
+  install on "Mansuelli iPhone 15 Pro" (`scripts/run-device.sh`) were running; re-run if not reported green.
+  E-mail check left: book on the owner's page with his own e-mail (code e-mail proves Resend delivery).
+- Wave 4 running in worktrees `.claude/worktrees/w4-<name>`, branches `flow/w4-<name>`: clients, work, web, settings
+  (each also got JOURNEY rows from docs/flows/journeys.md J8-J11); plans and home were stopped early for the usage
+  limit: restart them from docs/agent-notes/w4-plans.md and w4-home.md. Translator `flow/w3-lang2` (email spelling,
+  more.signOut Apple Account, drop "recordings" from privacy 2026-11) merges when done.
+- Per slice at the end: copywriter pass on its keys (agent notes list them), merge, strings check; at wave end fast +
+  smoke, deploy dev, install on the iPhone. Owner limit: at most 5 agents at once.
+- Wave 5 = launch readiness, wave 6 = AI after launch (D69).
+
 ## Current stage
 **v1 is complete (S12 done 2026-10-11, tags `stage-S12` and `v1.0.0-rc1`).** Every stage S0 to S12 is tagged. What is left is human work only (RESUME HERE, "v1 complete", and `docs/14-HUMAN-TASKS.md`).
 

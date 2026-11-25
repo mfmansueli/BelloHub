@@ -60,6 +60,16 @@ final class MainNavigation {
         selection = .calendar
     }
 
+    /// The client's Edit screen on the Clients tab, over her profile so Back lands there (PRIV-03: Export data and
+    /// Delete data live on Edit).
+    func openClientEdit(_ clientID: UUID) {
+        var path = NavigationPath()
+        path.append(ClientsRoute.profile(clientID: clientID))
+        path.append(ClientsRoute.edit(clientID: clientID))
+        clientsPath = path
+        selection = .clients
+    }
+
     func reset() {
         selection = .home
         homePath = NavigationPath()

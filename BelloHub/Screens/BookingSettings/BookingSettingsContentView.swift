@@ -44,6 +44,10 @@ struct BookingSettingsContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 notices
                 linkSection
+                // Her page is online: the first booking request should not arrive without a sound (ENTRY-02).
+                NotificationOfferSection(
+                    isPageLive: publishing.state.isLive, identifier: "bookingSettings.notificationOffer"
+                )
                 readinessSection
                 takingBookings
                 ClientWhatsAppSection(viewModel: viewModel, signInPhone: signInPhone)
