@@ -12,6 +12,8 @@ struct ShareLinkView: View {
     @State private var viewModel: ShareLinkViewModel
     @State private var cardImage: Image?
     @State private var showsPage = false
+    /// "Change your booking address?" before a live address changes (SET-05).
+    @State private var confirmsAddressChange = false
     let publishing: PublishingService
 
     @Environment(\.locale) private var locale
@@ -58,6 +60,15 @@ struct ShareLinkView: View {
         .navigationBarTitleDisplayMode(.large)
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
+        .confirmationDialog(
+            Text("shareLink.change.title"), isPresented: $confirmsAddressChange, titleVisibility: .visible
+        ) {
+            Button("shareLink.change.confirm") { Task { await viewModel.saveAddress() } }
+                .accessibilityIdentifier("shareLink.changeConfirmButton")
+            Button("common.cancel", role: .cancel) {}
+        } message: {
+            Text(changeMessage)
+        }
     }
 
     // MARK: - Publishing
@@ -170,7 +181,13 @@ struct ShareLinkView: View {
 
     private var saveButton: some View {
         Button {
-            Task { await viewModel.saveAddress() }
+            if AddressChangeRule.needsWarning(
+                savedSlug: viewModel.editor.setup.slug, newSlug: viewModel.draft, state: publishing.state
+            ) {
+                confirmsAddressChange = true
+            } else {
+                Task { await viewModel.saveAddress() }
+            }
         } label: {
             if viewModel.isSavingAddress {
                 ProgressView()
@@ -254,6 +271,14 @@ struct ShareLinkView: View {
     }
 
     // MARK: - Words and drawing
+
+    /// The whole sentence is in the catalog; the default only carries the day count's type.
+    private var changeMessage: LocalizedStringResource {
+        let days = AddressChangeRule.redirectDays
+        return LocalizedStringResource(
+            "shareLink.change.message", defaultValue: "Old links keep working for \(days) days."
+        ).localized(in: locale)
+    }
 
     private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
         switch issue {

@@ -29,6 +29,87 @@
    "Opsional. Halaman pemesananmu menampilkannya agar klien bisa mengirim pesan. Kamu bisa mengubahnya nanti di Lainnya, Halaman pemesanan.",
    "वैकल्पिक। आपका बुकिंग पेज इसे दिखाता है ताकि क्लाइंट आपको मैसेज कर सकें। इसे बाद में और, बुकिंग पेज में बदल सकते हैं।",
    "اختياري. تعرضه صفحة الحجز ليتمكن العملاء من مراسلتك. يمكن تغييره لاحقًا من المزيد، صفحة الحجز."
+  ],
+  [
+   "shareLink.change.title",
+   "Share your link: title of the confirmation before she changes the booking address of a page that is (or was) online (SET-05).",
+   "Change your booking address?",
+   "Mudar o endereço da sua página?",
+   "Alterar o endereço da sua página?",
+   "¿Cambiar la dirección de tu página?",
+   "¿Cambiar la dirección de tu página?",
+   "Cambiare l’indirizzo della tua pagina?",
+   "Modifier l’adresse de votre page ?",
+   "Adresse deiner Seite ändern?",
+   "Sayfa adresiniz değiştirilsin mi?",
+   "Ubah alamat halamanmu?",
+   "अपने पेज का पता बदलें?",
+   "هل تريد تغيير عنوان صفحتك؟"
+  ],
+  [
+   "shareLink.change.confirm",
+   "Share your link: confirm button of the address change.",
+   "Change address",
+   "Mudar endereço",
+   "Alterar endereço",
+   "Cambiar dirección",
+   "Cambiar dirección",
+   "Cambia indirizzo",
+   "Modifier l’adresse",
+   "Adresse ändern",
+   "Adresi değiştir",
+   "Ubah alamat",
+   "पता बदलें",
+   "تغيير العنوان"
+  ],
+  [
+   "shareLink.change.message",
+   "Share your link: message of the address-change confirmation. %lld is how many days the old address keeps redirecting (365). Links and printed QR codes with the old address keep working that long.",
+   {
+    "one": "Links and QR codes you already shared keep working for %lld day and take clients to your new address. After that, only the new address works.",
+    "other": "Links and QR codes you already shared keep working for %lld days and take clients to your new address. After that, only the new address works."
+   },
+   {
+    "one": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
+    "other": "Os links e QR codes que você já compartilhou continuam funcionando por %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+   },
+   {
+    "one": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona.",
+    "other": "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+   },
+   {
+    "one": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
+    "other": "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+   },
+   {
+    "one": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva.",
+    "other": "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+   },
+   {
+    "one": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorno e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo.",
+    "other": "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorni e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo."
+   },
+   {
+    "one": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jour et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne.",
+    "other": "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jours et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne."
+   },
+   {
+    "one": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tag lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue.",
+    "other": "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tage lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue."
+   },
+   {
+    "*": "Daha önce paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır ve müşterileri yeni adresinize yönlendirir. Sonrasında yalnızca yeni adres çalışır."
+   },
+   {
+    "*": "Tautan dan kode QR yang sudah kamu bagikan tetap berfungsi selama %lld hari dan membawa klien ke alamat barumu. Setelah itu, hanya alamat baru yang berfungsi."
+   },
+   {
+    "one": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।",
+    "other": "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+   },
+   {
+    "*": "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+   }
   ]
  ]
 }

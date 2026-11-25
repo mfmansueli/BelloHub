@@ -220093,6 +220093,462 @@
         }
       }
     },
+    "shareLink.change.confirm" : {
+      "comment" : "Share your link: confirm button of the address change.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تغيير العنوان"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change address"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Change address"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar dirección"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar dirección"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar dirección"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifier l’adresse"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पता बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ubah alamat"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia indirizzo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mudar endereço"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alterar endereço"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresi değiştir"
+          }
+        }
+      }
+    },
+    "shareLink.change.message" : {
+      "comment" : "Share your link: message of the address-change confirmation. %lld is how many days the old address keeps redirecting (365). Links and printed QR codes with the old address keep working that long.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "تبقى الروابط ورموز QR التي سبقت مشاركتها صالحة لمدة %lld يومًا وتنقل العملاء إلى العنوان الجديد. بعد ذلك يعمل العنوان الجديد فقط."
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tag lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Links und QR-Codes, die du schon geteilt hast, funktionieren noch %lld Tage lang und führen deine Kundschaft zur neuen Adresse. Danach funktioniert nur noch die neue."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Links and QR codes you already shared keep working for %lld day and take clients to your new address. After that, only the new address works."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Links and QR codes you already shared keep working for %lld days and take clients to your new address. After that, only the new address works."
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Links and QR codes you already shared keep working for %lld day and take clients to your new address. After that, only the new address works."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Links and QR codes you already shared keep working for %lld days and take clients to your new address. After that, only the new address works."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya has compartido siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld día y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Los enlaces y códigos QR que ya compartiste siguen funcionando %lld días y llevan a tu clientela a la nueva dirección. Después, solo funciona la nueva."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jour et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Les liens et les QR codes déjà partagés fonctionnent encore pendant %lld jours et mènent votre clientèle à la nouvelle adresse. Ensuite, seule la nouvelle adresse fonctionne."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "आपके पहले से शेयर किए गए लिंक और QR कोड %lld दिन तक काम करते रहेंगे और क्लाइंट को नए पते पर ले जाएँगे। उसके बाद सिर्फ़ नया पता काम करेगा।"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Tautan dan kode QR yang sudah kamu bagikan tetap berfungsi selama %lld hari dan membawa klien ke alamat barumu. Setelah itu, hanya alamat baru yang berfungsi."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorno e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "I link e i codici QR che hai già condiviso funzionano ancora per %lld giorni e portano la clientela al nuovo indirizzo. Poi funziona solo quello nuovo."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Os links e QR codes que você já compartilhou continuam funcionando por %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Os links e QR codes que você já compartilhou continuam funcionando por %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dia e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "As ligações e os códigos QR que já partilhou continuam a funcionar durante %lld dias e levam os clientes ao novo endereço. Depois disso, só o novo endereço funciona."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Daha önce paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır ve müşterileri yeni adresinize yönlendirir. Sonrasında yalnızca yeni adres çalışır."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Daha önce paylaştığınız bağlantılar ve QR kodları %lld gün daha çalışır ve müşterileri yeni adresinize yönlendirir. Sonrasında yalnızca yeni adres çalışır."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "shareLink.change.title" : {
+      "comment" : "Share your link: title of the confirmation before she changes the booking address of a page that is (or was) online (SET-05).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل تريد تغيير عنوان صفحتك؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adresse deiner Seite ändern?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change your booking address?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Change your booking address?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la dirección de tu página?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la dirección de tu página?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la dirección de tu página?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifier l’adresse de votre page ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने पेज का पता बदलें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ubah alamat halamanmu?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiare l’indirizzo della tua pagina?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mudar o endereço da sua página?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alterar o endereço da sua página?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfa adresiniz değiştirilsin mi?"
+          }
+        }
+      }
+    },
     "shareLink.copied" : {
       "comment" : "Button state after the link was copied.",
       "extractionState" : "manual",
