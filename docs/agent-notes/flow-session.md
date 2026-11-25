@@ -16,3 +16,26 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   without seed and data, first sign-in).
 - ASSUMPTION-1: a resumed setup whose key is missing and whose vault has no client may start a new key (nothing sealed
   can be lost); with any client it must restore.
+
+## ENTRY-ACCOUNT-03 + D-B · another Apple ID is stopped
+- New `DefaultsKey.workspaceOwnerUserID` (claimed when the onboarding gets its key, on resume and on completeSetup;
+  cleared with the account's settings). Owner = that key, or `setupCompletedUserID` on older installs.
+- `RootGate` takes `workspaceOwnerID`; a signed-in user who is not the owner gets the new `RootStage.otherWorkspace`
+  before setup, lock or app. RootViewModel.start/didSignIn read no key and load nothing in that stage.
+- New screen Screens/OtherWorkspace/ (View + VM): "Sign in with another Apple ID" (= sign out to Welcome) or "Erase it
+  and start fresh" (confirmation dialog) -> `AccountService.eraseWorkspaceOnThisIPhone()` (vault + account defaults,
+  not the server account) -> `RootViewModel.didEraseOtherWorkspace()` (fresh setup, she becomes the owner).
+- Strings: Config/Locale/strings/flow-session.json (new batch for this slice).
+- Tests: RootGateTests.otherWorkspace, RootViewModelTests (blocked on sign-in, blocked on cold launch, after erase,
+  owner signs back in), OtherWorkspaceViewModelTests (erase, failure).
+- ASSUMPTION-2: the export is done by the owner (sign in with the original Apple ID, More > Privacy > Export). The
+  blocking screen does not offer ExportAll: exporting from the second Apple ID would hand the first professional's
+  clinical data to someone else. The screen says how to keep a copy before erasing.
+- ASSUMPTION-3: erasing from the second Apple ID keeps the Keychain seed (it is an iCloud Keychain item; deleting or
+  replacing it from here could remove the key of the owner's other iPhone). The new workspace reuses the seed, so her
+  12 words are the same as the previous owner's. Per-user seed accounts (audit option "L") remain the full fix.
+- ASSUMPTION-4: German strings use "du" for the professional, as the whole catalog does and check-strings --final
+  enforces (docs/07 §1); the brief's "Sie" applies to client web pages only.
+- ASSUMPTION-5: no device-owner Face ID before the erase: deleting the app erases the same vault anyway, so a Face ID
+  check would add friction without protection; the confirmation dialog is the gate.
+- Not done: no UI test for this screen yet (UITestSeeding has no launch option to pre-seed another owner).

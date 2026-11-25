@@ -33,7 +33,7 @@ final class RootViewModel {
     var stage: RootStage {
         RootGate.stage(
             sessionState: session.state, hasCompletedSetup: session.hasCompletedSetup,
-            isLocked: appLock.isLocked, signInMode: signInMode
+            isLocked: appLock.isLocked, signInMode: signInMode, workspaceOwnerID: session.workspaceOwnerID
         )
     }
 
@@ -43,7 +43,7 @@ final class RootViewModel {
     /// what she saves next (her profile, an import on Ready) can be sealed.
     func start() async {
         await session.restore()
-        guard session.user != nil else { return }
+        guard session.user != nil, !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
             appLock.prepareForLaunch()
             if !appLock.isLocked { await profile.load() }
@@ -66,6 +66,8 @@ final class RootViewModel {
     /// then the onboarding.
     func didSignIn() async {
         signInMode = nil
+        // Another professional's workspace: no key is read and nothing loads until it is erased or she leaves (D-B).
+        guard !holdsOtherWorkspace else { return }
         if session.hasCompletedSetup {
             appLock.openAfterSignIn()
             await profile.load()
@@ -73,7 +75,21 @@ final class RootViewModel {
             // A phone that has never had a key creates one now. A phone that lost its key must restore it instead
             // (S10): `createIfMissing` is only safe because no record can exist yet on a first sign-in.
             prepareKeys(createIfMissing: true)
+            session.claimWorkspace()
         }
+    }
+
+    // MARK: - Another workspace (D-B)
+
+    private var holdsOtherWorkspace: Bool { stage == .otherWorkspace }
+
+    /// The other professional's workspace was erased from this iPhone (`AccountService.eraseWorkspaceOnThisIPhone`):
+    /// she starts her own setup with a fresh key.
+    func didEraseOtherWorkspace() async {
+        session.reloadWorkspaceFlags()
+        guard session.user != nil, !holdsOtherWorkspace else { return }
+        prepareKeys(createIfMissing: true)
+        session.claimWorkspace()
     }
 
     // MARK: - Setup and lock
@@ -94,6 +110,7 @@ final class RootViewModel {
     /// gone is created again only while the vault holds nothing it could have sealed; otherwise the 12 words must
     /// bring the old one back, or her imported clients would become unreadable.
     private func prepareKeysForResumedSetup() async {
+        defer { session.claimWorkspace() }
         prepareKeys(createIfMissing: false)
         guard keyManager.status == .needsRestore else { return }
         if await vaultIsEmpty() {

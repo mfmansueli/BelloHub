@@ -21,6 +21,9 @@ final class SessionService {
     private(set) var state: State = .unknown
     /// Whether the workspace setup finished for the signed-in user on this phone.
     private(set) var hasCompletedSetup = false
+    /// Whose workspace this iPhone holds, whoever is signed in (`DefaultsKey.workspaceOwnerUserID`). Nil on a phone
+    /// with no workspace yet.
+    private(set) var workspaceOwnerID: String?
 
     private let provider: any AuthProvider
     private let defaults: UserDefaults
@@ -95,10 +98,25 @@ final class SessionService {
     func completeSetup() {
         guard let user else { return }
         defaults.set(user.id, forKey: DefaultsKey.setupCompletedUserID)
+        claimWorkspace()
         hasCompletedSetup = true
     }
 
+    /// The signed-in user becomes the owner of this iPhone's workspace, unless another one already is.
+    func claimWorkspace() {
+        guard let user, workspaceOwnerID == nil else { return }
+        defaults.set(user.id, forKey: DefaultsKey.workspaceOwnerUserID)
+        workspaceOwnerID = user.id
+    }
+
+    /// Reads the setup and owner flags again, after the workspace on this iPhone was erased.
+    func reloadWorkspaceFlags() {
+        refreshSetupFlag()
+    }
+
     private func refreshSetupFlag() {
+        workspaceOwnerID = defaults.string(forKey: DefaultsKey.workspaceOwnerUserID)
+            ?? defaults.string(forKey: DefaultsKey.setupCompletedUserID)
         guard let user else {
             hasCompletedSetup = false
             return

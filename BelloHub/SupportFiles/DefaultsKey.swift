@@ -9,6 +9,10 @@
 enum DefaultsKey {
     /// The user id whose workspace setup finished on this phone. A different user signing in runs the setup again.
     static let setupCompletedUserID = "setup.completedUserID"
+    /// The user id whose workspace this iPhone holds: claimed when her vault key is prepared for the onboarding, kept
+    /// through sign-out, gone when the workspace is erased. Another Apple ID is stopped before anything is shown or
+    /// written (D-B, ENTRY-ACCOUNT-03). Older installs only have `setupCompletedUserID`, which counts as the owner.
+    static let workspaceOwnerUserID = "workspace.ownerUserID"
     /// Whether the app asks for Face ID or the passcode after it was in the background. Default on.
     static let lockEnabled = "lock.enabled"
     /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 60.
@@ -40,7 +44,7 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, localDevUser, recoveryKeySavedAt, notificationPrefs, hideNamesOnLockScreen,
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID, accountDeletionConfirmed
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's

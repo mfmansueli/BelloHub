@@ -13,12 +13,14 @@ enum RootStage: Equatable, Sendable {
     case setup
     case locked
     case app
+    /// Signed in with an Apple ID that is not the owner of the workspace this iPhone holds (D-B).
+    case otherWorkspace
 
     /// No session on this phone: the welcome or the sign-in.
     var isSignedOut: Bool {
         switch self {
         case .welcome, .signIn: true
-        case .loading, .setup, .locked, .app: false
+        case .loading, .setup, .locked, .app, .otherWorkspace: false
         }
     }
 }

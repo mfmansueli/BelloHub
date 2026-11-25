@@ -86,6 +86,63 @@ struct RootViewModelTests {
         #expect(try rig.store.loadSeed() == nil)
     }
 
+    // MARK: - Another Apple ID (ENTRY-ACCOUNT-03, D-B)
+
+    @Test("Another Apple ID on a phone that holds a workspace is stopped, with no key read and the owner kept")
+    func otherAppleIDIsBlocked() async throws {
+        let rig = makeRig(userID: nil)
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .otherWorkspace)
+        #expect(rig.keys.status == .unknown)
+        #expect(rig.session.workspaceOwnerID == "pro-a")
+    }
+
+    @Test("A cold launch of another Apple ID's session stays on the blocking screen")
+    func otherAppleIDOnLaunch() async {
+        let rig = makeRig(userID: "pro-b")
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.workspaceOwnerUserID)
+
+        await rig.model.start()
+
+        #expect(rig.model.stage == .otherWorkspace)
+        #expect(rig.keys.status == .unknown)
+    }
+
+    @Test("After the other workspace is erased she starts her own setup with a key and owns the phone")
+    func afterErase() async {
+        let rig = makeRig(userID: "pro-b")
+        defer { rig.cleanUp() }
+        rig.defaults.set("pro-a", forKey: DefaultsKey.workspaceOwnerUserID)
+        await rig.model.start()
+        rig.defaults.removeObject(forKey: DefaultsKey.workspaceOwnerUserID)
+
+        await rig.model.didEraseOtherWorkspace()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        #expect(rig.session.workspaceOwnerID == "pro-b")
+    }
+
+    @Test("The owner signing back in opens her own workspace")
+    func ownerSignsBackIn() async throws {
+        let rig = makeRig(userID: nil)
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        await rig.model.start()
+
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+
+        #expect(rig.model.stage == .app)
+    }
+
     @Test("A first sign-in creates the key before the onboarding")
     func firstSignInCreatesKey() async throws {
         let rig = makeRig(userID: nil, seed: nil)
@@ -98,5 +155,6 @@ struct RootViewModelTests {
 
         #expect(rig.model.stage == .setup)
         #expect(rig.keys.status == .unlocked)
+        #expect(rig.session.workspaceOwnerID == "fake-apple-user")
     }
 }

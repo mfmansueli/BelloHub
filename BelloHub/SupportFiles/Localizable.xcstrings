@@ -156409,6 +156409,906 @@
         }
       }
     },
+    "otherWorkspace.erase" : {
+      "comment" : "Other workspace screen: button that asks to erase the other workspace from this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "امسحها وابدأ من جديد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Löschen und neu beginnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase it and start fresh"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase it and start fresh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L'effacer et repartir de zéro"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मिटाएँ और नए सिरे से शुरू करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus dan mulai dari awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellalo e ricomincia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar e começar do zero"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar e começar do zero"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sil ve sıfırdan başla"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirm" : {
+      "comment" : "Other workspace screen: destructive confirmation button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المسح نهائيًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endgültig löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase for good"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase for good"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer définitivement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हमेशा के लिए मिटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus selamanya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancella per sempre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar para sempre"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar para sempre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalıcı olarak sil"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirmMessage" : {
+      "comment" : "Other workspace screen: confirmation message before erasing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بمعرّف Apple الخاص بك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deiner Apple-ID lassen sie sich nicht exportieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu ID de Apple."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre identifiant Apple."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple ID से एक्सपोर्ट नहीं किया जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Apple ID kamu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo ID Apple."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes, registros e fotos dele são apagados deste iPhone para sempre. Não dá para exportá-los com o seu ID Apple."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com o seu ID Apple."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Kimliğinizle dışa aktarılamazlar."
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirmTitle" : {
+      "comment" : "Other workspace screen: confirmation title before erasing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل تريد مسح مساحة العمل الأخرى؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den anderen Arbeitsbereich löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase the other workspace?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase the other workspace?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer l'autre espace de travail ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा वर्कस्पेस मिटाएँ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus ruang kerja lain?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellare l'altro spazio di lavoro?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar o outro espaço de trabalho?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar o outro espaço de trabalho?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diğer çalışma alanı silinsin mi?"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.error" : {
+      "comment" : "Other workspace screen: the vault could not be emptied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر علينا مسح مساحة عمل هذا iPhone. حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wir konnten den Arbeitsbereich dieses iPhones nicht löschen. Versuche es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We could not erase this iPhone's workspace. Try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "We could not erase this iPhone's workspace. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hemos podido borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nous n'avons pas pu effacer l'espace de travail de cet iPhone. Réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हम इस iPhone का वर्कस्पेस नहीं मिटा सके। फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kami tidak bisa menghapus ruang kerja iPhone ini. Coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non siamo riusciti a cancellare lo spazio di lavoro di questo iPhone. Riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não conseguimos apagar o espaço de trabalho deste iPhone. Tente novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível apagar o espaço de trabalho deste iPhone. Tente de novo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'un çalışma alanını silemedik. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "otherWorkspace.export.message" : {
+      "comment" : "Other workspace screen: how the owner exports before the workspace is erased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل الدخول بمعرّف Apple الذي أنشأها وصدّر كل شيء من الخصوصية والأمان قبل مسحها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich mit der Apple-ID an, die ihn erstellt hat, und exportiere alles unter Datenschutz und Sicherheit, bevor du ihn löschst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el ID de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous avec l'identifiant Apple qui l'a créé et exportez tout dans Confidentialité et sécurité avant de l'effacer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मिटाने से पहले उसे बनाने वाले Apple ID से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk dengan Apple ID yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi con l'ID Apple che l'ha creato ed esporta tutto da Privacy e sicurezza prima di cancellarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entre com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de apagar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicie sessão com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de o apagar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Silmeden önce onu oluşturan Apple Kimliği ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın."
+          }
+        }
+      }
+    },
+    "otherWorkspace.export.title" : {
+      "comment" : "Other workspace screen: notice title about keeping a copy first.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل تريد الاحتفاظ بنسخة؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Möchtest du eine Kopie behalten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Want to keep a copy?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Want to keep a copy?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous voulez en garder une copie ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या आप इसकी कॉपी रखना चाहती हैं?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingin menyimpan salinannya?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuoi tenerne una copia?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quer guardar uma cópia?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quer guardar uma cópia?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir kopyasını saklamak ister misiniz?"
+          }
+        }
+      }
+    },
+    "otherWorkspace.message" : {
+      "comment" : "Other workspace screen: why nothing opens.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العملاء والسجلات على هذا iPhone تخص معرّف Apple آخر. لحمايتها، تبقى مغلقة ما دام تسجيل الدخول بهذا المعرّف."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Kundschaft und die Daten auf diesem iPhone gehören zu einer anderen Apple-ID. Zu ihrem Schutz bleiben sie geschlossen, solange du mit dieser angemeldet bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y fichas de este iPhone pertenecen a otro ID de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les clients et les données de cet iPhone appartiennent à un autre identifiant Apple. Pour les protéger, ils restent fermés avec cet identifiant-ci."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone के क्लाइंट और रिकॉर्ड किसी दूसरे Apple ID के हैं। उनकी सुरक्षा के लिए, जब तक आप इस ID से साइन इन हैं, वे बंद रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien dan catatan di iPhone ini milik Apple ID lain. Untuk melindunginya, semuanya tetap tertutup selama kamu masuk dengan Apple ID ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I clienti e i dati su questo iPhone appartengono a un altro ID Apple. Per proteggerli, restano chiusi finché hai effettuato l'accesso con questo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você estiver conectado com este."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes e registos deste iPhone pertencem a outro ID Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com este."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'daki müşteriler ve kayıtlar başka bir Apple Kimliği'ne ait. Onları korumak için bu kimlikle oturum açıkken kapalı kalırlar."
+          }
+        }
+      }
+    },
+    "otherWorkspace.signOut" : {
+      "comment" : "Other workspace screen: primary button, signs out so the owner's Apple ID can sign in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسجيل الدخول بمعرّف Apple آخر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit einer anderen Apple-ID anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with another Apple ID"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in with another Apple ID"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro ID de Apple"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro Apple ID"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro Apple ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter avec un autre identifiant Apple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरे Apple ID से साइन इन करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk dengan Apple ID lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi con un altro ID Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrar com outro ID Apple"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sessão com outro ID Apple"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Başka bir Apple Kimliği ile oturum aç"
+          }
+        }
+      }
+    },
+    "otherWorkspace.title" : {
+      "comment" : "Shown when an Apple ID signs in on an iPhone that holds another professional's workspace: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحتوي هذا iPhone على مساحة عمل أخرى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem iPhone ist ein anderer Arbeitsbereich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone holds another workspace"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone holds another workspace"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone contient un autre espace de travail"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone पर किसी और का वर्कस्पेस है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone ini menyimpan ruang kerja lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone contiene un altro spazio di lavoro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tem outro espaço de trabalho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tem outro espaço de trabalho"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'da başka bir çalışma alanı var"
+          }
+        }
+      }
+    },
     "patch.area" : {
       "comment" : "Field label: where on the body the test was done",
       "extractionState" : "manual",

@@ -45,7 +45,7 @@ final class AccountService {
         defer { isDeleting = false }
         do {
             let outcome = try await serverOutcome(for: request)
-            try await wipeDevice()
+            try await wipeDevice(deletingSeed: true)
             return outcome
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
@@ -58,6 +58,14 @@ final class AccountService {
 
     func dismissError() {
         errorMessage = nil
+    }
+
+    /// Erases the workspace another Apple ID left on this iPhone (D-B): the vault and the account's local settings go,
+    /// her server account is not touched (the signed-in user is someone else). The seed stays in the Keychain: it is
+    /// an iCloud Keychain item, and deleting it from here could remove the key of that professional's other iPhone
+    /// (ASSUMPTION-3 in docs/agent-notes/flow-session.md). Throws when the vault could not be emptied.
+    func eraseWorkspaceOnThisIPhone() async throws {
+        try await wipeDevice(deletingSeed: false)
     }
 
     // MARK: - Private
@@ -77,11 +85,11 @@ final class AccountService {
         return outcome
     }
 
-    private func wipeDevice() async throws {
+    private func wipeDevice(deletingSeed: Bool) async throws {
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
         try await repository.wipeEverything()
         keyManager.lock()
-        try keyStore.deleteSeed()
+        if deletingSeed { try keyStore.deleteSeed() }
         for key in DefaultsKey.clearedOnAccountDeletion {
             defaults.removeObject(forKey: key)
         }
