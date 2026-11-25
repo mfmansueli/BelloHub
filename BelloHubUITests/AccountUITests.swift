@@ -165,8 +165,8 @@ final class AccountUITests: XCTestCase {
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.field.'")).firstMatch
         XCTAssertTrue(field.waitForExistence(timeout: 8))
         field.swipeLeft()
-        let action = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.services.action.'"))
-            .firstMatch
+        let action = app.buttons
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.services.action.'")).firstMatch
         XCTAssertTrue(action.waitForExistence(timeout: 5))
         action.tap()
         XCTAssertTrue(app.buttons["recordTemplate.services.save"].waitForExistence(timeout: 5), "the services sheet")
