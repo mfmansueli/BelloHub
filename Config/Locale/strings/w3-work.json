@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "patch.edit.title",
+   "Title of the patch test sheet when she opens a saved test to change it (the result she read later, the date, a note).",
+   "Patch test",
+   "Teste de alergia",
+   "Teste de alergia",
+   "Prueba de alergia",
+   "Prueba de alergia",
+   "Patch test",
+   "Test cutané",
+   "Allergietest",
+   "Alerji testi",
+   "Uji alergi",
+   "एलर्जी टेस्ट",
+   "اختبار الحساسية"
+  ],
+  [
+   "patch.saveChanges",
+   "Primary button of the patch test sheet when she opened a saved test: saves her changes.",
+   "Save changes",
+   "Salvar alterações",
+   "Guardar alterações",
+   "Guardar cambios",
+   "Guardar cambios",
+   "Salva modifiche",
+   "Enregistrer les modifications",
+   "Änderungen speichern",
+   "Değişiklikleri kaydet",
+   "Simpan perubahan",
+   "बदलाव सहेजें",
+   "حفظ التغييرات"
+  ],
+  [
+   "health.patch.openHint",
+   "VoiceOver hint on a saved patch test row: tapping opens it to change it.",
+   "Opens this patch test to change it.",
+   "Abre este teste de alergia para alterar.",
+   "Abre este teste de alergia para o alterar.",
+   "Abre esta prueba de alergia para cambiarla.",
+   "Abre esta prueba de alergia para cambiarla.",
+   "Apre questo patch test per modificarlo.",
+   "Ouvre ce test cutané pour le modifier.",
+   "Öffnet diesen Allergietest zum Ändern.",
+   "Bu alerji testini değiştirmek için açar.",
+   "Membuka uji alergi ini untuk diubah.",
+   "इस एलर्जी टेस्ट को बदलने के लिए खोलता है।",
+   "يفتح اختبار الحساسية هذا لتعديله."
+  ]
+ ]
+}

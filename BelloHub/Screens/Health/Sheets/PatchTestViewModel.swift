@@ -6,7 +6,8 @@
 import Foundation
 import Observation
 
-/// The "Record patch test" sheet: what was tried, where, for how long the skin was watched and what happened.
+/// The patch test sheet: what was tried, where, for how long the skin was watched and what happened. It records a new
+/// test, or opens a saved one so she can change it, for example to note the result she read 48 hours later (CLI-05).
 @MainActor
 @Observable
 final class PatchTestViewModel: Identifiable {
@@ -18,22 +19,34 @@ final class PatchTestViewModel: Identifiable {
 
     private let clientID: UUID
     private let repository: any HealthRepository
-    /// Made once, so saving again after a failure updates the same entry instead of adding a second one.
+    /// The saved test she opened; nil for a new one.
+    private let stored: PatchTest?
+    /// Made once (or the saved test's own), so saving again after a failure updates the same entry instead of adding
+    /// a second one.
     private let patchTestID: UUID
 
     init(
         clientID: UUID,
+        existing: PatchTest? = nil,
         repository: any HealthRepository,
         now: @Sendable () -> Date = { Date() },
         makeID: @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.repository = repository
-        self.draft = PatchTestDraft(testedAt: now())
-        self.patchTestID = makeID()
+        self.stored = existing
+        self.draft = existing.map(PatchTestDraft.init(editing:)) ?? PatchTestDraft(testedAt: now())
+        self.patchTestID = existing?.id ?? makeID()
     }
 
-    var canSave: Bool { !isSaving && PatchTestRules.canSave(draft) }
+    /// She opened a saved test.
+    var isEditing: Bool { stored != nil }
+
+    var canSave: Bool {
+        guard !isSaving, PatchTestRules.canSave(draft) else { return false }
+        guard let stored else { return true }
+        return PatchTestRules.changes(draft, from: stored)
+    }
 
     /// Fire-and-forget entry point for the button; `saveAsync()` is what tests await.
     func save() {

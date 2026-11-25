@@ -57,4 +57,20 @@ struct PatchTestRulesTests {
         #expect(PatchTestResult.fallback == .reaction)
         #expect(PatchTestResult.allCases.filter(\.needsAttention) == [.mildReaction, .reaction])
     }
+
+    @Test("A saved test opens with what she saved and nothing else; Save needs a change")
+    func editing() {
+        let stored = PatchTest(
+            id: UUID(), clientID: UUID(), testedAt: TestClock.now, observedHours: 48, product: "Calming serum",
+            area: nil, result: .mildReaction, notes: nil
+        )
+        var opened = PatchTestDraft(editing: stored)
+        #expect(opened.product == "Calming serum" && opened.area.isEmpty && opened.notes.isEmpty)
+        #expect(opened.observedHours == 48 && opened.result == .mildReaction && opened.testedAt == TestClock.now)
+        #expect(!PatchTestRules.changes(opened, from: stored))
+        opened.notes = "   "
+        #expect(!PatchTestRules.changes(opened, from: stored), "blank text is stored as nothing, so no change")
+        opened.result = .noReaction
+        #expect(PatchTestRules.changes(opened, from: stored))
+    }
 }
