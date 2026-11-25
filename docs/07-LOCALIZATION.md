@@ -215,6 +215,14 @@ that list (colour, organise, towards, waiting list, holiday) stay in the en-GB o
 scripts/check-strings.py fails on *cancelled / cancelling* in en (app, booking pages, e-mails); the en-GB rule already
 fails on the American spellings it can see.
 
+**LANG-06 (decided 2026-11-26): one spelling of "email" per localization** (glossary row "email"). en and en-GB write
+*email* (AP and Apple's US style; GOV.UK and the UK press write *email* too, so en-GB needs no override); it *email*
+(feminine: *l'email, un'email, le email*), the form Italian apps and Apple use, and id *email* (KBBI). pt-BR, pt-PT and fr
+keep *e-mail*; de *E-Mail* (*E-Mail-Adresse*); es, es-MX and es-419 *correo* (*correo electrónico* when it must be explicit);
+tr *e-posta*; hi *ईमेल* (never *ई-मेल*); ar *البريد الإلكتروني*. `LANG-06` rules in scripts/check-strings.py fail on the
+other spellings in the app, the booking pages, the e-mails and (through check-legal-status.py) the legal texts; a
+`{email}` placeholder is not a word.
+
 **E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
 e-mail, in all fourteen localizations, to scripts/check-client-texts.py, which applies the client rules of
 scripts/check-strings.py (the second COPY-01 rule included) plus its `CLIENT_ADDRESS`, the polite client address (de Sie,
