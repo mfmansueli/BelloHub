@@ -70,3 +70,10 @@ The per-language "What to test" notes are in each file. For the build itself (H1
 The account already sells other apps (Cue Studio, Alba), so the Paid Apps agreement, tax, bank and the EU trader
 declaration are in place at account level. What is still missing for the store work is the App Store Connect API key
 (docs/14 item 3).
+
+## App Store Connect API key (checked 2026-11-25)
+
+Key ID `63C526Z998` (named "AppLocalizer" in App Store Connect, Team key, Admin), issuer `abe9afd2-7f7e-47d9-b09a-27fe2ad99c27`.
+The private key is `~/.appstoreconnect/private_keys/AuthKey_63C526Z998.p8` on the owner's Mac (mode 600), never in the
+repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200 with this app. The owner may later
+replace it with a key of its own for Bello Hub; then update this section.
