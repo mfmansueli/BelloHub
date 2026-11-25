@@ -32,6 +32,13 @@ enum AccountRules {
         return name.count > maxNameLength ? .tooLong : nil
     }
 
+    /// Whether Account shows the "Sign-in phone" fact. Sign in with Apple gives no phone, so for her the row would only
+    /// ever say "—" and read like something missing; the number clients reach is "WhatsApp for clients" (D62-1).
+    static func showsSignInPhone(method: SignInMethod?, phoneE164: String?) -> Bool {
+        let hasPhone = !(phoneE164?.trimmingCharacters(in: .whitespaces).isEmpty ?? true)
+        return hasPhone || method != .apple
+    }
+
     /// Whether the form holds something different from the stored profile.
     static func hasChanges(displayName: String, businessName: String, profile: ProfessionalProfile?) -> Bool {
         guard let profile else { return false }

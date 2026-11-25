@@ -82,6 +82,9 @@ final class AccountUITests: XCTestCase {
         openMore(app)
         app.tapButton("more.accountRow")
         XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        // Apple gives no phone: no empty "Sign-in phone" fact (the profession fact is there).
+        XCTAssertTrue(app.element("account.professionRow").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("account.phoneRow").exists, "an Apple account has no sign-in phone to show")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))

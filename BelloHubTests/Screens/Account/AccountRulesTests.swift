@@ -25,6 +25,15 @@ struct AccountRulesTests {
         #expect(AccountRules.businessNameIssue(String(repeating: "b", count: 61)) == .tooLong)
     }
 
+    @Test("The sign-in phone shows for a phone account, and for an Apple account only when it has a phone")
+    func signInPhone() {
+        #expect(AccountRules.showsSignInPhone(method: .phone, phoneE164: "+5511987654321"))
+        #expect(AccountRules.showsSignInPhone(method: .apple, phoneE164: "+5511987654321"))
+        #expect(!AccountRules.showsSignInPhone(method: .apple, phoneE164: nil))
+        #expect(!AccountRules.showsSignInPhone(method: .apple, phoneE164: "  "))
+        #expect(AccountRules.showsSignInPhone(method: .phone, phoneE164: nil), "a phone account always has the row")
+    }
+
     @Test("Changes are measured against the stored profile after cleaning")
     func changes() {
         let profile = makeProfile(name: "Maria Silva", business: "Glow")
