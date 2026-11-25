@@ -22,7 +22,8 @@ test.describe('booking (Bk-1 to Bk-8)', () => {
       // The server keeps a guest count, never guest names (API.md 5.8).
       guests: 1,
       // 60 minutes of facial plus 15 of eyebrow tint, for two people one after the other.
-      durationMinutes: 150,
+      // Each person gets the service; the add-on is booked once for the visit (server rules.ts).
+      durationMinutes: 135,
       client: { name: DEFAULTS.name, phone: '+5511987654321' },
     });
     expect(new Date(booking?.startsAt ?? '').toISOString()).toBe(startsAt);
