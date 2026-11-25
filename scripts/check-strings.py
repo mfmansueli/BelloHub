@@ -53,6 +53,43 @@ COPY_PENDING = {
     "recordHistory.error.retry", "recordHistory.error.save", "recordHistory.error.title", "recordHistory.loading",
     "recordHistory.missing.message", "recordHistory.title",
 }
+# LANG-01 / LANG-02 values waiting for the language pass because another slice was editing their file (flow-lang,
+# 2026-11-25; the exact before/after is in docs/agent-notes/flow-lang.md and flow-lang-pending.json). Empty it as they
+# are rewritten; never add new keys.
+LANG_PENDING = {
+    "account.delete.confirm.message", "account.delete.done.deviceOnly", "account.delete.done.server",
+    "account.delete.offer.message", "account.delete.subtitle", "account.signOut.subtitle", "aiSettings.ai.detail",
+    "aiSettings.cloud.detail", "aiSettings.fields.title", "alerts.mailbox.imported.message",
+    "alerts.mailbox.request.message", "alerts.mailbox.unmatched.message", "alerts.mailbox.unopened.message",
+    "alerts.section.fromClients", "br.confirm", "cl4.keyId", "clientProfile.record.export",
+    "clientProfile.record.title", "export.csv.client", "export.footer", "export.include.clients",
+    "export.include.photos.subtitle", "export.pdf.counts", "exportRecord.audience.client",
+    "exportRecord.audience.clientHint", "exportRecord.audience.doctorHint", "exportRecord.doc.fileSuffix",
+    "exportRecord.doc.title", "exportRecord.error.load", "exportRecord.footer", "exportRecord.intro",
+    "exportRecord.notes.clientCopy", "exportRecord.photos.detail", "exportRecord.ready.message", "exportRecord.title",
+    "help.topic.bookingLink.answer", "help.topic.bookingLink.question", "help.topic.deleteClient.answer",
+    "help.topic.deleteClient.question", "help.topic.export.question", "help.topic.freeRegistrations.answer",
+    "help.topic.freeRegistrations.question", "help.topic.whereData.question", "incident.action.advisedClient",
+    "incident.client", "incident.error.load", "incident.followUp", "incident.followUp.detail", "incident.intro",
+    "incident.save", "incident.saved.message", "incident.saved.title", "integrations.section.clients",
+    "integrations.subtitle", "languageRegion.clientTerm", "languageRegion.section.currency.subtitle",
+    "languageRegion.section.language.subtitle", "languageRegion.section.messages",
+    "languageRegion.section.pageLanguages.subtitle", "languageRegion.subtitle", "notificationSettings.birthdays",
+    "notificationSettings.checkIns", "notificationSettings.checkIns.subtitle",
+    "notificationSettings.followUps.subtitle", "notificationSettings.permission.ask.message",
+    "notificationSettings.permission.denied.message", "notificationSettings.quietHours.urgent",
+    "notificationSettings.reminders", "notificationSettings.section.forClients", "notificationSettings.subtitle",
+    "plan.feature.records", "plan.status.none.subtitle", "plan.subtitle", "privacy.clientData.note",
+    "privacy.hideNames.subtitle", "privacy.perClient", "privacy.perClient.subtitle", "privacy.retention.subtitle",
+    "privacy.section.clientData", "privacy.subtitle", "privacy.where.analytics.subtitle",
+    "products.chip.hint.private", "products.delete.message", "products.empty.message", "products.subtitle",
+    "recordHistory.empty.message", "recordHistory.error.load", "recordHistory.error.title", "recordHistory.loading",
+    "recordHistory.missing.message", "recordHistory.missing.title", "recordHistory.photo.noConsent",
+    "recordHistory.photos.private", "recordHistory.title", "services.aftercare.prompt", "services.empty.message",
+    "services.link.products.subtitle", "team.footer", "team.section.plans",
+}
+# Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
+LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
 MIXED_ADDRESS = {"clientEdit.stop.hint"}
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
@@ -87,6 +124,37 @@ STYLE_RULES = [
     ("pt-BR", "all", r"\bfichas? (privadas? )?(de atendimento|d[eo]st[ae] (atendimento|visita))\b",
      "COPY-02 pt-BR: a visit's record is registro"),
     ("pt-BR", "all", r"\blacrad[oa]s?\b", "COPY-02 pt-BR: sealed is selado (glossary)"),
+    # LANG-01 (docs/07 §4.3): no text assumes the gender of the professional or of the client. The client is the
+    # grammatical generic (pt/es/it "o/el/il cliente", fr "le client", hi masculine plural, ar العميل), never a feminine
+    # form; the professional is never described with a feminine adjective or noun.
+    ("pt-BR", "all", r"(?i)\b(a|da|na|à|pela|uma|esta|essa|sua|outra|nova|nenhuma) cliente\b|\b(as|das|nas|às|pelas|suas|novas|outras) clientes\b",
+     "LANG-01 pt-BR: the client is o cliente / os clientes"),
+    ("pt-PT", "all", r"(?i)\b(a|da|na|à|pela|uma|esta|essa|sua|outra|nova|nenhuma) cliente\b|\b(as|das|nas|às|pelas|suas|novas|outras) clientes\b",
+     "LANG-01 pt-PT: the client is o cliente / os clientes"),
+    ("pt-BR", "all", r"\b(você mesma|eu mesma|estiver conectada|é a dona)\b", "LANG-01 pt-BR: neutral to the professional"),
+    ("pt-PT", "all", r"\b(eu mesma|é a dona|É a dona)\b", "LANG-01 pt-PT: neutral to the professional"),
+    ("es", "all", r"(?i)\bclientas?\b|\b(tú|ti) misma\b|\bla dueña\b", "LANG-01 es: el cliente / los clientes, neutral to the professional"),
+    ("es-MX", "all", r"(?i)\bclientas?\b|\b(tú|ti) misma\b|\bla dueña\b", "LANG-01 es-MX: el cliente / los clientes, neutral to the professional"),
+    ("it", "all", r"(?i)\b(la|della|alla|dalla|sulla|nella|una|questa|nessuna) cliente\b|\b(le|delle|alle|dalle|sulle|nelle|tue|mie) clienti\b|\b(la titolare|te stessa)\b",
+     "LANG-01 it: il cliente / i clienti, neutral to the professional"),
+    ("fr", "all", r"\b[Cc]lientes?\b|\bla propriétaire\b", "LANG-01 fr: le client / les clients, neutral to the professional"),
+    ("hi", "all", r"(सकती|चाहती|करती|देखती|चुनती|कहलाती) हैं|ी हूँ|(करेंगी|देखेंगी|जाँचेंगी|लेंगी|छोड़ेंगी|सकेंगी)",
+     "LANG-01 hi: आप and the client take the masculine plural (सकते हैं), the app never says रही हूँ"),
+    ("ar", "all", r"عميلة|عميلات|العميلة|العميلات", "LANG-01 ar: the client is العميل / العملاء"),
+    ("en", "all", r"\b([Ss]he|her|hers|herself)\b", "LANG-01 en: they / the client, never she"),
+    # LANG-02 (docs/07 §4.4, glossary "client record" / "treatment record"): one word for the client's whole record and
+    # another for one visit's record, in every language.
+    ("es", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es: ficha (client) / registro (visit), never expediente"),
+    ("es-MX", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es-MX: ficha (client) / registro (visit), never expediente"),
+    ("pt-PT", "all", r"\b[Cc]ampos da ficha\b|\bficha de marcação\b", "LANG-02 pt-PT: ficha (client) / registo (visit)"),
+    ("pt-BR", "all", r"\bficha de agendamento\b", "LANG-02 pt-BR: a form is formulário"),
+    ("it", "all", r"\bscheda del trattamento\b|\b[Cc]ampi della scheda\b(?! trattamento)|\bscheda di prenotazione\b",
+     "LANG-02 it: scheda cliente (client) / scheda trattamento (visit)"),
+    ("fr", "all", r"(?i)\bfiches? (gratuites?|clients?)\b|\b(nouvelle|modifier la|archiver la|restaurer la) fiche\b(?! santé| de soin)|\bclé de (la )?fiche\b",
+     "LANG-02 fr: dossier (client) / fiche de soin (visit) / formulaire (form)"),
+    ("de", "all", r"\bFelder der Akte\b|\bdiese Akte ist gesperrt\b", "LANG-02 de: Akte (client) / Eintrag (visit)"),
+    ("id", "all", r"\b[Rr]ekam\b", "LANG-02 id: berkas klien (client) / catatan perawatan (visit)"),
+    ("hi", "all", r"उपचार रिकॉर्ड", "LANG-02 hi: ट्रीटमेंट रिकॉर्ड (glossary)"),
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
@@ -174,6 +242,8 @@ def check_style(catalog, errors):
                 continue
             if key in COPY_PENDING and why.startswith(("COPY-01", "COPY-02")):
                 continue
+            if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
+                continue
             languages = lib.LOCALIZATIONS if language == "*" else [language]
             for code in languages:
                 for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
@@ -228,6 +298,8 @@ def check_web_style(errors):
                 continue
             for key, text in texts:
                 if key in COPY_PENDING and why.startswith(("COPY-01", "COPY-02")):
+                    continue
+                if (key in LANG_PENDING or key in LANG_EXAMPLES) and why.startswith("LANG-"):
                     continue
                 match = re.search(pattern, text)
                 if match:

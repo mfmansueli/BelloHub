@@ -1,6 +1,6 @@
 # 07 · Localization
 
-**Ten languages, fourteen localizations, from the first screen** (D24). Brazil and Europe open first (D36, wave 1); every other market is built in parallel and opened later. Regions, laws, channels and rollout are in `16-MARKETS.md`; this file is about language, formatting and how strings are built.
+**Ten languages, fourteen localizations, from the first screen** (D24). Market priority is English first (`en`, `en-GB`), then Brazil (`pt-BR`), then every other localization (D65, which replaces the "Brazil and Europe first" order of D36 for language work). Regions, laws, channels and rollout are in `16-MARKETS.md`; this file is about language, formatting and how strings are built.
 
 Localization is not translation at the end: **every string is written in all fourteen localizations in the same change that adds it** (`CLAUDE.md` §5), the build fails otherwise (`scripts/check-strings.sh`, created in S1), and S11 is the review pass.
 
@@ -8,12 +8,12 @@ Localization is not translation at the end: **every string is written in all fou
 
 | Id | Language | Where it is used | Direction | Address and tone | How it is made |
 |---|---|---|---|---|---|
-| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct. **The reference voice.** *Ficha* is the client record, *registro* one visit (§4.2) | Written natively first |
+| `pt-BR` | Portuguese (Brazil) | Brazil | LTR | *você*, friendly, direct; the first market after English (D65). *Ficha* is the client record, *registro* one visit (§4.2) | Adapted natively from the English master |
 | `pt-PT` | Portuguese (Portugal) | Portugal | LTR | warm and polite, **avoids "você"** ("a sua marcação") | Written natively (not a copy of pt-BR) |
 | `es-MX` | Spanish (Mexico) | Mexico, US Spanish speakers | LTR | *tú*, friendly | Written natively |
 | `es-419` | Spanish (Latin America) | Argentina, Colombia, Chile, Peru, rest of Latin America | LTR | *tú*-neutral (voseo is **not** used in v1) | **Derived** from `es-MX` (§2.3) |
 | `es` | Spanish (Spain) | Spain | LTR | *tú*, friendly | Written natively |
-| `en` | English (US) | United States; also the **source language** of the catalog | LTR | friendly and short | Written natively |
+| `en` | English (US) | United States; also the **source language** of the catalog | LTR | friendly and short; **the master of every text** (D65, §4) | Written first |
 | `en-GB` | English (UK) | UK, Ireland, Australia, New Zealand, South Africa, India | LTR | friendly, British spelling (*colour, organise, programme*) | **Derived** from `en` (§2.3) |
 | `it` | Italian | Italy | LTR | app: *tu*; client web pages: *tu* (beauty sector register) | Written natively |
 | `fr` | French | France (also Belgium, Switzerland, Canada fall back to it) | LTR | **vous** everywhere | Written natively |
@@ -35,7 +35,7 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 - **String Catalogs**: `Localizable.xcstrings` (source language `en`) and `InfoPlist.xcstrings` (permission texts; display name stays "Bello Hub"). Localizations: `pt-BR`, `pt-PT`, `es-MX`, `es-419`, `es`, `en`, `en-GB`, `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`. Set `knownRegions` in the project and `CFBundleLocalizations` accordingly (through `Config/App.xcconfig` keys where possible; `check-project-settings.sh` verifies the list).
 - **Keys are semantic and hierarchical**: `home.nextUp.title`, `clients.filter.dueToReturn`, `policy.cancel.free24`. Never use the English sentence as the key. `String(localized:)` / `LocalizedStringResource` everywhere, including enum labels and notification texts.
 - **Plurals** through catalog plural variations. Languages differ: `pt`, `es`, `it`, `fr`, `de`, `tr`, `en` use `one`/`other` (plus `many` for `fr`, `es`, `it`, `pt` in large-number contexts: let the editor offer the categories); `id` has only `other`; `hi` has `one`/`other`; **`ar` has six categories** (`zero`, `one`, `two`, `few`, `many`, `other`) and every plural key must provide all of them. Never concatenate "1 visit" + "s".
-- **Gender and inclusive wording**: prefer neutral constructions ("Cliente", "Persona", "Kund:in" **not**; use "Kundschaft" or the person's name). Where a gendered form is unavoidable use the prototype's convention (`es-MX`: "clienta o cliente"). Do not use gender stars, colons or slashes in German UI; rephrase.
+- **Gender and inclusive wording**: no text assumes the gender of the professional or of the client (LANG-01, §4.3). Prefer neutral constructions ("Persona", the person's name; German "Kundschaft", never "Kund:in"); where the grammar needs a gender, use the language's grammatical generic as §4.3 sets it per language, never a doubled "clienta o cliente". Do not use gender stars, colons or slashes in German UI; rephrase.
 - **Turkish casing**: never call `.uppercased()`/`.lowercased()` on user-facing text without a locale (`İ`/`ı`); use `localizedUppercase` / `uppercased(with:)`. The design avoids all-caps labels, so this mostly matters for search and sorting.
 
 ### 2.2 Resolution and settings
@@ -67,6 +67,8 @@ Mark every string that no native has read as `needs_review` in the catalog (stat
 `LocalePrefs`: `businessLocalizationID` (one of the fourteen, default from the device region and language), `regionCode` (a `RegionPreset`), `currencyCode`, `weekStart`, `use24Hour`, `bookingLocaleIDs` (languages the public page offers; the business localization is always on). The preset suggests `bookingLocaleIDs` (for Brazil: `pt-BR` and `en`). Changing the business localization re-renders previews instantly and never rewrites past messages or records. Stored in the vault (non-sensitive), published to `publicProfiles` (`locales`, `defaultLocale`, `currencyCode`, `timeZoneID`, `regionCode`).
 
 ## 4. Glossary and vocabulary
+
+**English first (owner, 2026-11-25; D65).** Every text is written in English first; the English is the master and each localization adapts it to its market: same idea, claim and structure, in native words and idiom, never word for word. When the English idea does not land in a market, that market alone carries its own version (it may have its own idea) and the English master stays as it is; the reason is written in the slice's notes. Language form (address, gender, register, the trade's own term) is the translator's call in every localization, English included.
 
 `docs/strings/glossary.csv` is the **single source** for product terms. It currently has columns for `pt-BR, pt-PT, es-MX, es, en` (46 terms). **In S1 extend it** with columns `es-419` (derived), `en-GB` (derived), `it`, `fr`, `de`, `tr`, `id`, `hi`, `ar`, writing each term natively in the product voice, and keep the file the one place where a product term is decided. Rules: one term, one translation, everywhere (app, web, emails, templates).
 
@@ -106,6 +108,75 @@ cliente" for everything they keep about a client; *prontuário* is the clinical 
 `check-strings.sh --final` fails on *prontuário*, *lacrado*, "registro da cliente" and "ficha do atendimento"
 (`COPY-02` rules). Keys still waiting for this pass are listed in `COPY_PENDING` in scripts/check-strings.py and in
 docs/agent-notes/flow-copy2.md; that set only shrinks.
+
+### 4.3 Grammatical gender (LANG-01, decided 2026-11-25)
+
+Most professionals are women, but not all: barbers, male aestheticians, men's salons in the Gulf, many of the Indian
+market. Their clients are men and women. So **no text in the app, on the booking pages, in e-mails, push or legal
+assumes the gender of the professional or of the client**. The feminine is allowed only in marketing aimed at a
+women-majority niche (an ad, a social post or a landing page for nails, lashes, brows or skin care) in pt-BR, pt-PT,
+es, es-MX, es-419, it and fr, when docs/MARKETING.md and the marketing agent approve that campaign; the Appolium site
+pages and the App Store listing speak to every professional and stay neutral. In hi and ar marketing stays neutral too.
+
+How each language does it (the client keeps the professional's own term from onboarding; these are the defaults):
+
+| Language | To the professional | About the client |
+|---|---|---|
+| pt-BR, pt-PT | no adjective or participle that agrees with her: "quando a conexão voltar" (not "quando estiver conectada"), "Prefiro escrever" (not "Escrever eu mesma"), "A conta é sua" (not "Você é a dona"); pt-PT never "lembra-a" / "bloqueia-a" about her | the generic *o cliente / os clientes* (do, ao, pelo, este, um); prefer *cada cliente*, the plural or the name; pronouns *ele* / "os próprios dados" |
+| es, es-MX, es-419 | no *sola, lista, tú misma, la dueña*: "por tu cuenta", "La cuenta es tuya", "para una sola persona" | *el cliente / los clientes*; **never *clienta***, never "clienta o cliente" |
+| it | no *sola, pronta, te stessa, la titolare*: "L'account è tuo", "per una sola persona" | *il cliente / i clienti* (del, al, dal, questo, un, nessun) |
+| fr | *vous* is already neutral; no *seule, prête, la propriétaire* about her: "Le compte est à vous" | *le client / les clients* (du, au, ce, un); never *cliente*; rephrase "Quand doit-elle revenir" as "Quand revoir %@" |
+| hi | आप always takes the masculine plural, Hindi's standard generic: *सकते हैं, करते हैं, देखते हैं, जाँचेंगे*; the app never speaks as a gendered "I" (*सुना जा रहा है*, not *मैं सुन रही हूँ*); questions in her voice are impersonal (*क्या मेरा डेटा ले जाया जा सकता है?*) | *क्लाइंट* with masculine plural verbs (*क्लाइंट चुनते हैं*, *दूसरे क्लाइंट*); feminine verbs stay only where the subject is a feminine noun (*फ़ोटो रहती हैं, बुकिंग दिखती हैं*) |
+| ar | §4.1 (verbal nouns, يُرجى / يمكن, no gendered harakat) | *العميل / العملاء* with masculine agreement, Arabic's generic; **never العميلة / العميلات** |
+| de | *du* is neutral; no feminine noun for her ("Inhaberin"): "Das Konto gehört dir" | *Kundschaft* for the clientele; **one person is *die Person* or the name**, not "die Kundschaft" ("Von der Person gesendet", "schreib der Person") |
+| en, en-GB | *you* | *they / their* or "the client", never *she / her* (an example of one real dictated note may say "She responded well") |
+| tr, id | no grammatical gender; never *Hanım*, *Bayan* or *Ibu* as a default address | *müşteri*, *klien* |
+
+`check-strings.sh --final` fails on what a script can see (`LANG-01` rules in scripts/check-strings.py): the
+feminine client forms above in pt, es, it, fr and ar, Hindi feminine verbs with आप or a client, the feminine nouns
+and adjectives for her listed above, and *she / her* in en (examples in `LANG_EXAMPLES` are exempt). Keys whose file
+another slice was editing are in `LANG_PENDING` and in docs/agent-notes/flow-lang.md; that set only shrinks.
+
+### 4.4 The client's record and one visit's record (LANG-02, decided 2026-11-25)
+
+Each language has one word for everything kept about a client (glossary "client record") and another for what she
+writes about one visit (glossary "treatment record"); the two never swap, and neither names a form. Clinical words
+(*prontuário, expediente, rekam, उपचार*) are not used: Bello Hub is an organizer, not a clinic.
+
+| Language | Client's whole record | One visit's record | A form (booking form, its key, templates) |
+|---|---|---|---|
+| en | record ("the client's record") | record / treatment record | form |
+| pt-BR | ficha (§4.2) | registro | formulário (*ficha de saúde* = health form) |
+| pt-PT | ficha | registo | formulário |
+| es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
+| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
+| fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*fiche santé* = health form) |
+| de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen |
+| tr | müşteri dosyası | uygulama kaydı / kayıt | form |
+| id | **berkas klien** (never *rekam*, a calque of *rekam medis*) | catatan perawatan / catatan | formulir |
+| hi | क्लाइंट का रिकॉर्ड | ट्रीटमेंट रिकॉर्ड | फ़ॉर्म |
+| ar | سجل العميل | سجل الجلسة | نموذج / استمارة صحية |
+
+`LANG-02` rules in scripts/check-strings.py fail on the misuses a script can see (es *expediente*, "Campos de la
+ficha" for the visit fields, it *scheda del trattamento* / "Campi della scheda", fr "fiches gratuites" / "Nouvelle
+fiche", de "Felder der Akte", id *rekam*, hi *उपचार रिकॉर्ड*, a form called *ficha / scheda / fiche*).
+
+### 4.5 Native review of every localization (2026-11-25)
+
+| Language | Address: professional / clients | Register and trade words (what a professional there really says) |
+|---|---|---|
+| en / en-GB | you / you | short, warm, plain; US spelling in `en`, British in `en-GB` (derived) |
+| pt-BR | você / você | "agendamento, horário, atendimento, ficha, retorno"; *selado* not *lacrado* |
+| pt-PT | no *você* (verb or "o seu") / same | "marcação, desmarcar, telemóvel, registo, ficheiro, guardar"; avoid the 3rd-person object pronoun *-a* about her |
+| es | tú / tú (beauty trade in Spain uses *tú* with clients) | "cita, móvil, coste, rellenar"; *vosotros* only in plural address |
+| es-MX, es-419 | tú / tú (no voseo) | "cita, celular, agendar, llenar, inasistencia" |
+| it | tu / tu | "appuntamento, scheda cliente, scheda trattamento, patch test, richiamo" |
+| fr | vous / vous | "rendez-vous, dossier client, fiche de soin, prestation, test cutané" |
+| de | du / Sie | "Termin, absagen, Akte, Eintrag, Kundschaft (collective) or die Person (one)"; no gender stars |
+| tr | siz / siz | "randevu, iptal, müşteri dosyası, uygulama kaydı"; polite imperative (*deneyin*), never *sen* forms |
+| id | kamu / Anda | "janji temu, berkas klien, catatan perawatan, layanan" |
+| hi | आप / आप | Devanagari loanwords the trade uses (अपॉइंटमेंट, क्लाइंट, बुकिंग, ट्रीटमेंट); आप + masculine plural (§4.3) |
+| ar | neutral (§4.1) / neutral | Modern Standard with Gulf-friendly words (موعد، الجوال، سجل العميل); Arabic punctuation |
 
 ## 5. Profession catalog
 
