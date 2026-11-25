@@ -270,6 +270,22 @@
    {
     "*": "عدد المواعيد القادمة التي تستخدم هذه الخدمة: %lld، وتبقى محجوزة."
    }
+  ],
+  [
+   "messageClient.link.none",
+   "Message sheet and quick-reply preview (SET-08): her booking page is not online (no address yet, paused or not published), so a message goes out without her link and the words leading to it.",
+   "Your booking page isn't online, so this message goes without your link.",
+   "Sua página de agendamento não está no ar, então esta mensagem vai sem o seu link.",
+   "A sua página de marcações não está online, por isso esta mensagem segue sem o seu link.",
+   "Tu página de reservas no está en línea, así que este mensaje va sin tu enlace.",
+   "Tu página de reservas no está en línea, así que este mensaje va sin tu enlace.",
+   "La tua pagina di prenotazione non è online, quindi questo messaggio parte senza il tuo link.",
+   "Votre page de réservation n’est pas en ligne : ce message part donc sans votre lien.",
+   "Deine Buchungsseite ist nicht online, deshalb geht diese Nachricht ohne deinen Link raus.",
+   "Rezervasyon sayfanız yayında değil, bu yüzden bu mesaj bağlantınız olmadan gider.",
+   "Halaman pemesananmu belum online, jadi pesan ini dikirim tanpa tautanmu.",
+   "आपका बुकिंग पेज ऑनलाइन नहीं है, इसलिए यह मैसेज आपके लिंक के बिना जाएगा।",
+   "صفحة الحجز غير متاحة على الإنترنت، لذلك تُرسل هذه الرسالة دون الرابط."
   ]
  ]
 }

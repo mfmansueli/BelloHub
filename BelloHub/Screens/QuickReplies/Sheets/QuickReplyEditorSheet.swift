@@ -138,6 +138,11 @@ struct QuickReplyEditorSheet: View {
                 .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                 .accessibilityIdentifier("quickReplyEditor.preview")
             Text("quickReplies.editor.previewNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            if viewModel.dropsLink(in: text) {
+                // SET-08: never a made-up link in the preview; the messages go without it until her page is online.
+                Text("messageClient.link.none").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("quickReplyEditor.noLinkNote")
+            }
         }
     }
 

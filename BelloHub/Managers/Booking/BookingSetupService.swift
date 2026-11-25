@@ -27,6 +27,9 @@ final class BookingSetupService {
     private(set) var quickReplies: [QuickReply] = []
     /// Whether `load` has read the vault at least once, so a screen can tell "not read yet" from "nothing stored".
     private(set) var hasLoaded = false
+    /// Whether her booking page is online now (`PublishState.isLive`), wired in `AppDependencies.connected()`. Read
+    /// on use, so a view that reads `messageLink` follows the publishing state. True by default (tests, previews).
+    @ObservationIgnored var isPageLive: @MainActor () -> Bool = { true }
 
     /// Looked up on each use, because the vault may be unavailable (nil) when the store could not be opened.
     private let source: @MainActor () -> (any BookingSetupRepository)?
@@ -46,6 +49,13 @@ final class BookingSetupService {
         self.now = now
         availability = .starter(timeZoneID: TimeZone.current.identifier)
         setup = .starter(now: now())
+    }
+
+    /// Her booking page as a message carries it (SET-08): only with an address and while the page is online, so no
+    /// message and no preview ever sends a client to a page that is not there. Nil means the message goes without it.
+    var messageLink: BookingLink? {
+        guard let slug = setup.slug, isPageLive() else { return nil }
+        return BookingLink(slug: slug)
     }
 
     // MARK: - Reading
