@@ -141,3 +141,9 @@ or disappear. The deep review decides.
 | 11 | Personalization/PersonalizationView (`personalization.error.title`) | Saving the wording failed | CANDIDATE: inline notice |
 
 Not counted: the account deletion sheet (Account), the paywall sheet, the restore sheet on Locked (sheets, not dialogs).
+
+## Final checks (2026-11-25)
+
+- scripts/check-warnings.sh: zero warnings on simulator, device, Release and the test targets.
+- scripts/test.sh fast: Result: Passed: 2644 passed, 0 failed, 0 skipped, 0 expected failures in 116 s
+- UI: AccountUITests.testPlanScreenAndPaywall, MoreUITests.testManagingTagsAndRecordFields and all of HomeUITests: 9 passed.

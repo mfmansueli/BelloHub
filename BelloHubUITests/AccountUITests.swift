@@ -5,9 +5,9 @@
 
 import XCTest
 
-/// Stage S10, screens 7.1 to 7.4 and 7.6 to 7.10: Language and region changes the previews, the recovery key is
-/// revealed behind Face ID and confirmed, the Plan screen buys through the test store, and the paywall opens on the
-/// 11th registration. One flow per test, in the UISmoke plan.
+/// Stage S10, screens 7.1 to 7.4 and 7.6 to 7.10: Language and region changes the previews, the optional backup key is
+/// revealed behind Face ID, the Plan screen buys through the test store, and the paywall opens on the 11th
+/// registration. One flow per test, in the UISmoke plan.
 @MainActor
 final class AccountUITests: XCTestCase {
     override func setUp() async throws {
