@@ -2432,91 +2432,91 @@
       }
     },
     "account.field.phone" : {
-      "comment" : "Account: label of the phone fact.",
+      "comment" : "Account: label of the phone she signs in with (not shown to clients; the clients' WhatsApp is set in Booking page).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رقم واتساب"
+            "value" : "هاتف تسجيل الدخول"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WhatsApp-Nummer"
+            "value" : "Anmeldenummer"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "WhatsApp number"
+            "value" : "Sign-in phone"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WhatsApp number"
+            "value" : "Sign-in phone"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Número de WhatsApp"
+            "value" : "Teléfono de acceso"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Número de WhatsApp"
+            "value" : "Teléfono de acceso"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Número de WhatsApp"
+            "value" : "Teléfono de acceso"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Numéro WhatsApp"
+            "value" : "Téléphone de connexion"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WhatsApp नंबर"
+            "value" : "साइन-इन फ़ोन"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nomor WhatsApp"
+            "value" : "Nomor untuk masuk"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Numero WhatsApp"
+            "value" : "Telefono di accesso"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Número do WhatsApp"
+            "value" : "Telefone de acesso"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Número de WhatsApp"
+            "value" : "Telefone de acesso"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "WhatsApp numarası"
+            "value" : "Giriş telefonu"
           }
         }
       }
@@ -33415,6 +33415,96 @@
         }
       }
     },
+    "bookingSettings.link.addService" : {
+      "comment" : "Main button of the booking link card while the page cannot go online because no service is offered: opens Services.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة خدمة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Leistung hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a service"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add a service"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadir un servicio"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar un servicio"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar un servicio"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter une prestation"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेवा जोड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambah layanan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiungi un servizio"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar um serviço"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar um serviço"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hizmet ekle"
+          }
+        }
+      }
+    },
     "bookingSettings.link.copied" : {
       "comment" : "Button state after the link was copied.",
       "extractionState" : "manual",
@@ -34131,6 +34221,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Randevu bağlantınız"
+          }
+        }
+      }
+    },
+    "bookingSettings.link.viewPage" : {
+      "comment" : "Button on the booking link card and Share your link, once the page is online: opens her live booking page inside the app, as clients see it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض صفحتي"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Meine Seite ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View my page"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "View my page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver mi página"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver mi página"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver mi página"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voir ma page"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मेरा पेज देखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lihat halamanku"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedi la mia pagina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver minha página"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver a minha página"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfamı gör"
           }
         }
       }
@@ -36031,6 +36211,186 @@
         }
       }
     },
+    "bookingSettings.requirements.hours" : {
+      "comment" : "Readiness checklist row: her weekly hours (opens Availability). Never blocks going online.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ساعات عملك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Zeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your hours"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your hours"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu horario"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus horarios"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus horarios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos horaires"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jam kerjamu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi orari"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus horários"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O seu horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çalışma saatleriniz"
+          }
+        }
+      }
+    },
+    "bookingSettings.requirements.hoursStarter" : {
+      "comment" : "Readiness checklist: under her hours while they are still the suggested starter week she never changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ساعات مقترحة. راجعيها قبل أن تحجز العميلات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vorgeschlagene Zeiten. Prüfe sie, bevor jemand bucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suggested hours. Check them before clients book."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suggested hours. Check them before clients book."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horario sugerido. Revísalo antes de que te reserven."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horarios sugeridos. Revísalos antes de que te reserven."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horarios sugeridos. Revísalos antes de que te reserven."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horaires suggérés. Vérifiez-les avant les premières réservations."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सुझाए गए समय। क्लाइंट के बुक करने से पहले इन्हें देख लें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jam yang disarankan. Cek dulu sebelum klien booking."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Orari suggeriti. Controllali prima che la clientela prenoti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horários sugeridos. Confira antes que as clientes agendem."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Horário sugerido. Confirme-o antes de os clientes marcarem."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Önerilen saatler. Müşteriler randevu almadan önce kontrol edin."
+          }
+        }
+      }
+    },
     "bookingSettings.requirements.link" : {
       "comment" : "Label for the booking link address requirement.",
       "extractionState" : "manual",
@@ -36398,85 +36758,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يحتوي متجرك على جميع المعلومات المطلوبة للنشر متى أردت."
+            "value" : "صفحتك فيها كل ما تحتاجه. انشريها متى شئتِ."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Geschäft verfügt über alle erforderlichen Angaben und kann online gehen."
+            "value" : "Deine Seite hat alles, was sie braucht. Geh online, wann du willst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your store has all required information. You can go online whenever you are ready."
+            "value" : "Your page has everything it needs. Go online whenever you are ready."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your store has all required information. You can go online whenever you are ready."
+            "value" : "Your page has everything it needs. Go online whenever you are ready."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu tienda tiene toda la información necesaria para publicarse en cualquier momento."
+            "value" : "Tu página tiene todo lo necesario. Publícala cuando quieras."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu tienda tiene toda la información necesaria para publicarse en cualquier momento."
+            "value" : "Tu página tiene todo lo necesario. Publícala cuando quieras."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu tienda tiene toda la información necesaria para publicarse en cualquier momento."
+            "value" : "Tu página tiene todo lo necesario. Publícala cuando quieras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre salon dispose de toutes les informations nécessaires pour être mis en ligne."
+            "value" : "Votre page a tout ce qu’il faut. Mettez-la en ligne quand vous voulez."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी दुकान की सभी आवश्यक जानकारी पूरी है। आप कभी भी ऑनलाइन जा सकते हैं।"
+            "value" : "आपके पेज में ज़रूरी सब कुछ है। जब चाहें ऑनलाइन जाएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tokomu sudah memiliki semua informasi yang diperlukan untuk online."
+            "value" : "Halamanmu sudah lengkap. Online kapan pun kamu siap."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo negozio ha tutte le informazioni necessarie per andare online."
+            "value" : "La tua pagina ha tutto ciò che serve. Vai online quando vuoi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua loja tem todas as informações necessárias para entrar no ar a qualquer momento."
+            "value" : "Sua página tem tudo o que precisa. Fique online quando quiser."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua loja tem todas as informações necessárias para entrar no ar a qualquer momento."
+            "value" : "A sua página tem tudo o que precisa. Fique online quando quiser."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mağazanız gerekli tüm bilgilere sahip. İstediğiniz zaman çevrimiçi olabilirsiniz."
+            "value" : "Sayfanızda gereken her şey var. Hazır olduğunuzda çevrimiçi olun."
           }
         }
       }
@@ -36932,91 +37292,91 @@
       }
     },
     "bookingSettings.requirements.workplace" : {
-      "comment" : "Label for the store/workplace location address requirement.",
+      "comment" : "Readiness checklist row: where she works (the address shown to clients; optional).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "موقع المتجر"
+            "value" : "مكان عملك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Standortadresse"
+            "value" : "Wo du arbeitest"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Store location"
+            "value" : "Where you work"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Store location"
+            "value" : "Where you work"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dirección del centro"
+            "value" : "Dónde atiendes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dirección del negocio"
+            "value" : "Dónde atiendes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dirección del negocio"
+            "value" : "Dónde atiendes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adresse du salon"
+            "value" : "Où vous travaillez"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दुकान का स्थान"
+            "value" : "आप कहाँ काम करती हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lokasi toko"
+            "value" : "Tempat kamu bekerja"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indirizzo del locale"
+            "value" : "Dove lavori"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Endereço da loja"
+            "value" : "Onde você atende"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Morada da loja"
+            "value" : "Onde atende"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İşletme adresi"
+            "value" : "Nerede çalışıyorsunuz"
           }
         }
       }
@@ -72531,6 +72891,906 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ tarihinde yazıldı · ziyaret günü belirtilmedi"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.field" : {
+      "comment" : "WhatsApp for clients: label of the phone field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "رقم واتساب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp-Nummer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp number"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp number"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Número de WhatsApp"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Número de WhatsApp"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Número de WhatsApp"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numéro WhatsApp"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp नंबर"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nomor WhatsApp"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numero WhatsApp"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Número do WhatsApp"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Número de WhatsApp"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp numarası"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.hidden.message" : {
+      "comment" : "WhatsApp for clients: what clients cannot do while no number is shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن للعميلات الحجز والتغيير والإلغاء ضمن قواعدك، لكن لا يمكنهن مراسلتك من الصفحة. احفظي رقمًا لتمنحيهن هذه الوسيلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Kundschaft kann weiter nach deinen Regeln buchen, ändern und absagen, dir aber nicht über die Seite schreiben. Speichere eine Nummer, damit sie es kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients can still book, change and cancel within your rules, but they cannot write to you from the page. Save a number to give them a way."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients can still book, change and cancel within your rules, but they cannot write to you from the page. Save a number to give them a way."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pueden reservar, cambiar y cancelar dentro de tus reglas, pero no pueden escribirte desde la página. Guarda un número para darles esa opción."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pueden reservar, cambiar y cancelar dentro de tus reglas, pero no pueden escribirte desde la página. Guarda un número para darles esa opción."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pueden reservar, cambiar y cancelar dentro de tus reglas, pero no pueden escribirte desde la página. Guarda un número para darles esa opción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos clients peuvent toujours réserver, modifier et annuler selon vos règles, mais pas vous écrire depuis la page. Enregistrez un numéro pour leur en donner le moyen."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट आपके नियमों के भीतर बुक, बदल और रद्द कर सकती हैं, लेकिन पेज से आपको लिख नहीं सकतीं। उन्हें रास्ता देने के लिए एक नंबर सेव करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien tetap bisa booking, mengubah, dan membatalkan sesuai aturanmu, tapi tidak bisa menghubungimu dari halaman. Simpan nomor agar mereka punya cara."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Possono comunque prenotare, modificare e cancellare secondo le tue regole, ma non possono scriverti dalla pagina. Salva un numero per dar loro un modo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As clientes ainda podem agendar, mudar e cancelar dentro das suas regras, mas não conseguem falar com você pela página. Salve um número para dar esse caminho."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes ainda podem marcar, alterar e desmarcar dentro das suas regras, mas não conseguem falar consigo pela página. Guarde um número para lhes dar esse caminho."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteriler kurallarınız içinde randevu alabilir, değiştirebilir ve iptal edebilir, ancak sayfadan size yazamaz. Onlara bir yol açmak için bir numara kaydedin."
+          }
+        }
+      }
+    },
+    "clientWhatsApp.hidden.title" : {
+      "comment" : "WhatsApp for clients: notice title when no number is shown.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا واتساب في صفحتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein WhatsApp auf deiner Seite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No WhatsApp on your page"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No WhatsApp on your page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin WhatsApp en tu página"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin WhatsApp en tu página"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin WhatsApp en tu página"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas de WhatsApp sur votre page"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पेज पर WhatsApp नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada WhatsApp di halamanmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nessun WhatsApp sulla tua pagina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem WhatsApp na sua página"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem WhatsApp na sua página"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanızda WhatsApp yok"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.hide" : {
+      "comment" : "WhatsApp for clients: button that removes the WhatsApp button from her page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عدم إظهار رقم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keine Nummer zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Don't show a number"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Don't show a number"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No mostrar ningún número"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No mostrar un número"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No mostrar un número"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ne pas afficher de numéro"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई नंबर न दिखाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jangan tampilkan nomor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non mostrare un numero"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não mostrar número"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não mostrar número"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numara gösterme"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.intro" : {
+      "comment" : "WhatsApp for clients: what the number does. wa.me link, no automation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العميلات اللواتي يرغبن في مراسلتك أو طلب تغيير أو تأكيد حجز يضغطن زرًا في صفحتك يفتح محادثة واتساب مع هذا الرقم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wer dir schreiben, etwas ändern oder eine Buchung bestätigen will, tippt auf deiner Seite auf einen Button, der einen WhatsApp-Chat mit dieser Nummer öffnet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients who want to write to you, ask for a change or confirm a booking tap a button on your page that opens a WhatsApp chat with this number."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients who want to write to you, ask for a change or confirm a booking tap a button on your page that opens a WhatsApp chat with this number."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien quiera escribirte, pedir un cambio o confirmar una cita toca un botón en tu página que abre un chat de WhatsApp con este número."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien quiera escribirte, pedir un cambio o confirmar una cita toca un botón en tu página que abre un chat de WhatsApp con este número."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quien quiera escribirte, pedir un cambio o confirmar una cita toca un botón en tu página que abre un chat de WhatsApp con este número."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les clients qui veulent vous écrire, demander un changement ou confirmer une réservation touchent un bouton de votre page qui ouvre une discussion WhatsApp avec ce numéro."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो क्लाइंट आपको लिखना, बदलाव माँगना या बुकिंग कन्फ़र्म करना चाहती हैं, वे आपके पेज पर एक बटन दबाती हैं जो इस नंबर से WhatsApp चैट खोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien yang ingin menghubungimu, minta perubahan, atau konfirmasi booking menekan tombol di halamanmu yang membuka chat WhatsApp dengan nomor ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chi vuole scriverti, chiedere una modifica o confermare una prenotazione tocca un pulsante della tua pagina che apre una chat WhatsApp con questo numero."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As clientes que querem falar com você, pedir uma mudança ou confirmar um agendamento tocam num botão da sua página que abre uma conversa no WhatsApp com este número."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes que querem falar consigo, pedir uma alteração ou confirmar uma marcação tocam num botão da sua página que abre uma conversa no WhatsApp com este número."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Size yazmak, değişiklik istemek ya da randevuyu onaylamak isteyen müşteriler sayfanızdaki bir düğmeye dokunur; bu numarayla bir WhatsApp sohbeti açılır."
+          }
+        }
+      }
+    },
+    "clientWhatsApp.row.none" : {
+      "comment" : "Booking settings row subtitle: her page shows no WhatsApp number.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يظهر في صفحتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht auf deiner Seite"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not shown on your page"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not shown on your page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No aparece en tu página"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No aparece en tu página"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No aparece en tu página"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non affiché sur votre page"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पेज पर नहीं दिखता"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak tampil di halamanmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non compare sulla tua pagina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não aparece na sua página"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não aparece na sua página"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanızda gösterilmiyor"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.save" : {
+      "comment" : "WhatsApp for clients: save button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ الرقم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nummer speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save number"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save number"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar número"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar número"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar número"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer le numéro"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नंबर सेव करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan nomor"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva numero"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar número"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar número"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Numarayı kaydet"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.saved" : {
+      "comment" : "WhatsApp for clients: save button state right after saving.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم الحفظ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gespeichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saved"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardado"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistré"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव हो गया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tersimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvato"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kaydedildi"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.section" : {
+      "comment" : "Booking settings: header of the section with the WhatsApp number clients write to.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كيف تتواصل معك العميلات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wie deine Kundschaft dich erreicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How clients reach you"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "How clients reach you"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo te contactan"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo te contactan"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo te contactan"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comment vos clients vous joignent"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट आपसे कैसे संपर्क करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cara klien menghubungimu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come ti contattano"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como as clientes falam com você"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como os clientes falam consigo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteriler size nasıl ulaşır"
+          }
+        }
+      }
+    },
+    "clientWhatsApp.title" : {
+      "comment" : "Title of the row and screen of the WhatsApp number shown to clients on her booking page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "واتساب للعميلات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp für Kundschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WhatsApp for clients"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp for clients"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp para clientes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp para clientes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp para clientes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp pour les clients"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट के लिए WhatsApp"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp untuk klien"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp per i clienti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp para clientes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "WhatsApp para clientes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteriler için WhatsApp"
           }
         }
       }

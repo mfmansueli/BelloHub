@@ -32,6 +32,8 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// Where she works (nil: no address anywhere). The server keeps it out of the public page unless `visibility`
         /// is `public`.
         var location: Location?
+        /// "WhatsApp for clients" (D62-1): every "message her" button of the page opens a chat with it. Nil: none.
+        var whatsappE164: String?
     }
 
     /// The address as `BusinessLocationFormat` writes it: the server and the page print these lines and links as they

@@ -27,6 +27,8 @@ final class BookingSettingsViewModel {
     /// Her services, for the "What clients see" preview. Empty when none or when they could not be read: the preview
     /// then uses a plain 60-minute visit.
     private(set) var services: [Service] = []
+    /// The services were read at least once, so "no active service" is a fact and not a failed read.
+    private(set) var hasReadServices = false
     /// The service the preview shows; nil is her longest active service.
     var previewServiceID: UUID?
 
@@ -126,6 +128,15 @@ final class BookingSettingsViewModel {
         services.contains(where: \.isActive)
     }
 
+    /// Her hours are still the suggested starter week: nothing she chose (BS-18).
+    var hoursAreStarter: Bool { service.isStarterAvailability }
+
+    /// Going online would fail for lack of an active service, so the link card opens Services instead (SET-16). Only
+    /// once the services were read: before that the card keeps "Go online".
+    var needsServiceToGoOnline: Bool {
+        hasReadServices && setup.slug != nil && !hasActiveServices
+    }
+
     /// The go-online requirements (her address and an active service); the workplace is optional (D-D).
     var isReadyToGoOnline: Bool {
         PublishPayloads.firstPublishBlocker(slug: setup.slug, services: services) == nil
@@ -192,7 +203,10 @@ final class BookingSettingsViewModel {
             editor.adoptStored()
             availability = service.availability
             // The preview is a help, not the screen: services that cannot be read leave the 60-minute sample.
-            if let servicesSource { services = (try? await servicesSource.services()) ?? services }
+            if let servicesSource, let read = try? await servicesSource.services() {
+                services = read
+                hasReadServices = true
+            }
         } catch {
             errorMessage = String(
                 localized: "bookingSetup.error.load",
@@ -208,7 +222,10 @@ final class BookingSettingsViewModel {
         editor.adoptStored()
         availability = service.availability
         Task {
-            if let servicesSource { services = (try? await servicesSource.services()) ?? services }
+            if let servicesSource, let read = try? await servicesSource.services() {
+                services = read
+                hasReadServices = true
+            }
         }
     }
 

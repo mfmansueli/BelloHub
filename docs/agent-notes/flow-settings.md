@@ -39,3 +39,32 @@ cover pushes:
    of active; `bookingLate` and same-day cancellations stay time-sensitive.
 3. App part then: call it from `NotificationSettingsService.save` (behind InboxRepository or a new repository) and show
    the two switches again (`notificationSettings.newBookings*` / `cancellations*` were pruned from the catalog; re-add).
+
+## SET-03, SET-16, SET-04 Booking page: rows that open the fix, View my page (done)
+- Readiness: the "Offered services" row is a NavigationLink to MoreRoute.services; a new "Your hours" row (summary of
+  her week, "Suggested hours. Check them before clients book." while `BookingSetupService.isStarterAvailability`)
+  opens MoreRoute.availability (BS-18: informative, never blocking). Every readiness row now opens its screen. The
+  section is an accessibility container (its identifier used to replace the rows' own).
+- SET-16: with an address but no active service (`BookingSettingsViewModel.needsServiceToGoOnline`, only once services
+  were actually read) the link card's main button is "Add a service" (MoreRoute.services) instead of a "Go online"
+  that fails into a notice.
+- SET-04: "View my page" on the link card (Booking page and Home quick access, once live) and on Share your link,
+  opening her live page in `SafariView` (SFSafariViewController, full-screen cover, Done closes; SwiftUI's openURL
+  leaves the app and iOS 26 has no in-app variant in the SDK).
+- Copy (SET-13 part): "Store location" -> "Where you work"; "Your store has all required information" -> "Your page
+  has everything it needs."
+- Tests: BookingSettingsReadinessTests (new); PublishUITests: testReadinessRowsOpenWhatFixesThem (new) and the go-online
+  flow now opens and closes the live page (the browser's own "Done" is the only element found by label).
+
+## D62-1 (SET-01) WhatsApp for clients (done)
+- `BookingSetup.clientWhatsAppE164` (nil: not chosen, her sign-in phone stands in; "": none; else her number) and the
+  pure rule `ClientWhatsApp` (published / prefill / isShown, E.164 check). Published as
+  `publishProfile.profile.whatsappE164` (already accepted by contracts/profile.ts and returned by getPublicPage through
+  profileView; the web already builds wa.me links from it: no server or web change needed).
+- `PublishInputs.signInPhoneE164` from the session (`VaultPublishingSource(signInPhone:)`, wired in AppDependencies).
+- UI: Booking page, section "How clients reach you", row "WhatsApp for clients" -> ClientWhatsAppView (field prefilled,
+  checked with PhoneNormalizer in her business region, Save, "Don't show a number", notice of what clients lose).
+- Account's phone fact is now labelled "Sign-in phone" (it was "WhatsApp number" for a number never published).
+- Tests: PublishWhatsAppPayloadTests, ClientWhatsAppViewModelTests, ClientWhatsAppUITests.
+- Coordinator: verify end to end on the emulator that a published number shows the WhatsApp exits on the page.
+  Copy that says "can write to you" (pause sheet, policies) is now true when a number is shown.

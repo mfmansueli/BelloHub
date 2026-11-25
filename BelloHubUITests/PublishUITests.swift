@@ -36,9 +36,13 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.element("shareLink.online").waitForExistence(timeout: 10))
         XCTAssertFalse(app.buttons["shareLink.goOnlineButton"].exists)
 
+        // Share your link offers her live page too.
+        XCTAssertTrue(app.buttons["shareLink.viewPageButton"].waitForExistence(timeout: 5))
+
         // The link card and the More row follow.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.element("bookingSettings.onlineStatus").waitForExistence(timeout: 5))
+        openAndCloseLivePage(app)
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]))
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Taking bookings"))
@@ -70,7 +74,33 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.element("shareLink.notOnline").exists)
     }
 
+    /// Every readiness row opens what fixes it (SET-03): services and hours, before the page is online.
+    func testReadinessRowsOpenWhatFixesThem() {
+        let app = XCUIApplication.launchedOnBookingSetup()
+        app.openMoreRow("more.bookingPageRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.servicesRow"]))
+        app.tapButton("bookingSettings.requirements.servicesRow")
+        XCTAssertTrue(app.buttons["services.addButton"].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.requirements.hoursRow"]))
+        app.tapButton("bookingSettings.requirements.hoursRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["availability.addBreakButton"]))
+    }
+
     // MARK: - Helpers
+
+    /// "View my page" (SET-04): her live page opens in the in-app browser over the screen, and Done brings her back.
+    private func openAndCloseLivePage(_ app: XCUIApplication) {
+        let viewPage = app.buttons["bookingSettings.viewPageButton"]
+        XCTAssertTrue(viewPage.waitForExistence(timeout: 5))
+        viewPage.tap()
+        // The in-app browser's own Done button has no identifier of ours; it is the only way the system offers back.
+        let done = app.buttons["Done"].firstMatch
+        XCTAssertTrue(done.waitForExistence(timeout: 10))
+        done.tap()
+        XCTAssertTrue(viewPage.waitForExistence(timeout: 5))
+    }
 
     private func waitForLabel(_ element: XCUIElement, containing text: String, timeout: TimeInterval = 8) -> Bool {
         let matches = XCTNSPredicateExpectation(
