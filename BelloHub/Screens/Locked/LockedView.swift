@@ -126,8 +126,8 @@ struct LockedView: View {
             .buttonStyle(.belloPrimary)
             .disabled(lock.isAuthenticating)
             .accessibilityIdentifier("locked.unlockButton")
-            // No "Use passcode" button (ENTRY-06): it ran the same unlock as the one above, and the system's own Face ID
-            // sheet already offers the passcode after a face that does not match (deviceOwnerAuthentication).
+            // No "Use passcode" button (ENTRY-06): it ran the same unlock as the one above, and the system's own
+            // Face ID sheet already offers the passcode after a face that does not match (deviceOwnerAuthentication).
             Button { showsWayOut = true } label: { Text("locked.help.button") }
                 .buttonStyle(.belloTertiary)
                 .disabled(lock.isAuthenticating)
