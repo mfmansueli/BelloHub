@@ -203,6 +203,8 @@ final class OutboundQueue {
             try await repository.removeWaitlistEntry(id: waitlistId)
         case .resetNoShowCount(let phone):
             try await repository.resetNoShowCount(phone: phone)
+        case .setOnlineBookingStopped(let phone, let stopped):
+            try await repository.setOnlineBookingStopped(phone: phone, stopped: stopped)
         case .registerDevice(let fcmToken, let locale):
             try await repository.registerDevice(fcmToken: fcmToken, locale: locale)
         case .unregisterDevice(let fcmToken):

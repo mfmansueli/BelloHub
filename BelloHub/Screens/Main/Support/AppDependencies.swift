@@ -50,6 +50,8 @@ struct AppDependencies {
     private func connected() -> AppDependencies {
         // A manual visit goes to the booking site only while her page is online (D-E).
         inbox.clientLinks.isBookingPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
+        // "Stop online booking" for a client reaches the server through the outbound queue (CLIENTS-HEALTH-02).
+        registration.onlineBooking = inbox.bookings
         return self
     }
 

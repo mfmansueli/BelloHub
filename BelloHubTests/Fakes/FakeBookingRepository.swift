@@ -77,10 +77,6 @@ actor FakeBookingRepository: BookingRepository {
         availabilities.append(request)
     }
 
-    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {
-        try await enter("setOnlineBookingStopped", "\(phone)/\(stopped)")
-    }
-
     func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {
         try await enter("updateInboxKey", key.keyId)
         inboxKeys.append(key)

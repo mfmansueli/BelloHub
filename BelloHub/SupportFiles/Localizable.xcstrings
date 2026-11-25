@@ -155149,6 +155149,276 @@
         }
       }
     },
+    "onlineBooking.status.failed" : {
+      "comment" : "Client edit / no-show history: the booking server refused her online-booking change for this client; a Try again button follows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لم تستقبل صفحة الحجز هذا التغيير. حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Buchungsseite hat diese Änderung nicht übernommen. Versuch es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your booking page did not take this change. Try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your booking page did not take this change. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no ha recibido este cambio. Inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no recibió este cambio. Inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página de reservas no recibió este cambio. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page de réservation n’a pas reçu cette modification. Réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बुकिंग पेज ने यह बदलाव नहीं लिया। फिर से कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halaman pemesananmu tidak menerima perubahan ini. Coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina di prenotazione non ha ricevuto questa modifica. Riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página de agendamento não recebeu essa mudança. Tente de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página de marcações não recebeu esta alteração. Tente novamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sayfanız bu değişikliği almadı. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "onlineBooking.status.noPhone" : {
+      "comment" : "Client edit / no-show history: the client has no phone, and the booking page recognizes clients only by phone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بدون رقم هاتف لا تتعرّف صفحة الحجز على هذا العميل، لذا ينطبق هذا داخل التطبيق فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ohne Telefonnummer erkennt deine Buchungsseite diese Person nicht, daher gilt das nur in der App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without a phone number your booking page cannot tell who this client is, so this applies only in the app."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Without a phone number your booking page cannot tell who this client is, so this applies only in the app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo se aplica en la app."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sans numéro de téléphone, votre page de réservation ne reconnaît pas cette cliente : cela ne s’applique que dans l’app."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन नंबर के बिना आपका बुकिंग पेज इस क्लाइंट को पहचान नहीं सकता, इसलिए यह सिर्फ़ ऐप में लागू होगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tanpa nomor telepon, halaman pemesananmu tidak bisa mengenali klien ini, jadi ini hanya berlaku di aplikasi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Senza un numero di telefono la tua pagina di prenotazione non riconosce questa cliente, quindi vale solo nell'app."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem um número de telefone, sua página de agendamento não reconhece esta cliente, então isso vale só no app."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem um número de telemóvel, a sua página de marcações não reconhece esta cliente, por isso isto aplica-se apenas na app."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Telefon numarası olmadan rezervasyon sayfanız bu müşteriyi tanıyamaz, bu yüzden bu yalnızca uygulamada geçerli olur."
+          }
+        }
+      }
+    },
+    "onlineBooking.status.waiting" : {
+      "comment" : "Client edit / no-show history: her online-booking change for this client waits in the outbound queue for a connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "بانتظار الوصول إلى صفحة الحجز. يُرسل فور الاتصال بالإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wartet darauf, deine Buchungsseite zu erreichen. Geht raus, sobald du verbunden bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Waiting to reach your booking page. It goes out as soon as you are connected."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esperando llegar a tu página de reservas. Se envía en cuanto tengas conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En attente d’arriver sur votre page de réservation. L’envoi se fait dès que vous êtes connectée."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बुकिंग पेज तक पहुँचने का इंतज़ार है। कनेक्ट होते ही भेज दिया जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Menunggu sampai ke halaman pemesananmu. Terkirim begitu kamu terhubung."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In attesa di arrivare alla tua pagina di prenotazione. Parte appena sei connessa."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aguardando chegar à sua página de agendamento. Vai assim que você estiver conectada."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A aguardar chegar à sua página de marcações. Segue assim que estiver ligada."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rezervasyon sayfanıza ulaşmayı bekliyor. Bağlandığınız anda gönderilir."
+          }
+        }
+      }
+    },
     "optionAdd.add" : {
       "comment" : "Add option sheet: confirm button",
       "extractionState" : "manual",

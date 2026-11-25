@@ -35,6 +35,9 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
     /// +RefusedMoves.
     var refusedMoves: [Appointment] = []
+    /// Phones whose last online-booking switch or count reset the server refused for good. Set only by
+    /// +OnlineBooking.
+    var onlineBookingFailures: Set<String> = []
 
     /// Bookings whose visit started up to this long ago are read (the server purges 7 days after the visit).
     static let lookBack: TimeInterval = 14 * 86_400
@@ -116,6 +119,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         snapshot = InboxSnapshot()
         conflicts = []
         refusedMoves = []
+        onlineBookingFailures = []
         answering = []
         needsSubscription = []
         slotTaken = []
@@ -307,6 +311,9 @@ extension BookingSyncService {
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
             lastFailure = failure
+        case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
+             (.resetNoShowCount(let phone), .failed(let failure)):
+            didFailOnlineBooking(phone: phone, failure: failure)
         case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
             didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:

@@ -414,6 +414,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   client" `.belloSecondary`, "Keep this time" as a rose text button; `appointment.moveRefused`,
   `appointment.moveRefused.{chooseTime,message,keep}`). Alerts opens with a "Needs your attention" section
   (`BookingAttentionCards`, rose `AlertCard` per visit, "Open" pushes the visit; `alerts.moveRefused.<id>`).
+- **Online booking per client (CLIENTS-HEALTH-02)**: under "Stop online booking" (ClientEdit) and after "Allow online
+  booking again" (NoShowHistory) `OnlineBookingStatusNote` (Screens/Shared/OnlineBooking) says when the change still
+  waits for a connection (clock icon, footnote), when the booking page refused it (`ErrorNotice` with Try again), or that
+  a client without a phone is only stopped in the app. Identifiers `clientEdit.onlineBookingStatus`,
+  `noShowHistory.onlineBookingStatus`.
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

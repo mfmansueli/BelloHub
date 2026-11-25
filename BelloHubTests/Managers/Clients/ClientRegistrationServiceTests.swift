@@ -323,4 +323,22 @@ struct ClientRegistrationServiceTests {
         await service.refreshUsage()
         #expect(service.usage == .unknown)
     }
+
+    // MARK: - Online booking (CLIENTS-HEALTH-02)
+
+    @Test("Saving a client with her online booking stopped sends the switch, and only when it changes")
+    func onlineBookingSwitchIsSent() async throws {
+        let rig = try makeRig(.inMemory)
+        let onlineBooking = FakeOnlineBookingSwitching()
+        rig.service.onlineBooking = onlineBooking
+        var client = makePerson(1)
+        #expect(try await rig.service.register(client) == .registered)
+        #expect(onlineBooking.switches.isEmpty)
+
+        client.onlineBookingStopped = true
+        #expect(try await rig.service.register(client) == .updated)
+        #expect(try await rig.service.register(client) == .updated)
+
+        #expect(onlineBooking.switches == [OnlineBookingSwitch(phone: "+5511900000001", stopped: true)])
+    }
 }

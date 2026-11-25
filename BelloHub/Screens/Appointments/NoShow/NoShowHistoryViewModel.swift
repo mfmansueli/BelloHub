@@ -30,13 +30,17 @@ final class NoShowHistoryViewModel {
     private let appointments: AppointmentService
     private let profile: ProfileService
     private let setup: BookingSetupService
+    /// Where "Allow online booking again" goes on the server (`BookingSyncService`); nil without a booking server.
+    private let onlineBooking: (any OnlineBookingSwitching)?
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        setup: BookingSetupService, now: @escaping @Sendable () -> Date = { Date() }
+        setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
+        self.onlineBooking = onlineBooking
         self.vault = vault
         self.appointments = appointments
         self.profile = profile
@@ -51,6 +55,13 @@ final class NoShowHistoryViewModel {
     var offersReset: Bool {
         guard let client, let status else { return false }
         return status.limitReached || client.onlineBookingStopped
+    }
+
+    /// After "Allow online booking again": whether the booking page has it yet (waiting, failed, or no phone to send it
+    /// by). Nil before she taps it, or without a booking server.
+    var onlineBookingState: OnlineBookingSendState? {
+        guard didReset, let onlineBooking else { return nil }
+        return onlineBooking.onlineBookingState(phone: client?.phoneE164)
     }
 
     // MARK: - Actions
@@ -116,6 +127,7 @@ final class NoShowHistoryViewModel {
         updated.stopReason = nil
         do {
             try await repository.save(updated)
+            sendAllowAgain(phone: updated.phoneE164)
             didReset = true
             await loadAsync()
             actionErrorMessage = nil
@@ -124,11 +136,21 @@ final class NoShowHistoryViewModel {
         }
     }
 
+    /// Sends "Allow online booking again" once more after the booking page refused it.
+    func retryOnlineBooking() {
+        sendAllowAgain(phone: client?.phoneE164)
+    }
+
     func dismissActionError() {
         actionErrorMessage = nil
     }
 
     // MARK: - Private
+
+    private func sendAllowAgain(phone: String?) {
+        guard let phone, !phone.isEmpty else { return }
+        onlineBooking?.allowOnlineBookingAgain(phone: phone)
+    }
 
     private func apply(client loaded: Client, history: [Appointment]) {
         client = loaded

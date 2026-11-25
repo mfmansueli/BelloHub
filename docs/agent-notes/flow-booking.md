@@ -41,6 +41,18 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
 - Tests: BookingSyncRefusedMoveTests. No UI test (needs a fake-server scenario that refuses a move): left for later.
 - ASSUMPTION-3: "an alert is raised" = an Alerts tab card (and, in item 6, the tab badge), not a local notification.
 
+## Item 5: T6 (CLIENTS-HEALTH-02, CALENDAR-APPOINTMENTS-06, BUSINESS-SETUP-15) (done)
+- OutboundAction.Kind.setOnlineBookingStopped(phone:stopped:) (aggregate contact:<phone>, idempotent) sent by
+  OutboundQueue through InboxRepository.setOnlineBookingStopped (moved from BookingRepository, which had no caller).
+- BookingSyncService+OnlineBooking (OnlineBookingSwitching): setOnlineBookingStopped, allowOnlineBookingAgain
+  (resetNoShowCount then stop=false), onlineBookingState(phone:) = sent / waiting (in queue) / failed / noPhone.
+- ClientRegistrationService.register sends OnlineBookingSwitch.changes(from:to:) after a save (wired in
+  AppDependencies.connected()); NoShowHistoryViewModel.resetCountAsync sends allowOnlineBookingAgain.
+- UI: OnlineBookingStatusNote in ClientEditBookingSection and NoShowHistoryContentView.
+- Tests: OnlineBookingSwitchTests, BookingSyncOnlineBookingTests, ClientRegistrationServiceTests (new case),
+  NoShowHistoryViewModelTests (new case), RemoteInboxRepositoryTests (schema).
+- Server: owner/setOnlineBookingStopped.ts and markNoShow reset exist; no change needed.
+
 ## Assumptions
 - ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
   du for app texts (the task text said "Sie", which would fail the check).

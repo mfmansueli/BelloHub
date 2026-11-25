@@ -84,6 +84,29 @@ struct NoShowHistoryViewModelTests {
         #expect(saved.stopReason == nil)
     }
 
+    @Test("Allow online booking again reaches the booking page through the queue and says when it waits")
+    func allowAgainIsSent() async {
+        let store = await AppointmentTestStore()
+        var stopped = store.client
+        stopped.onlineBookingStopped = true
+        _ = await store.repository.save(stopped)
+        let onlineBooking = FakeOnlineBookingSwitching()
+        onlineBooking.state = .waiting
+        let model = NoShowHistoryViewModel(
+            clientID: store.client.id, vault: store.vault, appointments: store.appointments, profile: store.profile,
+            setup: store.setup, onlineBooking: onlineBooking, now: { [now = store.now] in now }
+        )
+        await model.loadAsync()
+        #expect(model.onlineBookingState == nil, "nothing to say before she taps it")
+
+        await model.resetCountAsync()
+
+        #expect(onlineBooking.allowedAgain == ["+5511970001111"])
+        #expect(model.onlineBookingState == .waiting)
+        model.retryOnlineBooking()
+        #expect(onlineBooking.allowedAgain.count == 2)
+    }
+
     @Test("Booking stopped by hand offers the reset even under the limit")
     func stoppedByHandOffersReset() async {
         let store = await AppointmentTestStore()

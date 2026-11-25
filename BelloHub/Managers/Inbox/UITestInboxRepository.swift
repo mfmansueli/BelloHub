@@ -176,6 +176,8 @@ actor UITestInboxRepository: InboxRepository {
 
     func resetNoShowCount(phone: String) async throws {}
 
+    func setOnlineBookingStopped(phone: String, stopped: Bool) async throws {}
+
     func cancelBookingByOwner(id: String) async throws {
         try change(id) {
             $0.status = .cancelledByPro
