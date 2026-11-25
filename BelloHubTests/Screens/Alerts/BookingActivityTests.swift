@@ -68,6 +68,26 @@ struct BookingActivityTests {
         #expect(AlertsBadge.count(snapshot: InboxSnapshot(), refusedMoves: 0, conflicts: 0, now: TestClock.now) == 0)
     }
 
+    @Test("Her clients' messages count too: check-ins and requests to handle, items to open or match (HOME-03)")
+    func badgeCountsTheMailbox() {
+        let checkin = MailboxMessage(
+            id: "ck-1", bookingId: "bk-1", content: .checkin(feeling: "good", note: nil, photo: nil),
+            receivedAt: TestClock.now, submittedAt: nil
+        )
+        let request = MailboxMessage(
+            id: "dr-1", bookingId: "bk-1",
+            content: .dataRequest(request: "copy", name: "Ana", phone: "+5511981234410", note: nil),
+            receivedAt: TestClock.now, submittedAt: nil
+        )
+        let unmatchedForm = UndecryptableItem(id: "in-1", kind: .intake, reason: .unmatched, at: TestClock.now)
+        let waiting = AlertsBadge.mailboxItems(messages: [checkin, request], undecryptable: [unmatchedForm])
+
+        #expect(waiting == 3)
+        #expect(AlertsBadge.count(
+            snapshot: InboxSnapshot(), refusedMoves: 0, conflicts: 0, mailboxItems: waiting, now: TestClock.now
+        ) == 3)
+    }
+
     @Test("An overlap names the client and opens the visit she added; one without its booking is left out")
     func overlaps() {
         let snapshot = InboxSnapshot(bookings: [makeChange("bk-1")])

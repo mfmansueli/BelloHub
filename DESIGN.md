@@ -443,7 +443,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
   confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
   (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
-  reschedule requests, refused moves, overlaps and new activity (`AlertsBadge`).
+  reschedule requests, refused moves, overlaps and new activity, and the client messages still to handle (check-ins,
+  data requests, items to open or match, HOME-03) (`AlertsBadge`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

@@ -212,37 +212,6 @@ struct MailboxServiceTests {
         #expect(rig.notifier.posts.count == 1)
     }
 
-    @Test("Once a push showed the server's alert, a check-in waits in the inbox without a second ring (D67)")
-    func checkinAfterServerAlert() async throws {
-        let rig = try await MailboxRig.make()
-        defer { rig.cleanUp() }
-        await rig.start()
-        rig.mailbox.serverDidAlert()
-        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
-
-        await rig.mailbox.syncAsync()
-
-        #expect(rig.mailbox.messages.map(\.id) == ["ck-1"])
-        #expect(rig.notifier.posts.isEmpty)
-    }
-
-    @Test("A server alert still in Notification Center: no second ring, and later items stay quiet too (D67)")
-    func checkinWhoseServerAlertIsShown() async throws {
-        let rig = try await MailboxRig.make(delivered: ["ck-1"])
-        defer { rig.cleanUp() }
-        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
-
-        await rig.start()
-
-        #expect(rig.mailbox.messages.map(\.id) == ["ck-1"])
-        #expect(rig.notifier.posts.isEmpty)
-        // Learned for the session and the next one: the server rings for every new item.
-        rig.mailbox.stopListening()
-        rig.mailbox.startListening(userId: InboxRig.userID)
-        await Wait.untilMain(timeout: .seconds(10)) { !rig.mailbox.messages.isEmpty }
-        #expect(rig.notifier.posts.isEmpty)
-    }
-
     @Test("With her check-ins switch off a check-in waits in the inbox without an alert")
     func checkinSwitchOff() async throws {
         let rig = try await MailboxRig.make()

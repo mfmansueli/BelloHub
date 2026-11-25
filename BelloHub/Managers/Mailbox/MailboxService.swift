@@ -14,7 +14,8 @@ import Observation
 ///   a generic local alert ("A client sent her health form", no name);
 /// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; it
 ///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in also raises a generic
-///   local alert ("A client sent a check-in", no name, no answer), once, when her switch is on;
+///   local alert ("A client sent a check-in", no name, no answer; a data request "A client asked about their data"),
+///   once, when her switch is on;
 /// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`), and since D67 they are only the
 ///   fallback: once the server is known to ring for new items (its push carried `alerted`), or its alert for the item
 ///   is still shown, the app does not ring a second time (`MailboxLocalAlert`);
@@ -28,7 +29,8 @@ final class MailboxService {
     private(set) var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
     private(set) var imports: [HealthFormImport] = []
-    /// Check-ins already announced on the lock screen, so a relaunch (the item is opened again) does not ring twice.
+    /// Check-ins and data requests already announced on the lock screen, so a relaunch (the item is opened again) does
+    /// not ring twice.
     @ObservationIgnored private var announced: [String] = []
     /// The server rings for new items (D67, learned from a push that carried `alerted`): the app's alerts stay quiet.
     @ObservationIgnored private var serverAlerts = false
@@ -251,13 +253,18 @@ final class MailboxService {
         }
     }
 
-    /// A check-in rings once while her "Client check-ins" switch is on, with the event only: never her name, the
-    /// service, the time or what she answered (docs/06 section 8). A tap opens its card in Alerts.
+    /// A check-in or a data request rings once while her "Client check-ins" switch is on, with the event only: never
+    /// the client's name, the service, the time, what she answered or what she asks (docs/06 section 8). A tap opens
+    /// its card in Alerts.
     private func announce(_ message: MailboxMessage) async {
-        guard case .checkin = message.content, !announced.contains(message.id), ringsLocally(for: message.id),
-              let alert = MailboxNotification.checkIn(
-                itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current
-              ) else { return }
+        guard !announced.contains(message.id), ringsLocally(for: message.id) else { return }
+        let alert: LocalAlert? = switch message.content {
+        case .checkin:
+            MailboxNotification.checkIn(itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current)
+        case .dataRequest:
+            MailboxNotification.dataRequest(itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current)
+        }
+        guard let alert else { return }
         announced.append(message.id)
         persist()
         await notifier.post(alert)

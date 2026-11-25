@@ -61,6 +61,38 @@
    "Online-kan halamanku",
    "मेरा पेज ऑनलाइन करें",
    "تفعيل صفحتي"
+  ],
+  [
+   "push.mailbox.dataRequest.title",
+   "Lock-screen alert title when a client sends a data request (a copy or the deletion of their data) through the booking link. Generic: never the name, never which request.",
+   "Data request received",
+   "Pedido sobre dados recebido",
+   "Pedido sobre dados recebido",
+   "Solicitud de datos recibida",
+   "Solicitud de datos recibida",
+   "Richiesta sui dati ricevuta",
+   "Demande sur des données reçue",
+   "Datenanfrage erhalten",
+   "Veri talebi alındı",
+   "Permintaan data diterima",
+   "डेटा अनुरोध मिला",
+   "وصل طلب بشأن البيانات"
+  ],
+  [
+   "push.mailbox.dataRequest.body",
+   "Lock-screen alert body under \"Data request received\". Generic: no name, not whether a copy or a deletion is asked.",
+   "A client asked about their data.",
+   "Um cliente fez um pedido sobre os próprios dados.",
+   "Um cliente fez um pedido sobre os seus dados.",
+   "Un cliente hizo una solicitud sobre sus datos.",
+   "Un cliente ha hecho una solicitud sobre sus datos.",
+   "Un cliente ha fatto una richiesta sui suoi dati.",
+   "Un client a fait une demande concernant ses données.",
+   "Jemand hat eine Anfrage zu den eigenen Daten gestellt.",
+   "Bir müşteri verileriyle ilgili talepte bulundu.",
+   "Seorang klien mengajukan permintaan tentang datanya.",
+   "एक क्लाइंट ने अपने डेटा के बारे में अनुरोध भेजा।",
+   "أرسل أحد العملاء طلبًا بشأن بياناته."
   ]
  ]
 }

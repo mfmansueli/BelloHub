@@ -20,6 +20,7 @@ struct MainView: View {
     @Environment(MainNavigation.self) private var navigation
     @Environment(AgendaDigestService.self) private var digest
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
     @State private var taps = NotificationTapService.shared
 
     var body: some View {
@@ -84,12 +85,15 @@ struct MainView: View {
         }
     }
 
-    /// What waits in Alerts from the booking site; zero hides the badge.
+    /// What waits in Alerts from the booking site and from her clients' messages; zero hides the badge.
     private var alertsBadge: Int {
         guard let inbox else { return 0 }
+        let mailboxItems = mailbox.map {
+            AlertsBadge.mailboxItems(messages: $0.messages, undecryptable: $0.undecryptable)
+        } ?? 0
         return AlertsBadge.count(
             snapshot: inbox.snapshot, refusedMoves: inbox.refusedMoves.count, conflicts: inbox.conflicts.count,
-            now: Date()
+            mailboxItems: mailboxItems, now: Date()
         )
     }
 }

@@ -41,6 +41,8 @@ enum NotificationRoute: Equatable, Sendable {
     static let healthFormKind = "healthForm"
     /// The local alert of a client's check-in that arrived through the mailbox: a tap opens its card on Alerts.
     static let checkInKind = "checkIn"
+    /// The local alert of a client's data request (copy or deletion): a tap opens its card on Alerts.
+    static let dataRequestKind = "dataRequest"
 
     /// The route of a tapped notification; nil when the payload is not one of ours.
     init?(userInfo: [AnyHashable: Any]) {
@@ -89,7 +91,7 @@ enum NotificationRoute: Equatable, Sendable {
         if kind == healthFormKind {
             return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
         }
-        if kind == checkInKind {
+        if kind == checkInKind || kind == dataRequestKind {
             return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
         switch LocalNotificationKind(rawValue: kind) {
