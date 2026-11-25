@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   approvalReason,
+  approvalShown,
   bookingPhase,
   countedNoShows,
   decideCancellation,
@@ -204,5 +205,13 @@ describe('lateCancelCounts (D47, JOURNEY-15)', () => {
 
   it('never counts for a booking that carries no rule', () => {
     expect(lateCancelCounts(undefined)).toBe(false);
+  });
+});
+
+describe('approvalShown (JOURNEY-06, D42)', () => {
+  it('tells the page "personal" only for the no-show limit, and hides the free registrations behind "newClient"', () => {
+    expect(approvalShown('noShowLimit')).toBe('personal');
+    expect(approvalShown('newClient')).toBe('newClient');
+    expect(approvalShown('freeRegistrationsUsed')).toBe('newClient');
   });
 });

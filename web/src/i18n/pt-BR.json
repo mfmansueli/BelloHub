@@ -18,6 +18,7 @@
   "bk10.blocked.title": "O agendamento online está pausado por enquanto.",
   "bk10.link.text": "Seu pedido já tem um link pessoal. Abra quando quiser para ver se {name} confirmou, ou para remarcar ou cancelar.",
   "bk10.reason.newClient": "{name} confirma pessoalmente o primeiro agendamento de cada cliente. Costuma levar algumas horas. Depois disso você agenda livremente.",
+  "bk10.reason.personal": "{name} confirma este agendamento pessoalmente. Costuma levar algumas horas.",
   "bk10.request": "Seu pedido",
   "bk10.sent": "Pedido enviado.",
   "bk10.sentText": "Nada está confirmado até {name} responder. A resposta vai para o seu e-mail, com o seu link pessoal para remarcar ou cancelar.",

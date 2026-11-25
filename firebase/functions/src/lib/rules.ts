@@ -156,6 +156,15 @@ export interface ApprovalInput {
  * iPhone sets `holdNewClients` and the server only follows it (D61, flow audit CROSS-SYSTEM-01). Known clients are
  * never held for it.
  */
+/**
+ * JOURNEY-06: what the client's page may learn about why a request waits: "newClient" (her first booking, and also
+ * the free registrations being used up, which the page must never learn, D42) or "personal" (she confirms this
+ * client's bookings personally, the no-show limit). Never a count.
+ */
+export function approvalShown(reason: PendingReason): 'newClient' | 'personal' {
+  return reason === 'noShowLimit' ? 'personal' : 'newClient';
+}
+
 export function approvalReason(input: ApprovalInput): PendingReason | null {
   if (input.noShowLimitReached && input.noShowAction === 'approveNewBookings') return 'noShowLimit';
   if (input.isNewClient && input.holdNewClients) return 'freeRegistrationsUsed';

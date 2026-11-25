@@ -204,12 +204,14 @@ export interface BookedResult {
   /** `whatsapp` only: the code she quotes in her message, and when the request is released unanswered. */
   readonly reference?: string;
   readonly requestExpiresAt?: string;
+  /** JOURNEY-06: why a request waits, coarse: her first booking, or she confirms this client's bookings personally. */
+  readonly approval?: 'newClient' | 'personal';
   /** A confirmed, code-verified booking: the trusted-device token for this page and address. */
   readonly deviceToken?: string;
   readonly deviceTokenExpiresAt?: string;
 }
 
-/** What `createBooking` and `rebook` answer. The page never learns why a booking waits for approval (D42). */
+/** What `createBooking` and `rebook` answer. The page learns only a coarse reason a booking waits (never the plan, D42). */
 export type BookingOutcome =
   | BookedResult
   | { readonly status: 'slotTaken'; readonly alternatives: readonly string[] }

@@ -18,6 +18,7 @@
   "bk10.blocked.title": "Die Online-Buchung ist vorerst pausiert.",
   "bk10.link.text": "Ihre Anfrage hat schon einen persönlichen Link. Öffnen Sie ihn jederzeit, um zu sehen, ob {name} bestätigt hat, oder um sie zu verschieben oder abzusagen.",
   "bk10.reason.newClient": "{name} bestätigt den ersten Termin jeder neuen Kundschaft persönlich. Das dauert meist ein paar Stunden. Danach können Sie frei buchen.",
+  "bk10.reason.personal": "{name} bestätigt diese Buchung persönlich. Das dauert meist ein paar Stunden.",
   "bk10.request": "Ihre Anfrage",
   "bk10.sent": "Anfrage gesendet.",
   "bk10.sentText": "Bis {name} antwortet, ist nichts bestätigt. Die Antwort wird an Ihre E-Mail-Adresse geschickt, mit Ihrem persönlichen Link zum Verschieben oder Absagen.",

@@ -334,6 +334,7 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
        timeZoneID: string; serviceName: string; emailSent: boolean;
        reference?: string;                 // "whatsapp" only: 5 characters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ
        requestExpiresAt?: Instant;         // "whatsapp" only: when the request is released if she has not answered
+       approval?: "newClient" | "personal"; // a request only (JOURNEY-06): her first booking, or she confirms this client's bookings personally; never a count, never the plan (D42)
        deviceToken?: Token; deviceTokenExpiresAt?: Instant }   // confirmed + "email" only: a trusted-device token
    | { status: "slotTaken"; alternatives: Instant[] }          // -> Bk-4 with "That time was just taken. Here are the next ones"
    | { status: "paused"; pausedUntil?: Instant }               // -> Bk-1 notice, or Bk-10 "online booking is paused for now" when it is about her

@@ -18,6 +18,7 @@
   "bk10.blocked.title": "La réservation en ligne est en pause pour le moment.",
   "bk10.link.text": "Votre demande a déjà un lien personnel. Ouvrez-le quand vous voulez pour voir si {name} a confirmé, ou pour la déplacer ou l’annuler.",
   "bk10.reason.newClient": "{name} confirme en personne le premier rendez-vous de chaque nouveau client. Cela prend en général quelques heures. Ensuite, vous pourrez réserver librement.",
+  "bk10.reason.personal": "{name} confirme ce rendez-vous personnellement. Cela prend en général quelques heures.",
   "bk10.request": "Votre demande",
   "bk10.sent": "Demande envoyée.",
   "bk10.sentText": "Rien n’est confirmé tant que {name} n’a pas répondu. La réponse est envoyée à votre adresse e-mail, avec votre lien personnel pour déplacer ou annuler.",

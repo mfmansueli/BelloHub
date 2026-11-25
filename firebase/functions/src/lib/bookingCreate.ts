@@ -24,7 +24,7 @@ import { consumeRate, consumeRates } from './rateLimit.js';
 import { newReference, requestExpiry, verifiedRequestExpiry } from './unverifiedRequests.js';
 import { issueTrustedDevice, peekTrustedDevice, useTrustedDevice } from './trustedDevices.js';
 import type { NoShowPolicy } from './rules.js';
-import { approvalReason, isPausedFor, purgeAtFor } from './rules.js';
+import { approvalReason, approvalShown, isPausedFor, purgeAtFor } from './rules.js';
 import { dataOf, ms, msOpt, refs, ts, txReader } from './store.js';
 import { runTransaction } from './tx.js';
 
@@ -73,6 +73,7 @@ export type BookingOutcome =
       emailSent: boolean;
       reference?: string;
       requestExpiresAt?: string;
+      approval?: 'newClient' | 'personal';
       deviceToken?: string;
       deviceTokenExpiresAt?: string;
     }
@@ -333,6 +334,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     ...(booking.pendingExpiresAt && booking.status === 'pendingApproval'
       ? { requestExpiresAt: iso(ms(booking.pendingExpiresAt)) }
       : {}),
+    ...(booking.pendingReason && booking.status === 'pendingApproval' ? { approval: approvalShown(booking.pendingReason) } : {}),
     ...(device ? { deviceToken: device.token, deviceTokenExpiresAt: iso(device.expiresAt) } : {})
   };
 }

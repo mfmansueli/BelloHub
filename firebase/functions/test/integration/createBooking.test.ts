@@ -250,6 +250,7 @@ describe('createBooking: pause, approval and no-show (D13, D15)', () => {
     const first = asBooked(await book(env, pro));
     expect(first.status).toBe('pendingApproval');
     expect((await bookingDoc(env, first.bookingId)).pendingReason).toBe('newClient');
+    expect(first).toMatchObject({ approval: 'newClient' });
     expect(await registrations()).toBe(0);
 
     // Once she approves the phone it is a client; the next booking is confirmed at once.
@@ -271,6 +272,8 @@ describe('createBooking: pause, approval and no-show (D13, D15)', () => {
     const approval = asBooked(await book(env, pro, { startsAt: '2026-10-02T17:00:00.000Z' }));
     expect(approval.status).toBe('pendingApproval');
     expect((await bookingDoc(env, approval.bookingId)).pendingReason).toBe('noShowLimit');
+    // JOURNEY-06: the page learns "personal" (she confirms it herself), never "new client" and never a count.
+    expect(approval).toMatchObject({ approval: 'personal' });
 
     await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
     expect((await book(env, pro, { startsAt: '2026-10-02T16:30:00.000Z' })).status).toBe('paused');
@@ -372,8 +375,9 @@ describe('createBooking: new clients wait while her iPhone holds them (D61)', ()
     expect(outcome.status).toBe('pendingApproval');
     const stored = await bookingDoc(env, outcome.bookingId);
     expect(stored.pendingReason).toBe('freeRegistrationsUsed');
-    // The client's page learns nothing about plans or limits: the answer carries no reason at all.
+    // The client's page learns nothing about plans or limits: to it this is a new client (D42, JOURNEY-06).
     expect(Object.keys(outcome)).not.toContain('pendingReason');
+    expect(outcome).toMatchObject({ approval: 'newClient' });
     expect(JSON.stringify(outcome)).not.toMatch(/registration|plan|subscription/i);
     // Nothing is counted until she approves.
     expect(await registrations()).toBe(0);

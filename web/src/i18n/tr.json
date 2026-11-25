@@ -18,6 +18,7 @@
   "bk10.blocked.title": "Çevrimiçi randevu şimdilik duraklatıldı.",
   "bk10.link.text": "Talebinizin zaten kişisel bir bağlantısı var. {name} onayladı mı görmek, ertelemek veya iptal etmek için istediğiniz zaman açın.",
   "bk10.reason.newClient": "{name}, her yeni müşterinin ilk randevusunu kendisi onaylar. Bu genellikle birkaç saat sürer. Sonrasında özgürce randevu alabilirsiniz.",
+  "bk10.reason.personal": "{name} bu randevuyu bizzat onaylar. Bu genellikle birkaç saat sürer.",
   "bk10.request": "Talebiniz",
   "bk10.sent": "Talep gönderildi.",
   "bk10.sentText": "{name} yanıt verene kadar hiçbir şey onaylanmış değildir. Yanıt, ertelemek veya iptal etmek için kişisel bağlantınızla birlikte e-posta adresinize gönderilir.",

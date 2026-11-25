@@ -1,6 +1,7 @@
-// Bk-10: "Maria will confirm this one." The booking was created and waits for the professional. The server never
-// says why (API.md 5.8: a new client, the free registrations, or missed appointments all look the same), so the
-// page says only that she confirms it herself, and nothing about money or limits (D42). And the other case: online booking is
+// Bk-10: "Maria will confirm this one." The booking was created and waits for the professional. The server says why
+// only coarsely (API.md 5.8 `approval`, JOURNEY-06): her first booking ("newClient", which also covers the free
+// registrations: nothing about money or limits, D42) or "personal" (she confirms this client's bookings herself, the
+// no-show limit, never with a count), so a returning client is never told she is new. And the other case: online booking is
 // paused for this client only, with a way to message her. A verified request shows its own personal link (WEB-08): it
 // opens the request's page, which says whether she confirmed and lets the client change or cancel.
 //
@@ -146,7 +147,7 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         <Seal tone="amber" />
         <Title>{t('bk10.title', { name: profile.firstName })}</Title>
         <p class="lead" data-testid="review-reason">
-          {t('bk10.reason.newClient', { name: profile.firstName })}
+          {result.status !== 'slotTaken' && result.approval === 'personal' ? t('bk10.reason.personal', { name: profile.firstName }) : t('bk10.reason.newClient', { name: profile.firstName })}
         </p>
       </div>
 

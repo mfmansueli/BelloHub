@@ -18,6 +18,7 @@
   "bk10.blocked.title": "La prenotazione online è in pausa per ora.",
   "bk10.link.text": "La tua richiesta ha già un link personale. Aprilo quando vuoi per vedere se {name} ha confermato, oppure per spostarla o annullarla.",
   "bk10.reason.newClient": "{name} conferma di persona la prima prenotazione di ogni nuovo cliente. Di solito ci vogliono poche ore. Dopo potrai prenotare liberamente.",
+  "bk10.reason.personal": "{name} conferma personalmente questa prenotazione. Di solito ci vogliono poche ore.",
   "bk10.request": "La tua richiesta",
   "bk10.sent": "Richiesta inviata.",
   "bk10.sentText": "Niente è confermato finché {name} non risponde. La risposta viene inviata alla tua e-mail, con il tuo link personale per spostare o annullare.",

@@ -418,6 +418,13 @@
               "type": "string",
               "format": "date-time"
             },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "newClient",
+                "personal"
+              ]
+            },
             "deviceToken": {
               "type": "string",
               "pattern": "^[A-Za-z0-9_-]{22}$"
@@ -3965,6 +3972,13 @@
             "requestExpiresAt": {
               "type": "string",
               "format": "date-time"
+            },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "newClient",
+                "personal"
+              ]
             },
             "deviceToken": {
               "type": "string",

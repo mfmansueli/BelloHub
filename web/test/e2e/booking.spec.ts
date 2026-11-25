@@ -227,7 +227,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
   test('a new client of a professional who confirms new clients is told it is waiting for approval, and nothing more', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-approval');
     await bookUntilResult(page, slug);
-    await expect(page.getByTestId('review-reason')).toBeVisible();
+    await expect(page.getByTestId('review-reason')).toContainText('meets every new client');
     // CROSS-SYSTEM-12: the page says when the time is released if she does not answer, and that the answer is e-mailed.
     await expect(page.getByTestId('request-expires')).toBeVisible();
     await expect(page.getByTestId('request-sent')).toContainText(/email/i);
@@ -242,11 +242,12 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page).toHaveURL(/\/m\/[A-Za-z0-9_-]+$/);
   });
 
-  test('a client past the no-show limit with "approve new bookings" waits for approval, and the page cannot tell why', async ({ page, slugFor }) => {
+  test('a client past the no-show limit with "approve new bookings" waits for approval, without being called new or told a count', async ({ page, slugFor }) => {
     await bookUntilResult(page, slugFor('maria-noshow'), { phone: '11 90000 0001' });
-    // API.md 5.8: the response never says which rule asked for approval, so the words are the same for everyone.
-    await expect(page.getByTestId('review-reason')).toBeVisible();
-    await expect(page.getByTestId('review-reason')).not.toContainText(/missed|no-show|did not take place/i);
+    // JOURNEY-06: API.md 5.8 `approval: "personal"`: she is a returning client, so not "every new client ... book freely".
+    const reason = page.getByTestId('review-reason');
+    await expect(reason).toHaveText('Maria confirms this booking personally. It usually takes a few hours.');
+    await expect(reason).not.toContainText(/new client|freely|missed|no-show|did not take place|\d/i);
   });
 
   test('a client past the no-show limit with "pause online" is sent to message the professional', async ({ page, slugFor }) => {

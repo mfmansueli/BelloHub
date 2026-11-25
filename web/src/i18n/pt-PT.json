@@ -18,6 +18,7 @@
   "bk10.blocked.title": "A marcação online está em pausa por agora.",
   "bk10.link.text": "O seu pedido já tem um link pessoal. Abra-o quando quiser para ver se {name} confirmou, ou para alterar ou desmarcar.",
   "bk10.reason.newClient": "{name} confirma pessoalmente a primeira marcação de cada cliente. Costuma demorar algumas horas. Depois disso, pode marcar livremente.",
+  "bk10.reason.personal": "{name} confirma esta marcação pessoalmente. Costuma demorar algumas horas.",
   "bk10.request": "O seu pedido",
   "bk10.sent": "Pedido enviado.",
   "bk10.sentText": "Nada fica confirmado até {name} responder. A resposta segue para o seu e-mail, com o seu link pessoal para alterar ou desmarcar.",

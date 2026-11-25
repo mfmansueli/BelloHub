@@ -17,6 +17,7 @@
   "bk10.blocked.title": "Pemesanan online dijeda untuk sementara.",
   "bk10.link.text": "Permintaan Anda sudah punya tautan pribadi. Buka kapan saja untuk melihat apakah {name} sudah mengonfirmasi, atau untuk menjadwalkan ulang atau membatalkan.",
   "bk10.reason.newClient": "{name} mengonfirmasi sendiri janji pertama setiap klien baru. Biasanya butuh beberapa jam. Setelah itu Anda bisa membuat janji dengan bebas.",
+  "bk10.reason.personal": "{name} mengonfirmasi janji ini secara pribadi. Biasanya perlu beberapa jam.",
   "bk10.request": "Permintaan Anda",
   "bk10.sent": "Permintaan terkirim.",
   "bk10.sentText": "Belum ada yang dikonfirmasi sampai {name} membalas. Jawabannya dikirim ke email Anda, bersama tautan pribadi Anda untuk menjadwalkan ulang atau membatalkan.",

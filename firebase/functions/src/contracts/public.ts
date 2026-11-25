@@ -141,6 +141,12 @@ export const createBooking = {
        * CROSS-SYSTEM-12; or the visit's start, whichever comes first).
        */
       requestExpiresAt: Instant.optional(),
+      /**
+       * A request only (JOURNEY-06): why it waits, coarse. `newClient` (her first booking; also when the free
+       * registrations are used up, which the page never learns, D42) or `personal` (she confirms this client's
+       * bookings personally). Never a count.
+       */
+      approval: z.enum(['newClient', 'personal']).optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),
       deviceTokenExpiresAt: Instant.optional()

@@ -101,6 +101,8 @@ interface StoredBooking {
   /** "Confirm on WhatsApp" (API.md 5.8): an unverified request and the reference she quotes. */
   verification?: 'whatsapp';
   reference?: string;
+  /** JOURNEY-06: why a request waits, as createBooking tells the page. */
+  approval?: 'newClient' | 'personal';
 }
 
 /** A trusted-device token (API.md 5.8 `device`): one page, one address, 90 days. */
@@ -430,6 +432,7 @@ export class MockApi {
       ...(booking.reference === undefined ? {} : { reference: booking.reference, requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + DAY)) }),
       // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
       ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
+      ...(booking.approval === undefined || booking.status !== 'pendingApproval' ? {} : { approval: booking.approval }),
     };
   }
 
@@ -647,6 +650,7 @@ export class MockApi {
           slug,
           status: needsApproval || unverified ? 'pendingApproval' : 'confirmed',
           ...(unverified ? { verification: 'whatsapp' as const, reference: referenceCode() } : {}),
+          ...(needsApproval ? { approval: noShow === 'approveNewBookings' ? ('personal' as const) : ('newClient' as const) } : {}),
           serviceId,
           addOnIds,
           guests,

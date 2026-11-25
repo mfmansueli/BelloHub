@@ -18,6 +18,7 @@
   "bk10.blocked.title": "Online booking is paused for now.",
   "bk10.link.text": "Your request already has a personal link. Open it any time to see if {name} has confirmed, or to change or cancel.",
   "bk10.reason.newClient": "{name} meets every new client by confirming the first booking personally. It usually takes a few hours. After that you can book freely.",
+  "bk10.reason.personal": "{name} confirms this booking personally. It usually takes a few hours.",
   "bk10.request": "Your request",
   "bk10.sent": "Request sent.",
   "bk10.sentText": "Nothing is confirmed until {name} answers. The answer is sent to your email, with your personal link to change or cancel.",
