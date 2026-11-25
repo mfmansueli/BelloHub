@@ -10658,25 +10658,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto que envió la clienta"
+            "value" : "Foto que envió el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto que envió la clienta"
+            "value" : "Foto que envió el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto que envió la clienta"
+            "value" : "Foto que envió el cliente"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Photo envoyée par la cliente"
+            "value" : "Photo envoyée par le client"
           }
         },
         "hi" : {
@@ -10700,13 +10700,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto enviada pela cliente"
+            "value" : "Foto enviada pelo cliente"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotografia enviada pela cliente"
+            "value" : "Fotografia enviada pelo cliente"
           }
         },
         "tr" : {
@@ -13304,7 +13304,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visita senza scheda"
+            "value" : "Visita senza scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -14294,7 +14294,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede da completare"
+            "value" : "Schede trattamento da completare"
           }
         },
         "pt-BR" : {
@@ -15854,7 +15854,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح سجل العميلة."
+            "value" : "يفتح سجل العميل."
           }
         },
         "de" : {
@@ -15878,19 +15878,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la ficha de la clienta."
+            "value" : "Abre la ficha del cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la ficha de la clienta."
+            "value" : "Abre la ficha del cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre la ficha de la clienta."
+            "value" : "Abre la ficha del cliente."
           }
         },
         "fr" : {
@@ -15908,19 +15908,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Membuka rekam klien."
+            "value" : "Membuka berkas klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apre la scheda della cliente."
+            "value" : "Apre la scheda del cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Abre a ficha da cliente."
+            "value" : "Abre a ficha do cliente."
           }
         },
         "pt-PT" : {
@@ -16706,7 +16706,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente en retard"
+            "value" : "Client en retard"
           }
         },
         "hi" : {
@@ -17744,13 +17744,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تقبل صفحة الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+            "value" : "لم تقبل صفحة الحجز النقل إلى %1$@، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
+            "value" : "Deine Buchungsseite hat die Verschiebung auf %1$@ nicht angenommen, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib der Person."
           }
         },
         "en" : {
@@ -17768,25 +17768,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
+            "value" : "Tu página de reservas no ha aceptado el cambio al %1$@, así que la cita sigue el %2$@. Elige otra hora o escribe a tu cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "Tu página de reservas no aceptó el cambio al %1$@, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre page de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
+            "value" : "Votre page de réservation n’a pas accepté le déplacement au %1$@, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez au client."
           }
         },
         "hi" : {
@@ -17804,19 +17804,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua pagina di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
+            "value" : "La tua pagina di prenotazione non ha accettato lo spostamento a %1$@, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi al cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+            "value" : "Sua página de agendamento não aceitou a mudança para %1$@, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para o cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
+            "value" : "A sua página de marcações não aceitou a alteração para %1$@, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem ao cliente."
           }
         },
         "tr" : {
@@ -17834,13 +17834,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم حجز %1$@ عبر الإنترنت مسبقًا، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميلة."
+            "value" : "تم حجز %1$@ عبر الإنترنت مسبقًا، لذا يبقى الموعد في %2$@. يمكن اختيار وقت آخر أو مراسلة العميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ wurde schon online gebucht, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib deiner Kundschaft."
+            "value" : "%1$@ wurde schon online gebucht, der Termin bleibt also am %2$@. Wähle eine andere Zeit oder schreib der Person."
           }
         },
         "en" : {
@@ -17858,25 +17858,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ya se ha reservado online, así que la cita sigue el %2$@. Elige otra hora o escribe a tu clienta."
+            "value" : "%1$@ ya se ha reservado online, así que la cita sigue el %2$@. Elige otra hora o escribe a tu cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu clienta."
+            "value" : "%1$@ ya se reservó en línea, así que la cita sigue el %2$@. Elige otro horario o escríbele a tu cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ a déjà été réservé en ligne, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez à la cliente."
+            "value" : "%1$@ a déjà été réservé en ligne, le rendez-vous reste donc le %2$@. Choisissez un autre horaire ou écrivez au client."
           }
         },
         "hi" : {
@@ -17894,19 +17894,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ è già stato prenotato online, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi alla cliente."
+            "value" : "%1$@ è già stato prenotato online, quindi l'appuntamento resta %2$@. Scegli un altro orario o scrivi al cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ já tinha sido reservado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para a cliente."
+            "value" : "%1$@ já tinha sido reservado online, então o atendimento continua em %2$@. Escolha outro horário ou mande uma mensagem para o cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ já foi marcado online, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem à cliente."
+            "value" : "%1$@ já foi marcado online, por isso a marcação mantém-se em %2$@. Escolha outro horário ou envie uma mensagem ao cliente."
           }
         },
         "tr" : {
@@ -18644,13 +18644,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتمل الحجز. يمكن كتابة السجل الآن أو لاحقًا؛ يبقى معلّقًا في سجل العميلة."
+            "value" : "اكتمل الحجز. يمكن كتابة السجل الآن أو لاحقًا؛ يبقى معلّقًا في سجل العميل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Buchung ist abgeschlossen. Der Eintrag geht jetzt oder später; er bleibt in der Akte als ausstehend."
+            "value" : "Die Buchung ist abgeschlossen. Der Eintrag kann jetzt oder später geschrieben werden; bis dahin steht er in der Akte als ausstehend."
           }
         },
         "en" : {
@@ -18668,19 +18668,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva está completada. El registro puede hacerse ahora o después; queda pendiente en la ficha de la clienta."
+            "value" : "La reserva está completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha de la clienta."
+            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha de la clienta."
+            "value" : "La reserva quedó completada. El registro puede hacerse ahora o después; queda pendiente en la ficha del cliente."
           }
         },
         "fr" : {
@@ -18698,19 +18698,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pemesanan selesai. Catatan bisa diisi sekarang atau nanti; tetap tertunda di rekam klien."
+            "value" : "Pemesanan selesai. Catatan bisa diisi sekarang atau nanti; tetap tertunda di berkas klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La prenotazione è completata. La scheda si può compilare ora o dopo; resta in sospeso nella scheda della cliente."
+            "value" : "La prenotazione è completata. La scheda trattamento si può compilare ora o dopo; resta in sospeso nella scheda del cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A reserva foi concluída. O registro pode ser feito agora ou depois; ele fica pendente na ficha da cliente."
+            "value" : "A reserva foi concluída. O registro pode ser feito agora ou depois; ele fica pendente na ficha do cliente."
           }
         },
         "pt-PT" : {
@@ -25244,13 +25244,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que sabes de la clienta · anotado por ti"
+            "value" : "Lo que sabes del cliente · anotado por ti"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lo que sabes de la clienta · anotado por ti"
+            "value" : "Lo que sabes del cliente · anotado por ti"
           }
         },
         "fr" : {
@@ -25280,7 +25280,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que você sabe da cliente · anotado por você"
+            "value" : "O que você sabe do cliente · anotado por você"
           }
         },
         "pt-PT" : {
@@ -30560,25 +30560,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el enlace para que la clienta reserve. La solicitud se ha rechazado."
+            "value" : "Envía el enlace para que el cliente reserve. La solicitud se ha rechazado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el enlace para que la clienta reserve. La solicitud se rechazó."
+            "value" : "Envía el enlace para que el cliente reserve. La solicitud se rechazó."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envía el enlace para que la clienta reserve. La solicitud se rechazó."
+            "value" : "Envía el enlace para que el cliente reserve. La solicitud se rechazó."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyez le lien pour que la cliente puisse réserver. La demande a été refusée."
+            "value" : "Envoyez le lien pour que le client puisse réserver. La demande a été refusée."
           }
         },
         "hi" : {
@@ -30602,13 +30602,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie o link para a cliente agendar. O pedido foi recusado."
+            "value" : "Envie o link para o cliente agendar. O pedido foi recusado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie o link para a cliente marcar. O pedido foi recusado."
+            "value" : "Envie o link para o cliente marcar. O pedido foi recusado."
           }
         },
         "tr" : {
@@ -30740,25 +30740,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige una hora que te venga bien. La solicitud se rechaza y esa hora queda reservada para la clienta durante 3 horas. Después envía el enlace."
+            "value" : "Elige una hora que te venga bien. La solicitud se rechaza y esa hora queda reservada para el cliente durante 3 horas. Después envía el enlace."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige un horario que te funcione. La solicitud se rechaza y ese horario queda apartado para la clienta por 3 horas. Después envía el enlace."
+            "value" : "Elige un horario que te funcione. La solicitud se rechaza y ese horario queda apartado para el cliente por 3 horas. Después envía el enlace."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige un horario que te funcione. La solicitud se rechaza y ese horario queda apartado para la clienta por 3 horas. Después envía el enlace."
+            "value" : "Elige un horario que te funcione. La solicitud se rechaza y ese horario queda apartado para el cliente por 3 horas. Después envía el enlace."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Choisissez un horaire qui vous convient. La demande est refusée et cet horaire est réservé à la cliente pendant 3 heures. Envoyez ensuite le lien."
+            "value" : "Choisissez un horaire qui vous convient. La demande est refusée et cet horaire est réservé au client pendant 3 heures. Envoyez ensuite le lien."
           }
         },
         "hi" : {
@@ -30782,13 +30782,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha um horário que funcione para você. O pedido é recusado e esse horário fica reservado para a cliente por 3 horas. Depois envie o link."
+            "value" : "Escolha um horário que funcione para você. O pedido é recusado e esse horário fica reservado para o cliente por 3 horas. Depois envie o link."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha um horário que lhe convenha. O pedido é recusado e esse horário fica reservado para a cliente durante 3 horas. Depois envie o link."
+            "value" : "Escolha um horário que lhe convenha. O pedido é recusado e esse horário fica reservado para o cliente durante 3 horas. Depois envie o link."
           }
         },
         "tr" : {
@@ -31034,7 +31034,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते %@! वह समय मेरे लिए ठीक नहीं है। क्या आप इस समय आ सकती हैं?"
+            "value" : "नमस्ते %@! वह समय मेरे लिए ठीक नहीं है। क्या आप इस समय आ सकते हैं?"
           }
         },
         "id" : {
@@ -35138,7 +35138,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بإضافة ساعات العمل تظهر الأوقات المتاحة للعميلات."
+            "value" : "بإضافة ساعات العمل تظهر الأوقات المتاحة للعملاء."
           }
         },
         "de" : {
@@ -35204,13 +35204,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione seus horários de trabalho para ver os horários que as clientes recebem."
+            "value" : "Adicione seus horários de trabalho para ver os horários que os clientes recebem."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione o seu horário de trabalho para ver as horas que as clientes recebem."
+            "value" : "Adicione o seu horário de trabalho para ver as horas que os clientes recebem."
           }
         },
         "tr" : {
@@ -35678,7 +35678,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما تراه العميلات"
+            "value" : "ما يراه العملاء"
           }
         },
         "de" : {
@@ -35726,7 +35726,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट क्या देखती हैं"
+            "value" : "क्लाइंट क्या देखते हैं"
           }
         },
         "id" : {
@@ -35744,13 +35744,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que as clientes veem"
+            "value" : "O que os clientes veem"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que as clientes veem"
+            "value" : "O que os clientes veem"
           }
         },
         "tr" : {
@@ -36824,13 +36824,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione se as clientes forem até você."
+            "value" : "Opcional. Adicione se os clientes forem até você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Adicione-a se as clientes vierem até si."
+            "value" : "Opcional. Adicione-a se os clientes vierem até si."
           }
         },
         "tr" : {
@@ -37118,7 +37118,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وقت للترتيب وكتابة الملاحظات. مع 10 دقائق، إذا انتهت جلسة عناية بالبشرة الساعة 10:00 تبدأ العميلة التالية الساعة 10:10."
+            "value" : "وقت للترتيب وكتابة الملاحظات. مع 10 دقائق، إذا انتهت جلسة عناية بالبشرة الساعة 10:00 يبدأ العميل التالي الساعة 10:10."
           }
         },
         "de" : {
@@ -37142,19 +37142,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo para ordenar y tomar notas. Con 10 minutos, un facial que termina a las 10:00 deja que la siguiente clienta empiece a las 10:10."
+            "value" : "Tiempo para ordenar y tomar notas. Con 10 minutos, un facial que termina a las 10:00 deja que el siguiente cliente empiece a las 10:10."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo para ordenar y anotar. Con 10 minutos, un facial que termina a las 10:00 deja que la siguiente clienta empiece a las 10:10."
+            "value" : "Tiempo para ordenar y anotar. Con 10 minutos, un facial que termina a las 10:00 deja que el siguiente cliente empiece a las 10:10."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tiempo para ordenar y anotar. Con 10 minutos, un facial que termina a las 10:00 deja que la siguiente clienta empiece a las 10:10."
+            "value" : "Tiempo para ordenar y anotar. Con 10 minutos, un facial que termina a las 10:00 deja que el siguiente cliente empiece a las 10:10."
           }
         },
         "fr" : {
@@ -37166,7 +37166,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समेटने और नोट्स लिखने का समय। 10 मिनट रखने पर, 10:00 बजे ख़त्म होने वाले फ़ेशियल के बाद अगली क्लाइंट 10:10 बजे शुरू कर सकती है।"
+            "value" : "समेटने और नोट्स लिखने का समय। 10 मिनट रखने पर, 10:00 बजे ख़त्म होने वाले फ़ेशियल के बाद अगला क्लाइंट 10:10 बजे शुरू कर सकता है।"
           }
         },
         "id" : {
@@ -37178,7 +37178,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo per riordinare e prendere appunti. Con 10 minuti, un trattamento viso che finisce alle 10:00 fa iniziare la cliente successiva alle 10:10."
+            "value" : "Tempo per riordinare e prendere appunti. Con 10 minuti, un trattamento viso che finisce alle 10:00 fa iniziare il cliente successivo alle 10:10."
           }
         },
         "pt-BR" : {
@@ -37190,7 +37190,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo para arrumar e tomar notas. Com 10 minutos, uma limpeza de pele que termina às 10:00 deixa a cliente seguinte começar às 10:10."
+            "value" : "Tempo para arrumar e tomar notas. Com 10 minutos, uma limpeza de pele que termina às 10:00 deixa o cliente seguinte começar às 10:10."
           }
         },
         "tr" : {
@@ -37388,7 +37388,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ترى العميلات أولًا الأوقات التي لا تترك فجوات أقصر من أن تُحجز. وتبقى كل الأوقات المتاحة على بُعد نقرة."
+            "value" : "يرى العملاء أولًا الأوقات التي لا تترك فجوات أقصر من أن تُحجز. وتبقى كل الأوقات المتاحة على بُعد نقرة."
           }
         },
         "de" : {
@@ -37436,7 +37436,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट पहले वे समय देखती हैं जिनसे बुकिंग के लिए बहुत छोटा खाली समय नहीं बचता। सभी खाली समय एक टैप की दूरी पर रहते हैं।"
+            "value" : "क्लाइंट पहले वे समय देखते हैं जिनसे बुकिंग के लिए बहुत छोटा खाली समय नहीं बचता। सभी खाली समय एक टैप की दूरी पर रहते हैं।"
           }
         },
         "id" : {
@@ -37748,7 +37748,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتجنب المفاجآت في اللحظة الأخيرة. مع ساعتين، يمكن للعميلة في الساعة 9:00 أن تحجز ابتداءً من 11:00."
+            "value" : "يتجنب المفاجآت في اللحظة الأخيرة. مع ساعتين، يمكن للعميل في الساعة 9:00 أن يحجز ابتداءً من 11:00."
           }
         },
         "de" : {
@@ -37772,19 +37772,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita sorpresas de última hora. Con 2 horas, a las 9:00 una clienta puede reservar desde las 11:00."
+            "value" : "Evita sorpresas de última hora. Con 2 horas, a las 9:00 un cliente puede reservar desde las 11:00."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita sorpresas de último momento. Con 2 horas, a las 9:00 una clienta puede reservar desde las 11:00."
+            "value" : "Evita sorpresas de último momento. Con 2 horas, a las 9:00 un cliente puede reservar desde las 11:00."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita sorpresas de último momento. Con 2 horas, a las 9:00 una clienta puede reservar desde las 11:00."
+            "value" : "Evita sorpresas de último momento. Con 2 horas, a las 9:00 un cliente puede reservar desde las 11:00."
           }
         },
         "fr" : {
@@ -37796,7 +37796,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आख़िरी समय की हैरानी से बचाता है। 2 घंटे रखने पर, 9:00 बजे क्लाइंट 11:00 बजे से बुक कर सकती है।"
+            "value" : "आख़िरी समय की हैरानी से बचाता है। 2 घंटे रखने पर, 9:00 बजे कोई क्लाइंट 11:00 बजे से बुक कर सकता है।"
           }
         },
         "id" : {
@@ -37808,19 +37808,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita sorprese all'ultimo minuto. Con 2 ore, alle 9:00 una cliente può prenotare dalle 11:00 in poi."
+            "value" : "Evita sorprese all'ultimo minuto. Con 2 ore, alle 9:00 un cliente può prenotare dalle 11:00 in poi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita surpresas de última hora. Com 2 horas, às 9:00 uma cliente pode agendar a partir das 11:00."
+            "value" : "Evita surpresas de última hora. Com 2 horas, às 9:00 um cliente pode agendar a partir das 11:00."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Evita surpresas de última hora. Com 2 horas, às 9:00 uma cliente pode marcar a partir das 11:00."
+            "value" : "Evita surpresas de última hora. Com 2 horas, às 9:00 um cliente pode marcar a partir das 11:00."
           }
         },
         "tr" : {
@@ -37928,7 +37928,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل 15 دقيقة: يمكن للعميلات اختيار 9:00 و9:15 و9:30… وتُعرض أيضًا الأوقات التي تلي مواعيدك مباشرة، فلا تبقى فجوات."
+            "value" : "كل 15 دقيقة: يمكن للعملاء اختيار 9:00 و9:15 و9:30… وتُعرض أيضًا الأوقات التي تلي مواعيدك مباشرة، فلا تبقى فجوات."
           }
         },
         "de" : {
@@ -37976,7 +37976,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर 15 मिनट: क्लाइंट 9:00, 9:15, 9:30… चुन सकती हैं। आपके अपॉइंटमेंट के ठीक बाद के समय भी दिए जाते हैं, ताकि कोई ख़ाली जगह न बचे।"
+            "value" : "हर 15 मिनट: क्लाइंट 9:00, 9:15, 9:30… चुन सकते हैं। आपके अपॉइंटमेंट के ठीक बाद के समय भी दिए जाते हैं, ताकि कोई ख़ाली जगह न बचे।"
           }
         },
         "id" : {
@@ -37994,13 +37994,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cada 15 min: as clientes podem escolher 9:00, 9:15, 9:30… Os horários logo depois dos seus atendimentos também aparecem, para não sobrar buraco."
+            "value" : "A cada 15 min: os clientes podem escolher 9:00, 9:15, 9:30… Os horários logo depois dos seus atendimentos também aparecem, para não sobrar buraco."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cada 15 min: as clientes podem escolher 9:00, 9:15, 9:30… As horas logo a seguir às suas marcações também aparecem, para não sobrar intervalo."
+            "value" : "A cada 15 min: os clientes podem escolher 9:00, 9:15, 9:30… As horas logo a seguir às suas marcações também aparecem, para não sobrar intervalo."
           }
         },
         "tr" : {
@@ -38156,7 +38156,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट कितने दिन आगे तक बुक कर सकती हैं। 60 दिन रखने पर कोई ऐसी तारीख़ बुक नहीं करता जिसकी आपने अभी योजना नहीं बनाई।"
+            "value" : "क्लाइंट कितने दिन आगे तक बुक कर सकते हैं। 60 दिन रखने पर कोई ऐसी तारीख़ बुक नहीं करता जिसकी आपने अभी योजना नहीं बनाई।"
           }
         },
         "id" : {
@@ -38174,13 +38174,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Até quando as clientes podem agendar. Com 60 dias, ninguém agenda datas que você ainda não planejou."
+            "value" : "Até quando os clientes podem agendar. Com 60 dias, ninguém agenda datas que você ainda não planejou."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Até quando as clientes podem marcar. Com 60 dias, ninguém marca datas que ainda não planeou."
+            "value" : "Até quando os clientes podem marcar. Com 60 dias, ninguém marca datas que ainda não planeou."
           }
         },
         "tr" : {
@@ -44990,13 +44990,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda como cancelación de la clienta, según tus reglas."
+            "value" : "Se guarda como cancelación del cliente, según tus reglas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda como cancelación de la clienta, según tus reglas."
+            "value" : "Se guarda como cancelación del cliente, según tus reglas."
           }
         },
         "fr" : {
@@ -45026,7 +45026,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvo como cancelamento da cliente, segundo as suas regras."
+            "value" : "Salvo como cancelamento do cliente, segundo as suas regras."
           }
         },
         "pt-PT" : {
@@ -45170,13 +45170,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca cuenta en contra de la clienta."
+            "value" : "Nunca cuenta en contra del cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca cuenta en contra de la clienta."
+            "value" : "Nunca cuenta en contra del cliente."
           }
         },
         "fr" : {
@@ -45206,7 +45206,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nunca conta contra a cliente."
+            "value" : "Nunca conta contra o cliente."
           }
         },
         "pt-PT" : {
@@ -49868,7 +49868,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches restent scellées sur cet iPhone."
+            "value" : "Vos dossiers restent scellés sur cet iPhone."
           }
         },
         "hi" : {
@@ -51764,7 +51764,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ disparaît de vos listes et des suggestions de réservation. La fiche est conservée et vous pouvez la restaurer à tout moment."
+            "value" : "%@ disparaît de vos listes et des suggestions de réservation. Le dossier est conservé et vous pouvez le restaurer à tout moment."
           }
         },
         "hi" : {
@@ -51944,7 +51944,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masquer des listes, conserver la fiche"
+            "value" : "Masquer des listes, conserver le dossier"
           }
         },
         "hi" : {
@@ -52034,7 +52034,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Archiver la fiche (%@)"
+            "value" : "Archiver le dossier (%@)"
           }
         },
         "hi" : {
@@ -52556,25 +52556,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando una clienta pide que se borren sus datos"
+            "value" : "Cuando un cliente pide que se borren sus datos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando una clienta pide que se borren sus datos"
+            "value" : "Cuando un cliente pide que se borren sus datos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando una clienta pide que se borren sus datos"
+            "value" : "Cuando un cliente pide que se borren sus datos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand une cliente demande à être oubliée"
+            "value" : "Quand un client demande à être oublié"
           }
         },
         "hi" : {
@@ -52598,13 +52598,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando a cliente pede para ser esquecida"
+            "value" : "Quando o cliente pede para ser esquecido"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando a cliente pede para ser esquecida"
+            "value" : "Quando o cliente pede para ser esquecido"
           }
         },
         "tr" : {
@@ -52736,19 +52736,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un PDF del expediente cuando se pide una copia"
+            "value" : "Un PDF de la ficha cuando se pide una copia"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un PDF del expediente cuando piden una copia"
+            "value" : "Un PDF de la ficha cuando piden una copia"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un PDF del expediente cuando piden una copia"
+            "value" : "Un PDF de la ficha cuando piden una copia"
           }
         },
         "fr" : {
@@ -52766,7 +52766,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "PDF rekam saat salinan diminta"
+            "value" : "PDF berkas saat salinan diminta"
           }
         },
         "it" : {
@@ -53384,7 +53384,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurer la fiche (%@)"
+            "value" : "Restaurer le dossier (%@)"
           }
         },
         "hi" : {
@@ -53924,7 +53924,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifier la fiche (%@)"
+            "value" : "Modifier le dossier (%@)"
           }
         },
         "hi" : {
@@ -56804,7 +56804,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouvelle fiche (%@)"
+            "value" : "Nouveau dossier (%@)"
           }
         },
         "hi" : {
@@ -57764,13 +57764,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shown as a warning on her profile, before every appointment and in the export."
+            "value" : "Shown as a warning on the client's profile, before every appointment and in the export."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shown as a warning on her profile, before every appointment and in the export."
+            "value" : "Shown as a warning on the client's profile, before every appointment and in the export."
           }
         },
         "es" : {
@@ -57818,13 +57818,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece como alerta no perfil dela, antes de cada atendimento e na exportação."
+            "value" : "Aparece como alerta no perfil, antes de cada atendimento e na exportação."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aparece como alerta no perfil dela, antes de cada marcação e na exportação."
+            "value" : "Aparece como alerta no perfil, antes de cada marcação e na exportação."
           }
         },
         "tr" : {
@@ -60362,7 +60362,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يلزم إضافة العميلة أولًا، ثم تسجيل الزيارة."
+            "value" : "يلزم إضافة العميل أولًا، ثم تسجيل الزيارة."
           }
         },
         "de" : {
@@ -60386,19 +60386,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade primero una clienta; luego registra la visita."
+            "value" : "Añade primero un cliente; luego registra la visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega primero una clienta; luego registra la visita."
+            "value" : "Agrega primero un cliente; luego registra la visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega primero una clienta; luego registra la visita."
+            "value" : "Agrega primero un cliente; luego registra la visita."
           }
         },
         "fr" : {
@@ -60422,13 +60422,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi prima una cliente, poi registra la visita."
+            "value" : "Aggiungi prima un cliente, poi registra la visita."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cadastre uma cliente primeiro; depois registre o atendimento."
+            "value" : "Cadastre um cliente primeiro; depois registre o atendimento."
           }
         },
         "pt-PT" : {
@@ -60452,7 +60452,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد عميلات بعد"
+            "value" : "لا يوجد عملاء بعد"
           }
         },
         "de" : {
@@ -60476,19 +60476,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay clientas"
+            "value" : "Aún no hay clientes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay clientas"
+            "value" : "Aún no hay clientes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay clientas"
+            "value" : "Aún no hay clientes"
           }
         },
         "fr" : {
@@ -60512,13 +60512,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ancora nessuna cliente"
+            "value" : "Ancora nessun cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma cliente ainda"
+            "value" : "Nenhum cliente ainda"
           }
         },
         "pt-PT" : {
@@ -60632,7 +60632,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُعثر على عميلة"
+            "value" : "لم يُعثر على عميل"
           }
         },
         "de" : {
@@ -60656,19 +60656,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha encontrado ninguna clienta"
+            "value" : "No se ha encontrado ningún cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se encontró ninguna clienta"
+            "value" : "No se encontró ningún cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se encontró ninguna clienta"
+            "value" : "No se encontró ningún cliente"
           }
         },
         "fr" : {
@@ -60692,13 +60692,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna cliente trovata"
+            "value" : "Nessun cliente trovato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma cliente encontrada"
+            "value" : "Nenhum cliente encontrado"
           }
         },
         "pt-PT" : {
@@ -60812,13 +60812,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختيار العميلة"
+            "value" : "اختيار العميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kundschaft wählen"
+            "value" : "Person wählen"
           }
         },
         "en" : {
@@ -60836,19 +60836,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elegir clienta"
+            "value" : "Elegir cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elegir clienta"
+            "value" : "Elegir cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elegir clienta"
+            "value" : "Elegir cliente"
           }
         },
         "fr" : {
@@ -61850,7 +61850,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches n'ont pas pu être lues. Réessayez dans un instant."
+            "value" : "Vos dossiers n'ont pas pu être lus. Réessayez dans un instant."
           }
         },
         "hi" : {
@@ -66494,13 +66494,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسلته العميلة"
+            "value" : "أرسله العميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von der Kundschaft gesendet"
+            "value" : "Von der Person gesendet"
           }
         },
         "en" : {
@@ -66518,19 +66518,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviados por la clienta"
+            "value" : "Enviados por el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviados por la clienta"
+            "value" : "Enviados por el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviados por la clienta"
+            "value" : "Enviados por el cliente"
           }
         },
         "fr" : {
@@ -66554,13 +66554,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inviati dalla cliente"
+            "value" : "Inviati dal cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviados pela cliente"
+            "value" : "Enviados pelo cliente"
           }
         },
         "pt-PT" : {
@@ -66674,13 +66674,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "السجل لك لتقرئيه وتحدّثيه. لا ينتظر أبدًا تسجيل العميلة أو موافقتها على شيء."
+            "value" : "السجل لك للاطلاع عليه وتحديثه. لا ينتظر أبدًا تسجيل العميل أو موافقته على شيء."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akte gehört dir zum Lesen und Aktualisieren. Sie wartet nie darauf, dass sich die Kundschaft anmeldet oder etwas erlaubt."
+            "value" : "Die Akte gehört dir zum Lesen und Aktualisieren. Sie wartet nie darauf, dass sich die Person anmeldet oder etwas erlaubt."
           }
         },
         "en" : {
@@ -66698,19 +66698,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que la clienta se registre o autorice algo."
+            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que el cliente se registre o autorice algo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que la clienta se registre o autorice algo."
+            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que el cliente se registre o autorice algo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que la clienta se registre o autorice algo."
+            "value" : "La ficha es tuya para consultar y actualizar. Nunca depende de que el cliente se registre o autorice algo."
           }
         },
         "fr" : {
@@ -66728,19 +66728,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rekam ini milikmu untuk dibaca dan diperbarui. Rekam tidak pernah menunggu klien mendaftar atau memberi izin."
+            "value" : "Berkas ini milikmu untuk dibaca dan diperbarui. Berkas tidak pernah menunggu klien mendaftar atau memberi izin."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La scheda è tua da consultare e aggiornare. Non dipende mai dalla registrazione o da un'autorizzazione della cliente."
+            "value" : "La scheda è tua da consultare e aggiornare. Non dipende mai dalla registrazione o da un'autorizzazione del cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ficha é sua para consultar e atualizar. Ela nunca depende de a cliente se cadastrar ou autorizar algo."
+            "value" : "A ficha é sua para consultar e atualizar. Ela nunca depende de o cliente se cadastrar ou autorizar algo."
           }
         },
         "pt-PT" : {
@@ -66854,13 +66854,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسلتها العميلة"
+            "value" : "أرسلها العميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von der Kundschaft gesendet"
+            "value" : "Von der Person gesendet"
           }
         },
         "en" : {
@@ -66878,19 +66878,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviada por la clienta"
+            "value" : "Enviada por el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviada por la clienta"
+            "value" : "Enviada por el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviada por la clienta"
+            "value" : "Enviada por el cliente"
           }
         },
         "fr" : {
@@ -66914,13 +66914,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inviata dalla cliente"
+            "value" : "Inviata dal cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviada pela cliente"
+            "value" : "Enviada pelo cliente"
           }
         },
         "pt-PT" : {
@@ -67352,7 +67352,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ये नोट और अटैचमेंट केवल आप देखती हैं।"
+            "value" : "ये नोट और अटैचमेंट केवल आप देखते हैं।"
           }
         },
         "id" : {
@@ -67628,7 +67628,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya foto yang kamu tandai satu per satu, dan hanya dengan persetujuan foto yang ditandatangani. Tidak ada isi rekam lain yang ikut."
+            "value" : "Hanya foto yang kamu tandai satu per satu, dan hanya dengan persetujuan foto yang ditandatangani. Tidak ada isi berkas lain yang ikut."
           }
         },
         "it" : {
@@ -67802,7 +67802,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो की हस्ताक्षरित सहमति से आप चुनी हुई फ़ोटो साझा कर सकती हैं। बस इतना ही: नोट और स्वास्थ्य निजी रहते हैं।"
+            "value" : "फ़ोटो की हस्ताक्षरित सहमति से आप चुनी हुई फ़ोटो साझा कर सकते हैं। बस इतना ही: नोट और स्वास्थ्य निजी रहते हैं।"
           }
         },
         "id" : {
@@ -67844,43 +67844,43 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مع العميلة: %1$lld · ملف الأعمال: %2$lld · خاصة: %3$lld"
+            "value" : "مع العميل: %1$lld · ملف الأعمال: %2$lld · خاصة: %3$lld"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit der Kundschaft: %1$lld · Portfolio: %2$lld · Privat: %3$lld"
+            "value" : "Mit der Person: %1$lld · Portfolio: %2$lld · Privat: %3$lld"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shared with her: %1$lld · Portfolio: %2$lld · Private: %3$lld"
+            "value" : "Shared with the client: %1$lld · Portfolio: %2$lld · Private: %3$lld"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Shared with her: %1$lld · Portfolio: %2$lld · Private: %3$lld"
+            "value" : "Shared with the client: %1$lld · Portfolio: %2$lld · Private: %3$lld"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la clienta: %1$lld · Portfolio: %2$lld · Privadas: %3$lld"
+            "value" : "Con el cliente: %1$lld · Portfolio: %2$lld · Privadas: %3$lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la clienta: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
+            "value" : "Con el cliente: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la clienta: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
+            "value" : "Con el cliente: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
           }
         },
         "fr" : {
@@ -67904,13 +67904,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la cliente: %1$lld · Portfolio: %2$lld · Private: %3$lld"
+            "value" : "Con il cliente: %1$lld · Portfolio: %2$lld · Private: %3$lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com a cliente: %1$lld · Portfólio: %2$lld · Privadas: %3$lld"
+            "value" : "Com o cliente: %1$lld · Portfólio: %2$lld · Privadas: %3$lld"
           }
         },
         "pt-PT" : {
@@ -67988,7 +67988,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada persetujuan foto yang ditandatangani: semua foto tetap pribadi. Menandatangani dokumen tidak pernah membuka bagian rekam lainnya."
+            "value" : "Tidak ada persetujuan foto yang ditandatangani: semua foto tetap pribadi. Menandatangani dokumen tidak pernah membuka bagian berkas lainnya."
           }
         },
         "it" : {
@@ -68114,7 +68114,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الصور التي تراها العميلة: %lld"
+            "value" : "الصور التي يراها العميل: %lld"
           }
         },
         "de" : {
@@ -68138,19 +68138,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos que la clienta puede ver: %lld"
+            "value" : "Fotos que el cliente puede ver: %lld"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos que la clienta puede ver: %lld"
+            "value" : "Fotos que el cliente puede ver: %lld"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos que la clienta puede ver: %lld"
+            "value" : "Fotos que el cliente puede ver: %lld"
           }
         },
         "fr" : {
@@ -68162,7 +68162,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट जो फ़ोटो देख सकती हैं: %lld"
+            "value" : "क्लाइंट जो फ़ोटो देख सकते हैं: %lld"
           }
         },
         "id" : {
@@ -68174,13 +68174,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foto che la cliente può vedere: %lld"
+            "value" : "Foto che il cliente può vedere: %lld"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotos que a cliente pode ver: %lld"
+            "value" : "Fotos que o cliente pode ver: %lld"
           }
         },
         "pt-PT" : {
@@ -68252,7 +68252,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप जो भी विज़िट दर्ज करेंगी, वह फ़ोटो और विवरण के साथ यहाँ दिखेगी।"
+            "value" : "आप जो भी विज़िट दर्ज करेंगे, वह फ़ोटो और विवरण के साथ यहाँ दिखेगी।"
           }
         },
         "id" : {
@@ -69014,7 +69014,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عميلة منذ"
+            "value" : "عميل منذ"
           }
         },
         "de" : {
@@ -69056,7 +69056,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente depuis"
+            "value" : "Client depuis"
           }
         },
         "hi" : {
@@ -69704,7 +69704,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda da compilare"
+            "value" : "Scheda trattamento da compilare"
           }
         },
         "pt-BR" : {
@@ -72764,7 +72764,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches n'ont pas pu être lues. Réessayez dans un instant."
+            "value" : "Vos dossiers n'ont pas pu être lus. Réessayez dans un instant."
           }
         },
         "hi" : {
@@ -76424,13 +76424,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "She signed the paper with you"
+            "value" : "Signed on paper with you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "She signed the paper with you"
+            "value" : "Signed on paper with you"
           }
         },
         "es" : {
@@ -76454,7 +76454,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle a signé le papier avec vous"
+            "value" : "Signé sur papier avec vous"
           }
         },
         "hi" : {
@@ -76478,13 +76478,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela assinou o papel com você"
+            "value" : "Assinado em papel com você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela assinou o papel consigo"
+            "value" : "Assinado em papel consigo"
           }
         },
         "tr" : {
@@ -77192,7 +77192,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. La scheda di una visita non dipende mai da un documento."
+            "value" : "Facoltativo. La scheda trattamento non dipende mai da un documento."
           }
         },
         "pt-BR" : {
@@ -90692,7 +90692,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non verrà più chiesto. I registri già salvati conservano ciò che hai scritto. Per metterlo in pausa, disattivalo."
+            "value" : "Non verrà più chiesto. Le schede trattamento già salvate conservano ciò che hai scritto. Per metterlo in pausa, disattivalo."
           }
         },
         "pt-BR" : {
@@ -96074,7 +96074,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de charger les fiches clients. Réessayez."
+            "value" : "Impossible de charger les formulaires clients. Réessayez."
           }
         },
         "hi" : {
@@ -96092,7 +96092,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile caricare le schede dei clienti. Riprova."
+            "value" : "Impossibile caricare i moduli dei clienti. Riprova."
           }
         },
         "pt-BR" : {
@@ -97160,7 +97160,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiches clients"
+            "value" : "Formulaires clients"
           }
         },
         "hi" : {
@@ -97178,7 +97178,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede dei clienti"
+            "value" : "Moduli dei clienti"
           }
         },
         "pt-BR" : {
@@ -97340,7 +97340,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modifier les questions crée une nouvelle version. Les fiches déjà remplies restent telles quelles."
+            "value" : "Modifier les questions crée une nouvelle version. Les formulaires déjà remplis restent tels quels."
           }
         },
         "hi" : {
@@ -97358,7 +97358,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambiare le domande crea una nuova versione. Le schede già compilate restano com'erano."
+            "value" : "Cambiare le domande crea una nuova versione. I moduli già compilati restano com'erano."
           }
         },
         "pt-BR" : {
@@ -98126,13 +98126,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No consent recorded yet. Note here what she signed with you; the paper stays with you."
+            "value" : "No consent recorded yet. Note here what the client signed with you; the paper stays with you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No consent recorded yet. Note here what she signed with you; the paper stays with you."
+            "value" : "No consent recorded yet. Note here what the client signed with you; the paper stays with you."
           }
         },
         "es" : {
@@ -98156,7 +98156,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun consentement enregistré. Notez ici ce qu’elle a signé avec vous ; le papier reste chez vous."
+            "value" : "Aucun consentement enregistré. Notez ici ce que le client a signé avec vous ; le papier reste chez vous."
           }
         },
         "hi" : {
@@ -98180,13 +98180,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum consentimento registrado. Anote aqui o que ela assinou com você; o papel fica com você."
+            "value" : "Nenhum consentimento registrado. Anote aqui o que o cliente assinou com você; o papel fica com você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhum consentimento registado. Anote aqui o que ela assinou consigo; o papel fica consigo."
+            "value" : "Nenhum consentimento registado. Anote aqui o que o cliente assinou consigo; o papel fica consigo."
           }
         },
         "tr" : {
@@ -98216,13 +98216,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own record: what she signed with you, on paper. The app has no consent text and asks for no signature."
+            "value" : "Your own record: what the client signed with you, on paper. The app has no consent text and asks for no signature."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own record: what she signed with you, on paper. The app has no consent text and asks for no signature."
+            "value" : "Your own record: what the client signed with you, on paper. The app has no consent text and asks for no signature."
           }
         },
         "es" : {
@@ -98246,7 +98246,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre registre : ce qu’elle a signé avec vous, sur papier. L’app n’a aucun texte de consentement et ne demande aucune signature."
+            "value" : "Votre registre : ce que le client a signé avec vous, sur papier. L’app n’a aucun texte de consentement et ne demande aucune signature."
           }
         },
         "hi" : {
@@ -98270,13 +98270,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu registro pessoal: o que ela assinou com você, em papel. O app não tem texto de consentimento nem pede assinatura."
+            "value" : "Seu registro pessoal: o que o cliente assinou com você, em papel. O app não tem texto de consentimento nem pede assinatura."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu registo pessoal: o que ela assinou consigo, em papel. A app não tem texto de consentimento nem pede assinatura."
+            "value" : "O seu registo pessoal: o que o cliente assinou consigo, em papel. A app não tem texto de consentimento nem pede assinatura."
           }
         },
         "tr" : {
@@ -99734,7 +99734,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد استمارات صحية محفوظة بعد. يمكن استخدام استمارتك الخاصة أثناء الموعد وتوقيعها مع العميلة، ثم حفظ صورة أو ملف منها هنا."
+            "value" : "لا توجد استمارات صحية محفوظة بعد. يمكن استخدام استمارتك الخاصة أثناء الموعد وتوقيعها مع العميل، ثم حفظ صورة أو ملف منها هنا."
           }
         },
         "de" : {
@@ -99746,37 +99746,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No health form kept yet. Use your own form at the visit, sign it with her and keep a photo or file of it here."
+            "value" : "No health form kept yet. Use your own form at the visit, sign it with the client and keep a photo or file of it here."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No health form kept yet. Use your own form at the visit, sign it with her and keep a photo or file of it here."
+            "value" : "No health form kept yet. Use your own form at the visit, sign it with the client and keep a photo or file of it here."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con ella y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con ella y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con ella y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune fiche santé conservée. Utilisez votre propre fiche pendant le rendez-vous, signez-la avec elle et gardez-en ici une photo ou un fichier."
+            "value" : "Aucune fiche santé conservée. Utilisez votre propre fiche pendant le rendez-vous, signez-la avec le client et gardez-en ici une photo ou un fichier."
           }
         },
         "hi" : {
@@ -99800,13 +99800,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma ficha de saúde guardada ainda. Use a sua própria ficha no atendimento, assine com ela e guarde aqui uma foto ou arquivo."
+            "value" : "Nenhuma ficha de saúde guardada ainda. Use a sua própria ficha no atendimento, assine com o cliente e guarde aqui uma foto ou arquivo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda sem fichas de saúde guardadas. Use a sua própria ficha no atendimento, assine com ela e guarde aqui uma foto ou ficheiro."
+            "value" : "Ainda sem fichas de saúde guardadas. Use a sua própria ficha no atendimento, assine-a com o cliente e guarde aqui uma foto ou ficheiro."
           }
         },
         "tr" : {
@@ -99836,37 +99836,37 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your own forms, filled in and signed with her in person. The app asks no health questions; what you keep here never leaves this iPhone."
+            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here never leaves this iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your own forms, filled in and signed with her in person. The app asks no health questions; what you keep here never leaves this iPhone."
+            "value" : "Your own forms, filled in and signed with the client in person. The app asks no health questions; what you keep here never leaves this iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, rellenadas y firmadas con ella en persona. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, llenadas y firmadas con ella en persona. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, llenadas y firmadas con ella en persona. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos propres fiches, remplies et signées avec elle en personne. L’app ne pose aucune question de santé ; ce que vous gardez ici ne quitte jamais cet iPhone."
+            "value" : "Vos propres fiches, remplies et signées en personne avec le client. L’app ne pose aucune question de santé ; ce que vous gardez ici ne quitte jamais cet iPhone."
           }
         },
         "hi" : {
@@ -99890,13 +99890,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas próprias fichas, preenchidas e assinadas com ela pessoalmente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone."
+            "value" : "Suas próprias fichas, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As suas próprias fichas, preenchidas e assinadas com ela presencialmente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone."
+            "value" : "As suas próprias fichas, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone."
           }
         },
         "tr" : {
@@ -102128,7 +102128,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette fiche n'a pas de date."
+            "value" : "Cette fiche santé n'a pas de date."
           }
         },
         "hi" : {
@@ -110510,7 +110510,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiches gratuites restantes"
+            "value" : "Dossiers gratuits restants"
           }
         },
         "hi" : {
@@ -110690,7 +110690,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouvelles fiches"
+            "value" : "Nouveaux dossiers"
           }
         },
         "hi" : {
@@ -110870,7 +110870,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes les nouvelles personnes sont ajoutées maintenant. Fiches gratuites restantes ensuite : %lld."
+            "value" : "Toutes les nouvelles personnes sont ajoutées maintenant. Dossiers gratuits restants ensuite : %lld."
           }
         },
         "hi" : {
@@ -110960,7 +110960,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos %lld fiches gratuites sont utilisées. Aucune nouvelle personne n'est enregistrée sans abonnement, et rien n'est facturé si vous ne vous abonnez pas."
+            "value" : "Vos %lld dossiers gratuits sont utilisés. Aucune nouvelle personne n'est enregistrée sans abonnement, et rien n'est facturé si vous ne vous abonnez pas."
           }
         },
         "hi" : {
@@ -111050,7 +111050,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toutes les personnes choisies sont déjà dans votre liste. Aucune nouvelle fiche ne sera créée."
+            "value" : "Toutes les personnes choisies sont déjà dans votre liste. Aucun nouveau dossier ne sera créé."
           }
         },
         "hi" : {
@@ -111140,7 +111140,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches gratuites couvrent une partie de ce groupe. Les autres ne sont pas enregistrées et rien n'est facturé : après avoir choisi un abonnement, importez-les à nouveau."
+            "value" : "Vos dossiers gratuits couvrent une partie de ce groupe. Les autres ne sont pas enregistrées et rien n'est facturé : après avoir choisi un abonnement, importez-les à nouveau."
           }
         },
         "hi" : {
@@ -111230,7 +111230,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avec votre abonnement, les fiches sont illimitées : toutes les nouvelles personnes sont ajoutées maintenant."
+            "value" : "Avec votre abonnement, les dossiers sont illimités : toutes les nouvelles personnes sont ajoutées maintenant."
           }
         },
         "hi" : {
@@ -112760,7 +112760,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches gratuites sont épuisées. Choisissez un abonnement pour ajouter les autres."
+            "value" : "Vos dossiers gratuits sont épuisés. Choisissez un abonnement pour ajouter les autres."
           }
         },
         "hi" : {
@@ -113867,13 +113867,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld nouvelle fiche"
+                  "value" : "%lld nouveau dossier"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld nouvelles fiches"
+                  "value" : "%lld nouveaux dossiers"
                 }
               }
             }
@@ -128600,13 +128600,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta clienta no tiene número guardado. Elige un mensaje, revísalo y compártelo de otra forma."
+            "value" : "Este cliente no tiene número guardado. Elige un mensaje, revísalo y compártelo de otra forma."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta clienta no tiene número guardado. Elige un mensaje, revísalo y compártelo de otra forma."
+            "value" : "Este cliente no tiene número guardado. Elige un mensaje, revísalo y compártelo de otra forma."
           }
         },
         "fr" : {
@@ -128636,7 +128636,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cliente não tem número cadastrado. Escolha uma mensagem, confira e compartilhe de outro jeito."
+            "value" : "Este cliente não tem número cadastrado. Escolha uma mensagem, confira e compartilhe de outro jeito."
           }
         },
         "pt-PT" : {
@@ -129350,7 +129350,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. Le schede funzionano anche solo a mano."
+            "value" : "Facoltativo. Le schede trattamento funzionano anche solo a mano."
           }
         },
         "pt-BR" : {
@@ -131096,7 +131096,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Felder der Akte"
+            "value" : "Eintragsfelder"
           }
         },
         "en" : {
@@ -131114,25 +131114,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Champs de la fiche"
+            "value" : "Champs de la fiche de soin"
           }
         },
         "hi" : {
@@ -131150,7 +131150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campi della scheda"
+            "value" : "Campi della scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -131162,7 +131162,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos da ficha"
+            "value" : "Campos do registo"
           }
         },
         "tr" : {
@@ -136898,13 +136898,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves esto. La clienta conoce tu regla en tu página de reservas y puede pedirte que la revises."
+            "value" : "Solo tú ves esto. El cliente conoce tu regla en tu página de reservas y puede pedirte que la revises."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves esto. La clienta conoce tu regla en tu página de reservas y puede pedirte que la revises."
+            "value" : "Solo tú ves esto. El cliente conoce tu regla en tu página de reservas y puede pedirte que la revises."
           }
         },
         "fr" : {
@@ -136934,7 +136934,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só você vê isto. A cliente conhece a sua regra na sua página de agendamento e pode pedir que você a reveja."
+            "value" : "Só você vê isto. O cliente conhece a sua regra na sua página de agendamento e pode pedir que você a reveja."
           }
         },
         "pt-PT" : {
@@ -137528,13 +137528,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva en línea se abre de nuevo para esta clienta. El historial se queda."
+            "value" : "La reserva en línea se abre de nuevo para este cliente. El historial se queda."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La reserva en línea se abre de nuevo para esta clienta. El historial se queda."
+            "value" : "La reserva en línea se abre de nuevo para este cliente. El historial se queda."
           }
         },
         "fr" : {
@@ -137564,7 +137564,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O agendamento online volta a abrir para esta cliente. O histórico fica."
+            "value" : "O agendamento online volta a abrir para este cliente. O histórico fica."
           }
         },
         "pt-PT" : {
@@ -139598,13 +139598,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta no vino y no te avisó."
+            "value" : "El cliente no vino y no te avisó."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta no vino y no te avisó."
+            "value" : "El cliente no vino y no te avisó."
           }
         },
         "fr" : {
@@ -139634,7 +139634,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cliente não veio e não avisou."
+            "value" : "O cliente não veio e não avisou."
           }
         },
         "pt-PT" : {
@@ -143651,13 +143651,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld visita attende la sua scheda."
+                  "value" : "%lld visita attende la sua scheda trattamento."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld visite attendono la loro scheda."
+                  "value" : "%lld visite attendono la loro scheda trattamento."
                 }
               }
             }
@@ -143786,7 +143786,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede da completare"
+            "value" : "Schede trattamento da completare"
           }
         },
         "pt-BR" : {
@@ -146582,7 +146582,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede da completare"
+            "value" : "Schede trattamento da completare"
           }
         },
         "pt-BR" : {
@@ -146672,7 +146672,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La sera, se ci sono visite in attesa della scheda. Nessun nome sulla schermata di blocco."
+            "value" : "La sera, se ci sono visite in attesa della scheda trattamento. Nessun nome sulla schermata di blocco."
           }
         },
         "pt-BR" : {
@@ -149768,7 +149768,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Markierungen, Felder der Akte und wie du die Menschen nennst, die zu dir kommen, richten sich nach deinem Beruf. Ändere sie jederzeit unter Mehr."
+            "value" : "Markierungen, Eintragsfelder und wie du die Menschen nennst, die zu dir kommen, richten sich nach deinem Beruf. Ändere sie jederzeit unter Mehr."
           }
         },
         "en" : {
@@ -149786,25 +149786,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las etiquetas, los campos de la ficha y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
+            "value" : "Las etiquetas, los campos del registro y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las etiquetas, los campos de la ficha y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
+            "value" : "Las etiquetas, los campos del registro y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las etiquetas, los campos de la ficha y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
+            "value" : "Las etiquetas, los campos del registro y cómo llamas a quienes atiendes parten de tu profesión. Cámbialos cuando quieras en Más."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les étiquettes, les champs de la fiche et le nom donné aux personnes que vous recevez partent de votre métier. Modifiez-les quand vous voulez dans Plus."
+            "value" : "Les étiquettes, les champs de la fiche de soin et le nom donné aux personnes que vous recevez partent de votre métier. Modifiez-les quand vous voulez dans Plus."
           }
         },
         "hi" : {
@@ -149822,7 +149822,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Etichette, campi della scheda e il nome che dai a chi segui partono dalla tua professione. Cambiali quando vuoi in Altro."
+            "value" : "Etichette, campi della scheda trattamento e il nome che dai a chi segui partono dalla tua professione. Cambiali quando vuoi in Altro."
           }
         },
         "pt-BR" : {
@@ -149834,7 +149834,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As etiquetas, os campos da ficha e o nome que dá a quem atende partem da sua profissão. Pode mudá-los quando quiser em Mais."
+            "value" : "As etiquetas, os campos do registo e o nome que dá a quem atende partem da sua profissão. Pode mudá-los quando quiser em Mais."
           }
         },
         "tr" : {
@@ -150440,7 +150440,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार रिकॉर्ड"
+            "value" : "ट्रीटमेंट रिकॉर्ड"
           }
         },
         "id" : {
@@ -150452,7 +150452,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda del trattamento"
+            "value" : "Scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -150470,7 +150470,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İşlem kaydı"
+            "value" : "Uygulama kaydı"
           }
         }
       }
@@ -151388,7 +151388,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Vorlage mit der Kundschaft teilen"
+            "value" : "Eine Vorlage mit der Person teilen"
           }
         },
         "en" : {
@@ -156176,19 +156176,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reserva, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada clienta en una ficha privada."
+            "value" : "Reserva, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada cliente en una ficha privada."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada clienta en una ficha privada."
+            "value" : "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada cliente en una ficha privada."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada clienta en una ficha privada."
+            "value" : "Agenda, registra lo que hiciste y ve el historial, las fotos y los cuidados de cada cliente en una ficha privada."
           }
         },
         "fr" : {
@@ -156206,7 +156206,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Buat janji, catat yang kamu lakukan, dan lihat riwayat, foto, serta perawatan setiap klien dalam satu rekam pribadi."
+            "value" : "Buat janji, catat yang kamu lakukan, dan lihat riwayat, foto, serta perawatan setiap klien dalam satu berkas pribadi."
           }
         },
         "it" : {
@@ -156266,19 +156266,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada clienta."
+            "value" : "Organiza tu agenda. Acompaña a cada cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada clienta."
+            "value" : "Organiza tu agenda. Acompaña a cada cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Organiza tu agenda. Acompaña a cada clienta."
+            "value" : "Organiza tu agenda. Acompaña a cada cliente."
           }
         },
         "fr" : {
@@ -156536,25 +156536,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo se aplica en la app."
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a este cliente, así que esto solo se aplica en la app."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a este cliente, así que esto solo aplica en la app."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a esta clienta, así que esto solo aplica en la app."
+            "value" : "Sin un número de teléfono, tu página de reservas no reconoce a este cliente, así que esto solo aplica en la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sans numéro de téléphone, votre page de réservation ne reconnaît pas cette cliente : cela ne s’applique que dans l’app."
+            "value" : "Sans numéro de téléphone, votre page de réservation ne reconnaît pas ce client : cela ne s’applique que dans l’app."
           }
         },
         "hi" : {
@@ -156572,19 +156572,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza un numero di telefono la tua pagina di prenotazione non riconosce questa cliente, quindi vale solo nell'app."
+            "value" : "Senza un numero di telefono la tua pagina di prenotazione non riconosce questo cliente, quindi vale solo nell'app."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem um número de telefone, sua página de agendamento não reconhece esta cliente, então isso vale só no app."
+            "value" : "Sem um número de telefone, sua página de agendamento não reconhece este cliente, então isso vale só no app."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem um número de telemóvel, a sua página de marcações não reconhece esta cliente, por isso isto aplica-se apenas na app."
+            "value" : "Sem um número de telemóvel, a sua página de marcações não reconhece este cliente, por isso isto aplica-se apenas na app."
           }
         },
         "tr" : {
@@ -158090,7 +158090,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप इसे बंद कर सकती हैं।"
+            "value" : "आप इसे बंद कर सकते हैं।"
           }
         },
         "id" : {
@@ -158102,7 +158102,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puoi chiudere questa scheda."
+            "value" : "Puoi chiudere questa schermata."
           }
         },
         "pt-BR" : {
@@ -159260,7 +159260,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्या आप इसकी कॉपी रखना चाहती हैं?"
+            "value" : "क्या आप इसकी कॉपी रखना चाहते हैं?"
           }
         },
         "id" : {
@@ -160514,7 +160514,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients, rendez-vous et fiches actuels restent disponibles et modifiables."
+            "value" : "Vos clients, rendez-vous et dossiers actuels restent disponibles et modifiables."
           }
         },
         "hi" : {
@@ -160604,7 +160604,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous avez utilisé vos 10 fiches gratuites"
+            "value" : "Vous avez utilisé vos 10 dossiers gratuits"
           }
         },
         "hi" : {
@@ -161432,7 +161432,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campi della scheda e le loro opzioni"
+            "value" : "Campi della scheda trattamento e le loro opzioni"
           }
         },
         "pt-BR" : {
@@ -161462,7 +161462,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكنك إعادة التسمية أو الترتيب أو الأرشفة. لا يتغير ما كُتب في السجلات ولدى العميلات."
+            "value" : "يمكنك إعادة التسمية أو الترتيب أو الأرشفة. لا يتغير ما كُتب في السجلات ولدى العملاء."
           }
         },
         "de" : {
@@ -161486,19 +161486,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientas no cambia."
+            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientes no cambia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientas no cambia."
+            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientes no cambia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientas no cambia."
+            "value" : "Cambia el nombre, reordena o archiva. Lo ya escrito en registros y clientes no cambia."
           }
         },
         "fr" : {
@@ -161522,13 +161522,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rinomina, riordina o archivia. Ciò che è già scritto nelle schede e sulle clienti non cambia."
+            "value" : "Rinomina, riordina o archivia. Ciò che è già scritto nelle schede trattamento e sui clienti non cambia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renomeie, reordene ou arquive. O que já está escrito nos registros e nas clientes não muda."
+            "value" : "Renomeie, reordene ou arquive. O que já está escrito nos registros e nos clientes não muda."
           }
         },
         "pt-PT" : {
@@ -161972,7 +161972,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le schede già scritte mantengono le parole di prima."
+            "value" : "Le schede trattamento già scritte mantengono le parole di prima."
           }
         },
         "pt-BR" : {
@@ -165824,7 +165824,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiches clients illimitées"
+            "value" : "Dossiers clients illimités"
           }
         },
         "hi" : {
@@ -168824,7 +168824,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiche remplie pour un mineur"
+            "value" : "Fiche santé remplie pour un mineur"
           }
         },
         "hi" : {
@@ -170246,25 +170246,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de la ficha %@. Tu formulario de reserva muestra el mismo código al final."
+            "value" : "Clave del formulario %@. Tu formulario de reserva muestra el mismo código al final."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llave de la ficha %@. Tu formulario de reserva muestra el mismo código al final."
+            "value" : "Llave del formulario %@. Tu formulario de reserva muestra el mismo código al final."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llave de la ficha %@. Tu formulario de reserva muestra el mismo código al final."
+            "value" : "Llave del formulario %@. Tu formulario de reserva muestra el mismo código al final."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clé de la fiche %@. Votre formulaire de réservation affiche le même code en bas."
+            "value" : "Clé du formulaire %@. Votre formulaire de réservation affiche le même code en bas."
           }
         },
         "hi" : {
@@ -170282,19 +170282,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiave della scheda %@. Il tuo modulo di prenotazione mostra lo stesso codice in fondo."
+            "value" : "Chiave del modulo %@. Il tuo modulo di prenotazione mostra lo stesso codice in fondo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave da ficha %@. Seu formulário de agendamento mostra o mesmo código no rodapé."
+            "value" : "Chave do formulário %@. Seu formulário de agendamento mostra o mesmo código no rodapé."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave da ficha %@. O seu formulário de marcação mostra o mesmo código no rodapé."
+            "value" : "Chave do formulário %@. O seu formulário de marcação mostra o mesmo código no rodapé."
           }
         },
         "tr" : {
@@ -170336,25 +170336,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de la ficha de reserva"
+            "value" : "Clave del formulario de reserva"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llave de la ficha de reserva"
+            "value" : "Llave del formulario de reserva"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Llave de la ficha de reserva"
+            "value" : "Llave del formulario de reserva"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clé de la fiche de réservation"
+            "value" : "Clé du formulaire de réservation"
           }
         },
         "hi" : {
@@ -170372,19 +170372,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiave della scheda di prenotazione"
+            "value" : "Chiave del modulo di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave da ficha de agendamento"
+            "value" : "Chave do formulário de agendamento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave da ficha de marcação"
+            "value" : "Chave do formulário de marcação"
           }
         },
         "tr" : {
@@ -177716,25 +177716,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas muestra una clave de la ficha distinta a la de este iPhone, por eso se ha detenido la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta con soporte."
+            "value" : "Tu página de reservas muestra una clave del formulario distinta a la de este iPhone, por eso se ha detenido la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta con soporte."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas muestra una llave de la ficha distinta a la de este iPhone, por eso se detuvo la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta a soporte."
+            "value" : "Tu página de reservas muestra una llave del formulario distinta a la de este iPhone, por eso se detuvo la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta a soporte."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas muestra una llave de la ficha distinta a la de este iPhone, por eso se detuvo la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta a soporte."
+            "value" : "Tu página de reservas muestra una llave del formulario distinta a la de este iPhone, por eso se detuvo la publicación. Inténtalo de nuevo; si el mensaje vuelve, contacta a soporte."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre page de réservation affiche une clé de fiche différente de celle de cet iPhone, la publication est donc arrêtée. Réessayez ; si ce message revient, contactez l'assistance."
+            "value" : "Votre page de réservation affiche une clé de formulaire différente de celle de cet iPhone, la publication est donc arrêtée. Réessayez ; si ce message revient, contactez l'assistance."
           }
         },
         "hi" : {
@@ -177752,19 +177752,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua pagina di prenotazione mostra una chiave della scheda diversa da quella di questo iPhone, quindi la pubblicazione è sospesa. Riprova; se il messaggio ricompare, contatta l'assistenza."
+            "value" : "La tua pagina di prenotazione mostra una chiave del modulo diversa da quella di questo iPhone, quindi la pubblicazione è sospesa. Riprova; se il messaggio ricompare, contatta l'assistenza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página de agendamento mostra uma chave da ficha diferente da deste iPhone, por isso a publicação foi interrompida. Tente de novo; se a mensagem voltar, fale com o suporte."
+            "value" : "Sua página de agendamento mostra uma chave do formulário diferente da deste iPhone, por isso a publicação foi interrompida. Tente de novo; se a mensagem voltar, fale com o suporte."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página de marcações mostra uma chave da ficha diferente da deste iPhone, por isso a publicação foi interrompida. Tente novamente; se a mensagem voltar, contacte o apoio."
+            "value" : "A sua página de marcações mostra uma chave do formulário diferente da deste iPhone, por isso a publicação foi interrompida. Tente novamente; se a mensagem voltar, contacte o apoio."
           }
         },
         "tr" : {
@@ -178118,7 +178118,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem conexão. Sua página ainda não está no ar. Tente de novo quando estiver conectada."
+            "value" : "Sem conexão. Sua página ainda não está no ar. Tente de novo quando a conexão voltar."
           }
         },
         "pt-PT" : {
@@ -178208,7 +178208,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem conexão. Sua página está no ar, mas suas últimas alterações ainda não estão nela. Vamos enviá-las quando você estiver conectada."
+            "value" : "Sem conexão. Sua página está no ar, mas suas últimas alterações ainda não estão nela. Vamos enviá-las quando a conexão voltar."
           }
         },
         "pt-PT" : {
@@ -179360,7 +179360,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका लिंक खोलने वाले ग्राहक देखेंगे कि आप बुकिंग नहीं ले रहे। पहले की बुकिंग जैसी हैं वैसी ही रहेंगी।"
+            "value" : "आपका लिंक खोलने वाले क्लाइंट देखेंगे कि आप अभी बुकिंग नहीं ले रहे। पहले की बुकिंग जैसी हैं वैसी ही रहेंगी।"
           }
         },
         "id" : {
@@ -179558,13 +179558,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente cancelou um horário"
+            "value" : "Um cliente cancelou um horário"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente cancelou uma marcação"
+            "value" : "Um cliente cancelou uma marcação"
           }
         },
         "tr" : {
@@ -179648,13 +179648,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente confirmou presença"
+            "value" : "Um cliente confirmou presença"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente confirmou presença"
+            "value" : "Um cliente confirmou presença"
           }
         },
         "tr" : {
@@ -179738,13 +179738,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente avisou que vai se atrasar"
+            "value" : "Um cliente avisou que vai se atrasar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente avisou que se vai atrasar"
+            "value" : "Um cliente avisou que se vai atrasar"
           }
         },
         "tr" : {
@@ -179828,13 +179828,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente remarcou um horário"
+            "value" : "Um cliente remarcou um horário"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cliente alterou uma marcação"
+            "value" : "Um cliente alterou uma marcação"
           }
         },
         "tr" : {
@@ -190352,7 +190352,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda finalizzata"
+            "value" : "Scheda trattamento finalizzata"
           }
         },
         "pt-BR" : {
@@ -191288,7 +191288,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Felder deiner Akte erscheinen hier, sobald dein Arbeitsbereich bereit ist."
+            "value" : "Deine Eintragsfelder erscheinen hier, sobald dein Arbeitsbereich bereit ist."
           }
         },
         "en" : {
@@ -191306,19 +191306,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los campos de tu ficha aparecerán aquí cuando tu espacio de trabajo esté listo."
+            "value" : "Los campos de tu registro aparecerán aquí cuando tu espacio de trabajo esté listo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los campos de tu ficha aparecerán aquí cuando tu espacio de trabajo esté listo."
+            "value" : "Los campos de tu registro aparecerán aquí cuando tu espacio de trabajo esté listo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los campos de tu ficha aparecerán aquí cuando tu espacio de trabajo esté listo."
+            "value" : "Los campos de tu registro aparecerán aquí cuando tu espacio de trabajo esté listo."
           }
         },
         "fr" : {
@@ -191342,7 +191342,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I campi della tua scheda compariranno qui quando il tuo spazio di lavoro sarà pronto."
+            "value" : "I campi della tua scheda trattamento compariranno qui quando il tuo spazio di lavoro sarà pronto."
           }
         },
         "pt-BR" : {
@@ -191354,7 +191354,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os campos da sua ficha aparecem aqui quando o seu espaço de trabalho estiver pronto."
+            "value" : "Os campos do seu registo aparecem aqui quando o seu espaço de trabalho estiver pronto."
           }
         },
         "tr" : {
@@ -191468,7 +191468,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wir konnten die Felder deiner Akte nicht lesen. Prüfe, ob dein iPhone entsperrt ist, und versuche es erneut."
+            "value" : "Wir konnten deine Eintragsfelder nicht lesen. Prüfe, ob dein iPhone entsperrt ist, und versuche es erneut."
           }
         },
         "en" : {
@@ -191486,19 +191486,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hemos podido leer los campos de tu ficha. Comprueba que tu iPhone esté desbloqueado e inténtalo de nuevo."
+            "value" : "No hemos podido leer los campos de tu registro. Comprueba que tu iPhone esté desbloqueado e inténtalo de nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No pudimos leer los campos de tu ficha. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo."
+            "value" : "No pudimos leer los campos de tu registro. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No pudimos leer los campos de tu ficha. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo."
+            "value" : "No pudimos leer los campos de tu registro. Revisa que tu iPhone esté desbloqueado e inténtalo de nuevo."
           }
         },
         "fr" : {
@@ -191522,7 +191522,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non siamo riusciti a leggere i campi della tua scheda. Controlla che l'iPhone sia sbloccato e riprova."
+            "value" : "Non siamo riusciti a leggere i campi della tua scheda trattamento. Controlla che l'iPhone sia sbloccato e riprova."
           }
         },
         "pt-BR" : {
@@ -191534,7 +191534,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não conseguimos ler os campos da sua ficha. Verifique se o iPhone está desbloqueado e tente de novo."
+            "value" : "Não conseguimos ler os campos do seu registo. Verifique se o iPhone está desbloqueado e tente de novo."
           }
         },
         "tr" : {
@@ -192500,7 +192500,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड तभी पूरा होता है जब ये भरे हों। ड्राफ़्ट इनके बिना भी सहेजे जाते हैं, इसलिए व्यस्त दिन में आप कभी नहीं अटकतीं।"
+            "value" : "रिकॉर्ड तभी पूरा होता है जब ये भरे हों। ड्राफ़्ट इनके बिना भी सहेजे जाते हैं, इसलिए व्यस्त दिन में आप कभी नहीं अटकते।"
           }
         },
         "id" : {
@@ -192512,7 +192512,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una scheda si finalizza solo con questi compilati. Le bozze si salvano senza, così una giornata piena non ti blocca mai."
+            "value" : "Una scheda trattamento si finalizza solo con questi compilati. Le bozze si salvano senza, così una giornata piena non ti blocca mai."
           }
         },
         "pt-BR" : {
@@ -192524,7 +192524,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um registo só é concluído com estes preenchidos. Os rascunhos guardam-se sem eles, por isso um dia cheio nunca a bloqueia."
+            "value" : "Um registo só é concluído com estes preenchidos. Os rascunhos guardam-se sem eles, por isso um dia cheio nunca é um entrave."
           }
         },
         "tr" : {
@@ -192962,7 +192962,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il modulo chiede questo campo solo nelle visite di questi servizi. Ciò che le schede contengono già resta."
+            "value" : "Il modulo chiede questo campo solo nelle visite di questi servizi. Ciò che le schede trattamento contengono già resta."
           }
         },
         "pt-BR" : {
@@ -193358,7 +193358,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Felder der Akte"
+            "value" : "Eintragsfelder"
           }
         },
         "en" : {
@@ -193376,19 +193376,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos de la ficha"
+            "value" : "Campos del registro"
           }
         },
         "fr" : {
@@ -193412,7 +193412,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campi della scheda"
+            "value" : "Campi trattamento"
           }
         },
         "pt-BR" : {
@@ -193424,7 +193424,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campos da ficha"
+            "value" : "Campos do registo"
           }
         },
         "tr" : {
@@ -195464,7 +195464,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld fiches gratuites sur %2$lld utilisées"
+            "value" : "%1$lld dossiers gratuits sur %2$lld utilisés"
           }
         },
         "hi" : {
@@ -195554,7 +195554,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos 10 premières fiches clients sont gratuites. Les clients supprimés comptent aussi dans cette limite."
+            "value" : "Vos 10 premiers dossiers clients sont gratuits. Les clients supprimés comptent aussi dans cette limite."
           }
         },
         "hi" : {
@@ -195755,13 +195755,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Il reste %lld fiche gratuite"
+                  "value" : "Il reste %lld dossier gratuit"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "Il reste %lld fiches gratuites"
+                  "value" : "Il reste %lld dossiers gratuits"
                 }
               }
             }
@@ -199166,7 +199166,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई विज़िट में क्या कॉपी करना है, चुनें। फ़ाइनल करने से पहले आप सब देख लेंगी।"
+            "value" : "नई विज़िट में क्या कॉपी करना है, चुनें। फ़ाइनल करने से पहले आप सब देख लेंगे।"
           }
         },
         "id" : {
@@ -202130,7 +202130,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche : %2$@. Alerte choisie pour %1$@."
+            "value" : "Dans la fiche santé : %2$@. Alerte choisie pour %1$@."
           }
         },
         "hi" : {
@@ -209564,7 +209564,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا ترى العميلات هذا الوقت أبدًا في المدة أو السعر. يبقي جدولك واقعيًا."
+            "value" : "لا يرى العملاء هذا الوقت أبدًا في المدة أو السعر. يبقي جدولك واقعيًا."
           }
         },
         "de" : {
@@ -209924,7 +209924,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وقت المفعول وقت فراغ لك، مثل تفاعل الصبغة. يمكن خدمة عميلة أخرى في هذا الوقت."
+            "value" : "وقت المفعول وقت فراغ لك، مثل تفاعل الصبغة. يمكن خدمة عميل آخر في هذا الوقت."
           }
         },
         "de" : {
@@ -209948,19 +209948,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otra clienta en ese tiempo."
+            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otro cliente en ese tiempo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otra clienta en ese tiempo."
+            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otro cliente en ese tiempo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otra clienta en ese tiempo."
+            "value" : "Quedas libre mientras actúa, como el tinte. Puedes atender a otro cliente en ese tiempo."
           }
         },
         "fr" : {
@@ -209972,7 +209972,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब यह असर करता है तब आप खाली रहती हैं, जैसे रंग का चढ़ना। उस समय दूसरी क्लाइंट को देखा जा सकता है।"
+            "value" : "जब यह असर करता है तब आप खाली रहते हैं, जैसे रंग का चढ़ना। उस समय दूसरे क्लाइंट को देखा जा सकता है।"
           }
         },
         "id" : {
@@ -209990,13 +209990,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você fica livre enquanto age, como a coloração agindo. Dá para atender outra cliente nesse tempo."
+            "value" : "Você fica livre enquanto age, como a coloração agindo. Dá para atender outro cliente nesse tempo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica livre enquanto atua, como a coloração a fixar. Pode atender outra cliente nesse tempo."
+            "value" : "Fica livre enquanto atua, como a coloração a fixar. Pode atender outro cliente nesse tempo."
           }
         },
         "tr" : {
@@ -223826,7 +223826,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nachsorge in der Akte"
+            "value" : "Nachsorge im Eintrag"
           }
         },
         "en" : {
@@ -223844,19 +223844,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados en la ficha"
+            "value" : "Cuidados en el registro"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados en la ficha"
+            "value" : "Cuidados en el registro"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados en la ficha"
+            "value" : "Cuidados en el registro"
           }
         },
         "fr" : {
@@ -223880,7 +223880,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cura nella scheda"
+            "value" : "Cura nella scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -223892,7 +223892,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuidados na ficha"
+            "value" : "Cuidados no registo"
           }
         },
         "tr" : {
@@ -223916,7 +223916,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bleibt in der privaten Akte dieses Termins."
+            "value" : "Bleibt im privaten Eintrag dieses Termins."
           }
         },
         "en" : {
@@ -223934,19 +223934,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en la ficha privada de esta cita."
+            "value" : "Se guarda en el registro privado de esta cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en la ficha privada de esta cita."
+            "value" : "Se guarda en el registro privado de esta cita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se guarda en la ficha privada de esta cita."
+            "value" : "Se guarda en el registro privado de esta cita."
           }
         },
         "fr" : {
@@ -223970,7 +223970,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Resta nella scheda privata di questo appuntamento."
+            "value" : "Resta nella scheda trattamento privata di questo appuntamento."
           }
         },
         "pt-BR" : {
@@ -223982,7 +223982,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fica na ficha privada deste atendimento."
+            "value" : "Fica no registo privado deste atendimento."
           }
         },
         "tr" : {
@@ -224006,7 +224006,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Änderung ist jetzt eine Korrektur und bleibt im Verlauf der Akte."
+            "value" : "Eine Änderung ist jetzt eine Korrektur und bleibt im Verlauf des Eintrags."
           }
         },
         "en" : {
@@ -224024,19 +224024,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora, un cambio es una corrección y queda en el historial de la ficha."
+            "value" : "Ahora, un cambio es una corrección y queda en el historial del registro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora, un cambio es una corrección y queda en el historial de la ficha."
+            "value" : "Ahora, un cambio es una corrección y queda en el historial del registro."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ahora, un cambio es una corrección y queda en el historial de la ficha."
+            "value" : "Ahora, un cambio es una corrección y queda en el historial del registro."
           }
         },
         "fr" : {
@@ -224060,7 +224060,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ora una modifica è una correzione e resta nella cronologia della scheda."
+            "value" : "Ora una modifica è una correzione e resta nella cronologia della scheda trattamento."
           }
         },
         "pt-BR" : {
@@ -224072,7 +224072,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agora, uma alteração é uma correção e fica no histórico da ficha."
+            "value" : "Agora, uma alteração é uma correção e fica no histórico do registo."
           }
         },
         "tr" : {
@@ -224096,7 +224096,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Akte ist gesperrt"
+            "value" : "Dieser Eintrag ist gesperrt"
           }
         },
         "en" : {
@@ -224114,19 +224114,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha está bloqueada"
+            "value" : "Este registro está bloqueado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha está bloqueada"
+            "value" : "Este registro está bloqueado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha está bloqueada"
+            "value" : "Este registro está bloqueado"
           }
         },
         "fr" : {
@@ -224150,7 +224150,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa scheda è bloccata"
+            "value" : "Questa scheda trattamento è bloccata"
           }
         },
         "pt-BR" : {
@@ -224162,7 +224162,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha está bloqueada"
+            "value" : "Este registo está bloqueado"
           }
         },
         "tr" : {
@@ -224276,7 +224276,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Nachricht ist dein allgemeiner Nachsorge-Text aus den Schnellantworten, nie der Inhalt der Akte."
+            "value" : "Die Nachricht ist dein allgemeiner Nachsorge-Text aus den Schnellantworten, nie der Inhalt des Eintrags."
           }
         },
         "en" : {
@@ -224294,19 +224294,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice la ficha."
+            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice el registro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice la ficha."
+            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice el registro."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice la ficha."
+            "value" : "El mensaje es tu texto general de cuidados de Respuestas rápidas, nunca lo que dice el registro."
           }
         },
         "fr" : {
@@ -224330,7 +224330,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il messaggio è il tuo testo generale di cura delle Risposte rapide, mai quello che dice la scheda."
+            "value" : "Il messaggio è il tuo testo generale di cura delle Risposte rapide, mai quello che dice la scheda trattamento."
           }
         },
         "pt-BR" : {
@@ -224342,7 +224342,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A mensagem é o seu texto geral de cuidados das Respostas rápidas, nunca o que está na ficha."
+            "value" : "A mensagem é o seu texto geral de cuidados das Respostas rápidas, nunca o que está no registo."
           }
         },
         "tr" : {
@@ -225128,7 +225128,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो लेने के लिए Bello को कैमरा चाहिए। आप सेटिंग्स में अनुमति दे सकती हैं, या लाइब्रेरी से फ़ोटो जोड़ सकती हैं।"
+            "value" : "फ़ोटो लेने के लिए Bello को कैमरा चाहिए। आप सेटिंग्स में अनुमति दे सकते हैं, या लाइब्रेरी से फ़ोटो जोड़ सकते हैं।"
           }
         },
         "id" : {
@@ -225440,7 +225440,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المشاركة مع العميلة أو استخدام الصورة في معرض الأعمال تتطلب موافقتها على التصوير، وهي غير موقّعة بعد."
+            "value" : "المشاركة مع العميل أو استخدام الصورة في معرض الأعمال تتطلب موافقته على التصوير، وهي غير موقّعة بعد."
           }
         },
         "de" : {
@@ -225464,19 +225464,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir con la clienta o usar en el porfolio requiere su consentimiento de fotos, que aún no está firmado."
+            "value" : "Compartir con el cliente o usar en el porfolio requiere su consentimiento de fotos, que aún no está firmado."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir con la clienta o usar en el portafolio requiere su consentimiento de fotos, que aún no está firmado."
+            "value" : "Compartir con el cliente o usar en el portafolio requiere su consentimiento de fotos, que aún no está firmado."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartir con la clienta o usar en el portafolio requiere su consentimiento de fotos, que aún no está firmado."
+            "value" : "Compartir con el cliente o usar en el portafolio requiere su consentimiento de fotos, que aún no está firmado."
           }
         },
         "fr" : {
@@ -225500,19 +225500,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condividere con la cliente o usare nel portfolio richiede il suo consenso alle foto, non ancora firmato."
+            "value" : "Condividere con il cliente o usare nel portfolio richiede il suo consenso alle foto, non ancora firmato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhar com a cliente ou usar no portfólio exige o consentimento de fotos da cliente, que ainda não foi assinado."
+            "value" : "Compartilhar com o cliente ou usar no portfólio exige o consentimento de fotos do cliente, que ainda não foi assinado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhar com a cliente ou usar no portefólio exige o consentimento de fotografias da cliente, que ainda não foi assinado."
+            "value" : "Partilhar com o cliente ou usar no portefólio exige o consentimento de fotografias do cliente, que ainda não foi assinado."
           }
         },
         "tr" : {
@@ -227210,7 +227210,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scartare questa scheda?"
+            "value" : "Scartare questa scheda trattamento?"
           }
         },
         "pt-BR" : {
@@ -227390,7 +227390,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non siamo riusciti ad aprire questa scheda. Riprova."
+            "value" : "Non siamo riusciti ad aprire questa scheda trattamento. Riprova."
           }
         },
         "pt-BR" : {
@@ -227468,7 +227468,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी बात व्यवस्थित नहीं हो सकी। वह नोट्स के रूप में रखी गई है, जिन्हें आप बदल सकती हैं।"
+            "value" : "आपकी बात व्यवस्थित नहीं हो सकी। वह नोट्स के रूप में रखी गई है, जिन्हें आप बदल सकते हैं।"
           }
         },
         "id" : {
@@ -227660,7 +227660,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non siamo riusciti a salvare questa scheda. Non si è perso nulla: riprova."
+            "value" : "Non siamo riusciti a salvare questa scheda trattamento. Non si è perso nulla: riprova."
           }
         },
         "pt-BR" : {
@@ -228188,7 +228188,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो आप खाली छोड़ेंगी वह खाली ही रहेगा। कुछ भी अंदाज़े से या आपकी जगह नहीं भरा जाता।"
+            "value" : "जो आप खाली छोड़ेंगे वह खाली ही रहेगा। कुछ भी अंदाज़े से या आपकी जगह नहीं भरा जाता।"
           }
         },
         "id" : {
@@ -228818,7 +228818,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार रिकॉर्ड"
+            "value" : "ट्रीटमेंट रिकॉर्ड"
           }
         },
         "id" : {
@@ -228830,7 +228830,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda del trattamento"
+            "value" : "Scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -228998,7 +228998,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो मैं सुन रही हूँ"
+            "value" : "जो सुनाई दे रहा है"
           }
         },
         "id" : {
@@ -229088,7 +229088,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सुन रही हूँ…"
+            "value" : "सुना जा रहा है…"
           }
         },
         "id" : {
@@ -229370,7 +229370,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apertura della scheda"
+            "value" : "Apertura della scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -229448,7 +229448,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप इस रिकॉर्ड को 24 घंटे तक बदल सकती हैं। उसके बाद यह लॉक हो जाता है, और हर सुधार संपादन इतिहास में दिखता रहता है।"
+            "value" : "आप इस रिकॉर्ड को 24 घंटे तक बदल सकते हैं। उसके बाद यह लॉक हो जाता है, और हर सुधार संपादन इतिहास में दिखता रहता है।"
           }
         },
         "id" : {
@@ -229460,7 +229460,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puoi modificare questa scheda per 24 ore. Poi si blocca e ogni correzione resta visibile in uno storico delle modifiche."
+            "value" : "Puoi modificare questa scheda trattamento per 24 ore. Poi si blocca e ogni correzione resta visibile in uno storico delle modifiche."
           }
         },
         "pt-BR" : {
@@ -229670,7 +229670,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُذفت هذه العميلة أو دُمجت أثناء فتح السجل."
+            "value" : "حُذف هذا العميل أو دُمج أثناء فتح السجل."
           }
         },
         "de" : {
@@ -229694,19 +229694,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta clienta se eliminó o se fusionó mientras se abría el registro."
+            "value" : "Este cliente se eliminó o se fusionó mientras se abría el registro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta clienta se eliminó o se fusionó mientras se abría el registro."
+            "value" : "Este cliente se eliminó o se fusionó mientras se abría el registro."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta clienta se eliminó o se fusionó mientras se abría el registro."
+            "value" : "Este cliente se eliminó o se fusionó mientras se abría el registro."
           }
         },
         "fr" : {
@@ -229730,19 +229730,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa cliente è stata rimossa o unita mentre la scheda si apriva."
+            "value" : "Questo cliente è stato rimosso o unito mentre si apriva la scheda trattamento."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cliente foi removida ou unificada enquanto o registro abria."
+            "value" : "Este cliente foi removido ou unificado enquanto o registro abria."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cliente foi removida ou unida enquanto o registo abria."
+            "value" : "Este cliente foi removido ou unido enquanto o registo abria."
           }
         },
         "tr" : {
@@ -229760,7 +229760,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يتم العثور على العميلة"
+            "value" : "لم يتم العثور على العميل"
           }
         },
         "de" : {
@@ -229784,25 +229784,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clienta no encontrada"
+            "value" : "Cliente no encontrado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clienta no encontrada"
+            "value" : "Cliente no encontrado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clienta no encontrada"
+            "value" : "Cliente no encontrado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente introuvable"
+            "value" : "Client introuvable"
           }
         },
         "hi" : {
@@ -230216,7 +230216,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akte ist gesperrt, der Vorschlag wird nicht eingetragen. Buchen kannst du trotzdem."
+            "value" : "Der Eintrag ist gesperrt, der Vorschlag wird nicht eingetragen. Buchen kannst du trotzdem."
           }
         },
         "en" : {
@@ -230234,19 +230234,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha está bloqueada, así que la sugerencia no se guarda en ella. Aún puedes reservar."
+            "value" : "El registro está bloqueado, así que la sugerencia no se guarda en él. Aún puedes reservar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha está bloqueada, así que la sugerencia no se guarda en ella. Aún puedes agendar."
+            "value" : "El registro está bloqueado, así que la sugerencia no se guarda en él. Aún puedes agendar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha está bloqueada, así que la sugerencia no se guarda en ella. Aún puedes agendar."
+            "value" : "El registro está bloqueado, así que la sugerencia no se guarda en él. Aún puedes agendar."
           }
         },
         "fr" : {
@@ -230270,7 +230270,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La scheda è bloccata, quindi il suggerimento non viene scritto. Puoi comunque prenotare."
+            "value" : "La scheda trattamento è bloccata, quindi il suggerimento non viene scritto. Puoi comunque prenotare."
           }
         },
         "pt-BR" : {
@@ -230282,7 +230282,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ficha está bloqueada, por isso a sugestão não entra nela. Ainda pode marcar."
+            "value" : "O registo está bloqueado, por isso a sugestão não entra nele. Ainda pode marcar."
           }
         },
         "tr" : {
@@ -230450,7 +230450,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvato in questa scheda."
+            "value" : "Salvato in questa scheda trattamento."
           }
         },
         "pt-BR" : {
@@ -230612,7 +230612,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand %1$@ devrait-elle revenir pour %2$@ ?"
+            "value" : "Quand revoir %1$@ pour %2$@ ?"
           }
         },
         "hi" : {
@@ -230888,7 +230888,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने जो कहा उसे मैं आपके रिकॉर्ड के फ़ील्ड में बाँट रही हूँ। कुछ भी सहेजने से पहले आप हर एक को जाँचेंगी।"
+            "value" : "आपने जो कहा, उसे आपके रिकॉर्ड के फ़ील्ड में बाँटा जा रहा है। कुछ भी सहेजने से पहले आप हर एक को जाँचेंगे।"
           }
         },
         "id" : {
@@ -230900,7 +230900,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sto sistemando ciò che hai detto nei campi della scheda. Controllerai ogni campo prima di salvare qualsiasi cosa."
+            "value" : "Sto sistemando ciò che hai detto nei campi della scheda trattamento. Controllerai ogni campo prima di salvare qualsiasi cosa."
           }
         },
         "pt-BR" : {
@@ -231080,7 +231080,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sto organizzando la scheda"
+            "value" : "Sto organizzando la scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -231560,7 +231560,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم توقّع العميلة على الموافقة على التصوير، لذا لا يمكن مشاركة الصور أو استخدامها في معرض الأعمال."
+            "value" : "لم يوقّع العميل على الموافقة على التصوير، لذا لا يمكن مشاركة الصور أو استخدامها في معرض الأعمال."
           }
         },
         "de" : {
@@ -231584,19 +231584,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta no ha firmado el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el porfolio."
+            "value" : "El cliente no ha firmado el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el porfolio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta no firmó el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el portafolio."
+            "value" : "El cliente no firmó el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el portafolio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta no firmó el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el portafolio."
+            "value" : "El cliente no firmó el consentimiento de fotos, así que las fotos no se pueden compartir ni usar en el portafolio."
           }
         },
         "fr" : {
@@ -231620,19 +231620,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cliente non ha firmato il consenso alle foto, quindi le foto non possono essere condivise né usate nel portfolio."
+            "value" : "Il cliente non ha firmato il consenso alle foto, quindi le foto non possono essere condivise né usate nel portfolio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cliente não assinou o consentimento de fotos, então as fotos não podem ser compartilhadas nem usadas no portfólio."
+            "value" : "O cliente não assinou o consentimento de fotos, então as fotos não podem ser compartilhadas nem usadas no portfólio."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cliente não assinou o consentimento de fotografias, por isso as fotografias não podem ser partilhadas nem usadas no portefólio."
+            "value" : "O cliente não assinou o consentimento de fotografias, por isso as fotografias não podem ser partilhadas nem usadas no portefólio."
           }
         },
         "tr" : {
@@ -232190,7 +232190,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خاصة افتراضيًا. تبقى الصور مرتبطة بالعميلة والتاريخ وهذه الزيارة، ولا تُستخدم أبدًا في التسويق ما لم تختاري ذلك."
+            "value" : "خاصة افتراضيًا. تبقى الصور مرتبطة بالعميل والتاريخ وهذه الزيارة، ولا تُستخدم أبدًا في التسويق إلا باختيارك."
           }
         },
         "de" : {
@@ -232214,19 +232214,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas por defecto. Las fotos quedan ligadas a la clienta, la fecha y esta visita, y nunca se usan como publicidad salvo que tú lo decidas."
+            "value" : "Privadas por defecto. Las fotos quedan ligadas al cliente, la fecha y esta visita, y nunca se usan como publicidad salvo que tú lo decidas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas por defecto. Las fotos quedan ligadas a la clienta, la fecha y esta visita, y nunca se usan como publicidad a menos que lo decidas."
+            "value" : "Privadas por defecto. Las fotos quedan ligadas al cliente, la fecha y esta visita, y nunca se usan como publicidad a menos que lo decidas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas por defecto. Las fotos quedan ligadas a la clienta, la fecha y esta visita, y nunca se usan como publicidad a menos que lo decidas."
+            "value" : "Privadas por defecto. Las fotos quedan ligadas al cliente, la fecha y esta visita, y nunca se usan como publicidad a menos que lo decidas."
           }
         },
         "fr" : {
@@ -232250,19 +232250,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Private per impostazione predefinita. Le foto restano legate alla cliente, alla data e a questa visita e non diventano mai materiale promozionale se non lo decidi tu."
+            "value" : "Private per impostazione predefinita. Le foto restano legate al cliente, alla data e a questa visita e non diventano mai materiale promozionale se non lo decidi tu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas por padrão. As fotos ficam ligadas à cliente, à data e a esta visita, e nunca viram divulgação a menos que você escolha."
+            "value" : "Privadas por padrão. As fotos ficam ligadas ao cliente, à data e a esta visita, e nunca viram divulgação a menos que você escolha."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Privadas por defeito. As fotografias ficam ligadas à cliente, à data e a esta visita, e nunca são usadas em divulgação a menos que escolha."
+            "value" : "Privadas por defeito. As fotografias ficam ligadas ao cliente, à data e a esta visita, e nunca são usadas em divulgação a menos que escolha."
           }
         },
         "tr" : {
@@ -232910,7 +232910,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة مع العميلة"
+            "value" : "مشاركة مع العميل"
           }
         },
         "de" : {
@@ -232934,19 +232934,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con la clienta"
+            "value" : "Compartida con el cliente"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con la clienta"
+            "value" : "Compartida con el cliente"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartida con la clienta"
+            "value" : "Compartida con el cliente"
           }
         },
         "fr" : {
@@ -232970,19 +232970,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Condivisa con la cliente"
+            "value" : "Condivisa con il cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compartilhada com a cliente"
+            "value" : "Compartilhada com o cliente"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Partilhada com a cliente"
+            "value" : "Partilhada com o cliente"
           }
         },
         "tr" : {
@@ -233318,7 +233318,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप कुछ ऐसा कह सकती हैं"
+            "value" : "आप कुछ ऐसा कह सकते हैं"
           }
         },
         "id" : {
@@ -233498,7 +233498,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप फिर कोशिश कर सकती हैं या खुद लिख सकती हैं।"
+            "value" : "आप फिर कोशिश कर सकते हैं या खुद लिख सकते हैं।"
           }
         },
         "id" : {
@@ -233516,7 +233516,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você pode tentar de novo ou escrever você mesma."
+            "value" : "Você pode tentar de novo ou escrever à mão."
           }
         },
         "pt-PT" : {
@@ -233696,13 +233696,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrever eu mesma"
+            "value" : "Prefiro escrever"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escrever eu mesma"
+            "value" : "Prefiro escrever"
           }
         },
         "tr" : {
@@ -233780,7 +233780,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scrivi la scheda di questa visita"
+            "value" : "Scrivi la scheda trattamento di questa visita"
           }
         },
         "pt-BR" : {
@@ -233948,7 +233948,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello के लिए माइक्रोफ़ोन बंद है। आप इसे सेटिंग्स में चालू कर सकती हैं, या फ़ॉर्म भर सकती हैं: यह रिकॉर्ड करने का पूरा तरीका है।"
+            "value" : "Bello के लिए माइक्रोफ़ोन बंद है। आप इसे सेटिंग्स में चालू कर सकते हैं, या फ़ॉर्म भर सकते हैं: यह रिकॉर्ड करने का पूरा तरीका है।"
           }
         },
         "id" : {
@@ -234230,7 +234230,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Compila la scheda"
+            "value" : "Compila la scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -234308,7 +234308,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार रिकॉर्ड"
+            "value" : "ट्रीटमेंट रिकॉर्ड"
           }
         },
         "id" : {
@@ -234320,7 +234320,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda del trattamento"
+            "value" : "Scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -234488,7 +234488,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "माइक्रोफ़ोन पर टैप करें और विज़िट के बारे में बताइए। सहेजने से पहले आप सब कुछ जाँचेंगी।"
+            "value" : "माइक्रोफ़ोन पर टैप करें और विज़िट के बारे में बताइए। सहेजने से पहले आप सब कुछ जाँचेंगे।"
           }
         },
         "id" : {
@@ -235838,7 +235838,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकती हैं या वापस जा सकती हैं।"
+            "value" : "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकते हैं या वापस जा सकते हैं।"
           }
         },
         "id" : {
@@ -235850,13 +235850,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai scartato tutto. Puoi compilare la scheda tu o tornare indietro."
+            "value" : "Hai scartato tutto. Puoi compilare tu la scheda trattamento o tornare indietro."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você descartou tudo. Pode preencher o registro você mesma ou voltar."
+            "value" : "Você descartou tudo. Pode preencher o registro à mão ou voltar."
           }
         },
         "pt-PT" : {
@@ -237110,7 +237110,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nulla scritto in questa scheda."
+            "value" : "Nulla scritto in questa scheda trattamento."
           }
         },
         "pt-BR" : {
@@ -237200,7 +237200,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vedi la scheda completa"
+            "value" : "Vedi la scheda trattamento completa"
           }
         },
         "pt-BR" : {
@@ -237368,7 +237368,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप इस रिकॉर्ड को अभी 24 घंटे तक संपादित कर सकती हैं। उसके बाद यह लॉक हो जाता है, और सुधार संपादन इतिहास में रहते हैं।"
+            "value" : "आप इस रिकॉर्ड को अभी 24 घंटे तक संपादित कर सकते हैं। उसके बाद यह लॉक हो जाता है, और सुधार संपादन इतिहास में रहते हैं।"
           }
         },
         "id" : {
@@ -237380,7 +237380,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puoi ancora modificare questa scheda per 24 ore. Poi si blocca e le correzioni restano in uno storico delle modifiche."
+            "value" : "Puoi ancora modificare questa scheda trattamento per 24 ore. Poi si blocca e le correzioni restano in uno storico delle modifiche."
           }
         },
         "pt-BR" : {
@@ -238730,7 +238730,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La scheda è bloccata, quindi il nuovo giorno viene salvato come correzione registrata con il tuo motivo."
+            "value" : "La scheda trattamento è bloccata, quindi il nuovo giorno viene salvato come correzione registrata con il tuo motivo."
           }
         },
         "pt-BR" : {
@@ -239360,7 +239360,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Continua la scheda"
+            "value" : "Continua la scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -239540,7 +239540,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa scheda è una bozza"
+            "value" : "Questa scheda trattamento è una bozza"
           }
         },
         "pt-BR" : {
@@ -239630,7 +239630,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile leggere la scheda su questo iPhone. Riprova."
+            "value" : "Impossibile leggere la scheda trattamento su questo iPhone. Riprova."
           }
         },
         "pt-BR" : {
@@ -240800,7 +240800,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una scheda bloccata non viene mai sovrascritta: completarla aggiunge una correzione con il motivo, conservata nello storico delle modifiche."
+            "value" : "Una scheda trattamento bloccata non viene mai sovrascritta: completarla aggiunge una correzione con il motivo, conservata nello storico delle modifiche."
           }
         },
         "pt-BR" : {
@@ -240830,13 +240830,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ربما حُذفت مع بيانات العميلة. يمكن الرجوع إلى السجل."
+            "value" : "ربما حُذفت مع بيانات العميل. يمكن الرجوع إلى السجل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er wurde möglicherweise mit den Daten der Kundschaft gelöscht. Geh zurück zur Akte."
+            "value" : "Er wurde möglicherweise mit den Daten dieser Person gelöscht. Geh zurück zur Akte."
           }
         },
         "en" : {
@@ -240854,19 +240854,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado con los datos de la clienta. Vuelve a la ficha."
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado con los datos de la clienta. Vuelve a la ficha."
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado con los datos de la clienta. Vuelve a la ficha."
+            "value" : "Puede que se haya eliminado con los datos del cliente. Vuelve a la ficha."
           }
         },
         "fr" : {
@@ -240884,19 +240884,19 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mungkin sudah dihapus bersama data klien. Kembali ke rekam."
+            "value" : "Mungkin sudah dihapus bersama data klien. Kembali ke berkas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Potrebbe essere stata eliminata con i dati della cliente. Torna alla scheda."
+            "value" : "Potrebbe essere stata eliminata con i dati del cliente. Torna alla scheda."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode ter sido apagado com os dados da cliente. Volte para a ficha."
+            "value" : "Pode ter sido apagado com os dados do cliente. Volte para a ficha."
           }
         },
         "pt-PT" : {
@@ -241418,7 +241418,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "केवल आप देखती हैं"
+            "value" : "केवल आप देखते हैं"
           }
         },
         "id" : {
@@ -242330,7 +242330,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda salvata alle %@"
+            "value" : "Scheda trattamento salvata alle %@"
           }
         },
         "pt-BR" : {
@@ -242690,7 +242690,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Finalizza scheda"
+            "value" : "Finalizza la scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -242990,7 +242990,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إنها محفوظة. يمكنك إكمالها لاحقًا من سجل العميلة أو من الرئيسية."
+            "value" : "إنها محفوظة. يمكنك إكمالها لاحقًا من سجل العميل أو من الرئيسية."
           }
         },
         "de" : {
@@ -243014,19 +243014,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está guardado. Puedes terminarlo después desde la ficha de la clienta o desde Inicio."
+            "value" : "Está guardado. Puedes terminarlo después desde la ficha del cliente o desde Inicio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está guardado. Puedes terminarlo después desde la ficha de la clienta o desde Inicio."
+            "value" : "Está guardado. Puedes terminarlo después desde la ficha del cliente o desde Inicio."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está guardado. Puedes terminarlo después desde la ficha de la clienta o desde Inicio."
+            "value" : "Está guardado. Puedes terminarlo después desde la ficha del cliente o desde Inicio."
           }
         },
         "fr" : {
@@ -243038,25 +243038,25 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह सहेजा हुआ है। आप इसे बाद में क्लाइंट के रिकॉर्ड या होम से पूरा कर सकती हैं।"
+            "value" : "यह सहेजा हुआ है। आप इसे बाद में क्लाइंट के रिकॉर्ड या होम से पूरा कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Draf sudah tersimpan. Kamu bisa menyelesaikannya nanti dari rekam klien atau Beranda."
+            "value" : "Draf sudah tersimpan. Kamu bisa menyelesaikannya nanti dari berkas klien atau Beranda."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "È salvata. Puoi finirla più tardi dalla scheda della cliente o da Home."
+            "value" : "È salvata. Puoi finirla più tardi dalla scheda del cliente o da Home."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele está salvo. Você pode terminar depois pela ficha da cliente ou pelo Início."
+            "value" : "Ele está salvo. Você pode terminar depois pela ficha do cliente ou pelo Início."
           }
         },
         "pt-PT" : {
@@ -243308,7 +243308,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप अब भी फ़ोटो जोड़ सकती हैं। लिखा हुआ बदलने के लिए विज़िट के विवरण से सुधार जोड़ें।"
+            "value" : "आप अब भी फ़ोटो जोड़ सकते हैं। लिखा हुआ बदलने के लिए विज़िट के विवरण से सुधार जोड़ें।"
           }
         },
         "id" : {
@@ -243410,7 +243410,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa scheda è bloccata"
+            "value" : "Questa scheda trattamento è bloccata"
           }
         },
         "pt-BR" : {
@@ -243578,7 +243578,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजी: केवल आप देखती हैं। कभी भी लें या इंपोर्ट करें।"
+            "value" : "निजी: केवल आप देखते हैं। कभी भी लें या इंपोर्ट करें।"
           }
         },
         "id" : {
@@ -244388,7 +244388,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप इसे 24 घंटे तक बदल सकती हैं; उसके बाद बदलाव दर्ज सुधार होंगे।"
+            "value" : "आप इसे 24 घंटे तक बदल सकते हैं; उसके बाद बदलाव दर्ज सुधार होंगे।"
           }
         },
         "id" : {
@@ -244490,7 +244490,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apri la scheda"
+            "value" : "Apri la scheda trattamento"
           }
         },
         "pt-BR" : {
@@ -244580,7 +244580,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda finalizzata"
+            "value" : "Scheda trattamento finalizzata"
           }
         },
         "pt-BR" : {
