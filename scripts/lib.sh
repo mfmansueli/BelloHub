@@ -57,6 +57,36 @@ data = json.load(sys.stdin) if sys.stdin.readable() else {}
 print(",".join(d["udid"] for ds in data.get("devices", {}).values() for d in ds) or "none")' 2>/dev/null || echo none)"
 }
 
+# paired_iphone_udid [name or UDID]: the UDID of a paired physical iPhone (the first one when no name is given).
+paired_iphone_udid() {
+    local wanted="${1:-}" json
+    json="$(mktemp)"
+    xcrun devicectl list devices --json-output "$json" > /dev/null 2>&1
+    local udid
+    udid="$(WANTED="$wanted" python3 -I - "$json" <<'PY'
+import json, os, sys
+wanted = os.environ.get("WANTED", "").lower()
+devices = json.load(open(sys.argv[1]))["result"]["devices"]
+for d in devices:
+    props, hw = d["deviceProperties"], d["hardwareProperties"]
+    if hw.get("reality") != "physical" or hw.get("platform") != "iOS":
+        continue
+    if d["connectionProperties"].get("pairingState") != "paired":
+        continue
+    if not wanted or wanted in (hw["udid"].lower(), props["name"].lower()):
+        print(hw["udid"])
+        break
+PY
+)"
+    rm -f "$json"
+    if [[ -z "$udid" ]]; then
+        echo "error: no paired iPhone found${wanted:+ matching '$wanted'}. Connect it and unlock it." >&2
+        return 1
+    fi
+    echo "$udid"
+}
+
+
 # Prints the xcodebuild destination. Override with SIM_UDID, or SIM_NAME (default "iPhone 17").
 # Among simulators with that name it picks the oldest runtime >= iOS 26, our minimum.
 simulator_destination() {
