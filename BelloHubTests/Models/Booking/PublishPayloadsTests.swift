@@ -30,7 +30,7 @@ struct PublishPayloadsTests {
         #expect(sent.last?.name == "S59")
     }
 
-    @Test("A page offers at most 30 add-ons and 20 credentials, the first in her order, and says when more are left out")
+    @Test("A page offers at most 30 add-ons and 20 credentials, the first in her order, and says when it drops some")
     func addOnAndCredentialLimits() {
         let addOns = (0..<31).map {
             AddOn(id: UUID(), name: "A\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0)

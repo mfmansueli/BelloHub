@@ -236,7 +236,7 @@ enum PublishPayloads {
     }
 
     private static func addOns(_ addOns: [AddOn], formatters: Formatters) -> [PublishProfileRequest.AddOn] {
-        addOns.filter(\.isOffered).sorted { ($0.position, $0.name) < ($1.position, $1.name) }.prefix(addOnsLimit).map { addOn in
+        limitedAddOns(addOns).map { addOn in
             .init(
                 id: addOn.id.uuidString.lowercased(), name: clip(addOn.name), minutes: min(max(addOn.minutes, 1), 240),
                 priceText: addOn.priceAmount.map { String(formatters.money(rounded($0)).prefix(160)) }
