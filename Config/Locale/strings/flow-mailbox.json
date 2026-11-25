@@ -172,7 +172,7 @@
    "Gönderen: %1$@, %2$@. Buradan yanıtlayın, ardından işlendi olarak işaretleyin.",
    "Dari %1$@, %2$@. Tanggapi di sini, lalu tandai sudah ditangani.",
    "%1$@, %2$@ की ओर से। यहीं जवाब दें, फिर इसे निपटाया हुआ मार्क करें।",
-   "من %1$@، %2$@. أجيبي من هنا، ثم ضعي علامة على أنه تمت معالجته."
+   "من %1$@، %2$@. يمكن الرد من هنا، ثم وضع علامة على أنه تمت معالجته."
   ],
   [
    "alerts.mailbox.request.unmatched",
@@ -316,7 +316,7 @@
    "Form eklenemedi. Birazdan tekrar deneyin.",
    "Formulir tidak bisa ditambahkan. Coba lagi sebentar lagi.",
    "फ़ॉर्म जोड़ा नहीं जा सका। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّرت إضافة الاستمارة. حاولي مرة أخرى بعد قليل."
+   "تعذّرت إضافة الاستمارة. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "exportRecord.doc.form",
@@ -415,7 +415,7 @@
    "مرحبًا {name}! بعد {service}: يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم، ومراسلتي إذا بدا أي شيء غير معتاد."
   ],
   [
-   "quickReplies.aftercare.general",
+   "clientText.aftercareGeneral",
    "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
    "Keep the area clean and avoid heat and direct sun today.",
    "Mantenha a região limpa e evite calor e sol direto hoje.",
@@ -441,10 +441,10 @@
    "Inviale le cure post trattamento e un link per dirti come sta.",
    "Envoyez-lui les soins après la séance et un lien pour vous dire comment elle va.",
    "Schick die Pflegehinweise und einen Link, über den sie dir sagt, wie es ihr geht.",
-   "Bakım önerilerini ve nasıl hissettiğini söyleyebileceği bir bağlantıyı gönder.",
+   "Bakım önerilerini ve nasıl hissettiğini bildirebileceği bir bağlantıyı gönderin.",
    "Kirim perawatan setelahnya dan tautan untuk memberi tahu kabarnya.",
    "देखभाल के निर्देश और एक लिंक भेजें, ताकि वह बता सके कि कैसा महसूस कर रही है।",
-   "أرسلي لها تعليمات العناية ورابطًا لتخبرك بحالها."
+   "إرسال تعليمات العناية ورابط تخبرك فيه العميلة بحالها."
   ],
   [
    "treatmentFlow.saved.aftercare.send",
@@ -473,10 +473,10 @@
    "Hai annotato una reazione in questo appuntamento.",
    "Vous avez noté une réaction lors de ce rendez-vous.",
    "Du hast bei diesem Termin eine Reaktion notiert.",
-   "Bu randevuda bir reaksiyon not ettin.",
+   "Bu randevuda bir reaksiyon not ettiniz.",
    "Kamu mencatat reaksi pada kunjungan ini.",
    "आपने इस अपॉइंटमेंट में एक प्रतिक्रिया दर्ज की।",
-   "سجّلتِ ردّ فعل في هذا الموعد."
+   "تم تسجيل ردّ فعل في هذا الموعد."
   ],
   [
    "treatmentFlow.saved.reaction.remind",
@@ -492,7 +492,7 @@
    "Yarın hatırlat",
    "Ingatkan besok",
    "कल याद दिलाएँ",
-   "ذكّريني غدًا"
+   "التذكير غدًا"
   ],
   [
    "treatmentFlow.saved.reaction.reminded",
@@ -505,7 +505,7 @@
    "Te lo ricorderemo domattina.",
    "Nous vous le rappellerons demain matin.",
    "Wir erinnern dich morgen früh.",
-   "Yarın sabah sana hatırlatacağız.",
+   "Yarın sabah size hatırlatacağız.",
    "Kami akan mengingatkanmu besok pagi.",
    "हम आपको कल सुबह याद दिलाएँगे।",
    "سنذكّرك صباح الغد."
@@ -540,7 +540,7 @@
    "Bir müşterinin randevudan sonra nasıl olduğunu sormak istedin.",
    "Kamu ingin menanyakan kabar klien setelah kunjungannya.",
    "आपने एक क्लाइंट से अपॉइंटमेंट के बाद हाल पूछने को कहा था।",
-   "طلبتِ السؤال عن حال عميلة بعد موعدها."
+   "تذكير بالسؤال عن حال عميلة بعد موعدها."
   ]
  ]
 }

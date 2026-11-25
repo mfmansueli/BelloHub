@@ -10364,7 +10364,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت إضافة الاستمارة. حاولي مرة أخرى بعد قليل."
+            "value" : "تعذّرت إضافة الاستمارة. يُرجى المحاولة مرة أخرى بعد قليل."
           }
         },
         "de" : {
@@ -12434,7 +12434,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من %1$@، %2$@. أجيبي من هنا، ثم ضعي علامة على أنه تمت معالجته."
+            "value" : "من %1$@، %2$@. يمكن الرد من هنا، ثم وضع علامة على أنه تمت معالجته."
           }
         },
         "de" : {
@@ -73521,6 +73521,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ tarihinde yazıldı · ziyaret günü belirtilmedi"
+          }
+        }
+      }
+    },
+    "clientText.aftercareGeneral" : {
+      "comment" : "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halten Sie den Bereich sauber und meiden Sie heute Hitze und direkte Sonne."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the area clean and avoid heat and direct sun today."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keep the area clean and avoid heat and direct sun today."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gardez la zone propre et évitez la chaleur et le soleil direct aujourd'hui."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उस जगह को साफ़ रखें और आज गर्मी और सीधी धूप से बचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jaga area tetap bersih dan hindari panas serta sinar matahari langsung hari ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tieni la zona pulita ed evita calore e sole diretto oggi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantenha a região limpa e evite calor e sol direto hoje."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantenha a zona limpa e evite calor e sol direto hoje."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bölgeyi temiz tutun ve bugün sıcaktan ve doğrudan güneşten kaçının."
           }
         }
       }
@@ -144614,7 +144704,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "طلبتِ السؤال عن حال عميلة بعد موعدها."
+            "value" : "تذكير بالسؤال عن حال عميلة بعد موعدها."
           }
         },
         "de" : {
@@ -182811,96 +182901,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hızlı erişim"
-          }
-        }
-      }
-    },
-    "quickReplies.aftercare.general" : {
-      "comment" : "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Halten Sie den Bereich sauber und meiden Sie heute Hitze und direkte Sonne."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the area clean and avoid heat and direct sun today."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Keep the area clean and avoid heat and direct sun today."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gardez la zone propre et évitez la chaleur et le soleil direct aujourd'hui."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उस जगह को साफ़ रखें और आज गर्मी और सीधी धूप से बचें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jaga area tetap bersih dan hindari panas serta sinar matahari langsung hari ini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tieni la zona pulita ed evita calore e sole diretto oggi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantenha a região limpa e evite calor e sol direto hoje."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantenha a zona limpa e evite calor e sol direto hoje."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bölgeyi temiz tutun ve bugün sıcaktan ve doğrudan güneşten kaçının."
           }
         }
       }
@@ -239210,7 +239210,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أرسلي لها تعليمات العناية ورابطًا لتخبرك بحالها."
+            "value" : "إرسال تعليمات العناية ورابط تخبرك فيه العميلة بحالها."
           }
         },
         "de" : {
@@ -239288,7 +239288,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bakım önerilerini ve nasıl hissettiğini söyleyebileceği bir bağlantıyı gönder."
+            "value" : "Bakım önerilerini ve nasıl hissettiğini bildirebileceği bir bağlantıyı gönderin."
           }
         }
       }
@@ -240380,7 +240380,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجّلتِ ردّ فعل في هذا الموعد."
+            "value" : "تم تسجيل ردّ فعل في هذا الموعد."
           }
         },
         "de" : {
@@ -240458,7 +240458,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevuda bir reaksiyon not ettin."
+            "value" : "Bu randevuda bir reaksiyon not ettiniz."
           }
         }
       }
@@ -240470,7 +240470,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ذكّريني غدًا"
+            "value" : "التذكير غدًا"
           }
         },
         "de" : {
@@ -240638,7 +240638,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yarın sabah sana hatırlatacağız."
+            "value" : "Yarın sabah size hatırlatacağız."
           }
         }
       }

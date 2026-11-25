@@ -73,7 +73,7 @@ enum AppointmentMessageComposer {
         let own = template?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
         guard own.isEmpty else { return own }
         return LocalizedStringResource(
-            "quickReplies.aftercare.general", defaultValue: "Keep the area clean and avoid heat and direct sun today."
+            "clientText.aftercareGeneral", defaultValue: "Keep the area clean and avoid heat and direct sun today."
         ).resolved(in: localization.locale)
     }
 
