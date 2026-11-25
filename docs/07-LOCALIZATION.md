@@ -149,7 +149,7 @@ writes about one visit (glossary "treatment record"); the two never swap, and ne
 | pt-BR | ficha (§4.2) | registro | formulário (*ficha de saúde* = health form) |
 | pt-PT | ficha | registo | formulário |
 | es, es-MX, es-419 | ficha (never *expediente*) | registro | formulario (*ficha de salud* = health form) |
-| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified | modulo (*scheda sanitaria* = health form) |
+| it | scheda / scheda cliente (bare *scheda* is always this one) | **scheda trattamento**, always qualified (a large title that must fit says "Campi trattamento") | modulo (*scheda sanitaria* = health form) |
 | fr | **dossier**, never *fiche* (also "10 dossiers gratuits") | fiche de soin; *fiche* alone only inside the visit flow | formulaire (*fiche santé* = health form) |
 | de | Akte | Eintrag; *Behandlungseintrag* in titles; fields are *Eintragsfelder* | Formular / Bogen |
 | tr | müşteri dosyası | uygulama kaydı / kayıt | form |

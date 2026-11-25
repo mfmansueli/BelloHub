@@ -645,3 +645,9 @@ keys from flow-copy2 that are also here (pt-BR prontuário, ar commands) are sol
   stays.
 
 ## Final checks (2026-11-25)
+- merge-strings: 2700 strings, 53 batches. scripts/check-strings.sh --final: passed (LANG-01/LANG-02 included, app and
+  booking pages; 99 keys in LANG_PENDING).
+- scripts/test.sh fast: first run failed NavigationTitleFitTests (it "Campi della scheda trattamento", fr "Champs de la
+  fiche de soin" as large titles); titles shortened to "Campi trattamento" / "Champs de la fiche" (rows keep the long
+  form); second run passed, 2658 tests, 0 failed.
+- Not run: UI tests and check-warnings (no Swift or project file changed).
