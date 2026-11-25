@@ -14,7 +14,7 @@ struct FollowUpRowCard: View {
     /// True in the "Set aside" section: each reason offers "Bring back" instead of its actions.
     var isSetAside = false
     let onAction: (FollowUpAction) -> Void
-    let onBook: (UUID) -> Void
+    let onBook: (FollowUpItem) -> Void
     let onMarkSent: (FollowUpItem) -> Void
     let onSnooze: (FollowUpItem) -> Void
     let onDismiss: (FollowUpItem) -> Void
@@ -80,7 +80,7 @@ struct FollowUpRowCard: View {
                     .accessibilityIdentifier("followUps.sent.\(item.occurrence)")
             }
             if FollowUpAction.offersBooking(item) {
-                Button { onBook(item.clientID) } label: { Text("followUpQueue.action.book") }
+                Button { onBook(item) } label: { Text("followUpQueue.action.book") }
                     .buttonStyle(.belloChip(selected: false))
                     .accessibilityIdentifier("followUps.book.\(item.occurrence)")
             }

@@ -135,6 +135,7 @@ struct FollowUpQueue: Equatable, Sendable {
                 )
             )
             item.serviceName = followUp.serviceName
+            item.serviceID = followUp.serviceID
             return item
         }
     }
@@ -144,11 +145,13 @@ struct FollowUpQueue: Equatable, Sendable {
             let lastDay = input.calendar.startOfDay(for: candidate.lastVisit)
             let due = input.calendar.date(byAdding: .day, value: candidate.thresholdDays, to: lastDay)
                 ?? candidate.lastVisit
-            return FollowUpItem(
+            var item = FollowUpItem(
                 kind: .notBack, clientID: candidate.clientID,
                 occurrence: "notBack:\(candidate.clientID):\(Int(candidate.lastVisit.timeIntervalSince1970))",
                 due: due, reason: .notBack(daysSinceLastVisit: candidate.daysSinceLastVisit)
             )
+            item.serviceID = candidate.serviceID
+            return item
         }
     }
 
