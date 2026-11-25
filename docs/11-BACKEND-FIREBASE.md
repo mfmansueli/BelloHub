@@ -43,7 +43,18 @@ All writes by Functions with the Admin SDK except where "owner" is stated. Docum
 `getBooking`, `confirmPresence`, `reportLate`, `rescheduleBooking`, `requestReschedule`, `cancelBooking`, `rebook`.
 
 **Owner (Auth + App Check)**
-`reserveRegistration(clientId)` (D42: idempotent by client id; counts the first time, returns `allowed` or `needsSubscription` from the count and the mirrored plan; **unused since D59, can be removed after v1**: the app counts on the iPhone), `isSlugAvailable`, `claimSlug`, `publishProfile`, `publishAvailability`, `publishPortal`, `updateInboxKey`, `respondBookingRequest`, `respondRescheduleRequest`, `offerWaitlistSlot`, `markNoShow`, `acknowledgeMailboxItem`, `registerDevice`, `deleteClientServerData(phoneHash | bookingIds)`, `deleteAccount`.
+`reserveRegistration(clientId)` (D42: idempotent by client id; counts the first time, returns `allowed` or `needsSubscription` from the count and the mirrored plan; **unused since D59, can be removed after v1**: the app counts on the iPhone), `isSlugAvailable`, `claimSlug`, `publishProfile`, `publishAvailability`, `publishPortal`, `updateInboxKey`, `respondBookingRequest` (never refuses for the plan since D59/D61), `respondRescheduleRequest`, `offerWaitlistSlot`, `markNoShow`, `setHoldNewClients(hold)`, `acknowledgeMailboxItem`, `registerDevice`, `deleteClientServerData(phoneHash | bookingIds)`, `deleteAccount`.
+
+**The free registrations and online clients (D61).** The iPhone decides the free registrations (D59), so the server
+follows a flag the iPhone keeps in step: `accounts/{uid}.holdNewClients`, written only through `setHoldNewClients`
+(on while her 10 free registrations are used and she has no plan, off otherwise; sent through the app's offline queue
+at each session start, when the plan changes and when clients arrive from the booking page). While it is on,
+`createBooking` makes a booking from a **new phone** `pendingApproval` with `pendingReason: freeRegistrationsUsed`,
+even when her page confirms by itself; known clients are never held, and the client's page only says that she will
+confirm it. When she approves such a request the app opens the paywall first if she still has no plan.
+**This flag is owner-written on purpose and is not a server-owned sensitive field** like `plan` (CLAUDE.md section 2):
+under the D59 threat model a modified app could leave it off, exactly as it could skip the in-app gate, and the cost of
+that is the same (a professional using the product without paying), with no risk to anybody else's data.
 
 **Triggers and jobs**
 - `onBookingWritten`: pushes (generic) to the owner's devices; enqueues the confirmation email when an email exists; updates `contacts`.

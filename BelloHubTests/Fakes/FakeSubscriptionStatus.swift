@@ -9,8 +9,11 @@
 @MainActor
 final class FakeSubscriptionStatus: SubscriptionStatusProviding {
     var hasActivePlan: Bool
+    /// False plays the first instant of a launch, before the plan was read (D61).
+    var knowsPlan: Bool
 
-    init(hasActivePlan: Bool = false) {
+    init(hasActivePlan: Bool = false, knowsPlan: Bool = true) {
         self.hasActivePlan = hasActivePlan
+        self.knowsPlan = knowsPlan
     }
 }

@@ -26,8 +26,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var errorMessage: String?
     /// Requests she answered that the server has not confirmed yet.
     private(set) var answering: Set<String> = []
-    /// Bookings whose approval needs a plan first (D42): show the paywall, then approve again.
-    private(set) var needsSubscription: Set<String> = []
     /// Reschedule requests whose requested time was taken before she accepted.
     private(set) var slotTaken: Set<String> = []
     /// The last write the server refused for good.
@@ -62,6 +60,10 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored private var needsAnotherPass = false
     /// Her own link-visit changes, so a server read older than one of them never undoes it (+LinkVisits).
     @ObservationIgnored var ledger = LinkChangeLedger()
+    /// D61: the "hold new online clients" value this session already queued (+NewClientHold).
+    @ObservationIgnored var sentNewClientHold: Bool?
+    /// D61: new clients from the booking page were saved, so the registration gate reads its count again.
+    @ObservationIgnored var clientsDidArrive: (@MainActor () async -> Void)?
 
     init(
         repository: any InboxRepository,
@@ -124,8 +126,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
         onlineBookingFailures = []
         visitIDs = [:]
         answering = []
-        needsSubscription = []
         slotTaken = []
+        sentNewClientHold = nil
         lastFailure = nil
         errorMessage = nil
         isLoading = true
@@ -134,6 +136,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         ledger = LinkChangeLedger()
     }
 
+    var isListening: Bool { userID != nil }
     /// Sign-out: the cache and the queue of that user leave the phone.
     func clearForSignOut(userID: String) {
         defaults.removeObject(forKey: Self.key(userID))
@@ -227,8 +230,9 @@ final class BookingSyncService: LinkVisitChangeReporting {
                 bookings: all, appointments: linked + nearby, clients: clients, services: services, now: now(),
                 heldLocally: heldLocally(since: readStartedAt)
             )
-            // The server already counted a new phone for the free registrations (D42); saving her here mirrors it.
+            // A new phone from the booking page becomes her client here; the vault ledger counts her (D42).
             for client in plan.newClients { try await repository.save(client) }
+            if !plan.newClients.isEmpty { await clientsDidArrive?() }
             for visit in plan.appointments { try await appointments.book(visit) }
             for id in plan.removals { try await repository.deleteAppointment(id: id) }
             conflicts = plan.conflicts
@@ -247,7 +251,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
     /// Approves or declines a booking request (2.10). Decided now, sent when the server answers.
     func respond(toBooking bookingID: String, approve: Bool) {
         answering.insert(bookingID)
-        needsSubscription.remove(bookingID)
         lastFailure = nil
         queue.enqueue(.respondBookingRequest(bookingId: bookingID, approve: approve))
     }
@@ -321,6 +324,8 @@ extension BookingSyncService {
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)
+        case (.setHoldNewClients, .failed):
+            didFailNewClientHold()
         case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
             didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:
@@ -349,7 +354,8 @@ extension BookingSyncService {
                 $0.pendingReason = nil
             }
         case .declined: update(booking: id) { $0.status = .declined }
-        case .needsSubscription: needsSubscription.insert(id)
+        // Only an older server answers this (D61): the request stays open, as the sync below shows.
+        case .needsSubscription: break
         }
         syncNow()
     }

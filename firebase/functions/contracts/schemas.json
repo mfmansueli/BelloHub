@@ -4710,6 +4710,36 @@
       "additionalProperties": false
     }
   },
+  "setHoldNewClients": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "hold": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "hold"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false
+    }
+  },
   "setOnlineBookingStopped": {
     "access": "owner",
     "input": {

@@ -46,6 +46,17 @@ struct RemoteInboxRepositoryTests {
         #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
     }
 
+    @Test("Holding new online clients matches the server's schema (D61)")
+    func holdNewClients() async throws {
+        let rig = Rig()
+        rig.client.answer("setHoldNewClients", with: #"{"ok":true}"#)
+        try await rig.repository.setHoldNewClients(true)
+        let call = try #require(rig.client.calls.first)
+        #expect(call.function == "setHoldNewClients")
+        #expect(call.object["hold"] as? Bool == true)
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+    }
+
     @Test("More bookings than one page all arrive, each once, even when several share a start")
     func pages() async throws {
         let rig = Rig()
