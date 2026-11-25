@@ -50,6 +50,12 @@ struct AppDependencies {
     private func connected() -> AppDependencies {
         // A manual visit goes to the booking site only while her page is online (D-E).
         inbox.clientLinks.isBookingPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
+        // A hand-added visit registered for a message goes with the business zone and her language (D62-6).
+        inbox.clientLinks.registrationContext = { [weak profile] in
+            let current = profile?.profile
+            let language = current.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
+            return (CalendarSettings(profile: current).timeZoneID, language.rawValue)
+        }
         // "Stop online booking" for a client reaches the server through the outbound queue (CLIENTS-HEALTH-02).
         registration.onlineBooking = inbox.bookings
         // D61: the free registrations decided on this iPhone reach the booking server as "hold new online clients",
