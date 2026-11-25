@@ -2000,7 +2000,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each of those clients gets an e-mail saying the visit is cancelled."
+            "value" : "Each of those clients gets an e-mail saying the visit is canceled."
           }
         },
         "en-GB" : {
@@ -2141,13 +2141,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld upcoming online visit will be cancelled"
+                  "value" : "%lld upcoming online visit will be canceled"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld upcoming online visits will be cancelled"
+                  "value" : "%lld upcoming online visits will be canceled"
                 }
               }
             }
