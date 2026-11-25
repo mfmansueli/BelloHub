@@ -19,6 +19,10 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         /// Her "Stop online booking" switch for one client, or "Allow online booking again" (`stopped` false). Setting
         /// the same value twice is harmless, so a replay after a crash is safe.
         case setOnlineBookingStopped(phone: String, stopped: Bool)
+        /// D61: whether new clients who book online wait for her (her free registrations are used and she has no plan,
+        /// as this iPhone decides it). The same value twice is harmless; actions on the account go out in order, so
+        /// the last one she decided is the one the server keeps.
+        case setHoldNewClients(hold: Bool)
         case registerDevice(fcmToken: String, locale: String?)
         case unregisterDevice(fcmToken: String)
         /// She deleted a client on the phone: the server forgets her too (D30). At most 200 booking ids per action.
@@ -74,6 +78,7 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case .removeWaitlistEntry(let waitlistId): "waitlist:\(waitlistId)"
         case .resetNoShowCount(let phone), .setOnlineBookingStopped(let phone, _): "contact:\(phone)"
         case .registerDevice, .unregisterDevice: "device"
+        case .setHoldNewClients: "account:holdNewClients"
         case .deleteClientServerData(let phone, let bookingIds): "contact:\(phone ?? bookingIds.first ?? "")"
         case .reserveRegistrations: "registrations"
         case .registerManualBooking(let id, _, _): "booking:\(id.uuidString.lowercased())"

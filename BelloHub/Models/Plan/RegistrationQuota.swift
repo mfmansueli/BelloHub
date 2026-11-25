@@ -37,6 +37,13 @@ struct RegistrationQuota: Equatable, Sendable {
         used >= Self.freeLimit
     }
 
+    /// D61: the next new client needs the plan. While this is true her iPhone asks the server to hold every new phone
+    /// that books online for her approval (`accounts/{uid}.holdNewClients`), and approving such a request opens the
+    /// paywall. Known clients are never concerned: this only speaks about a *new* client.
+    var holdsNewClients: Bool {
+        decision(forNewClients: 1) == .needsSubscription
+    }
+
     /// May `count` new clients be added now? Importing 30 contacts with 4 free slots left allows 4 and offers the
     /// paywall for the rest. A plan allows everything.
     func decision(forNewClients count: Int = 1) -> RegistrationDecision {

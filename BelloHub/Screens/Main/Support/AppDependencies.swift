@@ -52,6 +52,10 @@ struct AppDependencies {
         inbox.clientLinks.isBookingPageLive = { [weak publishing] in publishing?.state.isLive ?? false }
         // "Stop online booking" for a client reaches the server through the outbound queue (CLIENTS-HEALTH-02).
         registration.onlineBooking = inbox.bookings
+        // D61: the free registrations decided on this iPhone reach the booking server as "hold new online clients",
+        // and clients who arrive from the booking page change the count.
+        registration.newClientHold = inbox.bookings
+        inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
         return self
     }
 

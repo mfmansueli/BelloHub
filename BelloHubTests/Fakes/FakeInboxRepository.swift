@@ -171,6 +171,10 @@ actor FakeInboxRepository: InboxRepository {
         try write("setOnlineBookingStopped:\(phone):\(stopped)")
     }
 
+    func setHoldNewClients(_ hold: Bool) async throws {
+        try write("setHoldNewClients:\(hold)")
+    }
+
     /// Bookings `bookings(uid:since:)` leaves out, as if they sat outside the window (still served by id).
     private var unlisted: Set<String> = []
 

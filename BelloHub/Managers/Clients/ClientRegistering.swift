@@ -10,8 +10,12 @@ protocol ClientRegistering: AnyObject {
     /// The free-registration counter, kept up to date after every call.
     var usage: RegistrationUsage { get }
 
-    /// Re-reads the ledger (and, from S8, the server count).
+    /// Re-reads the ledger and the Keychain count.
     func refreshUsage() async
+
+    /// D61: whether one more new client needs the plan right now (free registrations used, no plan). False while the
+    /// plan is not known yet. For approving an online request from a phone she does not have yet.
+    func needsPlanForNewClient() async -> Bool
 
     /// Saves one client. A new client is counted; an edit, or a client whose phone another client already has, is not.
     func register(_ client: Client) async throws -> RegistrationOutcome

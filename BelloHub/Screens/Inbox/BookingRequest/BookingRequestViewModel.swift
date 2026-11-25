@@ -9,6 +9,11 @@ import Observation
 /// State and actions of 2.10 BookingRequest: one booking that waits for her yes. The request itself lives in
 /// `BookingSyncService` (the server is the source of truth); this screen only reads it and answers through the
 /// service, which queues the answer so it reaches the server even when she is offline.
+///
+/// D61: approving a client she does not have yet registers a new client, so it goes through the registration gate on
+/// this iPhone first. When the free registrations are used and there is no plan, Approve opens the paywall instead of
+/// sending; once a plan is active (bought or restored there) the approval goes out by itself. A paying professional, or
+/// a client she already has, is approved at once.
 @MainActor
 @Observable
 final class BookingRequestViewModel {
@@ -16,6 +21,12 @@ final class BookingRequestViewModel {
     /// "Start the count from zero": sent with the approval when the request waits because of the no-show limit.
     var resetsCount = false
     var isPaywallPresented = false
+    /// D61: approving would register a new client, and the next new client needs the plan.
+    private(set) var needsPlan = false
+    /// She tapped Approve and the paywall opened: once a plan is active the approval goes out by itself.
+    private(set) var approvesAfterPlan = false
+    /// Approve was tapped before the gate was read: it is being read now.
+    private(set) var isCheckingPlan = false
     /// Her client with the request's phone, for "See history"; nil when the phone is new to her.
     private(set) var historyClientID: UUID?
     /// That client cancels often (`CancelsOftenLookup`): the chip next to the name.
@@ -31,19 +42,25 @@ final class BookingRequestViewModel {
     @ObservationIgnored private let sync: BookingSyncService
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let link: BookingLink?
+    @ObservationIgnored private let registration: (any ClientRegistering)?
     @ObservationIgnored private let subscription: (any SubscriptionStatusProviding)?
     @ObservationIgnored private let now: @Sendable () -> Date
+    /// The gate was read for this request; until then Approve reads it first.
+    @ObservationIgnored private var checkedGate = false
 
-    /// `link` is her booking page, for the link of a suggested time; nil before she chose an address. `subscription`
-    /// is her plan as this iPhone proves it (D59).
+    /// `link` is her booking page, for the link of a suggested time; nil before she chose an address.
+    /// `registration` is the gate (D42, D61) and `subscription` her plan as this iPhone proves it (D59); without them
+    /// nothing waits for a plan.
     init(
         bookingID: String, sync: BookingSyncService, vault: VaultService, link: BookingLink? = nil,
-        subscription: (any SubscriptionStatusProviding)? = nil, now: @escaping @Sendable () -> Date = { Date() }
+        registration: (any ClientRegistering)? = nil, subscription: (any SubscriptionStatusProviding)? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.bookingID = bookingID
         self.sync = sync
         self.vault = vault
         self.link = link
+        self.registration = registration
         self.subscription = subscription
         self.now = now
     }
@@ -53,18 +70,16 @@ final class BookingRequestViewModel {
     var booking: IncomingBooking? { sync.snapshot.booking(id: bookingID) }
 
     var phase: InboxRequestPhase {
-        .booking(
-            booking, isLoading: sync.isLoading, isSending: sync.answering.contains(bookingID),
-            needsPlan: sync.needsSubscription.contains(bookingID)
-        )
+        .booking(booking, isLoading: sync.isLoading, isSending: sync.answering.contains(bookingID))
     }
 
-    /// The server answered "needs a plan" although her plan is active on this iPhone. Since D59 the server no longer
-    /// learns about purchases, so it can still hold a new client's online booking on its own count; paying again would
-    /// change nothing, so the screen says so instead of offering the plans.
-    var serverMissesPlan: Bool {
-        phase == .needsPlan && subscription?.hasActivePlan == true
+    /// The "why it waits" notice (`BookingRequestReason`).
+    var reason: BookingRequestReason {
+        .make(pendingReason: booking?.pendingReason, needsPlan: needsPlan)
     }
+
+    /// Read by the view, so a plan bought or restored in the paywall reaches `planChanged()`.
+    var hasActivePlan: Bool { subscription?.hasActivePlan ?? false }
 
     /// Only a request held by the no-show limit offers to start the count again.
     var offersCountReset: Bool { booking?.pendingReason == .noShowLimit }
@@ -87,12 +102,18 @@ final class BookingRequestViewModel {
         Task { await loadAsync() }
     }
 
-    /// Finds her client with the same phone, so the no-show notice can open the history and the chip can show.
+    /// Finds her client with the same phone, so the no-show notice can open the history and the chip can show, and
+    /// reads the registration gate for a phone that is new to her (D61).
     func loadAsync() async {
         guard let phone = booking?.client.phone.trimmingCharacters(in: .whitespaces), !phone.isEmpty,
               let repository = vault.repository,
-              let clients = try? await repository.allClients() else { return }
+              let clients = try? await repository.allClients() else {
+            // Nothing to compare the phone with: approving is never held back on a guess.
+            checkedGate = booking != nil
+            return
+        }
         historyClientID = clients.first { $0.phoneE164?.trimmingCharacters(in: .whitespaces) == phone }?.id
+        await readGate()
         guard let clientID = historyClientID, let visits = try? await repository.appointments(for: clientID),
               let zone = booking.flatMap({ TimeZone(identifier: $0.timeZoneID) }) else { return }
         var calendar = Calendar(identifier: .gregorian)
@@ -156,22 +177,77 @@ final class BookingRequestViewModel {
         ))
     }
 
+    /// Sends the approval, or opens the paywall when it would register a new client the free registrations no longer
+    /// cover (D61). Read before the gate is known, it reads it first.
     func approve() {
-        guard phase.canAnswer, let booking else { return }
-        if offersCountReset, resetsCount { sync.resetNoShowCount(phone: booking.client.phone) }
-        sync.respond(toBooking: bookingID, approve: true)
+        guard phase.canAnswer, booking != nil, !isCheckingPlan else { return }
+        guard checkedGate || registration == nil else {
+            Task { await approveAfterReadingGate() }
+            return
+        }
+        if needsPlan {
+            approvesAfterPlan = true
+            isPaywallPresented = true
+            return
+        }
+        send()
     }
 
     func decline() {
         guard phase.canAnswer else { return }
+        approvesAfterPlan = false
         sync.respond(toBooking: bookingID, approve: false)
     }
 
-    func showPlans() {
-        isPaywallPresented = true
+    /// The plan changed while the screen is open (bought or restored in the paywall): the gate is read again and, if
+    /// she was approving, the approval goes out by itself.
+    func planChanged() {
+        Task { await planChangedAsync() }
+    }
+
+    func planChangedAsync() async {
+        guard checkedGate else { return }
+        await readGate()
+        guard approvesAfterPlan, !needsPlan, phase.canAnswer else { return }
+        send()
+    }
+
+    /// The paywall closed: a plan restored there approves now; without one the request just stays open.
+    func paywallClosed() {
+        Task {
+            await planChangedAsync()
+            approvesAfterPlan = false
+        }
     }
 
     func refreshAsync() async {
         await sync.syncAsync()
+    }
+
+    // MARK: - Private
+
+    private func approveAfterReadingGate() async {
+        isCheckingPlan = true
+        await loadAsync()
+        checkedGate = true
+        isCheckingPlan = false
+        approve()
+    }
+
+    /// A phone she already has is no new registration; a new one asks the gate.
+    private func readGate() async {
+        if historyClientID == nil, let registration {
+            needsPlan = await registration.needsPlanForNewClient()
+        } else {
+            needsPlan = false
+        }
+        checkedGate = true
+    }
+
+    private func send() {
+        guard let booking else { return }
+        approvesAfterPlan = false
+        if offersCountReset, resetsCount { sync.resetNoShowCount(phone: booking.client.phone) }
+        sync.respond(toBooking: bookingID, approve: true)
     }
 }

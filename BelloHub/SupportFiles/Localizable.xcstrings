@@ -29539,542 +29539,182 @@
         }
       }
     },
-    "bookingRequest.needsPlan.message" : {
-      "comment" : "2.10 notice message under bookingRequest.needsPlan.title.",
+    "bookingRequest.reason.heldForPlan.message" : {
+      "comment" : "2.10 notice under bookingRequest.reason.heldForPlan.title (D61).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استُخدمت تسجيلاتك المجانية. اختر اشتراكًا ثم وافق مرة أخرى."
+            "value" : "وصل هذا الطلب بعد أول 10 عملاء لك، لذلك انتظر موافقتك. يمكنك الموافقة عليه الآن."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine kostenlosen Registrierungen sind aufgebraucht. Wähle ein Abo und sag dann noch einmal zu."
+            "value" : "Diese Anfrage kam nach deinen ersten 10 Registrierungen und hat deshalb auf dich gewartet. Du kannst jetzt zusagen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your free registrations are used. Choose a plan, then approve again."
+            "value" : "This request came in after your first 10 clients, so it waited for you. You can approve it now."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your free registrations are used. Choose a plan, then approve again."
+            "value" : "This request came in after your first 10 clients, so it waited for you. You can approve it now."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya has usado tus registros gratuitos. Elige un plan y vuelve a aprobar."
+            "value" : "Esta solicitud llegó después de tus primeros 10 clientes, así que te ha esperado. Ya puedes aprobarla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya usaste tus registros gratuitos. Elige un plan y vuelve a aprobar."
+            "value" : "Esta solicitud llegó después de tus primeros 10 clientes, así que te esperó. Ya puedes aprobarla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya usaste tus registros gratuitos. Elige un plan y vuelve a aprobar."
+            "value" : "Esta solicitud llegó después de tus primeros 10 clientes, así que te esperó. Ya puedes aprobarla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos inscriptions gratuites sont utilisées. Choisissez un abonnement, puis acceptez à nouveau."
+            "value" : "Cette demande est arrivée après vos 10 premiers clients : elle a donc attendu votre accord. Vous pouvez l'accepter maintenant."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके मुफ़्त रजिस्ट्रेशन खत्म हो गए। प्लान चुनें, फिर दोबारा मंज़ूर करें।"
+            "value" : "यह अनुरोध आपके पहले 10 क्लाइंट के बाद आया, इसलिए इसने आपका इंतज़ार किया। अब आप इसे मंज़ूर कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pendaftaran gratis kamu sudah habis. Pilih paket, lalu setujui lagi."
+            "value" : "Permintaan ini masuk setelah 10 klien pertamamu, jadi menunggumu. Sekarang kamu bisa menyetujuinya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai usato le registrazioni gratuite. Scegli un piano e approva di nuovo."
+            "value" : "Questa richiesta è arrivata dopo i tuoi primi 10 clienti, quindi ti ha aspettato. Ora puoi approvarla."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus cadastros gratuitos acabaram. Escolha um plano e aprove de novo."
+            "value" : "Este pedido chegou depois dos seus 10 primeiros clientes, então esperou por você. Você já pode aprovar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus registos gratuitos acabaram. Escolha um plano e aprove novamente."
+            "value" : "Este pedido chegou depois dos seus primeiros 10 clientes, por isso ficou à sua espera. Já o pode aprovar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ücretsiz kayıtlarınız bitti. Bir plan seçin, sonra tekrar onaylayın."
+            "value" : "Bu talep ilk 10 müşterinizden sonra geldi, bu yüzden sizi bekledi. Artık onaylayabilirsiniz."
           }
         }
       }
     },
-    "bookingRequest.needsPlan.title" : {
-      "comment" : "2.10 notice: approving needs a plan (D42).",
+    "bookingRequest.reason.heldForPlan.title" : {
+      "comment" : "2.10 notice title (D61): the request waited because of the free registrations, but she can approve it now (she has a plan since, or the client is already hers).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتطلب هذه الموافقة اشتراكًا"
+            "value" : "بانتظار موافقتك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für diese Zusage brauchst du ein Abo"
+            "value" : "Wartet auf deine Zusage"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This approval needs a plan"
+            "value" : "Waiting for your yes"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This approval needs a plan"
+            "value" : "Waiting for your yes"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta aprobación requiere un plan"
+            "value" : "Esperando tu aprobación"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta aprobación requiere un plan"
+            "value" : "Esperando tu aprobación"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta aprobación requiere un plan"
+            "value" : "Esperando tu aprobación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette acceptation nécessite un abonnement"
+            "value" : "En attente de votre accord"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस मंज़ूरी के लिए प्लान चाहिए"
+            "value" : "आपकी हाँ का इंतज़ार"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Persetujuan ini memerlukan paket"
+            "value" : "Menunggu persetujuanmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per questa approvazione serve un piano"
+            "value" : "In attesa del tuo sì"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta aprovação precisa de um plano"
+            "value" : "Aguardando sua aprovação"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta aprovação requer um plano"
+            "value" : "À espera da sua aprovação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu onay için plan gerekir"
-          }
-        }
-      }
-    },
-    "bookingRequest.planOnDevice.message" : {
-      "comment" : "Booking request: what to do when the server cannot approve a new client online although the plan is active",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا يمكن الموافقة على طلب هذه العميلة الجديدة عبر الإنترنت حاليًا. أضيفي العميلة والموعد يدويًا ثم أبلغيها."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diese Anfrage einer neuen Person lässt sich gerade nicht online bestätigen. Leg die Person und den Termin von Hand an und gib ihr Bescheid."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This request from a new client cannot be approved online for now. Add the client and the visit by hand, then let them know."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "This request from a new client cannot be approved online for now. Add the client and the visit by hand, then let them know."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta solicitud de una clienta nueva no se puede aprobar online por ahora. Añade a la clienta y la cita a mano y avísale."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta solicitud de una clienta nueva no se puede aprobar en línea por ahora. Agrega a la clienta y la cita a mano y avísale."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta solicitud de una clienta nueva no se puede aprobar en línea por ahora. Agrega a la clienta y la cita a mano y avísale."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cette demande d'un nouveau client ne peut pas être approuvée en ligne pour l'instant. Ajoutez le client et le rendez-vous à la main, puis prévenez-le."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नए क्लाइंट का यह अनुरोध अभी ऑनलाइन स्वीकार नहीं हो सकता। क्लाइंट और विज़िट को हाथ से जोड़ें, फिर उन्हें बता दें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Permintaan dari klien baru ini belum bisa disetujui secara online. Tambahkan klien dan jadwalnya secara manual, lalu kabari dia."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questa richiesta di una nuova cliente per ora non si può approvare online. Aggiungi la cliente e l'appuntamento a mano e avvisala."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Este pedido de uma cliente nova não pode ser aprovado online por enquanto. Cadastre a cliente e o horário à mão e avise a pessoa."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Este pedido de um cliente novo não pode ser aprovado online por agora. Adicione o cliente e a marcação à mão e avise a pessoa."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni bir müşterinin bu talebi şimdilik çevrim içi onaylanamıyor. Müşteriyi ve randevuyu elle ekleyin, ardından kendisine haber verin."
-          }
-        }
-      }
-    },
-    "bookingRequest.planOnDevice.title" : {
-      "comment" : "Booking request: the plan is active on this iPhone but the server still holds a new client's request",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "خطتك مفعّلة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein Abo ist aktiv"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your plan is active"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your plan is active"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu plan está activo"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu plan está activo"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu plan está activo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre abonnement est actif"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपका प्लान सक्रिय है"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Paketmu aktif"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Il tuo piano è attivo"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seu plano está ativo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "O seu plano está ativo"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Planınız etkin"
-          }
-        }
-      }
-    },
-    "bookingRequest.reason.freeRegistrations.message" : {
-      "comment" : "2.10 notice under the free-registrations title.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الموافقة على عميل جديد تتطلب اشتراكًا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Für eine neue Person brauchst du ein Abo."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Approving a new client needs a plan."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Approving a new client needs a plan."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aprobar a un cliente nuevo requiere un plan."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aprobar a un cliente nuevo requiere un plan."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aprobar a un cliente nuevo requiere un plan."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Accepter un nouveau client nécessite un abonnement."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "नए क्लाइंट को मंज़ूरी देने के लिए प्लान चाहिए।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Menyetujui klien baru memerlukan paket."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Per approvare un nuovo cliente serve un piano."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aprovar um novo cliente precisa de um plano."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aprovar um novo cliente requer um plano."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Yeni bir müşteriyi onaylamak için plan gerekir."
-          }
-        }
-      }
-    },
-    "bookingRequest.reason.freeRegistrations.title" : {
-      "comment" : "2.10 notice title: the request waits because her free registrations are used (D42).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "استُخدمت تسجيلاتك المجانية"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine kostenlosen Registrierungen sind aufgebraucht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your free registrations are used"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your free registrations are used"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya has usado tus registros gratuitos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya usaste tus registros gratuitos"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ya usaste tus registros gratuitos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos inscriptions gratuites sont utilisées"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके मुफ़्त रजिस्ट्रेशन खत्म हो गए"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pendaftaran gratis kamu sudah habis"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hai usato le registrazioni gratuite"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus cadastros gratuitos acabaram"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os seus registos gratuitos acabaram"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ücretsiz kayıtlarınız bitti"
+            "value" : "Onayınızı bekliyor"
           }
         }
       }
@@ -30439,6 +30079,186 @@
         }
       }
     },
+    "bookingRequest.reason.planNeeded.message" : {
+      "comment" : "2.10 notice under bookingRequest.reason.planNeeded.title (D61). %@ is the client's name. 'Approve' must match the bookingRequest.approve button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مع Bello Hub Pro يمكنك قبول %@ وكل العملاء الجدد بعد ذلك. اضغط على موافقة لعرض الاشتراك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit Bello Hub Pro kannst du %@ und alle weiteren neuen Personen annehmen. Tippe auf Zusagen, um das Abo zu sehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "With Bello Hub Pro you can accept %@ and every new client after. Tap Approve to see the plan."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "With Bello Hub Pro you can accept %@ and every new client after. Tap Approve to see the plan."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puedes aceptar a %@ y a todos los clientes nuevos que vengan. Toca Aprobar para ver el plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avec Bello Hub Pro, vous pouvez accepter %@ et tous les nouveaux clients suivants. Touchez Accepter pour voir l'abonnement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro के साथ आप %@ और आगे के सभी नए क्लाइंट स्वीकार कर सकते हैं। प्लान देखने के लिए मंज़ूर करें पर टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dengan Bello Hub Pro kamu bisa menerima %@ dan semua klien baru berikutnya. Ketuk Setujui untuk melihat paketnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Con Bello Hub Pro puoi accettare %@ e tutti i nuovi clienti dopo. Tocca Approva per vedere il piano."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro você aceita %@ e todos os novos clientes depois. Toque em Aprovar para ver o plano."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Com o Bello Hub Pro pode aceitar %@ e todos os novos clientes a seguir. Toque em Aprovar para ver o plano."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub Pro ile %@ ve sonraki tüm yeni müşterileri kabul edebilirsiniz. Planı görmek için Onayla'ya dokunun."
+          }
+        }
+      }
+    },
+    "bookingRequest.reason.planNeeded.title" : {
+      "comment" : "2.10 notice title (D61): a new client asks online after the first 10 free clients, and she has no Bello Hub Pro plan. Approve opens the plan.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كان أول 10 عملاء مجانًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine ersten 10 Registrierungen waren kostenlos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your first 10 clients were free"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your first 10 clients were free"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 clientes fueron gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 clientes fueron gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus primeros 10 clientes fueron gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos 10 premiers clients étaient gratuits"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पहले 10 क्लाइंट मुफ़्त थे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "10 klien pertamamu gratis"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi primi 10 clienti erano gratuiti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus 10 primeiros clientes foram grátis"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus primeiros 10 clientes foram gratuitos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İlk 10 müşteriniz ücretsizdi"
+          }
+        }
+      }
+    },
     "bookingRequest.resetCount.detail" : {
       "comment" : "2.10 switch detail under bookingRequest.resetCount.title.",
       "extractionState" : "manual",
@@ -30615,96 +30435,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sayımı sıfırla"
-          }
-        }
-      }
-    },
-    "bookingRequest.seePlans" : {
-      "comment" : "2.10 button: opens the plan (paywall).",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "عرض الاشتراكات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Abos ansehen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "See plans"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "See plans"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver planes"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver planes"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver planes"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Voir les abonnements"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "प्लान देखें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Lihat paket"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vedi i piani"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver planos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ver planos"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Planları gör"
           }
         }
       }
