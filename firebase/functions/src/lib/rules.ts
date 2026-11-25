@@ -137,27 +137,25 @@ function addMonthsUtc(ms: number, months: number): number {
   return date.getTime();
 }
 
+/** `freeRegistrationsUsed` is no longer produced (D59 + owner 2026-11-25) but stays readable on requests made before. */
 export type PendingReason = 'newClient' | 'freeRegistrationsUsed' | 'noShowLimit';
 
 export interface ApprovalInput {
   confirmNewClients: boolean;
   isNewClient: boolean;
-  registrationCount: number;
-  planActive: boolean;
   noShowAction: NoShowAction | undefined;
   noShowLimitReached: boolean;
 }
 
 /**
- * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15, D42).
- * Order: the no-show limit about this client first, then the free registrations (the owner must see the paywall
- * reason), then her own "confirm new clients" switch.
+ * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15).
+ * Order: the no-show limit about this client first, then her own "confirm new clients" switch.
+ * The free registrations (D42) no longer hold online bookings: since D59 the plan is checked on her iPhone and never
+ * reaches the server, so a server-side count held every new online client of a paying professional (owner decision
+ * 2026-11-25, flow audit CROSS-SYSTEM-01).
  */
 export function approvalReason(input: ApprovalInput): PendingReason | null {
   if (input.noShowLimitReached && input.noShowAction === 'approveNewBookings') return 'noShowLimit';
-  if (input.isNewClient && registrationDecision(input.registrationCount, input.planActive) === 'needsSubscription') {
-    return 'freeRegistrationsUsed';
-  }
   if (input.isNewClient && input.confirmNewClients) return 'newClient';
   return null;
 }

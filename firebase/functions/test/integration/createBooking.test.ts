@@ -307,16 +307,16 @@ describe('createBooking: the free registrations (D42)', () => {
     expect(await registrations()).toBe(1);
   });
 
-  it('confirms the 10th new client and holds the 11th for approval when she has no plan', async () => {
+  it('confirms the 11th new client too: the free registrations are checked on her iPhone since D59', async () => {
     await setRegistrations(9);
     const tenth = asBooked(await book(env, pro, { startsAt: '2026-10-02T12:00:00.000Z' }));
     expect(tenth.status).toBe('confirmed');
     expect(await registrations()).toBe(10);
 
     const eleventh = asBooked(await book(env, pro, { client: BIA, startsAt: '2026-10-02T17:00:00.000Z' }));
-    expect(eleventh.status).toBe('pendingApproval');
-    expect((await bookingDoc(env, eleventh.bookingId)).pendingReason).toBe('freeRegistrationsUsed');
-    expect(await registrations()).toBe(10);
+    expect(eleventh.status).toBe('confirmed');
+    expect((await bookingDoc(env, eleventh.bookingId)).pendingReason).toBeUndefined();
+    expect(await registrations()).toBe(11);
   });
 
   it('lets a returning client keep booking after the free registrations are used', async () => {
@@ -338,23 +338,23 @@ describe('createBooking: the free registrations (D42)', () => {
     expect(await registrations()).toBe(11);
   });
 
-  it('applies the limit again when the plan has lapsed, without touching existing clients', async () => {
+  it('ignores the server plan state: a lapsed plan no longer holds a new online client (D59)', async () => {
     await setRegistrations(10, { state: 'active', expiresAt: Date.parse('2026-09-01T00:00:00.000Z') });
 
     const outcome = asBooked(await book(env, pro, { client: BIA }));
 
-    expect(outcome.status).toBe('pendingApproval');
+    expect(outcome.status).toBe('confirmed');
   });
 
-  it('never registers two new clients past the limit when they book at the same moment', async () => {
+  it('counts each of two new clients who book at the same moment exactly once', async () => {
     await setRegistrations(9);
     const results = await Promise.all([
       book(env, pro, { client: ANA, startsAt: '2026-10-02T12:00:00.000Z', ip: '203.0.113.1' }),
       book(env, pro, { client: BIA, startsAt: '2026-10-02T17:00:00.000Z', ip: '203.0.113.2' })
     ]);
 
-    expect(results.map((result) => asBooked(result).status).sort()).toEqual(['confirmed', 'pendingApproval']);
-    expect(await registrations()).toBe(10);
+    expect(results.map((result) => asBooked(result).status)).toEqual(['confirmed', 'confirmed']);
+    expect(await registrations()).toBe(11);
   }, 60_000);
 });
 

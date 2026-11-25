@@ -24,7 +24,7 @@ import { consumeRate, consumeRates } from './rateLimit.js';
 import { newReference, requestExpiry } from './unverifiedRequests.js';
 import { issueTrustedDevice, peekTrustedDevice, useTrustedDevice } from './trustedDevices.js';
 import type { NoShowPolicy } from './rules.js';
-import { approvalReason, isPausedFor, isPlanActive, purgeAtFor } from './rules.js';
+import { approvalReason, isPausedFor, purgeAtFor } from './rules.js';
 import { dataOf, ms, msOpt, refs, ts, txReader } from './store.js';
 import { runTransaction } from './tx.js';
 
@@ -157,7 +157,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const waitlistIds = [...new Set(ownHolds.map((hold) => hold.data.waitlistId).filter((id): id is string => !!id))];
     const waitlistDocs = await Promise.all(waitlistIds.map((id) => reader.doc(r.waitlistEntry(id))));
 
-    const { profile, availability, account } = calendar;
+    const { profile, availability } = calendar;
     const offer = resolveOffer(profile, request.offer);
     const noShowPolicy = availability?.noShow ?? NO_NO_SHOW_POLICY;
     const noShow = noShowState(noShowPolicy, contact, now);
@@ -198,11 +198,6 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const reason = approvalReason({
       confirmNewClients: profile.booking.requiresApproval,
       isNewClient,
-      registrationCount: account.registrations.count,
-      planActive: isPlanActive(
-        { state: account.plan.state, expiresAt: msOpt(account.plan.expiresAt) },
-        now
-      ),
       noShowAction,
       noShowLimitReached: noShow.limitReached
     });

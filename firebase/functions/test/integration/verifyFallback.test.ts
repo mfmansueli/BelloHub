@@ -250,10 +250,10 @@ describe('a trusted device (returning clients skip the code)', () => {
 
   it('asks for the code (VERIFICATION_REQUIRED) when the booking would need her approval', async () => {
     const token = await trustedToken();
-    // Her free registrations are used and the client is new to her again (she deleted the contact row).
+    // She confirms new clients herself and the client is new to her again (she deleted the contact row).
     const booking = (await refs(env.deps.db).bookings().where('ownerUid', '==', pro.uid).get()).docs[0]?.data() as BookingDoc;
     await refs(env.deps.db).contact(pro.uid, booking.phoneHash).delete();
-    await refs(env.deps.db).account(pro.uid).update({ 'registrations.count': 10 });
+    await refs(env.deps.db).profile(pro.slug).update({ 'booking.requiresApproval': true });
 
     await expect(withDevice(token, { startsAt: SATURDAY_10 })).rejects.toMatchObject({ code: 'VERIFICATION_REQUIRED' });
     // Nothing was written.

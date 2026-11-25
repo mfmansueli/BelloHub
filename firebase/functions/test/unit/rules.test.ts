@@ -108,8 +108,6 @@ describe('who waits for approval (D13, D15, D42)', () => {
   const base = {
     confirmNewClients: false,
     isNewClient: true,
-    registrationCount: 3,
-    planActive: false,
     noShowAction: undefined,
     noShowLimitReached: false
   } as const;
@@ -123,11 +121,9 @@ describe('who waits for approval (D13, D15, D42)', () => {
     expect(approvalReason({ ...base, confirmNewClients: true, isNewClient: false })).toBeNull();
   });
 
-  it('waits for a new client when the free registrations are used and there is no plan', () => {
-    expect(approvalReason({ ...base, registrationCount: 10 })).toBe('freeRegistrationsUsed');
-    expect(approvalReason({ ...base, registrationCount: 10, planActive: true })).toBeNull();
-    // A returning client (a phone she already has) keeps booking freely.
-    expect(approvalReason({ ...base, registrationCount: 10, isNewClient: false })).toBeNull();
+  it('never holds a new client for the free registrations (D59: the plan is checked on her iPhone)', () => {
+    expect(approvalReason(base)).toBeNull();
+    expect(approvalReason({ ...base, isNewClient: false })).toBeNull();
   });
 
   it('waits when the no-show limit is reached with the approve action, new or not', () => {

@@ -70,21 +70,16 @@ describe('respondBookingRequest (D42: approving is what adds the client)', () =>
     expect(env.mail.sent[0]?.subject).toContain('Maria Souza');
   });
 
-  it('shows the paywall (needsSubscription) instead of approving a new client past the free registrations, and keeps the request', async () => {
+  it('approves a new client past the free registrations: the plan lives on her iPhone since D59', async () => {
     const request = await pending();
     await refs(env.deps.db).account(pro.uid).update({ 'registrations.count': 10 });
 
     const result = await env.call(respondBookingRequest, { bookingId: request.bookingId, decision: 'approve' }, owner());
 
-    expect(result).toEqual({ status: 'needsSubscription' });
-    expect((await bookingDoc(env, request.bookingId)).status).toBe('pendingApproval');
-    expect(await registrations()).toBe(10);
-    expect(env.mail.sent).toHaveLength(0);
-
-    // She subscribes: the plan is mirrored, and approving now works.
-    await refs(env.deps.db).account(pro.uid).update({ plan: { state: 'active', expiresAt: ts(env.clock.now() + 30 * 24 * HOUR), source: 'appStore' } });
-    expect(await env.call(respondBookingRequest, { bookingId: request.bookingId, decision: 'approve' }, owner())).toEqual({ status: 'confirmed' });
+    expect(result).toEqual({ status: 'confirmed' });
+    expect((await bookingDoc(env, request.bookingId)).status).toBe('confirmed');
     expect(await registrations()).toBe(11);
+    expect(env.mail.sent).toHaveLength(1);
   });
 
   it('approves a returning client without counting her again', async () => {
