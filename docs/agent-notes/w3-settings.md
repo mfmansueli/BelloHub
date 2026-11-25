@@ -22,8 +22,13 @@ Branch `flow/w3-settings`. Worktree `.claude/worktrees/w3-settings`. Nothing pus
 | SET-17 Record fields from AI settings gets her services | b0aa7d4 | AccountUITests.testMoreOpensTheAIAssistant |
 | SET-15 a page lists at most 60 services and Booking page says so | b564028 | PublishPayloadsTests.servicesLimit |
 | SET-20 Write to support with no mail app: alert with Copy address | 6fcc3d2 | AccountUITests.testWriteToSupportWithoutMailOffersTheAddress |
+| Lint and UI-test fixes (page limits in PublishPayloads+Limits, dialog buttons by first match) | later commits | fast 2766 passed, no warnings; only runs green |
 | SET-24 checked: no money formatting in those screens | docs only | |
 | Docs: business-settings.md, entry-and-account.md, backlog.md rows, DESIGN.md | 7e9f6aa | |
+
+Test runs: `scripts/test.sh fast` 2766 passed, 0 failed, no warnings. `scripts/test.sh only` AccountUITests (all),
+AppleSignInUITests (all), OnboardingUITests (Back tests and resume), PublishUITests, BookingSetupUITests and
+MoreUITests (the new tests): all green after taking dialog buttons by first match.
 
 ## Decisions and assumptions
 
