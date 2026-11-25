@@ -52,5 +52,6 @@
  "visitForm.required": "Needed to finalise",
  "visitForm.required.missing": "Fill this in to finalise. Your draft is saved.",
  "visitForm.saved.title": "Record finalised",
- "waitlist.title": "Waiting list"
+ "waitlist.title": "Waiting list",
+ "weekGlance.tile.waitlist": "On the waiting list"
 }

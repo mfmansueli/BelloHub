@@ -18,6 +18,7 @@ struct CalendarContentView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -35,6 +36,7 @@ struct CalendarContentView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbar }
         .agendaSheet(item: $agendaSheet)
+        .onChange(of: navigation?.calendarDay, initial: true) { showAskedDay() }
         // No stopListening on disappear (WORK-12): a visit pushed on this stack, a sheet or another tab hides the
         // calendar for a moment, and stopping there emptied the week, so coming back showed the skeleton again. The
         // listeners end with the ViewModel (its TaskBag), which goes with the signed-in session; appearing again only
@@ -258,6 +260,14 @@ struct CalendarContentView: View {
     private func addTime(on day: Date) -> Date {
         let layout = viewModel.layout(for: day)
         return layout.workingWindows.first?.start ?? viewModel.days.date(on: day, minutes: 9 * 60)
+    }
+
+    /// A day another tab asked for (This week's rows): shown on the day view, then forgotten.
+    private func showAskedDay() {
+        guard let day = navigation?.calendarDay else { return }
+        navigation?.calendarDay = nil
+        viewModel.mode = .day
+        viewModel.select(day: day)
     }
 
     /// A tap on a blocked band opens it to change or remove (WORK-13).

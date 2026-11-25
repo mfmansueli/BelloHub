@@ -14,6 +14,7 @@ import SwiftUI
 /// It is also the one router (T1): `open(_:)` selects a tab and puts one screen on its stack, which is how a tapped
 /// notification opens its item. To add a destination, add a case to `NotificationRoute` (the payload) and to
 /// `NotificationDestination` (tab and screen); a screen that a tab can already push needs nothing here.
+/// `openCalendar(on:)` is the one way another tab shows a day in Calendar.
 @MainActor
 @Observable
 final class MainNavigation {
@@ -25,6 +26,9 @@ final class MainNavigation {
     var morePath: [MoreRoute] = []
     /// A place on the Alerts list to scroll to, set by a tapped notification; Alerts clears it once it is shown.
     var alertsFocus: AlertsFocus?
+    /// A day for Calendar to show, set by a screen of another tab (This week's day rows, WORK-21); Calendar clears it
+    /// once it is shown.
+    var calendarDay: Date?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -49,6 +53,13 @@ final class MainNavigation {
         selection = destination.tab
     }
 
+    /// Shows `day` in the Calendar tab, on its day view, with nothing pushed above it.
+    func openCalendar(on day: Date) {
+        calendarDay = day
+        calendarPath = NavigationPath()
+        selection = .calendar
+    }
+
     func reset() {
         selection = .home
         homePath = NavigationPath()
@@ -57,5 +68,6 @@ final class MainNavigation {
         alertsPath = NavigationPath()
         morePath = []
         alertsFocus = nil
+        calendarDay = nil
     }
 }
