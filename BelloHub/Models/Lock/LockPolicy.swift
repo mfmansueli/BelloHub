@@ -9,7 +9,9 @@ import Foundation
 enum LockPolicy {
     /// Seconds in the background the professional can pick from. 0 locks the moment she leaves.
     static let graceOptions = [0, 30, 60, 300, 900]
-    static let defaultGraceSeconds = 60
+    /// Five minutes: answering a WhatsApp or taking a payment between two clients must not cost her a Face ID each
+    /// time (owner, 2026-11-25). A choice she stored is kept; a cold launch always locks.
+    static let defaultGraceSeconds = 300
 
     /// Whether to lock when the app comes back to the foreground.
     /// - Parameters:

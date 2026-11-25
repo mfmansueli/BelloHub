@@ -12,7 +12,6 @@ import Testing
 struct PrivacyViewModelTests {
     private struct World {
         let lock: AppLockService
-        let recoveryKey: RecoveryKeyService
         let notifications: NotificationSettingsService
         let legal: FakeLegalNoticeLibrary
         let viewModel: PrivacyViewModel
@@ -25,21 +24,16 @@ struct PrivacyViewModelTests {
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let keyManager = KeyManager(store: InMemoryKeyStore())
         let lock = AppLockService(keyManager: keyManager, biometrics: FakeBiometrics([.success]), defaults: defaults)
-        let recoveryKey = RecoveryKeyService(
-            keyManager: keyManager, biometrics: FakeBiometrics([.success]), defaults: defaults,
-            now: { TestClock.now }
-        )
         let notifications = NotificationSettingsService(
             store: FakeNotificationPrefsStore(), permissions: PermissionService(provider: FakePermissionProvider()),
             defaults: defaults
         )
         let legal = FakeLegalNoticeLibrary(texts)
         let viewModel = PrivacyViewModel(
-            lock: lock, recoveryKey: recoveryKey, notifications: notifications, legal: legal,
-            localization: localization
+            lock: lock, notifications: notifications, legal: legal, localization: localization
         )
         return World(
-            lock: lock, recoveryKey: recoveryKey, notifications: notifications, legal: legal, viewModel: viewModel,
+            lock: lock, notifications: notifications, legal: legal, viewModel: viewModel,
             defaults: defaults, suite: suite
         )
     }
@@ -76,18 +70,6 @@ struct PrivacyViewModelTests {
         world.viewModel.setHideNames(false)
         #expect(!world.viewModel.hideNames)
         #expect(world.defaults.object(forKey: DefaultsKey.hideNamesOnLockScreen) as? Bool == false)
-    }
-
-    @Test("The recovery key line says not saved until she confirms, then the date")
-    func recoveryLine() {
-        let world = makeWorld()
-        defer { world.defaults.removePersistentDomain(forName: world.suite) }
-        let formatters = Formatters(locale: Locale(identifier: "en_US"), timeZone: .current, currencyCode: "USD")
-
-        #expect(PrivacySummary.recoveryLine(world.viewModel.recoveryStatus, formatters: formatters) == .notSaved)
-        world.recoveryKey.markSaved()
-        #expect(PrivacySummary.recoveryLine(world.viewModel.recoveryStatus, formatters: formatters)
-            == .saved(dateText: formatters.shortDate(TestClock.now)))
     }
 
     @Test("Legal texts open in her language, fall back to English, and a missing one explains")

@@ -141,6 +141,10 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("setOnlineBookingStopped", request)
     }
 
+    func setHoldNewClients(_ hold: Bool) async throws {
+        let _: Acknowledged = try await perform("setHoldNewClients", HoldNewClientsRequest(hold: hold))
+    }
+
     func mailboxItem(id: String) async throws -> MailboxItem {
         let answer: MailboxItemAnswer = try await perform("getMailboxItem", ItemIDRequest(itemId: id))
         return MailboxItem(
@@ -248,6 +252,10 @@ struct RemoteInboxRepository: InboxRepository {
     private struct OnlineBookingRequest: Encodable {
         let phone: String
         let stopped: Bool
+    }
+
+    private struct HoldNewClientsRequest: Encodable {
+        let hold: Bool
     }
 
     /// Absent optionals are left out (never `null`): the server's schema is strict.

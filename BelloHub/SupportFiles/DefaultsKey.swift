@@ -15,7 +15,8 @@ enum DefaultsKey {
     static let workspaceOwnerUserID = "workspace.ownerUserID"
     /// Whether the app asks for Face ID or the passcode after it was in the background. Default on.
     static let lockEnabled = "lock.enabled"
-    /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 60.
+    /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 300
+    /// (`LockPolicy.defaultGraceSeconds`).
     static let lockGraceSeconds = "lock.graceSeconds"
     /// The signed-in dummy user of `LocalDevAuthProvider`. Exists only in DEBUG builds.
     static let localDevUser = "session.localDevUser"
@@ -28,10 +29,6 @@ enum DefaultsKey {
     /// The user id whose page she took offline from this phone (`PublishingService.stop()`), so the screens keep saying
     /// "Offline" (and not "Not online yet") after a relaunch; going online again removes it.
     static let publishingStoppedUserID = "publishing.stoppedUserID"
-    /// When she said she put her 12 words somewhere safe (a `Date`); absent until she does.
-    static let recoveryKeySavedAt = "recoveryKey.savedAt"
-    /// "Later" on the Home reminder to save the 12 words (a `Date`): the card returns after it.
-    static let recoveryKeyReminderSnoozedUntil = "recoveryKey.reminderSnoozedUntil"
     /// Her notification choices (`NotificationPrefs` as JSON).
     static let notificationPrefs = "notifications.prefs"
     /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
@@ -51,8 +48,8 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, recoveryKeyReminderSnoozedUntil,
-        notificationPrefs, hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
+        appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed, checkInReminders
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's

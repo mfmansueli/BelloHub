@@ -21,6 +21,7 @@ import { reserveRegistration } from '../owner/reserveRegistration.js';
 import { reserveRegistrations } from '../owner/reserveRegistrations.js';
 import { respondBookingRequest } from '../owner/respondBookingRequest.js';
 import { respondRescheduleRequest } from '../owner/respondRescheduleRequest.js';
+import { setHoldNewClients } from '../owner/setHoldNewClients.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
@@ -59,7 +60,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
   moveBookingByOwner, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
-  setOnlineBookingStopped, publishPortal,
+  setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, deleteClientServerData, deleteAccount
 ];
 

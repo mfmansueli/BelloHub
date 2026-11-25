@@ -221,6 +221,15 @@ export const setOnlineBookingStopped = {
   output: OkSchema
 };
 
+/**
+ * D61: her free registrations are used and she has no plan, as her iPhone decides it (D59). While `hold` is on, a booking
+ * from a new phone waits for her as `pendingApproval` (`freeRegistrationsUsed`) instead of being confirmed.
+ */
+export const setHoldNewClients = {
+  input: z.strictObject({ hold: z.boolean() }),
+  output: OkSchema
+};
+
 // MARK: - Portal
 
 const PortalContent = z.strictObject({

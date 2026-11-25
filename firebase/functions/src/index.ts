@@ -75,6 +75,7 @@ export const offerWaitlistSlot = defineCallable(useCase('offerWaitlistSlot'));
 export const removeWaitlistEntry = defineCallable(useCase('removeWaitlistEntry'));
 export const markNoShow = defineCallable(useCase('markNoShow'));
 export const setOnlineBookingStopped = defineCallable(useCase('setOnlineBookingStopped'));
+export const setHoldNewClients = defineCallable(useCase('setHoldNewClients'));
 export const publishPortal = defineCallable(useCase('publishPortal'));
 export const getMailboxItem = defineCallable(useCase('getMailboxItem'), { memory: '512MiB' });
 export const acknowledgeMailboxItem = defineCallable(useCase('acknowledgeMailboxItem'));

@@ -5,9 +5,9 @@
 
 import XCTest
 
-/// Stage S10, screens 7.1 to 7.4 and 7.6 to 7.10: Language and region changes the previews, the recovery key is
-/// revealed behind Face ID and confirmed, the Plan screen buys through the test store, and the paywall opens on the
-/// 11th registration. One flow per test, in the UISmoke plan.
+/// Stage S10, screens 7.1 to 7.4 and 7.6 to 7.10: Language and region changes the previews, the optional backup key is
+/// revealed behind Face ID, the Plan screen buys through the test store, and the paywall opens on the 11th
+/// registration. One flow per test, in the UISmoke plan.
 @MainActor
 final class AccountUITests: XCTestCase {
     override func setUp() async throws {
@@ -47,36 +47,28 @@ final class AccountUITests: XCTestCase {
         XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
     }
 
-    func testRevealingAndConfirmingTheRecoveryKey() {
+    /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
+    func testTheBackupKeyIsOptionalAndRevealsBehindFaceID() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
-        app.tapButton("more.privacyRow")
+        let privacyRow = app.buttons["more.privacyRow"]
+        XCTAssertTrue(privacyRow.waitForExistence(timeout: 5))
+        XCTAssertFalse(privacyRow.label.contains("recovery key"), privacyRow.label)
+        privacyRow.tap()
         let keyRow = app.buttons["privacy.recoveryKeyRow"]
         XCTAssertTrue(keyRow.waitForExistence(timeout: 5))
-        XCTAssertTrue(keyRow.label.contains("Not saved yet"), keyRow.label)
+        XCTAssertTrue(keyRow.label.contains("optional"), keyRow.label)
+        app.bringIntoView(keyRow)
         keyRow.tap()
 
-        // Masked until Face ID (the test biometrics succeed), then twelve words.
+        // Masked until Face ID (the test biometrics succeed), then twelve words, and nothing to confirm.
         let firstWord = app.element("recoveryKey.word.1")
         XCTAssertTrue(firstWord.waitForExistence(timeout: 5))
         XCTAssertTrue(firstWord.label.contains("••••••"), firstWord.label)
-        XCTAssertFalse(app.buttons["recoveryKey.confirmButton"].isEnabled)
         app.tapButton("recoveryKey.revealButton")
         XCTAssertTrue(waitUntil { !firstWord.label.contains("••••••") }, firstWord.label)
         XCTAssertTrue(app.element("recoveryKey.word.12").exists)
-
-        // Confirm: the switch, then the button; Privacy shows the date.
-        // The tap can land while the scroll of `bringIntoView` still settles; flip again if the switch stayed off.
-        let confirmSwitch = app.switches["recoveryKey.confirmSwitch"]
-        app.bringIntoView(confirmSwitch)
-        app.flip(confirmSwitch)
-        if !waitUntil(timeout: 2, { confirmSwitch.value as? String == "1" }) { app.flip(confirmSwitch) }
-        XCTAssertTrue(waitUntil { app.buttons["recoveryKey.confirmButton"].isEnabled })
-        app.tapButton("recoveryKey.confirmButton")
-        XCTAssertTrue(app.element("recoveryKey.doneNotice").waitForExistence(timeout: 5))
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(keyRow.waitForExistence(timeout: 5))
-        XCTAssertTrue(waitUntil { keyRow.label.contains("Saved on") }, keyRow.label)
+        XCTAssertFalse(app.buttons["recoveryKey.confirmButton"].exists)
     }
 
     /// D44: an Apple account is deleted through the Apple button; the fresh authorization travels with the request
@@ -116,10 +108,15 @@ final class AccountUITests: XCTestCase {
             arguments: ["-uiSeed", "onboarded", "-uiRegisteredClients", "10", "-uiPlan", "none"]
         )
 
-        // The 11th registration opens the paywall: the Plan screen as a sheet, with the two offers.
+        // The 11th registration opens the paywall: the Plan screen as a sheet, with the two offers. A new client needs
+        // her number and e-mail, each confirmed, before the save reaches the registration gate.
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Carla Dias", intoField: "newClient.nameField")
+        app.type("11981230011", intoField: "newClient.phoneField")
+        app.type("11981230011", intoField: "newClient.confirmPhoneField")
+        app.type("carla@example.com", intoField: "newClient.emailField")
+        app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
         XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("paywall.reassurance").exists)

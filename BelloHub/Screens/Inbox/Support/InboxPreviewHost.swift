@@ -34,6 +34,7 @@ struct InboxPreviewHost<Content: View>: View {
             .environment(sync)
             .environment(ProfileService(vault: vault))
             .environment(SubscriptionService.preview())
+            .environment(ClientRegistrationService(vault: vault))
             .environment(BookingSetupService(vault: vault))
             .environment(MessageService(vault: vault))
             .environment(ClientLinkService(repository: OfflineInboxRepository()))

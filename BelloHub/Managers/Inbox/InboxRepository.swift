@@ -48,6 +48,9 @@ protocol InboxRepository: Sendable {
     /// The "Stop online booking" switch of one client, by phone (`setOnlineBookingStopped`): that phone sees her
     /// booking page as paused. Setting the same value again is harmless (idempotent).
     func setOnlineBookingStopped(phone: String, stopped: Bool) async throws
+    /// D61 (`setHoldNewClients`): while `hold` is on, a new phone that books online waits for her approval. Her iPhone
+    /// decides it (D59); setting the same value again is harmless.
+    func setHoldNewClients(_ hold: Bool) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

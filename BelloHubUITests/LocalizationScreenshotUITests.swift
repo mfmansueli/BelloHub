@@ -159,6 +159,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         }
         let keyRow = app.buttons["privacy.recoveryKeyRow"]
         try open(app, row: "more.privacyRow", first: keyRow, screen: (locale, "privacy")) {
+            app.bringIntoView(keyRow)
             app.tapButton("privacy.recoveryKeyRow")
             XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitForExistence(timeout: 8), "\(locale) key")
             try self.check(app, locale, "recovery-key")

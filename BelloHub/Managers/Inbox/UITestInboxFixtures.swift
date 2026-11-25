@@ -19,6 +19,9 @@ enum UITestInboxFixtures {
     static let glowServiceID = "11111111-1111-4111-8111-111111111111"
     static let zone = TimeZone(identifier: "America/Sao_Paulo") ?? .current
 
+    /// Lara's request in the `newClientHeld` scenario (D61).
+    static let heldNewClientID = "req-lara"
+
     /// The reference of Ana's request in the `unverified` scenario (verify-fallback).
     static let unverifiedReference = "K7M2P"
 
@@ -63,6 +66,19 @@ enum UITestInboxFixtures {
                 createdAt: now.addingTimeInterval(-10 * 86_400), updatedAt: now.addingTimeInterval(-1_200)
             )
         ]
+    }
+
+    /// `newClientHeld`: Lara, a phone the professional does not have, booked while her iPhone told the server that the
+    /// free registrations are used and she has no plan (D61). Her page confirms by itself, so only that held it.
+    static func heldNewClient(now: Date) -> IncomingBooking {
+        IncomingBooking(
+            id: heldNewClientID, status: .pendingApproval, pendingReason: .freeRegistrationsUsed,
+            serviceId: glowServiceID, serviceName: "Glow Facial", durationMinutes: 60,
+            startsAt: at(days: 5, hour: 16, now: now), endsAt: at(days: 5, hour: 17, now: now),
+            timeZoneID: zone.identifier,
+            client: .init(name: "Lara Prado", phone: "+5511977770009", email: "lara@example.com", locale: "pt-BR"),
+            policy: .standard, createdAt: now.addingTimeInterval(-900)
+        )
     }
 
     static func requests(now: Date) -> [RescheduleRequest] {

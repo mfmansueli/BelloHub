@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// 7.9 Recovery key, as Privacy opens it. Reads the Services from the environment and hands them to
+/// 7.9 Backup key (optional, D63), as Privacy opens it. Reads the Services from the environment and hands them to
 /// `RecoveryKeyContentView`, which owns the ViewModel.
 struct RecoveryKeyView: View {
     @Environment(RecoveryKeyService.self) private var service
