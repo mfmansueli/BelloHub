@@ -136,22 +136,22 @@ struct SchedulingWarningText {
         case .patchTestReaction:
             return entry(warning, .safety, "patchTestReaction",
                          LocalizedStringResource("scheduling.warning.patchReaction.title",
-                                                 defaultValue: "The latest patch test of \(client) showed a reaction."),
+                                                 defaultValue: "You noted a reaction on the latest patch test of \(client)."),
                          LocalizedStringResource("scheduling.warning.patchReaction.message",
-                                                 defaultValue: "Review it before you treat."))
+                                                 defaultValue: "Your note is in Health and consents."))
         case .contraindicated(let matches):
             return entry(warning, .safety, "contraindication",
                          LocalizedStringResource("scheduling.warning.contraindication.title",
-                                                 defaultValue: "Review the health form first."),
+                                                 defaultValue: "The health form mentions something you flagged."),
                          LocalizedStringResource(
                              "scheduling.warning.contraindication.message",
-                             defaultValue: "\(service) is marked not suitable for: \(matchNames(matches))."))
+                             defaultValue: "Flagged for \(service). On the form: \(matchNames(matches))."))
         case .noHealthForm:
             return entry(warning, .info, "noHealthForm",
                          LocalizedStringResource("scheduling.warning.noForm.title",
                                                  defaultValue: "No health form on record for \(client)."),
                          LocalizedStringResource("scheduling.warning.noForm.message",
-                                                 defaultValue: "\(service) lists contraindications to check."))
+                                                 defaultValue: "Nothing to compare with what you flagged for \(service)."))
         default:
             return entry(warning, .info, "cancelsOften",
                          LocalizedStringResource("scheduling.warning.cancelsOften.title",

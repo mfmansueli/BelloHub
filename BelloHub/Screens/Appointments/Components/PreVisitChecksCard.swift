@@ -85,17 +85,18 @@ struct PreVisitChecksCard: View {
         case .noHealthForm:
             return Line(id: "contraindications", tone: .warning, text: text(
                 "preVisit.contra.noForm",
-                "No health form on record, so the contraindications of \(service) could not be checked."
+                "No health form on record to compare with what you flagged for \(service)."
             ))
         case .clear:
-            return Line(id: "contraindications", tone: .good, text: text(
-                "preVisit.contra.clear", "Checked against \(service): no contraindications in her health form."
+            // Neutral, not green: a comparison of her notes is never a clearance (the app does not judge health).
+            return Line(id: "contraindications", tone: .neutral, text: text(
+                "preVisit.contra.clear", "Nothing on the health form matches what you flagged for \(service)."
             ))
         case .warnings(let matches, _):
             let list = formatters.list(matches.map(matchText))
             return Line(id: "contraindications", tone: .warning, text: text(
                 "preVisit.contra.warning",
-                "\(service) is marked not suitable for: \(list). Review her health form first. This does not block you."
+                "You flagged this for \(service). On the health form: \(list)."
             ))
         }
     }
@@ -139,13 +140,13 @@ struct PreVisitChecksCard: View {
             ))
         case .clear(let testedAt):
             let date = formatters.recentDate(testedAt, now: now)
-            return Line(id: "patchTest", tone: .good, text: text(
-                "preVisit.patch.clear", "Patch test \(date): no reaction."
+            return Line(id: "patchTest", tone: .neutral, text: text(
+                "preVisit.patch.clear", "Patch test \(date): you noted no reaction."
             ))
         case .reaction(let testedAt, _):
             let date = formatters.recentDate(testedAt, now: now)
             return Line(id: "patchTest", tone: .warning, text: text(
-                "preVisit.patch.reaction", "Patch test \(date): the skin reacted. Look at it before you start."
+                "preVisit.patch.reaction", "Patch test \(date): you noted a reaction."
             ))
         }
     }
