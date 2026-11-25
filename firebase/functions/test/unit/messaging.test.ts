@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../../src/contracts/common.js';
 import { DisabledEmailProvider } from '../../src/messaging/DisabledEmailProvider.js';
 import { DisabledWhatsAppProvider } from '../../src/messaging/DisabledWhatsAppProvider.js';
+import { britishSpelling } from '../../src/messaging/britishSpelling.js';
 import { EMAIL_TEMPLATE_IDS, emailLabelsFor, emailTextsFor } from '../../src/messaging/emailTemplates.js';
 import { ProviderClientMessenger } from '../../src/messaging/ProviderClientMessenger.js';
 import { fillTemplate, formatWhen, isolate } from '../../src/messaging/render.js';
@@ -60,9 +61,12 @@ describe('email templates (D24: fourteen localizations)', () => {
     }
   });
 
-  it('reads es-419 as es-MX and en-GB as en', () => {
+  it('reads es-419 as es-MX and en-GB as en in British spelling', () => {
     expect(emailTextsFor('es-419')).toBe(emailTextsFor('es-MX'));
-    expect(emailTextsFor('en-GB')).toBe(emailTextsFor('en'));
+    for (const id of EMAIL_TEMPLATE_IDS) {
+      expect(emailTextsFor('en-GB')[id].subject).toBe(britishSpelling(emailTextsFor('en')[id].subject));
+      expect(emailTextsFor('en-GB')[id].body).toBe(britishSpelling(emailTextsFor('en')[id].body));
+    }
   });
 });
 

@@ -50,8 +50,26 @@ LEGAL_STYLE = [
     ("es-419", r"\b[Uu]sted(es)?\b", "LEGAL-REG es-419: tú, as on the client pages"),
     ("hi", r"तुम|तेरा|तेरी|तेरे", "LEGAL-REG hi: आप"),
     ("hi", r"उपचार", "LANG-02 hi: the trade says ट्रीटमेंट; उपचार is the clinical word"),
+    ("tr", r"(?i)\bprofesyonel", "LANG-03 tr: the professional is uzman (glossary), never profesyonel"),
+    # LEGAL-FACT (legal/README.md facts sheet, item 5): for a minor the parent or guardian answers the whole health form
+    # and adds the young person's name (web/src/routes/form/payload.ts); the form never asks "only the name".
+    ("*", r"(?i)asks only the young person|pede então apenas o nome|pide entonces solo el nombre|chiede allora solo il "
+          r"nome|ne demande alors que|fragt dann nur nach|yalnızca o kişinin adını sorar|hanya menanyakan nama|केवल "
+          r"नाबालिग का नाम|لا يطلب النموذج الصحي إلا", "LEGAL-FACT: the guardian fills in the health form for a minor"),
     ("*", r"(?i)\b(clínic|clinic|cliniq|klini[ks])\w*|क्लिनिकल|سريري", "organizer, not clinician: no clinical words"),
 ]
+# LEGAL-FACT (terms-dpa section 7.3): the localizations that follow the US master's processor clause (the European ones
+# carry the GDPR article 28 wording instead) keep its "retain or use it outside providing the service".
+LEGAL_REQUIRED = {
+    ("terms-dpa", "en"): r"retain or use it outside providing the service",
+    ("terms-dpa", "pt-BR"): r"não os guardamos nem os usamos para nada além de prestar o serviço",
+    ("terms-dpa", "es-MX"): r"no los conservamos ni los usamos fuera de la prestación del servicio",
+    ("terms-dpa", "es-419"): r"no los conservamos ni los usamos fuera de la prestación del servicio",
+    ("terms-dpa", "tr"): r"hizmeti sunmak dışında saklamayız veya kullanmayız",
+    ("terms-dpa", "id"): r"tidak menyimpan atau menggunakannya di luar penyediaan layanan",
+    ("terms-dpa", "hi"): r"न सेवा देने के अलावा किसी और काम के लिए रखते या इस्तेमाल करते हैं",
+    ("terms-dpa", "ar"): r"ولا نحتفظ بها ولا نستخدمها إلا لتقديم الخدمة",
+}
 # Phrases a style rule of scripts/check-strings.py would flag but that are correct in a legal text.
 LEGAL_EXEMPT = {
     "pt-PT": [r"\bsalvo se\b"],  # "salvo se a lei o exigir": the legal "unless", not the pt-BR "saved"
@@ -167,6 +185,9 @@ def main():
                     errors.append(f"{rel}: needs Part A (common core) and Part B (national annex) headings")
             if document in IN_USE:
                 check_language(rel, localization, body, rules, errors)
+                required = LEGAL_REQUIRED.get((document, localization))
+                if required and not re.search(required, body):
+                    errors.append(f"{rel}: lost the clause '{required}' (LEGAL-FACT, terms-dpa section 7.3)")
             if len(body.split()) < 40:
                 errors.append(f"{rel}: suspiciously short")
             rows.append((document, localization, header.get("region", ""), header.get("version", ""),

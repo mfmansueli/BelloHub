@@ -74,7 +74,7 @@ Bello Hub sendet nichts aus den Akten an einen Dienst für künstliche Intellige
 Sie können Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und der Verarbeitung widersprechen; eine Einwilligung können Sie jederzeit widerrufen, ohne dass das Bisherige berührt wird. Kundschaft kann die Seite „Ihre Daten“ der Buchung nutzen oder sich an die Fachkraft wenden, die für diese Daten verantwortlich ist; wir unterstützen die Fachkraft bei der Antwort. Fachkräfte können die App nutzen oder an {{OPERATOR_EMAIL}} schreiben. Wir antworten innerhalb eines Monats. Sie können sich bei der in Teil B genannten Aufsichtsbehörde beschweren. Die Ausübung Ihrer Rechte hat nie Nachteile für Sie.
 
 ## A13. Minderjährige
-Der Dienst richtet sich an Fachkräfte und an Kundschaft ab 18 Jahren. Eltern oder Vormund können für eine minderjährige Person buchen; der Gesundheitsbogen fragt dann nur nach deren Namen, und die Einwilligung für die Behandlung holt die Fachkraft persönlich ein.
+Der Dienst richtet sich an Fachkräfte und an Kundschaft ab 18 Jahren. Eltern oder Vormund können für eine minderjährige Person buchen, füllen dann für sie den Gesundheitsbogen aus und geben ihren Namen an; die Einwilligung für die Behandlung holt die Fachkraft persönlich ein.
 
 ## A14. Änderungen
 Ändern wir diese Erklärung wesentlich, sagen wir das in der App und auf dieser Seite, bevor die Änderung gilt, und bewahren frühere Fassungen auf.

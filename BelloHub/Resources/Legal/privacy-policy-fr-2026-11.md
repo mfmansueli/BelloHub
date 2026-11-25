@@ -74,7 +74,7 @@ Bello Hub n'envoie rien des dossiers à aucun service d'intelligence artificiell
 Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, la portabilité et vous opposer au traitement, et vous pouvez retirer un consentement à tout moment, sans effet sur ce qui a été fait avant. Un client peut utiliser la page « Vos informations » de sa réservation ou s'adresser au professionnel, responsable de ses données ; nous aidons le professionnel à répondre. Les professionnels peuvent utiliser l'app ou écrire à {{OPERATOR_EMAIL}}. Nous répondons sous un mois. Vous pouvez introduire une réclamation auprès de l'autorité de contrôle indiquée en partie B. Exercer vos droits n'a jamais de conséquence négative pour vous.
 
 ## A13. Mineurs
-Le service s'adresse aux professionnels et aux clients de 18 ans ou plus. Un parent ou un tuteur peut réserver pour un mineur ; la fiche santé ne demande alors que le prénom et le nom du mineur, et le consentement pour le soin d'un mineur est recueilli en personne par le professionnel.
+Le service s'adresse aux professionnels et aux clients de 18 ans ou plus. Un parent ou un tuteur peut réserver pour un mineur et remplir la fiche santé à sa place, en indiquant son nom ; le consentement pour le soin d'un mineur est recueilli en personne par le professionnel.
 
 ## A14. Modifications
 Lorsque nous modifions cette politique de manière importante, nous le signalons dans l'app et sur cette page avant que la modification s'applique, et nous conservons les versions précédentes.

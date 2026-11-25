@@ -403,7 +403,7 @@
   [
    "alerts.activity.cancelled",
    "Alerts Booking activity card title: %@ is the client's name; she cancelled through her link.",
-   "%@ cancelled",
+   "%@ canceled",
    "%@ cancelou",
    "%@ desmarcou",
    "%@ canceló",
