@@ -17,8 +17,9 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 2 | flow/work: daily work | WORK-02, 03, 05, 06, CLI-03, CLI-05, then every P1/P2 of daily-work and clients with no decision | merged 8672722 (also D62-2 CLI-02, D62-7 WORK-07, D62-8 WORK-08) |
 | 2 | flow/settings: business settings | SET-02, 03, 04, then every P2/P3 of business-settings with no decision | merged 4e10e08 |
 | 2 | flow/web: server and booking page, D62 1/4/6/8/10/12 | WEB-01..04, 07, 08, 13, 15, SET-01, 05, 10, WORK-08 | merged ca53e44, deployed |
+| 2 | Wave 2 end: smoke 6 failures fixed (d96b13c app: History and Change history keep their rows' identifiers; 9c3da8a, 8181fd6 tests), fast 2745/0, installed on Mansuelli iPhone 15 Pro 2026-11-25 | | done |
 | 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | merged 87a9e17, deployed |
-| 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | next |
+| 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | done in wave 2: 2 and 7 by flow/work, 3 by flow/mailbox, 5, 11 and 13 by flow/settings (3500a6b); only the SET-25 "Import clients" row is left (wave 3 settings) |
 | 3 | Legal texts, new version: the records stay on her iPhone (no iCloud copy while CloudKit is off), no SMS verification in v1 (e-mail), no online health form (D60); then the app, the web and the Appolium /bello pages render it | legal/ 2026-11 | next |
 | 3 | D65 market priority in data: regions.json `wave` (US, GB, IE, AU, NZ, ZA = 1, BR = 2, the rest = 3, SA/AE 4 kept for residency) and RegionCatalogTests; check the English fallback for an unknown region | D65 | next |
 | 3 | From flow/settings: server-side notification choices (a callable that saves them; notifyOwner.ts respects them and quiet hours) so the hidden New bookings / Cancellations switches come back; SET-18 policy loop, SET-19 Instagram link, SET-21 day-off delete confirmation, SET-12 time zone shown, SET-25 Import clients row; e2e check of the published WhatsApp buttons | SET-02, 12, 18, 19, 21, 25 | next |
@@ -34,3 +35,16 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 5 | Launch readiness, code side: records synced to her private iCloud (D2; CloudKit is off today, so the records live only on the iPhone and in her iPhone backup) after H2 schema and H3 two-iPhone checks; the production Firebase project wired once it exists (H-list item 10); Sign in with Apple live once its key exists (item 6); StoreKit products checked against App Store Connect (items 1-2); final `full` + `check-warnings.sh` | D2, docs/14 | after 4 |
 
 What only the owner can do (docs/14-HUMAN-TASKS.md, "What is left for you") runs in parallel and gates the launch, not the waves.
+
+Wave 3 slices (2026-11-25), one worktree each under .claude/worktrees/, branch flow/w3-<name>:
+- w3-server: firebase/functions + web, and the app call sites of each new server call (notification choices and quiet
+  hours on the server, check-in link after the visit, getFormContext checkIn.available, markNoShow unmark,
+  restoreBookingByOwner, updateBookingByOwner, personal link on the pending-request page, health-form link for clients
+  with hand-added visits only, e2e of the published WhatsApp buttons).
+- w3-work: daily work, clients and records in the app (patch-test rows, WORK-03, add-ons and guests in the edit form,
+  undo after its window, Send health form action, aftercare without the app's general advice, no check-in line without
+  a link, pt-BR leftovers, P3 rows of clients and daily-work).
+- w3-settings: settings, setup and account (sign-in phone row, WhatsApp in Business setup, SET-05 warning, SET-12, 18,
+  19, 21, 25, D65 regions.json wave values, ar leftover, P3 rows of business-settings).
+- w3-legal: legal texts version 2026-11 written by the copywriter, facts checked against the code.
+- w3-map-c: audit of entry and account, Home, Alerts, Privacy and journeys.md (docs only); its items join wave 3 or 4.
