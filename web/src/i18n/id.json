@@ -220,6 +220,7 @@
   "cal.file": "Berkas kalender (.ics)",
   "cal.google": "Google Calendar",
   "cal.inApp": "Aplikasi ini bisa memblokir unduhan. Jika berkas tidak tersimpan, buka halaman ini di peramban atau gunakan Google Calendar.",
+  "cal.loading": "Mencari jam kosong…",
   "cal.nextMonth": "Bulan berikutnya",
   "cal.prevMonth": "Bulan sebelumnya",
   "cal.saved": "Berkas kalender disimpan.",
