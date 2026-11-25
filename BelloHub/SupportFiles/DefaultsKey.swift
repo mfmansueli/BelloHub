@@ -33,7 +33,8 @@ enum DefaultsKey {
     static let notificationPrefs = "notifications.prefs"
     /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
     static let checkInReminders = "notifications.checkInReminders"
-    /// Notifications say "A client" instead of a name on the lock screen. Default on.
+    /// "Hide names in Apple Calendar" (PRIV-02): mirrored events say "Bello Hub appointment" instead of the client's
+    /// name. Notifications never carry names, whatever this says. Default on; the stored name is older than the label.
     static let hideNamesOnLockScreen = "notifications.hideNames"
     /// Apple Calendar write-through switched on.
     static let appleCalendarEnabled = "integrations.appleCalendar"

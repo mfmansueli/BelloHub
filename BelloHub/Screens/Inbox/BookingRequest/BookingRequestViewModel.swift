@@ -21,6 +21,8 @@ final class BookingRequestViewModel {
     /// "Start the count from zero": sent with the approval when the request waits because of the no-show limit.
     var resetsCount = false
     var isPaywallPresented = false
+    /// "Decline this request?": Decline e-mails the client, so it asks first (HOME-04).
+    var confirmsDecline = false
     /// D61: approving would register a new client, and the next new client needs the plan.
     private(set) var needsPlan = false
     /// She tapped Approve and the paywall opened: once a plan is active the approval goes out by itself.
@@ -95,6 +97,21 @@ final class BookingRequestViewModel {
     var isWaitingForNetwork: Bool { sync.queue.waitingOn != nil }
 
     var errorMessage: String? { sync.lastFailure.map { BookingSyncService.text(for: $0) } }
+
+    /// Open visit and Message <name> once she answered (`RequestNextSteps`). The visit is the one the approval put on
+    /// her calendar, known after the next sync.
+    var nextSteps: RequestNextSteps {
+        guard let booking else { return .none }
+        return .make(
+            phase: phase, visitID: sync.visitIDs[bookingID], clientID: historyClientID, phone: booking.client.phone
+        )
+    }
+
+    /// "Ana", for "Message Ana".
+    var clientFirstName: String {
+        let name = booking?.client.name.trimmingCharacters(in: .whitespaces) ?? ""
+        return name.split(separator: " ").first.map(String.init) ?? name
+    }
 
     // MARK: - Actions
 
@@ -193,8 +210,21 @@ final class BookingRequestViewModel {
         send()
     }
 
+    /// Decline asks first; the dialog also offers to suggest another time instead.
+    func askToDecline() {
+        guard phase.canAnswer else { return }
+        confirmsDecline = true
+    }
+
+    /// She chose "Suggest another time instead" in the decline dialog.
+    func suggestInsteadOfDeclining() {
+        confirmsDecline = false
+        beginSuggestion()
+    }
+
     func decline() {
         guard phase.canAnswer else { return }
+        confirmsDecline = false
         approvesAfterPlan = false
         sync.respond(toBooking: bookingID, approve: false)
     }

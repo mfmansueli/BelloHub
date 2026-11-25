@@ -44,11 +44,9 @@ Copy issues: <for the copywriter>
 ```
 
 ## Journeys (journeys.md)
-Mapped (J1-J7): first day to the first online booking; a web booking to the visit closed and the check-in (covers
+Mapped (J1-J11): first day to the first online booking; a web booking to the visit closed and the check-in (covers
 "a new client books, gets approved, comes, is recorded, receives her care tips"); a regular client comes back; a
 client asks for her data; she changes iPhone (covers "a new iPhone or a reinstall"); the 11th client and the plan;
-she deletes her account. Still to map:
-1. A working day: morning summary, visits in order, late client, no-show, closing the day.
-2. A client who disappears: follow-up reminder, message, return.
-3. A reaction after a procedure: client reports it, the professional records and follows up (J2 covers the start).
-4. A client reschedules or cancels online, inside and outside the window.
+she deletes her account; a working day from the first alert to the last visit closed (late client, no-show, closing
+the day); a client who disappears (no-show, not back, win-back); a reaction after a procedure (check-in, alert,
+reaction note, follow-up, record); the client reschedules or cancels online, inside and outside the window.

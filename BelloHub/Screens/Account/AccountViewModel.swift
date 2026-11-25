@@ -22,6 +22,8 @@ final class AccountViewModel {
     private(set) var saved = false
     private(set) var errorMessage: String?
     private(set) var deletion = AccountDeletionFlow.idle
+    /// The online visits deleting would cancel, read when the offer step opens (ENTRY-04); nil until known.
+    private(set) var upcomingBookingsToCancel: Int?
     /// Apple did not confirm her (a failure, or an authorization without a code). A cancelled sheet leaves nothing.
     private(set) var appleErrorMessage: String?
     /// The booking link was just copied (long press on its row); the row says so for a moment.
@@ -138,6 +140,11 @@ final class AccountViewModel {
     func send(_ event: AccountDeletionFlow.Event) {
         deletion = deletion.next(event)
         if event == .cancelled { appleErrorMessage = nil }
+    }
+
+    /// The offer step opened: asks the server how many visits deleting would cancel.
+    func loadDeletionPreviewAsync() async {
+        upcomingBookingsToCancel = await account.upcomingBookingsToCancel()
     }
 
     /// The last step: the server first, then this iPhone, then the session ends. Only reachable from `.deleting`.

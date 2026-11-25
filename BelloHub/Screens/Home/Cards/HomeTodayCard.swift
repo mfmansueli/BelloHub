@@ -60,20 +60,11 @@ struct HomeTodayCard: View {
         }
     }
 
-    /// The system dialog is only asked from this button, once a visit is coming and the reason is clear.
+    /// The system dialog is only asked from this button, once a visit is coming or her page is online and the reason
+    /// is clear (`NotificationOffer`).
     private var notificationsRow: some View {
-        VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("onb.permissions.notifications.title").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-            Text("onb.permissions.notifications.text").font(Typography.meta).foregroundStyle(Palette.ink2)
-                .fixedSize(horizontal: false, vertical: true)
-            Button(action: onTurnOnNotifications) { Text("onb.permissions.notifications.allow") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("home.today.notificationsButton")
-        }
-        .padding(Spacing.md)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("home.today.notifications")
+        NotificationOfferCard(buttonIdentifier: "home.today.notificationsButton", onTurnOn: onTurnOnNotifications)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("home.today.notifications")
     }
 }

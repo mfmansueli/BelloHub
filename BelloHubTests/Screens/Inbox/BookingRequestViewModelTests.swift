@@ -54,6 +54,32 @@ struct BookingRequestViewModelTests {
         #expect(await rig.repository.writes.count == 1, "a declined request cannot be approved again")
     }
 
+    @Test("Decline asks first: nothing is sent until she confirms, and Suggest instead opens the suggestion (HOME-04)")
+    func declineAsksFirst() async {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        model.askToDecline()
+        #expect(model.confirmsDecline)
+        #expect(await rig.repository.writes.isEmpty, "nothing sent before she confirms")
+
+        model.suggestInsteadOfDeclining()
+        #expect(!model.confirmsDecline)
+        #expect(model.isSuggestSheetPresented)
+        #expect(await rig.repository.writes.isEmpty)
+    }
+
+    @Test("Once declined, the screen offers a message to the client, never Open visit (HOME-04)")
+    func declinedOffersAMessage() async {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        model.decline()
+        #expect(await Wait.untilMain { model.phase == .declined })
+
+        #expect(model.nextSteps.openVisitID == nil)
+        #expect(model.nextSteps.message != nil)
+        #expect(!model.clientFirstName.isEmpty)
+    }
+
     // MARK: - The free registrations (D61)
 
     private struct GateRig {

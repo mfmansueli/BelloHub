@@ -15,7 +15,8 @@ struct HomePending: Equatable, Sendable {
         case unfinishedVisits(count: Int)
         /// Booking and reschedule requests waiting for her answer (they live in Alerts).
         case bookingRequests(count: Int)
-        /// Notifications were never asked and a visit is coming: the moment their use is clear.
+        /// Notifications were never asked and a visit is coming or her page is online: the moment their use is clear
+        /// (`NotificationOffer`).
         case notifications
 
         var id: String {
@@ -33,7 +34,8 @@ struct HomePending: Equatable, Sendable {
     var isEmpty: Bool { items.isEmpty }
 
     static func make(
-        queue: FollowUpQueue, requestCount: Int, notificationsUndecided: Bool, hasUpcomingVisit: Bool
+        queue: FollowUpQueue, requestCount: Int, notificationsUndecided: Bool, hasUpcomingVisit: Bool,
+        isPageLive: Bool = false
     ) -> HomePending {
         let active = queue.rows.flatMap(\.items)
         let reminders = active.filter { $0.kind == .reminder }.count
@@ -42,7 +44,11 @@ struct HomePending: Equatable, Sendable {
         if requestCount > 0 { items.append(.bookingRequests(count: requestCount)) }
         if reminders > 0 { items.append(.reminders(count: reminders)) }
         if unfinished > 0 { items.append(.unfinishedVisits(count: unfinished)) }
-        if notificationsUndecided, hasUpcomingVisit { items.append(.notifications) }
+        if NotificationOffer.shows(
+            undecided: notificationsUndecided, hasUpcomingVisit: hasUpcomingVisit, isPageLive: isPageLive
+        ) {
+            items.append(.notifications)
+        }
         return HomePending(items: items)
     }
 }

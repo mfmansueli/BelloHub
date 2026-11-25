@@ -102,7 +102,10 @@ final class PushService {
     func handle(_ event: PushEvent) {
         lastEvent = event
         switch event.kind {
-        case .mailbox: mailbox.syncNow()
+        case .mailbox:
+            // The server rang for it (D67): the item it brings, and every later one, needs no alert of the app's own.
+            if event.alerted { mailbox.serverDidAlert() }
+            mailbox.syncNow()
         case .booking, .bookingLate, .bookingConfirmed, .rescheduleRequest, .waitlist: bookings.syncNow()
         }
     }

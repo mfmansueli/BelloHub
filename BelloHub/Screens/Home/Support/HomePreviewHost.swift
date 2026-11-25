@@ -33,6 +33,7 @@ struct HomePreviewHost<Content: View>: View {
                     .environment(mailbox)
                     .environment(FollowUpQueueService(defaults: .standard, vault: world.vault))
                     .environment(MainNavigation())
+                    .environment(PublishingService.preview)
             } else {
                 ProgressView()
             }

@@ -17,6 +17,9 @@ final class LockUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["locked.title"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("locked.error").waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["home.greeting"].exists)
+        // ENTRY-06: one way to unlock; the system sheet offers the passcode itself.
+        XCTAssertTrue(app.buttons["locked.unlockButton"].exists)
+        XCTAssertFalse(app.buttons["locked.passcodeButton"].exists, "a second button doing the same thing")
     }
 
     func testCantOpenItSignsOutAndTheSameAccountGetsBackIn() {
@@ -31,6 +34,16 @@ final class LockUITests: XCTestCase {
         // The same phone account signs in again: her workspace is still there (a sign-in opens it without Face ID).
         app.createAccount(phone: "+5511987654321")
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+    }
+
+    /// ENTRY-08: when the vault does not open, the screen offers Try again and the support address; once the store
+    /// opens the app goes on from where the launch stopped.
+    func testStorageUnavailableTriesAgain() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiStorageUnavailable"])
+        XCTAssertTrue(app.element("storage.unavailable").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["storage.supportButton"].exists, "no way to reach support")
+        app.tapButton("storage.retryButton")
+        XCTAssertTrue(app.waitUntilGone(app.element("storage.unavailable"), timeout: 8), "Try again did not open it")
     }
 
     func testLockNowFromMoreLocksTheApp() {

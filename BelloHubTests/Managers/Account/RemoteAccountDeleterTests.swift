@@ -32,6 +32,17 @@ struct RemoteAccountDeleterTests {
         #expect(try ServerContract.violations(of: body.body, for: "deleteAccount").isEmpty)
     }
 
+    @Test("The offer step reads how many visits deleting would cancel, with the empty body the contract takes")
+    func previewCount() async throws {
+        let (deleter, client) = make()
+        client.answer("previewAccountDeletion", with: #"{"upcomingBookings":2}"#)
+
+        #expect(try await deleter.upcomingBookingsToCancel() == 2)
+        let body = try #require(client.calls.first)
+        #expect(client.calls.map(\.function) == ["previewAccountDeletion"])
+        #expect(try ServerContract.violations(of: body.body, for: "previewAccountDeletion").isEmpty)
+    }
+
     @Test("An Apple account sends the fresh authorization code")
     func appleAccountRequest() async throws {
         let (deleter, client) = make()

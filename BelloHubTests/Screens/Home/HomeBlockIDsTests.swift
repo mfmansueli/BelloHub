@@ -50,6 +50,15 @@ struct HomeBlockIDsTests {
         ])
     }
 
+    @Test("The card that puts her page online comes first while it shows")
+    func pageOfferLeads() {
+        let ids = HomeBlockIDs.make(
+            digest: digest([], clients: []), pending: noPending, reachOut: noReachOut, showsPageOffer: true
+        )
+
+        #expect(ids == ["pageOffline", "empty"])
+    }
+
     @Test("A cancelled visit leaves the list, so exactly that identity is removed")
     func cancelledLeaves() {
         let ana = makeClient(name: "Ana Costa")

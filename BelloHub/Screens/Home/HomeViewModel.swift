@@ -21,11 +21,13 @@ final class HomeViewModel {
     private let inbox: BookingSyncService?
     private let permissions: PermissionService?
     private let notifications: NotificationService?
+    /// Her booking page; nil in tests that only check the agenda part.
+    private let publishing: PublishingService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, inbox: BookingSyncService? = nil, permissions: PermissionService? = nil,
-        notifications: NotificationService? = nil,
+        notifications: NotificationService? = nil, publishing: PublishingService? = nil,
         prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
     ) {
         self.settings = settings
@@ -33,6 +35,7 @@ final class HomeViewModel {
         self.inbox = inbox
         self.permissions = permissions
         self.notifications = notifications
+        self.publishing = publishing
         source = AgendaDigestSource(service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs)
         queueSource = FollowUpQueueSource(digest: source, queue: queue)
     }
@@ -51,8 +54,13 @@ final class HomeViewModel {
             queue: queueSource.make(now: now),
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
             notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil
+            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false
         )
+    }
+
+    /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
+    var showsPageOffer: Bool {
+        publishing.map { HomePageOffer.shows($0.state) } ?? false
     }
 
     /// Records still owed: completed bookings with nothing written, and drafts (`RecordPending`).
@@ -96,7 +104,8 @@ final class HomeViewModel {
         await loadHours()
     }
 
-    /// The system dialog, asked now that a visit is coming; when she agrees, the visit reminders are scheduled at once.
+    /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
+    /// are scheduled at once.
     func turnOnNotifications() {
         Task {
             guard await permissions?.request(.notifications) == .granted else { return }
