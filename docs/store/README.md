@@ -73,7 +73,7 @@ declaration are in place at account level. What is still missing for the store w
 
 ## App Store Connect API key (checked 2026-11-25)
 
-Key ID `63C526Z998` (named "AppLocalizer" in App Store Connect, Team key, Admin), issuer `abe9afd2-7f7e-47d9-b09a-27fe2ad99c27`.
-The private key is `~/.appstoreconnect/private_keys/AuthKey_63C526Z998.p8` on the owner's Mac (mode 600), never in the
-repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200 with this app. The owner may later
-replace it with a key of its own for Bello Hub; then update this section.
+Key ID `XFAPGN7DQC` ("Claude code", Team key, App Manager), issuer `abe9afd2-7f7e-47d9-b09a-27fe2ad99c27`, created by the
+owner for Bello Hub's store work. The private key is `~/.appstoreconnect/private_keys/AuthKey_XFAPGN7DQC.p8` on the owner's
+Mac (mode 600), never in the repository. A read-only call (GET /v1/apps?filter[bundleId]=com.bellohub) answered 200.
+The other key on the account, `63C526Z998` ("AppLocalizer", Admin), belongs to another tool: do not use it.
