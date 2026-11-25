@@ -859,6 +859,9 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **New appointment with no active service** (WORK-05): under "No active services" an "Open Services" secondary button
   opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
   once, so a new professional is never stuck.
+- **Closed visits** (WORK-06): a cancelled or missed visit leads with "Book a new time" (New appointment for the same
+  client and service). For 15 minutes after she closes a visit, a text link "Undo completed" / "Undo no-show" / "Undo
+  cancellation" reopens it (no undo for a cancelled link visit: the client was already told).
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.

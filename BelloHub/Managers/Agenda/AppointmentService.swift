@@ -163,6 +163,16 @@ final class AppointmentService {
         try await change(id) { AppointmentTransitions.completed($0, now: now) }
     }
 
+    /// Undoes a close she just made (`AppointmentTransitions.canReopen`). Throws `Refusal.closed` once the undo time
+    /// has passed. For a no-show from her link the server forgets the mark (`LinkVisitChange.noShowForgiven`).
+    @discardableResult
+    func reopen(id: UUID, now: Date = Date()) async throws -> Appointment {
+        let repository = try requireRepository()
+        guard let current = try await repository.appointment(id: id) else { throw VaultRepositoryError.notFound }
+        guard AppointmentTransitions.canReopen(current, now: now) else { throw AppointmentTransitions.Refusal.closed }
+        return try await change(id) { AppointmentTransitions.reopened($0, now: now) }
+    }
+
     @discardableResult
     func reportLate(id: UUID, byMinutes minutes: Int, now: Date = Date()) async throws -> Appointment {
         try await change(id) { AppointmentTransitions.late($0, byMinutes: minutes, now: now) }

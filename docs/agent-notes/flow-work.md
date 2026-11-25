@@ -13,3 +13,32 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
 - Tests: FollowUpPlannerRecordsTests (new), TreatmentFlowViewModelTests (returnWeeks), RepositoryRecordContractTests.
 - ASSUMPTION: a correction of the next-session note on a locked record does not change `returnWeeks`; records from
   before the field (text "4 wk") are not parsed back.
+
+## 2. WORK-05 (done, dadc9ba)
+- New appointment: under "No active services" an "Open Services" button (`newAppointment.service.openButton`) opens
+  ServicesView in a sheet with Done; on dismiss the sheet reloads, so a service switched on or added is offered.
+- Fixed in passing: the sheet's Cancel/Close button showed its key ("common.cancel": a String, not a key).
+- `-uiNoActiveServices` (CalendarUITestSeeding.switchServicesOffIfRequested, called at the end of UITestSeeding).
+- UI test: CalendarUITests.testNoActiveServicesOpensServicesFromNewAppointment (passes).
+
+## 3. WORK-06 (done)
+- Cancelled or no-show visit: primary "Book a new time" (`.bookAgain`) opens New appointment for the same client and
+  service. Right after she closes a visit (15 min, `AppointmentTransitions.undoWindow`, from `updatedAt`), a link
+  "Undo completed" / "Undo no-show" / "Undo cancellation" reopens it (`AppointmentTransitions.canReopen/reopened`,
+  `AppointmentService.reopen`, `AppointmentViewModel.reopen`): booked, or confirmed when the client had confirmed;
+  cancel and no-show details cleared.
+- Server side: undoing a no-show of a link visit reports `LinkVisitChange.noShowForgiven` (existing queue path
+  `forgiveNoShow`): the server's count forgets the mark. Undo of a close: no server call (the server never heard of it).
+  Undo of a cancel is NOT offered for a visit with a bookingID: the server already freed the time and e-mailed the
+  client, and there is no call to restore a booking.
+- BookingImporter: a server "noShow" no longer overrides the phone (only she marks no-shows, from this app), so an
+  undone no-show is not closed again by the next sync.
+- FOR THE SERVER AGENT (firebase/): (a) `markNoShow` action `unmark` (or a flag on `forgive`) that also puts the
+  booking back from `noShow` to `confirmed`, so the client's manage page and the count agree after her undo; the app
+  would then enqueue it instead of `forgiveNoShow` for an undo. (b) optional `restoreBookingByOwner` to undo her
+  cancel of a link visit within minutes (re-holding the slot if still free, e-mailing the client); until then the app
+  offers "Book a new time" only.
+- ASSUMPTION: 15 minutes is "right after the change"; tapping a stale undo after that shows the action error.
+- Tests: AppointmentReopenTests (new), AppointmentActionRulesTests, AppointmentViewModelTests (+ RecordingLinkChanges
+  fake), AppointmentUITests.testANoShowOffersANewTimeAndCanBeUndone / testAMistakenCompleteIsUndone. All unit tests
+  passed in the same run. Note: on iOS 26 "Register this visit now?" is a popover whose Later is the tap outside.

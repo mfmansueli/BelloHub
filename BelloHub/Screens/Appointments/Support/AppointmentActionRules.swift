@@ -8,7 +8,8 @@ import Foundation
 /// Which actions a visit allows, and which one leads. Booking and record are separate: "Mark completed" closes the
 /// booking, the record action (register, continue, open) documents the treatment, and neither requires the other.
 /// While the visit runs, registering it leads; once it is over, closing the booking leads; a completed booking leads
-/// to its record. A cancelled booking or a no-show has nothing to document.
+/// to its record. A cancelled booking or a no-show has nothing to document: its next step is booking a new time. Right
+/// after she closes a visit, an undo for that close is offered (`AppointmentTransitions.canReopen`).
 enum AppointmentActionRules {
     /// After the record of a visit is finalized: offer to close its booking too while the booking is still open and
     /// its time has come (a record never closes it by itself; a visit that has not started cannot be completed).
@@ -25,10 +26,11 @@ enum AppointmentActionRules {
         let documentAction = record.action
         // Reschedule and Cancel appear only below this guard (`AppointmentTransitions.canMoveOrCancel`).
         guard AppointmentTransitions.canMoveOrCancel(appointment) else {
+            let undo = AppointmentTransitions.canReopen(appointment, now: now) ? [undoAction(appointment.status)] : []
             guard appointment.status == .completed else {
-                return AppointmentActionLayout(primary: nil, quick: [.message], secondary: [])
+                return AppointmentActionLayout(primary: .bookAgain, quick: [.message], secondary: undo)
             }
-            return AppointmentActionLayout(primary: documentAction, quick: [.message], secondary: [])
+            return AppointmentActionLayout(primary: documentAction, quick: [.message], secondary: undo)
         }
         if now < appointment.startsAt {
             // The record and its "before" photos can start up to an hour early; a draft already started stays one
@@ -47,5 +49,13 @@ enum AppointmentActionRules {
         return AppointmentActionLayout(
             primary: .complete, quick: [documentAction, .message], secondary: [.noShow, .reschedule, .cancel]
         )
+    }
+
+    private static func undoAction(_ status: AppointmentStatus) -> AppointmentAction {
+        switch status {
+        case .completed: .undoComplete
+        case .noShow: .undoNoShow
+        default: .undoCancel
+        }
     }
 }

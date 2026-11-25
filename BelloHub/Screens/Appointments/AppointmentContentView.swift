@@ -335,10 +335,26 @@ extension AppointmentContentView {
         case .reschedule: sheet = .reschedule(appointmentID: id)
         case .noShow: sheet = .noShowMark(appointmentID: id)
         case .cancel: sheet = .cancel(appointmentID: id)
-        case .registerVisit, .continueRecord: visitFlow = viewModel.visitFlowRequest
-        case .openRecord:
-            if let record = viewModel.record { recordRoute = .visit(recordID: record.id) }
+        case .registerVisit, .continueRecord, .openRecord: openRecord(action)
+        case .bookAgain, .undoComplete, .undoNoShow, .undoCancel: afterClose(action, visit: visit)
         }
+    }
+
+    private func openRecord(_ action: AppointmentAction) {
+        if action == .openRecord {
+            if let record = viewModel.record { recordRoute = .visit(recordID: record.id) }
+        } else {
+            visitFlow = viewModel.visitFlowRequest
+        }
+    }
+
+    /// A closed visit: book her a new time, or undo the close she just made.
+    private func afterClose(_ action: AppointmentAction, visit: VisitContext) {
+        guard action == .bookAgain else { return viewModel.reopen() }
+        sheet = .newAppointment(
+            clientID: visit.client.id, startsAt: nil,
+            prefill: NewAppointmentPrefill(serviceID: visit.appointment.serviceID)
+        )
     }
 
     // MARK: - Helpers
