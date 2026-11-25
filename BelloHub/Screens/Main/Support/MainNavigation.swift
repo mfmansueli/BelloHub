@@ -35,12 +35,13 @@ final class MainNavigation {
     }
 
     /// Selects the destination's tab and shows its screen on top of that tab's root.
-    func open(_ destination: NotificationDestination) {
+    func open(_ destination: NotificationDestination, now: Date = Date()) {
         var path = NavigationPath()
         switch destination.screen {
         case .agenda(let route): path.append(route)
         case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
         case .alertsFocus(let focus): alertsFocus = focus
+        case .calendarToday: calendarDay = now
         case nil: break
         }
         switch destination.tab {
