@@ -2,8 +2,10 @@
 
 Living file: one line per wave, updated when a wave is merged. The items and their state live in the area maps
 (clients.md, client-web.md, daily-work.md, business-settings.md) and backlog.md; this file says who does what and when.
-Every wave ends the same way: copywriter pass on its strings, merge into flow-completeness, scripts/test.sh full and
-check-warnings, deploy to dev (bello-hub), install on the owner's iPhone.
+Tests (owner, 2026-11-25): inside a wave each agent runs `fast` and `only` the UI tests of what it touched. A wave ends
+with: copywriter pass on its strings, merge into flow-completeness, `fast` + `smoke` on the merged head, deploy to dev
+(bello-hub), install on the test iPhone "Mansuelli iPhone 15 Pro" (`scripts/run-device.sh "Mansuelli iPhone 15 Pro"`)
+for the checks on a real device. `full` and `check-warnings.sh` run once, after the last wave.
 
 Count on 2026-11-25: 101 items (maps A and B: CLI 25, WEB 20, WORK 28, SET 25; backlog COPY 3).
 P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner in D62.
@@ -17,6 +19,7 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 2 | flow/web: server and booking page, D62 1/4/6/8/10/12 | WEB-01..04, 07, 08, 13, 15, SET-01, 05, 10, WORK-08 | running |
 | 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | running |
 | 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | next |
+| 3 | Legal texts, new version: the records stay on her iPhone (no iCloud copy while CloudKit is off), no SMS verification in v1 (e-mail), no online health form (D60); then the app, the web and the Appolium /bello pages render it | legal/ 2026-11 | next |
 | 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
 | 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
 | 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
