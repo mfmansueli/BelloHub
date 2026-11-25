@@ -208561,6 +208561,276 @@
         }
       }
     },
+    "sessionExpired.message" : {
+      "comment" : "Session expired sheet: what stopped and what is safe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit derselben Apple-ID an: Deine Daten bleiben auf diesem iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo ID de Apple: tus fichas se quedan en este iPhone."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même identifiant Apple : vos données restent sur cet iPhone."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso ID Apple: i tuoi dati restano su questo iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: seus registros continuam neste iPhone."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com o mesmo ID Apple: os seus registos continuam neste iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve rezervasyon sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır."
+          }
+        }
+      }
+    },
+    "sessionExpired.notNow" : {
+      "comment" : "Session expired sheet: closes it; the app keeps working on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nanti saja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi değil"
+          }
+        }
+      }
+    },
+    "sessionExpired.title" : {
+      "comment" : "Sheet over the app when the server ended the session: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل الدخول مجددًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich erneut an"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in again"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reconnectez-vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर से साइन इन करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi di nuovo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entre de novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicie sessão novamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeniden oturum açın"
+          }
+        }
+      }
+    },
     "sessionPlan.error.load" : {
       "comment" : "Error: the session plan could not be read.",
       "extractionState" : "manual",

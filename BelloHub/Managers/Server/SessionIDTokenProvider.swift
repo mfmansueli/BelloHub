@@ -11,4 +11,8 @@ struct SessionIDTokenProvider: IDTokenProviding {
     func idToken() async throws -> String {
         try await session.idToken()
     }
+
+    func tokenWasRejected() async {
+        await session.markExpired()
+    }
 }

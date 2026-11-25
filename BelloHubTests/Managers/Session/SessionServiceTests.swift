@@ -57,6 +57,49 @@ struct SessionServiceTests {
         #expect(session.state == .signedIn(user))
     }
 
+    @Test("A token the server refuses marks the session expired; Not now pauses the prompt; signing in clears it")
+    func expiry() async throws {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        let clock = MutableClock()
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults) { clock.now }
+        await session.restore()
+
+        provider.tokenError = .unavailable
+        await #expect(throws: ServerError.unauthenticated) { try await session.idToken() }
+        #expect(session.isExpired)
+        #expect(session.showsExpiryPrompt)
+
+        session.dismissExpiryPrompt()
+        session.markExpired()
+        #expect(!session.showsExpiryPrompt, "a refusal right after Not now does not bring the sheet back")
+        clock.advance(by: SessionService.expiryPromptPause)
+        session.markExpired()
+        #expect(session.showsExpiryPrompt)
+
+        try await session.signInWithApple(FakeAppleCredentialProvider.sample)
+        #expect(!session.isExpired)
+        #expect(!session.showsExpiryPrompt)
+    }
+
+    @Test("Offline is not an expired session, and the development provider never expires")
+    func noExpiry() async {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1"))
+        let session = SessionService(provider: provider, defaults: defaults)
+        await session.restore()
+        provider.tokenError = .network
+        _ = try? await session.idToken()
+        #expect(!session.isExpired)
+
+        let dev = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
+        await dev.restore()
+        dev.markExpired()
+        #expect(!dev.isExpired)
+    }
+
     @Test("Signing in with Apple signs her in without a phone, and a failure leaves her signed out")
     func appleSignIn() async throws {
         let (defaults, name) = makeDefaults()

@@ -237,6 +237,54 @@
       "Tidak punya kunci pemulihan? Catatan di iPhone ini tetap tersegel: tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Bello Hub.",
       "रिकवरी की नहीं है? इस iPhone के रिकॉर्ड सील रहते हैं: उसके बिना कोई भी, Bello Hub भी, उन्हें नहीं खोल सकता।",
       "ليس لديك مفتاح الاسترداد؟ تبقى السجلات على هذا iPhone مختومة: لا يمكن لأحد فتحها من دونه، ولا حتى Bello Hub."
+    ],
+    [
+      "sessionExpired.title",
+      "Sheet over the app when the server ended the session: title.",
+      "Sign in again",
+      "Entre de novo",
+      "Inicie sessão novamente",
+      "Vuelve a iniciar sesión",
+      "Vuelve a iniciar sesión",
+      "Accedi di nuovo",
+      "Reconnectez-vous",
+      "Melde dich erneut an",
+      "Yeniden oturum açın",
+      "Masuk lagi",
+      "फिर से साइन इन करें",
+      "سجّل الدخول مجددًا"
+    ],
+    [
+      "sessionExpired.message",
+      "Session expired sheet: what stopped and what is safe.",
+      "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone.",
+      "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: seus registros continuam neste iPhone.",
+      "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com o mesmo ID Apple: os seus registos continuam neste iPhone.",
+      "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone.",
+      "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo ID de Apple: tus fichas se quedan en este iPhone.",
+      "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso ID Apple: i tuoi dati restano su questo iPhone.",
+      "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même identifiant Apple : vos données restent sur cet iPhone.",
+      "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit derselben Apple-ID an: Deine Daten bleiben auf diesem iPhone.",
+      "Oturumunuz sona erdi, bu yüzden randevularınız ve rezervasyon sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır.",
+      "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini.",
+      "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।",
+      "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+    ],
+    [
+      "sessionExpired.notNow",
+      "Session expired sheet: closes it; the app keeps working on this iPhone.",
+      "Not now",
+      "Agora não",
+      "Agora não",
+      "Ahora no",
+      "Ahora no",
+      "Non ora",
+      "Pas maintenant",
+      "Nicht jetzt",
+      "Şimdi değil",
+      "Nanti saja",
+      "अभी नहीं",
+      "ليس الآن"
     ]
   ]
 }

@@ -289,6 +289,17 @@ extension RootView {
     private var mainView: some View {
         MainView(onSignOut: { Task { await model.signOut() } })
             .id(language.localization)
+            .sheet(isPresented: expiryPromptPresented) {
+                SessionExpiredSheet(session: session, onNotNow: session.dismissExpiryPrompt)
+            }
+    }
+
+    /// "Sign in again" over the app when the server ended the session (ENTRY-ACCOUNT-10).
+    private var expiryPromptPresented: Binding<Bool> {
+        Binding(
+            get: { session.showsExpiryPrompt },
+            set: { if !$0 && session.showsExpiryPrompt { session.dismissExpiryPrompt() } }
+        )
     }
 
     /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).

@@ -41,6 +41,7 @@ struct URLSessionCallableClient: CallableClient {
         } catch {
             throw CallableErrorMapper.error(transport: error)
         }
+        if status == 401 { await tokens.tokenWasRejected() }
         if let failure = CallableErrorMapper.error(httpStatus: status, body: body) { throw failure }
         return try Self.result(of: body)
     }

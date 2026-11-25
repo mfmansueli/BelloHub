@@ -58,3 +58,13 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   next launch (app killed before the session ended). Removed at sign-out.
 - Tests: AccountViewModelTests.deletion (signs out at once), AccountServiceTests.cascade (completedDeletion + marker),
   SessionServiceTests.restoreAfterDeletion / restoreOtherThanDeleted.
+
+## ENTRY-ACCOUNT-10 · session expired
+- `SessionService.isExpired` / `showsExpiryPrompt`: set when the provider cannot refresh the token (non-network error)
+  or when the server answers 401 (URLSessionCallableClient and URLSessionFirestoreClient call the new
+  `IDTokenProviding.tokenWasRejected()`, which SessionIDTokenProvider forwards to `session.markExpired()`).
+- `AuthProvider.sessionCanExpire` (default true; LocalDevAuthProvider false, its token is always refused).
+- RootView presents `SessionExpiredSheet` over MainView: Apple button (same AppleSignInViewModel as Welcome), "Not now"
+  (pauses 15 min; the next refusal after that brings it back). Signing in clears it; a different Apple ID meets D-B.
+- Tests: SessionServiceTests.expiry / noExpiry, URLSessionCallableClientTests.rejectedTokenReported.
+- ASSUMPTION-7: the inline "sign in again" error texts stay as they are; the sheet is the action they point to.
