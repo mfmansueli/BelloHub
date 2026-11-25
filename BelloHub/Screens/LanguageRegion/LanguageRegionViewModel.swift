@@ -19,7 +19,8 @@ final class LanguageRegionViewModel {
 
     let regions: RegionCatalog
     let professionalName: String
-    let timeZone: TimeZone
+    /// The iPhone's zone, offered in the time-zone menu next to the region's.
+    let phoneZoneID: String
 
     private let profile: ProfileService
     private let bookingSetup: BookingSetupService
@@ -27,18 +28,20 @@ final class LanguageRegionViewModel {
 
     init(
         profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog,
+        phoneZoneID: String = TimeZone.current.identifier,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.phoneZoneID = phoneZoneID
         self.profile = profile
         self.bookingSetup = bookingSetup
         self.regions = regions
         self.now = now
         let stored = profile.profile
         draft = stored.map(LanguageRegionDraft.init) ?? LanguageRegionDraft(
-            regionCode: "BR", localization: .en, currencyCode: "BRL", bookingLocaleIDs: ["en"]
+            regionCode: "BR", localization: .en, currencyCode: "BRL", bookingLocaleIDs: ["en"],
+            timeZoneID: phoneZoneID
         )
         professionalName = stored?.firstName ?? ""
-        timeZone = stored.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
     }
 
     // MARK: - Reading
@@ -48,6 +51,19 @@ final class LanguageRegionViewModel {
     var selectedPreset: RegionPreset? { regions.preset(for: draft.regionCode) }
 
     var weekConfig: WeekConfig { LanguageRegionRules.effectiveWeekConfig(draft) }
+
+    /// The business time zone as the draft has it (the previews read the clock in it).
+    var timeZone: TimeZone { TimeZone(identifier: draft.timeZoneID) ?? .current }
+
+    var timeZoneOptions: [String] {
+        LanguageRegionRules.timeZoneOptions(current: draft.timeZoneID, phone: phoneZoneID, preset: selectedPreset)
+    }
+
+    /// Something changed since it was saved: Back asks before it drops the changes (SET-22).
+    var hasUnsavedChanges: Bool {
+        guard let stored = profile.profile else { return false }
+        return LanguageRegionRules.hasChanges(draft, profile: stored)
+    }
 
     var currencyOptions: [String] {
         LanguageRegionRules.currencyOptions(current: draft.currencyCode, presets: presets)
@@ -73,7 +89,12 @@ final class LanguageRegionViewModel {
     // MARK: - Editing
 
     func choose(_ preset: RegionPreset) {
-        draft = LanguageRegionRules.choosing(preset, in: draft)
+        draft = LanguageRegionRules.choosing(preset, in: draft, phoneZoneID: phoneZoneID)
+    }
+
+    func setTimeZone(_ identifier: String) {
+        guard TimeZone(identifier: identifier) != nil else { return }
+        draft.timeZoneID = identifier
     }
 
     func choose(_ localization: AppLocalization) {
@@ -118,6 +139,9 @@ final class LanguageRegionViewModel {
         do {
             try await profile.saveProfile(draft.applied(to: stored))
             saved = true
+            if draft.timeZoneID != stored.timeZoneID, let zone = TimeZone(identifier: draft.timeZoneID) {
+                await bookingSetup.alignAvailability(to: zone)
+            }
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "languageRegion.error.save",

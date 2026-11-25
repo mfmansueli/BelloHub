@@ -80,6 +80,28 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.waitUntilGone(offer), "the offer stayed after she said yes")
     }
 
+    /// SET-05: once the page is online, a new address asks first and says the old links keep working for a while.
+    func testChangingTheAddressWhileOnlineWarnsFirst() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
+        app.openMoreRow("more.bookingPageRow")
+        app.tapButton("bookingSettings.chooseAddressButton")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        let save = app.buttons["shareLink.saveAddressButton"]
+        XCTAssertTrue(waitUntilEnabled(save))
+        save.tap()
+        app.tapButton("shareLink.goOnlineButton")
+        XCTAssertTrue(app.element("shareLink.online").waitForExistence(timeout: 10))
+
+        app.replaceText(inField: "shareLink.addressField", with: "maria-silva-studio")
+        XCTAssertTrue(waitUntilEnabled(save))
+        save.tap()
+        let confirm = app.buttons["shareLink.changeConfirmButton"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "a live address does not change without a word")
+        XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"), "not yet")
+        confirm.tap()
+        XCTAssertTrue(waitForLabel(app.element("shareLink.linkText"), containing: "maria-silva-studio"))
+    }
+
     func testWithoutAServerThePageStaysAPreview() {
         let app = XCUIApplication.launchedOnBookingSetup()
         app.openMoreRow("more.bookingPageRow")

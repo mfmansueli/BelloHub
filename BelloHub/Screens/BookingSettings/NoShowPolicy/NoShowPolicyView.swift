@@ -14,10 +14,17 @@ struct NoShowPolicyView: View {
     private let editor: BookingSetupEditor
     private let localization: AppLocalization
     private let professionalName: String
+    /// The screen below this one when it is one of the two policy screens (`PolicyNavigation`).
+    private let openedFrom: PolicyNavigation.Screen?
 
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
-    init(editor: BookingSetupEditor, localization: AppLocalization, professionalName: String) {
+    init(
+        editor: BookingSetupEditor, localization: AppLocalization, professionalName: String,
+        openedFrom: PolicyNavigation.Screen? = nil
+    ) {
+        self.openedFrom = openedFrom
         self.editor = editor
         self.localization = localization
         self.professionalName = professionalName
@@ -111,24 +118,36 @@ struct NoShowPolicyView: View {
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),
                     identifier: "noShowPolicy.lateSwitch"
                 )
-                NavigationLink {
-                    CancelPolicyView(editor: editor, localization: localization, professionalName: professionalName)
-                } label: {
-                    HStack {
-                        Text("noShowPolicy.counts.late.link")
-                            .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
-                        Spacer(minLength: 0)
-                        Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
-                            .accessibilityHidden(true)
-                    }
-                    .padding(.horizontal, Spacing.md)
-                    .frame(minHeight: 56)
-                    .contentShape(Rectangle())
+                switch PolicyNavigation.relatedLink(on: .noShow, openedFrom: openedFrom) {
+                case .push:
+                    NavigationLink {
+                        CancelPolicyView(
+                            editor: editor, localization: localization, professionalName: professionalName,
+                            openedFrom: .noShow
+                        )
+                    } label: { freePeriodLabel }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("noShowPolicy.freePeriodRow")
+                case .back:
+                    Button { dismiss() } label: { freePeriodLabel }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("noShowPolicy.freePeriodRow")
                 }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("noShowPolicy.freePeriodRow")
             }
         }
+    }
+
+    private var freePeriodLabel: some View {
+        HStack {
+            Text("noShowPolicy.counts.late.link")
+                .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
+            Spacer(minLength: 0)
+            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+                .accessibilityHidden(true)
+        }
+        .padding(.horizontal, Spacing.md)
+        .frame(minHeight: 56)
+        .contentShape(Rectangle())
     }
 
     private var missedRow: some View {

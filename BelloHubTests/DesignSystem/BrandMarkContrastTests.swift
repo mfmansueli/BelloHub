@@ -9,8 +9,8 @@ import Testing
 
 /// The mark on the lock screen and the privacy cover is the app icon itself (routine-a item 2): its colors are the
 /// icon's, measured here so a palette change can never make it unreadable. The "b" on the tile is a graphic and needs
-/// 3:1; the tile against the page is measured in light, where it is the outline of the logo. In dark the tile is the
-/// near-black iOS gives the icon and the "b" carries the logo.
+/// 3:1; the tile against the page is the outline of the logo, measured in every appearance (the tile is orange in light
+/// and dark, like the icon).
 @Suite("Brand mark contrast")
 struct BrandMarkContrastTests {
     @Test("The b reads on the tile in every appearance", arguments: Appearance.all)
@@ -23,21 +23,12 @@ struct BrandMarkContrastTests {
         #expect(ratio >= pair.minimum, "\(pair.name) is \(ratio):1 in \(appearance.testDescription)")
     }
 
-    @Test("The tile stands out from the page in light", arguments: [false, true])
+    @Test("The tile stands out from the page in every appearance", arguments: Appearance.all)
     @MainActor
-    func tileOnPageInLight(isIncreasedContrast: Bool) {
-        let appearance = Appearance(isDark: false, isIncreasedContrast: isIncreasedContrast)
+    func tileOnPage(appearance: Appearance) {
         let pair = ContrastPair(name: "tile on bg", foreground: BrandPalette.tile, background: Palette.bg, minimum: 3)
-        #expect(pair.ratio(in: appearance) >= pair.minimum)
-    }
-
-    @Test("The b stands out from the page in dark", arguments: [false, true])
-    @MainActor
-    func letterOnPageInDark(isIncreasedContrast: Bool) {
-        let appearance = Appearance(isDark: true, isIncreasedContrast: isIncreasedContrast)
-        let pair = ContrastPair(name: "letter on bg", foreground: BrandPalette.letter, background: Palette.bg,
-                                minimum: 4.5)
-        #expect(pair.ratio(in: appearance) >= pair.minimum)
+        let ratio = pair.ratio(in: appearance)
+        #expect(ratio >= pair.minimum, "\(pair.name) is \(ratio):1 in \(appearance.testDescription)")
     }
 
     @Test("The mark's two layers are in the app and share one square canvas")

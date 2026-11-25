@@ -50,6 +50,13 @@ struct InboxServices {
             defaults: defaults, retryDelays: retryDelays
         )
         clientLinks.outboundQueue = queue
+        // Weak: the closure lives on clientLinks, which ManualBookingDependencies holds.
+        clientLinks.registerOnDemand = { [weak vault, weak appointments, weak clientLinks] visit in
+            guard let vault, let appointments, let clientLinks else { return nil }
+            return await registerOnDemand(visit, dependencies: ManualBookingDependencies(
+                repository: repository, vault: vault, appointments: appointments, clientLinks: clientLinks
+            ))
+        }
         let bookings = BookingSyncService(
             repository: repository, queue: queue, appointments: appointments, vault: vault, defaults: defaults,
             pollInterval: pollInterval
@@ -79,6 +86,25 @@ struct InboxServices {
             let client = try? await dependencies.vault.repository?.client(id: visit.clientID)
             return dependencies.clientLinks.registersManualBooking(clientPhone: client?.phoneE164)
         }
+    }
+
+    /// A visit added by hand, registered when a message needs the client's own link
+    /// (`ClientLinkPlan.registersOnDemand`): only while her page is online and the client has a phone (D-E), never
+    /// queued, silent on failure.
+    private static func registerOnDemand(
+        _ visit: Appointment, dependencies: ManualBookingDependencies
+    ) async -> ClientManageLink? {
+        let links = dependencies.clientLinks
+        guard let store = dependencies.vault.repository, let client = try? await store.client(id: visit.clientID),
+              links.registersManualBooking(clientPhone: client.phoneE164) else { return nil }
+        let context = links.registrationContext()
+        guard let link = try? await links.registerManualBooking(
+            appointment: visit, client: client, timeZoneID: context.timeZoneID, locale: context.locale
+        ) else { return nil }
+        // The same deterministic id the importer reconciles by, should this write fail.
+        let bookingID = visit.id.uuidString.lowercased()
+        try? await dependencies.appointments.linkManualBooking(id: visit.id, bookingID: bookingID)
+        return link
     }
 
     private static func retryManualBooking(

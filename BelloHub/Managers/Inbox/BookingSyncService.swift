@@ -48,11 +48,11 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored let queue: OutboundQueue
     @ObservationIgnored let appointments: AppointmentService
     @ObservationIgnored let vault: VaultService
-    @ObservationIgnored private let defaults: UserDefaults
+    @ObservationIgnored let defaults: UserDefaults
     @ObservationIgnored let now: @Sendable () -> Date
     @ObservationIgnored private let pollInterval: Duration?
     @ObservationIgnored private let sleeper: @Sendable (Duration) async throws -> Void
-    @ObservationIgnored private var userID: String?
+    @ObservationIgnored private(set) var userID: String?
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var observerToken: UUID?
@@ -62,6 +62,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored var ledger = LinkChangeLedger()
     /// D61: the "hold new online clients" value this session already queued (+NewClientHold).
     @ObservationIgnored var sentNewClientHold: Bool?
+    /// SET-02: the notification choices this session already queued (+NotificationPrefs).
+    @ObservationIgnored var sentNotificationPrefs: ServerNotificationPrefs?
     /// D61: new clients from the booking page were saved, so the registration gate reads its count again.
     @ObservationIgnored var clientsDidArrive: (@MainActor () async -> Void)?
 
@@ -128,6 +130,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         answering = []
         slotTaken = []
         sentNewClientHold = nil
+        sentNotificationPrefs = nil
         lastFailure = nil
         errorMessage = nil
         isLoading = true
@@ -324,8 +327,8 @@ extension BookingSyncService {
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)
-        case (.setHoldNewClients, .failed):
-            didFailNewClientHold()
+        case (.setHoldNewClients, .failed), (.setNotificationPrefs, .failed):
+            didFailAccountSetting(action.kind)
         case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
             didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:
@@ -381,20 +384,4 @@ extension BookingSyncService {
         change(&snapshot.rescheduleRequests[index])
         persist()
     }
-}
-
-// MARK: - Cache
-
-extension BookingSyncService {
-    private func persist() {
-        guard let userID else { return }
-        defaults.set(try? JSONEncoder().encode(snapshot), forKey: Self.key(userID))
-    }
-
-    private static func load(_ defaults: UserDefaults, key: String) -> InboxSnapshot? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(InboxSnapshot.self, from: data)
-    }
-
-    private static func key(_ userID: String) -> String { DefaultsKey.inboxSnapshot + "." + userID }
 }

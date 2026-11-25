@@ -30,6 +30,7 @@ export type Inline = { k: 't'; v: string } | { k: 'b'; v: string } | { k: 'a'; v
 
 export type Block =
   | { type: 'h1'; text: Inline[] }
+  | { type: 'h2'; text: Inline[] }
   | { type: 'p'; text: Inline[] }
   | { type: 'ul'; items: Inline[][] };
 
@@ -122,6 +123,13 @@ function parse(markdown: string, fill: (text: string) => string): LegalFile {
     if (line.startsWith('# ')) {
       list = null;
       blocks.push({ type: 'h1', text: inlines(line.slice(2)) });
+    } else if (line.startsWith('## ')) {
+      // The numbered sections of the privacy policy ("## 3. What our servers keep"); before 2026-11 they reached the
+      // page as paragraphs that began with the two hashes.
+      list = null;
+      blocks.push({ type: 'h2', text: inlines(line.slice(3)) });
+    } else if (line.startsWith('#')) {
+      throw new Error(`${line.slice(0, 40)}: only # and ## headings are rendered`);
     } else if (line.startsWith('- ')) {
       if (list === null) {
         list = [];

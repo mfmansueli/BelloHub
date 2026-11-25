@@ -49,7 +49,7 @@ where the page lives.
 | 7 | Register visit → visit form → Finalize | the record is tied to the booking (RT-01 🔧) | ✅ | daily-work.md |
 | 8 | Saved step | Book return (keeps service), Send aftercare (her service's aftercare text only, D66-2, and the check-in link), reaction steps | ✅ | 🔧 ded76e9; WORK-04 rest |
 | 9 | Mark completed | the booking completes; reaches the server | ✅ | |
-| 10 | Client: check-in page (Cl-5) from the aftercare message | sealed answer to the mailbox | ✅ | 🔧 6a000bc (link after the visit); a hand-added visit and the `getFormContext` part are with w3-server |
+| 10 | Client: check-in page (Cl-5) from the aftercare message | sealed answer to the mailbox | ✅ | 🔧 6a000bc (link after the visit), 99fbb29 (`getFormContext` `checkIn.available`), 5b84650 (a hand-added visit is registered for the link) |
 | 11 | Server → **silent** push → mailbox | rings "Check-in received" only if the app was open or unlocked recently | ⛔ | HOME-02 |
 | 12 | Alerts card "Name · Service, day" | Log a reaction / Book a check visit / Message / Open record / Mark as handled | ✅ | 🔧 b509ce8 |
 

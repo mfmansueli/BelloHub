@@ -99,8 +99,9 @@ Decisions, with the reason:
 - **`fieldBorder` is darker than the separator** (3.9:1 / 5.2:1 on `bg`, 3.7:1 / 4.1:1 on the input fill): the
   separator `#DCDCD9` is decorative, a field boundary needs 3:1 (WCAG 1.4.11).
 - **The hero's next-up dot is the logo orange**: 4.9:1 on the start of the hero gradient, 5.9:1 on its end.
-- **The mark still uses the app icon's sage tile**: `BelloHub.icon` has not been redrawn for the new palette, and the
-  mark in the app stays equal to the icon until it is (open: a graphite and orange icon). Its dot is the logo orange.
+- **The mark is the app icon, always on orange**: `BelloHub.icon` declares a dark appearance with the same orange
+  fill, because without one iOS draws its own near-black tile in dark (owner, 2026-11-25). The mark in the app follows
+  it (`BrandPalette.tile`, one color). Tinted and Clear home screens are the iPhone's own styles and stay the system's.
 - **Secondary text on the hero is a solid `#D6D6D3`** (6.3:1 at the lightest glow point): no `.opacity` is ever
   applied to text.
 
@@ -201,7 +202,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `BelloTextField` | 52 pt, radius 14, `sunken`, 1.5 pt `fieldBorder`, 3 pt `roseText` focus ring, error text; `isSensitive` turns off autocorrection; `identifier` goes on the text field itself |
 | `InlineNotice` | `.safety` (coral), `.info` (sage), `.warning` (amber) |
 | `Skeleton`, `OfflineBanner`, `FooterNote`, `SuccessSeal` | See Motion for the seal |
-| `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10`, near-black `#181717` in dark; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
+| `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
 | `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal halves side by side and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
@@ -293,7 +294,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
 | 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (day timeline + list, week grid + agenda), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (rules in `Calendar/Support/`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard`, `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
@@ -460,7 +461,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **7.6 Integrations**: Google Calendar is "Coming soon" (H9); Apple Calendar is a switch, one way.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
   (the optional backup key, a neutral row with no status, D63) and Legal. The More row has no subtitle.
-  The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle;
+  The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle, laid out as title,
+  section and paragraph blocks (`LegalTextRenderer.blocks`: titles in `Typography.subtitle`, numbered sections in
+  `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.
 - **7.8 Export**: D18 copy (Save to Files or share, no e-mail link, no format choice).
 - **7.9 Backup key (optional, D63)**: opened only from Privacy > Advanced ("Only needed if iCloud Keychain is off or
@@ -645,6 +648,9 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   link "Send the message on WhatsApp" (`wa.me` with the prefilled message). WhatsApp opens on the client's tap only:
   an automatic jump after the network call is blocked by in-app browsers and would lose the page. Identifiers
   `reference-card`, `reference`, `request-expires`, `send-whatsapp`.
+- **Bk-10, verified request** (WEB-08): under "Request sent." a `well` section with one line ("Your request already has
+  a personal link…"), the `PersonalLink` block (shown in full, Copy link) and a secondary "View your request" that
+  opens `/m/<token>`. Identifiers `request-link`, `personal-link`, `view-request`.
 - **Bk-5 for a returning client**: with a trusted device for the same address the "Send verification code" button
   goes straight to Bk-7 (no visual change); when the server wants the code after all, Bk-6 opens as usual.
 - **Bk-9, "Forget this device"**: only when this browser keeps a trusted-device token for the page, a centred meta
@@ -669,9 +675,22 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   system's in-app browser (`SafariView`, full-screen cover). A "How clients reach you" section holds "WhatsApp for
   clients" (`bookingSettings.whatsAppRow` → `ClientWhatsAppView`: `clientWhatsApp.{numberField,saveButton,hideButton,
   hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
-  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations are replaced by
-  one line (`notificationSettings.fromPageNote`) until the server reads them; Client check-ins and Follow-ups due
-  raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
+  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations
+  (`notificationSettings.{newBookingsSwitch,cancellationsSwitch}`) are read by the server's pushes (SET-02,
+  `setNotificationPrefs`), with one line under them on what always comes (`notificationSettings.fromPageNote`:
+  requests, changes, anything about today's visits); inside quiet hours the server's alerts arrive silently, a client
+  running late and today's visits still ring; Client check-ins and Follow-ups due raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
+- **Settings and setup, wave 3 (w3-settings, 2026-11-25)**: Account hides "Sign-in phone" for an Apple account with
+  no phone. Setup's About you asks "WhatsApp for clients" (optional, `onboarding.about.whatsAppField`, prefilled with
+  a phone sign-in). Back on About you asks "Use another Apple ID?" / "Use another phone number?" (`onboarding.leaveConfirmButton`)
+  before it signs her out; Ready has a Back (no place in the progress bar) and its booking-link card
+  (`onboarding.ready.linkCard`) says going online in More, Booking page is next, plus WhatsApp for clients when
+  none. Share your link: saving a new address for a published page asks first (365-day redirect). The two policy
+  screens go back to each other instead of stacking. Swiping a day off asks first. More's clients section has
+  "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
+  "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
+  discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
+  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.

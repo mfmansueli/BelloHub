@@ -59,6 +59,12 @@ export function LegalBlocks({ blocks, professionalName, skip = [] }: { blocks: r
         switch (block.type) {
           case 'h1':
             return <h1 key={index}>{<InlineText nodes={block.text} professionalName={professionalName} />}</h1>;
+          case 'h2':
+            return (
+              <h2 key={index}>
+                <InlineText nodes={block.text} professionalName={professionalName} />
+              </h2>
+            );
           case 'p':
             return (
               <p key={index}>

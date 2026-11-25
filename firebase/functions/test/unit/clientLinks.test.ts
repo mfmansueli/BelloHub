@@ -1,7 +1,7 @@
 import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 
-import { canMintLink } from '../../src/lib/bookingAccess.js';
+import { canMintLink, checkInAvailable } from '../../src/lib/bookingAccess.js';
 import type { BookingStatus } from '../../src/lib/docs.js';
 
 const HOUR = 3_600_000;
@@ -32,6 +32,23 @@ describe('canMintLink (WEB-03)', () => {
     for (const status of ['cancelledByClient', 'cancelledByPro', 'declined', 'noShow'] as const) {
       expect(canMintLink(booking(status), START - HOUR), status).toBe(false);
       expect(canMintLink(booking(status), END + HOUR), status).toBe(false);
+    }
+  });
+});
+
+describe('checkInAvailable (RECORDS-TREATMENT-03)', () => {
+  it('opens the check-in page after a visit that took place, until its links lapse', () => {
+    for (const status of ['confirmed', 'completed'] as const) {
+      expect(checkInAvailable(booking(status), END - 1), status).toBe(false);
+      expect(checkInAvailable(booking(status), END), status).toBe(true);
+      expect(checkInAvailable(booking(status), PURGE - 1), status).toBe(true);
+      expect(checkInAvailable(booking(status), PURGE), status).toBe(false);
+    }
+  });
+
+  it('keeps it closed for a request and for cancelled, declined or missed visits', () => {
+    for (const status of ['pendingApproval', 'cancelledByClient', 'cancelledByPro', 'declined', 'noShow'] as const) {
+      expect(checkInAvailable(booking(status), END + HOUR), status).toBe(false);
     }
   });
 });

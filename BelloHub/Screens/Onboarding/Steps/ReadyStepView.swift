@@ -5,9 +5,8 @@
 
 import SwiftUI
 
-/// 1.10 Onb-7-Ready. The workspace is set up. Shows what it will hold, where her booking link will be, a shortcut to
-/// import her clients, and a button that saves everything and opens the app. The live booking link arrives with the
-/// server (S8).
+/// 1.10 Onb-7-Ready. The workspace is set up. Shows what it will hold, her booking link with what is left before it
+/// works and where (ENTRY-01), a shortcut to import her clients, and a button that saves everything and opens the app.
 struct ReadyStepView: View {
     @Bindable var viewModel: OnboardingViewModel
     @Environment(ClientRegistrationService.self) private var registration
@@ -84,12 +83,24 @@ struct ReadyStepView: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("onb.ready.link").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 Text("onb.ready.link.pending").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                // What is left, and where: her page is the next step (ENTRY-01); Home takes over after Go to Home.
+                ForEach(viewModel.readyNextSteps, id: \.self) { item in
+                    Text(nextStepKey(item)).font(Typography.footnote).foregroundStyle(Palette.ink2)
+                }
             }
             Spacer(minLength: 0)
         }
         .padding(Spacing.md)
         .belloCard()
         .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("onboarding.ready.linkCard")
+    }
+
+    private func nextStepKey(_ item: ReadyNextSteps.Item) -> LocalizedStringKey {
+        switch item {
+        case .goOnline: "onb.ready.next.goOnline"
+        case .whatsApp: "onb.ready.next.whatsApp"
+        }
     }
 
     /// The shortcut to the import (4.6): clients she already has come in from her contacts or a spreadsheet.

@@ -50,6 +50,39 @@ struct LinkVisitChangeTests {
         ) == nil)
     }
 
+    @Test("Undoing a no-show or her cancel is sent as such (WORK-06)")
+    func undos() {
+        let visit = makeVisit()
+        let missed = AppointmentTransitions.noShow(visit, forgive: false, now: TestClock.now)
+        let cancelled = AppointmentTransitions.cancelled(
+            visit, by: .professional, policy: .standard, now: TestClock.now
+        )
+
+        #expect(LinkVisitChange.change(from: missed, to: AppointmentTransitions.reopened(missed, now: TestClock.now))
+            == .noShowUndone(bookingID: "bk-1", clientID: visit.clientID, markID: visit.id))
+        #expect(LinkVisitChange.change(
+            from: cancelled, to: AppointmentTransitions.reopened(cancelled, now: TestClock.now)
+        ) == .restored(bookingID: "bk-1"))
+    }
+
+    @Test("A new service in Edit visit is sent with the new end, her catalog only (WORK-07)")
+    func serviceChanged() throws {
+        let visit = makeVisit()
+        let service = Service(name: "Deep Cleansing", durationMinutes: 90)
+        let edited = AppointmentEditRules.edited(visit, service: service, note: "private")
+
+        guard case .serviceChanged(let change) = LinkVisitChange.change(from: visit, to: edited) else {
+            Issue.record("expected a service change")
+            return
+        }
+        #expect(change.bookingId == "bk-1" && change.serviceName == "Deep Cleansing")
+        #expect(change.serviceId == service.id.uuidString.lowercased())
+        #expect(change.serviceMinutes == 90 && change.guestCount == 0 && change.addOns.isEmpty)
+        #expect(change.endsAt == TestClock.now.addingTimeInterval(90 * 60))
+        let body = try #require(String(data: try JSONEncoder().encode(change), encoding: .utf8))
+        #expect(!body.contains("private"), "her note never leaves the iPhone")
+    }
+
     @Test("\"She confirmed\" on a link visit is sent once; on a manual visit it stays on the phone (D62-8)")
     func clientConfirmed() {
         let visit = makeVisit()

@@ -50,7 +50,8 @@ struct ClientWhatsAppView: View {
             title: "clientWhatsApp.field", text: Binding(
                 get: { viewModel.number }, set: { viewModel.number = $0; viewModel.edited() }
             ),
-            prompt: "clientForm.phone.prompt", errorMessage: failureMessage, identifier: "clientWhatsApp.numberField"
+            prompt: "clientForm.phone.prompt", errorMessage: PhoneFailureText.key(viewModel.failure),
+            identifier: "clientWhatsApp.numberField"
         )
         .keyboardType(.phonePad)
         .textContentType(.telephoneNumber)
@@ -70,15 +71,6 @@ struct ClientWhatsAppView: View {
                     .disabled(viewModel.isSaving)
                     .accessibilityIdentifier("clientWhatsApp.hideButton")
             }
-        }
-    }
-
-    /// The same sentences the client form and sign-in use for a number that cannot be right.
-    private var failureMessage: LocalizedStringKey? {
-        switch viewModel.failure {
-        case .none: nil
-        case .empty, .tooShort: "onb.signIn.error.phoneShort"
-        case .tooLong, .implausibleLength: "onb.signIn.error.phone"
         }
     }
 }

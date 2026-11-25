@@ -1,5 +1,6 @@
 import type { Deps } from '../app/Deps.js';
 import type { BookingDoc } from '../lib/docs.js';
+import { isToday } from '../lib/notificationPrefs.js';
 import { waitlistMatchesFor } from '../lib/waitlistMatch.js';
 import { notifyOwner } from '../push/notifyOwner.js';
 import type { PushMessage } from '../push/PushSender.js';
@@ -31,9 +32,14 @@ export async function handleBookingWritten(
   after: BookingDoc | undefined
 ): Promise<void> {
   if (!after) return;
+  const now = deps.now();
+  // SET-02: a push about a visit today always rings (before or after a move, in the visit's time zone).
+  const today = [after, before].some((doc) => doc !== undefined && isToday(doc.startsAt.toMillis(), after.timeZoneID, now));
   if (!before) {
+    // A visit she added by hand in the app (`registerManualBooking`) is her own doing: never echoed back to her.
+    if (after.origin === 'manual') return;
     const event = after.status === 'pendingApproval' ? 'request' : 'new';
-    await notifyOwner(deps, after.ownerUid, { kind: 'booking', id: bookingId, event });
+    await notifyOwner(deps, after.ownerUid, { kind: 'booking', id: bookingId, event }, { today });
     return;
   }
   const action = after.lastClientAction;
@@ -41,7 +47,7 @@ export async function handleBookingWritten(
   const unchanged = previous?.kind === action?.kind && previous?.at.toMillis() === action?.at.toMillis();
   if (!action || unchanged) return;
 
-  await notifyOwner(deps, after.ownerUid, { ...MESSAGE_OF_ACTION[action.kind], id: bookingId });
+  await notifyOwner(deps, after.ownerUid, { ...MESSAGE_OF_ACTION[action.kind], id: bookingId }, { today });
   if (action.kind === 'cancelled') {
     const matches = await waitlistMatchesFor(deps, after);
     const first = matches[0];

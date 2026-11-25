@@ -16,7 +16,7 @@ import { defineCallable } from './http/callable.js';
 import { handleIcs } from './http/icsHandler.js';
 import { keyedHash } from './lib/crypto.js';
 import { clientIpFrom } from './lib/clientIp.js';
-import type { BookingDoc } from './lib/docs.js';
+import type { BookingDoc, InboxItemDoc } from './lib/docs.js';
 import { runReminders } from './jobs/sendReminders.js';
 import { runCleanup } from './jobs/cleanup.js';
 import { handleBookingWritten } from './triggers/handleBookingWritten.js';
@@ -68,6 +68,8 @@ export const respondBookingRequest = defineCallable(useCase('respondBookingReque
 export const respondRescheduleRequest = defineCallable(useCase('respondRescheduleRequest'));
 export const cancelBookingByOwner = defineCallable(useCase('cancelBookingByOwner'));
 export const moveBookingByOwner = defineCallable(useCase('moveBookingByOwner'));
+export const restoreBookingByOwner = defineCallable(useCase('restoreBookingByOwner'));
+export const updateBookingByOwner = defineCallable(useCase('updateBookingByOwner'));
 export const markClientConfirmed = defineCallable(useCase('markClientConfirmed'));
 export const suggestBookingTime = defineCallable(useCase('suggestBookingTime'));
 export const mintManageLink = defineCallable(useCase('mintManageLink'));
@@ -82,7 +84,9 @@ export const getMailboxItem = defineCallable(useCase('getMailboxItem'), { memory
 export const acknowledgeMailboxItem = defineCallable(useCase('acknowledgeMailboxItem'));
 export const registerDevice = defineCallable(useCase('registerDevice'));
 export const unregisterDevice = defineCallable(useCase('unregisterDevice'));
+export const setNotificationPrefs = defineCallable(useCase('setNotificationPrefs'));
 export const deleteClientServerData = defineCallable(useCase('deleteClientServerData'), { timeoutSeconds: 300 });
+export const previewAccountDeletion = defineCallable(useCase('previewAccountDeletion'));
 export const deleteAccount = defineCallable(useCase('deleteAccount'), { timeoutSeconds: 540 });
 
 // MARK: - Plain HTTPS
@@ -127,7 +131,8 @@ export const onBookingWritten = onDocumentWritten(
 export const onInboxItemCreated = onDocumentCreated(
   { document: 'inbox/{ownerUid}/items/{itemId}', secrets: FUNCTION_SECRETS },
   async (event) => {
-    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId);
+    const item = event.data?.data() as InboxItemDoc | undefined;
+    await handleInboxItemCreated(createDeps(), event.params.ownerUid, event.params.itemId, item?.kind);
   }
 );
 

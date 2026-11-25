@@ -6,13 +6,13 @@
 import Foundation
 
 /// What reaches the professional, and what is prepared for her clients. Urgent alerts (a client running late,
-/// a same-day cancellation) ignore quiet hours. Quiet hours and the switches apply to the alerts this iPhone raises
-/// itself; the booking pushes the server sends do not read them yet.
+/// anything about a visit today) ignore quiet hours. Quiet hours hold the alerts this iPhone raises itself, and the
+/// server sends its booking pushes silently inside them (SET-02, `ServerNotificationPrefs`).
 struct NotificationPrefs: Hashable, Codable, Sendable {
-    /// Not shown (SET-02): the server sends booking pushes without reading her choices. Kept, with her stored value,
-    /// for when the server filters by them (docs/agent-notes/flow-settings.md).
+    /// A new booking from her page (a server push). Off, the server skips it; a request that needs her answer and a
+    /// booking for today still come.
     var newBookings: Bool
-    /// Not shown, like `newBookings`.
+    /// A client's cancellation (a server push). Off, the server skips it; a cancellation for today still comes.
     var cancellations: Bool
     /// A check-in from a client (the sealed mailbox): the phone raises the alert itself (`MailboxService`).
     var clientCheckIns: Bool
