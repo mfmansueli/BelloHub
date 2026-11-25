@@ -13,12 +13,13 @@ struct MessageClientContentView: View {
     @Environment(\.locale) private var locale
 
     init(
-        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService
+        appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
+        vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
+        links: ClientLinkService
     ) {
         _viewModel = State(initialValue: MessageClientViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages, links: links
+            appointmentID: appointmentID, suggested: suggested, appointments: appointments, vault: vault,
+            profile: profile, setup: setup, messages: messages, links: links
         ))
     }
 

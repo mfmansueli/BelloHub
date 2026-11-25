@@ -112,7 +112,7 @@ struct QuickReplyRendererTests {
     @Test("The variables are the ones the prototype lists, written in braces")
     func variables() {
         #expect(QuickReplyVariable.allCases.map(\.token)
-            == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}"])
+            == ["{name}", "{service}", "{date}", "{time}", "{link}", "{address}", "{business}", "{aftercare}"])
     }
 
     // MARK: - {address}

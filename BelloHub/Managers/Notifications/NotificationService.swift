@@ -29,6 +29,7 @@ final class NotificationService {
     private let profile: ProfileService
     private let prefs: any NotificationPrefsStoring
     private let scheduler: any NotificationScheduling
+    private let checkIns: any CheckInReminderStoring
     private let now: @Sendable () -> Date
     private let listeners = TaskBag()
     private var isRescheduling = false
@@ -38,8 +39,10 @@ final class NotificationService {
         appointments: AppointmentService, vault: VaultService, permissions: PermissionService, profile: ProfileService,
         prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
         scheduler: any NotificationScheduling = UserNotificationScheduler(),
+        checkIns: any CheckInReminderStoring = DefaultsCheckInReminderStore(),
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.checkIns = checkIns
         self.appointments = appointments
         self.vault = vault
         self.permissions = permissions
@@ -107,8 +110,24 @@ final class NotificationService {
         await reschedule()
     }
 
-    /// Removes every notification this app scheduled (sign-out).
+    /// "Remind me tomorrow": a generic nudge tomorrow morning (business time zone) to check in on this client; a tap
+    /// opens her record. One per client, the newest wins.
+    func remindToCheckIn(clientID: UUID) async {
+        let moment = now()
+        let fireAt = CheckInReminder.tomorrowMorning(after: moment, calendar: businessCalendar)
+        let reminder = CheckInReminder(clientID: clientID, fireAt: fireAt)
+        checkIns.save(CheckInReminder.adding(reminder, to: checkIns.load(), now: moment))
+        await reschedule()
+    }
+
+    /// A reminder for this client waits to ring.
+    func hasCheckInReminder(clientID: UUID) -> Bool {
+        checkIns.load().contains { $0.clientID == clientID && $0.fireAt > now() }
+    }
+
+    /// Removes every notification this app scheduled (sign-out), and the reminders she asked for.
     func removeAll() async {
+        checkIns.save([])
         stopListening()
         await scheduler.removeAllScheduled()
         scheduledCount = 0
@@ -126,9 +145,7 @@ final class NotificationService {
         // helps her.
         guard let repository = vault.repository else { return }
         let moment = now()
-        let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = timeZone
+        let calendar = businessCalendar
         // She reads these, so they are in the interface language (not the business language of her messages).
         let locale = InterfaceLocale.current
         let window = DateInterval(start: moment, duration: TimeInterval(NotificationPlanner.horizonDays * 86_400))
@@ -139,7 +156,7 @@ final class NotificationService {
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
                     now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: prefs.load(),
-                    recordsToWrite: owed
+                    recordsToWrite: owed, checkIns: checkIns.load()
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )
@@ -148,6 +165,12 @@ final class NotificationService {
         } catch {
             // The vault could not be read (locked): keep what is scheduled; the next change tries again.
         }
+    }
+
+    private var businessCalendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        return calendar
     }
 
     /// How many visits wait for their record now: completed bookings of the last days with nothing written, and

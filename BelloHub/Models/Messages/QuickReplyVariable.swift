@@ -16,6 +16,9 @@ enum QuickReplyVariable: String, CaseIterable, Identifiable, Sendable {
     case address
     /// The professional's business name, or display name if no business name is set.
     case business
+    /// The service's standard aftercare text (the same for every client of that service, never what her record says),
+    /// on lines of its own. Gone, with its line, when there is none to say.
+    case aftercare
 
     var id: String { rawValue }
 

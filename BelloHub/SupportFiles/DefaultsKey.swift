@@ -34,6 +34,8 @@ enum DefaultsKey {
     static let recoveryKeyReminderSnoozedUntil = "recoveryKey.reminderSnoozedUntil"
     /// Her notification choices (`NotificationPrefs` as JSON).
     static let notificationPrefs = "notifications.prefs"
+    /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
+    static let checkInReminders = "notifications.checkInReminders"
     /// Notifications say "A client" instead of a name on the lock screen. Default on.
     static let hideNamesOnLockScreen = "notifications.hideNames"
     /// Apple Calendar write-through switched on.
@@ -51,7 +53,7 @@ enum DefaultsKey {
     static let clearedOnAccountDeletion = [
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, recoveryKeyReminderSnoozedUntil,
         notificationPrefs, hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
-        publishingStoppedUserID, accountDeletionConfirmed
+        publishingStoppedUserID, accountDeletionConfirmed, checkInReminders
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

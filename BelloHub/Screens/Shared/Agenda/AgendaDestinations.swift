@@ -42,7 +42,7 @@ extension View {
                 NewAppointmentView(clientID: clientID, startsAt: startsAt, prefill: prefill)
             case .reschedule(let id): RescheduleView(appointmentID: id)
             case .cancel(let id): CancelAppointmentView(appointmentID: id)
-            case .message(let id): MessageClientView(appointmentID: id)
+            case .message(let id, let suggested): MessageClientView(appointmentID: id, suggested: suggested)
             case .noShowMark(let id): NoShowMarkView(appointmentID: id)
             case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
             case .runningLate(let id): RunningLateView(appointmentID: id)

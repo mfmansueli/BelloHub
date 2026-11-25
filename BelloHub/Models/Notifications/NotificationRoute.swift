@@ -96,6 +96,7 @@ enum NotificationRoute: Equatable, Sendable {
         case .dailySummary: return .calendarToday
         case .remindersReady: return .followUps(.reminders)
         case .recordsToWrite: return .recordsOwed
+        case .checkInReminder: return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
         case nil: return nil
         }
     }

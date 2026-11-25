@@ -198,4 +198,28 @@ struct MessageClientViewModelTests {
         #expect(!text.contains("https://www.google.com/maps/search/"))
         #expect(!text.contains("{address}"))
     }
+
+    // MARK: - Send aftercare (flow-mailbox)
+
+    @Test("Send aftercare opens on the Aftercare reply, filled with the service's own aftercare text")
+    func sendAftercare() async throws {
+        let store = await AppointmentTestStore()
+        let service = Service(name: "Peel", durationMinutes: 60, aftercareTemplate: "No sun for 48 hours.")
+        await store.repository.save(service)
+        var visit = await store.save(hoursFromNow: -2, status: .completed, serviceName: "Peel")
+        visit.serviceID = service.id
+        await store.repository.save(visit)
+        let model = MessageClientViewModel(
+            appointmentID: visit.id, suggested: .aftercare, appointments: store.appointments, vault: store.vault,
+            profile: store.profile, setup: store.setup, messages: store.messages, links: store.links,
+            now: { [now = store.now] in now }
+        )
+
+        await model.loadAsync()
+
+        #expect(model.selectedReply?.builtIn == .aftercare)
+        let text = try #require(model.text)
+        #expect(text.contains("\nNo sun for 48 hours.\n"))
+        #expect(!text.contains("{aftercare}"))
+    }
 }

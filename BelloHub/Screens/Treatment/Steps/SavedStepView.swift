@@ -6,10 +6,12 @@
 import SwiftUI
 
 /// The compact confirmation after "Finalize record": a small seal, the visit in one line, and three ways on. Open the
-/// record, book the return, or finish. The 24-hour window is said in one sentence.
+/// record, book the return, or finish. The 24-hour window is said in one sentence. Above the buttons, the next steps
+/// after the visit (`SavedFollowUpCards`): the aftercare message, and after a reaction what she may do about it.
 struct SavedStepView: View {
     @Bindable var viewModel: TreatmentFlowViewModel
     let onBook: (AgendaSheet) -> Void
+    var onRecordSheet: (RecordSheet) -> Void = { _ in }
     let onDone: () -> Void
 
     @Environment(\.calendar) private var calendar
@@ -33,6 +35,7 @@ struct SavedStepView: View {
                 Text("visitForm.saved.lock").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.saved.lock")
                 if viewModel.offersToCompleteBooking { bookingCard }
+                SavedFollowUpCards(viewModel: viewModel, onAgendaSheet: onBook, onRecordSheet: onRecordSheet)
                 if viewModel.bookingCompletion == .done {
                     InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
                         .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")

@@ -145327,6 +145327,186 @@
         }
       }
     },
+    "notification.checkIn.body" : {
+      "comment" : "Lock-screen body of the check-in reminder. Generic: never the client name, the service or the reaction.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طلبتِ السؤال عن حال عميلة بعد موعدها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du wolltest nachfragen, wie es jemandem aus deiner Kundschaft nach dem Termin geht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You asked to see how a client is after her visit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You asked to see how a client is after her visit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pediste saber cómo sigue una clienta después de su cita."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pediste saber cómo sigue una clienta después de su cita."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pediste saber cómo sigue una clienta después de su cita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez demandé à prendre des nouvelles d'une cliente après sa séance."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपने एक क्लाइंट से अपॉइंटमेंट के बाद हाल पूछने को कहा था।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu ingin menanyakan kabar klien setelah kunjungannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai chiesto di sentire come sta una cliente dopo l'appuntamento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você pediu para saber como uma cliente está depois do atendimento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pediu para saber como está uma cliente depois da sessão."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşterinin randevudan sonra nasıl olduğunu sormak istedin."
+          }
+        }
+      }
+    },
+    "notification.checkIn.title" : {
+      "comment" : "Lock-screen title of the check-in reminder she asked for. Generic: no name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حان وقت السؤال عن الحال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zeit nachzufragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time to check in"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Time to check in"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de preguntar cómo sigue"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de preguntar cómo sigue"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de preguntar cómo sigue"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "C'est le moment de prendre des nouvelles"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हाल पूछने का समय"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saatnya menanyakan kabar"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "È ora di sentire come sta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de saber como ela está"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hora de saber como está"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hal hatır sorma zamanı"
+          }
+        }
+      }
+    },
     "notification.dailySummary.body" : {
       "comment" : "Local notification: the daily summary. %lld is how many visits today.",
       "extractionState" : "manual",
@@ -183355,8 +183535,188 @@
         }
       }
     },
+    "quickReplies.aftercare.general" : {
+      "comment" : "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halten Sie den Bereich sauber und meiden Sie heute Hitze und direkte Sonne."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep the area clean and avoid heat and direct sun today."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keep the area clean and avoid heat and direct sun today."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gardez la zone propre et évitez la chaleur et le soleil direct aujourd'hui."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उस जगह को साफ़ रखें और आज गर्मी और सीधी धूप से बचें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jaga area tetap bersih dan hindari panas serta sinar matahari langsung hari ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tieni la zona pulita ed evita calore e sole diretto oggi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantenha a região limpa e evite calor e sol direto hoje."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mantenha a zona limpa e evite calor e sol direto hoje."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bölgeyi temiz tutun ve bugün sıcaktan ve doğrudan güneşten kaçının."
+          }
+        }
+      }
+    },
     "quickReplies.default.aftercare.text" : {
-      "comment" : "Built-in reply: general aftercare advice after a visit. Keep {name} {service}.",
+      "comment" : "Built-in reply after a visit: the service aftercare text ({aftercare}, own line) and the check-in link ({link}, own line). Keep {name} {service} {aftercare} {link}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! بعد {service}:\n{aftercare}\nإذا بدا أي شيء غير معتاد، يُرجى مراسلتي. وبعد يوم أو يومين، يمكنك إخباري بنقرة واحدة كيف حالك:\n{link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Nach {service}:\n{aftercare}\nFalls Ihnen etwas ungewöhnlich vorkommt, schreiben Sie mir. Sagen Sie mir in ein, zwei Tagen mit einem Tipp, wie es Ihnen geht:\n{link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Après {service} :\n{aftercare}\nSi quelque chose vous semble inhabituel, écrivez-moi. Dans un jour ou deux, dites-moi en un seul geste comment vous vous sentez :\n{link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! {service} के बाद:\n{aftercare}\nकुछ भी ठीक न लगे तो मुझे संदेश करें। एक-दो दिन में एक टैप में बताइए कि आप कैसा महसूस कर रहे हैं:\n{link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Setelah {service}:\n{aftercare}\nJika ada yang terasa tidak biasa, kabari saya. Dalam satu atau dua hari, beri tahu saya perasaan Anda dengan satu ketukan:\n{link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! Dopo {service}:\n{aftercare}\nSe noti qualcosa di strano, scrivimi. Tra un giorno o due, dimmi con un tocco come ti senti:\n{link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo parecer estranho, me avise. Daqui a um ou dois dias, me conte com um toque como você está:\n{link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo lhe parecer estranho, avise-me. Daqui a um ou dois dias, diga-me com um toque como está:\n{link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! {service} sonrası:\n{aftercare}\nBir şey normal gelmezse bana yazın. Bir iki gün içinde nasıl hissettiğinizi tek dokunuşla bildirin:\n{link}"
+          }
+        }
+      }
+    },
+    "quickReplies.default.aftercare.text.v1" : {
+      "comment" : "The previous wording of the built-in Aftercare reply, kept so an unedited reply is upgraded. Keep {name} {service}.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -240013,6 +240373,186 @@
         }
       }
     },
+    "treatmentFlow.saved.aftercare.message" : {
+      "comment" : "Saved step after a visit: offer to send the aftercare message with the check-in link.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أرسلي لها تعليمات العناية ورابطًا لتخبرك بحالها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schick die Pflegehinweise und einen Link, über den sie dir sagt, wie es ihr geht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send her the aftercare and a link to tell you how she feels."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send her the aftercare and a link to tell you how she feels."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envíale los cuidados posteriores y un enlace para que te cuente cómo se siente."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envíale los cuidados posteriores y un enlace para que te cuente cómo se siente."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envíale los cuidados posteriores y un enlace para que te cuente cómo se siente."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyez-lui les soins après la séance et un lien pour vous dire comment elle va."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "देखभाल के निर्देश और एक लिंक भेजें, ताकि वह बता सके कि कैसा महसूस कर रही है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim perawatan setelahnya dan tautan untuk memberi tahu kabarnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inviale le cure post trattamento e un link per dirti come sta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envie os cuidados pós e um link para ela contar como está."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envie os cuidados pós-tratamento e um link para ela dizer como está."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakım önerilerini ve nasıl hissettiğini söyleyebileceği bir bağlantıyı gönder."
+          }
+        }
+      }
+    },
+    "treatmentFlow.saved.aftercare.send" : {
+      "comment" : "Saved step button: opens the aftercare message (WhatsApp or share) for this visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال تعليمات العناية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pflegehinweise senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send aftercare"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send aftercare"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar cuidados"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar cuidados"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar cuidados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer les soins"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "देखभाल निर्देश भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim perawatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia cure post trattamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar cuidados pós"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar cuidados"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bakım önerilerini gönder"
+          }
+        }
+      }
+    },
     "treatmentFlow.saved.badge" : {
       "comment" : "Saved: badge",
       "extractionState" : "manual",
@@ -240999,6 +241539,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ürünler"
+          }
+        }
+      }
+    },
+    "treatmentFlow.saved.reaction.message" : {
+      "comment" : "Saved step: the professional noted a reaction in this record; the card offers the next steps. Never a judgement.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّلتِ ردّ فعل في هذا الموعد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du hast bei diesem Termin eine Reaktion notiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You noted a reaction at this visit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You noted a reaction at this visit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Has anotado una reacción en esta cita."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registraste una reacción en esta cita."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registraste una reacción en esta cita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez noté une réaction lors de ce rendez-vous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपने इस अपॉइंटमेंट में एक प्रतिक्रिया दर्ज की।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu mencatat reaksi pada kunjungan ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai annotato una reazione in questo appuntamento."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você registrou uma reação neste atendimento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Registou uma reação nesta sessão."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu randevuda bir reaksiyon not ettin."
+          }
+        }
+      }
+    },
+    "treatmentFlow.saved.reaction.remind" : {
+      "comment" : "Saved step button: a reminder tomorrow morning to check in on the client.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ذكّريني غدًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Morgen erinnern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remind me tomorrow"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remind me tomorrow"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordármelo mañana"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordarme mañana"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recordarme mañana"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Me le rappeler demain"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कल याद दिलाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingatkan besok"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricordamelo domani"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembrar amanhã"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lembrar-me amanhã"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yarın hatırlat"
+          }
+        }
+      }
+    },
+    "treatmentFlow.saved.reaction.reminded" : {
+      "comment" : "Saved step: the check-in reminder is set for tomorrow morning.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سنذكّرك صباح الغد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wir erinnern dich morgen früh."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We will remind you tomorrow morning."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "We will remind you tomorrow morning."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te lo recordaremos mañana por la mañana."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te lo recordaremos mañana por la mañana."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te lo recordaremos mañana por la mañana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nous vous le rappellerons demain matin."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हम आपको कल सुबह याद दिलाएँगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kami akan mengingatkanmu besok pagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Te lo ricorderemo domattina."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vamos lembrar você amanhã de manhã."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vamos lembrá-la amanhã de manhã."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yarın sabah sana hatırlatacağız."
           }
         }
       }

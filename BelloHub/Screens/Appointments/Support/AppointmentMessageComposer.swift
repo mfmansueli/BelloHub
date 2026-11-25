@@ -7,7 +7,8 @@ import Foundation
 
 /// Builds the text of a message to a client, in the business language, from the wording of its kind and the visit's
 /// own day, time and service. **Never any clinical data** (docs/06-PRIVACY-SECURITY.md section 8): the only values it
-/// can fill are the client's first name, the service name, the day and time, the link and her own address.
+/// can fill are the client's first name, the service name, the day and time, the link, her own address and the
+/// service's standard aftercare text (business text, the same for every client of the service; never her record's).
 enum AppointmentMessageComposer {
     /// The wording with its `{name}`-style words still in it, in the business language.
     static func template(
@@ -65,6 +66,25 @@ enum AppointmentMessageComposer {
             name: first, service: appointment.serviceName, startsAt: appointment.startsAt, link: link,
             address: BusinessLocationFormat.messageBlock(location), business: businessName
         )
+    }
+
+    /// `{aftercare}`: the service's own aftercare text, or the general advice when it has none.
+    static func aftercare(service template: String?, in localization: AppLocalization) -> String {
+        let own = template?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard own.isEmpty else { return own }
+        return LocalizedStringResource(
+            "quickReplies.aftercare.general", defaultValue: "Keep the area clean and avoid heat and direct sun today."
+        ).resolved(in: localization.locale)
+    }
+
+    /// What `{link}` carries. After a visit (Aftercare, Check-in) the client's own link leads to her check-in page
+    /// (`/m/<token>/checkin`); every other message carries her own link as it is. Without her own link, her booking
+    /// page.
+    static func link(for reply: QuickReply, choice: ClientLinkChoice?, bookingPage: String?) -> String? {
+        guard let choice, let link = choice.link else { return bookingPage }
+        guard choice.source == .manageLink, let builtIn = reply.builtIn, [.aftercare, .checkIn].contains(builtIn)
+        else { return link }
+        return (link.hasSuffix("/") ? link : link + "/") + "checkin"
     }
 
     private static func isolated(_ value: String, _ localization: AppLocalization) -> String {
