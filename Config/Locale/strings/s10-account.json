@@ -2785,18 +2785,18 @@
   [
    "privacy.where.icloud.subtitle",
    "Privacy: row subtitle.",
-   "Records stay on this iPhone; only their key is kept in your iCloud Keychain",
-   "As fichas ficam neste iPhone; só a chave delas fica nas Chaves do iCloud",
-   "As fichas ficam neste iPhone; só a chave delas fica no Porta-chaves em iCloud",
-   "Las fichas se quedan en este iPhone; solo su llave se guarda en el Llavero de iCloud",
-   "Las fichas se quedan en este iPhone; solo su clave se guarda en el Llavero de iCloud",
-   "Le schede restano su questo iPhone; solo la loro chiave è nel Portachiavi iCloud",
-   "Les fiches restent sur cet iPhone ; seule leur clé est gardée dans le trousseau iCloud",
-   "Die Akten bleiben auf diesem iPhone; nur ihr Schlüssel liegt in deinem iCloud-Schlüsselbund",
-   "Kayıtlar bu iPhone’da kalır; yalnızca anahtarları iCloud Anahtar Zinciri’nde durur",
-   "Catatan tetap di iPhone ini; hanya kuncinya yang disimpan di Rantai Kunci iCloud",
-   "रिकॉर्ड इसी iPhone पर रहते हैं; सिर्फ़ उनकी कुंजी आपके iCloud कीचेन में रहती है",
-   "تبقى السجلات على هذا iPhone؛ ومفتاحها فقط محفوظ في سلسلة مفاتيح iCloud"
+   "Bello Hub keeps no copy there; only the key to your records is in your iCloud Keychain",
+   "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica nas Chaves do iCloud",
+   "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica no Porta-chaves em iCloud",
+   "Bello Hub no guarda copia ahí; solo la llave de tus fichas está en el Llavero de iCloud",
+   "Bello Hub no guarda copia ahí; solo la clave de tus fichas está en el Llavero de iCloud",
+   "Bello Hub non ci tiene copie; solo la chiave delle tue schede è nel Portachiavi iCloud",
+   "Bello Hub n’y garde aucune copie ; seule la clé de vos fiches est dans le trousseau iCloud",
+   "Bello Hub legt dort keine Kopie ab; nur der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund",
+   "Bello Hub orada kopya tutmaz; yalnızca kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur",
+   "Bello Hub tidak menyimpan salinan di sana; hanya kunci catatanmu yang ada di Rantai Kunci iCloud",
+   "Bello Hub वहाँ कोई कॉपी नहीं रखता; सिर्फ़ आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है",
+   "لا يحتفظ Bello Hub بنسخة هناك؛ مفتاح سجلاتك فقط محفوظ في سلسلة مفاتيح iCloud"
   ],
   [
    "privacy.where.servers",
@@ -4257,18 +4257,18 @@
   [
    "recoveryKey.subtitle",
    "Recovery key: intro.",
-   "You don't need to do anything: the key to your records is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, they open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID.",
-   "Você não precisa fazer nada: a chave das suas fichas fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple elas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple.",
-   "Não precisa de fazer nada: a chave das suas fichas fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple.",
-   "No necesitas hacer nada: la llave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID.",
-   "No necesitas hacer nada: la clave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple.",
-   "Non devi fare nulla: la chiave delle tue schede è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple.",
-   "Vous n’avez rien à faire : la clé de vos fiches est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, elles s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple.",
-   "Du musst nichts tun: Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sie sich von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst.",
-   "Bir şey yapmanız gerekmez: kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kendiliğinden açılırlar. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar.",
-   "Kamu tidak perlu melakukan apa pun: kunci catatanmu disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatan terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID.",
-   "आपको कुछ करने की ज़रूरत नहीं: आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर वे अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।",
-   "لا حاجة إلى فعل أي شيء: مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
+   "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID.",
+   "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple.",
+   "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple.",
+   "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID.",
+   "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple.",
+   "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple.",
+   "Vous n’avez rien à faire. La clé de vos fiches est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple.",
+   "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst.",
+   "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar.",
+   "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID.",
+   "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।",
+   "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
   ],
   [
    "recoveryKey.words.title",
@@ -4316,7 +4316,7 @@
    "Bir kopya için sırayla not alın. Bu ekrandan çıkınca yeniden gizlenirler.",
    "Untuk menyimpan salinan, tulis berurutan. Kata-kata ini disembunyikan lagi saat kamu meninggalkan layar ini.",
    "कॉपी रखने के लिए इन्हें क्रम में लिख लें। इस स्क्रीन से जाने पर ये फिर छिप जाते हैं।",
-   "لحفظ نسخة، دوّني الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
+   "لحفظ نسخة، يُرجى تدوين الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
   ],
   [
    "recoveryKey.reveal.faceID",
@@ -4428,7 +4428,7 @@
    "Tekrar deneyin ya da parolanızı kullanın.",
    "Coba lagi, atau gunakan kode sandi kamu.",
    "फिर कोशिश करें या अपना पासकोड इस्तेमाल करें।",
-   "حاولي مرة أخرى أو استخدمي رمز الدخول."
+   "يمكن المحاولة مرة أخرى أو استخدام رمز الدخول."
   ],
   [
    "recoveryKey.error.noKey.title",
@@ -4460,7 +4460,7 @@
    "Önce kilit ekranında 12 kelimenizle geri yükleyin.",
    "Pulihkan dulu dari 12 kata kamu di layar kunci.",
    "पहले लॉक स्क्रीन पर अपने 12 शब्दों से इसे पुनर्स्थापित करें।",
-   "استعيديه أولًا من كلماتك الـ 12 على شاشة القفل."
+   "تجب استعادته أولًا من الكلمات الـ 12 على شاشة القفل."
   ],
   [
    "recoveryKey.saveToFiles",
@@ -4620,7 +4620,7 @@
    "Yedek anahtarınızın 12 kelimesini sırayla, boşlukla ayırarak yazın.",
    "Ketik 12 kata kunci cadangan kamu, berurutan, dipisahkan spasi.",
    "अपनी बैकअप कुंजी के 12 शब्द क्रम में, स्पेस से अलग करके लिखें।",
-   "اكتب كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
+   "يُرجى كتابة كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
   ],
   [
    "restoreKey.field",
@@ -4700,7 +4700,7 @@
    "Bir anahtarda 12 kelime vardır; siz %lld kelime yazdınız.",
    "Kunci terdiri dari 12 kata; kamu mengetik %lld.",
    "कुंजी में 12 शब्द होते हैं; आपने %lld लिखे।",
-   "يتكون المفتاح من 12 كلمة؛ كتبتِ %lld."
+   "يتكون المفتاح من 12 كلمة، وعدد الكلمات المكتوبة %lld."
   ],
   [
    "restoreKey.error.unknownWord",
@@ -4716,7 +4716,7 @@
    "%lld. kelime listede yok. Yazımını kontrol edin.",
    "Kata ke-%lld tidak ada dalam daftar. Periksa ejaannya.",
    "शब्द %lld सूची में नहीं है। उसकी वर्तनी जाँचें।",
-   "الكلمة %lld ليست في القائمة. تحققي من تهجئتها."
+   "الكلمة %lld ليست في القائمة. يُرجى التحقق من تهجئتها."
   ],
   [
    "restoreKey.error.checksum",
@@ -4732,7 +4732,7 @@
    "Bu kelimeler geçerli bir anahtar oluşturmuyor. Sırayı kontrol edin.",
    "Kata-kata ini tidak membentuk kunci yang valid. Periksa urutannya.",
    "ये शब्द मान्य कुंजी नहीं बनाते। क्रम जाँचें।",
-   "لا تشكّل هذه الكلمات مفتاحًا صالحًا. تحققي من الترتيب."
+   "لا تشكّل هذه الكلمات مفتاحًا صالحًا. يُرجى التحقق من الترتيب."
   ],
   [
    "restoreKey.error.failed",
@@ -4748,7 +4748,7 @@
    "Anahtar bu iPhone’a kaydedilemedi. Tekrar deneyin.",
    "Kunci tidak dapat disimpan di iPhone ini. Coba lagi.",
    "कुंजी इस iPhone पर संग्रहीत नहीं हो सकी। फिर कोशिश करें।",
-   "تعذّر تخزين المفتاح على هذا iPhone. حاولي مرة أخرى."
+   "تعذّر تخزين المفتاح على هذا iPhone. يُرجى المحاولة مرة أخرى."
   ],
   [
    "help.title",
@@ -4913,18 +4913,18 @@
   [
    "help.topic.whereData.answer",
    "Help: the answer to the question above.",
-   "Only on this iPhone, sealed so only you can read them; there is no iCloud copy of the records yet. The key that opens them is kept in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings.",
-   "Só neste iPhone, seladas para que só você as leia; ainda não há cópia das fichas no iCloud. A chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos.",
-   "Só neste iPhone, seladas para que só possam ser lidas por si; ainda não há cópia das fichas no iCloud. A chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações.",
-   "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas.",
-   "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas.",
-   "Solo su questo iPhone, sigillate perché solo tu possa leggerle; per ora non c’è una copia delle schede in iCloud. La chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni.",
-   "Uniquement sur cet iPhone, scellées pour n’être lisibles que par vous ; il n’y a pas encore de copie des fiches dans iCloud. La clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations.",
-   "Nur auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst; eine Kopie der Akten in iCloud gibt es noch nicht. Der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen.",
-   "Yalnızca bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü; kayıtların henüz iCloud kopyası yok. Onları açan anahtar iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar.",
-   "Hanya di iPhone ini, disegel agar hanya kamu yang bisa membacanya; belum ada salinan catatan di iCloud. Kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan.",
-   "सिर्फ़ इस iPhone पर, सील करके ताकि केवल आप पढ़ सकें; अभी रिकॉर्ड की कोई कॉपी iCloud में नहीं है। उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।",
-   "على هذا iPhone فقط، مختومة بحيث لا يقرؤها سواك؛ لا توجد نسخة من السجلات في iCloud بعد. المفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+   "On this iPhone, sealed so only you can read them. Bello Hub keeps no copy in iCloud: they move to a new iPhone with your iPhone backup or transfer, and the key that opens them is in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings.",
+   "Neste iPhone, seladas para que só você as leia. O Bello Hub não guarda cópia no iCloud: elas passam para um iPhone novo com o backup ou a transferência do seu iPhone, e a chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos.",
+   "Neste iPhone, seladas para que só possam ser lidas por si. O Bello Hub não guarda cópia em iCloud: passam para um iPhone novo com a cópia de segurança ou a transferência do seu iPhone, e a chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações.",
+   "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone, y la llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas.",
+   "En este iPhone, selladas para que solo tú las leas. Bello Hub no guarda ninguna copia en iCloud: pasan a un iPhone nuevo con la copia de seguridad o la transferencia de tu iPhone, y la clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas.",
+   "Su questo iPhone, sigillate perché solo tu possa leggerle. Bello Hub non ne tiene copie in iCloud: passano a un nuovo iPhone con il backup o il trasferimento del tuo iPhone, e la chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni.",
+   "Sur cet iPhone, scellées pour n’être lisibles que par vous. Bello Hub n’en garde aucune copie dans iCloud : elles passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone, et la clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations.",
+   "Auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst. Bello Hub legt keine Kopie in iCloud ab: Sie kommen mit dem Backup oder der Übertragung deines iPhone auf ein neues iPhone, und der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen.",
+   "Bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Bello Hub iCloud’da kopya tutmaz: kayıtlar iPhone yedeğiniz veya aktarımınızla yeni iPhone’a geçer, onları açan anahtar da iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar.",
+   "Di iPhone ini, disegel agar hanya kamu yang bisa membacanya. Bello Hub tidak menyimpan salinan di iCloud: catatan pindah ke iPhone baru lewat cadangan atau transfer iPhone kamu, dan kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan.",
+   "इसी iPhone पर, सील करके ताकि केवल आप पढ़ सकें। Bello Hub iCloud में कोई कॉपी नहीं रखता: रिकॉर्ड आपके iPhone के बैकअप या ट्रांसफ़र के साथ नए iPhone पर जाते हैं, और उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।",
+   "على هذا iPhone، مختومة بحيث لا يقرؤها سواك. لا يحتفظ Bello Hub بأي نسخة في iCloud: تنتقل السجلات إلى iPhone جديد مع النسخة الاحتياطية لجهازك أو عند نقله، والمفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
   ],
   [
    "help.topic.recoveryKey.question",
@@ -4945,18 +4945,18 @@
   [
    "help.topic.recoveryKey.answer",
    "Help: the answer to the question above.",
-   "An optional extra copy of the key to your records. Day to day you never need it: the key is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security.",
-   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança.",
-   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança.",
-   "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad.",
-   "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad.",
-   "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza.",
-   "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité.",
-   "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit.",
-   "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik bölümündedir.",
-   "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan.",
-   "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह निजता और सुरक्षा में है।",
-   "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا إذا كانت سلسلة مفاتيح iCloud متوقفة أو تغيّر معرّف Apple. تجدها في الخصوصية والأمان."
+   "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança, em Avançado.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança, em Avançado.",
+   "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza, sotto Avanzate.",
+   "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
+   "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert.",
+   "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir.",
+   "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan, bagian Lanjutan.",
+   "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।",
+   "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
   ],
   [
    "help.topic.freeRegistrations.question",
