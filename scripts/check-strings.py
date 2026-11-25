@@ -34,7 +34,7 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 # Strings a client reads (messages she sends, rules on the booking page, the QR card and share texts). They keep
 # the polite address (de Sie, id Anda, tr siz) while the app speaks to the professional informally.
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
-                           r"clientMessage\.(birthday|general)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
+                           r"clientMessage\.(birthday|general|healthForm)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
                            r"waitlist\.offerMessage$|clientText\.)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
@@ -42,16 +42,12 @@ COPY_PENDING = {
     "account.delete.confirm.title", "account.delete.done.appleRevocation", "account.delete.error",
     "account.error.nameEmpty", "account.error.save", "aiSettings.fields.detail", "aiSettings.review.detail",
     "alerts.mailbox.unopened.message", "bk11.keepLink", "bk6.help.spam", "cl3.guestsUnavailable",
-    "cl3.offerUnavailable", "clientProfile.record.export", "export.delivery.subtitle", "export.error",
-    "exportRecord.audience.doctorHint", "exportRecord.error.export", "exportRecord.error.load", "exportRecord.intro",
-    "exportRecord.ready.message", "exportRecord.title", "help.section.person", "help.topic.bookingLink.answer",
-    "help.topic.deleteClient.answer", "ics.page", "incident.error.load", "incident.error.save",
-    "incident.needsSymptom", "incident.save", "incident.saved.message", "incident.saved.title",
+    "cl3.offerUnavailable", "export.delivery.subtitle", "export.error",
+    "help.section.person", "help.topic.bookingLink.answer",
+    "help.topic.deleteClient.answer", "ics.page",
     "integrations.instagram.subtitle", "languageRegion.error.save", "notificationSettings.error.save",
     "notificationSettings.subtitle", "plan.buy.choose", "plan.error.unavailable", "plan.notice.failed",
-    "plan.section.choose", "recordHistory.correction.reasonMissing", "recordHistory.error.load",
-    "recordHistory.error.retry", "recordHistory.error.save", "recordHistory.error.title", "recordHistory.loading",
-    "recordHistory.missing.message", "recordHistory.title",
+    "plan.section.choose",
 }
 # LANG-01 / LANG-02 values waiting for the language pass because another slice was editing their file (flow-lang,
 # 2026-11-25; the exact before/after is in docs/agent-notes/flow-lang.md and flow-lang-pending.json). Empty it as they

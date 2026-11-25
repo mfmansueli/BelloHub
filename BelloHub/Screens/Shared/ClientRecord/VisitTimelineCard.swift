@@ -50,7 +50,7 @@ struct VisitTimelineCard: View {
                 if !visit.incidents.isEmpty {
                     Label {
                         Text(LocalizedStringResource(
-                            "clientRecord.visit.incidents", defaultValue: "\(visit.incidents.count) incidents noted"
+                            "clientRecord.visit.incidents", defaultValue: "\(visit.incidents.count) reactions logged"
                         ).localized(in: locale))
                     } icon: {
                         Image(icon: .alert)

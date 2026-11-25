@@ -113,4 +113,22 @@ struct FollowUpPlannerRecordsTests {
         #expect(away.count == 1)
         #expect(back.isEmpty)
     }
+
+    @Test("A long return interval moves 'not back' to a month after the return was due (WORK-27)")
+    func winBackWaitsForALongReturn() {
+        let client = makeClient()
+        let old = booked(client, daysAgo: 70)
+        #expect(FollowUpPlanner.winBackThreshold(returnWeeks: nil) == 60)
+        #expect(FollowUpPlanner.winBackThreshold(returnWeeks: 4) == 60)
+        #expect(FollowUpPlanner.winBackThreshold(returnWeeks: 12) == 114)
+
+        let short = FollowUpPlanner.winBack(clients: [client], appointments: [old], now: TestClock.now,
+                                            calendar: calendar)
+        #expect(short.first?.thresholdDays == 60)
+        let chosen = mark(client, daysAgo: 70, appointmentID: old.id, returnWeeks: 12)
+        let chosenLong = FollowUpPlanner.winBack(
+            clients: [client], appointments: [old], marks: [chosen], now: TestClock.now, calendar: calendar
+        )
+        #expect(chosenLong.isEmpty, "not even due yet: 12 weeks is 84 days")
+    }
 }

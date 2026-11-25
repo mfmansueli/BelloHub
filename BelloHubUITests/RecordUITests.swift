@@ -53,6 +53,42 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("incident.saved").waitForExistence(timeout: 10))
         app.tapButton("incident.doneButton")
         XCTAssertTrue(app.element("incident.saved").waitForNonExistence(timeout: 5))
+
+        // WORK-03: the note is in her history, marked to follow up, and opens; she switches the follow-up off once
+        // she has checked in, and the row no longer asks for it.
+        let note = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'recordHistory.incident.' AND label CONTAINS 'Swelling'"
+        )).firstMatch
+        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        XCTAssertTrue(note.label.contains("To follow up"), note.label)
+        app.scrollUntilHittable(note)
+        note.tap()
+        XCTAssertTrue(app.element("incidentDetail.form").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("incidentDetail.what").label.contains("Swelling"))
+        XCTAssertTrue(app.buttons["incidentDetail.messageButton"].exists)
+        let toggle = app.switches["incidentDetail.followUpToggle"]
+        XCTAssertEqual(toggle.value as? String, "1")
+        app.flipSwitch("incidentDetail.followUpToggle")
+        XCTAssertEqual(toggle.value as? String, "0")
+        app.tapButton("incidentDetail.closeButton")
+        XCTAssertTrue(app.element("incidentDetail.form").waitForNonExistence(timeout: 5))
+        let followedUp = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH 'recordHistory.incident.' AND label CONTAINS 'Swelling'"
+        )).firstMatch
+        XCTAssertTrue(followedUp.waitForExistence(timeout: 10))
+        XCTAssertFalse(followedUp.label.contains("To follow up"), followedUp.label)
+    }
+
+    /// D62-6: "Send health form" from the record; with no visit from the booking page there is no link of the
+    /// client's own, and the sheet says so and what to do instead (it never sends the booking page).
+    func testSendHealthFormSaysWhenThereIsNoLink() {
+        let app = XCUIApplication.launchedOnSeededProfile()
+
+        app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
+        XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitForExistence(timeout: 15))
+        XCTAssertFalse(app.buttons["clientMessage.openButton"].exists, "nothing to send without the client's link")
+        app.tapButton("clientMessage.closeButton")
+        XCTAssertTrue(app.element("clientMessage.form").waitForNonExistence(timeout: 5))
     }
 
     func testExportBuildsAClientCopyWithoutPrivateNotes() {

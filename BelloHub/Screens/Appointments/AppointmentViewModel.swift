@@ -158,7 +158,14 @@ final class AppointmentViewModel {
     }
 
     func reopenAsync() async {
-        guard !isWorking, let visit, AppointmentTransitions.canReopen(visit.appointment, now: now()) else { return }
+        guard !isWorking, let visit else { return }
+        // The link was on screen when its time ran out (the screen sat open): say why nothing happened, and the
+        // rebuilt screen drops the link.
+        guard AppointmentTransitions.canReopen(visit.appointment, now: now()) else {
+            actionErrorMessage = Self.undoTooLateMessage
+            self.visit = visit
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         do {
@@ -166,9 +173,18 @@ final class AppointmentViewModel {
             self.visit = VisitContext(appointment: changed, client: visit.client)
             offersToRegister = false
             actionErrorMessage = nil
+        } catch AppointmentTransitions.Refusal.closed {
+            actionErrorMessage = Self.undoTooLateMessage
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
         }
+    }
+
+    /// WORK-06: an undo tapped after its window (`AppointmentTransitions.undoWindow`).
+    private static var undoTooLateMessage: String {
+        String(interface: LocalizedStringResource(
+            "appointment.error.undoTooLate", defaultValue: "This can only be undone right after the change."
+        ))
     }
 
     /// She says she sent the reminder herself (routine-a item 6): kept on the visit as her statement.

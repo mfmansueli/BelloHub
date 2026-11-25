@@ -20,6 +20,9 @@ final class ClientsViewModel {
     private(set) var errorMessage: String?
     private(set) var filter = ClientListFilter.all
     private(set) var searchText = ""
+    /// Archived clients the search would find; a search on another chip never shows them, so the empty result says
+    /// how many there are and offers the Archived chip.
+    private(set) var archivedMatchCount = 0
 
     private let vault: VaultService
     private let profile: ProfileService
@@ -81,6 +84,16 @@ final class ClientsViewModel {
         applyQuery()
     }
 
+    /// "Clear search" on an empty result.
+    func clearSearch() {
+        setSearchText("")
+    }
+
+    /// "Show all" on a chip that leaves no one, or "Look in Archived" when only archived clients match the search.
+    func showAll() { select(.all) }
+
+    func showArchived() { select(.archived) }
+
     /// The chip list changed under the filter (a tag was deleted or renamed): fall back to everyone if its chip is
     /// gone, and narrow again.
     func tagsChanged() {
@@ -131,6 +144,7 @@ final class ClientsViewModel {
         errorMessage = nil
         filter = .all
         searchText = ""
+        archivedMatchCount = 0
     }
 
     // MARK: - Refresh
@@ -197,6 +211,9 @@ final class ClientsViewModel {
         visible = PerformanceSignposts.signposter.withIntervalSignpost(PerformanceSignposts.clientSearch) {
             ClientSearch.filter(filter.apply(to: list.entries), query: searchText, tags: profile.tags)
         }
+        archivedMatchCount = ClientSearch.archivedMatches(
+            list.entries, filter: filter, query: searchText, tags: profile.tags
+        ).count
     }
 
     /// The business time zone decides what "a month ago" and "this afternoon" mean (docs/07 section 2.4).

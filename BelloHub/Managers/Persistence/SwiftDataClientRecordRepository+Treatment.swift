@@ -70,6 +70,15 @@ extension SwiftDataClientRecordRepository {
         try commit()
     }
 
+    func setFollowUp(incidentID: UUID, needsFollowUp: Bool) throws {
+        guard let found = try item(kind: .incident, id: incidentID) else { throw VaultRepositoryError.notFound }
+        var incident = try value(Incident.self, from: found)
+        guard incident.needsFollowUp != needsFollowUp else { return }
+        incident.needsFollowUp = needsFollowUp
+        try upsert(incident)
+        try commit()
+    }
+
     func photos(for clientID: UUID) throws -> [Photo] {
         try values(Photo.self, from: items(kind: .photo, ownerID: clientID)).sorted { $0.takenAt < $1.takenAt }
     }

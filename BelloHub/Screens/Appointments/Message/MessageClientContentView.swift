@@ -118,6 +118,12 @@ struct MessageClientContentView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                     .accessibilityIdentifier("messageClient.preview")
+                if viewModel.lacksServiceAftercare {
+                    Label { Text("messageClient.aftercare.none") } icon: { Image(icon: .info) }
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .accessibilityElement(children: .combine)
+                        .accessibilityIdentifier("messageClient.aftercareNone")
+                }
                 if viewModel.showsLinkLine { linkNote }
             }
         }

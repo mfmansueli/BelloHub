@@ -80,6 +80,10 @@ struct VisitFormStepView: View {
         if viewModel.isLocked {
             InlineNotice(style: .info, title: "visitForm.locked.title", message: "visitForm.locked.message")
                 .accessibilityIdentifier("visitForm.lockedNotice")
+            // The notice sends her to the visit's details for a correction: one tap there (WORK-26).
+            Button { viewModel.path.append(.record) } label: { Text("visitForm.locked.openDetails") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("visitForm.lockedNotice.openDetailsButton")
         }
         if let failure = viewModel.failure {
             failureNotice(failure)

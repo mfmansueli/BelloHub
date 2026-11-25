@@ -64,6 +64,15 @@ enum QuickReplyRenderer {
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// Every line that holds the word taken out whole, with what else it says (the check-in invitation of the
+    /// Aftercare reply when there is no check-in link).
+    static func withoutLines(of variable: QuickReplyVariable, in text: String) -> String {
+        let token = variable.token
+        guard text.contains(token) else { return text }
+        return text.components(separatedBy: "\n").filter { !$0.contains(token) }.joined(separator: "\n")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
     /// Every word in curly braces in `text`, known or not, in order, without repeats.
     static func words(in text: String) -> [String] {
         var seen: [String] = []

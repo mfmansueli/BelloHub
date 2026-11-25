@@ -14,6 +14,12 @@ enum PatchTestRules {
             && draft.result != nil
     }
 
+    /// Whether an opened test would be saved differently from how it is stored: Save stays off until she changes
+    /// something.
+    static func changes(_ draft: PatchTestDraft, from stored: PatchTest) -> Bool {
+        patchTest(from: draft, clientID: stored.clientID, id: stored.id) != stored
+    }
+
     /// The entry the sheet saves. Empty optional text is stored as nothing, not as an empty string.
     static func patchTest(from draft: PatchTestDraft, clientID: UUID, id: UUID) -> PatchTest {
         func optional(_ text: String) -> String? {

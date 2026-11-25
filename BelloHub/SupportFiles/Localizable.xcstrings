@@ -11228,7 +11228,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिएक्शन दर्ज करें"
+            "value" : "प्रतिक्रिया दर्ज करें"
           }
         },
         "id" : {
@@ -11258,7 +11258,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reaksiyonu kaydet"
+            "value" : "Reaksiyon kaydet"
           }
         }
       }
@@ -11534,7 +11534,7 @@
       }
     },
     "alerts.mailbox.checkin.title" : {
-      "comment" : "Alert card title: a client told how she feels after a visit.",
+      "comment" : "Alert card title: a client told how they feel after a visit.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -11606,7 +11606,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Retorno depois do atendimento"
+            "value" : "Check-in depois do atendimento"
           }
         },
         "pt-PT" : {
@@ -18823,6 +18823,96 @@
         }
       }
     },
+    "appointment.error.undoTooLate" : {
+      "comment" : "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancelation after the 15 minutes the undo is offered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن التراجع عن هذا إلا بعد التغيير مباشرة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das lässt sich nur direkt nach der Änderung rückgängig machen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can only be undone right after the change."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This can only be undone right after the change."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette action ne peut être annulée que juste après le changement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसे बदलाव के तुरंत बाद ही पलटा जा सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini hanya bisa dibatalkan tepat setelah perubahan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si può annullare solo subito dopo la modifica."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isso só pode ser desfeito logo depois da mudança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isto só pode ser anulado logo a seguir à alteração."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu yalnızca değişiklikten hemen sonra geri alınabilir."
+          }
+        }
+      }
+    },
     "appointment.guests" : {
       "comment" : "Label of the guests booked with the visit.",
       "extractionState" : "manual",
@@ -21523,6 +21613,96 @@
         }
       }
     },
+    "appointment.sendHealthForm" : {
+      "comment" : "Visit detail: button under the pre-visit checks when there is no health form or it is time to ask again. Opens a message with the client's own link to the form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال الاستمارة الصحية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gesundheitsfragebogen senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send health form"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send health form"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer la fiche santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्वास्थ्य फ़ॉर्म भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim formulir kesehatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia scheda sanitaria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sağlık formunu gönder"
+          }
+        }
+      }
+    },
     "appointment.share.button" : {
       "comment" : "Button: open the system share sheet with the message.",
       "extractionState" : "manual",
@@ -23504,91 +23684,91 @@
       }
     },
     "appointmentEdit.service.onPage" : {
-      "comment" : "Edit appointment sheet: under the service of a visit her booking page holds (booked through her link or registered there). Changing the service updates the booking on the server and e-mails the client when they gave an address.",
+      "comment" : "Edit appointment sheet: under the service of a visit her booking page holds (booked through her link or registered there). Changing the service, the add-ons or the number of guests updates the booking on the server and e-mails the client when they gave an address.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد موجود في صفحة الحجز، لذا يظهر تغيير الخدمة هناك أيضًا. وإن ترك العميل عنوان بريده الإلكتروني تصله رسالة بذلك."
+            "value" : "هذا الموعد موجود في صفحة الحجز، لذا يظهر هناك أيضًا تغيير الخدمة أو الإضافات أو المرافقين. وإن ترك العميل عنوان بريده الإلكتروني نرسل إليه رسالة بذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Termin steht auf deiner Buchungsseite, deshalb ändert sich die Leistung auch dort. Hat die Person eine E-Mail-Adresse hinterlegt, bekommt sie eine Nachricht."
+            "value" : "Dieser Termin steht auf deiner Buchungsseite, deshalb ändern sich Leistung, Zusatzleistungen oder Begleitungen auch dort. Hat die Person eine E-Mail-Adresse hinterlegt, schicken wir ihr eine Nachricht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
+            "value" : "This visit is on your booking page, so changes to the service, add-ons or guests show there too. If the client left an email address, we email them about it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
+            "value" : "This visit is on your booking page, so changes to the service, add-ons or guests show there too. If the client left an email address, we email them about it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve allí. Si el cliente dejó su correo, recibe un aviso."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio, complementos o acompañantes también se ve allí. Si el cliente dejó su correo, le enviamos un aviso."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio, adicionales o acompañantes también se ve ahí. Si el cliente dejó su correo, le enviamos un aviso."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio, adicionales o acompañantes también se ve ahí. Si el cliente dejó su correo, le enviamos un aviso."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous est sur votre page de réservation : un changement de prestation y apparaît aussi. Si le client a laissé son e-mail, il est prévenu."
+            "value" : "Ce rendez-vous est sur votre page de réservation : un changement de prestation, de suppléments ou d'accompagnants y apparaît aussi. Si le client a laissé son e-mail, nous le prévenons par e-mail."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है, इसलिए सेवा बदलने पर वहाँ भी बदल जाती है। अगर क्लाइंट ने ईमेल पता दिया है, तो उन्हें ईमेल से बताया जाता है।"
+            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है, इसलिए सेवा, अतिरिक्त सेवाएँ या साथ आने वाले बदलने पर वहाँ भी बदल जाते हैं। अगर क्लाइंट ने ईमेल पता दिया है, तो उन्हें ईमेल से बताया जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini ada di halaman pemesananmu, jadi perubahan layanan juga terlihat di sana. Jika klien memberi alamat email, mereka menerima pemberitahuan lewat email."
+            "value" : "Janji temu ini ada di halaman pemesananmu, jadi perubahan layanan, tambahan, atau pendamping juga terlihat di sana. Jika klien memberi alamat email, kami mengirim pemberitahuan lewat email."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio si vede anche lì. Se il cliente ha lasciato l’e-mail, riceve un avviso."
+            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio, extra o accompagnatori si vede anche lì. Se il cliente ha lasciato l’e-mail, gli inviamo un avviso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este atendimento está na sua página de agendamento, então a troca de serviço aparece lá também. Se o cliente deixou um e-mail, ele recebe o aviso."
+            "value" : "Este atendimento está na sua página de agendamento, então a troca de serviço, adicionais ou acompanhantes aparece lá também. Se o cliente deixou um e-mail, enviamos um aviso para ele."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação está na sua página de marcações, por isso a troca de serviço também aparece lá. Se o cliente deixou um e-mail, recebe o aviso."
+            "value" : "Esta marcação está na sua página de marcações, por isso a troca de serviço, extras ou acompanhantes também aparece lá. Se o cliente deixou um e-mail, enviamos-lhe um aviso."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu, randevu sayfanızda yer alıyor; hizmeti değiştirirseniz orada da değişir. Müşteri e-posta adresi bıraktıysa bir e-posta alır."
+            "value" : "Bu randevu, randevu sayfanızda yer alıyor; hizmeti, ek hizmetleri veya refakatçileri değiştirirseniz orada da değişir. Müşteri e-posta adresi bıraktıysa ona bir e-posta göndeririz."
           }
         }
       }
@@ -45493,6 +45673,96 @@
         }
       }
     },
+    "calendar.day.add" : {
+      "comment" : "Calendar day view, under the empty-day line or the closed-day notice: opens New appointment on that day.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إضافة موعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Termin hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an appointment"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Add an appointment"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Añadir una cita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar una cita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agregar una cita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ajouter un rendez-vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपॉइंटमेंट जोड़ें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tambah janji temu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiungi un appuntamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar agendamento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Adicionar marcação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu ekle"
+          }
+        }
+      }
+    },
     "calendar.day.empty" : {
       "comment" : "Calendar: day view, line when nothing is booked that day.",
       "extractionState" : "manual",
@@ -45579,186 +45849,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu gün için randevu yok. Randevu eklemek için boş bir saate dokunun."
-          }
-        }
-      }
-    },
-    "calendar.empty.message" : {
-      "comment" : "Calendar tab empty state.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "المواعيد التي تنشئها أو يحجزها العملاء ستظهر هنا."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Termine, die du anlegst oder die deine Kundschaft bucht, erscheinen hier."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Appointments you create, or that clients book, will show up here."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Appointments you create, or that clients book, will show up here."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las citas que crees, o que reserven tus clientes, aparecerán aquí."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las citas que crees, o que reserven tus clientes, aparecerán aquí."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las citas que crees, o que reserven tus clientes, aparecerán aquí."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les rendez-vous que vous créez, ou que vos clients réservent, apparaîtront ici."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आप जो अपॉइंटमेंट बनाते हैं, या क्लाइंट जो बुक करते हैं, वे यहाँ दिखेंगे।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Janji temu yang kamu buat, atau yang dipesan klien, akan muncul di sini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gli appuntamenti che crei, o che prenotano i clienti, compariranno qui."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os agendamentos que você criar, ou que os clientes fizerem, vão aparecer aqui."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "As marcações que criar, ou que os clientes fizerem, vão aparecer aqui."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Oluşturduğunuz veya müşterilerinizin aldığı randevular burada görünecek."
-          }
-        }
-      }
-    },
-    "calendar.empty.title" : {
-      "comment" : "Calendar tab empty state.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لا مواعيد بعد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch keine Termine"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No appointments yet"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No appointments yet"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Todavía no hay citas"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay citas"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún no hay citas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aucun rendez-vous pour l'instant"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी कोई अपॉइंटमेंट नहीं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum ada janji temu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ancora nessun appuntamento"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nenhum agendamento ainda"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda sem marcações"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz randevu yok"
           }
         }
       }
@@ -47919,6 +48009,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu günü gün görünümünde açar"
+          }
+        }
+      }
+    },
+    "calendar.week.empty" : {
+      "comment" : "Calendar week view, above the grid when nothing is booked in the shown week.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد مواعيد هذا الأسبوع."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Woche ist nichts gebucht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing booked this week."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nothing booked this week."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada reservado esta semana."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada agendado esta semana."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada agendado esta semana."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien de prévu cette semaine."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस हफ़्ते कुछ भी बुक नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belum ada janji temu minggu ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niente in agenda questa settimana."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada agendado nesta semana."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada marcado esta semana."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu hafta randevu yok."
           }
         }
       }
@@ -64771,6 +64951,276 @@
         }
       }
     },
+    "clientMessage.healthForm" : {
+      "comment" : "Message to the client with the link to the health form, sent from her own WhatsApp before a visit. Keep {name} and {link} ({link} on its own line). The client reads it: polite address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! قبل موعدك، يُرجى تعبئة الاستمارة الصحية هنا:\n{link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Bitte füllen Sie vor Ihrem Termin hier den Gesundheitsfragebogen aus:\n{link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! Before your visit, please fill in the health form here:\n{link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! Before your visit, please fill in the health form here:\n{link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, rellena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, llena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, llena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Avant votre rendez-vous, merci de remplir la fiche santé ici :\n{link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! अपनी विज़िट से पहले कृपया यहाँ स्वास्थ्य फ़ॉर्म भरें:\n{link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Sebelum kunjungan Anda, mohon isi formulir kesehatan di sini:\n{link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! Prima dell'appuntamento, compila la scheda sanitaria qui:\n{link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Antes do seu atendimento, preencha a ficha de saúde aqui:\n{link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Antes da sua marcação, preencha a ficha de saúde aqui:\n{link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! Randevunuzdan önce lütfen sağlık formunu buradan doldurun:\n{link}"
+          }
+        }
+      }
+    },
+    "clientMessage.healthForm.noLink.message" : {
+      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept in Health and consents).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يصل رابط الاستمارة مع موعد في صفحة الحجز. لم يُعثر على موعد لهذا العميل، أو لا يوجد اتصال بالإنترنت. يمكن استخدام الاستمارة الخاصة في الموعد وحفظ صورة أو ملف منها في الصحة والموافقات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Link zum Fragebogen kommt mit einem Termin auf deiner Buchungsseite. Für diese Person wurde keiner gefunden, oder du bist offline. Du kannst beim Termin deinen eigenen Fragebogen nutzen und ein Foto oder eine Datei davon unter Gesundheit und Einwilligungen aufbewahren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A form link comes with a visit on your booking page. None was found for this client, or you are offline. You can use your own form at the visit and keep a photo or file of it in Health and consents."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A form link comes with a visit on your booking page. None was found for this client, or you are offline. You can use your own form at the visit and keep a photo or file of it in Health and consents."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace de la ficha de salud llega con una cita en tu página de reservas. No se encontró ninguna para este cliente, o estás sin conexión. Puedes usar tu propia ficha de salud en la cita y guardar una foto o un archivo de ella en Salud y consentimientos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace de la ficha de salud llega con una cita en tu página de reservas. No se encontró ninguna para este cliente, o estás sin conexión. Puedes usar tu propia ficha de salud en la cita y guardar una foto o un archivo de ella en Salud y consentimientos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace de la ficha de salud llega con una cita en tu página de reservas. No se encontró ninguna para este cliente, o estás sin conexión. Puedes usar tu propia ficha de salud en la cita y guardar una foto o un archivo de ella en Salud y consentimientos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le lien de la fiche santé arrive avec un rendez-vous sur votre page de réservation. Aucun n'a été trouvé pour ce client, ou vous êtes hors ligne. Vous pouvez utiliser votre propre fiche santé au rendez-vous et en garder une photo ou un fichier dans Santé et consentements."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म का लिंक आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है। इस क्लाइंट के लिए कोई विज़िट नहीं मिली, या आप ऑफ़लाइन हैं। आप विज़िट पर अपना फ़ॉर्म इस्तेमाल कर सकते हैं और उसकी फ़ोटो या फ़ाइल स्वास्थ्य और सहमतियाँ में रख सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tautan formulir datang bersama kunjungan di halaman pemesananmu. Tidak ada yang ditemukan untuk klien ini, atau kamu sedang offline. Kamu bisa memakai formulirmu sendiri saat kunjungan dan menyimpan foto atau filenya di Kesehatan dan persetujuan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il link della scheda sanitaria arriva con un appuntamento sulla tua pagina di prenotazione. Non ne è stato trovato nessuno per questo cliente, oppure sei offline. Puoi usare la tua scheda sanitaria all'appuntamento e conservarne una foto o un file in Salute e consensi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O link da ficha de saúde vem com um atendimento na sua página de agendamento. Nenhum foi encontrado para este cliente, ou você está sem conexão. Você pode usar a sua própria ficha de saúde no atendimento e guardar uma foto ou um arquivo dela em Saúde e consentimentos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O link da ficha de saúde vem com uma marcação na sua página de marcações. Não foi encontrada nenhuma para este cliente, ou está sem ligação. Pode usar a sua própria ficha de saúde no atendimento e guardar uma fotografia ou um ficheiro dela em Saúde e consentimentos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form bağlantısı, randevu sayfanızdaki bir randevuyla gelir. Bu müşteri için randevu bulunamadı ya da çevrimdışısınız. Randevuda kendi formunuzu kullanıp fotoğrafını veya dosyasını Sağlık ve onaylar bölümünde saklayabilirsiniz."
+          }
+        }
+      }
+    },
+    "clientMessage.healthForm.noLink.title" : {
+      "comment" : "Health form message sheet: the server could not give the client's own link (no visit booked on her booking page, or offline).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يوجد رابط للاستمارة بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noch kein Link für den Fragebogen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No link for the form yet"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No link for the form yet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha de salud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha de salud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas encore de lien pour la fiche santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म के लिए अभी कोई लिंक नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belum ada tautan untuk formulir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ancora nessun link per la scheda sanitaria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não há link para a ficha de saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não há link para a ficha de saúde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form için henüz bağlantı yok"
+          }
+        }
+      }
+    },
     "clientMessage.missing.message" : {
       "comment" : "Message sheet: the client was removed or merged.",
       "extractionState" : "manual",
@@ -68023,276 +68473,6 @@
         }
       }
     },
-    "clientProfile.health.missing" : {
-      "comment" : "Client profile: the health row when the form is not filled in.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لم تُملأ بعد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Noch nicht ausgefüllt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not filled in yet"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Not filled in yet"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún sin completar"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún sin completar"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aún sin completar"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pas encore remplie"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी भरा नहीं गया"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Belum diisi"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non ancora compilata"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda não preenchida"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ainda não preenchida"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Henüz doldurulmadı"
-          }
-        }
-      }
-    },
-    "clientProfile.health.signed" : {
-      "comment" : "Client profile: the health row when signed. %@ is the day.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "عُبّئت في %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ausgefüllt am %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Filled in %@"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Filled in %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Rellenada el %@"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Llenada el %@"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Llenada el %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Remplie le %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ को भरा गया"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Diisi %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Compilata il %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preenchida em %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Preenchida em %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ tarihinde dolduruldu"
-          }
-        }
-      }
-    },
-    "clientProfile.health.title" : {
-      "comment" : "Client profile: row that opens Health and consent.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الصحة والموافقة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gesundheit und Einwilligung"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Health and consent"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Health and consent"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salud y consentimiento"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salud y consentimiento"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salud y consentimiento"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Santé et consentement"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्वास्थ्य और सहमति"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kesehatan dan persetujuan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salute e consenso"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saúde e consentimento"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saúde e consentimento"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sağlık ve onam"
-          }
-        }
-      }
-    },
     "clientProfile.important.allergies" : {
       "comment" : "Client profile: the allergies line of that card. %@ is the list.",
       "extractionState" : "manual",
@@ -70166,7 +70346,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exportar prontuário"
+            "value" : "Exportar ficha"
           }
         },
         "pt-PT" : {
@@ -70183,368 +70363,8 @@
         }
       }
     },
-    "clientProfile.record.export.detail" : {
-      "comment" : "client profile row detail",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ملف PDF للاحتفاظ به أو مشاركته"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ein PDF zum Aufbewahren oder Teilen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A PDF to keep or share"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A PDF to keep or share"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un PDF para guardar o compartir"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un PDF para guardar o compartir"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un PDF para guardar o compartir"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un PDF à garder ou à partager"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रखने या साझा करने के लिए एक PDF"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "PDF untuk disimpan atau dibagikan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Un PDF da conservare o condividere"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um PDF para guardar ou compartilhar"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Um PDF para guardar ou partilhar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saklamak veya paylaşmak için bir PDF"
-          }
-        }
-      }
-    },
-    "clientProfile.record.history" : {
-      "comment" : "client profile row",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "السجلات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Einträge"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Records"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Records"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registros"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registros"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registros"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Historique"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रिकॉर्ड"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Catatan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Schede trattamento"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registros"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registos"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kayıtlar"
-          }
-        }
-      }
-    },
-    "clientProfile.record.history.detail" : {
-      "comment" : "client profile row detail",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "العلاجات والتصحيحات والصور"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Behandlungen, Korrekturen und Fotos"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Treatments, corrections and photos"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Treatments, corrections and photos"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tratamientos, correcciones y fotos"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tratamientos, correcciones y fotos"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tratamientos, correcciones y fotos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Soins, corrections et photos"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उपचार, सुधार और फ़ोटो"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Perawatan, koreksi, dan foto"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Trattamenti, correzioni e foto"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atendimentos, correções e fotos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Atendimentos, correções e fotografias"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İşlemler, düzeltmeler ve fotoğraflar"
-          }
-        }
-      }
-    },
     "clientProfile.record.incident" : {
       "comment" : "client profile row",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الإبلاغ عن حادثة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vorfall melden"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Report an incident"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Report an incident"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reportar un incidente"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reportar un incidente"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Reportar un incidente"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Signaler un incident"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "घटना दर्ज करें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Laporkan insiden"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Segnala un incidente"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registrar uma ocorrência"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Registar uma ocorrência"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Olay bildir"
-          }
-        }
-      }
-    },
-    "clientProfile.record.incident.detail" : {
-      "comment" : "client profile row detail",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -70556,7 +70376,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Reaktion festhalten"
+            "value" : "Reaktion festhalten"
           }
         },
         "en" : {
@@ -70604,7 +70424,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catat suatu reaksi"
+            "value" : "Catat reaksi"
           }
         },
         "it" : {
@@ -70628,97 +70448,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir reaksiyonu kaydet"
-          }
-        }
-      }
-    },
-    "clientProfile.record.title" : {
-      "comment" : "client profile section",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "السجل"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Akte"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Record"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Record"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ficha"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ficha"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ficha"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dossier"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रिकॉर्ड"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Berkas"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scheda"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Prontuário"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ficha"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dosya"
+            "value" : "Reaksiyon kaydet"
           }
         }
       }
@@ -74143,6 +73873,96 @@
         }
       }
     },
+    "clientRecord.menu.sendHealthForm" : {
+      "comment" : "Client record actions menu: opens a message with the client's own link to the health form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال الاستمارة الصحية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gesundheitsfragebogen senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send health form"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send health form"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer la fiche santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्वास्थ्य फ़ॉर्म भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim formulir kesehatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia scheda sanitaria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sağlık formunu gönder"
+          }
+        }
+      }
+    },
     "clientRecord.notHeld.cancelled" : {
       "comment" : "Timeline: a booking that was cancelled (not a visit)",
       "extractionState" : "manual",
@@ -76319,37 +76139,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "حوادث مسجلة: %lld"
+                  "value" : "تفاعلات مسجلة: %lld"
                 }
               }
             }
@@ -76361,13 +76181,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Vorfall notiert"
+                  "value" : "%lld Reaktion festgehalten"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Vorfälle notiert"
+                  "value" : "%lld Reaktionen festgehalten"
                 }
               }
             }
@@ -76379,13 +76199,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld incident noted"
+                  "value" : "%lld reaction logged"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld incidents noted"
+                  "value" : "%lld reactions logged"
                 }
               }
             }
@@ -76397,13 +76217,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incident noted"
+                  "value" : "%lld reaction logged"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidents noted"
+                  "value" : "%lld reactions logged"
                 }
               }
             }
@@ -76415,13 +76235,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencia anotada"
+                  "value" : "%lld reacción anotada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencias anotadas"
+                  "value" : "%lld reacciones anotadas"
                 }
               }
             }
@@ -76433,13 +76253,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencia anotada"
+                  "value" : "%lld reacción anotada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencias anotadas"
+                  "value" : "%lld reacciones anotadas"
                 }
               }
             }
@@ -76451,13 +76271,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencia anotada"
+                  "value" : "%lld reacción anotada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidencias anotadas"
+                  "value" : "%lld reacciones anotadas"
                 }
               }
             }
@@ -76469,13 +76289,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incident noté"
+                  "value" : "%lld réaction notée"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld incidents notés"
+                  "value" : "%lld réactions notées"
                 }
               }
             }
@@ -76487,13 +76307,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld घटना दर्ज"
+                  "value" : "%lld प्रतिक्रिया दर्ज"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld घटना दर्ज"
+                  "value" : "%lld प्रतिक्रिया दर्ज"
                 }
               }
             }
@@ -76505,7 +76325,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld kejadian dicatat"
+                  "value" : "%lld reaksi dicatat"
                 }
               }
             }
@@ -76535,13 +76355,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld intercorrência registrada"
+                  "value" : "%lld reação anotada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld intercorrências registradas"
+                  "value" : "%lld reações anotadas"
                 }
               }
             }
@@ -76553,13 +76373,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld ocorrência registada"
+                  "value" : "%lld reação registada"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld ocorrências registadas"
+                  "value" : "%lld reações registadas"
                 }
               }
             }
@@ -76571,13 +76391,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld olay not edildi"
+                  "value" : "%lld reaksiyon kaydedildi"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld olay not edildi"
+                  "value" : "%lld reaksiyon kaydedildi"
                 }
               }
             }
@@ -77037,96 +76857,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ tarihinde yazıldı · ziyaret günü belirtilmedi"
-          }
-        }
-      }
-    },
-    "clientText.aftercareGeneral" : {
-      "comment" : "Fills {aftercare} in the Aftercare reply when the service has no aftercare text of its own: general advice sent to the client.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يُرجى المحافظة على نظافة المنطقة وتجنّب الحرارة وأشعة الشمس المباشرة اليوم."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Halten Sie den Bereich sauber und meiden Sie heute Hitze und direkte Sonne."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Keep the area clean and avoid heat and direct sun today."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Keep the area clean and avoid heat and direct sun today."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantén la zona limpia y evita el calor y el sol directo hoy."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gardez la zone propre et évitez la chaleur et le soleil direct aujourd'hui."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "उस जगह को साफ़ रखें और आज गर्मी और सीधी धूप से बचें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jaga area tetap bersih dan hindari panas serta sinar matahari langsung hari ini."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tieni la zona pulita ed evita calore e sole diretto oggi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantenha a região limpa e evite calor e sol direto hoje."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mantenha a zona limpa e evite calor e sol direto hoje."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bölgeyi temiz tutun ve bugün sıcaktan ve doğrudan güneşten kaçının."
           }
         }
       }
@@ -79471,6 +79201,96 @@
         }
       }
     },
+    "clients.noMatches.clearSearch" : {
+      "comment" : "Clients list, under 'No results for this search.': empties the search field.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مسح البحث"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suche löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear search"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clear search"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar búsqueda"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar búsqueda"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar búsqueda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer la recherche"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खोज साफ़ करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus pencarian"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancella ricerca"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limpar busca"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Limpar pesquisa"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aramayı temizle"
+          }
+        }
+      }
+    },
     "clients.noMatches.filter" : {
       "comment" : "Clients list: shown when the chosen chip leaves no one.",
       "extractionState" : "manual",
@@ -79647,6 +79467,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu arama için sonuç yok."
+          }
+        }
+      }
+    },
+    "clients.noMatches.showAll" : {
+      "comment" : "Clients list, under 'No one fits this filter.': goes back to the All chip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض الكل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show all"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Show all"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar todos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar todos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar todos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tout afficher"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी दिखाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tampilkan semua"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra tutti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar todos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar todos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tümünü göster"
+          }
+        }
+      }
+    },
+    "clients.noMatches.showArchived" : {
+      "comment" : "Clients list, under 'No results for this search.': archived clients match the search; opens the Archived chip.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "البحث في الأرشيف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Im Archiv suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look in Archived"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Look in Archived"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar en archivo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar en archivo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buscar en archivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chercher dans les archives"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संग्रहित में खोजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cari yang diarsipkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerca tra gli archiviati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Procurar em arquivo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Procurar em arquivo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arşivdekilerde ara"
           }
         }
       }
@@ -91538,13 +91538,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لمختصّ صحي تأذن به. اختاري بعناية ما يُضمَّن."
+            "value" : "لمختصّ صحي يأذن به العميل. يُرجى اختيار ما يُضمَّن بعناية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für eine Fachperson, die sie autorisiert. Wähle sorgfältig aus, was enthalten sein soll."
+            "value" : "Für eine Gesundheitsfachperson, die die Person freigibt. Wähle sorgfältig aus, was enthalten sein soll."
           }
         },
         "en" : {
@@ -91586,13 +91586,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसके अधिकृत स्वास्थ्य पेशेवर के लिए। ध्यान से चुनें कि क्या शामिल करना है।"
+            "value" : "क्लाइंट के अधिकृत स्वास्थ्य पेशेवर के लिए। ध्यान से चुनें कि क्या शामिल करना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk tenaga kesehatan yang ia setujui. Pilih dengan cermat apa yang disertakan."
+            "value" : "Untuk tenaga kesehatan yang disetujui klien. Pilih dengan cermat apa yang disertakan."
           }
         },
         "it" : {
@@ -91616,7 +91616,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yetkilendirdiği bir sağlık uzmanı için. Nelerin ekleneceğini dikkatle seçin."
+            "value" : "Müşterinin yetkilendirdiği bir sağlık uzmanı için. Nelerin ekleneceğini dikkatle seçin."
           }
         }
       }
@@ -92234,7 +92234,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "prontuario"
+            "value" : "ficha"
           }
         },
         "pt-PT" : {
@@ -93878,7 +93878,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر إنشاء ملف PDF. حاولي مرة أخرى."
+            "value" : "تعذّر إنشاء ملف PDF. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -95498,7 +95498,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تم تصدير السجل بالعناصر التي اخترتِها. تبقى الصور والملاحظات الداخلية خاصة ما لم تضمّنيها."
+            "value" : "تم تصدير السجل بالعناصر المختارة. تبقى الصور والملاحظات الداخلية خاصة ما لم تُضمَّن."
           }
         },
         "de" : {
@@ -95564,7 +95564,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O prontuário foi exportado com os itens que você escolheu. Fotos e notas internas continuam privadas, a menos que você as tenha incluído."
+            "value" : "A ficha foi exportada com os itens que você escolheu. Fotos e notas internas continuam privadas, a menos que você as tenha incluído."
           }
         },
         "pt-PT" : {
@@ -96284,7 +96284,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Exportar prontuário"
+            "value" : "Exportar ficha"
           }
         },
         "pt-PT" : {
@@ -106935,6 +106935,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Henüz alerji testi yok."
+          }
+        }
+      }
+    },
+    "health.patch.openHint" : {
+      "comment" : "VoiceOver hint on a saved patch test row: tapping opens it to change it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح اختبار الحساسية هذا لتعديله."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet diesen Allergietest zum Ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens this patch test to change it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens this patch test to change it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta prueba de alergia para cambiarla."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta prueba de alergia para cambiarla."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta prueba de alergia para cambiarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre ce test cutané pour le modifier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस एलर्जी टेस्ट को बदलने के लिए खोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuka uji alergi ini untuk diubah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre questo patch test per modificarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre este teste de alergia para alterar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre este teste de alergia para o alterar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu alerji testini değiştirmek için açar."
           }
         }
       }
@@ -124706,7 +124796,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذه الملاحظة. حاولي مرة أخرى."
+            "value" : "تعذّر حفظ هذه الملاحظة. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -124880,49 +124970,49 @@
       }
     },
     "incident.followUp.detail" : {
-      "comment" : "4.9 toggle",
+      "comment" : "4.9 toggle subtitle while notifications are allowed: a generic reminder rings tomorrow morning.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يذكّرك بالاطمئنان عليها غدًا"
+            "value" : "يذكّرك غدًا بالسؤال عن العميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erinnert dich, dich morgen zu melden"
+            "value" : "Erinnert dich morgen ans Nachfragen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminds you to check in tomorrow"
+            "value" : "Reminds you tomorrow to check on the client"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reminds you to check in tomorrow"
+            "value" : "Reminds you tomorrow to check on the client"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te recuerda contactarla mañana"
+            "value" : "Te recuerda escribir al cliente mañana"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te recuerda contactarla mañana"
+            "value" : "Te recuerda escribirle al cliente mañana"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Te recuerda contactarla mañana"
+            "value" : "Te recuerda escribirle al cliente mañana"
           }
         },
         "fr" : {
@@ -124934,19 +125024,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कल हालचाल पूछने की याद दिलाता है"
+            "value" : "कल क्लाइंट का हालचाल पूछने की याद दिलाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengingatkan kamu untuk menghubungi besok"
+            "value" : "Mengingatkan kamu untuk menghubungi klien besok"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ti ricorda di sentirla domani"
+            "value" : "Ti ricorda di risentire il cliente domani"
           }
         },
         "pt-BR" : {
@@ -124958,13 +125048,193 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrete para falar com o cliente amanhã"
+            "value" : "Lembra-o de falar com o cliente amanhã"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yarın haber vermenizi hatırlatır"
+            "value" : "Yarın haber almanı hatırlatır"
+          }
+        }
+      }
+    },
+    "incident.followUp.detailNoAlerts" : {
+      "comment" : "4.9 toggle subtitle when notifications are off: the note is marked 'To follow up' on the client's record, no reminder rings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبقى معلَّمًا في السجل حتى إيقافه"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bleibt in der Akte markiert, bis du es ausschaltest"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Marked on the record until you turn it off"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marked on the record until you turn it off"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Queda marcado en la ficha hasta que lo desactives"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Queda marcado en la ficha hasta que lo apagues"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Queda marcado en la ficha hasta que lo apagues"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reste signalé dans le dossier jusqu'à ce que vous le désactiviez"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब तक आप बंद न करें, रिकॉर्ड में चिह्नित रहता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tetap ditandai di berkas sampai kamu mematikannya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Resta segnato nella scheda finché non lo disattivi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fica marcado na ficha até você desligar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fica marcado na ficha até o desligar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kapatana kadar dosyada işaretli kalır"
+          }
+        }
+      }
+    },
+    "incident.followUp.pending" : {
+      "comment" : "Chip on a reaction note in the client's history while 'Follow up with the client' is on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "للمتابعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nachfragen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To follow up"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "To follow up"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pendiente de seguimiento"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por dar seguimiento"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Por dar seguimiento"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "À suivre"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉलो-अप बाकी"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Perlu ditindaklanjuti"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da ricontattare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para acompanhar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Para acompanhar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Takip edilecek"
           }
         }
       }
@@ -125066,85 +125336,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُقفل بعد 24 ساعة من حفظها. بعد ذلك لا يمكن تعديلها."
+            "value" : "بعد الحفظ، لا يمكن تعديل هذه الملاحظة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie wird 24 Stunden nach dem Speichern gesperrt. Danach lässt sie sich nicht mehr bearbeiten."
+            "value" : "Nach dem Speichern lässt sich diese Notiz nicht mehr bearbeiten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It locks 24 hours after you save it. After that it cannot be edited."
+            "value" : "Once saved, this note cannot be edited."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It locks 24 hours after you save it. After that it cannot be edited."
+            "value" : "Once saved, this note cannot be edited."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se bloquea 24 horas después de guardarla. Después ya no se puede editar."
+            "value" : "Una vez guardada, esta nota no se puede editar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se bloquea 24 horas después de guardarla. Después ya no se puede editar."
+            "value" : "Una vez guardada, esta nota no se puede editar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se bloquea 24 horas después de guardarla. Después ya no se puede editar."
+            "value" : "Una vez guardada, esta nota no se puede editar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle se verrouille 24 heures après l'enregistrement. Ensuite, elle ne peut plus être modifiée."
+            "value" : "Une fois enregistrée, cette note ne peut plus être modifiée."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेजने के 24 घंटे बाद लॉक हो जाता है। उसके बाद संपादित नहीं हो सकता।"
+            "value" : "सहेजने के बाद यह नोट बदला नहीं जा सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dikunci 24 jam setelah disimpan. Setelah itu tidak bisa diedit."
+            "value" : "Setelah disimpan, catatan ini tidak bisa diedit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si blocca 24 ore dopo il salvataggio. Dopo non si può più modificare."
+            "value" : "Una volta salvata, questa nota non si può più modificare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela é bloqueada 24 horas depois de salva. Depois disso, não pode ser editada."
+            "value" : "Depois de salva, esta anotação não pode ser editada."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É bloqueada 24 horas depois de guardada. Depois disso, não pode ser editada."
+            "value" : "Depois de guardada, esta nota não pode ser editada."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kaydettikten 24 saat sonra kilitlenir. Ondan sonra düzenlenemez."
+            "value" : "Kaydedildikten sonra bu not düzenlenemez."
           }
         }
       }
@@ -125235,96 +125505,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Kaydetmek için ne olduğunu ve şiddetini seçin."
-          }
-        }
-      }
-    },
-    "incident.needsSymptom" : {
-      "comment" : "4.9 hint under the disabled button",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "اختاري ما حدث لتتمكني من الحفظ."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wähle aus, was passiert ist, um zu speichern."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Choose what happened to save."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choose what happened to save."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige qué pasó para guardar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige qué pasó para guardar."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Elige qué pasó para guardar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Choisissez ce qui s'est passé pour enregistrer."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "सहेजने के लिए चुनें कि क्या हुआ।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pilih apa yang terjadi untuk menyimpan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Scegli cosa è successo per salvare."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha o que aconteceu para salvar."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Escolha o que aconteceu para guardar."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kaydetmek için ne olduğunu seçin."
           }
         }
       }
@@ -125599,6 +125779,96 @@
         }
       }
     },
+    "incident.row.openHint" : {
+      "comment" : "VoiceOver hint on a reaction note row in the client's history: tapping opens the note.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يفتح هذه الملاحظة ومتابعتها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öffnet diese Notiz und das Nachfragen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opens this note and its follow-up."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opens this note and its follow-up."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta nota y su seguimiento."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta nota y su seguimiento."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta nota y su seguimiento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvre cette note et son suivi."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह नोट और उसका फ़ॉलो-अप खोलता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Membuka catatan ini dan tindak lanjutnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apre questa nota e il suo seguito."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta anotação e o acompanhamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abre esta nota e o acompanhamento."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu notu ve takibini açar."
+          }
+        }
+      }
+    },
     "incident.save" : {
       "comment" : "4.9 button",
       "extractionState" : "manual",
@@ -125672,7 +125942,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salvar no prontuário"
+            "value" : "Salvar na ficha"
           }
         },
         "pt-PT" : {
@@ -125876,85 +126146,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أصبح في سجل %@ هذا الإدخال بتاريخ ووقت اليوم. لا يمكن تعديله."
+            "value" : "أصبحت هذه الملاحظة في سجل %@ بتاريخ اليوم ووقته."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akte von %@ enthält jetzt diese Notiz mit heutigem Datum und Uhrzeit. Sie lässt sich nicht bearbeiten."
+            "value" : "Die Akte von %@ enthält jetzt diese Notiz mit heutigem Datum und Uhrzeit."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@'s record now has this entry with today's date and time. It cannot be edited."
+            "value" : "%@'s record now has this note, with today's date and time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@'s record now has this entry with today's date and time. It cannot be edited."
+            "value" : "%@'s record now has this note, with today's date and time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar."
+            "value" : "La ficha de %@ ahora tiene esta nota, con la fecha y la hora de hoy."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar."
+            "value" : "La ficha de %@ ahora tiene esta nota, con la fecha y la hora de hoy."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La ficha de %@ ahora tiene esta entrada con la fecha y hora de hoy. No se puede editar."
+            "value" : "La ficha de %@ ahora tiene esta nota, con la fecha y la hora de hoy."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le dossier de %@ contient maintenant cette entrée avec la date et l'heure d'aujourd'hui. Elle ne peut pas être modifiée."
+            "value" : "Le dossier de %@ contient maintenant cette note, avec la date et l'heure d'aujourd'hui."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ के रिकॉर्ड में अब आज की तारीख और समय के साथ यह प्रविष्टि है। इसे संपादित नहीं किया जा सकता।"
+            "value" : "%@ के रिकॉर्ड में अब आज की तारीख और समय के साथ यह नोट है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Berkas %@ kini memiliki entri ini dengan tanggal dan jam hari ini. Entri ini tidak bisa diedit."
+            "value" : "Berkas %@ kini memuat catatan ini, dengan tanggal dan jam hari ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La scheda di %@ ora contiene questa voce con data e ora di oggi. Non si può modificare."
+            "value" : "La scheda di %@ ora contiene questa nota, con data e ora di oggi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O prontuário de %@ agora tem esta entrada com a data e a hora de hoje. Ela não pode ser editada."
+            "value" : "A ficha de %@ agora tem esta anotação, com a data e a hora de hoje."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A ficha de %@ tem agora esta entrada com a data e a hora de hoje. Não pode ser editada."
+            "value" : "A ficha de %@ tem agora esta nota, com a data e a hora de hoje."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ dosyasında artık bugünün tarih ve saatiyle bu kayıt var. Düzenlenemez."
+            "value" : "%@ dosyasında artık bugünün tarih ve saatiyle bu not var."
           }
         }
       }
@@ -126032,7 +126302,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotado no prontuário."
+            "value" : "Anotado na ficha."
           }
         },
         "pt-PT" : {
@@ -126854,7 +127124,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reaksiyonu kaydet"
+            "value" : "Reaksiyon kaydet"
           }
         }
       }
@@ -127125,6 +127395,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Ne oldu"
+          }
+        }
+      }
+    },
+    "incidentDetail.followUp.detail" : {
+      "comment" : "Subtitle of the 'Follow up with the client' switch on a saved reaction note: she turns it off once she has checked in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُرجى إيقافه بعد السؤال عن العميل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schalte es aus, sobald du nachgefragt hast"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn it off once you have checked on the client"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Turn it off once you have checked on the client"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desactívalo cuando ya hayas hablado con el cliente"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apágalo cuando ya hayas hablado con el cliente"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apágalo cuando ya hayas hablado con el cliente"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Désactivez-le une fois que vous avez pris des nouvelles"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हालचाल पूछने के बाद इसे बंद करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Matikan setelah kamu menghubungi klien"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Disattivalo dopo aver sentito il cliente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desligue depois de falar com o cliente"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desligue depois de falar com o cliente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Haber aldıktan sonra kapatın"
+          }
+        }
+      }
+    },
+    "incidentDetail.message" : {
+      "comment" : "Primary button on a saved reaction note: opens a message to the client. %@ is the client's first name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مراسلة %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ schreiben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message %@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Message %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escribir a %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escribirle a %@"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escribirle a %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Écrire à %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को मैसेज करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim pesan ke %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scrivi a %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mandar mensagem para %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar mensagem a %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kişisine yaz"
+          }
+        }
+      }
+    },
+    "incidentDetail.title" : {
+      "comment" : "Title of a saved reaction note opened from the client's record (read only, with its follow-up switch).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ملاحظة التفاعل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reaktionsnotiz"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reaction note"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reaction note"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota de reacción"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota de reacción"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota de reacción"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Note de réaction"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रतिक्रिया नोट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catatan reaksi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota di reazione"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anotação de reação"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nota de reação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reaksiyon notu"
           }
         }
       }
@@ -134415,6 +134955,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Daha fazla"
+          }
+        }
+      }
+    },
+    "messageClient.aftercare.none" : {
+      "comment" : "Message sheet, under the preview of the Aftercare reply, for her eyes only: the visit's service has no aftercare text of hers, so the message carries no care tips (the app gives no advice of its own).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يوجد قالب عناية لهذه الخدمة، لذا لا تتضمن الرسالة نصائح عناية. يمكن إضافته في الخدمات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Leistung hat keine Nachsorge-Vorlage, deshalb enthält die Nachricht keine Pflegetipps. Du kannst eine unter Leistungen anlegen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This service has no aftercare template, so the message has no care tips. You can add one in Services."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This service has no aftercare template, so the message has no care tips. You can add one in Services."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este servicio no tiene plantilla de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes añadir una en Servicios."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este servicio no tiene plantilla de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes agregar una en Servicios."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este servicio no tiene plantilla de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes agregar una en Servicios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette prestation n'a pas de modèle de conseils : le message ne contient donc pas de conseils. Vous pouvez en ajouter un dans Prestations."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस सेवा का देखभाल का टेम्पलेट नहीं है, इसलिए संदेश में देखभाल के सुझाव नहीं हैं। आप इसे सेवाएँ में जोड़ सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Layanan ini belum punya templat perawatan, jadi pesannya tanpa tips perawatan. Kamu bisa menambahkannya di Layanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo servizio non ha un modello di indicazioni, quindi il messaggio non contiene consigli. Puoi aggiungerne uno in Servizi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este serviço não tem modelo de cuidados, então a mensagem vai sem dicas de cuidados. Você pode criar um em Serviços."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este serviço não tem modelo de cuidados, por isso a mensagem segue sem dicas de cuidados. Pode criar um em Serviços."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu hizmetin bakım şablonu yok, bu yüzden mesajda bakım önerisi yok. Hizmetler bölümünden şablon ekleyebilirsiniz."
           }
         }
       }
@@ -145597,6 +146227,96 @@
         }
       }
     },
+    "noShowMark.done.book" : {
+      "comment" : "No-show done screen, primary: book the client again for the same service.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حجز وقت جديد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neuen Termin buchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Book a new time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Book a new time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reservar otra hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agendar otra hora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agendar otra hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réserver un autre créneau"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नया समय बुक करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pesan waktu baru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prenota un nuovo orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agendar outro horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Marcar outro horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeni saat ayarla"
+          }
+        }
+      }
+    },
     "noShowMark.done.counted" : {
       "comment" : "Confirmation: the visit was marked as a no-show that counts.",
       "extractionState" : "manual",
@@ -145773,6 +146493,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Mazeretli olarak işaretlendi. Sayılmaz."
+          }
+        }
+      }
+    },
+    "noShowMark.done.history" : {
+      "comment" : "No-show done screen: opens the client's no-show history.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض سجل عدم الحضور"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nichterscheinen ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See no-show history"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "See no-show history"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver historial de inasistencias"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver historial de inasistencias"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver historial de inasistencias"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voir l'historique des absences"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "न आने का इतिहास देखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lihat riwayat tidak hadir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedi i mancati appuntamenti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver histórico de faltas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver histórico de faltas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gelmeme geçmişini gör"
           }
         }
       }
@@ -146943,6 +147753,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gelmedi işareti ancak randevu saati başladıktan sonra konabilir."
+          }
+        }
+      }
+    },
+    "noShowMark.unavailable.closed" : {
+      "comment" : "No-show sheet opened on a visit that is already closed (completed, canceled or already marked).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذه الزيارة مغلقة بالفعل، لذا لا يمكن تسجيلها كعدم حضور."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Termin ist schon abgeschlossen und kann nicht mehr als nicht erschienen markiert werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This visit is already closed, so it cannot be marked as a no-show."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This visit is already closed, so it cannot be marked as a no-show."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya está cerrada, así que no se puede marcar inasistencia."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya está cerrada, así que no se puede marcar inasistencia."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita ya está cerrada, así que no se puede marcar inasistencia."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce rendez-vous est déjà clos : on ne peut plus le marquer comme absence."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे 'नहीं आए' चिह्नित नहीं किया जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunjungan ini sudah selesai, jadi tidak bisa ditandai tidak hadir."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo appuntamento è già chiuso, quindi non si può segnare come mancato."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este atendimento já foi encerrado, então não dá para marcar falta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este atendimento já está encerrado, por isso não é possível marcar falta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu randevu zaten kapandı, gelmedi olarak işaretlenemez."
           }
         }
       }
@@ -168127,6 +169027,96 @@
         }
       }
     },
+    "patch.edit.title" : {
+      "comment" : "Title of the patch test sheet when she opens a saved test to change it (the result she read later, the date, a note).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعديل اختبار الحساسية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Allergietest bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit patch test"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Edit patch test"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar prueba de alergia"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar prueba de alergia"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar prueba de alergia"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifier le test cutané"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी टेस्ट बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ubah uji alergi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifica patch test"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar teste de alergia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Editar teste de alergia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alerji testini düzenle"
+          }
+        }
+      }
+    },
     "patch.hours" : {
       "comment" : "Field label: how long the skin was watched",
       "extractionState" : "manual",
@@ -168753,6 +169743,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Alerji testini kaydet"
+          }
+        }
+      }
+    },
+    "patch.saveChanges" : {
+      "comment" : "Primary button of the patch test sheet when she opened a saved test: saves her changes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ التغييرات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Änderungen speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save changes"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save changes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar cambios"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar cambios"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar cambios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer les modifications"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलाव सहेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan perubahan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva modifiche"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar alterações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar alterações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Değişiklikleri kaydet"
           }
         }
       }
@@ -189488,91 +190568,91 @@
       }
     },
     "quickReplies.default.aftercare.text" : {
-      "comment" : "Built-in reply after a visit: the service aftercare text ({aftercare}, own line) and the check-in link ({link}, own line). Keep {name} {service} {aftercare} {link}.",
+      "comment" : "Built-in reply after a visit: the service's own aftercare text ({aftercare}, own line; removed when the service has none) and, on the last line, the check-in invitation with its link ({link}; the whole line is removed when the visit has no check-in link). Keep {name} {service} {aftercare} {link}.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! بعد {service}:\n{aftercare}\nإذا بدا أي شيء غير معتاد، يُرجى مراسلتي. وبعد يوم أو يومين، يمكنك إخباري بنقرة واحدة كيف حالك:\n{link}"
+            "value" : "مرحبًا {name}! بعد {service}:\n{aftercare}\nإذا بدا أي شيء غير معتاد، يُرجى مراسلتي.\nوبعد يوم أو يومين، يمكنك إخباري بنقرة واحدة كيف حالك: {link}"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo {name}! Nach {service}:\n{aftercare}\nFalls Ihnen etwas ungewöhnlich vorkommt, schreiben Sie mir. Sagen Sie mir in ein, zwei Tagen mit einem Tipp, wie es Ihnen geht:\n{link}"
+            "value" : "Hallo {name}! Nach {service}:\n{aftercare}\nFalls Ihnen etwas ungewöhnlich vorkommt, schreiben Sie mir.\nSagen Sie mir in ein, zwei Tagen mit einem Tipp, wie es Ihnen geht: {link}"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me.\nIn a day or two, tell me how you feel in one tap: {link}"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me.\nIn a day or two, tell me how you feel in one tap: {link}"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme.\nEn uno o dos días, cuéntame con un toque cómo te sientes: {link}"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme.\nEn uno o dos días, cuéntame con un toque cómo te sientes: {link}"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme.\nEn uno o dos días, cuéntame con un toque cómo te sientes: {link}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Après {service} :\n{aftercare}\nSi quelque chose vous semble inhabituel, écrivez-moi. Dans un jour ou deux, dites-moi en un seul geste comment vous vous sentez :\n{link}"
+            "value" : "Bonjour {name} ! Après {service} :\n{aftercare}\nSi quelque chose vous semble inhabituel, écrivez-moi.\nDans un jour ou deux, dites-moi en un seul geste comment vous vous sentez : {link}"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! {service} के बाद:\n{aftercare}\nकुछ भी ठीक न लगे तो मुझे संदेश करें। एक-दो दिन में एक टैप में बताइए कि आप कैसा महसूस कर रहे हैं:\n{link}"
+            "value" : "नमस्ते {name}! {service} के बाद:\n{aftercare}\nकुछ भी ठीक न लगे तो मुझे संदेश करें।\nएक-दो दिन में एक टैप में बताइए कि आप कैसा महसूस कर रहे हैं: {link}"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo {name}! Setelah {service}:\n{aftercare}\nJika ada yang terasa tidak biasa, kabari saya. Dalam satu atau dua hari, beri tahu saya perasaan Anda dengan satu ketukan:\n{link}"
+            "value" : "Halo {name}! Setelah {service}:\n{aftercare}\nJika ada yang terasa tidak biasa, kabari saya.\nDalam satu atau dua hari, beri tahu saya perasaan Anda dengan satu ketukan: {link}"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao {name}! Dopo {service}:\n{aftercare}\nSe noti qualcosa di strano, scrivimi. Tra un giorno o due, dimmi con un tocco come ti senti:\n{link}"
+            "value" : "Ciao {name}! Dopo {service}:\n{aftercare}\nSe noti qualcosa di strano, scrivimi.\nTra un giorno o due, dimmi con un tocco come ti senti: {link}"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo parecer estranho, me avise. Daqui a um ou dois dias, me conte com um toque como você está:\n{link}"
+            "value" : "Oi, {name}! Depois de {service}:\n{aftercare}\nSe algo parecer estranho, me avise.\nDaqui a um ou dois dias, me conte com um toque como você está: {link}"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo lhe parecer estranho, avise-me. Daqui a um ou dois dias, diga-me com um toque como está:\n{link}"
+            "value" : "Olá, {name}! Depois de {service}:\n{aftercare}\nSe algo lhe parecer estranho, avise-me.\nDaqui a um ou dois dias, diga-me com um toque como está: {link}"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba {name}! {service} sonrası:\n{aftercare}\nBir şey normal gelmezse bana yazın. Bir iki gün içinde nasıl hissettiğinizi tek dokunuşla bildirin:\n{link}"
+            "value" : "Merhaba {name}! {service} sonrası:\n{aftercare}\nBir şey normal gelmezse bana yazın.\nBir iki gün içinde nasıl hissettiğinizi tek dokunuşla bildirin: {link}"
           }
         }
       }
@@ -189663,6 +190743,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Merhaba {name}! {service} sonrası: bölgeyi temiz tutun, bugün sıcaktan ve doğrudan güneşten kaçının; bir şey normal gelmezse bana yazın."
+          }
+        }
+      }
+    },
+    "quickReplies.default.aftercare.text.v2" : {
+      "comment" : "The second wording of the built-in Aftercare reply, kept so an unedited reply is upgraded. Keep {name} {service} {aftercare} {link}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! بعد {service}:\n{aftercare}\nإذا بدا أي شيء غير معتاد، يُرجى مراسلتي. وبعد يوم أو يومين، يمكنك إخباري بنقرة واحدة كيف حالك:\n{link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Nach {service}:\n{aftercare}\nFalls Ihnen etwas ungewöhnlich vorkommt, schreiben Sie mir. Sagen Sie mir in ein, zwei Tagen mit einem Tipp, wie es Ihnen geht:\n{link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message me. In a day or two, tell me how you feel in one tap:\n{link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Después de {service}:\n{aftercare}\nSi notas algo raro, escríbeme. En uno o dos días, cuéntame con un toque cómo te sientes:\n{link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Après {service} :\n{aftercare}\nSi quelque chose vous semble inhabituel, écrivez-moi. Dans un jour ou deux, dites-moi en un seul geste comment vous vous sentez :\n{link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! {service} के बाद:\n{aftercare}\nकुछ भी ठीक न लगे तो मुझे संदेश करें। एक-दो दिन में एक टैप में बताइए कि आप कैसा महसूस कर रहे हैं:\n{link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Setelah {service}:\n{aftercare}\nJika ada yang terasa tidak biasa, kabari saya. Dalam satu atau dua hari, beri tahu saya perasaan Anda dengan satu ketukan:\n{link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! Dopo {service}:\n{aftercare}\nSe noti qualcosa di strano, scrivimi. Tra un giorno o due, dimmi con un tocco come ti senti:\n{link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo parecer estranho, me avise. Daqui a um ou dois dias, me conte com um toque como você está:\n{link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Cuidados depois de {service}:\n{aftercare}\nSe algo lhe parecer estranho, avise-me. Daqui a um ou dois dias, diga-me com um toque como está:\n{link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! {service} sonrası:\n{aftercare}\nBir şey normal gelmezse bana yazın. Bir iki gün içinde nasıl hissettiğinizi tek dokunuşla bildirin:\n{link}"
           }
         }
       }
@@ -195614,7 +196784,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتبي السبب. يُحفظ في السجل."
+            "value" : "يُرجى كتابة السبب. يُحفظ في السجل."
           }
         },
         "de" : {
@@ -196694,7 +197864,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت قراءة هذا السجل. حاولي مرة أخرى."
+            "value" : "تعذّرت قراءة هذا السجل. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -196760,7 +197930,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível ler este prontuário. Tente de novo."
+            "value" : "Não foi possível ler esta ficha. Tente de novo."
           }
         },
         "pt-PT" : {
@@ -196784,7 +197954,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حاولي مرة أخرى"
+            "value" : "إعادة المحاولة"
           }
         },
         "de" : {
@@ -196874,7 +198044,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر حفظ هذا التغيير. حاولي مرة أخرى."
+            "value" : "تعذّر حفظ هذا التغيير. يُرجى المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -197030,7 +198200,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir o prontuário"
+            "value" : "Não foi possível abrir a ficha"
           }
         },
         "pt-PT" : {
@@ -197210,7 +198380,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Carregando o prontuário"
+            "value" : "Carregando a ficha"
           }
         },
         "pt-PT" : {
@@ -197684,13 +198854,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ربما حُذفت. ارجعي إلى القائمة."
+            "value" : "ربما حُذف هذا العميل. يُرجى الرجوع إلى القائمة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie wurde möglicherweise gelöscht. Geh zurück zur Liste."
+            "value" : "Dieses Profil wurde möglicherweise gelöscht. Geh zurück zur Liste."
           }
         },
         "en" : {
@@ -197708,19 +198878,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado. Vuelve a la lista."
+            "value" : "Puede que este cliente se haya eliminado. Vuelve a la lista."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado. Vuelve a la lista."
+            "value" : "Puede que este cliente se haya eliminado. Vuelve a la lista."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puede que se haya eliminado. Vuelve a la lista."
+            "value" : "Puede que este cliente se haya eliminado. Vuelve a la lista."
           }
         },
         "fr" : {
@@ -197732,19 +198902,19 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "शायद उसे हटा दिया गया है। सूची पर वापस जाएँ।"
+            "value" : "शायद इस क्लाइंट को हटा दिया गया है। सूची पर वापस जाएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mungkin sudah dihapus. Kembali ke daftar."
+            "value" : "Klien ini mungkin sudah dihapus. Kembali ke daftar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Potrebbe essere stata eliminata. Torna all'elenco."
+            "value" : "Questo cliente potrebbe essere stato eliminato. Torna all'elenco."
           }
         },
         "pt-BR" : {
@@ -197756,13 +198926,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode ter sido apagada. Volte à lista."
+            "value" : "Este cliente pode ter sido apagado. Volte à lista."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silinmiş olabilir. Listeye dönün."
+            "value" : "Bu müşteri silinmiş olabilir. Listeye dönün."
           }
         }
       }
@@ -198740,7 +199910,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Histórico do prontuário"
+            "value" : "Histórico da ficha"
           }
         },
         "pt-PT" : {
@@ -208929,6 +210099,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Açıldı"
+          }
+        }
+      }
+    },
+    "runningLate.reschedule" : {
+      "comment" : "Running late sheet, under 'Tell' on each client row once the delay is long (30 min or more): opens Reschedule for that visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة جدولة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verschieben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reschedule"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reschedule"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar la cita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reprogramar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reprogramar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "समय बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jadwalkan ulang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remarcar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remarcar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ertele"
           }
         }
       }
@@ -250118,61 +251378,61 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحوادث"
+            "value" : "التفاعلات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorfälle"
+            "value" : "Reaktionen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Incidents"
+            "value" : "Reactions"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incidents"
+            "value" : "Reactions"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incidencias"
+            "value" : "Reacciones"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incidencias"
+            "value" : "Reacciones"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incidencias"
+            "value" : "Reacciones"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Incidents"
+            "value" : "Réactions"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "घटनाएँ"
+            "value" : "प्रतिक्रियाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kejadian"
+            "value" : "Reaksi"
           }
         },
         "it" : {
@@ -250184,19 +251444,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intercorrências"
+            "value" : "Reações"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocorrências"
+            "value" : "Reações"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olaylar"
+            "value" : "Reaksiyonlar"
           }
         }
       }
@@ -250208,61 +251468,61 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تسجيل حادثة"
+            "value" : "تسجيل تفاعل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vorfall notieren"
+            "value" : "Reaktion festhalten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Note an incident"
+            "value" : "Log a reaction"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Note an incident"
+            "value" : "Log a reaction"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar incidencia"
+            "value" : "Anotar una reacción"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar incidencia"
+            "value" : "Anotar una reacción"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anotar incidencia"
+            "value" : "Anotar una reacción"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noter un incident"
+            "value" : "Noter une réaction"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "घटना दर्ज करें"
+            "value" : "प्रतिक्रिया दर्ज करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catat kejadian"
+            "value" : "Catat reaksi"
           }
         },
         "it" : {
@@ -250274,19 +251534,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registrar intercorrência"
+            "value" : "Anotar uma reação"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Registar ocorrência"
+            "value" : "Registar uma reação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olay not et"
+            "value" : "Reaksiyon kaydet"
           }
         }
       }
@@ -250298,61 +251558,61 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد حوادث مسجلة لهذه الزيارة."
+            "value" : "لا توجد تفاعلات مسجلة لهذه الزيارة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kein Vorfall zu diesem Besuch notiert."
+            "value" : "Zu diesem Besuch ist keine Reaktion festgehalten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No incident noted for this visit."
+            "value" : "No reaction logged for this visit."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No incident noted for this visit."
+            "value" : "No reaction logged for this visit."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay incidencias anotadas en esta visita."
+            "value" : "No hay reacciones anotadas en esta visita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay incidencias anotadas en esta visita."
+            "value" : "No hay reacciones anotadas en esta visita."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay incidencias anotadas en esta visita."
+            "value" : "No hay reacciones anotadas en esta visita."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun incident noté pour cette visite."
+            "value" : "Aucune réaction notée pour cette visite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस विज़िट के लिए कोई घटना दर्ज नहीं।"
+            "value" : "इस विज़िट के लिए कोई प्रतिक्रिया दर्ज नहीं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada kejadian yang dicatat untuk kunjungan ini."
+            "value" : "Tidak ada reaksi yang dicatat untuk kunjungan ini."
           }
         },
         "it" : {
@@ -250364,19 +251624,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma intercorrência registrada neste atendimento."
+            "value" : "Nenhuma reação anotada neste atendimento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma ocorrência registada neste atendimento."
+            "value" : "Nenhuma reação registada neste atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu ziyaret için olay not edilmedi."
+            "value" : "Bu ziyaret için kaydedilmiş reaksiyon yok."
           }
         }
       }
@@ -253257,6 +254517,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hâlâ fotoğraf ekleyebilirsiniz. Yazılanı değiştirmek için ziyaret ayrıntılarından düzeltme ekleyin."
+          }
+        }
+      }
+    },
+    "visitForm.locked.openDetails" : {
+      "comment" : "Visit form on a locked record, under the notice that says corrections are added from the visit's details: opens them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فتح تفاصيل الزيارة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Details des Besuchs öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open visit details"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Open visit details"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir detalles de la visita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir detalles de la visita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir detalles de la visita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ouvrir les détails de la visite"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट का विवरण खोलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buka detail kunjungan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apri i dettagli della visita"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir detalhes do atendimento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abrir detalhes do atendimento"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ziyaret ayrıntılarını aç"
           }
         }
       }

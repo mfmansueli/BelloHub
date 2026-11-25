@@ -30,7 +30,8 @@ enum ClientListBuilder {
                 calendar: calendar
             ).isEmpty
             winBack += FollowUpPlanner.winBack(
-                clients: [client], appointments: own, marks: ownMarks, now: now, calendar: calendar
+                clients: [client], appointments: own, services: services, marks: ownMarks, now: now,
+                calendar: calendar
             )
             let walkIns = ownMarks.filter(\.isWalkInVisit)
             // A client seen only as a walk-in has been seen: she is not "New".

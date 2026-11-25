@@ -49,6 +49,52 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
     }
 
+    /// WORK-07: a guest is added to a booked visit she made herself; the length follows and the name is kept.
+    /// WORK-24: a long delay offers Reschedule on each client's row, over the running-late sheet.
+    func testRunningLateOffersReschedule() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.scrollToAndTap("appointment.runningLateButton")
+        XCTAssertTrue(app.element("runningLate.form").waitForExistence(timeout: 10))
+        XCTAssertFalse(app.button(withPrefix: "runningLate.reschedule.").exists, "a short delay only tells")
+        app.tapButton("runningLate.delay.30")
+        let reschedule = app.button(withPrefix: "runningLate.reschedule.")
+        XCTAssertTrue(reschedule.waitForExistence(timeout: 5))
+        reschedule.tap()
+        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 10), "Reschedule did not open")
+        app.tapButton("reschedule.closeButton")
+        XCTAssertTrue(app.element("runningLate.form").waitForExistence(timeout: 5), "back on the running-late sheet")
+    }
+
+    func testAddAGuestToABookedVisit() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.tapButton("appointment.editButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForExistence(timeout: 8), "Edit did not open")
+        let length = app.element("appointmentEdit.length")
+        XCTAssertTrue(length.waitForExistence(timeout: 5))
+        let before = length.label
+        XCTAssertFalse(app.buttons["appointmentEdit.saveButton"].isEnabled, "nothing changed yet")
+        app.scrollUntilHittable(app.buttons["appointmentEdit.addGuestButton"])
+        app.tapButton("appointmentEdit.addGuestButton")
+        let field = app.textFields["appointmentEdit.guestField.0"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Carla")
+        XCTAssertNotEqual(length.label, before, "a guest adds the service's time")
+        app.tapButton("appointmentEdit.saveButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForNonExistence(timeout: 8))
+
+        app.tapButton("appointment.editButton")
+        let saved = app.textFields["appointmentEdit.guestField.0"]
+        app.scrollUntilHittable(saved)
+        XCTAssertEqual(saved.value as? String, "Carla", "the guest's name is kept")
+    }
+
     /// D62-8 (WORK-08): the client said yes on WhatsApp; "She confirmed" ends "No answer yet".
     func testSheConfirmedEndsNoAnswerYet() {
         let app = XCUIApplication.launchedOnAppointments()
@@ -71,6 +117,11 @@ final class AppointmentUITests: XCTestCase {
         app.tapButton("noShowMark.confirmButton")
 
         XCTAssertTrue(app.element("noShowMark.done").waitForExistence(timeout: 10))
+        // WORK-23: the done screen leads on: a new time, or the client's no-show history.
+        XCTAssertTrue(app.buttons["noShowMark.done.bookButton"].exists)
+        app.tapButton("noShowMark.done.historyButton")
+        XCTAssertTrue(app.element("noShowMark.done").waitForNonExistence(timeout: 8), "the history did not open")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tapButton("noShowMark.doneButton")
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
     }

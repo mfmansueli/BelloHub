@@ -18,6 +18,8 @@ enum RecordRoute: Hashable, Sendable {
 enum RecordSheet: Hashable, Identifiable, Sendable {
     /// 4.9 Incident, optionally tied to the visit it happened in (by its record, or by the appointment's record).
     case incident(clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil)
+    /// A saved incident opened from the record (WORK-03): the note, its follow-up and the next steps.
+    case incidentDetail(clientID: UUID, incidentID: UUID)
     /// 4.10 ExportRecord.
     case exportRecord(clientID: UUID)
     /// Photos that belong to no visit, to place each one in the visit it came from.

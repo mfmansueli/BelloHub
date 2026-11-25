@@ -14,11 +14,11 @@ struct ClientMessageContentView: View {
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil
     ) {
         _viewModel = State(initialValue: ClientMessageViewModel(
             request: request, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, links: links
         ))
     }
 
@@ -87,20 +87,34 @@ struct ClientMessageContentView: View {
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("clientMessage.summary")
-                Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
-                    .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("clientMessage.subtitle")
-                BelloNoteField(
-                    title: Text("messageClient.replies"), text: $viewModel.draft, identifier: "clientMessage.draft"
-                )
-                outcome
+                if viewModel.hasNoFormLink {
+                    noFormLink
+                } else {
+                    Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
+                        .font(Typography.body).foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("clientMessage.subtitle")
+                    BelloNoteField(
+                        title: Text("messageClient.replies"), text: $viewModel.draft, identifier: "clientMessage.draft"
+                    )
+                    outcome
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
         .accessibilityIdentifier("clientMessage.form")
         .scrollDismissesKeyboard(.interactively)
-        .safeAreaInset(edge: .bottom) { openButton }
+        .safeAreaInset(edge: .bottom) {
+            if !viewModel.hasNoFormLink { openButton }
+        }
+    }
+
+    /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
+    /// paper form at the visit, kept in Health and consents (D60).
+    private var noFormLink: some View {
+        InlineNotice(style: .info, title: "clientMessage.healthForm.noLink.title",
+                     message: "clientMessage.healthForm.noLink.message")
+            .accessibilityIdentifier("clientMessage.healthForm.noLink")
     }
 
     @ViewBuilder
