@@ -23,6 +23,8 @@ final class MainNavigation {
     var calendarPath = NavigationPath()
     var alertsPath = NavigationPath()
     var morePath: [MoreRoute] = []
+    /// A place on the Alerts list to scroll to, set by a tapped notification; Alerts clears it once it is shown.
+    var alertsFocus: AlertsFocus?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -34,6 +36,7 @@ final class MainNavigation {
         switch destination.screen {
         case .agenda(let route): path.append(route)
         case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
+        case .alertsFocus(let focus): alertsFocus = focus
         case nil: break
         }
         switch destination.tab {
@@ -53,5 +56,6 @@ final class MainNavigation {
         calendarPath = NavigationPath()
         alertsPath = NavigationPath()
         morePath = []
+        alertsFocus = nil
     }
 }

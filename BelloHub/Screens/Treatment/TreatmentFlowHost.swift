@@ -12,6 +12,7 @@ struct TreatmentFlowHost: View {
     @State private var viewModel: TreatmentFlowViewModel
     @State private var asksAboutDraft = false
     @State private var agendaSheet: AgendaSheet?
+    @State private var recordSheet: RecordSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -35,6 +36,7 @@ struct TreatmentFlowHost: View {
         .onChange(of: locale) { _, new in viewModel.useLocale(new) }
         .onDisappear { viewModel.tearDown() }
         .agendaSheet(item: $agendaSheet)
+        .recordSheet(item: $recordSheet)
         .confirmationDialog(
             Text("visitForm.leave.title"), isPresented: $asksAboutDraft, titleVisibility: .visible
         ) {
@@ -62,7 +64,10 @@ struct TreatmentFlowHost: View {
                 viewModel.applyTranscriptAsNotes()
                 cancel()
             })
-        case .saved: SavedStepView(viewModel: viewModel, onBook: { agendaSheet = $0 }, onDone: close)
+        case .saved:
+            SavedStepView(
+                viewModel: viewModel, onBook: { agendaSheet = $0 }, onRecordSheet: { recordSheet = $0 }, onDone: close
+            )
         case .camera(let kind): CameraStepView(viewModel: viewModel, kind: kind)
         case .record: VisitDetailView(recordID: viewModel.recordID)
         }

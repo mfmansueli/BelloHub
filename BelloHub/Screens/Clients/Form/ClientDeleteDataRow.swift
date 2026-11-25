@@ -12,6 +12,8 @@ struct ClientDeleteDataRow: View {
     let clientID: UUID
     /// Her first name, for the confirmation ("Delete the data of Ana?").
     let firstName: String
+    /// Its own identifier where several can show (the data requests in Alerts); the edit screen keeps its own.
+    var identifier = "clientEdit.deleteDataRow"
     let onDeleted: () -> Void
 
     @State private var confirms = false
@@ -22,7 +24,7 @@ struct ClientDeleteDataRow: View {
     var body: some View {
         ActionRow(
             icon: .trash, title: "clientEdit.deleteData.title", subtitle: Text("clientEdit.deleteData.subtitle"),
-            tone: .coral, showsChevron: false, identifier: "clientEdit.deleteDataRow", action: { confirms = true }
+            tone: .coral, showsChevron: false, identifier: identifier, action: { confirms = true }
         )
         .disabled(deletion.isDeleting)
         .confirmationDialog(dialogTitle, isPresented: $confirms, titleVisibility: .visible) {

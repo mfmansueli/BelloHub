@@ -39,8 +39,8 @@ enum MailboxNotification {
             body: String(interface: LocalizedStringResource(
                 "push.mailbox.checkIn.body", defaultValue: "A client sent a check-in after a visit."
             )),
-            // The check-in waits on Alerts, where she reads it and marks it handled.
-            userInfo: NotificationRoute.userInfo(local: NotificationRoute.checkInKind),
+            // A tap opens its card on Alerts, where she reads it and marks it handled.
+            userInfo: NotificationRoute.userInfo(local: NotificationRoute.checkInKind, id: itemID),
             deliverAt: deliveryDate(.clientCheckIn, prefs: prefs, now: now, calendar: calendar)
         )
     }

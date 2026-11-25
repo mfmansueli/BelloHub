@@ -23,4 +23,10 @@ final class FakeImmediateNotifier: ImmediateNotifying, Sendable {
     func post(_ alert: LocalAlert) async {
         state.withLock { $0.append(alert) }
     }
+
+    func post(id: String, threadID: String, title: String, body: String, userInfo: [String: String]) async {
+        state.withLock {
+            $0.append(Post(id: id, threadID: threadID, title: title, body: body, userInfo: userInfo))
+        }
+    }
 }

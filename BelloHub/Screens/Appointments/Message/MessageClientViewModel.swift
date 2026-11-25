@@ -17,6 +17,8 @@ import Observation
 @Observable
 final class MessageClientViewModel {
     let appointmentID: UUID
+    /// The reply to pick first ("Send aftercare" after the visit); nil lets the visit choose.
+    let suggested: BuiltInQuickReply?
     private(set) var visit: VisitContext?
     private(set) var business: AgendaBusinessContext
     private(set) var replies: [QuickReply] = []
@@ -31,6 +33,8 @@ final class MessageClientViewModel {
     private(set) var linkChoice: ClientLinkChoice?
     /// The server is preparing the client's own link: Open waits for it.
     private(set) var isPreparingLink = false
+    /// The standard aftercare text of the visit's service, for `{aftercare}`; nil when it has none.
+    private(set) var serviceAftercare: String?
 
     private let appointments: AppointmentService
     private let vault: VaultService
@@ -41,11 +45,12 @@ final class MessageClientViewModel {
     private let now: @Sendable () -> Date
 
     init(
-        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService,
-        now: @escaping @Sendable () -> Date = { Date() }
+        appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
+        vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
+        links: ClientLinkService, now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
+        self.suggested = suggested
         self.appointments = appointments
         self.vault = vault
         self.profile = profile
@@ -79,12 +84,13 @@ final class MessageClientViewModel {
         let link = linkChoice.flatMap {
             ClientLinkPlan.messageLink($0, builtInKey: reply.builtInKey, endsAt: visit.appointment.endsAt, now: now())
         } ?? bookingPage?.messageText
+        var values = AppointmentMessageComposer.values(
+            client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
+            businessName: effectiveBusinessName
+        )
+        values.aftercare = AppointmentMessageComposer.aftercare(service: serviceAftercare, in: business.localization)
         return AppointmentMessageComposer.text(
-            for: .quickReply(reply),
-            values: AppointmentMessageComposer.values(
-                client: visit.client, appointment: visit.appointment, link: link, location: setup.setup.location,
-                businessName: effectiveBusinessName
-            ),
+            for: .quickReply(reply), values: values,
             localization: business.localization, formatters: business.messageFormatters
         )
     }
@@ -120,8 +126,11 @@ final class MessageClientViewModel {
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             visit = loaded
             replies = setup.quickReplies
+            serviceAftercare = await aftercareText(of: loaded.appointment)
             if selectedID == nil || selectedReply == nil {
-                selectedID = MessageSuggestion.reply(for: loaded.appointment, among: replies, now: now())?.id
+                let picked = suggested.flatMap { builtIn in replies.first { $0.builtIn == builtIn } }
+                    ?? MessageSuggestion.reply(for: loaded.appointment, among: replies, now: now())
+                selectedID = picked?.id
             }
             errorMessage = nil
             isLoading = false
@@ -166,6 +175,12 @@ final class MessageClientViewModel {
         isPreparingLink = true
         defer { isPreparingLink = false }
         linkChoice = await links.choice(for: appointment, bookingPage: bookingPage)
+    }
+
+    /// A service list that cannot be read only costs the service's own words: the general advice fills in.
+    private func aftercareText(of appointment: Appointment) async -> String? {
+        guard let serviceID = appointment.serviceID, let repository = vault.repository else { return nil }
+        return (try? await repository.services())?.first { $0.id == serviceID }?.aftercareTemplate
     }
 
     func dismissShare() {

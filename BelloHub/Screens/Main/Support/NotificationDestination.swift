@@ -12,6 +12,8 @@ struct NotificationDestination: Equatable, Sendable {
     enum Screen: Equatable, Sendable {
         case agenda(AgendaRoute)
         case client(UUID)
+        /// A place on the Alerts tab's own list (it pushes nothing).
+        case alertsFocus(AlertsFocus)
     }
 
     let tab: MainTab
@@ -37,16 +39,30 @@ struct NotificationDestination: Equatable, Sendable {
             return alerts(lookup.rescheduleRequestIDs[bookingID].map { .rescheduleRequest(id: $0) })
         case .waitlist:
             return alerts(.waitlist)
-        case .alerts, .recordsOwed:
+        case .alerts:
             return alerts(nil)
+        default:
+            return onThisPhone(route)
+        }
+    }
+
+    /// The routes that need no lookup: the iPhone's own notifications and the mailbox.
+    private static func onThisPhone(_ route: NotificationRoute) -> NotificationDestination {
+        switch route {
+        case .recordsOwed:
+            NotificationDestination(tab: .alerts, screen: .alertsFocus(.recordsOwed))
+        case .mailboxItem(let id):
+            NotificationDestination(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: id)))
         case .appointment(let id):
-            return NotificationDestination(tab: .calendar, id)
+            NotificationDestination(tab: .calendar, id)
         case .client(let id):
-            return NotificationDestination(tab: .clients, screen: .client(id))
+            NotificationDestination(tab: .clients, screen: .client(id))
         case .followUps(let filter):
-            return NotificationDestination(tab: .home, screen: .agenda(.followUps(filter)))
+            NotificationDestination(tab: .home, screen: .agenda(.followUps(filter)))
         case .calendarToday:
-            return NotificationDestination(tab: .calendar, screen: nil)
+            NotificationDestination(tab: .calendar, screen: nil)
+        case .bookingRequest, .booking, .rescheduleRequest, .waitlist, .alerts:
+            alerts(nil)
         }
     }
 

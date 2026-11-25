@@ -188,7 +188,7 @@ struct MailboxServiceTests {
         #expect(post.title == "Check-in received")
         #expect(!post.body.contains("Ana") && !post.body.contains("red"), "no name, no answer on the lock screen")
         #expect(post.deliverAt == nil, "no quiet hours: at once")
-        #expect(NotificationRoute(userInfo: post.userInfo) == .alerts)
+        #expect(NotificationRoute(userInfo: post.userInfo) == .mailboxItem(id: "ck-1"), "a tap opens its card")
 
         rig.mailbox.markHandled(messageID: "ck-1")
 
@@ -268,4 +268,5 @@ struct MailboxServiceTests {
         #expect(rig.mailbox.messages.isEmpty)
         #expect(rig.mailbox.imports.isEmpty && rig.mailbox.undecryptable.isEmpty)
     }
+
 }

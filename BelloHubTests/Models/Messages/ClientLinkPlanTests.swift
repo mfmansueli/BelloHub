@@ -56,7 +56,7 @@ struct ClientLinkPlanTests {
         #expect(ClientLinkPlan.request(for: older, now: TestClock.now) == .bookingPage(.notActive))
     }
 
-    @Test("After the visit the check-in reply opens the check-in page; every other message the client's own page")
+    @Test("After the visit the check-in and aftercare replies open the check-in page; others the client's own page")
     func checkInLink() {
         let own = ClientLinkChoice(source: .manageLink, link: "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv")
         let ended = TestClock.now.addingTimeInterval(-3600)
@@ -64,7 +64,10 @@ struct ClientLinkPlanTests {
         #expect(ClientLinkPlan.messageLink(own, builtInKey: checkIn, endsAt: ended, now: TestClock.now)
             == "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/checkin")
         let aftercare = BuiltInQuickReply.aftercare.rawValue
-        #expect(ClientLinkPlan.messageLink(own, builtInKey: aftercare, endsAt: ended, now: TestClock.now) == own.link)
+        #expect(ClientLinkPlan.messageLink(own, builtInKey: aftercare, endsAt: ended, now: TestClock.now)
+            == "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/checkin")
+        let confirm = BuiltInQuickReply.confirm.rawValue
+        #expect(ClientLinkPlan.messageLink(own, builtInKey: confirm, endsAt: ended, now: TestClock.now) == own.link)
         // Before the visit ends the check-in page is closed: the client's own page instead.
         let ahead = TestClock.now.addingTimeInterval(3600)
         #expect(ClientLinkPlan.messageLink(own, builtInKey: checkIn, endsAt: ahead, now: TestClock.now) == own.link)

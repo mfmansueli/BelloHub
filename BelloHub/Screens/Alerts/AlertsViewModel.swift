@@ -99,13 +99,21 @@ final class AlertsViewModel {
         return BookingActivity.make(changes: inbox.snapshot.unseenChanges, visitIDs: inbox.visitIDs, now: now)
     }
 
-    /// What her clients sent through the sealed mailbox; empty when there is no mailbox.
+    /// What her clients sent through the sealed mailbox, each message with its client when known; empty when there
+    /// is no mailbox.
     var mailboxAlerts: MailboxAlerts {
         guard let mailbox else { return .empty }
         return MailboxAlerts.make(
-            messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports
+            messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports,
+            clientNames: clientNames
         )
     }
+
+    /// The mailbox is opening what arrived: a check-in a notification named may still appear.
+    var isMailboxSyncing: Bool { mailbox?.isSyncing ?? false }
+
+    /// A health form that matched no client could not be put into the record she chose.
+    private(set) var attachFailed = false
 
     func phase(now: Date) -> ScreenPhase {
         source.phase(
@@ -167,6 +175,31 @@ final class AlertsViewModel {
 
     func markImportsSeen() {
         mailbox?.markImportsSeen()
+    }
+
+    /// She opened one imported form, or set it aside.
+    func markImportSeen(id: String) {
+        mailbox?.markImportSeen(id: id)
+    }
+
+    /// Nothing named the client of an item and she chose her: a check-in or a request now leads to her record; a
+    /// health form goes into that record.
+    func choose(clientID: UUID, for itemID: String, isForm: Bool) {
+        guard isForm else {
+            mailbox?.assign(messageID: itemID, to: clientID)
+            return
+        }
+        Task { await attachAsync(itemID: itemID, to: clientID) }
+    }
+
+    func attachAsync(itemID: String, to clientID: UUID) async {
+        guard let mailbox else { return }
+        let attached = await mailbox.attach(itemID: itemID, to: clientID)
+        attachFailed = !attached
+    }
+
+    func dismissAttachFailure() {
+        attachFailed = false
     }
 
     /// Shows the system dialog and, when she agrees, schedules the notifications at once.

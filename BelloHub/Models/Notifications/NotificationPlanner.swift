@@ -22,6 +22,8 @@ enum NotificationPlanner {
         var prefs: NotificationPrefs
         /// Visits waiting for their record right now (`RecordPending`): only the count reaches the planner.
         var recordsToWrite = 0
+        /// The check-ins she asked to be reminded of (client ids and times only).
+        var checkIns: [CheckInReminder] = []
         /// Every visit she has (past ones included) and her services, for "follow-ups due": the rule needs each
         /// client's last completed visit and its service's interval. Empty when the switch is off.
         var history: [Appointment] = []
@@ -51,6 +53,8 @@ enum NotificationPlanner {
         if input.prefs.dailySummary { planned += dailySummaries(input, texts: texts) }
         if input.prefs.clientRemindersEnabled { planned += remindersReady(input, texts: texts) }
         if input.prefs.recordsToWrite { planned += recordsToWrite(input, texts: texts) }
+        // She asked for each one herself, so no switch turns them off.
+        planned += checkIns(input, texts: texts)
         if input.prefs.followUpsDue { planned += followUpsDue(input, texts: texts) }
         return Array(planned.sorted { ($0.fireDate, $0.id) < ($1.fireDate, $1.id) }.prefix(maximumCount))
     }
@@ -166,6 +170,22 @@ enum NotificationPlanner {
             id: "\(PlannedNotification.identifierPrefix)recordsToWrite", kind: .recordsToWrite, fireDate: delivery,
             title: texts.recordsToWriteTitle, body: texts.recordsToWriteBody(input.recordsToWrite)
         )]
+    }
+
+    /// Each reminder she asked for, at its time (or when quiet hours end); a tap opens the client's record.
+    private static func checkIns(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
+        input.checkIns.compactMap { reminder in
+            guard reminder.fireAt > input.now,
+                  let delivery = deliveryDate(
+                    kind: LocalNotificationKind.checkInReminder.alertKind, fireAt: reminder.fireAt, visitStartsAt: nil,
+                    window: input.prefs.quietHours, calendar: input.calendar
+                  ) else { return nil }
+            return PlannedNotification(
+                id: "\(PlannedNotification.identifierPrefix)checkIn.\(reminder.clientID.uuidString)",
+                kind: .checkInReminder, fireDate: delivery, title: texts.checkInTitle, body: texts.checkInBody,
+                targetID: reminder.clientID.uuidString
+            )
+        }
     }
 
     /// One notification on each coming day on which at least one client's return falls due (her service's follow-up

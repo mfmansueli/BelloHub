@@ -56,20 +56,7 @@ COPY_PENDING = {
 # LANG-01 / LANG-02 values waiting for the language pass because another slice was editing their file (flow-lang,
 # 2026-11-25; the exact before/after is in docs/agent-notes/flow-lang.md and flow-lang-pending.json). Empty it as they
 # are rewritten; never add new keys.
-LANG_PENDING = {
-    "aiSettings.ai.detail", "aiSettings.cloud.detail", "aiSettings.fields.title", "alerts.mailbox.imported.message",
-    "alerts.mailbox.request.message", "alerts.mailbox.unmatched.message", "alerts.mailbox.unopened.message",
-    "alerts.section.fromClients", "clientProfile.record.export", "clientProfile.record.title",
-    "exportRecord.audience.client", "exportRecord.audience.clientHint", "exportRecord.audience.doctorHint",
-    "exportRecord.doc.fileSuffix", "exportRecord.doc.title", "exportRecord.error.load", "exportRecord.footer",
-    "exportRecord.intro", "exportRecord.notes.clientCopy", "exportRecord.photos.detail",
-    "exportRecord.ready.message", "exportRecord.title", "incident.action.advisedClient",
-    "incident.client", "incident.error.load", "incident.followUp", "incident.followUp.detail", "incident.intro",
-    "incident.save", "incident.saved.message", "incident.saved.title", "recordHistory.empty.message",
-    "recordHistory.error.load", "recordHistory.error.title", "recordHistory.loading", "recordHistory.missing.message",
-    "recordHistory.missing.title", "recordHistory.photo.noConsent", "recordHistory.photos.private",
-    "recordHistory.title",
-}
+LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
 LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.

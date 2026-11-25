@@ -7,7 +7,8 @@ import Foundation
 
 /// Builds the text of a message to a client, in the business language, from the wording of its kind and the visit's
 /// own day, time and service. **Never any clinical data** (docs/06-PRIVACY-SECURITY.md section 8): the only values it
-/// can fill are the client's first name, the service name, the day and time, the link and her own address.
+/// can fill are the client's first name, the service name, the day and time, the link, her own address and the
+/// service's standard aftercare text (business text, the same for every client of the service; never her record's).
 enum AppointmentMessageComposer {
     /// The wording with its `{name}`-style words still in it, in the business language.
     static func template(
@@ -65,6 +66,15 @@ enum AppointmentMessageComposer {
             name: first, service: appointment.serviceName, startsAt: appointment.startsAt, link: link,
             address: BusinessLocationFormat.messageBlock(location), business: businessName
         )
+    }
+
+    /// `{aftercare}`: the service's own aftercare text, or the general advice when it has none.
+    static func aftercare(service template: String?, in localization: AppLocalization) -> String {
+        let own = template?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard own.isEmpty else { return own }
+        return LocalizedStringResource(
+            "clientText.aftercareGeneral", defaultValue: "Keep the area clean and avoid heat and direct sun today."
+        ).resolved(in: localization.locale)
     }
 
     private static func isolated(_ value: String, _ localization: AppLocalization) -> String {

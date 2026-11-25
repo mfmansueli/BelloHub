@@ -11,7 +11,9 @@ import Foundation
 /// - the client's copy includes only photos that are shared with the client or in the portfolio;
 /// - the client's copy never includes her important note;
 /// - the photo or file of a signed paper is never included, only the label, the status and the date of each consent
-///   record (D55).
+///   record (D55);
+/// - everything else about her is in every copy (D62-3): with the health history, every health form she gave (the
+///   answers) and her patch-test log; and always what she likes and asks for.
 enum RecordExportSelector {
     static func content(
         from source: RecordExportSource, options: ExportOptions, now: Date, calendar: Calendar
@@ -35,7 +37,11 @@ enum RecordExportSelector {
             incidents: options.includeTreatments
                 ? incidents.filter { within($0.occurredAt, since: start) }.sorted { $0.occurredAt > $1.occurredAt }
                 : [],
-            photos: options.includePhotos ? visiblePhotos(photos, since: start, isDoctor: isDoctor) : []
+            photos: options.includePhotos ? visiblePhotos(photos, since: start, isDoctor: isDoctor) : [],
+            knowledge: knowledge(of: client),
+            healthForms: options.includeHealth
+                ? source.healthForms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) } : [],
+            patchTests: options.includeHealth ? source.patchTests.sorted { $0.testedAt > $1.testedAt } : []
         )
     }
 
@@ -47,6 +53,13 @@ enum RecordExportSelector {
             importantNote: isDoctor ? client.importantNote : nil
         )
         return health.isEmpty ? nil : health
+    }
+
+    private static func knowledge(of client: Client) -> RecordExportContent.Knowledge? {
+        let knowledge = RecordExportContent.Knowledge(
+            preferences: client.preferences, recurringRequests: client.recurringRequests
+        )
+        return knowledge.isEmpty ? nil : knowledge
     }
 
     private static func within(_ date: Date, since start: Date?) -> Bool {

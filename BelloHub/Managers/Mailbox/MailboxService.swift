@@ -3,7 +3,6 @@
 //  BelloHub
 //
 
-import CryptoKit
 import Foundation
 import Observation
 
@@ -13,8 +12,9 @@ import Observation
 /// - a health form goes into the client's record **once per item** (`importHealthForm` is idempotent by item id, so a
 ///   crash between the import and the acknowledge is safe), is acknowledged through the `OutboundQueue`, and raises
 ///   a generic local alert ("A client sent her health form", no name);
-/// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; a
-///   check-in also raises a generic local alert ("A client sent a check-in"), once, when her switch is on;
+/// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; it
+///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in also raises a generic
+///   local alert ("A client sent a check-in", no name, no answer), once, when her switch is on;
 /// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`);
 /// - anything that does not open or does not read is remembered by id and time (`UndecryptableItem`), left on the
 ///   server until its TTL, and the inbox asks her to have the client send it again.
@@ -26,23 +26,23 @@ final class MailboxService {
     private(set) var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
     private(set) var imports: [HealthFormImport] = []
+    /// Check-ins already announced on the lock screen, so a relaunch (the item is opened again) does not ring twice.
+    @ObservationIgnored private var announced: [String] = []
     private(set) var isSyncing = false
     private(set) var errorMessage: String?
 
     @ObservationIgnored private let repository: any InboxRepository
-    @ObservationIgnored private let keys: any InboxKeyOpening
+    @ObservationIgnored private let opener: MailboxItemOpener
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let queue: OutboundQueue
     @ObservationIgnored private let bookings: BookingSyncService
+    @ObservationIgnored private let resolver: MailboxClientResolver
     @ObservationIgnored private let notifier: any ImmediateNotifying
     @ObservationIgnored private let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
-    /// Check-ins already announced: a check-in is opened again after every unlock (it is kept in memory only), and
-    /// must not ring twice. Ids only, pruned to what the server still lists.
-    @ObservationIgnored private var announced: Set<String> = []
 
     init(
         repository: any InboxRepository,
@@ -56,10 +56,11 @@ final class MailboxService {
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
-        self.keys = keys
+        opener = MailboxItemOpener(keys: keys)
         self.vault = vault
         self.queue = queue
         self.bookings = bookings
+        resolver = MailboxClientResolver(vault: vault, bookings: bookings)
         self.notifier = notifier
         // Her switches live in the same defaults suite as everything else of the session (UI tests use their own).
         self.prefs = prefs ?? DefaultsNotificationPrefsStore(defaults: defaults)
@@ -76,7 +77,7 @@ final class MailboxService {
         let stored: Stored = Self.load(defaults, key: Self.key(userId)) ?? Stored()
         undecryptable = stored.undecryptable
         imports = stored.imports
-        announced = Set(stored.announced ?? [])
+        announced = stored.announced ?? []
         syncNow()
     }
 
@@ -122,16 +123,12 @@ final class MailboxService {
             return
         }
         errorMessage = nil
-        let listed = Set(items.map(\.id))
-        if !announced.isSubset(of: listed) {
-            announced.formIntersection(listed)
-            persist()
-        }
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }
             await process(item)
         }
+        await matchMessages()
         queue.flush()
     }
 
@@ -145,8 +142,152 @@ final class MailboxService {
         }
     }
 
-    // MARK: - Her actions
+    // MARK: - One item
 
+    private func process(_ item: MailboxItem) async {
+        guard let opened = await withEnvelope(item) else { return }
+        let plaintext: Data
+        do {
+            guard let data = try opener.plaintext(of: opened) else { return }
+            plaintext = data
+        } catch {
+            return record(item, error.reason)
+        }
+        guard let kind = opened.envelope?.mailboxKind else { return record(item, .unsupported) }
+        switch kind {
+        case .intake:
+            await processIntake(plaintext, item: item)
+        case .checkin, .datarequest:
+            guard var message = MailboxMessage.decode(
+                plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
+            ) else { return record(item, .badPayload) }
+            message.match = try? await resolver.match(for: message)
+            messages.append(message)
+            forget(item.id)
+            await announce(message)
+        }
+    }
+
+    /// The item with its envelope: a large one is fetched with `getMailboxItem`. Nil when the server did not answer.
+    private func withEnvelope(_ item: MailboxItem) async -> MailboxItem? {
+        guard item.envelope == nil else { return item }
+        do {
+            var fetched = item
+            fetched.envelope = try await repository.mailboxItem(id: item.id).envelope
+            return fetched
+        } catch {
+            errorMessage = BookingSyncService.text(for: error)
+            return nil
+        }
+    }
+
+    /// The booking the form answers names the client; a schema-1 form from a booking the phone no longer has may
+    /// still match by the name it carried.
+    private func processIntake(_ plaintext: Data, item: MailboxItem) async {
+        guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
+        guard vault.repository != nil else { return }
+        do {
+            let bookingID = payload.bookingId.isEmpty ? item.bookingId : payload.bookingId
+            guard let clientID = try await resolver.match(bookingID: bookingID, name: payload.clientName)?.clientID
+            else { return record(item, .unmatched) }
+            await importIntake(payload, item: item, clientID: clientID)
+        } catch {
+            errorMessage = BookingSyncService.text(for: error)
+        }
+    }
+
+    /// Writes the form into `clientID`'s record once, acknowledges it and announces it. True when it is in the record.
+    @discardableResult
+    private func importIntake(_ payload: IntakePayload, item: MailboxItem, clientID: UUID) async -> Bool {
+        guard let repository = vault.repository else { return false }
+        do {
+            let version: Int
+            if let known = payload.formVersion {
+                version = known
+            } else {
+                version = HealthFormTemplateRules.current(of: try await repository.healthFormTemplates())?.version ?? 1
+            }
+            let form = HealthForm(
+                id: UUID(), clientID: clientID, formVersion: version, filledBy: .client,
+                isForMinor: payload.isForMinor, signedAt: payload.submittedAt ?? item.createdAt,
+                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
+            )
+            let imported = try await repository.importHealthForm(form)
+            forget(item.id)
+            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
+            guard imported else { return true }
+            imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
+            persist()
+            await notifier.post(MailboxNotification.healthForm(
+                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
+            ))
+            return true
+        } catch {
+            errorMessage = BookingSyncService.text(for: error)
+            return false
+        }
+    }
+
+    /// Messages that arrived before their visit or client was on the phone are matched again on every sync.
+    private func matchMessages() async {
+        for message in messages where message.match == nil {
+            guard let found = try? await resolver.match(for: message),
+                  let index = messages.firstIndex(where: { $0.id == message.id }) else { continue }
+            messages[index].match = found
+        }
+    }
+
+    /// A check-in rings once while her "Client check-ins" switch is on, with the event only: never her name, the
+    /// service, the time or what she answered (docs/06 section 8). A tap opens its card in Alerts.
+    private func announce(_ message: MailboxMessage) async {
+        guard case .checkin = message.content, !announced.contains(message.id),
+              let alert = MailboxNotification.checkIn(
+                itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current
+              ) else { return }
+        announced.append(message.id)
+        persist()
+        await notifier.post(alert)
+    }
+
+    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason) {
+        undecryptable.removeAll { $0.id == item.id }
+        undecryptable.append(UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now()))
+        persist()
+    }
+
+    private func forget(_ id: String) {
+        guard undecryptable.contains(where: { $0.id == id }) else { return }
+        undecryptable.removeAll { $0.id == id }
+        persist()
+    }
+
+    // MARK: - Storage (ids and times only)
+
+    private struct Stored: Codable {
+        var undecryptable: [UndecryptableItem] = []
+        var imports: [HealthFormImport] = []
+        /// Optional: stores written before check-ins were announced have none.
+        var announced: [String]?
+    }
+
+    private func persist() {
+        guard let userID else { return }
+        // Only the newest ids: an item leaves the server within days, so older ones can never come back.
+        let stored = Stored(undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)))
+        defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
+    }
+
+    private static func load(_ defaults: UserDefaults, key: String) -> Stored? {
+        guard let data = defaults.data(forKey: key) else { return nil }
+        return try? JSONDecoder().decode(Stored.self, from: data)
+    }
+
+    private static func key(_ userID: String) -> String { DefaultsKey.mailboxUndecryptable + "." + userID }
+}
+
+// MARK: - Her actions
+
+extension MailboxService {
     /// She dealt with a check-in or a data request: it leaves the inbox and the server.
     func markHandled(messageID: String) {
         messages.removeAll { $0.id == messageID }
@@ -166,146 +307,35 @@ final class MailboxService {
         persist()
     }
 
-    // MARK: - One item
-
-    private func process(_ item: MailboxItem) async {
-        var envelope = item.envelope
-        if envelope == nil {
-            do {
-                envelope = try await repository.mailboxItem(id: item.id).envelope
-            } catch {
-                errorMessage = BookingSyncService.text(for: error)
-                return
-            }
-        }
-        guard let envelope, envelope.itemId == item.id else { return record(item, .openFailed) }
-        guard envelope.isSupported, let kind = envelope.mailboxKind else { return record(item, .unsupported) }
-        let privateKey: Curve25519.KeyAgreement.PrivateKey?
-        do {
-            privateKey = try keys.inboxPrivateKey(forKeyID: envelope.keyId)
-        } catch {
-            // Locked: not a failure of the item, try again next sync.
-            return
-        }
-        guard let privateKey else { return record(item, .unknownKey) }
-        let plaintext: Data
-        do {
-            plaintext = try EnvelopeOpener.open(envelope, with: privateKey)
-        } catch {
-            return record(item, .openFailed)
-        }
-        switch kind {
-        case .intake:
-            await importIntake(plaintext, item: item)
-        case .checkin, .datarequest:
-            await keepMessage(plaintext, kind: kind, item: item)
-        }
-    }
-
-    /// A check-in or a data request waits in the inbox (in memory); a check-in also rings once.
-    private func keepMessage(_ plaintext: Data, kind: MailboxKind, item: MailboxItem) async {
-        guard let message = MailboxMessage.decode(
-            plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
-        ) else { return record(item, .badPayload) }
-        messages.append(message)
-        forget(item.id)
-        guard kind == .checkin, !announced.contains(item.id),
-              let alert = MailboxNotification.checkIn(
-                itemID: item.id, prefs: prefs.load(), now: now(), calendar: .current
-              ) else { return }
-        announced.insert(item.id)
+    /// She opened (or set aside) one imported form: only that one leaves the inbox.
+    func markImportSeen(id: String) {
+        imports.removeAll { $0.id == id }
         persist()
-        await notifier.post(alert)
     }
 
-    private func importIntake(_ plaintext: Data, item: MailboxItem) async {
-        guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
-        guard let repository = vault.repository else { return }
+    /// Nothing named the client of a check-in or a request, and she chose her: the card now opens that record. In
+    /// memory, like the message.
+    func assign(messageID: String, to clientID: UUID) {
+        guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return }
+        messages[index].match = MailboxClientMatch(clientID: clientID)
+    }
+
+    /// A health form that matched no client: she chose the client, so it is opened again and imported into that
+    /// record, then acknowledged like any other form. False when it could not be opened or read again (it stays in
+    /// the list) or the vault is closed.
+    @discardableResult
+    func attach(itemID: String, to clientID: UUID) async -> Bool {
+        guard userID != nil, undecryptable.contains(where: { $0.id == itemID && $0.reason == .unmatched }) else {
+            return false
+        }
         do {
-            guard let clientID = try await clientID(for: payload, item: item) else { return record(item, .unmatched) }
-            let version: Int
-            if let known = payload.formVersion {
-                version = known
-            } else {
-                version = HealthFormTemplateRules.current(of: try await repository.healthFormTemplates())?.version ?? 1
-            }
-            let form = HealthForm(
-                id: UUID(), clientID: clientID, formVersion: version, filledBy: .client,
-                isForMinor: payload.isForMinor, signedAt: payload.submittedAt ?? item.createdAt,
-                importedFromItemID: item.id, answers: payload.answers, minorName: payload.minorName
-            )
-            let imported = try await repository.importHealthForm(form)
-            forget(item.id)
-            queue.enqueue(.acknowledgeMailboxItem(itemId: item.id))
-            guard imported else { return }
-            imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
-            persist()
-            await notifier.post(MailboxNotification.healthForm(
-                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
-            ))
+            let item = try await repository.mailboxItem(id: itemID)
+            guard let plaintext = try? opener.plaintext(of: item), let payload = try? IntakePayload.decode(plaintext)
+            else { return false }
+            return await importIntake(payload, item: item, clientID: clientID)
         } catch {
             errorMessage = BookingSyncService.text(for: error)
+            return false
         }
     }
-
-    /// The booking the form answers names the client by phone; a schema-1 form from a booking the phone no longer
-    /// has may still match by the name it carried.
-    private func clientID(for payload: IntakePayload, item: MailboxItem) async throws -> UUID? {
-        guard let repository = vault.repository else { return nil }
-        let clients = try await repository.allClients()
-        let bookingID = payload.bookingId.isEmpty ? item.bookingId : payload.bookingId
-        if let booking = bookings.snapshot.booking(id: bookingID) {
-            let phone = booking.client.phone.trimmingCharacters(in: .whitespaces)
-            if let match = clients.first(where: { $0.phoneE164?.trimmingCharacters(in: .whitespaces) == phone }) {
-                return match.id
-            }
-            // Confirmed bookings are mirrored by the sync; one that is still a request has no client yet.
-            return nil
-        }
-        let visits = try await repository.loadAppointments(in: Self.anyTime)
-        if let visit = visits.first(where: { $0.bookingID == bookingID }) { return visit.clientID }
-        if let name = payload.clientName {
-            let matches = clients.filter {
-                $0.name.compare(name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
-            }
-            if matches.count == 1 { return matches[0].id }
-        }
-        return nil
-    }
-
-    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason) {
-        undecryptable.removeAll { $0.id == item.id }
-        undecryptable.append(UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now()))
-        persist()
-    }
-
-    private func forget(_ id: String) {
-        guard undecryptable.contains(where: { $0.id == id }) else { return }
-        undecryptable.removeAll { $0.id == id }
-        persist()
-    }
-
-    private static let anyTime = DateInterval(start: Date(timeIntervalSince1970: 0), end: .distantFuture)
-
-    // MARK: - Storage (ids and times only)
-
-    private struct Stored: Codable {
-        var undecryptable: [UndecryptableItem] = []
-        var imports: [HealthFormImport] = []
-        /// Optional so what an older version stored still reads.
-        var announced: [String]?
-    }
-
-    private func persist() {
-        guard let userID else { return }
-        let stored = Stored(undecryptable: undecryptable, imports: imports, announced: announced.sorted())
-        defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
-    }
-
-    private static func load(_ defaults: UserDefaults, key: String) -> Stored? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(Stored.self, from: data)
-    }
-
-    private static func key(_ userID: String) -> String { DefaultsKey.mailboxUndecryptable + "." + userID }
 }

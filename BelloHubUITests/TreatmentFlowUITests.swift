@@ -71,6 +71,25 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("visitDetail.field.notes").label.contains("Calm"))
     }
 
+    /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note, a check visit and
+    /// a reminder; Log a reaction opens the Incident sheet for this visit.
+    func testAReactionOffersItsNextSteps() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        app.typeNotes("Redness on the left cheek.")
+        let reaction = app.buttons["treatmentFlow.form.result.reaction"]
+        app.scrollAboveBottomBar(reaction)
+        reaction.tap()
+        app.tapButton("treatmentFlow.form.saveButton")
+
+        XCTAssertTrue(app.element("treatmentFlow.saved.reactionNotice").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.saved.bookCheck"].exists)
+        let logReaction = app.buttons["treatmentFlow.saved.logReaction"]
+        app.bringIntoView(logReaction)
+        logReaction.tap()
+        XCTAssertTrue(app.element("incident.form").waitForExistence(timeout: 10), "the reaction note did not open")
+    }
+
     func testVoicePathReviewsEveryFieldBeforeAnythingIsSaved() {
         let app = XCUIApplication.launchedOnTreatmentFlow(voice: true)
 

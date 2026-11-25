@@ -26,6 +26,11 @@ enum ClientLinkPlan {
     /// The path the check-in page has under the client's own link (web `/m/<token>/checkin`).
     static let checkInPath = "checkin"
 
+    /// The replies whose link, after the visit, opens the check-in page.
+    private static let opensCheckIn: Set<String> = [
+        BuiltInQuickReply.checkIn.rawValue, BuiltInQuickReply.aftercare.rawValue
+    ]
+
     /// The path the health form has under the client's own link (web `/m/<token>/form`, D62-6).
     static let formPath = "form"
 
@@ -39,11 +44,12 @@ enum ClientLinkPlan {
         return .manageLink(bookingID: bookingID)
     }
 
-    /// The link a message carries: the check-in reply after the visit goes straight to the check-in page (WEB-03),
-    /// every other message to the client's own page as it is.
+    /// The link a message carries: the check-in and aftercare replies after the visit go straight to the check-in page
+    /// (WEB-03; the aftercare asks her to tell how she feels in one tap), every other message to the client's own page
+    /// as it is.
     static func messageLink(_ choice: ClientLinkChoice, builtInKey: String?, endsAt: Date, now: Date) -> String? {
         guard let link = choice.link else { return nil }
-        guard choice.source == .manageLink, endsAt <= now, builtInKey == BuiltInQuickReply.checkIn.rawValue else {
+        guard choice.source == .manageLink, endsAt <= now, Self.opensCheckIn.contains(builtInKey ?? "") else {
             return link
         }
         return link.hasSuffix("/") ? link + checkInPath : link + "/" + checkInPath

@@ -128,6 +128,48 @@ enum UITestInboxFixtures {
         return (try? JSONSerialization.data(withJSONObject: payload)) ?? Data()
     }
 
+    // MARK: - flow-mailbox (`-uiInbox mailbox`)
+
+    static let checkinItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000002"
+    static let deletionItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000003"
+    static let unmatchedItemID = "7f0f4c6e-1c2b-4d6a-9a1e-000000000004"
+
+    struct SealedFixture {
+        let id: String
+        let kind: MailboxKind
+        let bookingID: String
+        let minutesAgo: Double
+        let plaintext: Data
+    }
+
+    /// Helena reports a reaction after her visit, Camila asks to have her data deleted, and a health form arrives for
+    /// a booking this phone does not know.
+    static func mailboxItems(now: Date) -> [SealedFixture] {
+        func json(_ object: [String: Any]) -> Data { (try? JSONSerialization.data(withJSONObject: object)) ?? Data() }
+        let submitted = CallableJSON.instant(now.addingTimeInterval(-300))
+        var stranger = (try? JSONSerialization.jsonObject(with: intakePlaintext(now: now)) as? [String: Any]) ?? [:]
+        stranger["bookingId"] = "bk-unknown"
+        return [
+            SealedFixture(
+                id: checkinItemID, kind: .checkin, bookingID: helenaBookingID, minutesAgo: 8,
+                plaintext: json([
+                    "schema": 1, "bookingId": helenaBookingID, "feeling": "reaction",
+                    "note": "My cheeks are red since this morning.", "submittedAt": submitted
+                ])
+            ),
+            SealedFixture(
+                id: deletionItemID, kind: .datarequest, bookingID: camilaBookingID, minutesAgo: 6,
+                plaintext: json([
+                    "schema": 1, "bookingId": camilaBookingID, "request": "delete", "name": "Camila Rocha",
+                    "phone": "+5511977770002", "submittedAt": submitted
+                ])
+            ),
+            SealedFixture(
+                id: unmatchedItemID, kind: .intake, bookingID: "bk-unknown", minutesAgo: 4, plaintext: json(stranger)
+            )
+        ]
+    }
+
     // MARK: - fix-booking-status (`-uiInbox clientOnTheWeb` and `-uiInbox linkVisit`)
 
     static let linkVisitBookingID = "bk-bianca"

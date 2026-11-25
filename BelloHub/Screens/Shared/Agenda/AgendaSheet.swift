@@ -15,8 +15,9 @@ enum AgendaSheet: Hashable, Identifiable, Sendable {
     case reschedule(appointmentID: UUID)
     /// 3.5 CancelAppointment.
     case cancel(appointmentID: UUID)
-    /// 3.6 MessageClient.
-    case message(appointmentID: UUID)
+    /// 3.6 MessageClient. `suggested` picks that reply first (Send aftercare after the visit); nil lets the visit
+    /// choose (`MessageSuggestion`).
+    case message(appointmentID: UUID, suggested: BuiltInQuickReply? = nil)
     /// 3.7 NoShowMark.
     case noShowMark(appointmentID: UUID)
     /// 3.3 BeforeYouStart.

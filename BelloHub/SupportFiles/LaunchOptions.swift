@@ -79,6 +79,7 @@ struct LaunchOptions: Equatable {
     var showsTimeZoneNotice = false
     /// `-uiNotificationTap waitlist` starts as if she had tapped a push of that kind on a cold start (T1): the route
     /// waits for the unlock and opens, as a real tap does. A UI test cannot tap a notification itself.
+    /// `-uiNotificationTap checkIn` is the app's own alert for the check-in of `-uiInbox mailbox`.
     var notificationTap: String?
     /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
     /// provider never expires by itself).
