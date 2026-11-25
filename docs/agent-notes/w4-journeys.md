@@ -13,7 +13,7 @@ every finding kept here was checked again in the code at fe2a41c6.
 | J9 A client who disappears (20 steps), JOURNEY-06..10 | docs/flows/journeys.md | 3d3f8b3a |
 | J10 A reaction after a procedure (19 steps), JOURNEY-11..14, CLI-01 rest | docs/flows/journeys.md | 789d7665 |
 | J11 Online reschedule and cancel (17 steps), JOURNEY-15..20 | docs/flows/journeys.md | bbd52316 |
-| Stale rows of other maps listed, README journey list, backlog.md section, these notes | docs/flows/journeys.md, README.md, backlog.md, docs/agent-notes/w4-journeys.md | (this commit) |
+| Stale rows of other maps listed, README journey list, backlog.md section, these notes | docs/flows/journeys.md, README.md, backlog.md, docs/agent-notes/w4-journeys.md | 3f2b6355 |
 
 Tests: none run (docs only; the rules allow reading tests to confirm behaviour, e.g. `AftercareMessageTests` pins the
 dropped check-in line of JOURNEY-13).
