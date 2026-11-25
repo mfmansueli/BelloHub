@@ -145,13 +145,17 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background: appLock.sceneDidLeave()
+            case .background: model.sceneDidLeave()
             case .active:
-                appLock.sceneDidReturn()
+                model.sceneDidReturn()
                 // A period may have ended (or renewed) while the app was away: the plan is read again (D59).
                 Task { await subscription.refreshState() }
             default: break
             }
+        }
+        .onChange(of: subscription.state) {
+            // A plan bought, restored, renewed or ended changes who must wait online (D61); the count is read again.
+            if model.stage == .app { Task { await registration.refreshUsage() } }
         }
         .onChange(of: model.stage) { _, stage in
             // Her hours, policies and messages leave memory when the app locks or she signs out; her page keeps
@@ -163,6 +167,8 @@ struct RootView: View {
                 bookingSync.startListening(userId: userID)
                 mailbox.startListening(userId: userID)
                 push.startListening(userId: userID)
+                // The count and the plan as they are now, sent to the booking server with each session (D61).
+                Task { await registration.refreshUsage() }
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
                 Task { await options.reload() }

@@ -7,7 +7,7 @@
 enum BookingRequestOutcome: String, Codable, Equatable, Sendable {
     case confirmed
     case declined
-    /// The free registrations are used and there is no plan (D42): the booking stays pending; show the paywall and
-    /// approve again afterwards.
+    /// Kept only so an older server's answer still reads: since D59/D61 the server never refuses an approval for the
+    /// plan (the app opens the paywall before it sends one). The booking stays pending.
     case needsSubscription
 }

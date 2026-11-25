@@ -16,6 +16,9 @@ import Observation
 /// The first read after this version installs also raises the Keychain count to the ledger's, so accounts that already
 /// registered clients keep their count (the migration of D59).
 ///
+/// It also keeps the booking server in step (D61): whenever the count is read, it tells `newClientHold` whether new
+/// clients who book online must wait for her (free registrations used and no plan).
+///
 /// Created once at the root and read with `@Environment(ClientRegistrationService.self)`.
 @MainActor
 @Observable
@@ -28,6 +31,9 @@ final class ClientRegistrationService: ClientRegistering {
     /// Where her "Stop online booking" switch goes when a save changes it (`BookingSyncService`, wired by
     /// `AppDependencies`); nil without a booking server.
     @ObservationIgnored weak var onlineBooking: (any OnlineBookingSwitching)?
+    /// Where "hold new online clients" goes (D61: `BookingSyncService`, wired by `AppDependencies`); nil without a
+    /// booking server.
+    @ObservationIgnored weak var newClientHold: (any NewClientHoldSending)?
 
     /// The app passes `KeychainRegistrationAllowanceStore`; UI-test launches, previews and tests keep the count in
     /// memory.
@@ -42,9 +48,22 @@ final class ClientRegistrationService: ClientRegistering {
 
     // MARK: - Counter
 
+    /// Reads the count again and sends the server's hold flag with it. `RootView` calls it when the session starts and
+    /// whenever the plan changes; the booking sync calls it when clients arrived from the booking page.
     func refreshUsage() async {
         guard let repository = vault.repository, let ledger = try? await repository.registrationLedger() else { return }
-        usage = RegistrationUsage(quota: quota(ledgerCount: ledger.count))
+        publish(quota(ledgerCount: ledger.count))
+    }
+
+    /// D61: would one more new client need the plan now? Read fresh (the ledger and the plan as they are), for the
+    /// approval of an online request. While the plan is not known yet (the first instant of a launch) the answer is
+    /// no: a paying professional is never sent to the paywall by mistake.
+    func needsPlanForNewClient() async -> Bool {
+        guard subscription.knowsPlan, let repository = vault.repository,
+              let ledger = try? await repository.registrationLedger() else { return false }
+        let current = quota(ledgerCount: ledger.count)
+        publish(current)
+        return current.holdsNewClients
     }
 
     // MARK: - One client
@@ -63,7 +82,7 @@ final class ClientRegistrationService: ClientRegistering {
         let ledger = try await repository.registrationLedger()
         let current = quota(ledgerCount: ledger.count)
         guard current.decision(forNewClients: 1) == .allowed else {
-            usage = RegistrationUsage(quota: current)
+            publish(current)
             return .needsSubscription
         }
         try await repository.save(client)
@@ -106,6 +125,14 @@ final class ClientRegistrationService: ClientRegistering {
     }
 
     // MARK: - Private
+
+    /// The counter the screens show, and the server's hold flag with it (only once the plan is known: an unknown plan
+    /// reads as "no plan" and would hold a paying professional's new clients for a moment).
+    private func publish(_ quota: RegistrationQuota) {
+        usage = RegistrationUsage(quota: quota)
+        guard subscription.knowsPlan else { return }
+        newClientHold?.sendNewClientHold(quota.holdsNewClients)
+    }
 
     /// The count as this iPhone knows it: the Keychain is raised to the ledger whenever the ledger is ahead (the first
     /// read after the update, or clients that arrived from the booking page), and never lowered.

@@ -132,15 +132,35 @@ struct AppLockServiceTests {
         #expect(rig.keys.status == .locked)
     }
 
-    @Test("The default grace is a minute, and a bad stored value is ignored")
+    @Test("The default grace is five minutes, a stored choice is kept, and a bad stored value is ignored")
     func graceSetting() {
         let rig = makeRig()
         defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
-        #expect(rig.lock.graceSeconds == 60)
-        rig.defaults.set(300, forKey: DefaultsKey.lockGraceSeconds)
         #expect(rig.lock.graceSeconds == 300)
+        rig.defaults.set(60, forKey: DefaultsKey.lockGraceSeconds)
+        #expect(rig.lock.graceSeconds == 60, "the minute she chose before the default changed stays")
+        rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
+        #expect(rig.lock.graceSeconds == 0)
         rig.defaults.set(7, forKey: DefaultsKey.lockGraceSeconds)
-        #expect(rig.lock.graceSeconds == 60)
+        #expect(rig.lock.graceSeconds == 300)
+    }
+
+    @Test("Away four minutes with the default grace stays open; past five minutes it locks")
+    func defaultGraceIsFiveMinutes() async {
+        let rig = makeRig()
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        rig.lock.prepareForLaunch()
+        await rig.lock.unlock()
+
+        rig.lock.sceneDidLeave()
+        rig.clock.advance(by: 240)
+        rig.lock.sceneDidReturn()
+        #expect(!rig.lock.isLocked)
+
+        rig.lock.sceneDidLeave()
+        rig.clock.advance(by: 301)
+        rig.lock.sceneDidReturn()
+        #expect(rig.lock.isLocked)
     }
 
     @Test("Lock now locks at once, and signing in with a code opens without a face")

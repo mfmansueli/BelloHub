@@ -220,7 +220,7 @@
    "Bu cihazda Bello’nun kullanabileceği bir kamera yok. Bunun yerine kitaplığınızdan bir fotoğraf ekleyin.",
    "Perangkat ini tidak punya kamera yang bisa dipakai Bello. Tambahkan foto dari pustaka.",
    "इस डिवाइस में Bello के उपयोग लायक कैमरा नहीं है। इसके बजाय लाइब्रेरी से फ़ोटो जोड़ें।",
-   "لا يحتوي هذا الجهاز على كاميرا يستطيع Bello استخدامها. أضيفي صورة من مكتبتك بدلًا من ذلك."
+   "لا يحتوي هذا الجهاز على كاميرا يستطيع Bello استخدامها. يمكن إضافة صورة من المكتبة بدلًا من ذلك."
   ],
   [
    "treatmentFlow.camera.unavailable.title",
@@ -332,7 +332,7 @@
    "Bu kayıt açılamadı. Tekrar deneyin.",
    "Catatan ini tidak bisa dibuka. Coba lagi.",
    "यह रिकॉर्ड खुल नहीं सका। फिर कोशिश करें।",
-   "تعذّر فتح هذا السجل. حاولي مرة أخرى."
+   "تعذّر فتح هذا السجل. يُرجى المحاولة مرة أخرى."
   ],
   [
    "treatmentFlow.error.organize",
@@ -364,7 +364,7 @@
    "Bu görsel kullanılamadı. Başka birini deneyin.",
    "Gambar itu tidak bisa dipakai. Coba yang lain.",
    "वह तस्वीर इस्तेमाल नहीं हो सकी। दूसरी आज़माएँ।",
-   "تعذّر استخدام هذه الصورة. جرّبي صورة أخرى."
+   "تعذّر استخدام هذه الصورة. يمكن تجربة صورة أخرى."
   ],
   [
    "treatmentFlow.error.save",
@@ -380,7 +380,7 @@
    "Bu kayıt kaydedilemedi. Hiçbir şey kaybolmadı: tekrar deneyin.",
    "Catatan ini tidak bisa disimpan. Tidak ada yang hilang: coba lagi.",
    "यह रिकॉर्ड सहेजा नहीं जा सका। कुछ खोया नहीं है: फिर कोशिश करें।",
-   "تعذّر حفظ هذا السجل. لم يضِع شيء: حاولي مرة أخرى."
+   "تعذّر حفظ هذا السجل. لم يضِع شيء: يُرجى المحاولة مرة أخرى."
   ],
   [
    "treatmentFlow.field.notes",
@@ -428,7 +428,7 @@
    "Kaydetmeden önce bir şey yazın veya seçin.",
    "Tulis atau pilih sesuatu sebelum menyimpan.",
    "सहेजने से पहले कुछ लिखें या चुनें।",
-   "اكتبي أو اختاري شيئًا قبل الحفظ."
+   "يلزم كتابة شيء أو اختياره قبل الحفظ."
   ],
   [
    "treatmentFlow.form.error.number",
@@ -444,7 +444,7 @@
    "Bir sayı girin, örneğin 2,5.",
    "Masukkan angka, misalnya 2,5.",
    "कोई संख्या लिखें, जैसे 2.5।",
-   "أدخلي رقمًا، مثل 2.5."
+   "يلزم إدخال رقم، مثل 2.5."
   ],
   [
    "treatmentFlow.form.heading",
@@ -476,7 +476,7 @@
    "Boş bıraktığınız alan boş kalır. Hiçbir şey tahmin edilmez ya da sizin yerinize doldurulmaz.",
    "Yang kamu kosongkan tetap kosong. Tidak ada yang ditebak atau diisi untukmu.",
    "जो आप खाली छोड़ेंगी वह खाली ही रहेगा। कुछ भी अंदाज़े से या आपकी जगह नहीं भरा जाता।",
-   "ما تتركينه فارغًا يبقى فارغًا. لا يُخمَّن أي شيء ولا يُملأ عنكِ."
+   "الحقل الفارغ يبقى فارغًا. لا يُخمَّن أي شيء ولا يُملأ نيابةً عنك."
   ],
   [
    "treatmentFlow.form.products.add",
@@ -508,7 +508,7 @@
    "Bir ürün ekle",
    "Tambahkan produk",
    "एक उत्पाद जोड़ें",
-   "أضيفي منتجًا"
+   "إضافة منتج"
   ],
   [
    "treatmentFlow.form.products.remove",
@@ -604,7 +604,7 @@
    "Konuşmaya başlayın. Sözleriniz burada görünür.",
    "Mulailah bicara. Ucapanmu muncul di sini.",
    "बोलना शुरू करें। आपके शब्द यहाँ दिखेंगे।",
-   "ابدئي بالكلام. ستظهر كلماتك هنا."
+   "يمكن بدء الكلام. ستظهر الكلمات هنا."
   ],
   [
    "treatmentFlow.listening.wrapUp",
@@ -620,7 +620,7 @@
    "Epey ayrıntı oldu. Hazır olduğunuzda “Konuşmayı bitirdim”e dokunun.",
    "Sudah cukup banyak detail. Ketuk “Selesai bicara” saat kamu siap.",
    "काफ़ी जानकारी हो गई है। तैयार होने पर “बोलना पूरा हुआ” पर टैप करें।",
-   "هذا قدر كبير من التفاصيل. اضغطي «انتهيت من الكلام» عندما تكونين مستعدة."
+   "هذا قدر كبير من التفاصيل. عند الانتهاء، يكفي الضغط على «انتهيت من الكلام»."
   ],
   [
    "treatmentFlow.loading",
@@ -748,7 +748,7 @@
    "Şimdi randevu ver",
    "Jadwalkan sekarang",
    "अभी बुक करें",
-   "احجزي الآن"
+   "الحجز الآن"
   ],
   [
    "treatmentFlow.next.default",
@@ -908,7 +908,7 @@
    "Söylediklerinizi kaydınızın alanlarına ayırıyorum. Hiçbir şey kaydedilmeden önce her birini kontrol edeceksiniz.",
    "Saya memilah ucapanmu ke kolom catatan. Kamu akan memeriksa tiap kolom sebelum apa pun disimpan.",
    "आपने जो कहा उसे मैं आपके रिकॉर्ड के फ़ील्ड में बाँट रही हूँ। कुछ भी सहेजने से पहले आप हर एक को जाँचेंगी।",
-   "أقوم بتوزيع ما قلتِه على حقول سجلك. ستراجعين كل حقل قبل حفظ أي شيء."
+   "أقوم بتوزيع ما قيل على حقول سجلك. تتم مراجعة كل حقل قبل حفظ أي شيء."
   ],
   [
    "treatmentFlow.organizing.promise",
@@ -1420,7 +1420,7 @@
    "Bu ziyaretin kaydını yazın",
    "Tulis catatan kunjungan ini",
    "इस विज़िट का रिकॉर्ड लिखें",
-   "اكتبي سجل هذه الزيارة"
+   "كتابة سجل هذه الزيارة"
   ],
   [
    "treatmentFlow.register.manualNote",
@@ -1548,7 +1548,7 @@
    "Mikrofona dokunun ve ziyareti anlatın. Kaydedilmeden önce her şeyi inceleyeceksiniz.",
    "Ketuk mikrofon dan ceritakan kunjungannya. Kamu akan meninjau semuanya sebelum disimpan.",
    "माइक्रोफ़ोन पर टैप करें और विज़िट के बारे में बताइए। सहेजने से पहले आप सब कुछ जाँचेंगी।",
-   "اضغطي على الميكروفون وأخبريني عن الزيارة. ستراجعين كل شيء قبل الحفظ."
+   "بالضغط على الميكروفون يمكن الحديث عن الزيارة. تتم مراجعة كل شيء قبل الحفظ."
   ],
   [
    "treatmentFlow.result.good",
@@ -1644,7 +1644,7 @@
    "Tekrar dene",
    "Coba lagi",
    "फिर कोशिश करें",
-   "حاولي مرة أخرى"
+   "إعادة المحاولة"
   ],
   [
    "treatmentFlow.review.badge",
@@ -1724,7 +1724,7 @@
    "Her alanı tutun, düzenleyin ya da çıkarın. Hepsine karar vermeden hiçbir şey kaydedilmez.",
    "Simpan, ubah, atau buang tiap kolom. Tidak ada yang disimpan sampai kamu memutuskan semuanya.",
    "हर फ़ील्ड को रखें, संपादित करें या हटाएँ। सभी पर फ़ैसला करने तक कुछ भी सहेजा नहीं जाता।",
-   "احتفظي بكل حقل أو عدّليه أو استبعديه. لا يُحفظ شيء حتى تقرري بشأنها جميعًا."
+   "لكل حقل: إبقاء أو تعديل أو استبعاد. لا يُحفظ شيء قبل البت في الحقول كلها."
   ],
   [
    "treatmentFlow.review.keep",
@@ -1788,7 +1788,7 @@
    "Her şeyi çıkardınız. Kaydı kendiniz doldurabilir ya da geri dönebilirsiniz.",
    "Kamu membuang semuanya. Kamu bisa mengisi catatan sendiri atau kembali.",
    "आपने सब कुछ हटा दिया। आप रिकॉर्ड खुद भर सकती हैं या वापस जा सकती हैं।",
-   "استبعدتِ كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
+   "استُبعد كل شيء. يمكنك ملء السجل بنفسك أو الرجوع."
   ],
   [
    "treatmentFlow.review.pending",
@@ -1916,7 +1916,7 @@
    "Anladıklarımı kontrol edin",
    "Periksa apa yang saya pahami",
    "देखें मैंने क्या समझा",
-   "راجعي ما فهمته"
+   "مراجعة ما فهمته"
   ],
   [
    "treatmentFlow.save",

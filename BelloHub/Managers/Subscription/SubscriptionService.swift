@@ -37,6 +37,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     }
 
     var hasActivePlan: Bool { state.hasActivePlan }
+    var knowsPlan: Bool { state != .unknown }
 
     // MARK: - Lifecycle
 

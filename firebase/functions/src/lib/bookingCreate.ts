@@ -157,7 +157,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const waitlistIds = [...new Set(ownHolds.map((hold) => hold.data.waitlistId).filter((id): id is string => !!id))];
     const waitlistDocs = await Promise.all(waitlistIds.map((id) => reader.doc(r.waitlistEntry(id))));
 
-    const { profile, availability } = calendar;
+    const { profile, availability, account } = calendar;
     const offer = resolveOffer(profile, request.offer);
     const noShowPolicy = availability?.noShow ?? NO_NO_SHOW_POLICY;
     const noShow = noShowState(noShowPolicy, contact, now);
@@ -193,11 +193,12 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       throw new AppError('NOT_ALLOWED');
     }
 
-    // ---- the decision (D13, D15, D42) ----
+    // ---- the decision (D13, D15, D42, D61) ----
     const isNewClient = !(contact?.registered ?? false);
     const reason = approvalReason({
       confirmNewClients: profile.booking.requiresApproval,
       isNewClient,
+      holdNewClients: account.holdNewClients === true,
       noShowAction,
       noShowLimitReached: noShow.limitReached
     });

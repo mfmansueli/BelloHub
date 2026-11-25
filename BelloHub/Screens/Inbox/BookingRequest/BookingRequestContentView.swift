@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// The body of 2.10: who asks, for what and when, why it waits for her (the request's reason), the "start the count
-/// from zero" switch for the no-show limit, and Decline / Approve. Approving that needs a plan (D42) opens the paywall.
+/// The body of 2.10: who asks, for what and when, why it waits for her (`BookingRequestReason`), the "start the count
+/// from zero" switch for the no-show limit, and Decline / Approve. Approving a new client the free registrations no
+/// longer cover opens the paywall, and the approval goes out by itself once a plan is active (D61).
 /// A request made without the e-mail code ("Confirm on WhatsApp") shows the "Not verified" badge with its reference.
 struct BookingRequestContentView: View {
     @State private var viewModel: BookingRequestViewModel
@@ -28,7 +29,8 @@ struct BookingRequestContentView: View {
             .refreshable { await viewModel.refreshAsync() }
             .confirmationSeal(whenTrue: viewModel.phase == .accepted)
             .task { await viewModel.loadAsync() }
-            .sheet(isPresented: $viewModel.isPaywallPresented) { PaywallSheet() }
+            .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
+            .onChange(of: viewModel.hasActivePlan) { viewModel.planChanged() }
             .sheet(isPresented: $viewModel.isSuggestSheetPresented) {
                 SuggestTimeSheet(
                     viewModel: viewModel, clientName: viewModel.booking?.client.name ?? "",
@@ -77,8 +79,7 @@ struct BookingRequestContentView: View {
                     ErrorNotice(message: message).accessibilityIdentifier("bookingRequest.error")
                 }
                 if viewModel.phase.canAnswer, let badge = viewModel.unverifiedBadge { unverified(badge) }
-                if viewModel.phase.canAnswer, viewModel.showsReason { reason(booking, name: name) }
-                if viewModel.phase == .needsPlan { needsPlan }
+                if viewModel.phase.canAnswer, viewModel.showsReason { reason(name: name) }
                 if viewModel.phase.canAnswer, viewModel.offersCountReset { resetCount }
                 if viewModel.phase.canAnswer {
                     Button(action: viewModel.beginSuggestion) { Text("bookingRequest.suggest.title") }
@@ -124,9 +125,9 @@ struct BookingRequestContentView: View {
     // MARK: - Sections
 
     @ViewBuilder
-    private func reason(_ booking: IncomingBooking, name: String) -> some View {
-        switch booking.pendingReason {
-        case .noShowLimit?:
+    private func reason(name: String) -> some View {
+        switch viewModel.reason {
+        case .noShowLimit:
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 InlineNotice(
                     style: .safety,
@@ -145,13 +146,26 @@ struct BookingRequestContentView: View {
                     .accessibilityIdentifier("bookingRequest.historyButton")
                 }
             }
-        case .freeRegistrationsUsed?:
+        case .planNeeded:
+            // Says what Approve does now: it opens the plan, and the approval follows once she has it.
             InlineNotice(
-                style: .warning, title: "bookingRequest.reason.freeRegistrations.title",
-                message: "bookingRequest.reason.freeRegistrations.message"
+                style: .warning, title: Text("bookingRequest.reason.planNeeded.title"),
+                message: Text(LocalizedStringResource(
+                    "bookingRequest.reason.planNeeded.message",
+                    defaultValue: """
+                    Bello Hub Pro lets you accept \(name) and every new client from now on. \
+                    Tap Approve to see the plan; once you subscribe, the request is approved.
+                    """
+                ).localized(in: locale))
+            )
+            .accessibilityIdentifier("bookingRequest.reason.planNeeded")
+        case .heldForPlan:
+            InlineNotice(
+                style: .info, title: "bookingRequest.reason.heldForPlan.title",
+                message: "bookingRequest.reason.heldForPlan.message"
             )
             .accessibilityIdentifier("bookingRequest.reason")
-        case .newClient?, nil:
+        case .newClient:
             InlineNotice(
                 style: .info, title: "bookingRequest.reason.newClient.title",
                 message: "bookingRequest.reason.newClient.message"
@@ -189,28 +203,6 @@ struct BookingRequestContentView: View {
                 ).localized(in: locale))
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("bookingRequest.unverified.releases")
-            }
-        }
-    }
-
-    @ViewBuilder
-    private var needsPlan: some View {
-        if viewModel.serverMissesPlan {
-            InlineNotice(
-                style: .warning, title: "bookingRequest.planOnDevice.title",
-                message: "bookingRequest.planOnDevice.message"
-            )
-            .accessibilityIdentifier("bookingRequest.planOnDevice")
-        } else {
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                InlineNotice(
-                    style: .warning, title: "bookingRequest.needsPlan.title",
-                    message: "bookingRequest.needsPlan.message"
-                )
-                .accessibilityIdentifier("bookingRequest.needsPlan")
-                Button(action: viewModel.showPlans) { Text("bookingRequest.seePlans") }
-                    .buttonStyle(.belloSecondary)
-                    .accessibilityIdentifier("bookingRequest.seePlansButton")
             }
         }
     }

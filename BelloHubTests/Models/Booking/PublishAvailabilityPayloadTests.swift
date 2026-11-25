@@ -205,7 +205,7 @@ struct PublishAvailabilityPayloadTests {
         let names = try ServerContract.functionNames()
         let used = [
             "ensureAccount", "isSlugAvailable", "claimSlug", "publishProfile", "publishAvailability",
-            "updateInboxKey", "setOnlineBookingStopped"
+            "updateInboxKey", "setOnlineBookingStopped", "setHoldNewClients"
         ]
         for name in used { #expect(names.contains(name), "\(name)") }
     }

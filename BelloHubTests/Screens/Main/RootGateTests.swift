@@ -31,7 +31,7 @@ struct RootGateTests {
         #expect(stage(.signedOut, mode: .existing) == .signIn(.existing))
     }
 
-    @Test("Signed in without a finished setup goes to the onboarding, and to Locked while the keys are cleared")
+    @Test("Signed in without a finished setup goes to the onboarding, and to Locked only while its keys are missing")
     func setup() {
         #expect(stage(.signedIn(user)) == .setup)
         #expect(stage(.signedIn(user), locked: true) == .locked)

@@ -137,25 +137,28 @@ function addMonthsUtc(ms: number, months: number): number {
   return date.getTime();
 }
 
-/** `freeRegistrationsUsed` is no longer produced (D59 + owner 2026-11-25) but stays readable on requests made before. */
 export type PendingReason = 'newClient' | 'freeRegistrationsUsed' | 'noShowLimit';
 
 export interface ApprovalInput {
   confirmNewClients: boolean;
   isNewClient: boolean;
+  /** D61: her iPhone says her free registrations are used and she has no plan (`accounts/{uid}.holdNewClients`). */
+  holdNewClients: boolean;
   noShowAction: NoShowAction | undefined;
   noShowLimitReached: boolean;
 }
 
 /**
- * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15).
- * Order: the no-show limit about this client first, then her own "confirm new clients" switch.
- * The free registrations (D42) no longer hold online bookings: since D59 the plan is checked on her iPhone and never
- * reaches the server, so a server-side count held every new online client of a paying professional (owner decision
- * 2026-11-25, flow audit CROSS-SYSTEM-01).
+ * Why a booking must wait for the professional, or null when it is confirmed at once (D13, D15, D42, D61).
+ * Order: the no-show limit about this client first, then the free registrations (the app must see that reason to
+ * offer the plan when she approves), then her own "confirm new clients" switch.
+ * The server never counts the free registrations itself any more: since D59 the plan is checked on her iPhone, so the
+ * iPhone sets `holdNewClients` and the server only follows it (D61, flow audit CROSS-SYSTEM-01). Known clients are
+ * never held for it.
  */
 export function approvalReason(input: ApprovalInput): PendingReason | null {
   if (input.noShowLimitReached && input.noShowAction === 'approveNewBookings') return 'noShowLimit';
+  if (input.isNewClient && input.holdNewClients) return 'freeRegistrationsUsed';
   if (input.isNewClient && input.confirmNewClients) return 'newClient';
   return null;
 }

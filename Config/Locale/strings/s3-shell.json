@@ -226,7 +226,7 @@
    "storage.unavailable.title",
    "Shown when the vault could not be opened.",
    "We could not open your records",
-   "Não conseguimos abrir os seus registros",
+   "Não conseguimos abrir as suas fichas",
    "Não conseguimos abrir os seus registos",
    "No pudimos abrir tus registros",
    "No hemos podido abrir tus registros",
@@ -252,7 +252,7 @@
    "Hiçbir şey silinmedi. Uygulamayı kapatıp yeniden açın. Sorun devam ederse iPhone'unuzu yeniden başlatın.",
    "Tidak ada yang terhapus. Tutup aplikasi lalu buka lagi. Jika terus terjadi, nyalakan ulang iPhone kamu.",
    "कुछ भी मिटाया नहीं गया। ऐप बंद करके फिर खोलें। अगर ऐसा होता रहे तो iPhone रीस्टार्ट करें।",
-   "لم يُحذف شيء. أغلق التطبيق وافتحه من جديد. إن تكرر ذلك فأعد تشغيل iPhone."
+   "لم يُحذف شيء. يُرجى إغلاق التطبيق وفتحه من جديد. إن تكرر ذلك، يُرجى إعادة تشغيل iPhone."
   ],
   [
    "locked.title",
@@ -370,7 +370,7 @@
    "locked.reason",
    "The sentence the system shows with the Face ID prompt.",
    "Open your clients and records.",
-   "Abrir seus clientes e registros.",
+   "Abrir seus clientes e fichas.",
    "Abrir os seus clientes e registos.",
    "Abrir tus clientes y registros.",
    "Abrir tus clientes y fichas.",
@@ -412,7 +412,7 @@
    "Tekrar deneyin veya kodunuzu kullanın.",
    "Coba lagi, atau gunakan kode sandi kamu.",
    "फिर कोशिश करें या पासकोड इस्तेमाल करें।",
-   "حاول مرة أخرى أو استخدم رمز المرور."
+   "يمكن المحاولة مرة أخرى أو استخدام رمز المرور."
   ],
   [
    "locked.error.keyMissing.title",
@@ -433,18 +433,18 @@
   [
    "locked.error.keyMissing.message",
    "Locked screen: this phone has no key. The restore screen arrives in S10.",
-   "This iPhone does not have the key to your records. Restore it with your recovery key.",
-   "Este iPhone não tem a chave dos seus registros. Restaure com a sua chave de recuperação.",
-   "Este iPhone não tem a chave dos seus registos. Restaure-a com a sua chave de recuperação.",
-   "Este iPhone no tiene la llave de tus registros. Restáurala con tu clave de recuperación.",
-   "Este iPhone no tiene la clave de tus fichas. Restáurala con tu clave de recuperación.",
-   "Questo iPhone non ha la chiave dei tuoi dati. Ripristinala con la chiave di recupero.",
-   "Cet iPhone n'a pas la clé de vos données. Restaurez-la avec votre clé de récupération.",
-   "Dieses iPhone hat den Schlüssel zu deinen Daten nicht. Stelle ihn mit deinem Wiederherstellungsschlüssel wieder her.",
-   "Bu iPhone’da kayıtlarınızın anahtarı yok. Kurtarma anahtarınızla geri yükleyin.",
-   "iPhone ini tidak memiliki kunci catatanmu. Pulihkan dengan kunci pemulihanmu.",
-   "इस iPhone में आपके रिकॉर्ड की कुंजी नहीं है। अपनी रिकवरी की से उसे वापस लाएँ।",
-   "لا يملك هذا iPhone مفتاح سجلاتك. استعده بمفتاح الاسترداد."
+   "This iPhone does not have the key to your records yet.",
+   "Este iPhone ainda não tem a chave das suas fichas.",
+   "Este iPhone ainda não tem a chave das suas fichas.",
+   "Este iPhone todavía no tiene la llave de tus fichas.",
+   "Este iPhone todavía no tiene la clave de tus fichas.",
+   "Questo iPhone non ha ancora la chiave dei tuoi dati.",
+   "Cet iPhone n’a pas encore la clé de vos données.",
+   "Dieses iPhone hat den Schlüssel zu deinen Daten noch nicht.",
+   "Bu iPhone’da kayıtlarınızın anahtarı henüz yok.",
+   "iPhone ini belum memiliki kunci catatanmu.",
+   "इस iPhone में अभी आपके रिकॉर्ड की कुंजी नहीं है।",
+   "لا يملك هذا iPhone مفتاح سجلاتك بعد."
   ],
   [
    "more.section.account",
@@ -514,7 +514,7 @@
    "more.signOut.confirmMessage",
    "Sign-out confirmation message.",
    "Your records stay sealed on this iPhone. Sign in again with the same Apple ID to open them.",
-   "Seus registros continuam selados neste iPhone. Entre de novo com o mesmo ID Apple para abri-los.",
+   "Suas fichas continuam seladas neste iPhone. Entre de novo com o mesmo ID Apple para abri-las.",
    "Os seus registos continuam selados neste iPhone. Inicie sessão novamente com o mesmo ID Apple para os abrir.",
    "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con el mismo Apple ID para abrirlos.",
    "Tus fichas se quedan selladas en este iPhone. Vuelve a iniciar sesión con el mismo ID de Apple para abrirlas.",
@@ -524,7 +524,7 @@
    "Kayıtlarınız bu iPhone’da mühürlü kalır. Onları açmak için aynı Apple Kimliği ile yeniden oturum açın.",
    "Catatan kamu tetap tersegel di iPhone ini. Masuk lagi dengan Apple ID yang sama untuk membukanya.",
    "आपके रिकॉर्ड इस iPhone पर सील रहते हैं। उन्हें खोलने के लिए उसी Apple ID से फिर साइन इन करें।",
-   "تبقى سجلاتك مختومة على هذا iPhone. سجّلي الدخول مجددًا بمعرّف Apple نفسه لفتحها."
+   "تبقى سجلاتك مختومة على هذا iPhone. لفتحها، يلزم تسجيل الدخول مجددًا بمعرّف Apple نفسه."
   ],
   [
    "more.signOut.confirm",

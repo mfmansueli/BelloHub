@@ -90,6 +90,40 @@ struct RootViewModelTests {
         #expect(try rig.store.loadSeed() == nil)
     }
 
+    // MARK: - Lock during the setup
+
+    @Test("Leaving the app during the setup never locks it: no client exists yet and its keys stay")
+    func noLockDuringSetup() async throws {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+        rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
+        await rig.model.start()
+        #expect(rig.model.stage == .setup)
+
+        rig.model.sceneDidLeave()
+        rig.model.sceneDidReturn()
+
+        #expect(rig.model.stage == .setup)
+        #expect(rig.keys.status == .unlocked)
+        _ = try rig.keys.inboxPrivateKey()
+    }
+
+    @Test("Once the setup is done, leaving for longer than the grace period locks as usual")
+    func lockAfterSetup() async {
+        let rig = makeRig()
+        defer { rig.cleanUp() }
+        rig.defaults.set(0, forKey: DefaultsKey.lockGraceSeconds)
+        await rig.model.start()
+        rig.model.didFinishSetup()
+        #expect(rig.model.stage == .app)
+
+        rig.model.sceneDidLeave()
+        rig.model.sceneDidReturn()
+
+        #expect(rig.model.stage == .locked)
+        #expect(rig.keys.status == .locked)
+    }
+
     // MARK: - Way out of Locked (ENTRY-ACCOUNT-08)
 
     @Test("Signing out from Locked keeps the records and the key, and the same Apple ID gets back in")

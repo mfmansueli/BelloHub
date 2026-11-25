@@ -18,11 +18,11 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
         app.tab(4).tap()
 
-        // The rows show where she stands: the setup left two tags and seven of the eight fields on.
+        // The rows show where she stands: the setup left two tags and all eight esthetician fields on.
         XCTAssertTrue(app.buttons["more.tagsRow"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["more.tagsRow"].label.contains("2 tags"), app.buttons["more.tagsRow"].label)
         XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("7 fields on"), app.buttons["more.recordFieldsRow"].label
+            app.buttons["more.recordFieldsRow"].label.contains("8 fields on"), app.buttons["more.recordFieldsRow"].label
         )
 
         // Tags: add one, rename it, delete it.
@@ -63,11 +63,11 @@ final class MoreUITests: XCTestCase {
         app.tapButton("fieldEditor.saveButton")
         XCTAssertTrue(customField(named: "Mood", in: app).waitForExistence(timeout: 5))
 
-        // Everything was saved as she went: More now says six fields are on (five of the catalog and her own).
+        // Everything was saved as she went: More now says seven fields are on (six of the catalog and her own).
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.buttons["more.recordFieldsRow"].waitForExistence(timeout: 5))
         XCTAssertTrue(
-            app.buttons["more.recordFieldsRow"].label.contains("6 fields on"), app.buttons["more.recordFieldsRow"].label
+            app.buttons["more.recordFieldsRow"].label.contains("7 fields on"), app.buttons["more.recordFieldsRow"].label
         )
     }
 

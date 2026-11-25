@@ -54,37 +54,90 @@ struct BookingRequestViewModelTests {
         #expect(await rig.repository.writes.count == 1, "a declined request cannot be approved again")
     }
 
-    @Test("An approval that needs a plan offers the plans, and approving again after buying goes through (D42)")
-    func needsPlan() async {
-        let (model, rig) = await makeModel(makeIncomingBooking(reason: .freeRegistrationsUsed))
-        defer { rig.cleanUp() }
-        await rig.repository.setApprovalOutcome(.needsSubscription)
-        model.approve()
-        #expect(await Wait.untilMain { model.phase == .needsPlan })
-        model.showPlans()
-        #expect(model.isPaywallPresented)
+    // MARK: - The free registrations (D61)
 
-        await rig.repository.setApprovalOutcome(.confirmed)
-        model.approve()
-        #expect(await Wait.untilMain { model.phase == .accepted })
+    private struct GateRig {
+        let model: BookingRequestViewModel
+        let rig: InboxRig
+        let gate: FakeClientRegistrar
+        let plan: FakeSubscriptionStatus
     }
 
-    @Test("With the plan active on this iPhone, a server that still says 'needs a plan' is explained, not sold again")
-    func serverMissesPlan() async {
+    private func makeGated(needsPlan: Bool, hasPlan: Bool = false) async -> GateRig {
         let booking = makeIncomingBooking(reason: .freeRegistrationsUsed)
         let rig = InboxRig(repository: FakeInboxRepository(bookings: [booking]))
-        defer { rig.cleanUp() }
         await rig.start()
-        let plan = FakeSubscriptionStatus(hasActivePlan: true)
-        let model = BookingRequestViewModel(bookingID: booking.id, sync: rig.sync, vault: rig.vault, subscription: plan)
-        await rig.repository.setApprovalOutcome(.needsSubscription)
+        let gate = FakeClientRegistrar()
+        gate.needsPlan = needsPlan
+        let plan = FakeSubscriptionStatus(hasActivePlan: hasPlan)
+        let model = BookingRequestViewModel(
+            bookingID: booking.id, sync: rig.sync, vault: rig.vault, registration: gate, subscription: plan
+        )
+        return GateRig(model: model, rig: rig, gate: gate, plan: plan)
+    }
+
+    @Test("A new client past the free registrations opens the paywall, and once bought the approval goes by itself")
+    func newClientNeedsThePlan() async {
+        let gated = await makeGated(needsPlan: true)
+        defer { gated.rig.cleanUp() }
+        let model = gated.model
+        await model.loadAsync()
+        #expect(model.reason == .planNeeded)
 
         model.approve()
+        #expect(model.isPaywallPresented && model.approvesAfterPlan)
+        #expect(await gated.rig.repository.writes.isEmpty, "nothing is sent without the plan")
 
-        #expect(await Wait.untilMain { model.phase == .needsPlan })
-        #expect(model.serverMissesPlan)
-        plan.hasActivePlan = false
-        #expect(!model.serverMissesPlan, "without a plan the paywall is the right answer")
+        gated.gate.needsPlan = false
+        gated.plan.hasActivePlan = true
+        await model.planChangedAsync()
+        #expect(await Wait.untilMain { model.phase == .accepted })
+        #expect(await gated.rig.repository.writes == ["respondBookingRequest:bk-1:true"])
+    }
+
+    @Test("Closing the paywall without a plan sends nothing and leaves the request open")
+    func paywallClosedWithoutPlan() async {
+        let gated = await makeGated(needsPlan: true)
+        defer { gated.rig.cleanUp() }
+        let model = gated.model
+        await model.loadAsync()
+        model.approve()
+        model.paywallClosed()
+        #expect(await Wait.untilMain { !model.approvesAfterPlan })
+        #expect(model.phase == .open)
+        #expect(await gated.rig.repository.writes.isEmpty)
+    }
+
+    @Test("Approving before the gate was read reads it first, then opens the paywall")
+    func approveBeforeLoad() async {
+        let gated = await makeGated(needsPlan: true)
+        defer { gated.rig.cleanUp() }
+        gated.model.approve()
+        #expect(await Wait.untilMain { gated.model.isPaywallPresented })
+        #expect(await gated.rig.repository.writes.isEmpty)
+    }
+
+    @Test("A paying professional approves a held new client at once; the notice says she can")
+    func payingApprovesAtOnce() async {
+        let gated = await makeGated(needsPlan: false, hasPlan: true)
+        defer { gated.rig.cleanUp() }
+        await gated.model.loadAsync()
+        #expect(gated.model.reason == .heldForPlan)
+        gated.model.approve()
+        #expect(!gated.model.isPaywallPresented)
+        #expect(await Wait.untilMain { gated.model.phase == .accepted })
+    }
+
+    @Test("A client she already has is approved at once, even with the free registrations used")
+    func knownClientApprovesAtOnce() async throws {
+        let gated = await makeGated(needsPlan: true)
+        defer { gated.rig.cleanUp() }
+        let repository = try #require(gated.rig.vault.repository)
+        try await repository.save(Client(name: "Ana Costa", phoneE164: "+5511981234410", createdAt: TestClock.now))
+        await gated.model.loadAsync()
+        #expect(!gated.model.needsPlan)
+        gated.model.approve()
+        #expect(await Wait.untilMain { gated.model.phase == .accepted })
     }
 
     @Test("Offline, the answer waits in the queue and reaches the server when the network is back")

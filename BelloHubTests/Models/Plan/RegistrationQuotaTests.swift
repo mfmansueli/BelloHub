@@ -18,6 +18,12 @@ struct RegistrationQuotaTests {
         #expect(quota.decision() == (allowed ? .allowed : .needsSubscription))
     }
 
+    @Test("New online clients wait only while the free registrations are used and there is no plan (D61)",
+          arguments: [(9, false, false), (10, false, true), (14, false, true), (10, true, false), (40, true, false)])
+    func holdsNewClients(used: Int, hasPlan: Bool, holds: Bool) {
+        #expect(RegistrationQuota(ledgerCount: used, hasActivePlan: hasPlan).holdsNewClients == holds)
+    }
+
     @Test("The limit is exactly ten")
     func limitIsTen() {
         #expect(RegistrationQuota.freeLimit == 10)
