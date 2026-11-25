@@ -93,6 +93,55 @@ enum LegalTextRenderer {
         !name.isEmpty && name.allSatisfy { $0.isASCII && ($0.isUppercase || $0 == "_") }
     }
 
+    // MARK: - Blocks
+
+    /// What a block of a notice is.
+    enum BlockKind: Equatable, Sendable {
+        /// `# ` lines: the document title and, in the European texts, "Part A" and "Part B".
+        case title
+        /// `## ` lines: the numbered sections.
+        case section
+        case paragraph
+    }
+
+    /// One piece of a notice as the sheet lays it out.
+    struct Block: Equatable, Sendable {
+        let kind: BlockKind
+        /// The text without its heading marks; inline Markdown (`**bold**`) and list dashes stay as written.
+        let text: String
+    }
+
+    /// Splits a filled body into titles, section headings and paragraphs (a run of non-blank lines, so a list stays
+    /// one paragraph). Inline-only Markdown would show the heading hashes as text and VoiceOver could not jump from
+    /// heading to heading; the sheet draws these blocks instead.
+    static func blocks(_ body: String) -> [Block] {
+        var blocks: [Block] = []
+        var paragraph: [String] = []
+        func flushParagraph() {
+            guard !paragraph.isEmpty else { return }
+            blocks.append(Block(kind: .paragraph, text: paragraph.joined(separator: "\n")))
+            paragraph = []
+        }
+        let lines = body.replacingOccurrences(of: "\r\n", with: "\n")
+            .split(separator: "\n", omittingEmptySubsequences: false)
+        for rawLine in lines {
+            let line = rawLine.trimmingCharacters(in: .whitespaces)
+            if line.isEmpty {
+                flushParagraph()
+            } else if line.hasPrefix("## ") {
+                flushParagraph()
+                blocks.append(Block(kind: .section, text: String(line.dropFirst(3))))
+            } else if line.hasPrefix("# ") {
+                flushParagraph()
+                blocks.append(Block(kind: .title, text: String(line.dropFirst(2))))
+            } else {
+                paragraph.append(line)
+            }
+        }
+        flushParagraph()
+        return blocks
+    }
+
     // MARK: - Markdown
 
     /// The inline Markdown of a text (`**bold**`) as styled text. Whitespace is kept as written; a string the parser

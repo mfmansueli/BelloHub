@@ -9,9 +9,10 @@ date recorded). `scripts/check-legal-status.sh` prints this table from the files
 
 **D55 (2026-10-09): the three consent kinds are no longer produced.** Health-form consent, photo consent and guardian
 consent are the professional's own business; the app only records their status. Their rows below are history: the
-drafts stay on disk, are not in the web legal bundle (`web/scripts/build-legal.ts`) nor in the app bundle (the iOS
-app no longer bundles any legal text: `BelloHub/Resources/Legal/` and `scripts/sync-legal-resources` are removed; the
-app shows no consent text and asks for no signature, only her own status records), and get no new versions. The documents still in use are `terms-dpa`, `privacy-policy`, `client-notice` and `data-requests`.
+drafts stay on disk, are not in the web legal bundle (`web/scripts/build-legal.ts`) nor in the app bundle (the app
+bundles only `terms-dpa` and `privacy-policy`, copied flat into `BelloHub/Resources/Legal/` by
+`scripts/sync-legal-resources.sh` and checked by `scripts/check-legal-resources.sh`; it shows no consent text and asks
+for no signature, only her own status records), and get no new versions. The documents still in use are `terms-dpa`, `privacy-policy`, `client-notice` and `data-requests`.
 
 The document set per region and the languages are in `docs/07-LOCALIZATION.md` section 8 and `docs/16-MARKETS.md`.
 The legal pass (plan item L in `docs/PROGRESS.md`) wrote the 98 drafts below (7 documents x 14 localizations, version
@@ -25,6 +26,21 @@ text and no signature). For Europe the terms and the privacy policy are a **comm
 annex (Part B)** for PT, ES, IT, FR, DE (with AT and CH notes) and the UK (with IE, AU, NZ and ZA notes); the map for the
 lawyer is [EUROPE.md](EUROPE.md). Brazil (`pt-BR`) is written for the LGPD on its own. The 2026-10 files stay as
 history; the app and the page pick the newest version by number.
+
+**Wave 3 (2026-11-25): version `2026-11` of the four documents in use, in all fourteen localizations, English first.**
+Every fact was checked against the code (the facts sheet in [README.md](README.md) names the files): no iCloud copy
+(CloudKit is off; the encrypted vault is part of the professional's own iPhone backup, PRIV-01); Sign in with Apple only,
+no SMS, the client's e-mail verified by a code; the sealed online health form, also on the per-client link (D62-6), with
+30-day envelopes; paper forms and consents as photos or files (D60); the day-before reminder and the "not confirmed in
+time" e-mail as new processing; replies to booking e-mails reach the operator's support inbox; WhatsApp is a wa.me link
+only; the returning-client fingerprint, the browser's trusted-device token and tab storage, manual visits registered on
+the server, the security records (about 13 months), Resend in its EU region and Google's e-mail hosting of the support
+inbox are disclosed; notifications name the event only (D67); the contact is the operator e-mail (D64). The terms gained
+a section on messages to clients, so in Europe the DPA is now **A7** (it was A6). The drafts now follow LANG-01: no gender
+assumed for the professional or the client (pt-BR keeps the generic *o cliente*, D66; Arabic speaks neutrally, docs/07
+section 4.1). The renderers show the numbered sections as headings: the web embeds `## ` as `h2`, and the app's Legal
+notice sheet lays a text out as title, section and paragraph blocks (`LegalTextRenderer.blocks`). The `2026-10-2` files
+stay as history.
 
 ## Open points for the lawyer (if the product gets traction)
 
@@ -57,58 +73,74 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
    (owner decisions D40 and D41). Legal terms in Hindi, Arabic, Turkish and Indonesian especially need a local pass.
 10. **Apple requirements.** The App Store needs a privacy policy URL (`{{WEB_BASE_URL}}/privacy`), in-app account
     deletion (planned in S3), and accurate App Privacy answers (`docs/16-MARKETS.md`).
-11. **Gendered forms.** The drafts address the professional in the feminine where the noun allows it ("la profesional",
-    "a profissional") and, in es, it, fr, de and pt, often the client too ("clienta", "cliente", "Kundin"). The app's own
-    strings follow the glossary instead (neutral: "cliente", "Kundschaft"). A pass should make the legal drafts match the
-    glossary, or the owner should decide that the legal texts keep the feminine, as the typical user does.
+11. **Gendered forms.** Settled in `2026-11`: the drafts follow LANG-01 and the glossary (no gender assumed; *o cliente*,
+    *Kundschaft*, *die Fachkraft*; Arabic verbal nouns). The national annexes reused from `2026-10-2` were corrected the
+    same way. A native reader should still check the result in each language.
 12. **Turkish.** "uygulama" means both "app" and "treatment"; the drafts use "işlem" for a treatment and keep "uygulama"
     for the app. Check the other languages for the same kind of overlap.
+13. **Support inbox as a processor.** Replies to booking e-mails and every privacy question reach the operator's address,
+    hosted by Google's e-mail service; the texts list it as a sub-processor. Confirm the terms that cover it (a consumer
+    Gmail account may not carry a data processing agreement) or move the inbox to a service that does.
+14. **Resend.** A US company, configured on its EU region. Confirm its DPA and transfer safeguards for any access from
+    outside the EU.
+15. **Mexico's authority.** INAI was dissolved in 2025 and its data protection duties moved to a federal ministry; the
+    es-MX drafts do not name an authority. Confirm the current one and add it.
+16. **"Backups age out shortly after."** The texts say server backups expire soon after an account deletion. The
+    database's recovery window (point-in-time recovery, export schedules) has not been verified for the dev project;
+    confirm the number, then the texts can state it.
+17. **Reply-to.** Because replies reach the operator, not the professional, Bello Hub may receive client messages it
+    does not need. The texts say so and point the client to WhatsApp; confirm the role for those messages (we read them
+    only to forward or answer support questions).
+18. **Indonesian and Indian answer times.** The id data-requests text says the professional answers "within the time the
+    PDP Law sets" without a number; the hi text keeps 30 days. Confirm both against local rules (DPDP Rules 2025).
+19. **German form of address.** The legal texts use *Sie* to the professional and to clients, as German contracts do,
+    while the app speaks *du* to her. The translator agent should confirm this split.
 
 <!-- table:start -->
 | Document | Localization | Region set | Version | Status | Framework |
 |---|---|---|---|---|---|
-| terms-dpa | pt-BR | Brazil | 2026-10-2 | draft | LGPD (Lei 13.709/2018) |
-| terms-dpa | pt-PT | Portugal | 2026-10-2 | draft | RGPD + Lei 58/2019 |
-| terms-dpa | es-MX | Mexico | 2026-10-2 | draft | LFPDPPP |
-| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-10-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| terms-dpa | es | Spain | 2026-10-2 | draft | RGPD + LOPDGDD |
-| terms-dpa | en | United States | 2026-10-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-10-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| terms-dpa | it | Italy | 2026-10-2 | draft | GDPR + Codice Privacy |
-| terms-dpa | fr | France | 2026-10-2 | draft | RGPD + Loi Informatique et Libertés |
-| terms-dpa | de | Germany, Austria, Switzerland | 2026-10-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| terms-dpa | tr | Turkey | 2026-10-2 | draft | KVKK (Law 6698) |
-| terms-dpa | id | Indonesia | 2026-10-2 | draft | PDP Law (Law 27/2022) |
-| terms-dpa | hi | India | 2026-10-2 | draft | DPDP Act 2023 |
-| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-10-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| privacy-policy | pt-BR | Brazil | 2026-10-2 | draft | LGPD (Lei 13.709/2018) |
-| privacy-policy | pt-PT | Portugal | 2026-10-2 | draft | RGPD + Lei 58/2019 |
-| privacy-policy | es-MX | Mexico | 2026-10-2 | draft | LFPDPPP |
-| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-10-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| privacy-policy | es | Spain | 2026-10-2 | draft | RGPD + LOPDGDD |
-| privacy-policy | en | United States | 2026-10-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-10-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| privacy-policy | it | Italy | 2026-10-2 | draft | GDPR + Codice Privacy |
-| privacy-policy | fr | France | 2026-10-2 | draft | RGPD + Loi Informatique et Libertés |
-| privacy-policy | de | Germany, Austria, Switzerland | 2026-10-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| privacy-policy | tr | Turkey | 2026-10-2 | draft | KVKK (Law 6698) |
-| privacy-policy | id | Indonesia | 2026-10-2 | draft | PDP Law (Law 27/2022) |
-| privacy-policy | hi | India | 2026-10-2 | draft | DPDP Act 2023 |
-| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-10-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| client-notice | pt-BR | Brazil | 2026-10-2 | draft | LGPD (Lei 13.709/2018) |
-| client-notice | pt-PT | Portugal | 2026-10-2 | draft | RGPD + Lei 58/2019 |
-| client-notice | es-MX | Mexico | 2026-10-2 | draft | LFPDPPP |
-| client-notice | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-10-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| client-notice | es | Spain | 2026-10-2 | draft | RGPD + LOPDGDD |
-| client-notice | en | United States | 2026-10-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| client-notice | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-10-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| client-notice | it | Italy | 2026-10-2 | draft | GDPR + Codice Privacy |
-| client-notice | fr | France | 2026-10-2 | draft | RGPD + Loi Informatique et Libertés |
-| client-notice | de | Germany, Austria, Switzerland | 2026-10-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| client-notice | tr | Turkey | 2026-10-2 | draft | KVKK (Law 6698) |
-| client-notice | id | Indonesia | 2026-10-2 | draft | PDP Law (Law 27/2022) |
-| client-notice | hi | India | 2026-10-2 | draft | DPDP Act 2023 |
-| client-notice | ar | Saudi Arabia, United Arab Emirates | 2026-10-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| terms-dpa | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
+| terms-dpa | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| terms-dpa | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
+| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| terms-dpa | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
+| terms-dpa | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| terms-dpa | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
+| terms-dpa | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
+| terms-dpa | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| terms-dpa | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| terms-dpa | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
+| terms-dpa | hi | India | 2026-11 | draft | DPDP Act 2023 |
+| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| privacy-policy | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
+| privacy-policy | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| privacy-policy | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
+| privacy-policy | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| privacy-policy | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
+| privacy-policy | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| privacy-policy | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| privacy-policy | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
+| privacy-policy | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
+| privacy-policy | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| privacy-policy | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| privacy-policy | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
+| privacy-policy | hi | India | 2026-11 | draft | DPDP Act 2023 |
+| privacy-policy | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| client-notice | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
+| client-notice | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| client-notice | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
+| client-notice | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| client-notice | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
+| client-notice | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| client-notice | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| client-notice | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
+| client-notice | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
+| client-notice | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| client-notice | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| client-notice | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
+| client-notice | hi | India | 2026-11 | draft | DPDP Act 2023 |
+| client-notice | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | consent-health | pt-BR | Brazil | 2026-10 | draft | LGPD (Lei 13.709/2018) |
 | consent-health | pt-PT | Portugal | 2026-10 | draft | RGPD + Lei 58/2019 |
 | consent-health | es-MX | Mexico | 2026-10 | draft | LFPDPPP |
@@ -151,18 +183,18 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
 | consent-guardian | id | Indonesia | 2026-10 | draft | PDP Law (Law 27/2022) |
 | consent-guardian | hi | India | 2026-10 | draft | DPDP Act 2023 |
 | consent-guardian | ar | Saudi Arabia, United Arab Emirates | 2026-10 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| data-requests | pt-BR | Brazil | 2026-10-2 | draft | LGPD (Lei 13.709/2018) |
-| data-requests | pt-PT | Portugal | 2026-10-2 | draft | RGPD + Lei 58/2019 |
-| data-requests | es-MX | Mexico | 2026-10-2 | draft | LFPDPPP |
-| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-10-2 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| data-requests | es | Spain | 2026-10-2 | draft | RGPD + LOPDGDD |
-| data-requests | en | United States | 2026-10-2 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-10-2 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| data-requests | it | Italy | 2026-10-2 | draft | GDPR + Codice Privacy |
-| data-requests | fr | France | 2026-10-2 | draft | RGPD + Loi Informatique et Libertés |
-| data-requests | de | Germany, Austria, Switzerland | 2026-10-2 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| data-requests | tr | Turkey | 2026-10-2 | draft | KVKK (Law 6698) |
-| data-requests | id | Indonesia | 2026-10-2 | draft | PDP Law (Law 27/2022) |
-| data-requests | hi | India | 2026-10-2 | draft | DPDP Act 2023 |
-| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-10-2 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| data-requests | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
+| data-requests | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| data-requests | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
+| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| data-requests | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
+| data-requests | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| data-requests | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
+| data-requests | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
+| data-requests | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| data-requests | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| data-requests | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
+| data-requests | hi | India | 2026-11 | draft | DPDP Act 2023 |
+| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 <!-- table:end -->

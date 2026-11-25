@@ -1,0 +1,100 @@
+---
+document: privacy-policy
+localization: fr
+region: France
+version: 2026-11
+status: draft
+framework: RGPD + Loi Informatique et Libertés
+structure: gdpr-core + annex FR
+review: LEGAL-REVIEW
+---
+# Politique de confidentialité
+
+En vigueur depuis {{EFFECTIVE_DATE}}. Cette politique couvre l'app Bello Hub et les pages de réservation sur {{WEB_BASE_URL}}. La partie A est la partie commune, identique dans toutes les langues européennes. La partie B est l'annexe nationale pour la France.
+
+# Partie A. Partie commune
+
+## A1. Qui nous sommes
+Bello Hub est exploité par {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Pour toute aide et toute question sur vos données, écrivez à {{OPERATOR_EMAIL}}. Nous avons deux rôles. Pour le compte du professionnel lui-même, nous sommes responsable du traitement. Pour les réservations et les informations sur les clients qu'un professionnel conserve dans Bello Hub, **le professionnel est le responsable du traitement et nous sommes son sous-traitant**, et nous agissons sur ses instructions, selon l'accord de traitement des données de nos conditions.
+
+## A2. Ce qui reste sur l'iPhone du professionnel
+Tout ce qu'un professionnel conserve sur un client se trouve sur l'iPhone du professionnel : réponses de santé, fiches santé et suivis de consentement (y compris les photos ou fichiers des versions papier), notes, allergies, photos et enregistrements des soins. L'app chiffre les parties sensibles avec une clé conservée dans le trousseau iCloud du professionnel, jamais chez nous. Les dossiers chiffrés font aussi partie de la sauvegarde de l'iPhone du professionnel (dans iCloud, avec la sauvegarde iCloud, ou sur un ordinateur) ; c'est ainsi qu'ils arrivent sur un nouvel iPhone. Bello Hub n'en garde aucune copie et nos serveurs ne les détiennent jamais sous une forme lisible.
+
+## A3. Ce que conservent nos serveurs
+- **Le professionnel :** l'identifiant « Se connecter avec Apple » et l'e-mail partagé par Apple (il peut s'agir d'une adresse relais privée) ; l'adresse de la page de réservation, le pays, la langue et le fuseau horaire ; le profil public qu'il choisit de publier (nom, nom de l'activité, photo, présentation, ville, formations, prestations et prix, règles, le WhatsApp pour les clients et, s'il le choisit, l'adresse) ; horaires de travail et créneaux occupés (les horaires seulement, sans données de clients) ; jetons de notification ; réglages du compte. L'abonnement est vérifié sur l'iPhone, avec Apple ; nous ne recevons aucune donnée de paiement.
+- **Un client qui réserve en ligne :** nom, téléphone portable, e-mail (vérifié par un code), la prestation, les options et le nombre d'accompagnants, l'horaire, une courte note facultative, le statut de la réservation, les demandes de liste d'attente, les demandes de déplacement ou d'annulation, un signalement de retard et la langue. Quand le professionnel ajoute un rendez-vous à la main alors que la page de réservation est en ligne, les mêmes données (l'e-mail est facultatif) sont hébergées pour que le client reçoive un lien personnel.
+- **Pour reconnaître un client qui revient :** pour chaque professionnel, une empreinte à clé du numéro de portable du client (pas le numéro lui-même), le nombre de réservations, les absences ou annulations tardives notées par le professionnel, si la réservation en ligne est bloquée pour cette personne, si le client compte dans les inscriptions gratuites du professionnel et la date de la dernière fiche santé, pour ne pas en redemander une avant 12 mois.
+- **Ce qu'un client envoie scellé :** une fiche santé, un suivi après le soin (comment cela se passe, une note et une photo facultatives) et des demandes sur ses données. Le client peut remplir la fiche santé du professionnel après avoir réservé, depuis la confirmation ou le lien personnel, ou depuis un lien que le professionnel envoie pour un rendez-vous. Tout est chiffré dans le navigateur du client avec la clé du professionnel, et nous ne pouvons pas le lire. Nous savons seulement que quelque chose a été envoyé, quand, et sa taille approximative.
+- **Journaux de sécurité :** ce qui s'est passé et quand (par exemple un changement de clé ou la suppression d'un compte), avec une référence pseudonyme et sans contenu.
+- **Rien d'autre.** Aucun identifiant publicitaire, aucune mesure d'audience, aucun cookie de suivi, aucun rapport de plantage qui lit du texte.
+
+## A4. Dans le navigateur du client
+La page de réservation enregistre dans le navigateur la langue choisie ; après une réservation confirmée par code, un jeton qui permet à ce navigateur de ne plus saisir le code la fois suivante sur cette page (90 jours, effacé avec « Oublier cet appareil »), avec l'e-mail pour lequel il a été émis ; et, pendant la réservation, les choix faits jusque-là (prestation, horaire, nom, portable) dans le stockage de l'onglet, que le navigateur efface à la fermeture de l'onglet. Les réponses de santé, les codes et les liens personnels ne sont jamais enregistrés dans le navigateur. Nous n'utilisons aucun cookie.
+
+## A5. E-mails et WhatsApp
+- Les e-mails de réservation partent de agenda@mail.bellohub.app : le code de vérification ; la confirmation ou « demande reçue » ; une demande acceptée ou refusée ; un rendez-vous déplacé ou annulé ; une modification refusée ; un rappel la veille ; et, quand le professionnel ne répond pas à une demande sous 48 heures ou avant l'horaire, un avis indiquant qu'elle n'a pas été confirmée à temps, avec un lien pour choisir un autre horaire. Ils ne contiennent que les éléments de la réservation (quoi, quand, où, le lien personnel, les règles), jamais d'informations de santé.
+- Les réponses à ces e-mails arrivent à notre adresse d'assistance ({{OPERATOR_EMAIL}}), pas au professionnel. Pour joindre le professionnel, utilisez le bouton WhatsApp ou les coordonnées de la page de réservation.
+- La page de réservation affiche le WhatsApp du professionnel. Le toucher ouvre WhatsApp avec un message prérempli ; cette conversation a lieu entre le client et le professionnel, sur WhatsApp et selon les conditions de WhatsApp, et ne passe pas par Bello Hub. Si le code n'arrive pas, le client peut confirmer avec le professionnel sur WhatsApp : la réservation reste une demande non vérifiée, avec une courte référence, et elle est libérée au bout de 24 heures si le professionnel ne l'accepte pas.
+- Nous n'envoyons pas de SMS.
+
+## A6. Pourquoi nous les utilisons, et sur quelle base
+- Pour fournir l'app et les pages de réservation, vérifier les e-mails et envoyer les e-mails ci-dessus : exécution d'un contrat (article 6, paragraphe 1, point b), du RGPD).
+- Pour sécuriser le service, prévenir les abus et corriger les problèmes : intérêt légitime (point f)).
+- Pour respecter nos obligations légales : point c).
+- Pour les réservations et les informations sur les clients, nous sommes sous-traitant : la base légale est celle du professionnel. Les informations de santé sont des catégories particulières de données (article 9) ; lorsqu'elles sont traitées, c'est sur la base retenue par le professionnel, en général le consentement explicite du client, recueilli en personne par le professionnel. Bello Hub ne fournit aucun texte de consentement et ne demande aucune signature.
+Nous ne vendons pas de données personnelles et ne les partageons pas à des fins publicitaires.
+
+## A7. Qui traite des données pour nous (sous-traitants ultérieurs)
+- Google (Firebase et Google Cloud : base de données, fonctions, authentification, hébergement, notifications et stockage de fichiers), avec nos serveurs dans l'Union européenne ; et le service de messagerie de Google, qui héberge notre boîte d'assistance.
+- Resend, qui achemine nos e-mails, configuré sur sa région européenne.
+- Apple, pour « Se connecter avec Apple », l'acheminement des notifications et la facturation sur l'App Store. Le trousseau iCloud et les sauvegardes de l'iPhone sont des services Apple du professionnel lui-même.
+Ils ne traitent les données que pour fournir leur service et sont liés par des conditions de traitement des données. Nous prévenons les professionnels dans l'app avant d'en ajouter ou d'en remplacer un.
+
+## A8. Transferts hors d'Europe
+Nos serveurs sont dans l'Union européenne. Lorsqu'un prestataire peut accéder à des données depuis un autre pays, nous nous appuyons sur une décision d'adéquation ou sur des clauses contractuelles types et les mesures supplémentaires qu'elles exigent. Les informations cliniques n'arrivent jamais lisibles sur nos serveurs.
+
+## A9. Durée de conservation
+- Réservations, demandes liées et lien personnel : jusqu'à 7 jours après le rendez-vous.
+- Une demande à laquelle le professionnel ne répond pas : libérée au bout de 24 heures si elle n'est pas vérifiée, sinon au bout de 48 heures, et dans tous les cas à l'horaire du rendez-vous.
+- Liste d'attente : jusqu'à 7 jours après le dernier jour demandé.
+- Enveloppes scellées : effacées dès que l'iPhone du professionnel les reçoit, et au plus tard 30 jours après leur envoi.
+- Jeton du navigateur pour les clients qui reviennent : 90 jours. Codes de vérification : 30 minutes.
+- L'empreinte des clients qui reviennent (A3) : jusqu'à ce que le professionnel supprime ce client ou le compte.
+- Journaux de sécurité : environ 13 mois.
+- Supprimer un client efface ses données des serveurs. Supprimer le compte efface tout sous 30 jours, et les sauvegardes expirent peu après. Les journaux techniques du serveur ne contiennent pas de données personnelles.
+- Le professionnel décide combien de temps il conserve les dossiers sur l'iPhone, selon les règles de sa profession.
+
+## A10. Sécurité
+Les champs sensibles sont chiffrés sur l'appareil, les connexions sont chiffrées, la base de données refuse tout accès direct et la page qui scelle les fiches santé est servie depuis notre propre domaine avec une politique de contenu stricte. Aucun système n'est parfaitement sûr : si notre serveur était compromis, la page qui scelle la fiche pourrait, en théorie, être modifiée. Nous réduisons ce risque par les contrôles décrits dans nos notes de sécurité, mais nous n'affirmons pas que ce soit impossible. Les notifications n'indiquent que l'événement (une nouvelle réservation, du nouveau de la part d'un client), jamais le client ni ce qu'il a envoyé.
+
+## A11. Intelligence artificielle
+Bello Hub n'envoie rien des dossiers à aucun service d'intelligence artificielle. L'app ne pose pas de diagnostic et ne donne pas de conseil sur les soins.
+
+## A12. Vos droits
+Vous pouvez demander l'accès, la rectification, l'effacement, la limitation, la portabilité et vous opposer au traitement, et vous pouvez retirer un consentement à tout moment, sans effet sur ce qui a été fait avant. Un client peut utiliser la page « Vos informations » de sa réservation ou s'adresser au professionnel, responsable de ses données ; nous aidons le professionnel à répondre. Les professionnels peuvent utiliser l'app ou écrire à {{OPERATOR_EMAIL}}. Nous répondons sous un mois. Vous pouvez introduire une réclamation auprès de l'autorité de contrôle indiquée en partie B. Exercer vos droits n'a jamais de conséquence négative pour vous.
+
+## A13. Mineurs
+Le service s'adresse aux professionnels et aux clients de 18 ans ou plus. Un parent ou un tuteur peut réserver pour un mineur ; la fiche santé ne demande alors que le prénom et le nom du mineur, et le consentement pour le soin d'un mineur est recueilli en personne par le professionnel.
+
+## A14. Modifications
+Lorsque nous modifions cette politique de manière importante, nous le signalons dans l'app et sur cette page avant que la modification s'applique, et nous conservons les versions précédentes.
+
+# Partie B. Annexe nationale : France
+
+## B1. Textes applicables
+Le RGPD et la loi n° 78-17 du 6 janvier 1978 relative à l'informatique, aux fichiers et aux libertés s'appliquent.
+
+## B2. Autorité de contrôle
+L'autorité de contrôle est la Commission nationale de l'informatique et des libertés (CNIL), www.cnil.fr, auprès de laquelle vous pouvez introduire une réclamation.
+
+## B3. Directives après le décès
+Vous pouvez définir des directives relatives à la conservation, à l'effacement et à la communication de vos données après votre décès, en écrivant à {{OPERATOR_EMAIL}}.
+
+## B4. Données de santé
+Nos serveurs ne détiennent jamais de données de santé lisibles : seules circulent des enveloppes chiffrées que nous ne pouvons pas ouvrir. La question de savoir si la certification d'hébergeur de données de santé (HDS) s'applique à ces enveloppes reste à confirmer par un avocat.
+
+## B5. Mineurs
+La loi fixe à 15 ans l'âge du consentement aux services de la société de l'information ; Bello Hub ne s'adresse pas aux mineurs, qui ne réservent que par l'intermédiaire de leurs parents ou tuteurs.
+
+## B6. Contact
+{{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}, {{OPERATOR_EMAIL}}.

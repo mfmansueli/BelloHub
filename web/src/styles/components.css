@@ -191,6 +191,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .sheet-row .icon { color: var(--sage-text); }
 .legal { font-size: var(--fs-meta); line-height: 1.5; }
 .legal h1 { font-size: var(--fs-section); margin-block-end: 8px; }
+.legal h2 { font-size: var(--fs-body); font-weight: 600; margin-block-start: 18px; }
+.legal h2 + p, .legal h2 + ul { margin-block-start: 6px; }
 .legal p + p, .legal ul, .legal h1 + p { margin-block-start: 10px; }
 .legal ul { list-style: disc; padding-inline-start: 20px; }
 .legal li + li { margin-block-start: 4px; }

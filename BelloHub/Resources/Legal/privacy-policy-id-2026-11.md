@@ -1,0 +1,76 @@
+---
+document: privacy-policy
+localization: id
+region: Indonesia
+version: 2026-11
+status: draft
+framework: PDP Law (Law 27/2022)
+review: LEGAL-REVIEW
+---
+# Kebijakan Privasi
+
+Berlaku sejak {{EFFECTIVE_DATE}}. Kebijakan ini mencakup aplikasi Bello Hub dan halaman pemesanan di {{WEB_BASE_URL}}.
+
+## 1. Siapa kami
+Bello Hub dioperasikan oleh {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Untuk bantuan dan semua hal tentang data Anda, tulis ke {{OPERATOR_EMAIL}}. Kami memiliki dua peran. Untuk akun profesional itu sendiri, kami adalah Pengendali Data Pribadi. Untuk pemesanan dan informasi klien yang disimpan profesional di Bello Hub, **profesional adalah Pengendali Data Pribadi dan kami adalah Prosesor Data Pribadi yang bertindak atas nama profesional**.
+
+## 2. Yang tetap ada di iPhone profesional
+Semua yang disimpan profesional tentang seorang klien ada di iPhone profesional: jawaban kesehatan, formulir kesehatan dan catatan persetujuan (termasuk foto atau berkas versi kertasnya), catatan, alergi, foto dan rekaman perawatan. Aplikasi mengenkripsi bagian yang sensitif dengan kunci yang disimpan di Rantai Kunci iCloud milik profesional, tidak pernah di tangan kami. Berkas klien yang terenkripsi juga menjadi bagian dari cadangan iPhone milik profesional sendiri (di iCloud dengan Cadangan iCloud, atau di komputer); dengan cara itulah berkas sampai ke iPhone baru. Bello Hub tidak menyimpan salinannya, dan server kami tidak pernah menyimpannya dalam bentuk yang dapat dibaca.
+
+## 3. Yang disimpan di server kami
+- **Profesional:** pengenal Masuk dengan Apple dan email yang dibagikan Apple (bisa berupa alamat penerus pribadi); alamat halaman pemesanan, negara, bahasa, dan zona waktu; profil publik yang dipilih untuk dipublikasikan (nama, nama usaha, foto, perkenalan, kota, keahlian, layanan dan harga, aturan, nomor WhatsApp untuk klien dan, jika dipilih, alamat tempat usaha); jam kerja dan jam terisi (hanya jamnya, tanpa data klien); token notifikasi; pengaturan akun. Langganan diperiksa di iPhone bersama Apple; kami tidak menerima data pembayaran.
+- **Klien yang memesan online:** nama, nomor ponsel, email (diverifikasi dengan kode), layanan, tambahan dan jumlah pendamping, waktu, catatan singkat opsional, status pemesanan, permintaan daftar tunggu, permintaan ganti jadwal atau pembatalan, pemberitahuan terlambat, dan bahasa. Saat profesional menambahkan janji temu secara manual ketika halaman pemesanan sedang aktif, data pemesanan yang sama (email opsional) disimpan agar klien menerima tautan pribadi.
+- **Untuk mengenali klien yang kembali:** untuk setiap profesional, sidik jari berkunci dari nomor ponsel klien (bukan nomornya), jumlah pemesanan, ketidakhadiran atau pembatalan mendadak yang dicatat profesional, apakah pemesanan online dihentikan untuk orang itu, apakah klien terhitung dalam pendaftaran gratis profesional, dan tanggal formulir kesehatan terakhir, agar tidak diminta lagi sebelum 12 bulan.
+- **Yang dikirim klien secara tersegel:** formulir kesehatan, kabar setelah perawatan (bagaimana rasanya, catatan dan foto opsional), dan permintaan tentang datanya. Klien dapat mengisi formulir kesehatan profesional setelah memesan, dari halaman konfirmasi atau tautan pribadi, atau dari tautan yang dikirim profesional untuk sebuah janji temu. Semuanya dienkripsi di peramban klien dengan kunci profesional, dan kami tidak dapat membacanya. Kami hanya tahu bahwa sesuatu dikirim, kapan, dan perkiraan ukurannya.
+- **Catatan keamanan:** apa yang terjadi dan kapan (misalnya penggantian kunci atau penghapusan akun), dengan rujukan samaran dan tanpa isi.
+- **Tidak ada yang lain.** Tidak ada pengenal iklan, tidak ada analitik, tidak ada cookie pelacak, tidak ada laporan kerusakan yang membaca teks.
+
+## 4. Di peramban klien
+Halaman pemesanan menyimpan di peramban bahasa yang dipilih; setelah pemesanan yang dikonfirmasi dengan kode, token yang membuat peramban ini bisa melewati kode lain kali di halaman itu (90 hari, dihapus dengan "Lupakan perangkat ini"), beserta email yang menjadi tujuannya; dan, selama pemesanan berlangsung, pilihan yang sudah dibuat (layanan, waktu, nama, nomor ponsel) di penyimpanan tab, yang dihapus peramban saat tab ditutup. Jawaban kesehatan, kode, dan tautan pribadi tidak pernah disimpan di peramban. Kami tidak memakai cookie.
+
+## 5. Email dan WhatsApp
+- Email pemesanan dikirim dari agenda@mail.bellohub.app: kode verifikasi; konfirmasi atau "permintaan diterima"; permintaan diterima atau ditolak; janji temu dijadwalkan ulang atau dibatalkan; perubahan yang ditolak; pengingat sehari sebelumnya; dan, jika profesional tidak menjawab permintaan dalam 48 jam atau sebelum waktunya, pemberitahuan bahwa permintaan tidak dikonfirmasi tepat waktu, dengan tautan untuk memilih waktu lain. Isinya hanya fakta pemesanan (apa, kapan, di mana, tautan pribadi, aturan), tidak pernah informasi kesehatan.
+- Balasan atas email ini masuk ke alamat dukungan kami ({{OPERATOR_EMAIL}}), bukan ke profesional. Untuk menghubungi profesional, pakai tombol WhatsApp atau kontak di halaman pemesanan.
+- Halaman pemesanan menampilkan nomor WhatsApp profesional. Mengetuknya membuka WhatsApp dengan pesan yang sudah terisi; percakapan itu terjadi antara klien dan profesional, di WhatsApp dan menurut ketentuan WhatsApp, dan tidak melewati Bello Hub. Jika kode tidak sampai, klien dapat mengonfirmasi dengan profesional lewat WhatsApp: pemesanan tetap sebagai permintaan yang belum diverifikasi dengan kode rujukan singkat, dan dilepas setelah 24 jam jika profesional tidak menerimanya.
+- Kami tidak mengirim SMS.
+
+## 6. Mengapa kami memakainya dan dasar hukumnya
+Untuk menyediakan aplikasi dan halaman pemesanan, memverifikasi email, dan mengirim email di atas (pelaksanaan perjanjian); untuk menjaga keamanan layanan, mencegah penyalahgunaan, dan memperbaiki masalah (kepentingan yang sah); dan untuk memenuhi kewajiban hukum, sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi. Untuk pemesanan dan informasi klien, kami adalah prosesor; dasar hukumnya adalah milik profesional. Data kesehatan adalah data pribadi yang bersifat spesifik dan diproses berdasarkan persetujuan eksplisit klien yang diambil profesional secara langsung. Bello Hub tidak menyediakan teks persetujuan dan tidak meminta tanda tangan. Kami tidak menjual data pribadi dan tidak membagikannya untuk iklan.
+
+## 7. Siapa yang memproses data untuk kami
+- Google (Firebase dan Google Cloud: basis data, fungsi, autentikasi, hosting, notifikasi, dan penyimpanan berkas), dengan server kami di Uni Eropa; serta layanan email Google, tempat kotak masuk dukungan kami.
+- Resend, yang mengirimkan email kami, diatur pada wilayah Eropanya.
+- Apple, untuk Masuk dengan Apple, pengiriman notifikasi, dan penagihan App Store. Rantai Kunci iCloud dan cadangan iPhone adalah layanan Apple milik profesional sendiri.
+Mereka memproses data hanya untuk menyediakan layanannya. Kami memberi tahu profesional di aplikasi sebelum menambah atau mengganti salah satunya.
+
+## 8. Transfer lintas negara
+Server kami berada di Uni Eropa. Jika Anda memakai Bello Hub dari Indonesia, data pemesanan Anda ditransfer ke Uni Eropa untuk menjalankan layanan, dengan jaminan yang ditawarkan setiap penyedia, seperti klausul kontrak standar. Data klinis tidak pernah sampai ke server kami dalam bentuk yang dapat dibaca.
+
+## 9. Berapa lama kami menyimpan
+- Pemesanan, permintaan terkait, dan tautan pribadi: sampai 7 hari setelah janji temu.
+- Permintaan yang tidak dijawab profesional: dilepas setelah 24 jam jika belum diverifikasi, jika sudah setelah 48 jam, dan dalam hal apa pun pada waktu janji temu.
+- Daftar tunggu: sampai 7 hari setelah hari terakhir yang diminta.
+- Amplop tersegel: dihapus begitu iPhone profesional menerimanya, dan paling lambat 30 hari setelah dikirim.
+- Token peramban untuk klien yang kembali: 90 hari. Kode verifikasi: 30 menit.
+- Sidik jari klien yang kembali (bagian 3): sampai profesional menghapus klien itu atau akunnya.
+- Catatan keamanan: sekitar 13 bulan.
+- Menghapus klien menghapus data klien itu dari server. Menghapus akun menghapus semuanya dalam 30 hari, dan cadangan kedaluwarsa tak lama kemudian. Log server tidak berisi data pribadi.
+- Profesional memutuskan berapa lama berkas klien disimpan di iPhone, sesuai kewajiban hukumnya sendiri.
+
+## 10. Keamanan
+Kolom sensitif dienkripsi di perangkat, koneksi dienkripsi, basis data menolak akses langsung, dan halaman yang menyegel formulir kesehatan disajikan dari domain kami sendiri dengan kebijakan konten yang ketat. Tidak ada sistem yang sepenuhnya aman: jika server kami diretas, halaman yang menyegel formulir secara teori dapat diubah. Kami mengurangi risiko ini dengan kontrol yang dijelaskan dalam catatan keamanan kami, tetapi kami tidak mengklaim bahwa hal itu mustahil. Notifikasi hanya menyebut peristiwanya (pemesanan baru, kabar baru dari klien), tidak pernah siapa kliennya atau apa yang dikirim.
+
+## 11. Kecerdasan buatan
+Bello Hub tidak mengirim apa pun dari berkas klien ke layanan kecerdasan buatan mana pun. Aplikasi tidak membuat diagnosis dan tidak memberi saran tentang perawatan.
+
+## 12. Hak Anda
+Anda berhak memperoleh informasi, akses dan salinan, memperbaiki, menghapus atau memusnahkan, membatasi, mengajukan keberatan atas pemrosesan, dan menarik persetujuan kapan saja, sesuai UU No. 27 Tahun 2022. Klien dapat memakai halaman "Informasi Anda" dari pemesanannya atau menghubungi profesional, yang menjadi pengendali datanya; kami membantu profesional menjawab. Profesional dapat memakai aplikasi atau menulis ke {{OPERATOR_EMAIL}}. Menggunakan hak Anda tidak pernah merugikan Anda.
+
+## 13. Anak-anak
+Layanan ini untuk profesional dan klien berusia 18 tahun ke atas. Orang tua atau wali yang sah dapat memesan untuk anak; formulir kesehatan lalu hanya menanyakan nama anak itu, dan persetujuan untuk perawatannya diambil profesional secara langsung.
+
+## 14. Perubahan
+Jika kami mengubah kebijakan ini secara berarti, kami memberi tahu di aplikasi dan di halaman ini sebelum berlaku, dan menyimpan versi lama.
+
+## 15. Kontak
+{{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}, {{OPERATOR_EMAIL}}.

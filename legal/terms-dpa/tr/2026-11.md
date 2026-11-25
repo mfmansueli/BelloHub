@@ -1,0 +1,65 @@
+---
+document: terms-dpa
+localization: tr
+region: Turkey
+version: 2026-11
+status: draft
+framework: KVKK (Law 6698)
+review: LEGAL-REVIEW
+---
+# Kullanım Koşulları ve Veri İşleme Sözleşmesi
+
+Yürürlük tarihi {{EFFECTIVE_DATE}}. {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}} ("Bello Hub", "biz") ile hesap oluşturan kişi veya işletme ("siz", "uzman") arasında. Hesap oluşturarak bu koşulları kabul edersiniz.
+
+## 1. Hizmet
+Bello Hub, bağımsız güzellik ve sağlıklı yaşam uzmanlarının randevularını ve müşteri dosyalarını yönetmesine yardım eden bir iPhone uygulaması ve randevu sayfaları bütünüdür. Bir kayıt ve takvim aracıdır. **Tıbbi tavsiye değildir, teşhis koymaz; mesleki yargınızın, eğitiminizin veya yetkinizin yerini almaz.** Bello Hub sizinle müşterileriniz arasındaki ödemeleri işlemez.
+
+## 2. Hesabınız
+En az 18 yaşında olmalı, desteklenen bir iOS sürümü çalıştıran bir iPhone kullanmalı ve doğru bilgi vermelisiniz. Apple ile giriş yaparsınız. Müşteri dosyalarınız iPhone'unuzda, iCloud Anahtar Zinciri'nizde tutulan bir anahtarla şifrelenmiş olarak durur; bu yüzden Apple hesabınızdan, iPhone'unuzdan ve yedeklerinden siz sorumlusunuz. Aynı Apple hesabı ve iCloud Anahtar Zinciri ile yeni bir iPhone, yedeğinizden geri yüklenen dosyaları açar. 12 kelimelik yedek anahtar isteğe bağlıdır; yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple hesabınızı değiştirirseniz gerekir; onu hiçbir zaman görmeyiz. iPhone yedeği olmadan ya da iCloud Anahtar Zinciri ve yedek anahtar olmadan dosyalarınızı sizin için geri getiremeyiz.
+
+## 3. Fiyat ve ücretsiz hak
+İlk 10 müşteri kaydı ücretsizdir. Silinen müşteriler bu sınıra yine de sayılır. Kayıtlar elle girişte, içe aktarmada ve çevrimiçi randevuda sayılır; mükerrer kayıtlar ve düzenlemeler sayılmaz. Onuncudan sonra yeni müşteri eklemek abonelik gerektirir ve çevrimiçi randevu alan yeni bir müşteri, abone olana kadar onayınızı bekler. Mevcut müşterileriniz, randevularınız ve dosyalarınız her zaman erişilebilir ve düzenlenebilir kalır; abone olmadığınız için verilerinizi asla silmeyiz veya kilitlemeyiz. Ücretli plan sınırsız müşteri kaydı ve aylık ya da yıllık ödemede aynı özellikleri sunar; deneme süresi yoktur. Fiyatlar satın almadan önce App Store'da gösterilir. Faturalandırma, yenileme ve iptal Apple tarafından Apple'ın kurallarına göre yapılır ve Apple hesabı ayarlarınızdan yönetilir.
+
+## 4. Sorumluluklarınız
+Müşterilerinizin bilgilerinin veri sorumlususunuz. Bunları toplamak için bir hukuki sebebe sahip olmalı, müşterilerinize KVKK'nın gerektirdiği aydınlatmayı yapmalı, gereken açık rızaları almalı, bilgileri doğru ve yalnızca gerektiği süre tutmalı ve müşterilerin taleplerini yanıtlamalısınız. Gerekiyorsa Veri Sorumluları Siciline (VERBİS) kaydolmak size düşer. Bello Hub onam metni sunmaz ve imza toplamaz: uygulama yalnızca bir onamın veya kâğıt bir sağlık formunun var olduğunu not etmenize ve fotoğrafını ya da dosyasını saklamanıza izin verir. Çevrimiçi sağlık formunu sunup sunmayacağınıza siz karar verirsiniz. İşinizin gerektirdiği yetki belgelerine sahip olmalı ve mesleğinizin kurallarına uymalısınız. Bello Hub'ı hukuka aykırı bir iş, birini taciz etmek, istenmeyen mesaj göndermek ya da bilgilerini tuttuğunuzdan haberi olmayan kişilerin verilerini saklamak için kullanmazsınız.
+
+## 5. Sağlık bilgileri
+Yalnızca işinizin gerektirdiği sağlık bilgilerini toplayın. Bunlar özel nitelikli kişisel verilerdir. iPhone'unuzda şifreli olarak kalırlar. Bir müşteri sağlık formunuzu çevrimiçi doldurduğunda form müşterinin tarayıcısında mühürlenir ve yalnızca sizin iPhone'unuz açabilir.
+
+## 6. Müşterilerinize giden mesajlar
+Bello Hub, müşterilerinize gizlilik politikasında açıklanan randevu e-postalarını, randevudan bir gün önceki hatırlatma dâhil, agenda@mail.bellohub.app adresinden gönderir. Bu e-postalara verilen yanıtlar size değil, desteğimize gelir. Müşterilerinizle WhatsApp konuşmaları WhatsApp'ta, sizinle onlar arasında geçer; Bello Hub yalnızca numaranızı randevu sayfasında gösterir.
+
+## 7. Veri işleme sözleşmesi
+Bu madde, Bello Hub'ın sizin adınıza işlediği müşteri kişisel verilerine uygulanır ve KVKK madde 12 uyarınca veri sorumlusu ile veri işleyen arasındaki sözleşmedir.
+1. **Konu ve süre.** Herkese açık randevu sayfanızı, randevularınızı ve taleplerinizi, müşterilerinizin e-posta doğrulamasını, randevu e-postalarını ve müşterilerinizin size gönderdiklerinin mühürlü kutusunu, hesabınız var olduğu sürece ve ardından gizlilik politikasındaki silme süreleri boyunca barındırmak.
+2. **Veriler ve ilgili kişiler.** Müşterilerinizin adı, cep telefonu, e-postası, hizmet, saat, durum, sayfada yazılan notlar ve dil; geri gelen müşteriyi tanımak için cep telefonu numarasının anahtarlı parmak izi; açamadığımız mühürlü zarflar.
+3. **Talimatlar.** Verileri yalnızca belgelenmiş talimatlarınıza, yani bu koşullara ve uygulamayı kullanımınıza göre ve kendi amacımız olmadan işleriz. Satmayız, reklam için paylaşmayız ve başka verilerle birleştirmeyiz.
+4. **Gizlilik.** Bizim için çalışan ve verilere erişebilen kişiler gizlilik yükümlülüğü altındadır. Mühürlü zarfları okuyamayız.
+5. **Güvenlik.** Gizlilik politikasında açıklanan, riske uygun teknik ve idari tedbirleri uygularız.
+6. **Alt işleyenler.** Gizlilik politikasında adı geçen alt işleyenlere izin verirsiniz. Birini eklemeden veya değiştirmeden önce sizi uygulamada bilgilendiririz; hesabınızı kapatarak itiraz edebilirsiniz.
+7. **Müşterilerinizin talepleri.** Bilgi, düzeltme, silme ve itiraz taleplerini yanıtlamanıza yardım ederiz; çoğunu uygulamada doğrudan yapabilirsiniz ve müşterileriniz taleplerini randevu sayfasından mühürlü olarak gönderebilir.
+8. **İhlaller.** Müşteri verilerinizi etkileyen bir kişisel veri ihlalini, öğrendikten sonra gecikmeden ve en geç 72 saat içinde, bildiklerimiz ve yaptıklarımızla birlikte size bildiririz. Gerektiğinde Kurul'a ve ilgili kişilere bildirim yapmak veri sorumlusu olarak size düşer.
+9. **Silme ve iade.** Bir müşteriyi sildiğinizde veya hesabınızı kapattığınızda ilgili sunucu verilerini gizlilik politikasındaki sürelerde sileriz; önce her şeyi iPhone'unuzdan dışa aktarabilirsiniz.
+10. **Denetim.** Bu yükümlülüklere uyduğumuzu göstermek için gereken bilgileri verir, yılda en fazla bir kez, önceden bildirimle, mesai saatlerinde ve diğer kullanıcıların verilerini açığa çıkarmadan makul denetimlere izin veririz.
+11. **Aktarımlar.** Sunucularımız Avrupa Birliği'ndedir. Başka yerlere aktarımlarda her sağlayıcının sunduğu standart sözleşmeler gibi güvencelere dayanırız.
+
+## 8. Fikri mülkiyet
+Uygulama, tasarımı ve yazılımı bize veya lisans verenlerimize aittir. Size kişisel, münhasır olmayan ve devredilemez bir kullanım hakkı veririz. Verileriniz sizin kalır.
+
+## 9. Erişilebilirlik ve değişiklikler
+Hizmeti erişilebilir tutmaya çalışırız, ancak kesintisiz olacağını vaat etmeyiz. Özellikleri değiştirebilir veya kaldırabiliriz; sizi etkileyen bir değişikliği önceden bildiririz. Dosyalarınız iPhone'unuzda olduğu için çevrimdışı çalışmaya devam edebilirsiniz.
+
+## 10. Sona erme
+Bello Hub'ı kullanmayı bırakabilir ve hesabınızı istediğiniz zaman uygulamada silebilirsiniz. Bu koşulları veya hukuku ihlal eden bir hesabı, mümkünse önceden uyararak askıya alabiliriz. Her iki durumda da madde 7.9 uygulanır.
+
+## 11. Sorumluluk
+Hizmet olduğu gibi sunulur. Hukukun izin verdiği ölçüde dolaylı zararlardan, kâr kaybından, iPhone'un yedeksiz kaybından, işlemlerinizden veya bu koşulları ihlalinizden doğan kayıplardan sorumlu değiliz. Bir talep için toplam sorumluluğumuz, öncesindeki 12 ayda bize ödediğiniz tutarla sınırlıdır. Bunların hiçbiri, hukukun sınırlanmasına izin vermediği sorumluluğu veya tüketici olarak sahip olduğunuz hakları sınırlamaz.
+
+## 12. Uygulanacak hukuk
+Bu koşullar, bulunduğunuz yerdeki emredici korumaları saklı kalmak üzere, kurulu olduğumuz yerin hukukuna tabidir ({{OPERATOR_ADDRESS}}).
+
+## 13. Koşullarda değişiklik
+Önemli bir değişiklik yürürlüğe girmeden önce sizi uygulamada bilgilendiririz. Sonrasında Bello Hub'ı kullanmaya devam ederseniz yeni sürüm geçerli olur; aksi hâlde hesabınızı kapatabilirsiniz.
+
+## 14. İletişim
+{{OPERATOR_NAME}}, {{OPERATOR_EMAIL}}.
