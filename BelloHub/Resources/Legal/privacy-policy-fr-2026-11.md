@@ -51,7 +51,7 @@ Nous ne vendons pas de données personnelles et ne les partageons pas à des fin
 Ils ne traitent les données que pour fournir leur service et sont liés par des conditions de traitement des données. Nous prévenons les professionnels dans l'app avant d'en ajouter ou d'en remplacer un.
 
 ## A8. Transferts hors d'Europe
-Nos serveurs sont dans l'Union européenne. Lorsqu'un prestataire peut accéder à des données depuis un autre pays, nous nous appuyons sur une décision d'adéquation ou sur des clauses contractuelles types et les mesures supplémentaires qu'elles exigent. Les informations cliniques n'arrivent jamais lisibles sur nos serveurs.
+Nos serveurs sont dans l'Union européenne. Lorsqu'un prestataire peut accéder à des données depuis un autre pays, nous nous appuyons sur une décision d'adéquation ou sur des clauses contractuelles types et les mesures supplémentaires qu'elles exigent. Les réponses de santé et les dossiers des clients n'arrivent jamais lisibles sur nos serveurs.
 
 ## A9. Durée de conservation
 - Réservations, demandes liées et lien personnel : jusqu'à 7 jours après le rendez-vous.

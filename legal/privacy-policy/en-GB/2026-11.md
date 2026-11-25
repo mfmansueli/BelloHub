@@ -51,7 +51,7 @@ We do not sell personal information and do not share it for advertising.
 They process data only to provide their service and are bound by data processing terms. We tell professionals in the app before we add or replace one.
 
 ## A8. Transfers outside Europe
-Our servers are in the European Union. When a provider may access data from another country, we rely on an adequacy decision or on standard contractual clauses and the additional measures they require. Clinical information never reaches our servers in readable form.
+Our servers are in the European Union. When a provider may access data from another country, we rely on an adequacy decision or on standard contractual clauses and the additional measures they require. Health answers and client records never reach our servers in readable form.
 
 ## A9. How long we keep it
 - Bookings, their requests and the personal link: until 7 days after the visit.

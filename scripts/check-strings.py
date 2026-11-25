@@ -127,7 +127,7 @@ STYLE_RULES = [
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
-    ("en-GB", "all", r"\b(color\w*|\w+iz(e|ed|es|ing)\b|favorite|center|waitlist|vacation|toward)\b",
+    ("en-GB", "all", r"\b(color\w*|\w{3,}iz(e|ed|es|ing)\b|favorite|center|waitlist|vacation|toward)\b",
      "en-GB is British English"),
     ("*", "all", r"^\s|\s$|  |\.\.\.", "no stray spaces; use … for an ellipsis"),
     ("*", "all", r"\w/(a|as|o|os|e|es|in|innen)\b|\((a|as|o|os|e|es|in|innen)\)", "no gender slashes or brackets"),

@@ -51,7 +51,7 @@ No vendemos datos personales ni los compartimos con fines publicitarios.
 Solo tratan los datos para prestar su servicio y están sujetos a condiciones de tratamiento de datos. Avisamos a los profesionales en la app antes de añadir o sustituir alguno.
 
 ## A8. Transferencias fuera de Europa
-Nuestros servidores están en la Unión Europea. Cuando un proveedor pueda acceder a datos desde otro país, nos basamos en una decisión de adecuación o en cláusulas contractuales tipo y las medidas adicionales que exigen. La información clínica nunca llega legible a nuestros servidores.
+Nuestros servidores están en la Unión Europea. Cuando un proveedor pueda acceder a datos desde otro país, nos basamos en una decisión de adecuación o en cláusulas contractuales tipo y las medidas adicionales que exigen. Las respuestas de salud y las fichas de los clientes nunca llegan legibles a nuestros servidores.
 
 ## A9. Cuánto tiempo los conservamos
 - Citas, las solicitudes ligadas a ellas y el enlace personal: hasta 7 días después de la cita.

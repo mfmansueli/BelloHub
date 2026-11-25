@@ -51,7 +51,7 @@ Não vendemos dados pessoais nem os partilhamos para publicidade.
 Tratam os dados apenas para prestar o seu serviço e estão vinculados a termos de tratamento de dados. Avisamos os profissionais na aplicação antes de acrescentar ou substituir algum.
 
 ## A8. Transferências para fora da Europa
-Os nossos servidores estão na União Europeia. Quando um prestador puder aceder a dados a partir de outro país, recorremos a uma decisão de adequação ou a cláusulas contratuais-tipo e às medidas adicionais que estas exigem. A informação clínica nunca chega legível aos nossos servidores.
+Os nossos servidores estão na União Europeia. Quando um prestador puder aceder a dados a partir de outro país, recorremos a uma decisão de adequação ou a cláusulas contratuais-tipo e às medidas adicionais que estas exigem. As respostas de saúde e as fichas dos clientes nunca chegam legíveis aos nossos servidores.
 
 ## A9. Durante quanto tempo guardamos os dados
 - Marcações, os pedidos ligados a elas e a ligação pessoal: até 7 dias depois da marcação.
