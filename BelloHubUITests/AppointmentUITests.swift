@@ -49,6 +49,34 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
     }
 
+    /// WORK-07: a guest is added to a booked visit she made herself; the length follows and the name is kept.
+    func testAddAGuestToABookedVisit() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.tapButton("appointment.editButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForExistence(timeout: 8), "Edit did not open")
+        let length = app.element("appointmentEdit.length")
+        XCTAssertTrue(length.waitForExistence(timeout: 5))
+        let before = length.label
+        XCTAssertFalse(app.buttons["appointmentEdit.saveButton"].isEnabled, "nothing changed yet")
+        app.scrollUntilHittable(app.buttons["appointmentEdit.addGuestButton"])
+        app.tapButton("appointmentEdit.addGuestButton")
+        let field = app.textFields["appointmentEdit.guestField.0"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.tap()
+        field.typeText("Carla")
+        XCTAssertNotEqual(length.label, before, "a guest adds the service's time")
+        app.tapButton("appointmentEdit.saveButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForNonExistence(timeout: 8))
+
+        app.tapButton("appointment.editButton")
+        let saved = app.textFields["appointmentEdit.guestField.0"]
+        app.scrollUntilHittable(saved)
+        XCTAssertEqual(saved.value as? String, "Carla", "the guest's name is kept")
+    }
+
     /// D62-8 (WORK-08): the client said yes on WhatsApp; "She confirmed" ends "No answer yet".
     func testSheConfirmedEndsNoAnswerYet() {
         let app = XCUIApplication.launchedOnAppointments()

@@ -81,4 +81,63 @@ struct AppointmentEditRulesTests {
         #expect(AppointmentEditRules.overlaps(longer, among: [visit, next, cancelled]).map(\.id) == [next.id])
         #expect(AppointmentEditRules.overlaps(exact, among: [visit, next, cancelled]).isEmpty)
     }
+
+    // MARK: - Add-ons and guests (WORK-07)
+
+    private func change(
+        _ visit: Appointment, addOns: [AppointmentAddOn]? = nil, guests: [String]? = nil
+    ) -> AppointmentEditRules.Change {
+        AppointmentEditRules.Change(
+            service: nil, addOns: addOns ?? visit.addOns,
+            guests: guests ?? AppointmentEditRules.guestFields(of: visit), note: ""
+        )
+    }
+
+    @Test("A visit she added by hand takes new add-ons and guests, and the length and the end follow")
+    func extrasChangeTheLength() {
+        var visit = makeVisit(minutes: 60)
+        visit.serviceMinutes = 60
+        let tint = AppointmentAddOn(addOnID: UUID(), name: "Eyebrow tint", minutes: 15)
+
+        let edited = AppointmentEditRules.edited(visit, change: change(visit, addOns: [tint], guests: [" Carla "]))
+
+        #expect(AppointmentEditRules.canChangeExtras(visit))
+        #expect(edited.addOns == [tint] && edited.guests == ["Carla"])
+        #expect(edited.totalMinutes == 60 + 15 + 60)
+        #expect(edited.endsAt == visit.startsAt.addingTimeInterval(135 * 60) && edited.startsAt == visit.startsAt)
+    }
+
+    @Test("An older visit without the service's minutes works them out from its length")
+    func baseMinutesOfAnOlderVisit() {
+        let tint = AppointmentAddOn(addOnID: UUID(), name: "Eyebrow tint", minutes: 15)
+        var visit = makeVisit(minutes: 75)
+        visit.addOns = [tint]
+        #expect(AppointmentEditRules.baseMinutes(of: visit) == 60)
+        let edited = AppointmentEditRules.edited(visit, change: change(visit, addOns: []))
+        #expect(edited.totalMinutes == 60)
+    }
+
+    @Test("A link visit keeps its add-ons and number of guests; only the guest names she writes change")
+    func linkVisitKeepsItsExtras() {
+        var visit = makeVisit(bookingID: "bk-1", minutes: 120)
+        visit.guestCount = 1
+        let tint = AppointmentAddOn(addOnID: UUID(), name: "Eyebrow tint", minutes: 15)
+        #expect(!AppointmentEditRules.canChangeExtras(visit))
+        #expect(AppointmentEditRules.guestFields(of: visit) == [""])
+
+        let untouched = AppointmentEditRules.edited(visit, change: change(visit, addOns: [tint], guests: ["", "Bia"]))
+        #expect(untouched.addOns.isEmpty && untouched.guests.isEmpty && untouched.totalMinutes == 120)
+        #expect(!AppointmentEditRules.changes(visit, change: change(visit, guests: [""])))
+
+        let named = AppointmentEditRules.edited(visit, change: change(visit, guests: ["Carla"]))
+        #expect(named.guests == ["Carla"] && named.numberOfGuests == 1 && named.totalMinutes == 120)
+    }
+
+    @Test("Nothing changed is no change")
+    func noChange() {
+        var visit = makeVisit()
+        visit.guests = ["Carla"]
+        visit.totalMinutes = 120
+        #expect(!AppointmentEditRules.changes(visit, change: change(visit)))
+    }
 }

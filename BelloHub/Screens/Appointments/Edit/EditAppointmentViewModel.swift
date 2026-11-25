@@ -6,8 +6,9 @@
 import Foundation
 import Observation
 
-/// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service (while the booking site does not
-/// know the visit) and her private note. The rules are `AppointmentEditRules`; the time is changed in Reschedule.
+/// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service, the add-ons and the guests (while the
+/// booking site does not know the visit; guest names always) and her private note. The rules are
+/// `AppointmentEditRules`; the time is changed in Reschedule.
 @MainActor
 @Observable
 final class EditAppointmentViewModel {
@@ -26,6 +27,11 @@ final class EditAppointmentViewModel {
     /// The service chosen; nil keeps the visit's own (a service switched off or deleted since).
     var serviceID: UUID?
     var note = ""
+    /// The add-ons she can tick: the ones she offers, plus any the visit has that she no longer offers.
+    private(set) var availableAddOns: [AppointmentAddOn] = []
+    private(set) var addOnIDs: Set<UUID> = []
+    /// One field per guest; a name is optional (D48).
+    private(set) var guestNames: [String] = []
     private(set) var isSaving = false
     private(set) var didSave = false
     private(set) var errorMessage: String?
@@ -59,6 +65,10 @@ final class EditAppointmentViewModel {
 
     var canChangeService: Bool { appointment.map(AppointmentEditRules.canChangeService) ?? false }
 
+    var canChangeExtras: Bool { appointment.map(AppointmentEditRules.canChangeExtras) ?? false }
+
+    var canAddGuest: Bool { canChangeExtras && guestNames.count < NewAppointmentViewModel.maximumGuests }
+
     /// The visit's own service is not among the active ones: the picker offers it by its name, as "keep it".
     var keepsUnlistedService: Bool {
         guard let appointment else { return false }
@@ -67,9 +77,16 @@ final class EditAppointmentViewModel {
 
     private var chosenService: Service? { services.first { $0.id == serviceID } }
 
+    private var change: AppointmentEditRules.Change {
+        AppointmentEditRules.Change(
+            service: chosenService, addOns: availableAddOns.filter { addOnIDs.contains($0.addOnID) },
+            guests: guestNames, note: note
+        )
+    }
+
     /// What would be stored.
     var preview: Appointment? {
-        appointment.map { AppointmentEditRules.edited($0, service: chosenService, note: note) }
+        appointment.map { AppointmentEditRules.edited($0, change: change) }
     }
 
     /// The visits the chosen service now runs into.
@@ -79,7 +96,7 @@ final class EditAppointmentViewModel {
 
     var hasChanges: Bool {
         guard let appointment else { return false }
-        return AppointmentEditRules.changes(appointment, service: chosenService, note: note)
+        return AppointmentEditRules.changes(appointment, change: change)
     }
 
     var canSave: Bool {
@@ -110,6 +127,14 @@ final class EditAppointmentViewModel {
             }
             services = ((try? await vault.repository?.services()) ?? []).filter(\.isActive)
             serviceID = services.contains { $0.id == found.serviceID } ? found.serviceID : nil
+            let offered = ((try? await vault.repository?.addOns()) ?? []).filter(\.isOffered)
+                .sorted { ($0.position, $0.name) < ($1.position, $1.name) }
+                .map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) }
+            availableAddOns = offered + found.addOns.filter { booked in
+                !offered.contains { $0.addOnID == booked.addOnID }
+            }
+            addOnIDs = Set(found.addOns.map(\.addOnID))
+            guestNames = AppointmentEditRules.guestFields(of: found)
             let day: TimeInterval = 86_400
             nearby = (try? await appointments.appointments(
                 in: DateInterval(start: found.startsAt.addingTimeInterval(-day), duration: 3 * day)
@@ -136,11 +161,10 @@ final class EditAppointmentViewModel {
         isSaving = true
         saveErrorMessage = nil
         defer { isSaving = false }
-        let service = chosenService
-        let note = note
+        let change = change
         do {
             let saved = try await appointments.edit(id: appointmentID, now: now()) {
-                AppointmentEditRules.edited($0, service: service, note: note)
+                AppointmentEditRules.edited($0, change: change)
             }
             // A manual visit whose sending had failed goes again, now with the new service.
             if saved.manualBookingSyncIssue != nil {
@@ -163,5 +187,27 @@ final class EditAppointmentViewModel {
 
     func dismissSaveError() {
         saveErrorMessage = nil
+    }
+
+    // MARK: - Add-ons and guests
+
+    func toggleAddOn(_ id: UUID) {
+        guard canChangeExtras else { return }
+        if addOnIDs.contains(id) { addOnIDs.remove(id) } else { addOnIDs.insert(id) }
+    }
+
+    func addGuest() {
+        guard canAddGuest else { return }
+        guestNames.append("")
+    }
+
+    func renameGuest(_ name: String, at index: Int) {
+        guard guestNames.indices.contains(index) else { return }
+        guestNames[index] = name
+    }
+
+    func removeGuest(at index: Int) {
+        guard canChangeExtras, guestNames.indices.contains(index) else { return }
+        guestNames.remove(at: index)
     }
 }

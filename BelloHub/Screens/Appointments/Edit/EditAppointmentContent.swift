@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The body of the Edit appointment sheet: a native form with the service, the time (changed in Reschedule) and her
-/// private note. A link visit shows its service without a picker: the client booked it and the booking site cannot
-/// change it. A longer service that runs into another visit is said before Save, which then stays off.
+/// The body of the Edit appointment sheet: a native form with the service, the add-ons, the guests, the time (changed
+/// in Reschedule) and her private note. A link visit shows its service and add-ons without controls and keeps its
+/// number of guests: the client booked them and the booking site cannot change them; guest names stay hers to write.
+/// A longer visit that runs into another one is said before Save, which then stays off.
 struct EditAppointmentContent: View {
     @State private var viewModel: EditAppointmentViewModel
     private let settings: CalendarSettings
@@ -71,6 +72,8 @@ struct EditAppointmentContent: View {
     private var form: some View {
         Form {
             serviceSection
+            addOnsSection
+            guestsSection
             timeSection
             noteSection
         }
@@ -127,6 +130,85 @@ struct EditAppointmentContent: View {
         .listRowBackground(Palette.surface)
     }
 
+    /// The add-ons she can tick, or the ones a link visit was booked with.
+    private var showsAddOns: Bool {
+        viewModel.canChangeExtras ? !viewModel.availableAddOns.isEmpty : !(viewModel.appointment?.addOns ?? []).isEmpty
+    }
+
+    @ViewBuilder
+    private var addOnsSection: some View {
+        if showsAddOns {
+            Section {
+                if viewModel.canChangeExtras {
+                    ForEach(viewModel.availableAddOns, id: \.addOnID) { addOn in
+                        Toggle(isOn: Binding(
+                            get: { viewModel.addOnIDs.contains(addOn.addOnID) },
+                            set: { _ in viewModel.toggleAddOn(addOn.addOnID) }
+                        )) {
+                            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                                Text(verbatim: addOn.name)
+                                Text(verbatim: "+ \(formatters.minutes(addOn.minutes))")
+                                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                            }
+                        }
+                        .tint(Palette.roseText)
+                        .accessibilityIdentifier("appointmentEdit.addOn.\(addOn.addOnID.uuidString)")
+                    }
+                } else {
+                    ForEach(viewModel.appointment?.addOns ?? [], id: \.addOnID) { addOn in
+                        LabeledContent {
+                            Text(verbatim: "+ \(formatters.minutes(addOn.minutes))")
+                        } label: {
+                            Text(verbatim: addOn.name)
+                        }
+                        .accessibilityElement(children: .combine)
+                    }
+                }
+            } header: {
+                Text("newAppointment.section.addOns")
+            }
+            .listRowBackground(Palette.surface)
+        }
+    }
+
+    @ViewBuilder
+    private var guestsSection: some View {
+        if viewModel.canChangeExtras || !viewModel.guestNames.isEmpty {
+            Section {
+                ForEach(viewModel.guestNames.indices, id: \.self) { index in
+                    HStack(spacing: Spacing.sm) {
+                        TextField(
+                            text: Binding(
+                                get: { guestName(at: index) },
+                                set: { viewModel.renameGuest($0, at: index) }
+                            ),
+                            prompt: Text("newAppointment.guests.name")
+                        ) { Text("newAppointment.guests.name") }
+                            .accessibilityIdentifier("appointmentEdit.guestField.\(index)")
+                        if viewModel.canChangeExtras {
+                            Button { viewModel.removeGuest(at: index) } label: {
+                                Image(icon: .close)
+                                    .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
+                            }
+                            .buttonStyle(.borderless)
+                            .accessibilityLabel(Text("newAppointment.guests.remove"))
+                            .accessibilityIdentifier("appointmentEdit.removeGuest.\(index)")
+                        }
+                    }
+                }
+                if viewModel.canAddGuest {
+                    Button { viewModel.addGuest() } label: { Text("newAppointment.guests.add") }
+                        .accessibilityIdentifier("appointmentEdit.addGuestButton")
+                }
+            } header: {
+                Text("newAppointment.section.guests")
+            } footer: {
+                Text("newAppointment.guests.note")
+            }
+            .listRowBackground(Palette.surface)
+        }
+    }
+
     private var timeSection: some View {
         Section {
             if let preview = viewModel.preview {
@@ -161,6 +243,10 @@ struct EditAppointmentContent: View {
             Text("appointmentEdit.note.footer")
         }
         .listRowBackground(Palette.surface)
+    }
+
+    private func guestName(at index: Int) -> String {
+        viewModel.guestNames.indices.contains(index) ? viewModel.guestNames[index] : ""
     }
 
     // MARK: - States
