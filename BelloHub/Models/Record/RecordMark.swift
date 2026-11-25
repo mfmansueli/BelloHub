@@ -20,6 +20,8 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
     /// The day the visit happened when she noted one; corrections to it are not applied here (only the record's own
     /// screens read corrections).
     let performedAt: Date?
+    /// "Come back in N weeks" as she chose it on the record (clear, like the rest of the mark).
+    let returnWeeks: Int?
 
     init(_ record: TreatmentRecord) {
         id = record.id
@@ -30,10 +32,11 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
         status = record.status
         createdAt = record.createdAt
         performedAt = record.performedAt
+        returnWeeks = record.returnWeeks
     }
 
     private enum CodingKeys: String, CodingKey {
-        case id, clientID, appointmentID, serviceID, serviceName, status, createdAt, performedAt
+        case id, clientID, appointmentID, serviceID, serviceName, status, createdAt, performedAt, returnWeeks
     }
 
     /// The same defaults as `TreatmentRecord`: no status means a record from before drafts, final when written.
@@ -47,6 +50,7 @@ struct RecordMark: Identifiable, Equatable, Decodable, Sendable {
         status = try container.decodeIfPresent(RecordStatus.self, forKey: .status) ?? .finalized
         createdAt = try container.decode(Date.self, forKey: .createdAt)
         performedAt = try container.decodeIfPresent(Date.self, forKey: .performedAt)
+        returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
     }
 
     var isDraft: Bool { status == .draft }

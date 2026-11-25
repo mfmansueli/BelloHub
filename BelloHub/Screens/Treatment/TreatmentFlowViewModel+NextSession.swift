@@ -36,4 +36,13 @@ extension TreatmentFlowViewModel {
     var nextSessionNote: String {
         draft.value(for: TreatmentFormField.nextSessionKey)
     }
+
+    /// The weeks of the chip she chose, stored as a number for the return reminders. Nil when the note is empty or
+    /// in her own words (dictated, typed), so the queue never reads a number she did not pick.
+    var chosenReturnWeeks: Int? {
+        let note = nextSessionNote
+        guard !note.isEmpty else { return nil }
+        if note == formatters.weeks(nextWeeks) { return nextWeeks }
+        return weekChoices.first { formatters.weeks($0) == note }
+    }
 }

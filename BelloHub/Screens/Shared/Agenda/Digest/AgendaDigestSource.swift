@@ -30,7 +30,7 @@ struct AgendaDigestSource {
             AgendaDigest.Input(
                 appointments: service.appointments, clients: service.clients, services: service.services,
                 blocks: service.blocks, availability: bookingSetup.availability.inTimeZone(days.calendar.timeZone),
-                prefs: prefs.load(), now: now
+                prefs: prefs.load(), now: now, recordMarks: service.recordMarks
             ),
             days: days
         )
