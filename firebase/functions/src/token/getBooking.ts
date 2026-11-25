@@ -63,6 +63,7 @@ export const getBooking = defineUseCase({
       timeZoneID: booking.timeZoneID,
       serverTime: iso(now),
       client: { name: booking.client.name },
+      contact: { hasEmail: Boolean(booking.client.email), hasPhone: booking.client.phone.length > 0 },
       policy: booking.policy,
       rulesText: booking.rulesText ?? profile.rulesText,
       lateCancelCounts: lateCancelCounts(booking.noShowPolicy),

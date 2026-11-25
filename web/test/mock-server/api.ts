@@ -401,6 +401,7 @@ export class MockApi {
       serverTime: iso(now),
       client: { name: booking.client.name },
       policy: booking.policy,
+      contact: { hasEmail: booking.client.email !== undefined && booking.client.email !== '', hasPhone: booking.client.phone !== '' },
       // Beside the policy, as getBooking sends them (JOURNEY-15).
       lateCancelCounts: booking.noShow?.lateCancelCounts === true,
       ...(booking.noShow === undefined ? {} : { noShowLimit: booking.noShow.limit }),

@@ -22,14 +22,27 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     const slug = slugFor('maria');
     const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
     await open(page, `/m/${token}`);
+    // WEB-12: the booking already holds her e-mail and phone, so the answer is the whole card.
+    await expect(page.getByTestId('attend')).toBeVisible();
+    await expect(page.getByTestId('attend-email')).toHaveCount(0);
+    await expect(page.getByTestId('attend-phone')).toHaveCount(0);
     await page.getByTestId('attend-yes').click();
     await expect(page.getByTestId('attend-thanks')).toBeVisible();
     await expect.poll(async () => (await mock.bookings(slug))[0]?.clientConfirmedAt).not.toBeNull();
   });
 
+  test('asks only for the contact the booking does not hold (WEB-12)', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: 20 * HOUR, email: '' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('attend-email')).toBeVisible();
+    await expect(page.getByTestId('attend-confirm-email')).toBeVisible();
+    await expect(page.getByTestId('attend-phone')).toHaveCount(0);
+  });
+
   test('confirms presence with double-entry email and phone verification', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');
-    const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
+    // A booking with neither contact (one she added by hand, say): both fields are asked for.
+    const { token } = await mock.seed({ slug, startsInMinutes: 20 * HOUR, email: '', phone: '' });
     await open(page, `/m/${token}`);
 
     // Fill mismatched emails

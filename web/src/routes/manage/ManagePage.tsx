@@ -98,6 +98,8 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
   }>({});
   const [calendarOpen, setCalendarOpen] = useState(false);
   const [attend, setAttend] = useState<'yes' | 'no' | null>(null);
+  // WEB-12: "Will you be there?" asks only for a contact the booking does not hold yet (each still typed twice).
+  const known = booking.contact ?? { hasEmail: false, hasPhone: false };
   const [late, setLate] = useState<number | null>(booking.lateByMinutes ?? null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
@@ -312,63 +314,73 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         <section class="card stack-sm" aria-labelledby="attend-title" data-testid="attend">
           <h2 id="attend-title" class="strong">{t('bk9.attend.title')}</h2>
           <p class="meta">{t('bk9.attend.text', { name: pro.firstName })}</p>
-          <div class="stack-sm">
-            <TextField
-              label={t('bk5.email')}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={email}
-              optional
-              error={fieldErrors.email}
-              testId="attend-email"
-              onInput={(v) => {
-                setEmail(v);
-                setFieldErrors((prev) => ({ ...prev, email: undefined }));
-              }}
-            />
-            <TextField
-              label={t('bk9.attend.confirmEmail')}
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              value={confirmEmail}
-              optional
-              error={fieldErrors.confirmEmail}
-              testId="attend-confirm-email"
-              onInput={(v) => {
-                setConfirmEmail(v);
-                setFieldErrors((prev) => ({ ...prev, confirmEmail: undefined }));
-              }}
-            />
-            <PhoneField
-              label={t('bk5.phone')}
-              countryLabel={t('bk5.phoneCountry')}
-              country={phoneCountry}
-              input={phone}
-              defaultCountry={pro.regionCode}
-              error={fieldErrors.phone}
-              testId="attend-phone"
-              onChange={(c, p) => {
-                setPhoneCountry(c);
-                setPhone(p);
-                setFieldErrors((prev) => ({ ...prev, phone: undefined }));
-              }}
-            />
-            <TextField
-              label={t('bk9.attend.confirmPhone')}
-              type="tel"
-              inputMode="tel"
-              value={confirmPhone}
-              optional
-              error={fieldErrors.confirmPhone}
-              testId="attend-confirm-phone"
-              onInput={(v) => {
-                setConfirmPhone(v);
-                setFieldErrors((prev) => ({ ...prev, confirmPhone: undefined }));
-              }}
-            />
-          </div>
+          {known.hasEmail && known.hasPhone ? null : (
+            <div class="stack-sm">
+              {known.hasEmail ? null : (
+                <>
+                  <TextField
+                    label={t('bk5.email')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={email}
+                    optional
+                    error={fieldErrors.email}
+                    testId="attend-email"
+                    onInput={(v) => {
+                      setEmail(v);
+                      setFieldErrors((prev) => ({ ...prev, email: undefined }));
+                    }}
+                  />
+                  <TextField
+                    label={t('bk9.attend.confirmEmail')}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    value={confirmEmail}
+                    optional
+                    error={fieldErrors.confirmEmail}
+                    testId="attend-confirm-email"
+                    onInput={(v) => {
+                      setConfirmEmail(v);
+                      setFieldErrors((prev) => ({ ...prev, confirmEmail: undefined }));
+                    }}
+                  />
+                </>
+              )}
+              {known.hasPhone ? null : (
+                <>
+                  <PhoneField
+                    label={t('bk5.phone')}
+                    countryLabel={t('bk5.phoneCountry')}
+                    country={phoneCountry}
+                    input={phone}
+                    defaultCountry={pro.regionCode}
+                    error={fieldErrors.phone}
+                    testId="attend-phone"
+                    onChange={(c, p) => {
+                      setPhoneCountry(c);
+                      setPhone(p);
+                      setFieldErrors((prev) => ({ ...prev, phone: undefined }));
+                    }}
+                  />
+                  <TextField
+                    label={t('bk9.attend.confirmPhone')}
+                    type="tel"
+                    inputMode="tel"
+                    value={confirmPhone}
+                    optional
+                    error={fieldErrors.confirmPhone}
+                    testId="attend-confirm-phone"
+                    onInput={(v) => {
+                      setConfirmPhone(v);
+                      setFieldErrors((prev) => ({ ...prev, confirmPhone: undefined }));
+                    }}
+                  />
+                </>
+              )}
+            </div>
+          )}
           <div class="row-flex">
             <Button inline busy={busy} onClick={() => { void confirmPresence(); }} testId="attend-yes">{t('bk9.attend.yes')}</Button>
             <Button inline variant="secondary" onClick={() => { setAttend('no'); }} testId="attend-no">{t('bk9.attend.no')}</Button>

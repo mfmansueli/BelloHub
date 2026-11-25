@@ -414,6 +414,7 @@ res: {
   startsAt: Instant; endsAt: Instant; durationMinutes: number; timeZoneID: string;
   serverTime: Instant;                // the server clock: a phone with a wrong clock still shows the right free window
   client: { name: string };
+  contact: { hasEmail: boolean; hasPhone: boolean };   // WEB-12: which contacts the booking holds (never the values)
   policy: CancellationPolicy;         // D47: the policy in force when the booking was made (not the page's current one)
   rulesText: Partial<Record<LocaleId, string>>;   // D47: the rule texts published at booking time (the page's current texts only for bookings older than the snapshot)
   lateCancelCounts: boolean;          // D47: under the no-show policy of booking time, a late cancellation counts as a missed visit

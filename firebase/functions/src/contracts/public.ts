@@ -220,6 +220,8 @@ export const getBooking = {
     timeZoneID: TimeZoneId,
     serverTime: Instant,
     client: z.strictObject({ name: z.string() }),
+    /** WEB-12: which contacts the booking already holds (booleans only, never the values), so "Will you be there?" asks only for a missing one. */
+    contact: z.strictObject({ hasEmail: z.boolean(), hasPhone: z.boolean() }),
     /** D47: the policy in force when the booking was made. */
     policy: CancellationPolicySchema,
     rulesText: RulesText,

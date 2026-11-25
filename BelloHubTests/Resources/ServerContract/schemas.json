@@ -1023,6 +1023,22 @@
           ],
           "additionalProperties": false
         },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "hasEmail": {
+              "type": "boolean"
+            },
+            "hasPhone": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "hasEmail",
+            "hasPhone"
+          ],
+          "additionalProperties": false
+        },
         "policy": {
           "type": "object",
           "properties": {
@@ -1275,6 +1291,7 @@
         "timeZoneID",
         "serverTime",
         "client",
+        "contact",
         "policy",
         "rulesText",
         "lateCancelCounts",

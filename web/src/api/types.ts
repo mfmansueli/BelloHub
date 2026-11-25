@@ -286,6 +286,8 @@ export interface WireBooking {
    */
   readonly lateCancelCounts?: boolean;
   readonly noShowLimit?: number;
+  /** WEB-12: which contacts the booking already holds (booleans only). Missing: ask for both. */
+  readonly contact?: { readonly hasEmail: boolean; readonly hasPhone: boolean };
   readonly rulesText: Readonly<Partial<Record<string, string>>>;
   readonly actions: BookingActions;
   readonly clientConfirmedAt?: string;

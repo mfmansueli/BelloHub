@@ -52,6 +52,7 @@ async function view(token: string) {
     policy: { freeWindowHours: number };
     professional: { displayName: string; whatsappE164?: string };
     client: { name: string };
+    contact: { hasEmail: boolean; hasPhone: boolean };
     intakeRequired: boolean;
     pendingReschedule?: { status: string };
     clientConfirmedAt?: string;
@@ -71,6 +72,8 @@ describe('getBooking', () => {
     expect(page.phase).toBe('upcoming');
     expect(page.professional.displayName).toBe('Maria Souza');
     expect(page.client.name).toBe('Ana Costa');
+    // WEB-12: which contacts the booking holds, as booleans only.
+    expect(page.contact).toEqual({ hasEmail: Boolean(ANA.email), hasPhone: true });
     expect(page.policy.freeWindowHours).toBe(24);
     expect(page.rulesText.en).toContain('24 hours');
     expect(page.actions).toMatchObject({
