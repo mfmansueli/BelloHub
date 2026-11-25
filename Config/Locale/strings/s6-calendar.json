@@ -545,22 +545,6 @@
    "تُفتح رسالة لكل عميل، تُقرأ أولًا ثم تُرسل يدويًا."
   ],
   [
-   "blockTime.done.message",
-   "Block time: confirmation, button on a client row to open the message.",
-   "Message",
-   "Mensagem",
-   "Mensagem",
-   "Mensaje",
-   "Mensaje",
-   "Messaggio",
-   "Message",
-   "Nachricht",
-   "Mesaj",
-   "Pesan",
-   "संदेश",
-   "رسالة"
-  ],
-  [
    "blockTime.done.back",
    "Block time: confirmation, closes the sheet.",
    "Back to calendar",

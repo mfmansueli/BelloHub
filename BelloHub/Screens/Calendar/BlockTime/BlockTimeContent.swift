@@ -7,7 +7,7 @@ import SwiftUI
 
 /// The body of the Block time sheet: days, how long, a private reason, and what happens to the visits already booked
 /// in that time. Cancelling them is the professional's choice and never counts against a client; each client can
-/// then be told through the Messages sheet (`AgendaSheet.message`).
+/// then be told from the done screen's list, one chat each (WORK-14).
 struct BlockTimeContent: View {
     @State private var viewModel: BlockTimeViewModel
     private let settings: CalendarSettings
@@ -31,7 +31,15 @@ struct BlockTimeContent: View {
                 case .done(let outcome):
                     BlockTimeDoneView(
                         outcome: outcome, formatters: formatters, clientName: viewModel.clientName(for:),
-                        onMessage: { agendaSheet = .message(appointmentID: $0) }, onBack: { dismiss() }
+                        opened: viewModel.opened, shareText: viewModel.share?.text,
+                        onMessage: { visit in
+                            if viewModel.canTell {
+                                viewModel.tell(visit)
+                            } else {
+                                agendaSheet = .message(appointmentID: visit.id)
+                            }
+                        },
+                        onBack: { dismiss() }
                     )
                 }
             }
@@ -170,6 +178,16 @@ struct BlockTimeContent: View {
             VStack(spacing: Spacing.sm) {
                 ChoiceCard(
                     title: String(localized: LocalizedStringResource(
+                        "blockTime.choice.keep.title", defaultValue: "Keep them for now", locale: locale
+                    )),
+                    subtitle: String(localized: LocalizedStringResource(
+                        "blockTime.choice.keep.subtitle", defaultValue: "The visits stay booked. You decide later.",
+                        locale: locale
+                    )),
+                    isSelected: viewModel.visitChoice == .keep, identifier: "blockTime.choice.keep"
+                ) { viewModel.visitChoice = .keep }
+                ChoiceCard(
+                    title: String(localized: LocalizedStringResource(
                         "blockTime.choice.cancel.title", defaultValue: "Cancel and invite to rebook", locale: locale
                     )),
                     subtitle: String(localized: LocalizedStringResource(
@@ -179,16 +197,6 @@ struct BlockTimeContent: View {
                     isSelected: viewModel.visitChoice == .cancelAndInvite,
                     identifier: "blockTime.choice.cancelAndInvite"
                 ) { viewModel.visitChoice = .cancelAndInvite }
-                ChoiceCard(
-                    title: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.title", defaultValue: "Keep them for now", locale: locale
-                    )),
-                    subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.subtitle", defaultValue: "The visits stay booked. You decide later.",
-                        locale: locale
-                    )),
-                    isSelected: viewModel.visitChoice == .keep, identifier: "blockTime.choice.keep"
-                ) { viewModel.visitChoice = .keep }
             }
             .padding(.top, Spacing.row)
         }

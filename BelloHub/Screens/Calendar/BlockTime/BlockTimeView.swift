@@ -15,13 +15,15 @@ struct BlockTimeView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(MessageService.self) private var messages
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
         BlockTimeContent(
             viewModel: BlockTimeViewModel(
                 day: day, timeZoneID: settings.timeZoneID, firstWeekday: settings.firstWeekday,
-                appointments: appointments, timeBlocks: timeBlocks, bookingSetup: bookingSetup, vault: vault
+                appointments: appointments, timeBlocks: timeBlocks, bookingSetup: bookingSetup, vault: vault,
+                messages: messages, business: AgendaBusinessContext(profile: profile.profile)
             ),
             settings: settings
         )

@@ -8,7 +8,9 @@ import Observation
 
 /// State and actions of the Block time sheet (6.6): which days, the whole day or some hours, a private reason, and
 /// what to do with the visits already booked in the closed time. Saving closes the time (`TimeBlockService`) and,
-/// when she chose to, cancels those visits **as the professional**, which never counts against a client (D13).
+/// when she chose to, cancels those visits **as the professional**, which never counts against a client (D13). Keeping
+/// the visits is the default (WORK-14): cancelling several clients is a choice she makes, never a hurried tap. The done
+/// screen then tells each cancelled client from one list, one tap per chat, without a sheet each.
 @MainActor
 @Observable
 final class BlockTimeViewModel {
@@ -35,7 +37,7 @@ final class BlockTimeViewModel {
     private(set) var startMinutes = 9 * 60
     private(set) var endMinutes = 13 * 60
     var reason: BlockReason?
-    var visitChoice = BlockPlanner.VisitChoice.cancelAndInvite
+    var visitChoice = BlockPlanner.VisitChoice.keep
     private(set) var appointments: [Appointment] = []
     private(set) var clients: [UUID: Client] = [:]
     private(set) var isLoading = false
@@ -43,6 +45,10 @@ final class BlockTimeViewModel {
     private(set) var errorMessage: String?
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
+    /// The cancelled visits whose chat she opened from the done screen.
+    private(set) var opened: Set<UUID> = []
+    /// Neither WhatsApp nor Messages could open: the text waits in the share card.
+    private(set) var share: SharePayload?
 
     /// "Whole day" or "Some hours" of the segmented control.
     enum ScopeChoice: String, CaseIterable, Identifiable {
@@ -58,13 +64,16 @@ final class BlockTimeViewModel {
     private let appointmentService: AppointmentService
     private let bookingSetup: BookingSetupService
     private let vault: VaultService
+    private let messages: MessageService?
+    private let business: AgendaBusinessContext?
     private let timeZoneID: String
     private let now: @Sendable () -> Date
 
     init(
         day: Date?, timeZoneID: String, firstWeekday: Int = 2,
         appointments: AppointmentService, timeBlocks: TimeBlockService, bookingSetup: BookingSetupService,
-        vault: VaultService, now: @escaping @Sendable () -> Date = { Date() }
+        vault: VaultService, messages: MessageService? = nil, business: AgendaBusinessContext? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         let days = CalendarDays(timeZone: TimeZone(identifier: timeZoneID) ?? .current, firstWeekday: firstWeekday)
         self.days = days
@@ -73,6 +82,8 @@ final class BlockTimeViewModel {
         self.timeBlocks = timeBlocks
         self.bookingSetup = bookingSetup
         self.vault = vault
+        self.messages = messages
+        self.business = business
         self.now = now
         let first = days.start(of: day ?? now())
         candidateDays = (0..<Self.candidateDayCount).map { days.adding(days: $0, to: first) }
@@ -208,6 +219,33 @@ final class BlockTimeViewModel {
 
     func dismissSaveError() {
         saveErrorMessage = nil
+    }
+
+    // MARK: - Telling the clients
+
+    /// The chat can open: the screen was given her messages and business.
+    var canTell: Bool { messages != nil && business != nil }
+
+    func tell(_ visit: Appointment) {
+        Task { await tellAsync(visit) }
+    }
+
+    /// Opens the chat of one cancelled client with the cancellation message ready (the same text as 3.5 Cancel); she
+    /// reads it and presses send.
+    func tellAsync(_ visit: Appointment) async {
+        guard let messages, let business, let client = clients[visit.clientID] else { return }
+        let link = bookingSetup.setup.slug.map { BookingLink(slug: $0).messageText }
+        let text = AppointmentMessageComposer.text(
+            for: .cancelled,
+            values: AppointmentMessageComposer.values(client: client, appointment: visit, link: link),
+            localization: business.localization, formatters: business.messageFormatters
+        )
+        let outcome = await messages.send(
+            text: text, to: client.id, phoneE164: client.phoneE164, template: AppointmentMessageKind.cancelled.logTemplate,
+            preferred: business.preferredChannel, now: now()
+        )
+        opened.insert(visit.id)
+        if case .needsShareSheet(let shared) = outcome { share = SharePayload(text: shared) } else { share = nil }
     }
 
     // MARK: - Private
