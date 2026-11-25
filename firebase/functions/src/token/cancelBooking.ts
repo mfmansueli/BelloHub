@@ -7,6 +7,7 @@ import { withMark, writeContact } from '../lib/contacts.js';
 import type { ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
+import { lateCancelCounts } from '../lib/rules.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -50,8 +51,7 @@ export const cancelBooking = defineUseCase({
         lastClientAction: { kind: 'cancelled', at: ts(now) },
         updatedAt: ts(now)
       });
-      const lateCounts = booking.data.noShowPolicy ? booking.data.noShowPolicy.isOn && booking.data.noShowPolicy.lateCancelCounts : true;
-      if (isLate && lateCounts) {
+      if (isLate && lateCancelCounts(booking.data.noShowPolicy)) {
         const marks = withMark(contact?.marks, { id: `lc_${booking.id}`, at: now, kind: 'lateCancel' });
         writeContact(tx, r, booking.data.ownerUid, booking.data.phoneHash, contact, { marks }, now);
       }

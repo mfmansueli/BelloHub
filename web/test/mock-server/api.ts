@@ -91,6 +91,8 @@ interface StoredBooking {
   client: { name: string; phone: string; email?: string; locale: string };
   note?: string;
   policy: PolicyValues;
+  /** D47: the no-show rule frozen on the booking, when her protection was on (the server's `noShowPolicy`). */
+  noShow?: { limit: number; lateCancelCounts: boolean };
   rescheduleCount: number;
   clientConfirmedAt?: string;
   lateByMinutes?: number;
@@ -397,6 +399,9 @@ export class MockApi {
       serverTime: iso(now),
       client: { name: booking.client.name },
       policy: booking.policy,
+      // Beside the policy, as getBooking sends them (JOURNEY-15).
+      lateCancelCounts: booking.noShow?.lateCancelCounts === true,
+      ...(booking.noShow === undefined ? {} : { noShowLimit: booking.noShow.limit }),
       rulesText: profile.rulesText,
       actions: this.actions(booking, now),
       ...(booking.clientConfirmedAt === undefined ? {} : { clientConfirmedAt: booking.clientConfirmedAt }),
@@ -949,7 +954,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -970,6 +975,7 @@ export class MockApi {
       durationMinutes: minutes,
       client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
+      ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
       // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.

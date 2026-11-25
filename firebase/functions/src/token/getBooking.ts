@@ -8,7 +8,7 @@ import type { BusinessLocationDoc, ContactDoc, IntakeFormDoc, PublicProfileDoc, 
 import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { shownLocation } from '../lib/location.js';
-import { intakeIsCurrent } from '../lib/rules.js';
+import { intakeIsCurrent, lateCancelCounts } from '../lib/rules.js';
 import { dataOf, ms, msOpt, plainReader, refs } from '../lib/store.js';
 
 /**
@@ -65,7 +65,7 @@ export const getBooking = defineUseCase({
       client: { name: booking.client.name },
       policy: booking.policy,
       rulesText: booking.rulesText ?? profile.rulesText,
-      lateCancelCounts: booking.noShowPolicy ? booking.noShowPolicy.isOn && booking.noShowPolicy.lateCancelCounts : false,
+      lateCancelCounts: lateCancelCounts(booking.noShowPolicy),
       ...(booking.noShowPolicy?.isOn ? { noShowLimit: booking.noShowPolicy.limit } : {}),
       actions: {
         cancel: actions.cancel,

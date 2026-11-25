@@ -261,11 +261,13 @@ export function parseWireBooking(raw: unknown): WireBooking {
 
 /** The booking with the professional's public profile beside it (one `getPublicPage` per token page). */
 export function bookingView(wire: WireBooking, professional: ProfessionalLite): BookingView {
-  const { professional: header, rulesText, client, location: rawLocation, ...rest } = wire;
+  const { professional: header, rulesText, client, location: rawLocation, lateCancelCounts, noShowLimit, ...rest } = wire;
   const businessName = header.businessName ?? professional.businessName;
   const location = parseLocation(rawLocation);
   return {
     ...rest,
+    // JOURNEY-15: the server sends the no-show rule next to the policy; the pages read it inside.
+    policy: { ...rest.policy, lateCancelCounts: lateCancelCounts === true, noShowLimit: typeof noShowLimit === 'number' ? noShowLimit : null },
     ...(location === undefined ? {} : { location }),
     professional: { ...professional, ...(businessName === undefined ? {} : { businessName }) },
     client: { name: client.name, firstName: firstNameOf(client.name) },

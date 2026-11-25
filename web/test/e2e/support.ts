@@ -29,6 +29,8 @@ export interface SeedInput {
   readonly checkIn?: boolean;
   readonly policy?: Record<string, unknown>;
   readonly declinedMoveMinutes?: number;
+  /** D47: the no-show rule frozen on the booking (sent beside the policy, JOURNEY-15). */
+  readonly noShow?: { readonly limit: number; readonly lateCancelCounts: boolean };
 }
 
 export interface Seeded {

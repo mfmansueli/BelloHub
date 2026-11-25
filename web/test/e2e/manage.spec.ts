@@ -293,11 +293,38 @@ test.describe('cancelling (Cl-6)', () => {
     await expect(page.getByTestId('counts-warning')).toHaveCount(0);
     expect(await mainText(page)).not.toMatch(/missed appointment|counts as/i);
     await page.getByTestId('confirm-cancel').click();
-    await expect(page.getByTestId('done-text')).toContainText(/counts/i);
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    // JOURNEY-15: nothing was counted, so the done line says nothing about it either.
+    await expect(page.getByTestId('done-text')).not.toContainText(/counts/i);
     expect((await mock.bookings(slug))[0]?.status).toBe('cancelledByClient');
     // The page told the server it accepted the warning (API.md 5.12), with the request in the body.
     const cancel = guard.requests.find((request) => request.url.endsWith('/api/cancelBooking'));
     expect(JSON.parse(cancel?.body ?? '{}')).toMatchObject({ data: { token, acceptLateWarning: true } });
+  });
+});
+
+test.describe('a late cancellation that counts (JOURNEY-15)', () => {
+  test('the booking that carries the rule warns before, on Bk-9 and on the done screen', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR, noShow: { limit: 2, lateCancelCounts: true } });
+    await open(page, `/m/${token}`);
+    await expect(page.locator('main')).toContainText('counts as missed');
+    await open(page, `/m/${token}/cancel`);
+    const warning = page.getByTestId('counts-warning');
+    await expect(warning).toContainText('This counts as a missed appointment.');
+    await expect(warning).toContainText('up to 2 missed appointments');
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).toContainText('This one counts as');
+  });
+
+  test('a rule with late cancellations left out warns of nothing', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 5 * HOUR, noShow: { limit: 2, lateCancelCounts: false } });
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('confirm-cancel')).toBeVisible();
+    await expect(page.getByTestId('counts-warning')).toHaveCount(0);
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page.getByTestId('done-text')).not.toContainText(/counts/i);
   });
 });
 

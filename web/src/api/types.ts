@@ -278,6 +278,12 @@ export interface WireBooking {
   readonly client: { readonly name: string };
   /** The policy as it was when she booked (later edits never change a client's rights). */
   readonly policy: PolicyValues;
+  /**
+   * JOURNEY-15: the booking's no-show rule travels beside `policy` (API.md 5.6), not inside it; `bookingView` folds
+   * both into `policy` so the pages read one place.
+   */
+  readonly lateCancelCounts?: boolean;
+  readonly noShowLimit?: number;
   readonly rulesText: Readonly<Partial<Record<string, string>>>;
   readonly actions: BookingActions;
   readonly clientConfirmedAt?: string;
@@ -458,7 +464,7 @@ export type BookingResult =
   | Exclude<BookingOutcome, { status: 'paused' }>
   | { readonly status: 'paused'; readonly scope: 'page' | 'client'; readonly pausedUntil?: string };
 
-export interface BookingView extends Omit<WireBooking, 'professional' | 'rulesText' | 'client'> {
+export interface BookingView extends Omit<WireBooking, 'professional' | 'rulesText' | 'client' | 'lateCancelCounts' | 'noShowLimit'> {
   readonly professional: ProfessionalLite;
   readonly client: { readonly name: string; readonly firstName: string };
   readonly rules: RulesByLocale;

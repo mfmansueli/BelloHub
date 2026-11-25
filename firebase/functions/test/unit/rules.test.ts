@@ -10,6 +10,7 @@ import {
   isLateCancellation,
   isPausedFor,
   isPlanActive,
+  lateCancelCounts,
   purgeAtFor,
   registrationDecision,
   totalMinutes
@@ -191,5 +192,17 @@ describe('durations and retention dates', () => {
     expect(bookingPhase(100, 200, 50)).toBe('upcoming');
     expect(bookingPhase(100, 200, 100)).toBe('inProgress');
     expect(bookingPhase(100, 200, 200)).toBe('past');
+  });
+});
+
+describe('lateCancelCounts (D47, JOURNEY-15)', () => {
+  it('counts only by the rule frozen on the booking, with protection on', () => {
+    expect(lateCancelCounts({ isOn: true, lateCancelCounts: true })).toBe(true);
+    expect(lateCancelCounts({ isOn: true, lateCancelCounts: false })).toBe(false);
+    expect(lateCancelCounts({ isOn: false, lateCancelCounts: true })).toBe(false);
+  });
+
+  it('never counts for a booking that carries no rule', () => {
+    expect(lateCancelCounts(undefined)).toBe(false);
   });
 });

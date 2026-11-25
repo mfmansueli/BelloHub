@@ -189,6 +189,17 @@ export function totalMinutes(serviceMinutes: number, addOnMinutes: readonly numb
   return serviceMinutes + addOnMinutes.reduce((sum, minutes) => sum + minutes, 0) + guests * serviceMinutes;
 }
 
+// MARK: - Late cancellations (D47, JOURNEY-15)
+
+/**
+ * Whether a late cancellation of this booking counts as a missed appointment: only by the rule frozen on the booking
+ * when she booked, with no-show protection on. A booking with no frozen rule (made before D47) never counts. The one
+ * owner of this answer: getBooking tells the page, cancelBooking records the mark.
+ */
+export function lateCancelCounts(noShowPolicy: { isOn: boolean; lateCancelCounts: boolean } | undefined): boolean {
+  return noShowPolicy !== undefined && noShowPolicy.isOn && noShowPolicy.lateCancelCounts;
+}
+
 // MARK: - Retention (D30)
 
 export const PURGE_AFTER_VISIT_DAYS = 7;
