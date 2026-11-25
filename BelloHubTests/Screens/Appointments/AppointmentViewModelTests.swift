@@ -86,7 +86,7 @@ struct AppointmentViewModelTests {
         #expect(model.layout?.secondary.contains(.undoComplete) == false)
     }
 
-    @Test("A no-show of a link visit undone: the server's count forgets the mark")
+    @Test("A no-show of a link visit undone: the server forgets the mark and confirms the booking again")
     func undoesANoShowOfALinkVisit() async throws {
         let store = await AppointmentTestStore()
         let reporter = RecordingLinkChanges()
@@ -102,7 +102,7 @@ struct AppointmentViewModelTests {
 
         #expect(try await store.visit(visit.id)?.status == .booked)
         #expect(reporter.changes.last
-            == .noShowForgiven(bookingID: "bk-9", clientID: store.client.id, markID: visit.id))
+            == .noShowUndone(bookingID: "bk-9", clientID: store.client.id, markID: visit.id))
     }
 
     @Test("An upcoming visit cannot be completed early")

@@ -5,6 +5,8 @@ import { tokenHash } from '../../src/lib/bookingAccess.js';
 import { refs } from '../../src/lib/store.js';
 import { cancelBookingByOwner } from '../../src/owner/cancelBookingByOwner.js';
 import { mintManageLink } from '../../src/owner/mintManageLink.js';
+import { registerManualBooking } from '../../src/owner/registerManualBooking.js';
+import { getFormContext } from '../../src/public/getFormContext.js';
 import { getBooking } from '../../src/token/getBooking.js';
 import { ANA, asBooked, book, bookingDoc } from '../support/booking.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
@@ -149,6 +151,26 @@ describe('mintManageLink', () => {
     const opened = (await env.call(getBooking, { token: tokenOf(minted.url) })) as { bookingId: string; phase: string };
     expect(opened).toMatchObject({ bookingId: past.bookingId, phase: 'past' });
     expect(Date.parse(minted.expiresAt)).toBe(Date.parse(past.endsAt) + 7 * 24 * 60 * MINUTE);
+  });
+
+  it('opens the check-in page only after the visit, also for a visit she added by hand (RECORDS-TREATMENT-03)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const booked = asBooked(await book(env, pro, { client: { ...ANA, phone: '+5511912345678' }, startsAt: '2026-10-02T17:00:00.000Z' }));
+    const before = (await env.call(getFormContext, { token: booked.manageToken })) as { checkIn: { available: boolean } };
+    expect(before.checkIn).toEqual({ available: false });
+
+    env.clock.set(Date.parse(booked.endsAt) + 60 * MINUTE);
+    const after = (await env.call(getFormContext, { token: tokenOf((await mint(booked.bookingId)).url) })) as { checkIn: { available: boolean } };
+    expect(after.checkIn).toEqual({ available: true });
+
+    // A visit she added by hand after it happened gets its link and its check-in too.
+    const appointmentId = 'c1d2e3f4-a5b6-4c7d-8e9f-0a1b2c3d4e5f';
+    const manual = (await env.call(registerManualBooking, {
+      appointmentId, serviceName: 'Glow Facial', startsAt: '2026-10-02T13:00:00.000Z', endsAt: '2026-10-02T14:00:00.000Z',
+      timeZoneID: 'America/Sao_Paulo', client: { name: 'Bia Lima', phone: '+5511976543210' }
+    }, owner())) as Minted;
+    const manualContext = (await env.call(getFormContext, { token: tokenOf(manual.url) })) as { checkIn: { available: boolean } };
+    expect(manualContext.checkIn).toEqual({ available: true });
   });
 
   it('is limited per professional and needs a signed-in owner', async () => {

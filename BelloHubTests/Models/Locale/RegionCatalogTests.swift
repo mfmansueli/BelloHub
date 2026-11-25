@@ -74,22 +74,34 @@ struct RegionCatalogTests {
         }
     }
 
-    @Test("Brazil, Portugal, Spain, Italy, France, Germany, Austria, Switzerland, the UK and Ireland are wave 1 (D36)")
-    func waveOneIsBrazilAndEurope() throws {
+    @Test("The English-speaking markets are wave 1: the US, UK, Ireland, Australia, New Zealand, South Africa (D65)")
+    func waveOneIsEnglish() throws {
         let catalog = try Self.bundled()
         let waveOne = Set(catalog.presets(inWave: 1).map(\.code))
 
-        #expect(waveOne == ["BR", "PT", "ES", "IT", "FR", "DE", "AT", "CH", "GB", "IE"])
+        #expect(waveOne == ["US", "GB", "IE", "AU", "NZ", "ZA"])
+        for preset in catalog.presets(inWave: 1) {
+            #expect(preset.defaultLocalization.hasPrefix("en"), "\(preset.code) speaks English first")
+        }
     }
 
-    @Test("Mexico, the US and Latin America are wave 2, India, Turkey and Indonesia wave 3, the Gulf wave 4")
+    @Test("Brazil alone is wave 2, every other market wave 3, and the Gulf keeps wave 4 for residency (D65)")
     func laterWaves() throws {
         let catalog = try Self.bundled()
 
-        #expect(Set(catalog.presets(inWave: 3).map(\.code)) == ["IN", "TR", "ID"])
+        #expect(Set(catalog.presets(inWave: 2).map(\.code)) == ["BR"])
         #expect(Set(catalog.presets(inWave: 4).map(\.code)) == ["SA", "AE"])
-        #expect(catalog.preset(for: "MX")?.wave == 2)
-        #expect(catalog.preset(for: "US")?.wave == 2)
+        let waveThree = Set(catalog.presets(inWave: 3).map(\.code))
+        #expect(waveThree == ["PT", "ES", "MX", "AR", "CO", "CL", "PE", "IT", "FR", "DE", "AT", "CH", "IN", "TR", "ID"])
+        #expect(catalog.presets.count == 6 + 1 + waveThree.count + 2, "every preset has one of the four waves")
+    }
+
+    @Test("Pickers list the English markets first, then Brazil, then the rest (D65)")
+    func pickerOrderFollowsTheWaves() throws {
+        let codes = try Self.bundled().presetsForPicker.map(\.code)
+
+        #expect(Array(codes.prefix(7)) == ["AU", "GB", "IE", "NZ", "US", "ZA", "BR"])
+        #expect(Array(codes.suffix(2)) == ["AE", "SA"])
     }
 
     @Test("Gulf regions are blocked until a written legal opinion exists")
@@ -137,6 +149,23 @@ struct RegionCatalogTests {
         #expect(catalog.preset(deviceRegion: "UY", languageCode: "es").defaultLocalization == "es-419")
         #expect(catalog.preset(deviceRegion: nil, languageCode: nil).defaultLocalization == "en")
         #expect(RegionCatalog.currencyCode(forRegion: "NL") == "EUR")
+    }
+
+    @Test("An unknown region falls back to English: British spelling where the region writes it, American otherwise")
+    func unknownRegionFallsBackToEnglish() throws {
+        let catalog = try Self.bundled()
+
+        // A language the product does not speak reads English (docs/16 section 1: the Netherlands gets en-GB).
+        #expect(catalog.preset(deviceRegion: "NL", languageCode: "nl").code == "GB")
+        #expect(catalog.preset(deviceRegion: "JP", languageCode: "ja").defaultLocalization == "en-GB")
+        // English in a region with no preset follows that region's spelling: Canada American, Singapore British.
+        #expect(catalog.preset(deviceRegion: "CA", languageCode: "en").code == "US")
+        #expect(catalog.preset(deviceRegion: "SG", languageCode: "en").code == "GB")
+        // No region and no language: the master, American English.
+        #expect(catalog.preset(deviceRegion: nil, languageCode: nil).code == "US")
+        // The interface of an unsupported language is the English master too.
+        #expect(AppLocalization(resolving: Locale(identifier: "nl_NL")) == .en)
+        #expect(AppLocalization(resolving: Locale(identifier: "ja_JP")) == .en)
     }
 
     @Test("Calling codes match the longest prefix")

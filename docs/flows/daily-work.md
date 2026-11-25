@@ -1,7 +1,7 @@
 # Daily work (flow map)
 
-Calendar, Appointment and its sheets, New appointment, the visit record flow and the follow-up queue. Home and
-Alerts are mapped later in this file by another pass. Measured against the rulers in `README.md` on branch
+Calendar, Appointment and its sheets, New appointment, the visit record flow and the follow-up queue. Home,
+Alerts, the inbox and the notifications are mapped in `home-and-alerts.md`. Measured against the rulers in `README.md` on branch
 `flow/map-b` (base `flow-completeness` at `ee84e72`, after wave 1). Paths are relative to `BelloHub/Screens/`
 unless they start with `BelloHub/`. Audit ids (CA = CALENDAR-APPOINTMENTS, RT = RECORDS-TREATMENT, BS =
 BUSINESS-SETUP) point to `docs/review/flow-audit-2026-11-25/`.
@@ -380,8 +380,8 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | WORK-03 | Incident | "Follow up with the client - Reminds you to check in tomorrow" does nothing; incident rows cannot be opened; chips start prefilled with symptoms (RT-07) | P1 | open (prefill 🔧 30a3fdc; follow-up and opening rows: flow-mailbox) | docs/flows/daily-work.md |
 | WORK-04 | Saved step | No "Send aftercare" after finalizing (RT-03), the service aftercare text never reaches a message (BS-06), and a reaction offers neither Log a reaction nor Book a check visit (RT-14) | P1 | open | docs/flows/daily-work.md |
 | WORK-05 | New appointment | "No active services. Switch one on in Services." has no link: the sheet is a dead end for a new professional | P1 | 🔧 dadc9ba | docs/flows/daily-work.md |
-| WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | 🔧 257c523 (undo of a link-visit cancel waits for a server call) | docs/flows/daily-work.md |
-| WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | 🔧 8c0b498 (D62-7: service while the server does not know the visit, note, time via Reschedule; add-ons/guests and a link visit's service wait for a server call) | docs/flows/daily-work.md |
+| WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | 🔧 257c523, 78b667f + b6a8bc7 (server `markNoShow` unmark and `restoreBookingByOwner`; her own cancel of a link visit can be undone) | docs/flows/daily-work.md |
+| WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | 🔧 8c0b498, 78b667f + b6a8bc7 (a link visit's service via `updateBookingByOwner`; editing add-ons and guests still open) | docs/flows/daily-work.md |
 | WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue) + flow-work button | docs/flows/daily-work.md |
 | WORK-09 | Cancel, Block time | Done screens never offer the freed time to the waitlist; Cancel has no "Reschedule instead" and no private reason (CA-09) | P2 | open | docs/flows/daily-work.md |
 | WORK-10 | Visit form | Closing a finalized record whose last edit failed loses it silently (RT-05) | P2 | open | docs/flows/daily-work.md |

@@ -169,6 +169,8 @@ struct RootView: View {
                 push.startListening(userId: userID)
                 // The count and the plan as they are now, sent to the booking server with each session (D61).
                 Task { await registration.refreshUsage() }
+                // Her notification choices, so the server's pushes follow them (SET-02).
+                dependencies.notificationSettings.sendToServer()
                 followUpQueue.start(userID: userID)
                 timeZoneNotice.start(userID: userID)
                 Task { await options.reload() }
@@ -265,7 +267,8 @@ extension RootView {
             case .setup:
                 SetupView(
                     profile: profile, regions: regions, suggestedName: session.user?.displayName,
-                    progress: setupProgress,
+                    progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
+                    signInMethod: session.user?.method,
                     onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )

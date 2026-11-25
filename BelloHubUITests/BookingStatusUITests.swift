@@ -55,6 +55,32 @@ final class BookingStatusUITests: XCTestCase {
         XCTAssertEqual(chip.label, "Cancelled")
     }
 
+    /// WORK-06: she cancelled a link visit by mistake and undid it right away; the booking site restores it, so the
+    /// foreground sync does not bring "Cancelled" back.
+    func testHerCancelOfALinkVisitIsUndoneAndStaysOpen() throws {
+        let app = try launchedWithBiancaNext(scenario: "linkVisit")
+        app.tapButton("home.next.open")
+        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 10), "the visit did not open")
+        app.scrollToAndTap("appointment.cancelButton")
+        XCTAssertTrue(app.element("cancelAppointment.form").waitForExistence(timeout: 8))
+        app.tapButton("cancelAppointment.confirmButton")
+        XCTAssertTrue(app.element("cancelAppointment.done").waitForExistence(timeout: 10))
+        app.tapButton("cancelAppointment.doneButton")
+
+        app.scrollToAndTap("appointment.undoCancelButton")
+        XCTAssertTrue(app.buttons["appointment.cancelButton"].waitForExistence(timeout: 8),
+                      "Cancel is not offered again after the undo")
+
+        leaveAndComeBack(app)
+
+        let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 20), "the visit screen did not come back")
+        let cancelled = NSPredicate { _, _ in chip.exists && chip.label == "Cancelled" }
+        let reverted = expectation(for: cancelled, evaluatedWith: nil)
+        reverted.isInverted = true
+        wait(for: [reverted], timeout: 5)
+    }
+
     /// She moved a link visit in the app and the booking site refused the new time: the visit says so and offers her
     /// choices, and "Keep the current time" puts the notice away (CALENDAR-APPOINTMENTS-07).
     func testAMoveTheBookingSiteRefusesIsShownOnTheVisit() throws {

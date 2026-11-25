@@ -87,6 +87,9 @@ final class AccountViewModel {
             && AccountRules.hasChanges(displayName: displayName, businessName: businessName, profile: stored)
     }
 
+    /// Hidden for an Apple account with no phone (`AccountRules.showsSignInPhone`).
+    var showsSignInPhone: Bool { AccountRules.showsSignInPhone(method: signInMethod, phoneE164: phoneE164) }
+
     var isDeleting: Bool { account.isDeleting }
     var deletionErrorMessage: String? { account.errorMessage }
 

@@ -6,8 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service, the add-ons and the guests (while the
-/// booking site does not know the visit; guest names always) and her private note. The rules are
+/// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service, the add-ons and the guests (on a
+/// visit the booking site knows they reach it through `updateBookingByOwner`) and her private note. The rules are
 /// `AppointmentEditRules`; the time is changed in Reschedule.
 @MainActor
 @Observable

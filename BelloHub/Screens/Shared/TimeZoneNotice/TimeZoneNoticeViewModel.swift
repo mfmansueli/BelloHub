@@ -75,18 +75,6 @@ final class TimeZoneNoticeViewModel {
             ))
             return
         }
-        await alignStoredHours(with: zone)
-    }
-
-    // MARK: - Private
-
-    /// Stores her hours with the new zone, so the zone saved with them matches the business again. Best effort: every
-    /// reader already reads them in the business zone (`AvailabilitySettings.inTimeZone`), and the page publishes her
-    /// days off from the zone they were saved in, so a failure here changes nothing she sees.
-    private func alignStoredHours(with zone: TimeZone) async {
-        if !bookingSetup.hasLoaded { try? await bookingSetup.load(timeZoneID: zone.identifier) }
-        guard bookingSetup.hasLoaded, !bookingSetup.isStarterAvailability,
-              bookingSetup.availability.timeZoneID != zone.identifier else { return }
-        try? await bookingSetup.saveAvailability(bookingSetup.availability.inTimeZone(zone))
+        await bookingSetup.alignAvailability(to: zone)
     }
 }

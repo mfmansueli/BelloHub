@@ -36,12 +36,23 @@ enum ClientLinkPlan {
 
     static func request(for appointment: Appointment, now: Date) -> Request {
         guard let bookingID = appointment.bookingID, !bookingID.isEmpty else { return .bookingPage(.addedByHand) }
-        if appointment.status.holdsTime, appointment.endsAt > now { return .manageLink(bookingID: bookingID) }
+        return isLinkable(appointment, now: now) ? .manageLink(bookingID: bookingID) : .bookingPage(.notActive)
+    }
+
+    /// Whether a link to the client's own page still makes sense for the visit: it holds its time and has not ended, or
+    /// it took place less than `afterVisitInterval` ago.
+    static func isLinkable(_ appointment: Appointment, now: Date) -> Bool {
+        if appointment.status.holdsTime, appointment.endsAt > now { return true }
         let tookPlace = appointment.status.holdsTime || appointment.status == .completed
-        guard tookPlace, now < appointment.endsAt.addingTimeInterval(afterVisitInterval) else {
-            return .bookingPage(.notActive)
-        }
-        return .manageLink(bookingID: bookingID)
+        return tookPlace && now < appointment.endsAt.addingTimeInterval(afterVisitInterval)
+    }
+
+    /// D62-6 and the check-in after a visit: a visit she added by hand that the booking site does not know yet (her
+    /// page was offline then, or it predates the registration) is registered when a message needs the client's own link
+    /// (`registerManualBooking`), as long as that link still makes sense (`isLinkable`). Whether the client has a
+    /// phone and her page is online is `ManualBookingRegistrationRule`, checked by the caller.
+    static func registersOnDemand(_ appointment: Appointment, now: Date) -> Bool {
+        appointment.origin == .manual && (appointment.bookingID ?? "").isEmpty && isLinkable(appointment, now: now)
     }
 
     /// The link a message carries: the check-in and aftercare replies after the visit go straight to the check-in page
@@ -62,15 +73,13 @@ enum ClientLinkPlan {
 
     /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the
     /// booking site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her)
-    /// that still holds its time, the soonest first. `nil` when she has none: a visit added by hand and kept off the
-    /// site, or no visit at all, has no link of her own to carry the form.
+    /// that still holds its time, the soonest first; else her next visit added by hand, which is registered for it
+    /// (`registersOnDemand`). `nil` when she has no visit to come.
     static func formVisit(among visits: [Appointment], now: Date) -> Appointment? {
-        visits
-            .filter { visit in
-                guard let bookingID = visit.bookingID, !bookingID.isEmpty else { return false }
-                return visit.status.holdsTime && visit.endsAt > now
-            }
-            .min { $0.startsAt < $1.startsAt }
+        let upcoming = visits.filter { $0.status.holdsTime && $0.endsAt > now }
+        let onSite = upcoming.filter { !($0.bookingID ?? "").isEmpty }
+        let byHand = upcoming.filter { registersOnDemand($0, now: now) }
+        return (onSite.isEmpty ? byHand : onSite).min { $0.startsAt < $1.startsAt }
     }
 
     /// The client's own link opened on the health form.

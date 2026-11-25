@@ -10,10 +10,9 @@ import Foundation
 ///
 /// A visit is editable while it holds its time (booked or confirmed); once completed, cancelled or a no-show it is
 /// history. The time is changed through Reschedule, which already tells the booking site. The **service**, the
-/// **add-ons** and the **number of guests** change only while the booking site does not know the visit
-/// (`bookingID == nil`): they set the visit's length, which the server holds for a known booking, and it has no call
-/// that changes them, so a link visit keeps what the client booked. Guest **names** are hers only (the server never
-/// has them, D48), so they can be written for any open visit. Her **private note** is hers only too: it is stored
+/// **add-ons** and the **number of guests** change on any editable visit; for one the booking site knows, the change
+/// reaches the server (`updateBookingByOwner`, which re-checks her calendar) and the client is e-mailed. Guest
+/// **names** are hers only (the server never has them, D48). Her **private note** is hers only too: it is stored
 /// encrypted in the vault and never sent to the server or the client.
 enum AppointmentEditRules {
     /// What the sheet holds when she presses Save.
@@ -30,11 +29,11 @@ enum AppointmentEditRules {
     }
 
     static func canChangeService(_ appointment: Appointment) -> Bool {
-        canEdit(appointment) && appointment.bookingID == nil
+        canEdit(appointment)
     }
 
     /// Add-ons and the number of guests: the same condition as the service, since all three set the length the
-    /// booking site holds.
+    /// booking site holds and `updateBookingByOwner` takes all three.
     static func canChangeExtras(_ appointment: Appointment) -> Bool {
         canChangeService(appointment)
     }

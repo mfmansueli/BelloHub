@@ -18,6 +18,8 @@ struct LanguageRegionDraft: Equatable, Sendable {
     var bookingLocaleIDs: [String]
     /// What she calls the people she serves (chosen here since the setup no longer asks, routine-a item 3).
     var clientTerm: ClientTerm = .client
+    /// The business time zone (SET-12): her hours, reminders and booking page read the clock in it.
+    var timeZoneID: String
 
     init(profile: ProfessionalProfile) {
         regionCode = profile.regionCode
@@ -27,12 +29,14 @@ struct LanguageRegionDraft: Equatable, Sendable {
         use24Hour = profile.use24Hour
         bookingLocaleIDs = profile.bookingLocaleIDs
         clientTerm = profile.clientTerm
+        timeZoneID = profile.timeZoneID
     }
 
     init(
         regionCode: String, localization: AppLocalization, currencyCode: String, firstWeekday: Int? = nil,
-        use24Hour: Bool? = nil, bookingLocaleIDs: [String]
+        use24Hour: Bool? = nil, bookingLocaleIDs: [String], timeZoneID: String = "UTC"
     ) {
+        self.timeZoneID = timeZoneID
         self.regionCode = regionCode
         self.localization = localization
         self.currencyCode = currencyCode
@@ -51,6 +55,7 @@ struct LanguageRegionDraft: Equatable, Sendable {
         updated.use24Hour = use24Hour
         updated.bookingLocaleIDs = bookingLocaleIDs
         updated.clientTerm = clientTerm
+        updated.timeZoneID = timeZoneID
         return updated
     }
 }

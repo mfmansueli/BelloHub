@@ -474,6 +474,8 @@ res: {
   template: object;                   // opaque to the server: the questions published by the app (docs/10 section 5)
   inboxKey: InboxKey;
   intakeCompletedWithinMonths: boolean;   // a sealed intake was submitted in the last 12 months (a flag, no content)
+  checkIn: { available: boolean };        // Cl-5 is open: a confirmed or completed visit (also one added by hand) has
+                                          // ended and its links have not lapsed (purgeAt, the end + 7 days)
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
@@ -651,7 +653,21 @@ respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline
 cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
 markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
+restoreBookingByOwner:    req { bookingId: string }                                       res { status: "confirmed" }
+updateBookingByOwner:     req { bookingId: string; serviceName: string; serviceId?: UUID; serviceMinutes: number;
+                                addOns?: { id: UUID; name: string; minutes: number }[]; guestCount?: number;
+                                timing?: { prepMinutes: number; cleanupMinutes: number; processingStartMinutes: number; processingMinutes: number };
+                                endsAt: Instant }                                         res { endsAt: Instant }
 ```
+`restoreBookingByOwner` (WORK-06): she undoes her own cancellation (`cancelledByPro`) within 60 minutes of it
+(`OWNER_RESTORE_MINUTES`; the app offers the undo for 15) and before the visit ends; the cancel fields go and the booking
+is `confirmed` again when its time is still free by the occupancy check (`CONFLICT` otherwise). The client, who had the
+cancellation e-mail, gets `bookingRestored` with a fresh personal link. A booking already `confirmed` answers the same
+success with no e-mail (a replay from the queue); anything else is `BOOKING_NOT_ACTIVE`. `updateBookingByOwner`
+(WORK-07, Edit visit): she changes the service of a visit the server knows (any `ACTIVE_BOOKING_STATUSES` booking that
+has not ended). The start stays (a time change is `moveBookingByOwner`); `serviceMinutes × (1 + guestCount) + add-on
+minutes` must equal `endsAt - startsAt` as in `registerManualBooking`; the new shape is checked against her calendar
+(`CONFLICT`), snapshotted with a new `purgeAt`, and the client gets `bookingUpdated` with a fresh personal link.
 A cancellation by the professional never counts against the client. `moveBookingByOwner` does not check her own
 rules (she may book outside her hours); the client is emailed if she gave an email. `markClientConfirmed` (D62-8, "She
 confirmed"): the client said yes to her and she marks it in the app; the booking gets `clientConfirmedAt` (and
@@ -710,12 +726,14 @@ change this visit's occupancy.
 
 
 ```ts
-markNoShow: req { phone: E164; action: "mark" | "forgive" | "reset"; markId?: Uuid; markedAt?: Instant; bookingId?: string }
+markNoShow: req { phone: E164; action: "mark" | "forgive" | "unmark" | "reset"; markId?: Uuid; markedAt?: Instant; bookingId?: string }
             res { counted: number }
 setOnlineBookingStopped: req { phone: E164; stopped: boolean }   res { ok: true }
 ```
 `mark` (needs `markId`, idempotent, and `markedAt`) / `forgive` (needs `markId`) / `reset` start her count from zero.
-`bookingId` also sets that booking's status to `noShow`. Marks are per professional; the server counts them within
+`bookingId` also sets that booking's status to `noShow`. `unmark` (WORK-06, needs `markId`): she undid the mark right
+after making it; the mark goes and, with `bookingId`, a `noShow` booking is `confirmed` again, so the client's page and
+the count agree. Marks are per professional; the server counts them within
 `noShow.countingMonths`. `setOnlineBookingStopped` is the "Stop online booking" switch of the client record.
 
 ```ts
@@ -765,14 +783,33 @@ List with a Firestore query on `inbox/{uid}/items` (metadata and small envelopes
 ```ts
 registerDevice:   req { fcmToken: string; platform: "ios"; locale?: LocaleId }   res { ok: true }
 unregisterDevice: req { fcmToken: string }                                        res { ok: true }
+setNotificationPrefs: req { newBookings: boolean; cancellations: boolean; clientCheckIns?: boolean /* absent: on */;
+                            quietHours?: { fromMinutes: number; untilMinutes: number } /* 0...1439, from local midnight */;
+                            timeZoneID: TimeZoneId }
+                      res { ok: true }
 ```
+`setNotificationPrefs` (SET-02): her "New bookings" and "Cancellations" switches and her quiet hours, stored as
+`accounts/{uid}.notificationPrefs` (replaced as a whole; absent means every alert and no quiet hours). The pushes of
+section 7 follow them: "New bookings" off skips `booking`/`new`, "Cancellations" off skips `booking`/`cancelled`; a
+request, a move, a confirmation, a reschedule request and the waitlist always come; "Client check-ins" off turns the
+alert of a new check-in into a plain wake-up (D67). Inside her quiet hours (in
+`timeZoneID`, a window with `fromMinutes` after `untilMinutes` crosses midnight) an alert is sent **passive** (no sound,
+`interruption-level: passive`). Never skipped or quieted: anything about a visit **today** (a booking, request, move or
+cancellation whose visit starts today, before or after a move) and a client running late.
+Owner-written on purpose: it only decides what reaches her own phone. Limit: the owner-call rate.
 
 ### 6.7 Deletion (D30)
 
 ```ts
 deleteClientServerData: req { phone?: E164; bookingIds?: string[]; portalClientRef?: Uuid }   res { deleted: { bookings: number; mailboxItems: number; requests: number; waitlist: number; portals: number; contacts: number } }
-deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped" }
+deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped"; cancelledBookings: number }
+previewAccountDeletion: req {}   res { upcomingBookings: number }
 ```
+`previewAccountDeletion` (ENTRY-04): for the delete offer step, how many **confirmed** visits still to come deleting
+would cancel (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
+e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
+the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
+`cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
 `deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
 entries, portal and the stored contact row for the phone (her no-show marks, last form date, "stopped" flag).
 **It does not touch the registration counter or ledger** (deleting never returns a free slot).
@@ -803,7 +840,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `bookingConfirmed` | none | booking id | `push.booking.clientConfirmed` | a client confirmed she is coming |
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
-| `mailbox` | none | item id | none: **silent** (`content-available: 1`, background) | the app syncs the mailbox, imports, then raises its own alert |
+| `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
 that predates it still opens the booking). Every `loc-key` must exist in the app's string catalog in all fourteen
@@ -811,6 +848,10 @@ localizations, or iOS shows the raw key: the list is published as `contracts/pus
 a unit test fails when it drifts from `PUSH_ALERT_KEYS`), copied into the iOS test bundle by
 `scripts/sync-server-contract.sh`, and an iOS test checks the catalog against it. A new key ships in the app first,
 then on the server.
+
+Her notification choices (`setNotificationPrefs`, 6.6) apply first: a push she switched off is not sent, one inside her
+quiet hours carries no sound and `interruption-level: passive`; `bookingLate` carries `interruption-level:
+time-sensitive`. A visit she added by hand (`registerManualBooking`, origin `manual`) is never pushed back to her.
 
 Invalid tokens are removed from `devices/{uid}/tokens` automatically.
 
@@ -820,7 +861,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 
 | Path | Read | Contents (selected fields) |
 |---|---|---|
-| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
+| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `createdAt`, `updatedAt`, `purgeAt` |
@@ -867,8 +908,8 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
-`deleteClientServerData` `deleteAccount`
+`setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

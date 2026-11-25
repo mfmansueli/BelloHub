@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/test.sh [fast|smoke|ui|full|only <id>...] [--no-build] [--repeat N] [--parallel N]   (default: full)
+# Usage: scripts/test.sh [fast|smoke|ui|full|only <id>...|device [iPhone]] [--no-build] [--repeat N] [--parallel N]   (default: full)
 #   fast   unit tests only (test plan Fast): the everyday run while working
 #   smoke  one UI test per flow (test plan UISmoke): the everyday UI check
 #   ui     every UI test of the Full plan, spread over 2 simulator clones
@@ -7,6 +7,9 @@
 #          again (the CueStudio scripts measured the UI part going from ~113 to ~45 minutes with two clones)
 #   only   chosen tests, one build and one simulator boot for all of them:
 #          scripts/test.sh only BelloHubTests/RootViewModelTests BelloHubUITests/OnboardingUITests/testWelcome
+#   device DeviceCheckUITests on a real iPhone (name or UDID; default the first paired one), on her own signed-in
+#          workspace, with a screenshot of every screen in the result bundle; --writes also adds one test client
+#          and one visit. The phone must be unlocked; Face ID opens the app (or turn the lock off for the run).
 # Flags after the mode: --no-build reuses the last build (test-without-building); --repeat N runs until a failure, at
 # most N times (to chase a flaky test); --parallel N spreads the test classes over N clones (1 = one simulator).
 # The clones a run makes are deleted when it ends. ONLY_TESTING=a,b narrows any mode, as before.
@@ -32,6 +35,7 @@ while [[ $# -gt 0 ]]; do
             extra+=(-test-iterations "$2" -run-tests-until-failure)
             shift
             ;;
+        --writes) export TEST_RUNNER_BELLO_DEVICE_WRITES=1 ;;
         --parallel)
             [[ $# -ge 2 ]] || usage
             workers="$2"
@@ -46,7 +50,7 @@ done
 case "$mode" in
     fast) plan="Fast" ;;
     smoke) plan="UISmoke" ;;
-    ui | full | only) plan="Full" ;;
+    ui | full | only | device) plan="Full" ;;
     *) usage ;;
 esac
 case "$mode" in ui | full) workers="${workers:-2}" ;; esac
@@ -82,7 +86,14 @@ if [[ "${RUN_FIREBASE:-0}" == "1" ]]; then
 fi
 
 # Assigned on its own line so a missing simulator stops the script (set -e ignores $(...) in arguments).
-destination="$(simulator_destination)"
+if [[ "$mode" == device ]]; then
+    udid="$(paired_iphone_udid "${ids[0]:-}")"
+    ids=()
+    destination="platform=iOS,id=$udid"
+    extra+=(-only-testing:BelloHubUITests/DeviceCheckUITests -allowProvisioningUpdates)
+else
+    destination="$(simulator_destination)"
+fi
 
 # A test past its allowance fails at once; without `never` xcodebuild then spends up to 10 minutes on a sysdiagnose.
 diagnostics=(-collect-test-diagnostics "${TEST_DIAGNOSTICS:-never}")

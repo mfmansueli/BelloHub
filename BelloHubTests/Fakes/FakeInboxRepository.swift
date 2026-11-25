@@ -175,6 +175,11 @@ actor FakeInboxRepository: InboxRepository {
         try write("setHoldNewClients:\(hold)")
     }
 
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let quiet = prefs.quietHours.map { "\($0.fromMinutes)-\($0.untilMinutes)" } ?? "none"
+        try write("setNotificationPrefs:\(prefs.newBookings):\(prefs.cancellations):\(quiet)")
+    }
+
     /// Bookings `bookings(uid:since:)` leaves out, as if they sat outside the window (still served by id).
     private var unlisted: Set<String> = []
 
@@ -224,6 +229,34 @@ actor FakeInboxRepository: InboxRepository {
 
     func forgiveNoShow(phone: String, markId: UUID) async throws {
         try write("markNoShow:forgive:\(phone)")
+    }
+
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        try write("markNoShow:unmark:\(phone):\(bookingId)")
+        if let index = bookings.firstIndex(where: { $0.id == bookingId && $0.status == .noShow }) {
+            bookings[index].status = .confirmed
+            bookings[index].updatedAt = TestClock.now
+        }
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        try write("restoreBookingByOwner:\(id)")
+        guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
+        guard bookings[index].status != .confirmed else { return }
+        guard bookings[index].status == .cancelledByPro else { throw BookingRepositoryError.rejected }
+        bookings[index].status = .confirmed
+        bookings[index].cancelledBy = nil
+        bookings[index].cancelledAt = nil
+        bookings[index].updatedAt = TestClock.now
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        try write("updateBookingByOwner:\(change.bookingId):\(change.serviceName)")
+        try changeActive(change.bookingId) {
+            $0.serviceName = change.serviceName
+            $0.durationMinutes = Int(change.endsAt.timeIntervalSince($0.startsAt) / 60)
+            $0.endsAt = change.endsAt
+        }
     }
 
     /// Like the server: a booking that no longer holds time is `BOOKING_NOT_ACTIVE` (`rejected`).

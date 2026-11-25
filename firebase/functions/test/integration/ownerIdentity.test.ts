@@ -67,7 +67,7 @@ describe('an owner signed in with Apple (no phone on the token)', () => {
 
     const result = await env.call(deleteAccount, { confirm: true, appleAuthorizationCode: CODE }, apple);
 
-    expect(result).toEqual({ ok: true, appleRevocation: 'revoked' });
+    expect(result).toEqual({ ok: true, appleRevocation: 'revoked', cancelledBookings: 0 });
     expect(env.apple.codes).toEqual([CODE]);
     expect(await account(APPLE_UID)).toBeUndefined();
     await expect(env.deps.auth.getUser(APPLE_UID)).rejects.toMatchObject({ code: 'auth/user-not-found' });
@@ -80,14 +80,14 @@ describe('an owner signed in with Apple (no phone on the token)', () => {
 
     const result = await env.call(deleteAccount, { confirm: true, appleAuthorizationCode: CODE }, apple);
 
-    expect(result).toEqual({ ok: true, appleRevocation: 'failed' });
+    expect(result).toEqual({ ok: true, appleRevocation: 'failed', cancelledBookings: 0 });
     expect(await account(APPLE_UID)).toBeUndefined();
   });
 
   it('skips the revocation without a code (a phone sign-in has nothing to revoke) and rejects a code that cannot be real', async () => {
     await env.call(ensureAccount, { countryCode: 'BR', locale: 'pt-BR' }, phone);
 
-    expect(await env.call(deleteAccount, { confirm: true }, phone)).toEqual({ ok: true, appleRevocation: 'skipped' });
+    expect(await env.call(deleteAccount, { confirm: true }, phone)).toEqual({ ok: true, appleRevocation: 'skipped', cancelledBookings: 0 });
     expect(env.apple.codes).toEqual([]);
     await expect(env.call(deleteAccount, { confirm: true, appleAuthorizationCode: 'short' }, apple)).rejects.toMatchObject({ code: 'INVALID_ARGUMENT' });
   });

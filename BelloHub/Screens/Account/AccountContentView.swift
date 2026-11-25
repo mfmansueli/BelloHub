@@ -101,11 +101,13 @@ struct AccountContentView: View {
         }
     }
 
-    /// What she cannot change here: her phone (sign-in), profession (setup) and the booking address.
+    /// What she cannot change here: her phone (sign-in; none with Apple), profession (setup) and the booking address.
     private var factsSection: some View {
         SettingsSection(title: "account.section.details") {
             ListCard(dividerInset: Spacing.md) {
-                factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
+                if viewModel.showsSignInPhone {
+                    factRow("account.field.phone", value: phoneText, identifier: "account.phoneRow")
+                }
                 factRow("account.field.profession", value: professionText, identifier: "account.professionRow")
                 bookingLinkRow
             }

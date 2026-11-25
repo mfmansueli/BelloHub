@@ -13,6 +13,7 @@ export type Inline = { k: 't'; v: string } | { k: 'b'; v: string } | { k: 'a'; v
 
 export type Block =
   | { type: 'h1'; text: Inline[] }
+  | { type: 'h2'; text: Inline[] }
   | { type: 'p'; text: Inline[] }
   | { type: 'ul'; items: Inline[][] };
 

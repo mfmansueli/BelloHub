@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 
 import { createApi } from '../../src/api/client';
 import { ApiError } from '../../src/api/errors';
-import { bookingView, parseHold, parseLocation, parsePublicPage, parseSlots, questionsOf, rulesFromText } from '../../src/api/parse';
+import { bookingView, formContext, parseHold, parseLocation, parsePublicPage, parseSlots, questionsOf, rulesFromText } from '../../src/api/parse';
 import { createTransport, toError } from '../../src/api/transport';
-import type { WireBooking, WireProfile } from '../../src/api/types';
+import type { WireBooking, WireFormContext, WireProfile } from '../../src/api/types';
 
 function fakeFetch(handler: (url: string, init: RequestInit) => { status: number; body: unknown }): { fetch: typeof fetch; calls: { url: string; init: RequestInit }[] } {
   const calls: { url: string; init: RequestInit }[] = [];
@@ -179,6 +179,27 @@ describe('parsers (API.md sections 4 and 5)', () => {
     expect(view.professional.businessName).toBe('Studio');
     expect(view.rules['en']).toEqual([{ text: 'One' }]);
     expect(rulesFromText(undefined)).toEqual({});
+  });
+
+  it("opens the check-in page when the server says so, and falls back on the visit's phase without its answer", () => {
+    const page = parsePublicPage({ profile: profile(), intakeAvailable: true, features: { whatsAppAutomation: false, smsCallingCodes: [] }, serverTime: 'x' });
+    const wire = (phase: WireBooking['phase']): WireBooking => ({
+      bookingId: 'b1', status: 'confirmed', phase, slug: 'maria', professional: { displayName: 'Maria Beauty' }, service: { id: 'a', name: 'Glow' },
+      addOns: [], guestCount: 0, startsAt: '2026-10-02T13:00:00.000Z', endsAt: '2026-10-02T14:00:00.000Z', durationMinutes: 60,
+      timeZoneID: 'UTC', serverTime: 'x', client: { name: 'Ana Lima' }, policy: profile().policy, rulesText: {},
+      actions: { cancel: 'unavailable', reschedule: 'unavailable', isInsideFreeWindow: false, hoursUntilStart: -1, cancellationWouldBeLate: true, canConfirmPresence: false, canReportLate: false },
+      rescheduleCount: 0, intakeRequired: false, tokenExpiresAt: 'x',
+    });
+    const form = (available: boolean) => ({
+      bookingId: 'b1', professional: { displayName: 'Maria Beauty' }, formVersion: 1, template: {}, inboxKey: { keyId: 'k', alg: 'hpke-v1', pub: 'p' },
+      intakeCompletedWithinMonths: false, checkIn: { available },
+    }) as WireFormContext;
+    const key = { keyId: 'k', alg: 'hpke-v1', pub: 'p' } as const;
+
+    expect(formContext(bookingView(wire('past'), page), form(false), key).checkIn.available).toBe(false);
+    expect(formContext(bookingView(wire('upcoming'), page), form(true), key).checkIn.available).toBe(true);
+    expect(formContext(bookingView(wire('past'), page), null, key).checkIn.available).toBe(true);
+    expect(formContext(bookingView(wire('upcoming'), page), null, key).checkIn.available).toBe(false);
   });
 });
 

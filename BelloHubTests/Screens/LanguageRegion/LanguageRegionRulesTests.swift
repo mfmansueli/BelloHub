@@ -13,7 +13,7 @@ struct LanguageRegionRulesTests {
     private var brazil: LanguageRegionDraft {
         LanguageRegionDraft(
             regionCode: "BR", localization: .ptBR, currencyCode: "BRL", firstWeekday: 2, use24Hour: false,
-            bookingLocaleIDs: ["pt-BR", "en"]
+            bookingLocaleIDs: ["pt-BR", "en"], timeZoneID: "America/Sao_Paulo"
         )
     }
 

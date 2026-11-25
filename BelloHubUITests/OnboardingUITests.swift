@@ -65,6 +65,27 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertEqual(name.value as? String, "Maria")
     }
 
+    /// ENTRY-07: Back on About you asks before it signs her out; Ready has a Back to her first service.
+    func testBackOnAboutAsksAndReadyGoesBack() {
+        let app = XCUIApplication.launchedForUITests()
+        app.createAccountWithApple()
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        app.tapButton("onboarding.backButton")
+        let leave = app.buttons["onboarding.leaveConfirmButton"].firstMatch
+        XCTAssertTrue(leave.waitForExistence(timeout: 5), "asked first")
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
+        XCTAssertTrue(app.waitUntilGone(leave))
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a tap outside keeps her in the setup")
+
+        app.tapButton("onboarding.about.continueButton")
+        app.tapButton("onboarding.profession.choice.esthetician")
+        app.tapButton("onboarding.profession.continueButton")
+        app.tapButton("onboarding.services.continueButton")
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5))
+        app.tapButton("onboarding.backButton")
+        XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitForExistence(timeout: 5))
+    }
+
     func testTheSetupResumesWhereSheLeftItAfterARelaunch() {
         let first = XCUIApplication.launchedForUITests()
         first.createAccount()

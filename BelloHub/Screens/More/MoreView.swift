@@ -16,7 +16,11 @@ struct MoreView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(PublishingService.self) private var publishing
+    @Environment(MainNavigation.self) private var navigation
     @Environment(\.locale) private var locale
+
+    /// The import sheet of 4.6, from the "Import contacts" row of the clients section (SET-25).
+    @State private var showsImport = false
 
     var body: some View {
         ScrollView {
@@ -36,6 +40,15 @@ struct MoreView: View {
         .navigationTitle(Text("main.tab.more"))
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
+        .sheet(isPresented: $showsImport) {
+            ImportClientsView(
+                businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
+                onViewClients: {
+                    showsImport = false
+                    navigation.selection = .clients
+                }
+            )
+        }
     }
 
     // MARK: - Sections
@@ -144,8 +157,8 @@ struct MoreView: View {
         }
     }
 
-    /// Titled with the word she uses for the people she serves, as the tab is. The "Import clients" row joins it
-    /// with the import screen (4.6).
+    /// Titled with the word she uses for the people she serves, as the tab is. "Import contacts" opens the import
+    /// sheet (4.6), the same one as Integrations and the Clients tab (SET-25).
     private var clientsSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
@@ -174,6 +187,14 @@ struct MoreView: View {
                         showsChevron: true
                     )
                 }
+                Button { showsImport = true } label: {
+                    MoreRow(
+                        icon: .userPlus, tint: .peach, title: Text("integrations.import"),
+                        subtitle: Text("integrations.import.subtitle"), showsChevron: true
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("more.importRow")
             }
         }
     }
@@ -261,5 +282,7 @@ struct MoreView: View {
         .environment(SubscriptionService.preview())
         .environment(RecoveryKeyService(keyManager: keys))
         .environment(PublishingService.preview)
+        .environment(MainNavigation())
+        .environment(ClientRegistrationService(vault: VaultService(repository: nil)))
 }
 #endif

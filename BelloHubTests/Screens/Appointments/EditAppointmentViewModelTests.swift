@@ -37,7 +37,7 @@ struct EditAppointmentViewModelTests {
         #expect(model.didSave)
     }
 
-    @Test("A link visit offers no other service, and its note is saved on the iPhone only")
+    @Test("A link visit can change its service (WORK-07), and its note is saved on the iPhone only")
     func linkVisitNoteOnly() async throws {
         let store = await AppointmentTestStore()
         let visit = await store.save(hoursFromNow: 24, bookingID: "b1")
@@ -45,7 +45,7 @@ struct EditAppointmentViewModelTests {
         await model.loadAsync()
 
         model.note = "Prefers the quiet room"
-        #expect(!model.canChangeService)
+        #expect(model.canChangeService)
         #expect(await model.saveAsync())
 
         let stored = try #require(try await store.visit(visit.id))

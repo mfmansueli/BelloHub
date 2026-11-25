@@ -33,6 +33,13 @@ protocol InboxRepository: Sendable {
     func markNoShow(phone: String, markId: UUID, markedAt: Date, bookingId: String) async throws
     /// `markNoShow` `forgive`: that mark no longer counts.
     func forgiveNoShow(phone: String, markId: UUID) async throws
+    /// `markNoShow` `unmark` (WORK-06): she undid the no-show; the mark goes and the booking is confirmed again.
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws
+    /// WORK-06 (`restoreBookingByOwner`): she undid her cancel; `conflict` when the time was taken meanwhile,
+    /// `rejected` when it is too late or was not her cancel.
+    func restoreBookingByOwner(id: String) async throws
+    /// WORK-07 (`updateBookingByOwner`): the new service of a visit the server knows; the start stays.
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome
     func respondRescheduleRequest(id: String, accept: Bool) async throws -> RescheduleOutcome
@@ -54,6 +61,9 @@ protocol InboxRepository: Sendable {
     /// D61 (`setHoldNewClients`): while `hold` is on, a new phone that books online waits for her approval. Her iPhone
     /// decides it (D59); setting the same value again is harmless.
     func setHoldNewClients(_ hold: Bool) async throws
+    /// SET-02 (`setNotificationPrefs`): her "New bookings" and "Cancellations" switches and quiet hours, so the pushes
+    /// the server sends follow them. The whole choice is replaced; the same value again is harmless.
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

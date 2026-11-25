@@ -48,14 +48,15 @@ struct AppointmentEditRulesTests {
         #expect(edited.startsAt == visit.startsAt && edited.endsAt == visit.startsAt.addingTimeInterval(90 * 60))
     }
 
-    @Test("A visit the booking site knows keeps the service the client booked; her note still changes")
-    func linkVisitKeepsItsService() {
-        let visit = makeVisit(bookingID: "b1")
+    @Test("A visit the booking site knows can change its service too (WORK-07); guests it booked count in the length")
+    func linkVisitChangesItsService() {
+        var visit = makeVisit(bookingID: "b1")
+        visit.guestCount = 1
 
-        let edited = AppointmentEditRules.edited(visit, service: makeService(), note: "  Bring the serum  ")
+        let edited = AppointmentEditRules.edited(visit, service: makeService(minutes: 90), note: "  Bring the serum  ")
 
-        #expect(!AppointmentEditRules.canChangeService(visit))
-        #expect(edited.serviceName == "Glow Facial" && edited.totalMinutes == 60)
+        #expect(AppointmentEditRules.canChangeService(visit))
+        #expect(edited.serviceName == "Deep Cleansing" && edited.totalMinutes == 180)
         #expect(edited.privateNote == "Bring the serum")
     }
 
@@ -117,20 +118,22 @@ struct AppointmentEditRulesTests {
         #expect(edited.totalMinutes == 60)
     }
 
-    @Test("A link visit keeps its add-ons and number of guests; only the guest names she writes change")
-    func linkVisitKeepsItsExtras() {
+    @Test("A link visit changes its add-ons and guests too, and the booking site hears of it (updateBookingByOwner)")
+    func linkVisitChangesItsExtras() throws {
         var visit = makeVisit(bookingID: "bk-1", minutes: 120)
         visit.guestCount = 1
         let tint = AppointmentAddOn(addOnID: UUID(), name: "Eyebrow tint", minutes: 15)
-        #expect(!AppointmentEditRules.canChangeExtras(visit))
+        #expect(AppointmentEditRules.canChangeExtras(visit))
         #expect(AppointmentEditRules.guestFields(of: visit) == [""])
 
-        let untouched = AppointmentEditRules.edited(visit, change: change(visit, addOns: [tint], guests: ["", "Bia"]))
-        #expect(untouched.addOns.isEmpty && untouched.guests.isEmpty && untouched.totalMinutes == 120)
+        let edited = AppointmentEditRules.edited(visit, change: change(visit, addOns: [tint], guests: ["", "Bia"]))
+        #expect(edited.addOns == [tint] && edited.numberOfGuests == 2 && edited.totalMinutes > 120)
         #expect(!AppointmentEditRules.changes(visit, change: change(visit, guests: [""])))
-
-        let named = AppointmentEditRules.edited(visit, change: change(visit, guests: ["Carla"]))
-        #expect(named.guests == ["Carla"] && named.numberOfGuests == 1 && named.totalMinutes == 120)
+        guard case .serviceChanged(let sent) = try #require(LinkVisitChange.change(from: visit, to: edited)) else {
+            Issue.record("the new add-ons and guests were not sent")
+            return
+        }
+        #expect(sent.addOns.map(\.name) == ["Eyebrow tint"] && sent.guestCount == 2)
     }
 
     @Test("Nothing changed is no change")

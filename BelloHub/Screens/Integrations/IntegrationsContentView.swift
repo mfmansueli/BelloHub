@@ -96,7 +96,8 @@ struct IntegrationsContentView: View {
                                    ? "integrations.whatsapp.subtitle" : "integrations.whatsapp.messages")
                 )
                 .accessibilityIdentifier("integrations.whatsappRow")
-                NavigationLink(value: MoreRoute.bookingPage) {
+                // Straight to the Instagram bio text and its Copy button (SET-19), not the booking page above it.
+                NavigationLink(value: MoreRoute.shareLink) {
                     MoreRow(
                         icon: .link, tint: .rose, title: Text("integrations.instagram"),
                         subtitle: Text("integrations.instagram.subtitle"), showsChevron: true

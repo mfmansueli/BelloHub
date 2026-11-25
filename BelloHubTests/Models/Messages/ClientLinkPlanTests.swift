@@ -76,6 +76,20 @@ struct ClientLinkPlanTests {
         #expect(ClientLinkPlan.messageLink(page, builtInKey: checkIn, endsAt: ended, now: TestClock.now) == page.link)
     }
 
+    @Test("A hand-added visit the site does not know is registered for a link while the link still makes sense")
+    func registersOnDemand() {
+        var fromLink = visit(bookingID: nil)
+        fromLink.origin = .bookingLink
+        var completed = visit(bookingID: nil, status: .completed, startsIn: -48)
+        #expect(ClientLinkPlan.registersOnDemand(visit(bookingID: nil), now: TestClock.now))
+        #expect(ClientLinkPlan.registersOnDemand(completed, now: TestClock.now), "the check-in after the visit")
+        completed.endsAt = TestClock.days(-7)
+        #expect(!ClientLinkPlan.registersOnDemand(completed, now: TestClock.now), "too long after the visit")
+        #expect(!ClientLinkPlan.registersOnDemand(visit(bookingID: "bk-1"), now: TestClock.now))
+        #expect(!ClientLinkPlan.registersOnDemand(visit(bookingID: nil, status: .cancelled), now: TestClock.now))
+        #expect(!ClientLinkPlan.registersOnDemand(fromLink, now: TestClock.now))
+    }
+
     @Test("The health form link travels with her next visit from the booking site (D62-6)")
     func formVisit() {
         let later = visit(bookingID: "bk-later", startsIn: 72)
@@ -85,7 +99,9 @@ struct ClientLinkPlanTests {
         let past = visit(bookingID: "bk-past", startsIn: -48)
         let all = [later, byHand, cancelled, past, next]
         #expect(ClientLinkPlan.formVisit(among: all, now: TestClock.now)?.bookingID == "bk-next")
-        #expect(ClientLinkPlan.formVisit(among: [byHand, cancelled, past], now: TestClock.now) == nil)
+        // With none from the site, her next visit added by hand carries it (registered for it).
+        #expect(ClientLinkPlan.formVisit(among: [byHand, cancelled, past], now: TestClock.now)?.id == byHand.id)
+        #expect(ClientLinkPlan.formVisit(among: [cancelled, past], now: TestClock.now) == nil)
         #expect(ClientLinkPlan.formVisit(among: [], now: TestClock.now) == nil)
         #expect(ClientLinkPlan.formLink("https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv")
             == "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/form")

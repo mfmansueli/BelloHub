@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// The body of the Edit appointment sheet: a native form with the service, the add-ons, the guests, the time (changed
-/// in Reschedule) and her private note. A link visit shows its service and add-ons without controls and keeps its
-/// number of guests: the client booked them and the booking site cannot change them; guest names stay hers to write.
+/// in Reschedule) and her private note. On a visit the booking page holds, a new service, add-ons or number of guests
+/// reach the server too (`updateBookingByOwner`); guest names stay on the phone (D48).
 /// A longer visit that runs into another one is said before Save, which then stays off.
 struct EditAppointmentContent: View {
     @State private var viewModel: EditAppointmentViewModel
@@ -119,12 +119,10 @@ struct EditAppointmentContent: View {
                     .accessibilityIdentifier("appointmentEdit.overlap")
             }
         } footer: {
-            if !viewModel.canChangeService, let current = viewModel.appointment {
-                // A visit she booked herself can be on the booking page too: never say the client booked it. A key,
-                // not a String: a ternary of literals would be a String and show the key itself.
-                let locked: LocalizedStringKey = current.origin == .bookingLink
-                    ? "appointmentEdit.service.locked" : "appointmentEdit.service.lockedOnPage"
-                Text(locked)
+            if viewModel.canChangeService, viewModel.appointment?.bookingID != nil {
+                // WORK-07: the booking page holds this visit; a new service, add-ons or guests reach it.
+                Text("appointmentEdit.service.onPage")
+                    .accessibilityIdentifier("appointmentEdit.service.onPage")
             }
         }
         .listRowBackground(Palette.surface)

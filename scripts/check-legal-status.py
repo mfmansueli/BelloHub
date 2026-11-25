@@ -5,6 +5,10 @@ Checks the legal drafts under legal/ and prints a status table. Fails (exit 1) w
 missing, a header field is absent, a placeholder is unknown, or a text makes a claim `docs/06-PRIVACY-SECURITY.md`
 section 12 forbids (absolute security, legal compliance). With --write it also rewrites the table in legal/STATUS.md.
 
+It also applies the language rules of docs/07-LOCALIZATION.md section 4.6 to the newest version of the documents in use:
+the client-text style rules of scripts/check-strings.py (one owner of those rules) and the legal register (LEGAL-REG: the
+address every legal text uses in its language).
+
 It also fails when Config/Legal/operator.json (the one source of the operator, read by the web build) lacks a value or
 differs from BelloHub/Models/Legal/LegalOperator.swift. That comparison is here, not in a unit test, because the
 simulator may not read the checkout (macOS privacy protection of Desktop and Documents denies it), and test.sh runs this
@@ -26,6 +30,32 @@ PLACEHOLDERS = {"OPERATOR_NAME", "OPERATOR_EMAIL", "OPERATOR_ADDRESS", "WEB_BASE
 FORBIDDEN = ["unhackable", "impossible to intercept", "100% secure", "military-grade", "fully compliant",
              "gdpr compliant", "gdpr-compliant", "lgpd compliant", "guaranteed secure"]
 BEGIN, END = "<!-- table:start -->", "<!-- table:end -->"
+# The documents still produced (D55); the language rules below apply to their newest version only, because older versions
+# are history that a professional may have accepted and are never rewritten.
+IN_USE = ["terms-dpa", "privacy-policy", "client-notice", "data-requests"]
+# LEGAL-REG (docs/07 section 4.6): every legal text, the terms for the professional included, uses the address the
+# language uses with clients, which is also the register of a contract there. German and Indonesian therefore say Sie and
+# Anda even though the app says du and kamu to the professional; everywhere else the app and the legal texts agree.
+# (localization, pattern, why)
+LEGAL_STYLE = [
+    ("de", r"\b([Dd]u|[Dd]ich|[Dd]ir|[Dd]ein(e|en|em|er|es)?)\b", "LEGAL-REG de: legal texts say Sie"),
+    ("id", r"\b[Kk]amu\b|\b[Kk]au\b", "LEGAL-REG id: legal texts say Anda"),
+    ("tr", r"\b([Ss]en|[Ss]enin|[Ss]ana|[Ss]eni|[Ss]ende|[Ss]enden)\b", "LEGAL-REG tr: legal texts say siz"),
+    ("tr", r"\}\}['’]", "LEGAL-REG tr: no case suffix on a placeholder (its vowel harmony depends on the name); "
+                         "use tarafından, ile, kendi or a noun that carries the suffix"),
+    ("fr", r"\b([Tt]u|[Tt]on|[Tt]es|[Tt]oi)\b", "LEGAL-REG fr: vous"),
+    ("pt-PT", r"\b([Vv]ocês?|[Tt]u|[Tt]eus?|[Tt]uas?)\b", "LEGAL-REG pt-PT: no você and no tu; the verb and o seu"),
+    ("es", r"\b[Uu]sted(es)?\b", "LEGAL-REG es: tú, as on the client pages"),
+    ("es-MX", r"\b[Uu]sted(es)?\b", "LEGAL-REG es-MX: tú, as on the client pages"),
+    ("es-419", r"\b[Uu]sted(es)?\b", "LEGAL-REG es-419: tú, as on the client pages"),
+    ("hi", r"तुम|तेरा|तेरी|तेरे", "LEGAL-REG hi: आप"),
+    ("hi", r"उपचार", "LANG-02 hi: the trade says ट्रीटमेंट; उपचार is the clinical word"),
+    ("*", r"(?i)\b(clínic|clinic|cliniq|klini[ks])\w*|क्लिनिकल|سريري", "organizer, not clinician: no clinical words"),
+]
+# Phrases a style rule of scripts/check-strings.py would flag but that are correct in a legal text.
+LEGAL_EXEMPT = {
+    "pt-PT": [r"\bsalvo se\b"],  # "salvo se a lei o exigir": the legal "unless", not the pt-BR "saved"
+}
 OPERATOR_JSON = os.path.join(ROOT, "Config", "Legal", "operator.json")
 OPERATOR_SWIFT = os.path.join(ROOT, "BelloHub", "Models", "Legal", "LegalOperator.swift")
 
@@ -76,9 +106,32 @@ def check_operator(errors):
             errors.append(f"LegalOperator.{key} is {found!r}, Config/Legal/operator.json says {value!r}: copy the JSON value")
 
 
+def client_style_rules():
+    """The client-text rules of scripts/check-strings.py (scope all or client), loaded from that file so they have one owner."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("check_strings", os.path.join(ROOT, "scripts", "check-strings.py"))
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return [(loc, pattern, why) for loc, scope, pattern, why in module.STYLE_RULES if scope != "app"]
+
+
+def check_language(rel, localization, body, rules, errors):
+    """Applies the client-text style rules and LEGAL-REG to one legal text, line by line."""
+    for number, line in enumerate(body.splitlines(), start=1):
+        for exempt in LEGAL_EXEMPT.get(localization, []):
+            line = re.sub(exempt, lambda m: "_" * len(m.group(0)), line)
+        for loc, pattern, why in rules + LEGAL_STYLE:
+            if loc not in (localization, "*"):
+                continue
+            match = re.search(pattern, line)
+            if match:
+                errors.append(f"{rel}: body line {number}: '{match.group(0)}' ({why})")
+
+
 def main():
     errors, rows = [], []
     check_operator(errors)
+    rules = client_style_rules()
     for document in DOCUMENTS:
         for localization in LOCALIZATIONS:
             folder = os.path.join(LEGAL, document, localization)
@@ -112,6 +165,8 @@ def main():
                     errors.append(f"{rel}: header 'structure' must name the GDPR core and the {annex} annex")
                 if body.count("\n# ") < 2:
                     errors.append(f"{rel}: needs Part A (common core) and Part B (national annex) headings")
+            if document in IN_USE:
+                check_language(rel, localization, body, rules, errors)
             if len(body.split()) < 40:
                 errors.append(f"{rel}: suspiciously short")
             rows.append((document, localization, header.get("region", ""), header.get("version", ""),
