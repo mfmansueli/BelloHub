@@ -12,6 +12,7 @@ export function refs(db: Firestore) {
     registrations: (uid: string) => db.collection(C.accounts).doc(uid).collection(C.registrations),
     registration: (uid: string, id: string) => db.collection(C.accounts).doc(uid).collection(C.registrations).doc(id),
     slug: (slug: string) => db.collection(C.slugs).doc(slug),
+    slugs: () => db.collection(C.slugs),
     profile: (slug: string) => db.collection(C.publicProfiles).doc(slug),
     intakeForm: (uid: string) => db.collection(C.intakeForms).doc(uid),
     businessLocation: (uid: string) => db.collection(C.businessLocations).doc(uid),

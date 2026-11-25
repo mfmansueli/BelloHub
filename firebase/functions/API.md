@@ -580,7 +580,7 @@ Apple root certificates and App Store settings (H14).
 
 ```ts
 isSlugAvailable: req { slug: string }    res { available: boolean; reason?: "taken" | "reserved" | "invalid" }
-claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed).
+claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed; the old slug stays hers for 365 days and getPublicPage on it answers with the new page, whose profile.slug the web shows instead, D62-10; taking an old slug back makes it her page again).
 publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updatedAt: Instant }
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional

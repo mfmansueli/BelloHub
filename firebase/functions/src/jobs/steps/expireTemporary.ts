@@ -9,6 +9,8 @@ export interface TemporaryCounts {
   rows: number;
   waitlist: number;
   portals: number;
+  /** D62-10: addresses she left, once they stop leading to her new one. */
+  movedSlugs: number;
 }
 
 /**
@@ -31,6 +33,7 @@ export async function expireTemporary(deps: Deps, now: number): Promise<Temporar
       (await sweep(deps, expired(C.audit))),
     waitlist: await sweep(deps, expired(C.waitlist)),
     // A revoked portal is removed at once, not left until its 180 days are over.
-    portals: (await sweep(deps, expired(C.portal))) + (await sweep(deps, expired(C.portal, 'revokedAt')))
+    portals: (await sweep(deps, expired(C.portal))) + (await sweep(deps, expired(C.portal, 'revokedAt'))),
+    movedSlugs: await sweep(deps, expired(C.slugs))
   };
 }

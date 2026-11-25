@@ -81,6 +81,13 @@ export interface RegistrationDoc {
 export interface SlugDoc {
   ownerUid: string;
   claimedAt: Timestamp;
+  /**
+   * D62-10: an address she left for `movedTo`. It stays hers (nobody else can claim it) and the page follows it to the
+   * new one until `expiresAt` (`MOVED_SLUG_DAYS`), when the cleanup job releases it.
+   */
+  movedTo?: string;
+  movedAt?: Timestamp;
+  expiresAt?: Timestamp;
 }
 
 /**

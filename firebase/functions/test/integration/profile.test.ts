@@ -16,6 +16,7 @@ import { unregisterDevice } from '../../src/owner/unregisterDevice.js';
 import { updateInboxKey } from '../../src/owner/updateInboxKey.js';
 import { getPortal } from '../../src/public/getPortal.js';
 import { getPublicPage } from '../../src/public/getPublicPage.js';
+import { runCleanup } from '../../src/jobs/cleanup.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
 import { mariaAvailability, mariaProfile, newInboxKey, ownerContext, SERVICE, seedProfessional } from '../support/seed.js';
 import type { Professional } from '../support/seed.js';
@@ -56,15 +57,45 @@ describe('slugs', () => {
     expect((await refs(env.deps.db).slug('new-place').get()).exists).toBe(true);
   });
 
-  it('releases the old address and removes the old page when she changes it', async () => {
-    await env.call(claimSlug, { slug: 'maria-new' }, who());
+  async function moveTo(slug: string): Promise<void> {
+    await env.call(claimSlug, { slug }, who());
+    await env.call(publishProfile, { profile: mariaProfile(pro.inboxKey) }, who());
+  }
 
-    expect((await refs(env.deps.db).slug('maria').get()).exists).toBe(false);
+  it('keeps the old address leading to the new page when she changes it, and nobody else can take it (D62-10)', async () => {
+    await moveTo('maria-new');
+
     expect((await refs(env.deps.db).profile('maria').get()).exists).toBe(false);
     expect((await account()).slug).toBe('maria-new');
+    expect(await env.call(getPublicPage, { slug: 'maria' })).toMatchObject({ profile: { slug: 'maria-new', displayName: 'Maria Souza' } });
+    await expect(env.call(claimSlug, { slug: 'maria' }, ownerContext('pro-other'))).rejects.toMatchObject({ code: 'SLUG_TAKEN' });
+    expect(await env.call(isSlugAvailable, { slug: 'maria' }, ownerContext('pro-other'))).toEqual({ available: false, reason: 'taken' });
+  });
+
+  it('never chains redirects, and taking an old address back makes it her page again', async () => {
+    await moveTo('maria-new');
+    await moveTo('maria-third');
+
+    expect((await refs(env.deps.db).slug('maria').get()).data()).toMatchObject({ movedTo: 'maria-third' });
+    expect((await refs(env.deps.db).slug('maria-new').get()).data()).toMatchObject({ movedTo: 'maria-third' });
+
+    await moveTo('maria');
+
+    expect((await refs(env.deps.db).slug('maria').get()).data()?.['movedTo']).toBeUndefined();
+    expect((await refs(env.deps.db).slug('maria-new').get()).data()).toMatchObject({ movedTo: 'maria' });
+    expect(await env.call(getPublicPage, { slug: 'maria-third' })).toMatchObject({ profile: { slug: 'maria' } });
+  });
+
+  it('releases the old address after a year: the page is gone and someone else can claim it', async () => {
+    await moveTo('maria-new');
+
+    expect((await runCleanup(env.deps, env.clock.now() + 364 * DAY)).movedSlugs).toBe(0);
+    env.clock.advance(365 * DAY);
+    expect((await runCleanup(env.deps, env.clock.now())).movedSlugs).toBe(1);
+
     await expect(env.call(getPublicPage, { slug: 'maria' })).rejects.toMatchObject({ code: 'NOT_FOUND' });
-    // The old address can be claimed by someone else now.
     expect(await env.call(claimSlug, { slug: 'maria' }, ownerContext('pro-other'))).toEqual({ slug: 'maria' });
+    expect((await refs(env.deps.db).slug('maria-new').get()).exists).toBe(true);
   });
 
   it('answers "is it free" for taken, reserved, invalid and her own address', async () => {

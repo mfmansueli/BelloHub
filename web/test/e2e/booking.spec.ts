@@ -206,6 +206,13 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('approval')).toHaveCount(0);
   });
 
+  test('an address she left opens her new page and the address bar shows the new one (D62-10)', async ({ page, slugFor }) => {
+    const slug = slugFor('maria');
+    await open(page, `/moved-${slug}/find`);
+    await expect(page).toHaveURL(new RegExp(`/${slug}/find$`));
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  });
+
   test('a new client of a professional who confirms new clients is told it is waiting for approval, and nothing more', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria-approval');
     await bookUntilResult(page, slug);

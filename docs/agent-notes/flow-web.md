@@ -88,10 +88,24 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   booking page. Tests: `ClientLinkPlanTests.formVisit`, `ClientLinkServiceTests.formLink`.
 - Server test: `manageLink.test.ts` (a minted link opens the visit with `intakeRequired` when her form is published).
 - Web: nothing new; Cl-4 already opens from `/m/<token>/form` ((eval):1: unmatched ").
+### 8. D62-10 the old booking address keeps leading to the new one (SET-05)
+- `claimSlug` no longer deletes the claim she leaves: it becomes `{ movedTo, movedAt, expiresAt }` (`SlugDoc`), stays
+  hers for `MOVED_SLUG_DAYS` = 365 (others get `SLUG_TAKEN` / "taken"), older left addresses are re-pointed so a
+  redirect is never two hops, and taking an old address back makes it her page again. The old public page is still
+  removed. The cleanup sweep (`expireTemporary.movedSlugs`) releases it after the year; account deletion already
+  removes every claim of hers by `ownerUid`.
+- `getPublicPage` on a left address answers with the new page (`profile.slug` is the new one). Token pages of
+  bookings made under the old address read it through the same call, so they keep working.
+- Web: `SlugLayout` replaces the address with the new slug (same step and query, no history entry). Mock:
+  `moved-<slug>`. Tests: emulator `profile.test.ts` (redirect + reserved, no chains + take back, released after a
+  year), Playwright `booking.spec.ts`.
+- Not done: the other public calls on a left address (`getSlots`, `createBooking`, …) answer `NOT_FOUND`; the web
+  never makes them, as it switches to the new slug first.
 
 ## Decisions for the owner
 - CROSS-SYSTEM-12: an unanswered verified booking request is released 48 hours after it was made, or at the visit start if sooner; the client gets an e-mail "not confirmed in time" with her booking page. Change `VERIFIED_REQUEST_HOURS` in firebase/functions/src/config/limits.ts to tune it.
 - D62-6: the health-form link travels with the client's next visit from the booking site (her own link). A client with no such visit (only visits added by hand and kept off the site) cannot be sent one yet; a stand-alone form link would need a new sealed path on the server.
+- D62-10: an address she leaves keeps redirecting to the new one for 365 days and stays reserved for her; after that anyone can claim it (`MOVED_SLUG_DAYS` in firebase/functions/src/config/limits.ts).
 
 ## App changes left to the other slices
 - flow-settings: publish the "WhatsApp for clients" number as `profile.whatsappE164` (E.164, optional) in the existing `publishProfile` payload; nothing else is needed on the server or the web. No Swift code writes it yet.

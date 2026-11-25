@@ -414,7 +414,9 @@ export class MockApi {
 
   getPublicPage(input: Json, now = Date.now()): Json {
     this.maybeFail('getPublicPage');
-    const slug = str(input['slug'], 'slug');
+    // D62-10: `moved-<slug>` is an address she left; the server answers with the page it moved to.
+    const asked = str(input['slug'], 'slug');
+    const slug = /^moved-(.+)$/.exec(asked)?.[1] ?? asked;
     const scenario = this.scenario(slug);
     return {
       profile: this.profile(slug),
