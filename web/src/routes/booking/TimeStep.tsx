@@ -176,7 +176,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
           {t('bk4.zoneYours', { time: format.timeOnDevice(pick) })}
         </p>
       ) : null}
-      <Button busy={holding} disabled={pick === null} onClick={() => { void cont(); }} testId="continue">
+      <Button busy={holding} disabled={pick === null} onDisabledPress={() => { setMissing(true); }} onClick={() => { void cont(); }} testId="continue">
         {t('common.continue')}
       </Button>
     </>

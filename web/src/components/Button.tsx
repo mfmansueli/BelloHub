@@ -17,6 +17,8 @@ interface ButtonProps {
   readonly disabled?: boolean;
   readonly busy?: boolean;
   readonly onClick?: (event: MouseEvent) => void;
+  /** WEB-17: a press on the dimmed button, so the screen can say what is missing instead of doing nothing. */
+  readonly onDisabledPress?: () => void;
   readonly children: ComponentChildren;
   readonly id?: string;
   readonly type?: 'button' | 'submit';
@@ -25,7 +27,7 @@ interface ButtonProps {
   readonly class?: string;
 }
 
-export function Button({ variant = 'primary', inline = false, disabled = false, busy = false, onClick, children, id, type = 'button', describedBy, testId, class: extra }: ButtonProps): JSX.Element {
+export function Button({ variant = 'primary', inline = false, disabled = false, busy = false, onClick, onDisabledPress, children, id, type = 'button', describedBy, testId, class: extra }: ButtonProps): JSX.Element {
   return (
     <button
       type={type}
@@ -38,6 +40,7 @@ export function Button({ variant = 'primary', inline = false, disabled = false, 
       onClick={(event) => {
         if (disabled || busy) {
           event.preventDefault();
+          if (disabled && !busy) onDisabledPress?.();
           return;
         }
         onClick?.(event);

@@ -291,3 +291,25 @@ test.describe('finding a booking again (Bk-11)', () => {
     await expect(page.getByTestId('actions')).toBeVisible();
   });
 });
+
+test.describe('a dimmed Continue says what is missing (WEB-17)', () => {
+  test('Bk-2 without a service and Bk-4 without a time explain instead of doing nothing', async ({ page, slugFor }) => {
+    const slug = slugFor('maria');
+    await open(page, `/${slug}/service`);
+    const service = page.getByTestId('continue');
+    await expect(service).toHaveAttribute('aria-disabled', 'true');
+    // A finger taps a dimmed button all the same; Playwright treats aria-disabled as "not enabled", hence force.
+    await service.click({ force: true });
+    await expect(page.getByTestId('service-missing')).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/${slug}/service$`));
+
+    await chooseService(page, slug);
+    await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
+    const time = page.getByTestId('continue');
+    await expect(time).toHaveAttribute('aria-disabled', 'true');
+    await time.click({ force: true });
+    await expect(page.getByTestId('time-missing')).toBeVisible();
+    await page.locator('[data-testid^="slot-"]').first().click();
+    await expect(page.getByTestId('time-missing')).toHaveCount(0);
+  });
+});
