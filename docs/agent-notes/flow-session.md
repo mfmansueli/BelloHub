@@ -76,3 +76,17 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
 - Tests: PushServiceTests.unregisterBeforeSignOut, RootViewModelTests.signOutUnregistersFirst.
 - COORDINATOR (backend): registerDevice should remove the same FCM token from other uids (audit 07 server part), so a
   sign-out that happened offline, or the D-B erase, cannot keep the old account's pushes coming.
+
+## ENTRY-ACCOUNT-04 + 14 + D-C · honest copy and a recovery-key reminder
+- Rewrote every app string that claimed an iCloud copy (values only, keys kept): privacy.where.icloud(+subtitle) now
+  "Not in iCloud / your export and your 12 words are your backup", more.signOut.confirmMessage,
+  account.delete.offer.message, account.delete.done.server, help.topic.whereData.answer, help.topic.recoveryKey.answer,
+  recoveryKey.subtitle, recoveryKey.done.message, noShowPolicy.footer, catalog.sample.footer (in their own batches,
+  s10-account, s3-shell, s5-booking, s1-design-system). VaultService.live's cloudKitContainerID path is untouched.
+  No onboarding string claimed iCloud.
+- Home reminder: `HomeRecoveryKeyCard` + pure `RecoveryKeyReminder` (Models/Vault) + RecoveryKeyService
+  `showsReminder(clientCount:)` / `snoozeReminder()` (DefaultsKey.recoveryKeyReminderSnoozedUntil, cleared with the account).
+- Tests: RecoveryKeyReminderTests, RecoveryKeyServiceTests.reminder.
+- ASSUMPTION-8: the card appears from the first client and "Later" snoozes 7 days; only "I saved it" on the Recovery key
+  screen ends it.
+- COORDINATOR: docs (D2, docs/06 §4.3, legal texts if any) still describe a CloudKit copy; I did not edit docs/ or legal/.

@@ -13,6 +13,8 @@ import Observation
 @Observable
 final class RecoveryKeyService {
     private(set) var status: RecoveryKeyStatus
+    /// "Later" on the Home reminder: it comes back after this date (`RecoveryKeyReminder`).
+    private(set) var reminderSnoozedUntil: Date?
 
     private let keyManager: KeyManager
     private let biometrics: any BiometricAuthenticating
@@ -30,6 +32,7 @@ final class RecoveryKeyService {
         self.defaults = defaults
         self.now = now
         status = (defaults.object(forKey: DefaultsKey.recoveryKeySavedAt) as? Date).map { .saved(on: $0) } ?? .notSaved
+        reminderSnoozedUntil = defaults.object(forKey: DefaultsKey.recoveryKeyReminderSnoozedUntil) as? Date
     }
 
     var biometryKind: BiometryKind { biometrics.kind }
@@ -65,6 +68,20 @@ final class RecoveryKeyService {
     }
 
     // MARK: - Status
+
+    /// Whether Home shows the reminder to save the words, given how many clients she has.
+    func showsReminder(clientCount: Int) -> Bool {
+        RecoveryKeyReminder.shows(
+            status: status, snoozedUntil: reminderSnoozedUntil, clientCount: clientCount, now: now()
+        )
+    }
+
+    /// "Later": the reminder waits a week.
+    func snoozeReminder() {
+        let until = RecoveryKeyReminder.snoozed(from: now())
+        defaults.set(until, forKey: DefaultsKey.recoveryKeyReminderSnoozedUntil)
+        reminderSnoozedUntil = until
+    }
 
     func markSaved() {
         let date = now()

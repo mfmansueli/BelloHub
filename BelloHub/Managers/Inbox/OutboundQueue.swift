@@ -198,23 +198,21 @@ final class OutboundQueue {
     /// sign-out the queue is cleared right after and no ID token exists any more, so a queued write would never leave.
     /// True when the server confirmed it.
     func performNow(_ kind: OutboundAction.Kind, timeout: Duration) async -> Bool {
-        await withTaskGroup(of: Bool.self) { group in
-            group.addTask { @MainActor in
-                do {
-                    try await self.performWrite(kind)
-                    return true
-                } catch {
-                    return false
-                }
-            }
-            group.addTask {
-                try? await Task.sleep(for: timeout)
+        let write = Task { @MainActor in
+            do {
+                try await performWrite(kind)
+                return true
+            } catch {
                 return false
             }
-            let first = await group.next() ?? false
-            group.cancelAll()
-            return first
         }
+        // Cancelling the write cancels its URL request, so an offline iPhone does not hold the sign-out.
+        let timer = Task {
+            try? await Task.sleep(for: timeout)
+            write.cancel()
+        }
+        defer { timer.cancel() }
+        return await write.value
     }
 
     /// The writes whose answer is only "done".
