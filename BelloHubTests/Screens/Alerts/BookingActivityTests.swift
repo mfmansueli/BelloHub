@@ -38,7 +38,8 @@ struct BookingActivityTests {
 
     @Test("Changes older than a week drop out; past the limit the rest is counted; the visit is linked")
     func windowAndLimit() {
-        let changes = (0 ..< 10).map { makeChange("bk-\($0)", hoursAgo: Double($0)) } + [makeChange("old", hoursAgo: 200)]
+        let changes = (0 ..< 10).map { makeChange("bk-\($0)", hoursAgo: Double($0)) }
+            + [makeChange("old", hoursAgo: 200)]
         let visit = UUID()
         let activity = BookingActivity.make(changes: changes, visitIDs: ["bk-0": visit], now: TestClock.now)
         #expect(activity.items.count == BookingActivity.limit)

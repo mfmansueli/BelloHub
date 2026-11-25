@@ -90,6 +90,7 @@ struct BookingSettingsContentView: View {
         }
         if case .blocked(let reason) = publishing.state {
             PublishBlockedNotice(reason: reason)
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("bookingSettings.publishBlocked")
         }
     }

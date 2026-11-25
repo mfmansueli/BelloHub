@@ -48,6 +48,7 @@ struct ClientEditBookingSection: View {
             }
             if let state = onlineBookingState {
                 OnlineBookingStatusNote(state: state, onRetry: retryOnlineBooking)
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("clientEdit.onlineBookingStatus")
             }
             ListCard(dividerInset: Spacing.md) {

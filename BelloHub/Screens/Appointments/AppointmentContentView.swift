@@ -87,6 +87,8 @@ struct AppointmentContentView: View {
                         onMessage: { sheet = .message(appointmentID: visit.appointment.id) },
                         onKeep: viewModel.keepCurrentTime
                     )
+                    // A container, so its buttons keep their own identifiers.
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("appointment.moveRefused")
                 }
                 if let checklist = viewModel.checklist {

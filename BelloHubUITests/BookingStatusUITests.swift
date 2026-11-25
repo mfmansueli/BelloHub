@@ -55,6 +55,28 @@ final class BookingStatusUITests: XCTestCase {
         XCTAssertEqual(chip.label, "Cancelled")
     }
 
+    /// She moved a link visit in the app and the booking site refused the new time: the visit says so and offers her
+    /// choices, and "Keep the current time" puts the notice away (CALENDAR-APPOINTMENTS-07).
+    func testAMoveTheBookingSiteRefusesIsShownOnTheVisit() throws {
+        let app = try launchedWithBiancaNext(scenario: "refusesMove")
+        app.tapButton("home.next.open")
+        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 10), "the visit did not open")
+
+        app.scrollToAndTap("appointment.rescheduleButton")
+        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 5))
+        let times = app.chips(prefix: "reschedule.slot.")
+        XCTAssertFalse(times.isEmpty, "no free time to move the visit to")
+        times.last?.tap()
+        app.tapButton("reschedule.confirmButton")
+        XCTAssertTrue(app.element("reschedule.done").waitForExistence(timeout: 8), "the move was not confirmed")
+        app.tapButton("reschedule.done.backButton")
+
+        XCTAssertTrue(app.element("appointment.moveRefused").waitForExistence(timeout: 20), "the refusal is not shown")
+        XCTAssertTrue(app.buttons["appointment.moveRefused.chooseTime"].exists)
+        app.scrollToAndTap("appointment.moveRefused.keep")
+        XCTAssertTrue(app.waitUntilGone(app.element("appointment.moveRefused")))
+    }
+
     // MARK: - Helpers
 
     /// Home in English (the chip's words are compared) with Bianca's booking as the next visit. Skipped in the last

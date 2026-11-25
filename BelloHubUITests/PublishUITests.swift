@@ -43,7 +43,7 @@ final class PublishUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Taking bookings"))
 
-        // Stop: the page says it is not taking bookings and the link goes back to a preview.
+        // Stop: the page says it is offline (not "not online yet": it was online) and the link goes back to a preview.
         app.tapButton("more.bookingPageRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.stopButton"]))
         app.tapButton("bookingSettings.stopButton")
@@ -51,7 +51,7 @@ final class PublishUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingSettings.notOnline").waitForExistence(timeout: 8))
         XCTAssertTrue(app.waitUntilGone(app.buttons["bookingSettings.stopButton"]))
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Not online yet"))
+        XCTAssertTrue(waitForLabel(app.buttons["more.bookingPageRow"], containing: "Offline"))
     }
 
     func testWithoutAServerThePageStaysAPreview() {

@@ -78,6 +78,7 @@ struct NoShowHistoryContentView: View {
                 }
                 if let state = viewModel.onlineBookingState {
                     OnlineBookingStatusNote(state: state, onRetry: viewModel.retryOnlineBooking)
+                        .accessibilityElement(children: .contain)
                         .accessibilityIdentifier("noShowHistory.onlineBookingStatus")
                 }
                 history

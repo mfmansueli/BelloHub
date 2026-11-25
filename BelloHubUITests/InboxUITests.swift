@@ -78,6 +78,15 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.buttons["waitlist.offer.wl-marina"].exists, "the others can still be offered")
     }
 
+    /// What clients did through the link shows under Booking activity; "Mark all as seen" clears it (HOME-INBOX-10).
+    func testBookingActivityIsShownAndCanBeMarkedSeen() {
+        let app = launchedOnAlerts()
+        let allSeen = app.buttons["alerts.activity.allSeen"]
+        XCTAssertTrue(app.scrollUntilExists(allSeen), "no booking activity")
+        allSeen.tap()
+        XCTAssertTrue(app.waitUntilGone(allSeen))
+    }
+
     // MARK: - Helpers
 
     private func launchedOnAlerts() -> XCUIApplication {

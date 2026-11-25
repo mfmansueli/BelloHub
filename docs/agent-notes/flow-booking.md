@@ -66,6 +66,16 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
 - Tests: SyncNoticeTests, BookingActivityTests (kinds, window, limit, seen, badge, overlaps), AlertBlockIDsTests,
   BookingSyncServiceTests.ownChangeIsSeen.
 
+## UI tests (coordinator request)
+- BookingStatusUITests.testAMoveTheBookingSiteRefusesIsShownOnTheVisit (new `-uiInbox refusesMove` scenario in
+  UITestInboxRepository: Bianca's booking, every move refused as conflict).
+- InboxUITests.testBookingActivityIsShownAndCanBeMarkedSeen.
+- ClientsUITests.testStoppingOnlineBookingWithoutAPhoneSaysItIsOnlyInTheApp.
+- PublishUITests.testGoOnlineFromShareLinkThenStop now expects "Offline" after Stop (BUSINESS-SETUP-16).
+- Fix found by them: notices given an identifier from outside are now `.accessibilityElement(children: .contain)`, so
+  their buttons keep their own identifiers (moveRefused, publishBlocked, onlineBookingStatus).
+- Passed: PublishUITests, BookingStatusUITests, InboxUITests, ClientsUITests, MailboxAlertsUITests. UISmoke unchanged.
+
 ## Assumptions
 - ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
   du for app texts (the task text said "Sie", which would fail the check).
