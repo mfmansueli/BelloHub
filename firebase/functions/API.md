@@ -613,7 +613,7 @@ publishAvailability: req {
   busy: { startsAt: Instant; endsAt: Instant; kind: "appointment" | "block";
           prepMinutes?: number; cleanupMinutes?: number; processingStartMinutes?: number; processingMinutes?: number /* appointments only, D56 */ }[];   // her own agenda minus link bookings; "appointment" gets the buffer, "block" does not; no names, no reasons; <= 600; the past is dropped
   noShow: { isOn: boolean; limit: 1...5; action: "tell" | "approveNewBookings" | "pauseOnline"; lateCancelCounts: boolean; countingMonths: 3 | 6 | 12 };
-  reminderHourLocal?: number;          // 0...23, default 18, used only when WhatsApp automation is on
+  reminderHourLocal?: number;          // 0...23, default 18: the hour of the client's reminder the day before
 }
 res { updatedAt: Instant }
 ```
@@ -849,7 +849,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 `onBookingWritten`, `onInboxItemCreated` (Firestore triggers: generic push to the owner's devices, contact bookkeeping),
 `cleanupJob` (every 10 minutes: unanswered unverified requests, holds, envelopes, bookings, codes, trusted devices,
 portals, waitlist, audit, unfinished deletions, dead retired inbox keys),
-`sendReminders` (every 5 minutes, only when `WHATSAPP_AUTOMATION` is on), `appStoreNotifications` (HTTPS POST from Apple,
+`sendReminders` (every 5 minutes: the client's reminder the day before at `reminderHourLocal` in her time zone, through WhatsApp when `WHATSAPP_AUTOMATION` is on, otherwise (v1, D62-4) the `bookingReminder` e-mail with her personal link to a confirmed visit that has an address; one per visit, claimed in a transaction before it is sent and released if the send fails; a move clears `reminderSentAt`, a cancellation stops it, a visit booked after the reminder hour gets none), `appStoreNotifications` (HTTPS POST from Apple,
 App Store Server Notifications V2: verifies the signed payload and updates `accounts.plan`; **unused since D59, can be
 removed after v1**: no notification URL is configured and the app verifies the plan on the iPhone).
 

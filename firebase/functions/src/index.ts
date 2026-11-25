@@ -139,7 +139,7 @@ export const cleanupJob = onSchedule(
   }
 );
 
-/** Does nothing unless `WHATSAPP_AUTOMATION` is on (D31). */
+/** The client's reminder the day before: WhatsApp when `WHATSAPP_AUTOMATION` is on (D31), otherwise an e-mail (D62-4). */
 export const sendReminders = onSchedule(
   { schedule: 'every 5 minutes', timeoutSeconds: 300, secrets: FUNCTION_SECRETS },
   async () => {

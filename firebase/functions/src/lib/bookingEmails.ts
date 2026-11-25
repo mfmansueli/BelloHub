@@ -8,7 +8,13 @@ import { consumeRate } from './rateLimit.js';
 import { ms } from './store.js';
 
 /** The e-mails about a visit that is (or may become) hers, which say where she works when the client may see it. */
-const PLACE_TEMPLATES: ReadonlySet<EmailTemplateId> = new Set(['bookingConfirmed', 'bookingPending', 'bookingApproved', 'bookingMoved']);
+const PLACE_TEMPLATES: ReadonlySet<EmailTemplateId> = new Set([
+  'bookingConfirmed',
+  'bookingPending',
+  'bookingApproved',
+  'bookingMoved',
+  'bookingReminder'
+]);
 
 export interface BookingEmailInput {
   template: EmailTemplateId;

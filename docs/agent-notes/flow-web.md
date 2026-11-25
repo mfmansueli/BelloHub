@@ -29,6 +29,22 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   (`afterVisitInterval`, one day less than the server), and `ClientLinkPlan.messageLink` adds `/checkin` when the
   built-in check-in reply is sent after the visit; `MessageClientViewModel.text` uses it (one line). Aftercare and
   "come back" after the visit open the client's own page (Bk-9 with "How did it go?"). Tests: `ClientLinkPlanTests`.
+### 3. D62-4 reminder e-mail the day before (WEB-13)
+- `firebase/functions/src/jobs/sendReminders.ts`: with WhatsApp automation off (v1) the job now sends the new
+  `bookingReminder` e-mail through the existing Resend messenger (`sendBookingEmail`, best effort, the per-day cap,
+  where she works when the client may see it, the "Change or cancel" button) with a freshly minted personal link, at
+  `reminderHourLocal` (default 18:00) the day before in the business time zone, in the client's language. The WhatsApp
+  path is unchanged and still needs `WHATSAPP_AUTOMATION`.
+- Idempotent: `claimReminder` sets `reminderSentAt` and the token hash in a transaction before sending (re-reads the
+  status and the start, so a cancellation or a move since the query wins); a failed send is released for a later run.
+  A move already cleared `reminderSentAt` (owner move, client reschedule, accepted request), so the new time is
+  reminded again. Pure rule `reminderEmailDue`: confirmed, has an e-mail, not reminded, due, not started, and not booked
+  after the reminder hour (its confirmation e-mail just went out).
+- Tests: `test/unit/reminders.test.ts`, emulator `test/integration/reminderEmail.test.ts` (one per visit, link opens
+  the visit, cancelled / no e-mail get none, a moved visit is reminded again, a failed send is retried once);
+  `retention.test.ts` adjusted (automation off no longer means "skipped").
+- Same commit adds the e-mail templates of items 5 and 6 (`rescheduleDeclined`, `requestExpired`), twelve written
+  languages (es-419 / en-GB read es-MX / en as before).
 
 ## Decisions for the owner
 
@@ -37,5 +53,6 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 
 ## Keys for the copywriter (all fourteen localizations drafted, client address: tu/você, Sie, vous, siz, Anda)
 - `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)
+- E-mail templates (firebase/functions/src/messaging/emailTemplates.ts): `bookingReminder`, `rescheduleDeclined`, `requestExpired` (new, all twelve written languages)
 
 ## Left for the coordinator
