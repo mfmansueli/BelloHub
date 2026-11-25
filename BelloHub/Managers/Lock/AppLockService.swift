@@ -110,6 +110,23 @@ final class AppLockService {
         isLocked = true
     }
 
+    /// Sign-out: the next session starts unlocked (its own sign-in proves who she is). Without this, a lock left from
+    /// the previous session put the next professional's onboarding behind the Locked screen, since the lock wins over
+    /// the setup in `RootGate`. The keys are already out of memory (`KeyManager.lock`).
+    func clearForSignOut() {
+        failure = nil
+        leftAt = nil
+        isLocked = false
+    }
+
+    /// The vault holds records but this iPhone has no key for them: the Locked screen offers the 12 words (and its
+    /// way out) instead of opening a vault that cannot read them.
+    func requireRestore() {
+        keyManager.lock()
+        failure = .keyMissing
+        isLocked = true
+    }
+
     /// Asks for Face ID or the passcode and opens the vault. Safe to call from a button and from `.task`: a second
     /// call while the first is on screen does nothing.
     func unlock() async {

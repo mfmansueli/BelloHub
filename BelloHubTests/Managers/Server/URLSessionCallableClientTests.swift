@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import os
 import Testing
 
 @Suite("URLSessionCallableClient")
@@ -15,6 +16,17 @@ struct URLSessionCallableClientTests {
         func idToken() async throws -> String {
             guard let token else { throw ServerError.unauthenticated }
             return token
+        }
+    }
+
+    private final class RecordingTokens: IDTokenProviding, Sendable {
+        private let count = OSAllocatedUnfairLock(initialState: 0)
+        var rejections: Int { count.withLock { $0 } }
+
+        func idToken() async throws -> String { "firebase-token" }
+
+        func tokenWasRejected() async {
+            count.withLock { $0 += 1 }
         }
     }
 
@@ -80,6 +92,18 @@ struct URLSessionCallableClientTests {
         transport.respond(status: status, body: body)
         let client = make(transport)
         await #expect(throws: expected) { try await client.send(function: "a", data: Data()) }
+    }
+
+    @Test("A refused token tells the session, so the app can offer the sign-in again")
+    func rejectedTokenReported() async {
+        let transport = FakeHTTPTransport()
+        transport.respond(status: 401, body: #"{"error":{"status":"UNAUTHENTICATED","message":"UNAUTHENTICATED"}}"#)
+        let tokens = RecordingTokens()
+        let client = URLSessionCallableClient(config: config, tokens: tokens, transport: transport)
+
+        await #expect(throws: ServerError.unauthenticated) { try await client.send(function: "a", data: Data()) }
+
+        #expect(tokens.rejections == 1)
     }
 
     @Test("A phone that cannot reach the server gets .network")

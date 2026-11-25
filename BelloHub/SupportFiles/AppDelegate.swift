@@ -54,12 +54,17 @@ final class AppDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCent
         return PushPresentation.options(forBody: content.body)
     }
 
-    /// She tapped a notification: the UI opens the inbox.
+    /// She tapped a notification: the route waits in `NotificationTapService` until the app is signed in and unlocked,
+    /// and `MainView` opens its item (T1). A server push also syncs, as when it arrived.
     func userNotificationCenter(
         _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse
     ) async {
         let userInfo = response.notification.request.content.userInfo
-        let event = PushEvent(userInfo: userInfo, wasOpened: true) ?? PushEvent(kind: .mailbox, wasOpened: true)
-        await MainActor.run { event.post() }
+        let route = NotificationRoute(userInfo: userInfo)
+        let event = PushEvent(userInfo: userInfo, wasOpened: true)
+        await MainActor.run {
+            if let route { NotificationTapService.shared.receive(route) }
+            event?.post()
+        }
     }
 }

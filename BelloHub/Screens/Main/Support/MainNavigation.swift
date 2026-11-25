@@ -4,23 +4,54 @@
 //
 
 import Observation
+import SwiftUI
 
-/// Where she is in the app: the selected tab and the More stack. `RootView` keeps it above `MainView`, so the place
+/// Where she is in the app: the selected tab and each tab's stack. `RootView` keeps it above `MainView`, so the place
 /// survives `MainView` being built again: after a lock and unlock, and when she changes the interface language (the
 /// whole tab view is rebuilt then, so navigation titles, tab names and every open screen are in the new language at
 /// once; routine-a item 1). Cleared at sign-out.
+///
+/// It is also the one router (T1): `open(_:)` selects a tab and puts one screen on its stack, which is how a tapped
+/// notification opens its item. To add a destination, add a case to `NotificationRoute` (the payload) and to
+/// `NotificationDestination` (tab and screen); a screen that a tab can already push needs nothing here.
 @MainActor
 @Observable
 final class MainNavigation {
     var selection: MainTab
+    var homePath = NavigationPath()
+    var clientsPath = NavigationPath()
+    var calendarPath = NavigationPath()
+    var alertsPath = NavigationPath()
     var morePath: [MoreRoute] = []
 
     init(selection: MainTab = .home) {
         self.selection = selection
     }
 
+    /// Selects the destination's tab and shows its screen on top of that tab's root.
+    func open(_ destination: NotificationDestination) {
+        var path = NavigationPath()
+        switch destination.screen {
+        case .agenda(let route): path.append(route)
+        case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
+        case nil: break
+        }
+        switch destination.tab {
+        case .home: homePath = path
+        case .clients: clientsPath = path
+        case .calendar: calendarPath = path
+        case .alerts: alertsPath = path
+        case .more: morePath = []
+        }
+        selection = destination.tab
+    }
+
     func reset() {
         selection = .home
+        homePath = NavigationPath()
+        clientsPath = NavigationPath()
+        calendarPath = NavigationPath()
+        alertsPath = NavigationPath()
         morePath = []
     }
 }

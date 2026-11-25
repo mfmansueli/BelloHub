@@ -19,6 +19,20 @@ final class LockUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts["home.greeting"].exists)
     }
 
+    func testCantOpenItSignsOutAndTheSameAccountGetsBackIn() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiBiometrics", "fail"])
+        XCTAssertTrue(app.staticTexts["locked.title"].waitForExistence(timeout: 5))
+
+        app.tapButton("locked.helpButton")
+        XCTAssertTrue(app.buttons["locked.help.contactButton"].waitForExistence(timeout: 5))
+        app.tapButton("locked.help.signOutButton")
+        XCTAssertTrue(app.buttons["signIn.appleButton"].waitForExistence(timeout: 5))
+
+        // The same phone account signs in again: her workspace is still there (a sign-in opens it without Face ID).
+        app.createAccount(phone: "+5511987654321")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+    }
+
     func testLockNowFromMoreLocksTheApp() {
         // Face ID succeeds once (the cold-launch unlock) and is dismissed after that, so the lock stays visible.
         let app = XCUIApplication.launchedForUITests(

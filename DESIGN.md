@@ -253,7 +253,11 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
 | 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming | | `home.today.notificationsButton` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton`, `locked.passcodeButton`, `locked.error` |
+| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton`, `locked.passcodeButton`, `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
+| 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
+| Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
+| Home: recovery key reminder | `Screens/Home/Cards/HomeRecoveryKeyCard` (under the shortcuts) | none (reads `RecoveryKeyService.showsReminder`, `RecoveryKeyReminder`) | `home.recoveryKey`, `home.recoveryKey.saveButton` (opens More > Privacy > Recovery key), `home.recoveryKey.laterButton` (a week) |
 | 2.1 Home | `Screens/Home/HomeView` -> `HomeContentView` (`HomeNextVisitCard`, `HomeTodayCard`, `HomeRecordsCard`, `HomeVisitRow`, `HomeReachOutCard`, `HomeCountRow`) | `HomeViewModel` (reads `AgendaDigestService`, `FollowUpQueueService`; `HomePending`, `RecordPending`, `HomeReachOut`) | `home.*`, `home.quick.newAppointment`, `home.quick.registerVisit`, `home.records[.<kind>:<id>, .seeAll]` |
 | Choose client (sheet, from "Register visit") | `Screens/Shared/ClientRecord/ClientPickerSheet` | none (filters `AgendaDigestService.clients` with `ClientSearch`) | `clientPicker.list`, `clientPicker.client.<uuid>`, `clientPicker.empty`, `clientPicker.cancelButton` |
 | Time-zone notice (Home card, Calendar row) | `Screens/Shared/TimeZoneNotice/` (`TimeZoneNoticeView` -> `TimeZoneNoticeContent`, `TimeZoneNoticeCard`, `TimeZoneNoticeRow`, `Support/TimeZoneNoticeText`) | `TimeZoneNoticeViewModel` (reads `TimeZoneNoticeService`, `ProfileService`, `BookingSetupService`; rule `Models/Business/TimeZoneMismatch`) | `home.timeZoneNotice[.message, .regionNote, .usePhone, .keep, .languageRegion, .error]`, `calendar.timeZoneNotice[.usePhone, .keep, .languageRegion, .error]` |
@@ -312,7 +316,11 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
 ├── WelcomeView ── Get started / Sign in ──▶ SignInView (create | existing)
 ├── SetupView → OnboardingView: About → Profession → Services (sheet: CustomService) → Terminology (sheet: AddName)
 │                → Tags → Record → Permissions → Ready
-├── LockedView (sheet: Restore key, when this phone has no key)
+├── Notification taps (T1): AppDelegate -> NotificationTapService (kept while locked or on a cold start) -> MainView
+│                -> NotificationDestination -> MainNavigation.open (tab + one screen on that tab's stack)
+├── LockedView (sheet: Restore key, when this phone has no key; also over a setup whose keys were cleared)
+├── OtherWorkspaceView (an Apple ID that does not own this iPhone's workspace: sign in with another, or erase after a
+│                confirmation; nothing of the other workspace is shown)
 └── MainView (TabView, five tabs, each with its own NavigationStack)
     ├── Home      → HomeView → Appointment · FollowUps · WinBack · WeekGlance (same `AgendaRoute` / `AgendaSheet`)
     │                Register visit → Choose client (sheet) → visit form (fullScreenCover)

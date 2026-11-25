@@ -998,85 +998,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إزالة مساحة عملك وعميلاتك وسجلاتك من هذا iPhone ومن iCloud ومن Bello Hub."
+            "value" : "تمت إزالة مساحة عملك وعميلاتك وسجلاتك من هذا iPhone ومن Bello Hub."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt."
+            "value" : "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone und aus Bello Hub entfernt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your workspace, your clients and your records were removed from this iPhone, your iCloud and Bello Hub."
+            "value" : "Your workspace, your clients and your records were removed from this iPhone and from Bello Hub."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your workspace, your clients and your records were removed from this iPhone, your iCloud and Bello Hub."
+            "value" : "Your workspace, your clients and your records were removed from this iPhone and from Bello Hub."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se han eliminado de este iPhone, de tu iCloud y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se han eliminado de este iPhone y de Bello Hub."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone, de tu iCloud y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone y de Bello Hub."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone, de tu iCloud y de Bello Hub."
+            "value" : "Tu espacio de trabajo, tus clientes y tus fichas se eliminaron de este iPhone y de Bello Hub."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre espace de travail, vos clients et vos fiches ont été supprimés de cet iPhone, de votre iCloud et de Bello Hub."
+            "value" : "Votre espace de travail, vos clients et vos fiches ont été supprimés de cet iPhone et de Bello Hub."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका वर्कस्पेस, आपकी क्लाइंट और आपके रिकॉर्ड इस iPhone, आपके iCloud और Bello Hub से हटा दिए गए।"
+            "value" : "आपका वर्कस्पेस, आपकी क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini, iCloud kamu, dan Bello Hub."
+            "value" : "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini dan Bello Hub."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo spazio di lavoro, i tuoi clienti e le tue schede sono stati rimossi da questo iPhone, dal tuo iCloud e da Bello Hub."
+            "value" : "Il tuo spazio di lavoro, i tuoi clienti e le tue schede sono stati rimossi da questo iPhone e da Bello Hub."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu espaço de trabalho, seus clientes e suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub."
+            "value" : "Seu espaço de trabalho, seus clientes e suas fichas foram removidos deste iPhone e do Bello Hub."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu espaço de trabalho, os seus clientes e as suas fichas foram removidos deste iPhone, do seu iCloud e do Bello Hub."
+            "value" : "O seu espaço de trabalho, os seus clientes e as suas fichas foram removidos deste iPhone e do Bello Hub."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kaldırıldı."
+            "value" : "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan ve Bello Hub’dan kaldırıldı."
           }
         }
       }
@@ -1448,85 +1448,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يؤدي هذا إلى إزالة مساحة عملك وعميلاتك وسجلاتك وصورك نهائيًا من هذا iPhone ومن iCloud ومن Bello Hub. صدّريها أولًا إذا كنتِ بحاجة إلى نسخة."
+            "value" : "يؤدي هذا إلى إزالة مساحة عملك وعميلاتك وسجلاتك وصورك نهائيًا من هذا iPhone ومن Bello Hub. صدّريها أولًا إذا كنتِ بحاجة إلى نسخة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Damit werden dein Arbeitsbereich, deine Kundschaft, Akten und Fotos dauerhaft von diesem iPhone, aus deiner iCloud und aus Bello Hub entfernt. Exportiere sie vorher, wenn du eine Kopie brauchst."
+            "value" : "Damit werden dein Arbeitsbereich, deine Kundschaft, Akten und Fotos dauerhaft von diesem iPhone und aus Bello Hub entfernt. Exportiere sie vorher, wenn du eine Kopie brauchst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone, your iCloud and Bello Hub. Export them first if you need a copy."
+            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone and from Bello Hub. Export them first if you need a copy."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone, your iCloud and Bello Hub. Export them first if you need a copy."
+            "value" : "This permanently removes your workspace, clients, records and photos from this iPhone and from Bello Hub. Export them first if you need a copy."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone, de tu iCloud y de Bello Hub. Expórtalos antes si necesitas una copia."
+            "value" : "Esto elimina de forma permanente tu espacio de trabajo, clientes, fichas y fotos de este iPhone y de Bello Hub. Expórtalos antes si necesitas una copia."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cela supprime définitivement votre espace de travail, vos clients, vos fiches et vos photos de cet iPhone, de votre iCloud et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie."
+            "value" : "Cela supprime définitivement votre espace de travail, vos clients, vos fiches et vos photos de cet iPhone et de Bello Hub. Exportez-les d’abord si vous avez besoin d’une copie."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इससे आपका वर्कस्पेस, क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone, आपके iCloud और Bello Hub से हमेशा के लिए हट जाएँगे। अगर कॉपी चाहिए तो पहले एक्सपोर्ट करें।"
+            "value" : "इससे आपका वर्कस्पेस, क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone और Bello Hub से हमेशा के लिए हट जाएँगे। अगर कॉपी चाहिए तो पहले एक्सपोर्ट करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini menghapus secara permanen ruang kerja, klien, catatan, dan foto kamu dari iPhone ini, iCloud kamu, dan Bello Hub. Ekspor dulu jika kamu butuh salinannya."
+            "value" : "Ini menghapus secara permanen ruang kerja, klien, catatan, dan foto kamu dari iPhone ini dan Bello Hub. Ekspor dulu jika kamu butuh salinannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rimuove definitivamente il tuo spazio di lavoro, i clienti, le schede e le foto da questo iPhone, dal tuo iCloud e da Bello Hub. Esportali prima se ti serve una copia."
+            "value" : "Rimuove definitivamente il tuo spazio di lavoro, i clienti, le schede e le foto da questo iPhone e da Bello Hub. Esportali prima se ti serve una copia."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isso remove de forma permanente seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia."
+            "value" : "Isso remove de forma permanente seu espaço de trabalho, clientes, fichas e fotos deste iPhone e do Bello Hub. Exporte antes se precisar de uma cópia."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Isto remove de forma permanente o seu espaço de trabalho, clientes, fichas e fotos deste iPhone, do seu iCloud e do Bello Hub. Exporte antes se precisar de uma cópia."
+            "value" : "Isto remove de forma permanente o seu espaço de trabalho, clientes, fichas e fotos deste iPhone e do Bello Hub. Exporte antes se precisar de uma cópia."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu işlem çalışma alanınızı, müşterilerinizi, kayıtlarınızı ve fotoğraflarınızı bu iPhone’dan, iCloud’unuzdan ve Bello Hub’dan kalıcı olarak kaldırır. Bir kopyaya ihtiyacınız varsa önce dışa aktarın."
+            "value" : "Bu işlem çalışma alanınızı, müşterilerinizi, kayıtlarınızı ve fotoğraflarınızı bu iPhone’dan ve Bello Hub’dan kalıcı olarak kaldırır. Bir kopyaya ihtiyacınız varsa önce dışa aktarın."
           }
         }
       }
@@ -48380,85 +48380,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى سجلاتك على جهاز iPhone وفي iCloud الخاص بك."
+            "value" : "تبقى سجلاتك مختومة على هذا iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Unterlagen bleiben auf deinem iPhone und in deiner iCloud."
+            "value" : "Deine Unterlagen bleiben versiegelt auf diesem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your records stay on your iPhone and in your iCloud."
+            "value" : "Your records stay sealed on this iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records stay on your iPhone and in your iCloud."
+            "value" : "Your records stay sealed on this iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas se quedan en tu iPhone y en tu iCloud."
+            "value" : "Tus fichas se quedan selladas en este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas se quedan en tu iPhone y en tu iCloud."
+            "value" : "Tus fichas se quedan selladas en este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas se quedan en tu iPhone y en tu iCloud."
+            "value" : "Tus fichas se quedan selladas en este iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos fiches restent sur votre iPhone et dans votre iCloud."
+            "value" : "Vos fiches restent scellées sur cet iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड आपके iPhone और आपके iCloud में ही रहते हैं।"
+            "value" : "आपके रिकॉर्ड इस iPhone पर सील रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatanmu tetap ada di iPhone dan iCloud milikmu."
+            "value" : "Catatanmu tetap tersegel di iPhone ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue schede restano sul tuo iPhone e nel tuo iCloud."
+            "value" : "Le tue schede restano sigillate su questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus registros ficam no seu iPhone e no seu iCloud."
+            "value" : "Seus registros ficam selados neste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus registos ficam no seu iPhone e no seu iCloud."
+            "value" : "Os seus registos ficam selados neste iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınız iPhone'unuzda ve iCloud'unuzda kalır."
+            "value" : "Kayıtlarınız bu iPhone'da mühürlü kalır."
           }
         }
       }
@@ -102800,85 +102800,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إنه الطريقة الوحيدة لقراءة سجلاتك على iPhone جديد إذا تعذّر على سلسلة مفاتيح iCloud استعادتها. احفظيه اليوم من الخصوصية والأمان."
+            "value" : "يفتح سجلاتك من جديد إذا فقد هذا iPhone مفتاحه، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد. احفظيه اليوم من الخصوصية والأمان."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er ist der einzige Weg, deine Akten auf einem neuen iPhone zu lesen, falls der iCloud-Schlüsselbund sie nicht wiederherstellen kann. Sichere ihn heute unter Datenschutz und Sicherheit."
+            "value" : "Er öffnet deine Akten wieder, falls dieses iPhone seinen Schlüssel verliert, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone. Sichere ihn heute unter Datenschutz und Sicherheit."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It is the only way to read your records on a new iPhone if iCloud Keychain cannot restore them. Save it in Privacy and security today."
+            "value" : "It opens your records again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone. Save it in Privacy and security today."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It is the only way to read your records on a new iPhone if iCloud Keychain cannot restore them. Save it in Privacy and security today."
+            "value" : "It opens your records again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone. Save it in Privacy and security today."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es la única forma de leer tus fichas en un iPhone nuevo si el Llavero de iCloud no puede restaurarlas. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su clave, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es la única forma de leer tus fichas en un iPhone nuevo si el Llavero de iCloud no puede restaurarlas. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es la única forma de leer tus fichas en un iPhone nuevo si el Llavero de iCloud no puede restaurarlas. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "C’est le seul moyen de lire vos fiches sur un nouvel iPhone si le trousseau iCloud ne peut pas les restaurer. Enregistrez-la dès aujourd’hui dans Confidentialité et sécurité."
+            "value" : "Elle rouvre vos fiches si cet iPhone perd sa clé, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone. Enregistrez-la dès aujourd’hui dans Confidentialité et sécurité."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगर iCloud कीचेन आपके रिकॉर्ड वापस न ला सके, तो नए iPhone पर उन्हें पढ़ने का यही एकमात्र तरीक़ा है। इसे आज ही निजता और सुरक्षा में सहेजें।"
+            "value" : "अगर यह iPhone कभी अपनी कुंजी खो दे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो यह आपके रिकॉर्ड फिर से खोलती है। इसे आज ही निजता और सुरक्षा में सहेजें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ini satu-satunya cara membaca catatan kamu di iPhone baru jika Rantai Kunci iCloud tidak dapat memulihkannya. Simpan hari ini di Privasi dan keamanan."
+            "value" : "Kunci ini membuka catatanmu lagi jika iPhone ini kehilangan kuncinya, misalnya setelah cadangan dipulihkan ke iPhone baru. Simpan hari ini di Privasi dan keamanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "È l’unico modo per leggere le tue schede su un nuovo iPhone se il Portachiavi iCloud non riesce a ripristinarle. Salvala oggi in Privacy e sicurezza."
+            "value" : "Riapre le tue schede se questo iPhone perde la chiave, per esempio dopo aver ripristinato un backup su un nuovo iPhone. Salvala oggi in Privacy e sicurezza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É a única forma de ler suas fichas em um iPhone novo se as Chaves do iCloud não conseguirem restaurá-las. Guarde-a hoje em Privacidade e segurança."
+            "value" : "Ela abre suas fichas de novo se este iPhone perder a chave, por exemplo depois de restaurar um backup em um iPhone novo. Guarde-a hoje em Privacidade e segurança."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É a única forma de ler as suas fichas num iPhone novo se o Porta-chaves iCloud não as conseguir restaurar. Guarde-a hoje em Privacidade e segurança."
+            "value" : "Volta a abrir as suas fichas se este iPhone perder a chave, por exemplo depois de restaurar uma cópia de segurança num iPhone novo. Guarde-a hoje em Privacidade e segurança."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Anahtar Zinciri kayıtlarınızı geri yükleyemezse yeni bir iPhone’da kayıtlarınızı okumanın tek yolu budur. Bugün Gizlilik ve güvenlik bölümünden kaydedin."
+            "value" : "Bu iPhone anahtarını kaybederse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, kayıtlarınızı yeniden açar. Bugün Gizlilik ve güvenlik bölümünden kaydedin."
           }
         }
       }
@@ -102980,85 +102980,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "على هذا iPhone وفي iCloud الخاص بك، مختومة بحيث لا يقرؤها سواك. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+            "value" : "على هذا iPhone فقط، مختومة بحيث لا يقرؤها سواك: لا توجد نسخة في iCloud بعد. صدّري كل شيء بانتظام واحفظي كلماتك الـ 12 في مكان آمن. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone und in deiner privaten iCloud, versiegelt, sodass nur du sie lesen kannst. Bello-Hub-Server halten nur Buchungen."
+            "value" : "Nur auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst: Eine Kopie in iCloud gibt es noch nicht. Exportiere regelmäßig alles und bewahre deine 12 Wörter sicher auf. Bello-Hub-Server halten nur Buchungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On this iPhone and in your private iCloud, sealed so only you can read them. Bello Hub servers hold only bookings."
+            "value" : "Only on this iPhone, sealed so only you can read them: there is no iCloud copy yet. Export everything regularly and keep your 12 words safe. Bello Hub servers hold only bookings."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On this iPhone and in your private iCloud, sealed so only you can read them. Bello Hub servers hold only bookings."
+            "value" : "Only on this iPhone, sealed so only you can read them: there is no iCloud copy yet. Export everything regularly and keep your 12 words safe. Bello Hub servers hold only bookings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo a menudo y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo con frecuencia y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En este iPhone y en tu iCloud privado, selladas para que solo tú las leas. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo con frecuencia y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur cet iPhone et dans votre iCloud privé, scellées pour n’être lisibles que par vous. Les serveurs Bello Hub ne gardent que les réservations."
+            "value" : "Uniquement sur cet iPhone, scellées pour n’être lisibles que par vous : il n’y a pas encore de copie dans iCloud. Exportez tout régulièrement et gardez vos 12 mots en lieu sûr. Les serveurs Bello Hub ne gardent que les réservations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone और आपके निजी iCloud में, सील करके ताकि केवल आप पढ़ सकें। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
+            "value" : "सिर्फ़ इस iPhone पर, सील करके ताकि केवल आप पढ़ सकें: अभी iCloud में कोई कॉपी नहीं है। सब कुछ नियमित रूप से एक्सपोर्ट करें और अपने 12 शब्द सुरक्षित रखें। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di iPhone ini dan iCloud pribadi kamu, disegel agar hanya kamu yang bisa membacanya. Server Bello Hub hanya menyimpan pemesanan."
+            "value" : "Hanya di iPhone ini, disegel agar hanya kamu yang bisa membacanya: belum ada salinan di iCloud. Ekspor semuanya secara rutin dan simpan 12 katamu dengan aman. Server Bello Hub hanya menyimpan pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Su questo iPhone e nel tuo iCloud privato, sigillate perché solo tu possa leggerle. I server di Bello Hub conservano solo le prenotazioni."
+            "value" : "Solo su questo iPhone, sigillate perché solo tu possa leggerle: per ora non c’è una copia in iCloud. Esporta tutto con regolarità e custodisci le tue 12 parole. I server di Bello Hub conservano solo le prenotazioni."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neste iPhone e no seu iCloud privado, seladas para que só você as leia. Os servidores do Bello Hub guardam apenas agendamentos."
+            "value" : "Só neste iPhone, seladas para que só você as leia: ainda não há cópia no iCloud. Exporte tudo com frequência e guarde bem suas 12 palavras. Os servidores do Bello Hub guardam apenas agendamentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neste iPhone e no seu iCloud privado, seladas para que só possam ser lidas por si. Os servidores do Bello Hub guardam apenas marcações."
+            "value" : "Só neste iPhone, seladas para que só possam ser lidas por si: ainda não há cópia no iCloud. Exporte tudo com regularidade e guarde bem as suas 12 palavras. Os servidores do Bello Hub guardam apenas marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da ve özel iCloud’unuzda, yalnızca sizin okuyabileceğiniz şekilde mühürlü. Bello Hub sunucuları yalnızca randevuları tutar."
+            "value" : "Yalnızca bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü: henüz iCloud kopyası yok. Her şeyi düzenli olarak dışa aktarın ve 12 kelimenizi güvende tutun. Bello Hub sunucuları yalnızca randevuları tutar."
           }
         }
       }
@@ -105219,6 +105219,366 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Takip edilecekler"
+          }
+        }
+      }
+    },
+    "home.recoveryKey.action" : {
+      "comment" : "Home reminder: opens the Recovery key screen.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احفظيه الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt sichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save it now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save it now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardarla ahora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardarla ahora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardarla ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L'enregistrer maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी सहेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan sekarang"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvala ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar agora"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar agora"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi kaydet"
+          }
+        }
+      }
+    },
+    "home.recoveryKey.later" : {
+      "comment" : "Home reminder: puts it off for a week.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لاحقًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Später"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Later"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Later"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más tarde"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Después"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Después"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plus tard"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बाद में"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nanti"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Più tardi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Depois"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mais tarde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sonra"
+          }
+        }
+      }
+    },
+    "home.recoveryKey.message" : {
+      "comment" : "Home: reminder card message.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجلاتك موجودة على هذا iPhone فقط. إذا فقد مفتاحه يومًا، فهذه الكلمات الـ 12 هي الطريق الوحيد للعودة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Daten liegen nur auf diesem iPhone. Verliert es seinen Schlüssel, sind diese 12 Wörter der einzige Weg zurück."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your records live only on this iPhone. If it ever loses its key, these 12 words are the only way back in."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your records live only on this iPhone. If it ever loses its key, these 12 words are the only way back in."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus fichas están solo en este iPhone. Si alguna vez pierde su clave, estas 12 palabras son la única forma de volver a entrar."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus registros viven solo en este iPhone. Si alguna vez pierde su llave, estas 12 palabras son la única forma de volver a entrar."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus registros viven solo en este iPhone. Si alguna vez pierde su llave, estas 12 palabras son la única forma de volver a entrar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos données ne sont que sur cet iPhone. S'il perd sa clé, ces 12 mots sont le seul moyen d'y revenir."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड सिर्फ़ इसी iPhone पर हैं। अगर यह कभी अपनी कुंजी खो दे, तो ये 12 शब्द ही वापस आने का एकमात्र तरीक़ा हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Catatanmu hanya ada di iPhone ini. Jika kuncinya hilang, 12 kata ini satu-satunya jalan untuk masuk kembali."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi dati sono solo su questo iPhone. Se perde la chiave, queste 12 parole sono l'unico modo per rientrare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus registros ficam só neste iPhone. Se ele perder a chave, estas 12 palavras são o único caminho de volta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus registos ficam só neste iPhone. Se ele perder a chave, estas 12 palavras são o único caminho de volta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kayıtlarınız yalnızca bu iPhone'da. Anahtarını kaybederse geri dönmenin tek yolu bu 12 kelimedir."
+          }
+        }
+      }
+    },
+    "home.recoveryKey.title" : {
+      "comment" : "Home: reminder card title until she saved her 12 recovery words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "احفظي مفتاح الاسترداد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sichere deinen Wiederherstellungsschlüssel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save your recovery key"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save your recovery key"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda tu clave de recuperación"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda tu clave de recuperación"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarda tu clave de recuperación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrez votre clé de récupération"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपनी रिकवरी की सहेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan kunci pemulihanmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva la tua chiave di recupero"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarde sua chave de recuperação"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guarde a sua chave de recuperação"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kurtarma anahtarınızı kaydedin"
           }
         }
       }
@@ -124237,6 +124597,366 @@
         }
       }
     },
+    "locked.help.button" : {
+      "comment" : "Locked screen: small button that opens the way out (write to support, sign out).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن الفتح؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lässt sich nicht öffnen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't open it?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Can't open it?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d'ouvrir ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नहीं खुल रहा?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak bisa membuka?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non riesci ad aprirla?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Açamıyor musunuz?"
+          }
+        }
+      }
+    },
+    "locked.help.message" : {
+      "comment" : "Locked screen: way-out dialog message. %@ is the support e-mail address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُبقي تسجيل الخروج سجلاتك على هذا iPhone محمية. يمكن للدعم المساعدة على %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beim Abmelden bleiben deine Daten geschützt auf diesem iPhone. Der Support hilft dir unter %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing out keeps your records on this iPhone, still protected. Support can help at %@."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signing out keeps your records on this iPhone, still protected. Support can help at %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus fichas en este iPhone, protegidas. Soporte puede ayudarte en %@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous déconnecter garde vos données sur cet iPhone, toujours protégées. Le support peut vous aider à %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "साइन आउट करने पर आपके रिकॉर्ड इस iPhone पर सुरक्षित रहते हैं। सपोर्ट %@ पर मदद कर सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keluar tetap menyimpan catatanmu di iPhone ini dengan aman. Dukungan bisa membantu di %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uscendo, i tuoi dati restano su questo iPhone, sempre protetti. L'assistenza può aiutarti a %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sair mantém seus registros neste iPhone, ainda protegidos. O suporte pode ajudar em %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terminar sessão mantém os seus registos neste iPhone, sempre protegidos. O apoio pode ajudar em %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çıkış yapmak kayıtlarınızı bu iPhone'da korumalı olarak tutar. Destek ekibine %@ adresinden ulaşabilirsiniz."
+          }
+        }
+      }
+    },
+    "locked.help.title" : {
+      "comment" : "Locked screen: title of the way-out dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن فتح Bello Hub؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub lässt sich nicht öffnen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't open Bello Hub?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Can't open Bello Hub?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d'ouvrir Bello Hub ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub नहीं खुल रहा?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak bisa membuka Bello Hub?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non riesci ad aprire Bello Hub?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir o Bello Hub?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir o Bello Hub?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub'ı açamıyor musunuz?"
+          }
+        }
+      }
+    },
+    "locked.noWords" : {
+      "comment" : "Locked screen, when this iPhone has no key: what happens without the 12 words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس لديك مفتاح الاسترداد؟ تبقى السجلات على هذا iPhone مختومة: لا يمكن لأحد فتحها من دونه، ولا حتى Bello Hub."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Wiederherstellungsschlüssel? Die Daten auf diesem iPhone bleiben versiegelt: Ohne ihn kann niemand sie öffnen, auch Bello Hub nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Las fichas de este iPhone quedan selladas: nadie, ni siquiera Bello Hub, puede abrirlas sin ella."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas de clé de récupération ? Les données de cet iPhone restent scellées : personne, pas même Bello Hub, ne peut les ouvrir sans elle."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिकवरी की नहीं है? इस iPhone के रिकॉर्ड सील रहते हैं: उसके बिना कोई भी, Bello Hub भी, उन्हें नहीं खोल सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak punya kunci pemulihan? Catatan di iPhone ini tetap tersegel: tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Bello Hub."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niente chiave di recupero? I dati su questo iPhone restano sigillati: nessuno, nemmeno Bello Hub, può aprirli senza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem a chave de recuperação? Os registros deste iPhone ficam lacrados: ninguém, nem o Bello Hub, consegue abri-los sem ela."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem a chave de recuperação? Os registos deste iPhone ficam selados: ninguém, nem o Bello Hub, os consegue abrir sem ela."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kurtarma anahtarınız yok mu? Bu iPhone'daki kayıtlar mühürlü kalır: onsuz kimse, Bello Hub bile, onları açamaz."
+          }
+        }
+      }
+    },
     "locked.reason" : {
       "comment" : "The sentence the system shows with the Face ID prompt.",
       "extractionState" : "manual",
@@ -130646,85 +131366,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى سجلاتك على هذا iPhone وفي iCloud الخاص بك."
+            "value" : "تبقى سجلاتك مختومة على هذا iPhone. سجّلي الدخول مجددًا بمعرّف Apple نفسه لفتحها."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Daten bleiben auf diesem iPhone und in deiner iCloud."
+            "value" : "Deine Daten bleiben versiegelt auf diesem iPhone. Melde dich mit derselben Apple-ID wieder an, um sie zu öffnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your records stay on this iPhone and in your iCloud."
+            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple ID to open them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records stay on this iPhone and in your iCloud."
+            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple ID to open them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas se quedan en este iPhone y en tu iCloud."
+            "value" : "Tus fichas se quedan selladas en este iPhone. Vuelve a iniciar sesión con el mismo ID de Apple para abrirlas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus registros se quedan en este iPhone y en tu iCloud."
+            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con el mismo Apple ID para abrirlos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus registros se quedan en este iPhone y en tu iCloud."
+            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con el mismo Apple ID para abrirlos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos données restent sur cet iPhone et dans votre iCloud."
+            "value" : "Vos données restent scellées sur cet iPhone. Reconnectez-vous avec le même identifiant Apple pour les ouvrir."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड इस iPhone और आपके iCloud में बने रहते हैं।"
+            "value" : "आपके रिकॉर्ड इस iPhone पर सील रहते हैं। उन्हें खोलने के लिए उसी Apple ID से फिर साइन इन करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan kamu tetap di iPhone ini dan di iCloud kamu."
+            "value" : "Catatan kamu tetap tersegel di iPhone ini. Masuk lagi dengan Apple ID yang sama untuk membukanya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi dati restano su questo iPhone e nel tuo iCloud."
+            "value" : "I tuoi dati restano sigillati su questo iPhone. Accedi di nuovo con lo stesso ID Apple per aprirli."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus registros continuam neste iPhone e no seu iCloud."
+            "value" : "Seus registros continuam selados neste iPhone. Entre de novo com o mesmo ID Apple para abri-los."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus registos continuam neste iPhone e no seu iCloud."
+            "value" : "Os seus registos continuam selados neste iPhone. Inicie sessão novamente com o mesmo ID Apple para os abrir."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınız bu iPhone'da ve iCloud'unuzda kalır."
+            "value" : "Kayıtlarınız bu iPhone’da mühürlü kalır. Onları açmak için aynı Apple Kimliği ile yeniden oturum açın."
           }
         }
       }
@@ -139202,85 +139922,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحفظ التغييرات تلقائيًا. تبقى الأعداد على iPhone وفي iCloud الخاص بك. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
+            "value" : "تُحفظ التغييرات تلقائيًا. تبقى الأعداد على هذا iPhone. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Änderungen werden automatisch gespeichert. Die Zähler bleiben auf deinem iPhone und in deiner iCloud. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt."
+            "value" : "Änderungen werden automatisch gespeichert. Die Zähler bleiben auf diesem iPhone. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes save automatically. Counts stay on your iPhone and in your iCloud. Only your own clients are counted: nothing is shared with other professionals."
+            "value" : "Changes save automatically. Counts stay on this iPhone. Only your own clients are counted: nothing is shared with other professionals."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changes save automatically. Counts stay on your iPhone and in your iCloud. Only your own clients are counted: nothing is shared with other professionals."
+            "value" : "Changes save automatically. Counts stay on this iPhone. Only your own clients are counted: nothing is shared with other professionals."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en tu iPhone y en tu iCloud. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en tu iPhone y en tu iCloud. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en tu iPhone y en tu iCloud. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les modifications s'enregistrent automatiquement. Les comptages restent sur votre iPhone et dans votre iCloud. Seuls vos propres clients sont comptés : rien n'est partagé avec d'autres professionnels."
+            "value" : "Les modifications s'enregistrent automatiquement. Les comptages restent sur cet iPhone. Seuls vos propres clients sont comptés : rien n'est partagé avec d'autres professionnels."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव अपने आप सेव हो जाते हैं। गिनती आपके iPhone और आपके iCloud में ही रहती है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
+            "value" : "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में रहती है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perubahan tersimpan otomatis. Hitungan tetap di iPhone dan iCloud kamu. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain."
+            "value" : "Perubahan tersimpan otomatis. Hitungan tetap di iPhone ini. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le modifiche vengono salvate automaticamente. I conteggi restano sul tuo iPhone e nel tuo iCloud. Vengono contati solo i tuoi clienti: nulla viene condiviso con altri professionisti."
+            "value" : "Le modifiche vengono salvate automaticamente. I conteggi restano su questo iPhone. Vengono contati solo i tuoi clienti: nulla viene condiviso con altri professionisti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As alterações são salvas automaticamente. As contagens ficam no seu iPhone e no seu iCloud. Só os seus próprios clientes são contados: nada é compartilhado com outros profissionais."
+            "value" : "As alterações são salvas automaticamente. As contagens ficam neste iPhone. Só os seus próprios clientes são contados: nada é compartilhado com outros profissionais."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As alterações são guardadas automaticamente. As contagens ficam no seu iPhone e no seu iCloud. Só são contados os seus próprios clientes: nada é partilhado com outros profissionais."
+            "value" : "As alterações são guardadas automaticamente. As contagens ficam neste iPhone. Só são contados os seus próprios clientes: nada é partilhado com outros profissionais."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişiklikler otomatik kaydedilir. Sayımlar iPhone'unuzda ve iCloud'unuzda kalır. Yalnızca kendi müşterileriniz sayılır: başka profesyonellerle hiçbir şey paylaşılmaz."
+            "value" : "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka profesyonellerle hiçbir şey paylaşılmaz."
           }
         }
       }
@@ -156409,6 +157129,906 @@
         }
       }
     },
+    "otherWorkspace.erase" : {
+      "comment" : "Other workspace screen: button that asks to erase the other workspace from this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "امسحها وابدأ من جديد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Löschen und neu beginnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase it and start fresh"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase it and start fresh"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrarlo y empezar de cero"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L'effacer et repartir de zéro"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मिटाएँ और नए सिरे से शुरू करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus dan mulai dari awal"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellalo e ricomincia"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar e começar do zero"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar e começar do zero"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sil ve sıfırdan başla"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirm" : {
+      "comment" : "Other workspace screen: destructive confirmation button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المسح نهائيًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Endgültig löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase for good"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase for good"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Borrar para siempre"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer définitivement"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हमेशा के लिए मिटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus selamanya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancella per sempre"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar para sempre"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar para sempre"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kalıcı olarak sil"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirmMessage" : {
+      "comment" : "Other workspace screen: confirmation message before erasing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُحذف عملاؤها وسجلاتها وصورها من هذا iPhone نهائيًا. ولا يمكن تصديرها بمعرّف Apple الخاص بك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seine Kundschaft, Daten und Fotos werden endgültig von diesem iPhone gelöscht. Mit deiner Apple-ID lassen sie sich nicht exportieren."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Its clients, records and photos are deleted from this iPhone for good. They cannot be exported from your Apple ID."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, fichas y fotos se borran de este iPhone para siempre. No se pueden exportar con tu ID de Apple."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sus clientes, registros y fotos se borran de este iPhone para siempre. No se pueden exportar con tu Apple ID."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ses clients, données et photos sont effacés de cet iPhone pour toujours. Ils ne peuvent pas être exportés avec votre identifiant Apple."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उसके क्लाइंट, रिकॉर्ड और फ़ोटो इस iPhone से हमेशा के लिए मिट जाते हैं। उन्हें आपके Apple ID से एक्सपोर्ट नहीं किया जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien, catatan, dan fotonya dihapus dari iPhone ini selamanya. Semuanya tidak bisa diekspor dengan Apple ID kamu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I suoi clienti, dati e foto vengono cancellati da questo iPhone per sempre. Non si possono esportare con il tuo ID Apple."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes, registros e fotos dele são apagados deste iPhone para sempre. Não dá para exportá-los com o seu ID Apple."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes, registos e fotografias são apagados deste iPhone para sempre. Não podem ser exportados com o seu ID Apple."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşterileri, kayıtları ve fotoğrafları bu iPhone'dan kalıcı olarak silinir. Sizin Apple Kimliğinizle dışa aktarılamazlar."
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.confirmTitle" : {
+      "comment" : "Other workspace screen: confirmation title before erasing.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل تريد مسح مساحة العمل الأخرى؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Den anderen Arbeitsbereich löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase the other workspace?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erase the other workspace?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Borrar el otro espacio de trabajo?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Effacer l'autre espace de travail ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा वर्कस्पेस मिटाएँ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus ruang kerja lain?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellare l'altro spazio di lavoro?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar o outro espaço de trabalho?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apagar o outro espaço de trabalho?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diğer çalışma alanı silinsin mi?"
+          }
+        }
+      }
+    },
+    "otherWorkspace.erase.error" : {
+      "comment" : "Other workspace screen: the vault could not be emptied.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر علينا مسح مساحة عمل هذا iPhone. حاول مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wir konnten den Arbeitsbereich dieses iPhones nicht löschen. Versuche es noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "We could not erase this iPhone's workspace. Try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "We could not erase this iPhone's workspace. Try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No hemos podido borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No pudimos borrar el espacio de trabajo de este iPhone. Inténtalo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nous n'avons pas pu effacer l'espace de travail de cet iPhone. Réessayez."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हम इस iPhone का वर्कस्पेस नहीं मिटा सके। फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kami tidak bisa menghapus ruang kerja iPhone ini. Coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non siamo riusciti a cancellare lo spazio di lavoro di questo iPhone. Riprova."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não conseguimos apagar o espaço de trabalho deste iPhone. Tente novamente."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível apagar o espaço de trabalho deste iPhone. Tente de novo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'un çalışma alanını silemedik. Tekrar deneyin."
+          }
+        }
+      }
+    },
+    "otherWorkspace.export.message" : {
+      "comment" : "Other workspace screen: how the owner exports before the workspace is erased.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل الدخول بمعرّف Apple الذي أنشأها وصدّر كل شيء من الخصوصية والأمان قبل مسحها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich mit der Apple-ID an, die ihn erstellt hat, und exportiere alles unter Datenschutz und Sicherheit, bevor du ihn löschst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in with the Apple ID that created it and export everything in Privacy and security before you erase it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el ID de Apple que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicia sesión con el Apple ID que lo creó y exporta todo en Privacidad y seguridad antes de borrarlo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Connectez-vous avec l'identifiant Apple qui l'a créé et exportez tout dans Confidentialité et sécurité avant de l'effacer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मिटाने से पहले उसे बनाने वाले Apple ID से साइन इन करें और निजता और सुरक्षा में जाकर सब कुछ एक्सपोर्ट करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk dengan Apple ID yang membuatnya dan ekspor semuanya di Privasi dan keamanan sebelum menghapusnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi con l'ID Apple che l'ha creato ed esporta tutto da Privacy e sicurezza prima di cancellarlo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entre com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de apagar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicie sessão com o ID Apple que o criou e exporte tudo em Privacidade e segurança antes de o apagar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Silmeden önce onu oluşturan Apple Kimliği ile oturum açın ve Gizlilik ve güvenlik bölümünden her şeyi dışa aktarın."
+          }
+        }
+      }
+    },
+    "otherWorkspace.export.title" : {
+      "comment" : "Other workspace screen: notice title about keeping a copy first.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هل تريد الاحتفاظ بنسخة؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Möchtest du eine Kopie behalten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Want to keep a copy?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Want to keep a copy?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Quieres guardar una copia?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous voulez en garder une copie ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या आप इसकी कॉपी रखना चाहती हैं?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingin menyimpan salinannya?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuoi tenerne una copia?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quer guardar uma cópia?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quer guardar uma cópia?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir kopyasını saklamak ister misiniz?"
+          }
+        }
+      }
+    },
+    "otherWorkspace.message" : {
+      "comment" : "Other workspace screen: why nothing opens.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العملاء والسجلات على هذا iPhone تخص معرّف Apple آخر. لحمايتها، تبقى مغلقة ما دام تسجيل الدخول بهذا المعرّف."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Kundschaft und die Daten auf diesem iPhone gehören zu einer anderen Apple-ID. Zu ihrem Schutz bleiben sie geschlossen, solange du mit dieser angemeldet bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The clients and records on this iPhone belong to another Apple ID. To protect them, they stay closed while you are signed in with this one."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y fichas de este iPhone pertenecen a otro ID de Apple. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes y registros de este iPhone pertenecen a otro Apple ID. Para protegerlos, se quedan cerrados mientras tengas la sesión iniciada con este."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les clients et les données de cet iPhone appartiennent à un autre identifiant Apple. Pour les protéger, ils restent fermés avec cet identifiant-ci."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone के क्लाइंट और रिकॉर्ड किसी दूसरे Apple ID के हैं। उनकी सुरक्षा के लिए, जब तक आप इस ID से साइन इन हैं, वे बंद रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien dan catatan di iPhone ini milik Apple ID lain. Untuk melindunginya, semuanya tetap tertutup selama kamu masuk dengan Apple ID ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I clienti e i dati su questo iPhone appartengono a un altro ID Apple. Per proteggerli, restano chiusi finché hai effettuato l'accesso con questo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes e registros deste iPhone pertencem a outro ID Apple. Para protegê-los, eles ficam fechados enquanto você estiver conectado com este."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes e registos deste iPhone pertencem a outro ID Apple. Para os proteger, ficam fechados enquanto tiver sessão iniciada com este."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'daki müşteriler ve kayıtlar başka bir Apple Kimliği'ne ait. Onları korumak için bu kimlikle oturum açıkken kapalı kalırlar."
+          }
+        }
+      }
+    },
+    "otherWorkspace.signOut" : {
+      "comment" : "Other workspace screen: primary button, signs out so the owner's Apple ID can sign in.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تسجيل الدخول بمعرّف Apple آخر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mit einer anderen Apple-ID anmelden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in with another Apple ID"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in with another Apple ID"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro ID de Apple"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro Apple ID"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sesión con otro Apple ID"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Se connecter avec un autre identifiant Apple"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरे Apple ID से साइन इन करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk dengan Apple ID lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi con un altro ID Apple"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entrar com outro ID Apple"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Iniciar sessão com outro ID Apple"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Başka bir Apple Kimliği ile oturum aç"
+          }
+        }
+      }
+    },
+    "otherWorkspace.title" : {
+      "comment" : "Shown when an Apple ID signs in on an iPhone that holds another professional's workspace: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يحتوي هذا iPhone على مساحة عمل أخرى"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem iPhone ist ein anderer Arbeitsbereich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone holds another workspace"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone holds another workspace"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tiene otro espacio de trabajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone contient un autre espace de travail"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone पर किसी और का वर्कस्पेस है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone ini menyimpan ruang kerja lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone contiene un altro spazio di lavoro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tem outro espaço de trabalho"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone tem outro espaço de trabalho"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'da başka bir çalışma alanı var"
+          }
+        }
+      }
+    },
     "patch.area" : {
       "comment" : "Field label: where on the body the test was done",
       "extractionState" : "manual",
@@ -170216,85 +171836,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في iCloud الخاص بك"
+            "value" : "ليس في iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In deiner iCloud"
+            "value" : "Nicht in iCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In your iCloud"
+            "value" : "Not in iCloud"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In your iCloud"
+            "value" : "Not in iCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En tu iCloud"
+            "value" : "No en iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En tu iCloud"
+            "value" : "No en iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En tu iCloud"
+            "value" : "No en iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans votre iCloud"
+            "value" : "Pas dans iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके iCloud में"
+            "value" : "iCloud में नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di iCloud kamu"
+            "value" : "Tidak di iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nel tuo iCloud"
+            "value" : "Non in iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No seu iCloud"
+            "value" : "Não no iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No seu iCloud"
+            "value" : "Não no iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud’unuzda"
+            "value" : "iCloud’da değil"
           }
         }
       }
@@ -170306,85 +171926,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نسخة خاصة مختومة بحيث لا يقرؤها سواك"
+            "value" : "لا تغادر أي نسخة هذا iPhone حاليًا: التصدير والكلمات الـ 12 هي نسختك الاحتياطية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine private Kopie, versiegelt, sodass nur du sie lesen kannst"
+            "value" : "Noch verlässt keine Kopie dieses iPhone: Dein Export und deine 12 Wörter sind deine Sicherung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A private copy, sealed so only you can read it"
+            "value" : "No copy leaves this iPhone yet: your export and your 12 words are your backup"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A private copy, sealed so only you can read it"
+            "value" : "No copy leaves this iPhone yet: your export and your 12 words are your backup"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia privada, sellada para que solo tú la leas"
+            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu copia de seguridad"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia privada, sellada para que solo tú la leas"
+            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu respaldo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia privada, sellada para que solo tú la leas"
+            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu respaldo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une copie privée, scellée pour n’être lisible que par vous"
+            "value" : "Pour l’instant, aucune copie ne quitte cet iPhone : votre export et vos 12 mots sont votre sauvegarde"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक निजी कॉपी, सील की हुई ताकि केवल आप पढ़ सकें"
+            "value" : "अभी कोई कॉपी इस iPhone से बाहर नहीं जाती: आपका एक्सपोर्ट और आपके 12 शब्द ही आपका बैकअप हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Salinan pribadi, disegel agar hanya kamu yang bisa membacanya"
+            "value" : "Untuk saat ini tidak ada salinan yang keluar dari iPhone ini: ekspor dan 12 kata kamu adalah cadanganmu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una copia privata, sigillata perché solo tu possa leggerla"
+            "value" : "Per ora nessuna copia lascia questo iPhone: l’esportazione e le tue 12 parole sono il tuo backup"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia privada, selada para que só você leia"
+            "value" : "Nenhuma cópia sai deste iPhone por enquanto: sua exportação e suas 12 palavras são o seu backup"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma cópia privada, selada para que só possa ser lida por si"
+            "value" : "Por agora nenhuma cópia sai deste iPhone: a sua exportação e as suas 12 palavras são a sua cópia de segurança"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca sizin okuyabileceğiniz, mühürlü özel bir kopya"
+            "value" : "Şimdilik hiçbir kopya bu iPhone’dan çıkmaz: yedeğiniz dışa aktarımınız ve 12 kelimenizdir"
           }
         }
       }
@@ -190286,85 +191906,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إذا فتحتِ Bello Hub يومًا على iPhone جديد ولم يتمكن iCloud من استعادة سجلاتك، أدخلي هذه الكلمات الـ 12. يمكنك رؤيتها هنا مجددًا في أي وقت."
+            "value" : "إذا طلب Bello Hub يومًا مفتاح الاسترداد، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد، أدخلي هذه الكلمات الـ 12. يمكنك رؤيتها هنا مجددًا في أي وقت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn du Bello Hub einmal auf einem neuen iPhone öffnest und iCloud deine Akten nicht wiederherstellen kann, gib diese 12 Wörter ein. Du kannst sie hier jederzeit wieder ansehen."
+            "value" : "Wenn Bello Hub einmal nach deinem Wiederherstellungsschlüssel fragt, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone, gib diese 12 Wörter ein. Du kannst sie hier jederzeit wieder ansehen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "If you ever open Bello Hub on a new iPhone and iCloud cannot restore your records, enter these 12 words. You can see them again here any time."
+            "value" : "If Bello Hub ever asks for your recovery key, for example after a backup is restored onto a new iPhone, enter these 12 words. You can see them again here any time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "If you ever open Bello Hub on a new iPhone and iCloud cannot restore your records, enter these 12 words. You can see them again here any time."
+            "value" : "If Bello Hub ever asks for your recovery key, for example after a backup is restored onto a new iPhone, enter these 12 words. You can see them again here any time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si algún día abres Bello Hub en un iPhone nuevo y iCloud no puede restaurar tus fichas, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
+            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si algún día abres Bello Hub en un iPhone nuevo y iCloud no puede restaurar tus fichas, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
+            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar un respaldo en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si algún día abres Bello Hub en un iPhone nuevo y iCloud no puede restaurar tus fichas, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
+            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar un respaldo en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si un jour vous ouvrez Bello Hub sur un nouvel iPhone et qu’iCloud ne peut pas restaurer vos fiches, saisissez ces 12 mots. Vous pouvez les revoir ici à tout moment."
+            "value" : "Si un jour Bello Hub vous demande votre clé de récupération, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone, saisissez ces 12 mots. Vous pouvez les revoir ici à tout moment."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगर कभी आप नए iPhone पर Bello Hub खोलें और iCloud आपके रिकॉर्ड वापस न ला सके, तो ये 12 शब्द दर्ज करें। आप इन्हें यहाँ कभी भी फिर देख सकती हैं।"
+            "value" : "अगर कभी Bello Hub आपकी रिकवरी की माँगे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो ये 12 शब्द दर्ज करें। आप इन्हें यहाँ कभी भी फिर देख सकती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jika suatu saat kamu membuka Bello Hub di iPhone baru dan iCloud tidak dapat memulihkan catatan kamu, masukkan 12 kata ini. Kamu bisa melihatnya lagi di sini kapan saja."
+            "value" : "Jika suatu saat Bello Hub meminta kunci pemulihanmu, misalnya setelah cadangan dipulihkan ke iPhone baru, masukkan 12 kata ini. Kamu bisa melihatnya lagi di sini kapan saja."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se un giorno apri Bello Hub su un nuovo iPhone e iCloud non riesce a ripristinare le schede, inserisci queste 12 parole. Puoi rivederle qui quando vuoi."
+            "value" : "Se un giorno Bello Hub ti chiede la chiave di recupero, per esempio dopo aver ripristinato un backup su un nuovo iPhone, inserisci queste 12 parole. Puoi rivederle qui quando vuoi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se um dia você abrir o Bello Hub em um iPhone novo e o iCloud não conseguir restaurar suas fichas, digite estas 12 palavras. Você pode vê-las de novo aqui quando quiser."
+            "value" : "Se um dia o Bello Hub pedir sua chave de recuperação, por exemplo depois de restaurar um backup em um iPhone novo, digite estas 12 palavras. Você pode vê-las de novo aqui quando quiser."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se um dia abrir o Bello Hub num iPhone novo e o iCloud não conseguir restaurar as suas fichas, escreva estas 12 palavras. Pode voltar a vê-las aqui quando quiser."
+            "value" : "Se um dia o Bello Hub pedir a sua chave de recuperação, por exemplo depois de restaurar uma cópia de segurança num iPhone novo, escreva estas 12 palavras. Pode voltar a vê-las aqui quando quiser."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir gün Bello Hub’ı yeni bir iPhone’da açar ve iCloud kayıtlarınızı geri yükleyemezse bu 12 kelimeyi girin. Onları burada istediğiniz zaman yeniden görebilirsiniz."
+            "value" : "Bello Hub bir gün kurtarma anahtarınızı isterse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, bu 12 kelimeyi girin. Onları burada istediğiniz zaman yeniden görebilirsiniz."
           }
         }
       }
@@ -191816,85 +193436,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجلات عميلاتك مختومة بحيث لا يقرؤها سواك. هذا المفتاح هو طريق العودة إذا فقدتِ iPhone وسلسلة مفاتيح iCloud."
+            "value" : "سجلات عميلاتك مختومة بحيث لا يقرؤها سواك. تفتحها هذه الكلمات الـ 12 من جديد إذا فقد هذا iPhone مفتاحه، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akten deiner Kundschaft sind versiegelt, sodass nur du sie lesen kannst. Dieser Schlüssel ist der Weg zurück, falls du dein iPhone und deinen iCloud-Schlüsselbund verlierst."
+            "value" : "Die Akten deiner Kundschaft sind versiegelt, sodass nur du sie lesen kannst. Diese 12 Wörter öffnen sie wieder, falls dieses iPhone seinen Schlüssel verliert, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your clients' records are sealed so only you can read them. This key is the way back in if you lose your iPhone and your iCloud Keychain."
+            "value" : "Your clients' records are sealed so only you can read them. These 12 words open them again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your clients' records are sealed so only you can read them. This key is the way back in if you lose your iPhone and your iCloud Keychain."
+            "value" : "Your clients' records are sealed so only you can read them. These 12 words open them again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Esta clave es el camino de vuelta si pierdes tu iPhone y tu Llavero de iCloud."
+            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su clave, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Esta clave es el camino de vuelta si pierdes tu iPhone y tu Llavero de iCloud."
+            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Esta clave es el camino de vuelta si pierdes tu iPhone y tu Llavero de iCloud."
+            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les fiches de vos clients sont scellées pour n’être lisibles que par vous. Cette clé est le moyen de les retrouver si vous perdez votre iPhone et votre trousseau iCloud."
+            "value" : "Les fiches de vos clients sont scellées pour n’être lisibles que par vous. Ces 12 mots les rouvrent si cet iPhone perd sa clé, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट के रिकॉर्ड सील हैं ताकि केवल आप पढ़ सकें। अगर आप अपना iPhone और iCloud कीचेन खो दें तो यह कुंजी वापसी का रास्ता है।"
+            "value" : "आपकी क्लाइंट के रिकॉर्ड सील हैं ताकि केवल आप पढ़ सकें। अगर यह iPhone कभी अपनी कुंजी खो दे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो ये 12 शब्द उन्हें फिर से खोलते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan klien kamu disegel agar hanya kamu yang bisa membacanya. Kunci ini adalah jalan kembali jika kamu kehilangan iPhone dan Rantai Kunci iCloud."
+            "value" : "Catatan klien kamu disegel agar hanya kamu yang bisa membacanya. 12 kata ini membukanya lagi jika iPhone ini kehilangan kuncinya, misalnya setelah cadangan dipulihkan ke iPhone baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le schede dei tuoi clienti sono sigillate perché solo tu possa leggerle. Questa chiave è la via di ritorno se perdi l’iPhone e il Portachiavi iCloud."
+            "value" : "Le schede dei tuoi clienti sono sigillate perché solo tu possa leggerle. Queste 12 parole le riaprono se questo iPhone perde la chiave, per esempio dopo aver ripristinato un backup su un nuovo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas dos seus clientes são seladas para que só você as leia. Esta chave é o caminho de volta se você perder o iPhone e as Chaves do iCloud."
+            "value" : "As fichas dos seus clientes são seladas para que só você as leia. Estas 12 palavras as abrem de novo se este iPhone perder a chave, por exemplo depois de restaurar um backup em um iPhone novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas dos seus clientes estão seladas para que só possam ser lidas por si. Esta chave é o caminho de volta se perder o iPhone e o Porta-chaves iCloud."
+            "value" : "As fichas dos seus clientes estão seladas para que só possam ser lidas por si. Estas 12 palavras voltam a abri-las se este iPhone perder a chave, por exemplo depois de restaurar uma cópia de segurança num iPhone novo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilerinizin kayıtları yalnızca sizin okuyabileceğiniz şekilde mühürlüdür. iPhone’unuzu ve iCloud Anahtar Zinciri’ni kaybederseniz geri dönüş yolu bu anahtardır."
+            "value" : "Müşterilerinizin kayıtları yalnızca sizin okuyabileceğiniz şekilde mühürlüdür. Bu iPhone anahtarını kaybederse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, bu 12 kelime onları yeniden açar."
           }
         }
       }
@@ -207297,6 +208917,276 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hizmetler"
+          }
+        }
+      }
+    },
+    "sessionExpired.message" : {
+      "comment" : "Session expired sheet: what stopped and what is safe.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "انتهت جلستك، لذا لا تتم مزامنة المواعيد وصفحة الحجز. سجّل الدخول بمعرّف Apple نفسه: تبقى سجلاتك على هذا iPhone."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Sitzung ist abgelaufen, deshalb werden deine Termine und deine Buchungsseite nicht synchronisiert. Melde dich mit derselben Apple-ID an: Deine Daten bleiben auf diesem iPhone."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your session ended, so your bookings and your booking page can't sync. Sign in with the same Apple ID: your records stay on this iPhone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión ha terminado, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo ID de Apple: tus fichas se quedan en este iPhone."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu sesión terminó, así que tus citas y tu página de reservas no se sincronizan. Inicia sesión con el mismo Apple ID: tus registros se quedan en este iPhone."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre session a pris fin : vos rendez-vous et votre page de réservation ne se synchronisent plus. Connectez-vous avec le même identifiant Apple : vos données restent sur cet iPhone."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका सेशन खत्म हो गया है, इसलिए आपकी बुकिंग और बुकिंग पेज सिंक नहीं हो रहे। उसी Apple ID से साइन इन करें: आपके रिकॉर्ड इस iPhone पर ही रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sesimu berakhir, jadi janji temu dan halaman pemesananmu tidak bisa disinkronkan. Masuk dengan Apple ID yang sama: catatanmu tetap di iPhone ini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La sessione è scaduta, quindi gli appuntamenti e la tua pagina di prenotazione non si sincronizzano. Accedi con lo stesso ID Apple: i tuoi dati restano su questo iPhone."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua sessão terminou, então seus agendamentos e sua página de agendamento não sincronizam. Entre com o mesmo ID Apple: seus registros continuam neste iPhone."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua sessão terminou, por isso as marcações e a sua página de marcações não sincronizam. Inicie sessão com o mesmo ID Apple: os seus registos continuam neste iPhone."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oturumunuz sona erdi, bu yüzden randevularınız ve rezervasyon sayfanız eşitlenemiyor. Aynı Apple Kimliği ile oturum açın: kayıtlarınız bu iPhone'da kalır."
+          }
+        }
+      }
+    },
+    "sessionExpired.notNow" : {
+      "comment" : "Session expired sheet: closes it; the app keeps working on this iPhone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nanti saja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi değil"
+          }
+        }
+      }
+    },
+    "sessionExpired.title" : {
+      "comment" : "Sheet over the app when the server ended the session: title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "سجّل الدخول مجددًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Melde dich erneut an"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sign in again"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sign in again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vuelve a iniciar sesión"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reconnectez-vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर से साइन इन करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masuk lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Accedi di nuovo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Entre de novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Inicie sessão novamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeniden oturum açın"
           }
         }
       }

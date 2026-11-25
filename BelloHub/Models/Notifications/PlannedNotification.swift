@@ -16,4 +16,9 @@ struct PlannedNotification: Equatable, Identifiable, Sendable {
     let fireDate: Date
     let title: String
     let body: String
+    /// The one thing a tap opens, when there is one (the visit of "next visit"): `NotificationRoute` reads it back.
+    var targetID: String?
+
+    /// The payload the scheduler attaches, so a tap opens the item (T1).
+    var userInfo: [String: String] { NotificationRoute.userInfo(local: kind.rawValue, id: targetID) }
 }

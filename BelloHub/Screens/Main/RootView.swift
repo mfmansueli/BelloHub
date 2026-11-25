@@ -85,7 +85,8 @@ struct RootView: View {
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
-            profile: dependencies.profile
+            profile: dependencies.profile, vault: dependencies.vault,
+            beforeSignOut: { await dependencies.inbox.push.unregisterBeforeSignOut(userID: $0) }
         ))
         self.regions = regions
     }
@@ -137,6 +138,9 @@ struct RootView: View {
             await UITestSeeding.seedIfRequested(dependencies, options: LaunchOptions.current)
             #endif
             await model.start()
+            #if DEBUG
+            SessionUITestSeeding.afterStart(dependencies, options: LaunchOptions.current)
+            #endif
             await subscription.start()
         }
         .onChange(of: scenePhase) { _, phase in
@@ -178,6 +182,7 @@ struct RootView: View {
             // Nothing of hers stays scheduled once she signs out (a lock only pauses the observation).
             if stage.isSignedOut {
                 navigation.reset()
+                NotificationTapService.shared.clear()
                 Task { await notifications.removeAll() }
                 // Her visits leave the iPhone's calendar too; the switch is a device preference and stays.
                 Task { await calendar.removeMirror() }
@@ -239,6 +244,11 @@ extension RootView {
                 WelcomeView(
                     session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
                 )
+                .sheet(isPresented: deletionDonePresented) {
+                    if let outcome = account.completedDeletion {
+                        AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
+                    }
+                }
             case .signIn(let mode):
                 SignInView(
                     mode: mode, session: session, regions: regions, initialRegion: initialRegion,
@@ -253,7 +263,12 @@ extension RootView {
                     onExit: { Task { await model.signOut() } }
                 )
             case .locked:
-                LockedView()
+                LockedView(onSignOut: { Task { await model.signOut() } })
+            case .otherWorkspace:
+                OtherWorkspaceView(
+                    account: account, onUseAnotherAppleID: { Task { await model.signOut() } },
+                    onErased: { await model.didEraseOtherWorkspace() }
+                )
             case .app:
                 app
             }
@@ -279,6 +294,25 @@ extension RootView {
     private var mainView: some View {
         MainView(onSignOut: { Task { await model.signOut() } })
             .id(language.localization)
+            .sheet(isPresented: expiryPromptPresented) {
+                SessionExpiredSheet(session: session, onNotNow: session.dismissExpiryPrompt)
+            }
+    }
+
+    /// "Sign in again" over the app when the server ended the session (ENTRY-ACCOUNT-10).
+    private var expiryPromptPresented: Binding<Bool> {
+        Binding(
+            get: { session.showsExpiryPrompt },
+            set: { if !$0 && session.showsExpiryPrompt { session.dismissExpiryPrompt() } }
+        )
+    }
+
+    /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
+    private var deletionDonePresented: Binding<Bool> {
+        Binding(
+            get: { account.completedDeletion != nil },
+            set: { if !$0 { account.acknowledgeDeletion() } }
+        )
     }
 
     /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).

@@ -41,7 +41,7 @@ struct PushEvent: Equatable, Sendable {
         self.wasOpened = wasOpened
     }
 
-    /// Posts the event to whoever listens (`PushService`, `MainView`).
+    /// Posts the event to `PushService`, which syncs. Opening the tapped item is `NotificationTapService`'s (T1).
     func post() {
         NotificationCenter.default.post(name: Self.notificationName, object: nil, userInfo: [Self.userInfoKey: self])
     }

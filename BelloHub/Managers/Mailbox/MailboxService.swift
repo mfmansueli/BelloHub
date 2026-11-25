@@ -219,7 +219,9 @@ final class MailboxService {
                 )),
                 body: String(interface: LocalizedStringResource(
                     "push.mailbox.form.body", defaultValue: "A client sent a health form."
-                ))
+                )),
+                // A tap opens the client's record, where the form now is (T1).
+                userInfo: NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: clientID.uuidString)
             )
         } catch {
             errorMessage = BookingSyncService.text(for: error)

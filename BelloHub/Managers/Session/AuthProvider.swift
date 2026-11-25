@@ -22,4 +22,11 @@ protocol AuthProvider: Sendable {
     /// (`unavailable` when nobody is signed in or this build cannot sign in, `network` offline).
     func idToken() async throws -> String
     func signOut() async throws
+    /// Whether the server can end this session (a revoked or expired Firebase user). The local development provider's
+    /// token is always refused by the server, so it never asks to sign in again.
+    var sessionCanExpire: Bool { get }
+}
+
+extension AuthProvider {
+    var sessionCanExpire: Bool { true }
 }

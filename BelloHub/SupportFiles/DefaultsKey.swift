@@ -9,6 +9,10 @@
 enum DefaultsKey {
     /// The user id whose workspace setup finished on this phone. A different user signing in runs the setup again.
     static let setupCompletedUserID = "setup.completedUserID"
+    /// The user id whose workspace this iPhone holds: claimed when her vault key is prepared for the onboarding, kept
+    /// through sign-out, gone when the workspace is erased. Another Apple ID is stopped before anything is shown or
+    /// written (D-B, ENTRY-ACCOUNT-03). Older installs only have `setupCompletedUserID`, which counts as the owner.
+    static let workspaceOwnerUserID = "workspace.ownerUserID"
     /// Whether the app asks for Face ID or the passcode after it was in the background. Default on.
     static let lockEnabled = "lock.enabled"
     /// Seconds in the background before the lock returns (`LockPolicy.graceOptions`). Default 60.
@@ -23,6 +27,8 @@ enum DefaultsKey {
     static let publishingOnlineUserID = "publishing.onlineUserID"
     /// When she said she put her 12 words somewhere safe (a `Date`); absent until she does.
     static let recoveryKeySavedAt = "recoveryKey.savedAt"
+    /// "Later" on the Home reminder to save the 12 words (a `Date`): the card returns after it.
+    static let recoveryKeyReminderSnoozedUntil = "recoveryKey.reminderSnoozedUntil"
     /// Her notification choices (`NotificationPrefs` as JSON).
     static let notificationPrefs = "notifications.prefs"
     /// Notifications say "A client" instead of a name on the lock screen. Default on.
@@ -40,8 +46,9 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, localDevUser, recoveryKeySavedAt, notificationPrefs, hideNamesOnLockScreen,
-        appleCalendarEnabled, aiPreferences, publishingOnlineUserID, accountDeletionConfirmed
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, recoveryKeyReminderSnoozedUntil,
+        notificationPrefs, hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
+        accountDeletionConfirmed
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).
@@ -51,6 +58,10 @@ enum DefaultsKey {
     /// The server already deleted this account (`"<userID>|<outcome>"`, `AccountService`): a retry after a wipe that
     /// failed or an app killed mid-way goes straight to the wipe instead of asking a server that no longer knows her.
     static let accountDeletionConfirmed = "account.deletionConfirmed"
+    /// The user id whose account was deleted and whose iPhone was wiped (`AccountService`). Kept outside the cleared
+    /// keys on purpose: an app killed before the session ended finds it at launch and signs out instead of opening the
+    /// onboarding for an account that no longer exists (ENTRY-ACCOUNT-09). Removed at sign-out.
+    static let deletedAccountUserID = "account.deletedUserID"
     /// Prefix of the per-user queue of writes waiting for the server (`OutboundQueue`, JSON): `<prefix>.<userID>`.
     static let outboundQueue = "inbox.outbound"
     /// Prefix of the per-user `InboxSnapshot` (`BookingSyncService`, JSON): `<prefix>.<userID>`.

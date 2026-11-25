@@ -12,6 +12,7 @@ import os
 /// must never carry a sign-in shortcut.
 final class LocalDevAuthProvider: AuthProvider, Sendable {
     let supportsPhoneSignIn = true
+    let sessionCanExpire = false
 
     /// The code every sign-in accepts.
     static let fixedCode = "123456"

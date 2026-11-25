@@ -31,6 +31,23 @@ struct RecoveryKeyServiceTests {
         return String(bytes: bytes, encoding: .utf8) ?? ""
     }
 
+    @Test("The Home reminder waits a week after Later, survives a relaunch and ends when the words are saved")
+    func reminder() {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let manager = KeyManager(store: InMemoryKeyStore(seed: VaultVectors.entropy))
+        let service = RecoveryKeyService(keyManager: manager, defaults: defaults) { TestClock.now }
+        #expect(service.showsReminder(clientCount: 1))
+
+        service.snoozeReminder()
+        #expect(!service.showsReminder(clientCount: 1))
+        let relaunched = RecoveryKeyService(keyManager: manager, defaults: defaults) { TestClock.days(8) }
+        #expect(relaunched.showsReminder(clientCount: 1))
+
+        relaunched.markSaved()
+        #expect(!relaunched.showsReminder(clientCount: 1))
+    }
+
     @Test("The words are revealed only after Face ID succeeded; a refusal and a cancel show nothing")
     func reveal() async throws {
         let (defaults, suite) = makeDefaults()

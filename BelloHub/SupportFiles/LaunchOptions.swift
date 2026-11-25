@@ -77,6 +77,12 @@ struct LaunchOptions: Equatable {
     /// `-uiTimeZoneNotice` lets the time-zone notice show in a UI test. Off by default there, because the simulator
     /// follows the Mac's zone and the seeded business is in São Paulo: every other test would meet the notice.
     var showsTimeZoneNotice = false
+    /// `-uiNotificationTap waitlist` starts as if she had tapped a push of that kind on a cold start (T1): the route
+    /// waits for the unlock and opens, as a real tap does. A UI test cannot tap a notification itself.
+    var notificationTap: String?
+    /// `-uiSessionExpired` starts with the session ended by the server, so the "Sign in again" sheet shows (the dev
+    /// provider never expires by itself).
+    var expiresSession = false
 
     init() {}
 
@@ -105,6 +111,8 @@ struct LaunchOptions: Equatable {
         uiInbox = Self.value(after: "-uiInbox", in: arguments)
         initialTab = Self.value(after: "-uiTab", in: arguments)
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
+        notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
+        expiresSession = arguments.contains("-uiSessionExpired")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

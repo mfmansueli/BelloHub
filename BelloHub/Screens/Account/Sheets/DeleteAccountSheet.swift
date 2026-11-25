@@ -23,7 +23,7 @@ struct DeleteAccountSheet: View {
                     switch viewModel.deletion {
                     case .idle, .offeringExport: offer
                     case .confirming, .deleting: confirmation
-                    case .done(let outcome): done(outcome)
+                    case .done: ending
                     }
                 }
                 .padding(Spacing.gutter)
@@ -45,7 +45,7 @@ struct DeleteAccountSheet: View {
             )
         }
         .presentationBackground(Palette.bg)
-        .interactiveDismissDisabled(viewModel.isDeleting)
+        .interactiveDismissDisabled(viewModel.isDeleting || isDone)
     }
 
     private var isDone: Bool {
@@ -130,27 +130,8 @@ struct DeleteAccountSheet: View {
         }
     }
 
-    private func done(_ outcome: AccountDeletionOutcome) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.lg) {
-            SuccessSeal(size: 64)
-            Text("account.delete.done.title").font(Typography.title).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("deleteAccount.doneTitle")
-            Text(doneMessage(outcome)).font(Typography.body).foregroundStyle(Palette.ink2)
-            Button {
-                dismiss()
-                viewModel.leaveAfterDeletion()
-            } label: { Text("account.delete.done.action") }
-                .buttonStyle(.belloPrimary)
-                .accessibilityIdentifier("deleteAccount.doneButton")
-        }
-    }
-
-    private func doneMessage(_ outcome: AccountDeletionOutcome) -> LocalizedStringKey {
-        switch outcome {
-        case .deleted: "account.delete.done.server"
-        case .deletedWithoutAppleRevocation: "account.delete.done.appleRevocation"
-        case .deviceOnly: "account.delete.done.deviceOnly"
-        }
+    /// The session is ending: Welcome replaces the app and shows `AccountDeletedSheet` with the result.
+    private var ending: some View {
+        ProgressView().tint(Palette.coralText).frame(maxWidth: .infinity, minHeight: 120)
     }
 }

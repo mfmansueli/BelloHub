@@ -18,12 +18,15 @@ struct MainView: View {
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scenePhase
     @Environment(MainNavigation.self) private var navigation
+    @Environment(AgendaDigestService.self) private var digest
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
+    @State private var taps = NotificationTapService.shared
 
     var body: some View {
         @Bindable var navigation = navigation
         TabView(selection: $navigation.selection) {
             Tab(value: MainTab.home) {
-                NavigationStack { HomeView().agendaDestinations() }
+                NavigationStack(path: $navigation.homePath) { HomeView().agendaDestinations() }
             } label: {
                 Label("main.tab.home", systemImage: Icon.home.symbolName)
             }
@@ -41,14 +44,14 @@ struct MainView: View {
             .accessibilityIdentifier("main.tab.clients")
 
             Tab(value: MainTab.calendar) {
-                NavigationStack { CalendarView().agendaDestinations() }
+                NavigationStack(path: $navigation.calendarPath) { CalendarView().agendaDestinations() }
             } label: {
                 Label("main.tab.calendar", systemImage: Icon.calendar.symbolName)
             }
             .accessibilityIdentifier("main.tab.calendar")
 
             Tab(value: MainTab.alerts) {
-                NavigationStack { AlertsView().agendaDestinations() }
+                NavigationStack(path: $navigation.alertsPath) { AlertsView().agendaDestinations() }
             } label: {
                 Label("main.tab.alerts", systemImage: Icon.bell.symbolName)
             }
@@ -67,6 +70,8 @@ struct MainView: View {
         .task { notifications.startListening() }
         // Her "Bello Hub" calendar mirrors her visits the same way, when she switched Apple Calendar on (7.6).
         .task { calendar.startListening() }
+        // A tapped notification opens its item; one tapped on a cold start or while locked waited for this (T1).
+        .task(id: taps.pending) { await openTappedNotification() }
         // Event titles carry names only while the lock screen may show them.
         .onChange(of: notificationSettings.hideNamesOnLockScreen) { Task { await calendar.sync() } }
         .onChange(of: scenePhase) { _, phase in
@@ -76,6 +81,36 @@ struct MainView: View {
                 Task { await calendar.sync() }
             }
         }
+    }
+}
+
+// MARK: - Notification taps
+
+extension MainView {
+    /// Opens the pending route. Her visits may still be loading on a cold start: it waits for them briefly, so a
+    /// booking opens its visit instead of falling back to Alerts.
+    private func openTappedNotification() async {
+        guard taps.pending != nil else { return }
+        for _ in 0..<20 where digest.isLoading {
+            try? await Task.sleep(for: .milliseconds(100))
+        }
+        guard let route = taps.take() else { return }
+        navigation.open(NotificationDestination.resolve(route, lookup: notificationLookup))
+    }
+
+    private var notificationLookup: NotificationDestination.Lookup {
+        let snapshot = inbox?.snapshot ?? InboxSnapshot()
+        var appointments: [String: UUID] = [:]
+        for visit in digest.appointments {
+            if let bookingID = visit.bookingID { appointments[bookingID] = visit.id }
+        }
+        return NotificationDestination.Lookup(
+            pendingRequestIDs: Set(snapshot.pendingRequests.map(\.id)),
+            rescheduleRequestIDs: Dictionary(
+                snapshot.pendingReschedules.map { ($0.bookingId, $0.id) }, uniquingKeysWith: { first, _ in first }
+            ),
+            appointmentIDs: appointments
+        )
     }
 }
 
