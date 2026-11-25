@@ -12,7 +12,11 @@ Cue Studio's, `Config/Legal/operator.json` = Appolium Labs (Iago Xavier de Lima)
 ## 1. App legal texts
 - One owner per value:
   - operator: `BelloHub/Models/Legal/LegalOperator.swift` (three `static let`), kept equal to the JSON by
-    `BelloHubTests/Models/Legal/LegalOperatorTests.swift`, which reads `Config/Legal/operator.json` through `#filePath`.
+    `scripts/check-legal-status.py` (`check_operator`), which `scripts/test.sh` runs before every test run (fast, only,
+    full) and which also fails when the JSON lacks a value. The briefed unit test reading the JSON through `#filePath`
+    was written and ran, and failed with EPERM: the checkout is under ~/Desktop, which macOS privacy protection (TCC)
+    closes to the simulator. A test that works on one Mac and not another is no drift guard, so the comparison moved to
+    the gate script; it was proven to fail on a changed value ("Italia" -> "Italy").
     Why not bundle the JSON: `Config/` is outside the synchronized `BelloHub/` folder, so bundling needs either a copy
     phase or file reference in `project.pbxproj` (forbidden: build settings live in xcconfig) or a second, script-synced
     copy under `BelloHub/Resources/` plus runtime JSON decoding in a Manager. A constant plus a drift test keeps the JSON
@@ -24,7 +28,7 @@ Cue Studio's, `Config/Legal/operator.json` = Appolium Labs (Iago Xavier de Lima)
     Apple's locale data spells October "अक्तूबर" and Node's ICU "अक्टूबर" (same rule, different CLDR data). The Swift
     version also returns the version as written for a month outside 1...12 (JS would roll over or throw).
   - `LegalTextValues.forNotice(_:webBaseURL:)` assembles them; `LegalNoticeSheet` uses it.
-- Tests: `LegalOperatorTests`, `LegalEffectiveDateTests`, `LegalTextValuesTests` (including every bundled notice in
+- Tests: `LegalEffectiveDateTests`, `LegalTextValuesTests` (including every bundled notice in
   all 14 localizations filled with nothing pending).
 - Comments about H17 being pending updated in LegalTextValues, LegalTextRenderer, LegalTextRenderer+Build,
   LegalNoticeSheet. `scripts/check-legal-status.py` passes (98 documents); `legal/STATUS.md` open point 1 updated.

@@ -27,7 +27,7 @@ struct LegalTextValuesTests {
         let filled = LegalTextRenderer.fill(text.body, values: values, pending: .visible)
         #expect(filled.split(separator: "|") == [
             "Appolium Labs (Iago Xavier de Lima)", "appolium.labs@gmail.com", "Italia", "https://bellohub.app/x",
-            "outubro de 2026",
+            "outubro de 2026"
         ])
     }
 

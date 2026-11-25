@@ -302,7 +302,7 @@ opening a market is your call. Waves: `16-MARKETS.md` §2; update the "Market re
 ✅ **Done (2026-11-25).** `Config/Legal/operator.json` = *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`,
 `Italia` (owner: the same as Cue Studio). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
 `BELLO_STRICT_LEGAL=1`, so a missing value fails the build. The app fills its terms and privacy policy from
-`LegalOperator`, which `LegalOperatorTests` keeps equal to the JSON, with `{{WEB_BASE_URL}}` from the build and
+`LegalOperator`, which `scripts/check-legal-status.py` (run before every `scripts/test.sh`) keeps equal to the JSON, with `{{WEB_BASE_URL}}` from the build and
 `{{EFFECTIVE_DATE}}` by the web's rule; `LegalTextValuesTests` fills every bundled notice and finds nothing pending.
 `scripts/check-legal-status.py` passes. The operator is in Italy, so no EU representative is needed; a UK one may be
 (`legal/STATUS.md`).

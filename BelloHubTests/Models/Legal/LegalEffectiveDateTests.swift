@@ -19,7 +19,7 @@ struct LegalEffectiveDateTests {
         ("fr", "octobre 2026"),
         ("de", "Oktober 2026"),
         ("tr", "Ekim 2026"),
-        ("id", "Oktober 2026"),
+        ("id", "Oktober 2026")
     ])
     func monthAndYear(localization: String, expected: String) {
         #expect(LegalEffectiveDate.text(version: "2026-10", localization: localization) == expected)
@@ -35,8 +35,9 @@ struct LegalEffectiveDateTests {
     func nonLatinScripts() {
         let arabic = LegalEffectiveDate.text(version: "2026-10", localization: "ar")
         let hindi = LegalEffectiveDate.text(version: "2026-10", localization: "hi")
-        #expect(arabic.contains("أكتوبر") && !arabic.contains("October"))
-        #expect(hindi.hasPrefix("अक") && !hindi.contains("October"))
+        #expect(arabic.contains("أكتوبر") && !arabic.contains("October") && arabic.contains("2026"))
+        // Compared by scalars: Hindi conjuncts are one grapheme, so a Character prefix would not match.
+        #expect(hindi.unicodeScalars.contains { (0x0900...0x097F).contains($0.value) } && !hindi.contains("October"))
     }
 
     @Test("A version that is not a year and a month is shown as written")

@@ -4,6 +4,11 @@
 Checks the legal drafts under legal/ and prints a status table. Fails (exit 1) when a document or a localization is
 missing, a header field is absent, a placeholder is unknown, or a text makes a claim `docs/06-PRIVACY-SECURITY.md`
 section 12 forbids (absolute security, legal compliance). With --write it also rewrites the table in legal/STATUS.md.
+
+It also fails when Config/Legal/operator.json (the one source of the operator, read by the web build) lacks a value or
+differs from BelloHub/Models/Legal/LegalOperator.swift. That comparison is here, not in a unit test, because the
+simulator may not read the checkout (macOS privacy protection of Desktop and Documents denies it), and test.sh runs this
+script before every test run.
 """
 import os
 import re
@@ -21,6 +26,8 @@ PLACEHOLDERS = {"OPERATOR_NAME", "OPERATOR_EMAIL", "OPERATOR_ADDRESS", "WEB_BASE
 FORBIDDEN = ["unhackable", "impossible to intercept", "100% secure", "military-grade", "fully compliant",
              "gdpr compliant", "gdpr-compliant", "lgpd compliant", "guaranteed secure"]
 BEGIN, END = "<!-- table:start -->", "<!-- table:end -->"
+OPERATOR_JSON = os.path.join(ROOT, "Config", "Legal", "operator.json")
+OPERATOR_SWIFT = os.path.join(ROOT, "BelloHub", "Models", "Legal", "LegalOperator.swift")
 
 
 # The European set (docs/16-MARKETS.md section 2): a common GDPR core plus a national annex. From version 2026-10-2
@@ -47,8 +54,31 @@ def parse(path):
     return header, match.group(2)
 
 
+def check_operator(errors):
+    """operator.json has the three values and LegalOperator.swift holds exactly the same ones."""
+    import json
+    try:
+        with open(OPERATOR_JSON, encoding="utf-8") as handle:
+            source = json.load(handle)
+    except (OSError, ValueError) as error:
+        errors.append(f"Config/Legal/operator.json: unreadable ({error})")
+        return
+    with open(OPERATOR_SWIFT, encoding="utf-8") as handle:
+        swift = handle.read()
+    for key in ("name", "email", "address"):
+        value = source.get(key)
+        if not isinstance(value, str) or not value.strip():
+            errors.append(f"Config/Legal/operator.json: '{key}' is missing")
+            continue
+        match = re.search(r'static let ' + key + r' = "((?:[^"\\]|\\.)*)"', swift)
+        found = json.loads(f'"{match.group(1)}"') if match else None
+        if found != value:
+            errors.append(f"LegalOperator.{key} is {found!r}, Config/Legal/operator.json says {value!r}: copy the JSON value")
+
+
 def main():
     errors, rows = [], []
+    check_operator(errors)
     for document in DOCUMENTS:
         for localization in LOCALIZATIONS:
             folder = os.path.join(LEGAL, document, localization)

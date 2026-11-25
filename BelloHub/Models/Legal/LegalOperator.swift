@@ -7,8 +7,9 @@
 /// `{{OPERATOR_ADDRESS}}`). The source is `Config/Legal/operator.json`, which the web build reads as well
 /// (`web/scripts/build-legal.ts`). The app keeps these three values in code instead of bundling the file because
 /// `Config/` sits outside the synchronized app folder: bundling it would take a copy phase in `project.pbxproj` (build
-/// settings live in xcconfig) or a second, synced copy of the file. `LegalOperatorTests` reads the JSON from the
-/// repository and fails as soon as the two differ, so the JSON stays the one place to change them.
+/// settings live in xcconfig) or a second, synced copy of the file. `scripts/check-legal-status.py`, which
+/// `scripts/test.sh` runs before every test run, fails as soon as the two differ, so the JSON stays the one place to
+/// change them.
 /// Owner's decision of 2026-11-25: the same operator as Cue Studio.
 enum LegalOperator {
     static let name = "Appolium Labs (Iago Xavier de Lima)"
