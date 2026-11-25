@@ -18277,6 +18277,96 @@
         }
       }
     },
+    "appointment.error.undoTooLate" : {
+      "comment" : "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancellation after the 15 minutes the undo is offered.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن التراجع عن هذا إلا بعد التغيير مباشرة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das lässt sich nur direkt nach der Änderung rückgängig machen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can only be undone right after the change."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This can only be undone right after the change."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esto solo se puede deshacer justo después del cambio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette action ne peut être annulée que juste après le changement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसे बदलाव के तुरंत बाद ही पलटा जा सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini hanya bisa dibatalkan tepat setelah perubahan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Si può annullare solo subito dopo la modifica."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isso só pode ser desfeito logo depois da mudança."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Isto só pode ser anulado logo a seguir à alteração."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu yalnızca değişiklikten hemen sonra geri alınabilir."
+          }
+        }
+      }
+    },
     "appointment.guests" : {
       "comment" : "Label of the guests booked with the visit.",
       "extractionState" : "manual",
@@ -22958,181 +23048,181 @@
       }
     },
     "appointmentEdit.service.locked" : {
-      "comment" : "Edit appointment sheet: under the service of a visit the client booked through her link; the service cannot be changed.",
+      "comment" : "Edit appointment sheet: under the service of a visit the client booked through her link; the service, add-ons and number of guests cannot be changed (guest names can).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجز العميل هذه الخدمة عبر رابطك، لذا تبقى كما حُجزت."
+            "value" : "حجز العميل عبر رابطك، لذا تبقى الخدمة والإضافات وعدد المرافقين كما حُجزت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kundschaft hat diese Leistung über deinen Link gebucht, deshalb bleibt sie wie gebucht."
+            "value" : "Die Kundschaft hat über deinen Link gebucht, deshalb bleiben Leistung, Zusatzleistungen und Anzahl der Begleitungen wie gebucht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "The client booked this through your link, so the service, add-ons and number of guests stay as booked."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "The client booked this through your link, so the service, add-ons and number of guests stay as booked."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó con tu enlace, así que el servicio, los complementos y el número de acompañantes quedan como se reservaron."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó con tu enlace, así que el servicio, los adicionales y el número de acompañantes quedan como se reservaron."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó con tu enlace, así que el servicio, los adicionales y el número de acompañantes quedan como se reservaron."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le client a réservé cette prestation via votre lien : elle reste telle quelle."
+            "value" : "Le client a réservé via votre lien : la prestation, les suppléments et le nombre d'accompagnants restent tels quels."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट ने यह सेवा आपके लिंक से बुक की है, इसलिए यह वैसी ही रहती है।"
+            "value" : "क्लाइंट ने आपके लिंक से बुक किया है, इसलिए सेवा, अतिरिक्त सेवाएँ और साथ आने वालों की संख्या वैसी ही रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien memesan layanan ini lewat tautanmu, jadi tetap seperti yang dipesan."
+            "value" : "Klien memesan lewat tautanmu, jadi layanan, tambahan, dan jumlah pendamping tetap seperti yang dipesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il cliente ha prenotato questo servizio dal tuo link, quindi resta come prenotato."
+            "value" : "Il cliente ha prenotato dal tuo link, quindi servizio, extra e numero di accompagnatori restano come prenotati."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente agendou este serviço pelo seu link, então ele fica como foi agendado."
+            "value" : "O cliente agendou pelo seu link, então o serviço, os adicionais e o número de acompanhantes ficam como foram agendados."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente marcou este serviço pelo seu link, por isso fica como foi marcado."
+            "value" : "O cliente marcou pelo seu link, por isso o serviço, os extras e o número de acompanhantes ficam como foram marcados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri bu hizmeti bağlantınız üzerinden rezerve etti, bu yüzden rezerve edildiği gibi kalır."
+            "value" : "Müşteri bağlantınız üzerinden rezerve etti, bu yüzden hizmet, ek hizmetler ve refakatçi sayısı rezerve edildiği gibi kalır."
           }
         }
       }
     },
     "appointmentEdit.service.lockedOnPage" : {
-      "comment" : "Edit appointment sheet: under the service of a visit she booked herself that her booking page already holds (registered on the server); the service cannot be changed.",
+      "comment" : "Edit appointment sheet: under the service of a visit she booked herself that her booking page already holds (registered on the server); the service, add-ons and number of guests cannot be changed (guest names can).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد موجود بالفعل في صفحة الحجز، لذا تبقى الخدمة كما حُجزت."
+            "value" : "هذا الموعد موجود بالفعل في صفحة الحجز، لذا تبقى الخدمة والإضافات وعدد المرافقين كما حُجزت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Termin steht schon auf deiner Buchungsseite, deshalb bleibt die Leistung wie gebucht."
+            "value" : "Dieser Termin steht schon auf deiner Buchungsseite, deshalb bleiben Leistung, Zusatzleistungen und Anzahl der Begleitungen wie gebucht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
+            "value" : "This visit is already on your booking page, so the service, add-ons and number of guests stay as booked."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
+            "value" : "This visit is already on your booking page, so the service, add-ons and number of guests stay as booked."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se reservó."
+            "value" : "Esta cita ya está en tu página de reservas, así que el servicio, los complementos y el número de acompañantes quedan como se reservaron."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
+            "value" : "Esta cita ya está en tu página de reservas, así que el servicio, los adicionales y el número de acompañantes quedan como se agendaron."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
+            "value" : "Esta cita ya está en tu página de reservas, así que el servicio, los adicionales y el número de acompañantes quedan como se agendaron."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous est déjà sur votre page de réservation : la prestation reste telle quelle."
+            "value" : "Ce rendez-vous est déjà sur votre page de réservation : la prestation, les suppléments et le nombre d'accompagnants restent tels quels."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर पहले से है, इसलिए सेवा वैसी ही रहती है जैसी बुक हुई थी।"
+            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर पहले से है, इसलिए सेवा, अतिरिक्त सेवाएँ और साथ आने वालों की संख्या वैसी ही रहती हैं जैसी बुक हुई थीं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini sudah ada di halaman pemesananmu, jadi layanannya tetap seperti yang dipesan."
+            "value" : "Janji temu ini sudah ada di halaman pemesananmu, jadi layanan, tambahan, dan jumlah pendamping tetap seperti yang dipesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo appuntamento è già sulla tua pagina di prenotazione, quindi il servizio resta come prenotato."
+            "value" : "Questo appuntamento è già sulla tua pagina di prenotazione, quindi servizio, extra e numero di accompagnatori restano come prenotati."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este atendimento já está na sua página de agendamento, então o serviço fica como foi agendado."
+            "value" : "Este atendimento já está na sua página de agendamento, então o serviço, os adicionais e o número de acompanhantes ficam como foram agendados."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação já está na sua página de marcações, por isso o serviço fica como foi marcado."
+            "value" : "Esta marcação já está na sua página de marcações, por isso o serviço, os extras e o número de acompanhantes ficam como foram marcados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu zaten randevu sayfanızda, bu yüzden hizmet alındığı gibi kalır."
+            "value" : "Bu randevu zaten randevu sayfanızda, bu yüzden hizmet, ek hizmetler ve refakatçi sayısı alındığı gibi kalır."
           }
         }
       }

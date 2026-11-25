@@ -157,6 +157,22 @@
    "Kirim pesan ke %@",
    "%@ को मैसेज करें",
    "مراسلة %@"
+  ],
+  [
+   "appointment.error.undoTooLate",
+   "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancellation after the 15 minutes the undo is offered.",
+   "This can only be undone right after the change.",
+   "Isso só pode ser desfeito logo depois da mudança.",
+   "Isto só pode ser anulado logo a seguir à alteração.",
+   "Esto solo se puede deshacer justo después del cambio.",
+   "Esto solo se puede deshacer justo después del cambio.",
+   "Si può annullare solo subito dopo la modifica.",
+   "Cette action ne peut être annulée que juste après le changement.",
+   "Das lässt sich nur direkt nach der Änderung rückgängig machen.",
+   "Bu yalnızca değişiklikten hemen sonra geri alınabilir.",
+   "Ini hanya bisa dibatalkan tepat setelah perubahan.",
+   "इसे बदलाव के तुरंत बाद ही पलटा जा सकता है।",
+   "لا يمكن التراجع عن هذا إلا بعد التغيير مباشرة."
   ]
  ]
 }

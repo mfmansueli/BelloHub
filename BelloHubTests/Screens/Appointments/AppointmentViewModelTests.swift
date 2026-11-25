@@ -67,6 +67,25 @@ struct AppointmentViewModelTests {
         #expect(!model.offersToRegister)
     }
 
+    @Test("An undo tapped after its window says it can only be undone right after the change, and stays closed")
+    func undoTooLate() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: -3)
+        try await store.appointments.complete(id: visit.id, now: store.now)
+        let later = store.now.addingTimeInterval(AppointmentTransitions.undoWindow + 60)
+        let model = AppointmentViewModel(
+            appointmentID: visit.id, appointments: store.appointments, vault: store.vault, profile: store.profile,
+            setup: store.setup, catalogProvider: FakeHealthFormCatalogProvider(), now: { later }
+        )
+        await model.refreshAsync()
+
+        await model.reopenAsync()
+
+        #expect(model.actionErrorMessage == "This can only be undone right after the change.")
+        #expect(try await store.visit(visit.id)?.status == .completed)
+        #expect(model.layout?.secondary.contains(.undoComplete) == false)
+    }
+
     @Test("A no-show of a link visit undone: the server's count forgets the mark")
     func undoesANoShowOfALinkVisit() async throws {
         let store = await AppointmentTestStore()
