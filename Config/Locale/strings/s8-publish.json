@@ -140,7 +140,7 @@
    "Önce adresinizi seçin.",
    "Pilih alamat kamu terlebih dahulu.",
    "पहले अपना पता चुनें।",
-   "اختر عنوانك أولًا."
+   "يلزم اختيار عنوانك أولًا."
   ],
   [
    "publish.error.needsService",
@@ -156,7 +156,7 @@
    "Sayfanızı yayına almak için en az bir etkin hizmet ekleyin.",
    "Tambahkan minimal satu layanan aktif agar halaman kamu bisa online.",
    "पेज ऑनलाइन करने के लिए कम से कम एक सक्रिय सेवा जोड़ें।",
-   "أضف خدمة نشطة واحدة على الأقل لتفعيل صفحتك."
+   "لتفعيل صفحتك، يلزم إضافة خدمة نشطة واحدة على الأقل."
   ],
   [
    "publish.error.addressTaken",
@@ -172,7 +172,7 @@
    "Bu adres kullanımda. Başka bir adres seçin.",
    "Alamat itu sudah dipakai. Pilih yang lain.",
    "यह पता पहले से लिया जा चुका है। कोई और चुनें।",
-   "هذا العنوان مستخدم. اختر عنوانًا آخر."
+   "هذا العنوان مستخدم. يمكن اختيار عنوان آخر."
   ],
   [
    "publish.error.signedOut",
@@ -188,7 +188,7 @@
    "Sayfanızı yayınlamak için yeniden giriş yapın.",
    "Masuk lagi untuk menerbitkan halaman kamu.",
    "पेज प्रकाशित करने के लिए फिर से साइन इन करें।",
-   "سجّل الدخول مرة أخرى لنشر صفحتك."
+   "لنشر صفحتك، يلزم تسجيل الدخول مرة أخرى."
   ],
   [
    "publish.error.locked",
@@ -204,7 +204,7 @@
    "Sayfanızı yayınlamak için Bello Hub kilidini açın.",
    "Buka kunci Bello Hub untuk menerbitkan halaman kamu.",
    "पेज प्रकाशित करने के लिए Bello Hub अनलॉक करें।",
-   "افتح قفل Bello Hub لنشر صفحتك."
+   "لنشر صفحتك، يلزم فتح قفل Bello Hub."
   ],
   [
    "publish.error.busy",
@@ -252,7 +252,7 @@
    "Bağlantı yok. Sayfanız henüz çevrimiçi değil. Bağlandığınızda yeniden deneyin.",
    "Tidak ada koneksi. Halaman kamu belum online. Coba lagi saat kamu terhubung.",
    "कनेक्शन नहीं है। आपका पेज अभी ऑनलाइन नहीं है। कनेक्ट होने पर फिर कोशिश करें।",
-   "لا يوجد اتصال. صفحتك ليست متصلة بعد. حاول مرة أخرى عند عودة الاتصال."
+   "لا يوجد اتصال. صفحتك ليست منشورة بعد. يُرجى المحاولة مرة أخرى عند عودة الاتصال."
   ],
   [
    "publish.error.rejected",
@@ -268,7 +268,7 @@
    "Sayfanız yayınlanamadı. Bilgilerinizi kontrol edip yeniden deneyin.",
    "Halaman kamu tidak dapat diterbitkan. Periksa data kamu dan coba lagi.",
    "आपका पेज प्रकाशित नहीं हो सका। अपनी जानकारी जाँचें और फिर कोशिश करें।",
-   "تعذّر نشر صفحتك. تحقق من بياناتك وحاول مرة أخرى."
+   "تعذّر نشر صفحتك. يُرجى التحقق من بياناتك والمحاولة مرة أخرى."
   ],
   [
    "publish.action.goOnline",

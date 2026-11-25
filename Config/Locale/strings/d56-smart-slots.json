@@ -76,7 +76,7 @@
    "Günümü sıkı tut",
    "Jaga hari saya tetap padat",
    "मेरा दिन सघन रखें",
-   "اجعل يومي متصلًا"
+   "إبقاء يومي متصلًا"
   ],
   [
    "bookingSettings.rules.compactHint",
@@ -204,7 +204,7 @@
    "Etki ederken boştasınız, örneğin boya beklerken. Bu sürede başka bir müşteriyle ilgilenebilirsiniz.",
    "Kamu bebas saat proses berjalan, misalnya pewarna rambut. Klien lain bisa dilayani saat itu.",
    "जब यह असर करता है तब आप खाली रहती हैं, जैसे रंग का चढ़ना। उस समय दूसरी क्लाइंट को देखा जा सकता है।",
-   "تكونين متفرغة أثناء مفعوله، مثل تفاعل الصبغة. يمكن خدمة عميلة أخرى في هذا الوقت."
+   "وقت المفعول وقت فراغ لك، مثل تفاعل الصبغة. يمكن خدمة عميلة أخرى في هذا الوقت."
   ],
   [
    "services.timing.processingLength",

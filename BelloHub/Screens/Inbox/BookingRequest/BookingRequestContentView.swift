@@ -153,7 +153,8 @@ struct BookingRequestContentView: View {
                 message: Text(LocalizedStringResource(
                     "bookingRequest.reason.planNeeded.message",
                     defaultValue: """
-                    With Bello Hub Pro you can accept \(name) and every new client after. Tap Approve to see the plan.
+                    Bello Hub Pro lets you accept \(name) and every new client from now on. \
+                    Tap Approve to see the plan; once you subscribe, the request is approved.
                     """
                 ).localized(in: locale))
             )

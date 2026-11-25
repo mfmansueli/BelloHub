@@ -253,7 +253,7 @@
    "Gününüzü kontrol altında tutun",
    "Pantau harimu",
    "अपने दिन पर नज़र रखें",
-   "ابقَ على اطلاع بيومك"
+   "يومك تحت نظرك دائمًا"
   ],
   [
    "alerts.permission.denied.action",
@@ -365,7 +365,7 @@
    "%1$@ saat %2$@. Başlamadan önce önemli noktalara göz atın.",
    "%1$@ pukul %2$@. Tinjau hal penting sebelum mulai.",
    "%1$@ %2$@ बजे। शुरू करने से पहले ज़रूरी बातें देख लें।",
-   "%1$@ في %2$@. راجع المهم قبل أن تبدأ."
+   "%1$@ في %2$@. مراجعة المهم قبل البدء."
   ],
   [
    "alerts.upcoming.title",
@@ -445,7 +445,7 @@
    "Okuyun, isterseniz değiştirin, sonra WhatsApp’ı açın.",
    "Baca, ubah jika perlu, lalu buka WhatsApp.",
    "इसे पढ़ें, चाहें तो बदलें, फिर WhatsApp खोलें।",
-   "اقرأها وعدّلها إن شئت ثم افتح واتساب."
+   "قراءتها وتعديلها عند الحاجة، ثم فتح واتساب."
   ],
   [
    "clientMessage.subtitle.noNumber",
@@ -509,7 +509,7 @@
    "Kimin olduğunu görmek ve tebrik göndermek için Bello Hub’ı açın.",
    "Buka Bello Hub untuk melihat siapa dan mengirim ucapan.",
    "कौन है यह देखने और बधाई भेजने के लिए Bello Hub खोलें।",
-   "افتح Bello Hub لترى من هو وترسل تهانيك."
+   "التفاصيل وإرسال التهاني في Bello Hub."
   ],
   [
    "notification.birthday.title",
@@ -606,7 +606,7 @@
    "Neleri hazırlayacağınızı görmek için Bello Hub’ı açın.",
    "Buka Bello Hub untuk melihat apa yang perlu disiapkan.",
    "क्या तैयार करना है यह देखने के लिए Bello Hub खोलें।",
-   "افتح Bello Hub لترى ما يجب تحضيره."
+   "في Bello Hub ما يلزم تحضيره."
   ],
   [
    "notification.nextVisit.title",
