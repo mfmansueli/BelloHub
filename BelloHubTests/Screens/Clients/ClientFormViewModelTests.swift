@@ -47,7 +47,9 @@ struct ClientFormViewModelTests {
         _ model: ClientFormViewModel, phone: String = "11 98123-4410", email: String = "ana@example.com"
     ) {
         model.draft.phone = phone
+        model.draft.confirmPhone = phone
         model.draft.email = email
+        model.draft.confirmEmail = email
     }
 
     // MARK: - New client
@@ -94,22 +96,10 @@ struct ClientFormViewModelTests {
         #expect(model.phoneFailure == .tooShort && registrar.registered.isEmpty)
 
         model.draft.phone = "(11) 98123-4410"
+        model.draft.confirmPhone = "(11) 98123-4410"
         #expect(model.phoneFailure == nil)
         await model.saveAsync()
         #expect(registrar.registered.first?.phoneE164 == "+5511981234410")
-    }
-
-    @Test("The number she typed shows as it will be saved while she types, before any tap on Save")
-    func phoneAsSavedWhileTyping() async throws {
-        let world = try await ClientsWorld.make()
-        let model = newModel(world, registrar: FakeClientRegistrar())
-        #expect(model.phoneAsSaved == nil)
-
-        model.draft.phone = "11981234410"
-        #expect(model.phoneAsSaved?.filter(\.isNumber) == "5511981234410")
-
-        model.draft.phone = "123"
-        #expect(model.phoneAsSaved == nil)
     }
 
     @Test("The number is read in the business region: a Portuguese professional reads it as Portuguese")
@@ -153,9 +143,11 @@ struct ClientFormViewModelTests {
         #expect(model.duplicateNotice == existing && model.finish == nil)
 
         model.draft.phone = "+5511981234411"
+        model.draft.confirmPhone = "+5511981234411"
         #expect(model.duplicateNotice == nil)
 
         model.draft.phone = "+5511981234410"
+        model.draft.confirmPhone = "+5511981234410"
         #expect(model.duplicateNotice == existing, "the same number brings the notice back")
     }
 

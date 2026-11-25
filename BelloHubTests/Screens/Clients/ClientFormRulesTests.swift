@@ -20,41 +20,31 @@ struct ClientFormRulesTests {
 
     // MARK: - Validation
 
-    @Test("Name, phone and email are required for a new client, each typed once")
+    @Test("Name, phone and email are required for a new client, with double-entry confirmation")
     func namePhoneAndEmailRequired() {
-        let valid = ClientFormDraft(name: "Ana Costa", phone: "11 98123-4410", email: "ana@example.com")
+        let valid = ClientFormDraft(
+            name: "Ana Costa", phone: "11 98123-4410", confirmPhone: "11 98123-4410",
+            email: "ana@example.com", confirmEmail: "ana@example.com"
+        )
         #expect(issues(valid).isEmpty)
 
         #expect(issues(ClientFormDraft(name: "Ana Costa")) == [.phoneMissing, .emailMissing])
         #expect(issues(ClientFormDraft(name: "   ")) == [.nameMissing, .phoneMissing, .emailMissing])
         #expect(issues(ClientFormDraft()) == [.nameMissing, .phoneMissing, .emailMissing])
-    }
 
-    @Test("Under the field the number shows as it will be saved, once it can be right")
-    func phoneAsSaved() {
-        let saved = brazil.phoneAsSaved(in: ClientFormDraft(phone: "(11) 98123-4410"))
-        #expect(saved == brazil.displayPhone("+5511981234410"))
-        let american = brazil.phoneAsSaved(in: ClientFormDraft(phone: "+1 415 555 2671"))
-        #expect(american == brazil.displayPhone("+14155552671"))
-        #expect(brazil.phoneAsSaved(in: ClientFormDraft(phone: "123")) == nil, "the field says what is wrong instead")
-        #expect(brazil.phoneAsSaved(in: ClientFormDraft(phone: "  ")) == nil)
-    }
-
-    @Test("An untouched number in an edit adds no line: it already reads the way it is saved")
-    func phoneAsSavedUntouched() {
-        let client = makeListedClient(name: "Ana", phone: "+5511981234410")
-        var draft = brazil.draft(for: client)
-        #expect(brazil.phoneAsSaved(in: draft, original: client) == nil)
-
-        draft.phone = "11 98123-4411"
-        #expect(brazil.phoneAsSaved(in: draft, original: client) == brazil.displayPhone("+5511981234411"))
+        let mismatch = ClientFormDraft(
+            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-9999",
+            email: "ana@example.com", confirmEmail: "other@example.com"
+        )
+        #expect(issues(mismatch) == [.phoneMismatch, .emailMismatch])
     }
 
     @Test("A national number is read in the business region and saved in international form")
     func phoneIsNormalizedWithTheBusinessRegion() throws {
         let client = try #require(brazil.newClient(
             from: ClientFormDraft(
-                name: "Ana", phone: "(11) 98123-4410", email: "ana@example.com"
+                name: "Ana", phone: "(11) 98123-4410", confirmPhone: "(11) 98123-4410",
+                email: "ana@example.com", confirmEmail: "ana@example.com"
             ),
             id: UUID(), now: TestClock.now, calendar: calendar
         ))
@@ -66,7 +56,8 @@ struct ClientFormRulesTests {
     func internationalNumberKeepsItsCountry() throws {
         let client = try #require(brazil.newClient(
             from: ClientFormDraft(
-                name: "Zoe", phone: "+1 415 555 2671", email: "zoe@example.com"
+                name: "Zoe", phone: "+1 415 555 2671", confirmPhone: "+1 415 555 2671",
+                email: "zoe@example.com", confirmEmail: "zoe@example.com"
             ),
             id: UUID(), now: TestClock.now, calendar: calendar
         ))
@@ -77,7 +68,8 @@ struct ClientFormRulesTests {
     @Test("A number that cannot be right is a problem next to the field, and nothing is built")
     func badPhone() {
         let draft = ClientFormDraft(
-            name: "Ana", phone: "123", email: "ana@example.com"
+            name: "Ana", phone: "123", confirmPhone: "123",
+            email: "ana@example.com", confirmEmail: "ana@example.com"
         )
 
         #expect(issues(draft) == [.phone(.tooShort)])
@@ -102,7 +94,8 @@ struct ClientFormRulesTests {
     func emailCheck(email: String, plausible: Bool) {
         #expect(ClientFormRules.isPlausibleEmail(email) == plausible)
         let found = issues(ClientFormDraft(
-            name: "Ana", phone: "11 98123-4410", email: email
+            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-4410",
+            email: email, confirmEmail: email
         ))
         #expect(found.contains(.emailInvalid) == !plausible)
     }
@@ -110,7 +103,7 @@ struct ClientFormRulesTests {
     @Test("A blank email is refused for new client, but an edit without email preserves nil")
     func blankEmail() throws {
         let newDraft = ClientFormDraft(
-            name: "Ana", phone: "11 98123-4410", email: "  "
+            name: "Ana", phone: "11 98123-4410", confirmPhone: "11 98123-4410", email: "  "
         )
         #expect(issues(newDraft).contains(.emailMissing))
 
@@ -127,8 +120,8 @@ struct ClientFormRulesTests {
         let id = UUID()
         let client = try #require(brazil.newClient(
             from: ClientFormDraft(
-                name: "  Ana Costa ", phone: "11 98123-4410",
-                email: "ana@example.com",
+                name: "  Ana Costa ", phone: "11 98123-4410", confirmPhone: "11 98123-4410",
+                email: "ana@example.com", confirmEmail: "ana@example.com",
                 tagIDs: [tag], importantNote: " Allergic to fragrance "
             ),
             id: id, now: TestClock.now, calendar: calendar
@@ -185,10 +178,12 @@ struct ClientFormRulesTests {
         var draft = brazil.draft(for: client)
 
         draft.phone = "12"
+        draft.confirmPhone = "12"
         #expect(brazil.updated(client, from: draft, now: TestClock.now, calendar: calendar) == nil)
         #expect(issues(draft, original: client) == [.phone(.tooShort)])
 
         draft.phone = ""
+        draft.confirmPhone = ""
         let cleared = try #require(brazil.updated(client, from: draft, now: TestClock.now, calendar: calendar))
         #expect(cleared.phoneE164 == nil)
     }

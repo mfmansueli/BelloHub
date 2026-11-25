@@ -8,18 +8,19 @@ import Foundation
 /// The rules of the new-client and edit-client forms with no UI: what is wrong with a draft, how a draft becomes a
 /// `Client`, and whether a draft changed. One owner (CLAUDE.md section 2): the screens and the ViewModel only ask here.
 ///
-/// A new client needs a name, a phone and an email; an edit may clear the phone or the email (an imported client may
-/// have neither). Each is typed once: a phone has to be a real number, normalized to international form with the
-/// **business region** as the default country (a number with `+` or `00` keeps its own), and the form shows the number
-/// as it will be saved (`phoneAsSaved`), which catches a typo better than typing it twice. An email is only checked
-/// lightly: a strict check would only turn a harmless typo into a blocked save.
+/// A name is required. The phone is optional, but a phone she typed has to be a real number: it is normalized to
+/// international form with the **business region** as the default country (a number with `+` or `00` keeps its own),
+/// and the problem is shown next to the field. An email is optional and only checked lightly: the app never mails
+/// anyone, so a strict check would only turn a harmless typo into a blocked save.
 struct ClientFormRules: Sendable {
     enum Issue: Hashable, Sendable {
         case nameMissing
         case phoneMissing
         case phone(PhoneNormalizer.Failure)
+        case phoneMismatch
         case emailMissing
         case emailInvalid
+        case emailMismatch
         case birthday(BirthdayInput.Problem)
     }
 
@@ -56,16 +57,24 @@ struct ClientFormRules: Sendable {
             if original == nil {
                 found.append(.phoneMissing)
             }
-        } else if let failure = phoneFailure(draft.phone, original: original) {
-            found.append(.phone(failure))
+        } else {
+            if let failure = phoneFailure(draft.phone, original: original) { found.append(.phone(failure)) }
+            let phoneDigits = draft.phone.filter(\.isNumber)
+            let confirmDigits = draft.confirmPhone.filter(\.isNumber)
+            if draft.confirmPhone.isEmpty || phoneDigits != confirmDigits {
+                found.append(.phoneMismatch)
+            }
         }
 
         if draft.email.isEmpty {
             if original == nil {
                 found.append(.emailMissing)
             }
-        } else if !Self.isPlausibleEmail(draft.email) {
-            found.append(.emailInvalid)
+        } else {
+            if !Self.isPlausibleEmail(draft.email) { found.append(.emailInvalid) }
+            if draft.confirmEmail.isEmpty || draft.email.lowercased() != draft.confirmEmail.lowercased() {
+                found.append(.emailMismatch)
+            }
         }
 
         if case .failure(let problem) = draft.birthday.resolve(currentYear: calendar.component(.year, from: now)) {
@@ -76,16 +85,6 @@ struct ClientFormRules: Sendable {
 
     func phoneIssue(in draft: ClientFormDraft, original: Client? = nil) -> PhoneNormalizer.Failure? {
         phoneFailure(draft.phone.trimmingCharacters(in: .whitespacesAndNewlines), original: original)
-    }
-
-    /// The number as it will be saved and used (international form, the country's grouping), shown under the field
-    /// while she types. Nil while the field is empty or the number cannot be right (the field says why), and when it
-    /// already reads exactly like that (an untouched edit), so the line only appears when it tells her something.
-    func phoneAsSaved(in draft: ClientFormDraft, original: Client? = nil) -> String? {
-        let input = draft.phone.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard case .success(let e164?) = resolvedPhone(input, original: original) else { return nil }
-        let shown = displayPhone(e164)
-        return shown == input ? nil : shown
     }
 
     /// A light check: one `@`, something before it, and a dot inside the domain with letters on both sides.
@@ -142,7 +141,7 @@ struct ClientFormRules: Sendable {
         let phone = client.phoneE164.map(displayPhone) ?? ""
         let email = client.email ?? ""
         return ClientFormDraft(
-            name: client.name, phone: phone, email: email,
+            name: client.name, phone: phone, confirmPhone: phone, email: email, confirmEmail: email,
             tagIDs: client.tagIDs, importantNote: client.importantNote ?? "", birthday: BirthdayInput(client.birthday),
             onlineBookingStopped: client.onlineBookingStopped, stopReason: client.stopReason ?? "",
             remindersEnabled: client.remindersEnabled
