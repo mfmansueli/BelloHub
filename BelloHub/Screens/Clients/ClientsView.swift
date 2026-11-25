@@ -95,7 +95,7 @@ struct ClientsView: View {
         ScrollView {
             EmptyState(
                 icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clients.error.retry", action: viewModel.refresh
+                actionTitle: "clients.error.retry", action: viewModel.retry
             )
             .padding(.horizontal, Spacing.gutter)
         }

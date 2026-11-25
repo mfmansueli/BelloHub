@@ -230,4 +230,21 @@ struct ClientsViewModelTests {
         model.stopListening()
         #expect(model.isLoading && model.visible.isEmpty && model.isEmpty)
     }
+
+    @Test("Try again starts the watch again: a client saved afterwards still shows (CLI-16)")
+    func retryRestartsTheWatch() async throws {
+        let world = try await ClientsWorld.make()
+        let model = makeModel(world)
+        try await world.repository.save(makeListedClient(name: "Ana"))
+        model.startListening()
+        defer { model.stopListening() }
+        #expect(await loaded(model))
+
+        model.retry()
+        #expect(await loaded(model))
+        try await world.repository.save(makeListedClient(name: "Bia"))
+
+        #expect(await Wait.untilMain { model.count == 2 }, "the watch did not come back after Try again")
+        #expect(model.errorMessage == nil)
+    }
 }

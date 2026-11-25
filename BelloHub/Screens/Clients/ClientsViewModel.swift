@@ -149,9 +149,13 @@ final class ClientsViewModel {
 
     // MARK: - Refresh
 
-    /// Fire-and-forget entry point for the retry button (CLAUDE.md section 2).
-    func refresh() {
-        Task { await refreshAsync() }
+    /// "Try again" on the error screen (CLI-16): stops the watch and starts it again from nothing, so a first start
+    /// that failed (a read error the watch swallowed, a stream that ended) never leaves a list that stays empty.
+    func retry() {
+        listeners.cancelAll()
+        isLoading = true
+        errorMessage = nil
+        startListening()
     }
 
     /// Reads the vault again and says so when it cannot: the watch swallows read errors (a locked vault would look like
