@@ -24,7 +24,8 @@ commit and the app one commit for the three.
 Runs: `scripts/test.sh fast` green (2761); `scripts/test.sh only` for `NotificationSettingsUITests`,
 `AppointmentUITests` and the two `BookingStatusUITests` link-visit tests green; functions unit 1036 green, each new or
 touched integration file green on the emulator; `scripts/test-web.sh quick` green; Playwright `booking.spec`,
-`a11y.spec`, `whatsapp.spec` green. See the end for the final full server and web runs.
+`a11y.spec`, `whatsapp.spec` green. Final runs: `scripts/test-firebase.sh static`, `unit` (1036) and `emulator` (67 rules,
+369 use cases) green, `scripts/check-server-contract.sh` in sync, `scripts/test-web.sh quick` green.
 
 ## Decisions and assumptions
 
