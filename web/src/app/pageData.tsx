@@ -10,6 +10,7 @@ import type { PublicProfile } from '../api/types';
 import { FullState, SkeletonScreen } from '../components/Feedback';
 import { languageForPage, setLanguage, useI18n } from '../i18n';
 import { ProfessionalProvider } from './context';
+import { parseRoute, routeStore } from './router';
 import { useAsync } from './useAsync';
 
 /** One request per slug (the client caches it); a failure is forgotten so a retry asks again. */
@@ -35,6 +36,16 @@ export function SlugLayout({ slug, children }: SlugLayoutProps): JSX.Element {
   useEffect(() => {
     if (wanted !== null && wanted !== locale) void setLanguage(wanted);
   }, [wanted, locale]);
+  // D62-10: an address she left answers with her new page; the address bar shows where it lives now (same step and
+  // query, so an offer link keeps working), and the old address is not kept in the history.
+  const moved = profile !== null && profile.slug !== slug ? profile.slug : null;
+  useEffect(() => {
+    if (moved === null) return;
+    const rest = window.location.pathname.split('/').slice(2).join('/');
+    const path = `/${moved}${rest === '' ? '' : `/${rest}`}`;
+    window.history.replaceState(null, '', path + window.location.search + window.location.hash);
+    routeStore.set(parseRoute(path));
+  }, [moved]);
 
   if (state.status === 'error') {
     const notFound = state.error instanceof ApiError && state.error.code === 'notFound';
@@ -49,6 +60,6 @@ export function SlugLayout({ slug, children }: SlugLayoutProps): JSX.Element {
       />
     );
   }
-  if (profile === null || !ready || wanted !== locale) return <SkeletonScreen />;
+  if (profile === null || !ready || wanted !== locale || moved !== null) return <SkeletonScreen />;
   return <ProfessionalProvider professional={profile}>{children(profile)}</ProfessionalProvider>;
 }

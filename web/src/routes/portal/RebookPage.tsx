@@ -16,11 +16,12 @@ import { currentRebookMinutes, rebookOfferState, type RebookOfferState } from '.
 import { loadPublicPage } from '../../app/pageData';
 import { manageRoute, routePath, type Route } from '../../app/router';
 import { groupByDay } from '../../app/booking/slotDays';
-import { Button, ExternalLink, LinkButton } from '../../components/Button';
+import { Button, LinkButton } from '../../components/Button';
 import { DayStrip } from '../../components/Calendar';
 import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { Avatar, Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
+import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -149,11 +150,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
         <LinkButton to={{ kind: 'slug', slug: pro.slug, step: 'home' }} testId="choose-current-service">
           {t('bk1.book')}
         </LinkButton>
-        {message === null ? null : (
-          <ExternalLink href={message} variant="secondary" testId="message-pro">
-            {t('bk1.messageWa', { name: pro.firstName })}
-          </ExternalLink>
-        )}
+        <MessageButton url={message} name={pro.firstName} variant="secondary" />
         <Footer />
       </Screen>
     );
@@ -203,19 +200,14 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
     const sent = result.status === 'pendingApproval';
     return (
       <Screen
-        bar={
-          sent || message === null ? undefined : (
-            <ExternalLink href={message} variant="primary" testId="message-pro">
-              {t('bk1.messageWa', { name: pro.firstName })}
-            </ExternalLink>
-          )
-        }
+        bar={sent || message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}
       >
         <div class="stack">
           <Seal tone="amber" />
           <Title>{sent ? t('cl3.sentTitle') : t('bk10.blocked.title')}</Title>
           <p class="lead" data-testid="done-text">{sent ? t('cl3.sentText', { name: pro.firstName, service: info.service.name }) : t('cl3.pausedGate', { name: pro.firstName })}</p>
         </div>
+        {sent || message !== null ? null : <NoMessageNumber name={pro.firstName} />}
         <LinkButton to={info.back} variant="secondary">{t('cl3.back')}</LinkButton>
         <Footer />
       </Screen>

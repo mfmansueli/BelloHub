@@ -14,7 +14,10 @@ export type EmailTemplateId =
   | 'bookingApproved'
   | 'bookingDeclined'
   | 'bookingCancelled'
-  | 'bookingMoved';
+  | 'bookingMoved'
+  | 'bookingReminder'
+  | 'rescheduleDeclined'
+  | 'requestExpired';
 
 export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'verificationCode',
@@ -23,7 +26,10 @@ export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'bookingApproved',
   'bookingDeclined',
   'bookingCancelled',
-  'bookingMoved'
+  'bookingMoved',
+  'bookingReminder',
+  'rescheduleDeclined',
+  'requestExpired'
 ];
 
 export interface EmailText {
@@ -67,6 +73,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Seu horário com {professional} mudou',
       body: '{professional} mudou o seu horário de {service} para {when}.\n\nSe esse horário não funcionar, use seu link pessoal para remarcar ou cancelar:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Amanhã: {service} com {professional}',
+      body: 'Lembrete: {service} com {professional}, {when}.\n\nPrecisa remarcar ou cancelar? Use seu link pessoal:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} não pôde mudar o seu horário',
+      body: '{professional} não conseguiu mudar o seu horário de {service} para a hora que você pediu. Seu horário continua marcado para {when}.\n\nPara ver ou pedir outra mudança, use seu link pessoal:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Seu pedido para {professional} não foi confirmado a tempo',
+      body: 'Seu pedido de {service} para {when} não foi confirmado a tempo, então o horário ficou livre de novo. Você pode agendar outra vez aqui:\n{link}'
     }
   },
   'pt-PT': {
@@ -97,6 +115,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'A sua marcação com {professional} mudou',
       body: '{professional} alterou a sua marcação de {service} para {when}.\n\nSe esta hora não lhe servir, use o seu link pessoal para alterar ou desmarcar:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Amanhã: {service} com {professional}',
+      body: 'Lembrete: {service} com {professional}, {when}.\n\nPrecisa de alterar ou desmarcar? Use o seu link pessoal:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} não pôde alterar a sua marcação',
+      body: '{professional} não conseguiu passar a sua marcação de {service} para a hora que pediu. A sua marcação mantém-se em {when}.\n\nPara a ver ou pedir outra alteração, use o seu link pessoal:\n{link}'
+    },
+    requestExpired: {
+      subject: 'O seu pedido para {professional} não foi confirmado a tempo',
+      body: 'O seu pedido de {service} para {when} não foi confirmado a tempo, por isso a hora ficou novamente livre. Pode voltar a marcar aqui:\n{link}'
     }
   },
   'es-MX': {
@@ -127,6 +157,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Tu cita con {professional} cambió',
       body: '{professional} cambió tu cita de {service} a {when}.\n\nSi ese horario no te funciona, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Mañana: {service} con {professional}',
+      body: 'Recordatorio: {service} con {professional}, {when}.\n\n¿Necesitas cambiarla o cancelarla? Usa tu enlace personal:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} no pudo cambiar tu cita',
+      body: '{professional} no pudo mover tu cita de {service} al horario que pediste. Tu cita sigue el {when}.\n\nPara verla o pedir otro cambio, usa tu enlace personal:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Tu solicitud para {professional} no se confirmó a tiempo',
+      body: 'Tu solicitud de {service} para {when} no se confirmó a tiempo, así que el horario quedó libre de nuevo. Puedes agendar otra vez aquí:\n{link}'
     }
   },
   es: {
@@ -157,6 +199,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Tu cita con {professional} ha cambiado',
       body: '{professional} ha cambiado tu cita de {service} a {when}.\n\nSi esa hora no te va bien, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Mañana: {service} con {professional}',
+      body: 'Recordatorio: {service} con {professional}, {when}.\n\n¿Necesitas cambiarla o cancelarla? Usa tu enlace personal:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} no ha podido cambiar tu cita',
+      body: '{professional} no ha podido mover tu cita de {service} a la hora que pediste. Tu cita sigue el {when}.\n\nPara verla o pedir otro cambio, usa tu enlace personal:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Tu solicitud para {professional} no se ha confirmado a tiempo',
+      body: 'Tu solicitud de {service} para {when} no se ha confirmado a tiempo, así que esa hora vuelve a estar libre. Puedes reservar de nuevo aquí:\n{link}'
     }
   },
   en: {
@@ -187,6 +241,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Your appointment with {professional} was moved',
       body: '{professional} moved your {service} appointment to {when}.\n\nIf that time does not work, use your personal link to change or cancel:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Tomorrow: {service} with {professional}',
+      body: 'A reminder: {service} with {professional}, {when}.\n\nNeed to change or cancel? Use your personal link:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} could not move your appointment',
+      body: '{professional} could not move your {service} to the time you asked for. Your appointment stays on {when}.\n\nTo see it or ask for another change, use your personal link:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Your request to {professional} was not confirmed in time',
+      body: 'Your request for {service} on {when} was not confirmed in time, so the time is free again. You can book again here:\n{link}'
     }
   },
   it: {
@@ -217,6 +283,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Il tuo appuntamento con {professional} è stato spostato',
       body: "{professional} ha spostato il tuo appuntamento di {service} a {when}.\n\nSe quell'orario non va bene, usa il tuo link personale per modificarlo o annullarlo:\n{link}"
+    },
+    bookingReminder: {
+      subject: 'Domani: {service} con {professional}',
+      body: 'Promemoria: {service} con {professional}, {when}.\n\nDevi spostarlo o annullarlo? Usa il tuo link personale:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} non ha potuto spostare il tuo appuntamento',
+      body: '{professional} non ha potuto spostare il tuo {service} all\'orario che hai chiesto. Il tuo appuntamento resta il {when}.\n\nPer vederlo o chiedere un\'altra modifica, usa il tuo link personale:\n{link}'
+    },
+    requestExpired: {
+      subject: 'La tua richiesta a {professional} non è stata confermata in tempo',
+      body: 'La tua richiesta di {service} per {when} non è stata confermata in tempo, quindi l\'orario è di nuovo libero. Puoi prenotare di nuovo qui:\n{link}'
     }
   },
   fr: {
@@ -247,6 +325,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Votre rendez-vous avec {professional} a été déplacé',
       body: "{professional} a déplacé votre rendez-vous de {service} à {when}.\n\nSi cet horaire ne vous convient pas, utilisez votre lien personnel pour le modifier ou l'annuler :\n{link}"
+    },
+    bookingReminder: {
+      subject: 'Demain : {service} avec {professional}',
+      body: 'Petit rappel : {service} avec {professional}, {when}.\n\nBesoin de le déplacer ou de l’annuler ? Utilisez votre lien personnel :\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} n\'a pas pu déplacer votre rendez-vous',
+      body: '{professional} n\'a pas pu déplacer votre {service} à l\'horaire demandé. Votre rendez-vous reste le {when}.\n\nPour le voir ou demander un autre changement, utilisez votre lien personnel :\n{link}'
+    },
+    requestExpired: {
+      subject: 'Votre demande à {professional} n\'a pas été confirmée à temps',
+      body: 'Votre demande de {service} pour {when} n\'a pas été confirmée à temps : le créneau est de nouveau libre. Vous pouvez réserver à nouveau ici :\n{link}'
     }
   },
   de: {
@@ -277,6 +367,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Ihr Termin bei {professional} wurde verschoben',
       body: '{professional} hat Ihren Termin für {service} auf {when} verschoben.\n\nWenn diese Zeit nicht passt, ändern oder sagen Sie den Termin über Ihren persönlichen Link ab:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Morgen: {service} bei {professional}',
+      body: 'Zur Erinnerung: {service} bei {professional}, {when}.\n\nMöchten Sie den Termin verschieben oder absagen? Nutzen Sie Ihren persönlichen Link:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} konnte Ihren Termin nicht verschieben',
+      body: '{professional} konnte Ihren Termin für {service} nicht auf die gewünschte Zeit verschieben. Ihr Termin bleibt am {when}.\n\nUm ihn anzusehen oder eine andere Änderung anzufragen, nutzen Sie Ihren persönlichen Link:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Ihre Anfrage bei {professional} wurde nicht rechtzeitig bestätigt',
+      body: 'Ihre Anfrage für {service} am {when} wurde nicht rechtzeitig bestätigt, daher ist die Zeit wieder frei. Hier können Sie neu buchen:\n{link}'
     }
   },
   tr: {
@@ -307,6 +409,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: '{professional} ile randevunuz değişti',
       body: '{professional}, {service} randevunuzu {when} olarak değiştirdi.\n\nBu zaman uygun değilse kişisel bağlantınızla değiştirebilir veya iptal edebilirsiniz:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Yarın: {professional} ile {service}',
+      body: 'Hatırlatma: {professional} ile {service}, {when}.\n\nErtelemeniz veya iptal etmeniz mi gerekiyor? Kişisel bağlantınızı kullanın:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} randevunuzu taşıyamadı',
+      body: '{professional}, {service} randevunuzu istediğiniz saate taşıyamadı. Randevunuz {when} olarak kalıyor.\n\nGörmek veya başka bir değişiklik istemek için kişisel bağlantınızı kullanın:\n{link}'
+    },
+    requestExpired: {
+      subject: '{professional} için talebiniz zamanında onaylanmadı',
+      body: '{when} için {service} talebiniz zamanında onaylanmadı; bu saat yeniden boş. Buradan yeniden randevu alabilirsiniz:\n{link}'
     }
   },
   id: {
@@ -337,6 +451,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Janji temu Anda dengan {professional} diubah',
       body: '{professional} memindahkan janji temu {service} Anda ke {when}.\n\nJika waktu itu tidak cocok, gunakan tautan pribadi Anda untuk mengubah atau membatalkan:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'Besok: {service} dengan {professional}',
+      body: 'Pengingat: {service} dengan {professional}, {when}.\n\nPerlu menjadwalkan ulang atau membatalkan? Gunakan tautan pribadi Anda:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} belum bisa memindahkan janji temu Anda',
+      body: '{professional} belum bisa memindahkan janji temu {service} Anda ke waktu yang Anda minta. Janji temu Anda tetap pada {when}.\n\nUntuk melihatnya atau meminta perubahan lain, gunakan tautan pribadi Anda:\n{link}'
+    },
+    requestExpired: {
+      subject: 'Permintaan Anda kepada {professional} tidak dikonfirmasi tepat waktu',
+      body: 'Permintaan {service} Anda untuk {when} tidak dikonfirmasi tepat waktu, jadi waktu itu kembali kosong. Anda dapat memesan lagi di sini:\n{link}'
     }
   },
   hi: {
@@ -367,6 +493,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: '{professional} के साथ आपकी अपॉइंटमेंट बदल गई',
       body: '{professional} ने आपकी {service} अपॉइंटमेंट {when} पर कर दी है।\n\nअगर यह समय ठीक न हो, तो अपने निजी लिंक से इसे बदलें या रद्द करें:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'कल: {professional} के साथ {service}',
+      body: 'याद दिला रहे हैं: {professional} के साथ {service}, {when}।\n\nसमय बदलना या रद्द करना है? अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: '{professional} आपकी अपॉइंटमेंट का समय नहीं बदल सके',
+      body: '{professional} आपकी {service} अपॉइंटमेंट को आपके माँगे समय पर नहीं बदल सके। आपकी अपॉइंटमेंट {when} पर ही है।\n\nइसे देखने या कोई और बदलाव माँगने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
+    requestExpired: {
+      subject: '{professional} के लिए आपके अनुरोध की समय पर पुष्टि नहीं हुई',
+      body: '{when} के लिए आपके {service} अनुरोध की समय पर पुष्टि नहीं हुई, इसलिए वह समय फिर से खाली है। आप यहाँ फिर से बुक कर सकते हैं:\n{link}'
     }
   },
   ar: {
@@ -397,6 +535,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'تم تغيير موعدك مع {professional}',
       body: 'نقل {professional} موعد {service} الخاص بك إلى {when}.\n\nإذا لم يناسبك هذا الوقت، استخدم رابطك الشخصي لتغييره أو إلغائه:\n{link}'
+    },
+    bookingReminder: {
+      subject: 'غدًا: {service} مع {professional}',
+      body: 'تذكير: {service} مع {professional}، {when}.\n\nهل تحتاج إلى تغيير الموعد أو إلغائه؟ استخدم رابطك الشخصي:\n{link}'
+    },
+    rescheduleDeclined: {
+      subject: 'تعذّر على {professional} تغيير موعدك',
+      body: 'تعذّر على {professional} نقل موعد {service} إلى الوقت الذي طلبته. يبقى موعدك في {when}.\n\nلعرضه أو طلب تغيير آخر، استخدم رابطك الشخصي:\n{link}'
+    },
+    requestExpired: {
+      subject: 'لم يُؤكَّد طلبك لدى {professional} في الوقت المناسب',
+      body: 'لم يُؤكَّد طلب {service} الخاص بك في {when} في الوقت المناسب، لذلك أصبح هذا الوقت متاحًا من جديد. يمكن الحجز مرة أخرى من هنا:\n{link}'
     }
   }
 };

@@ -20,6 +20,7 @@ import { Button, ExternalLink } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Notice, Seal } from '../../components/Feedback';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 
@@ -47,18 +48,13 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
     return (
       <Screen
         top={<header class="topbar"><ProHeader professional={profile} /></header>}
-        bar={
-          message === null ? undefined : (
-            <ExternalLink href={message} variant="primary" testId="message-pro">
-              {t('bk1.messageWa', { name: profile.firstName })}
-            </ExternalLink>
-          )
-        }
+        bar={message === null ? undefined : <MessageButton url={message} name={profile.firstName} />}
       >
         <div class="stack">
           <Title>{t('bk10.blocked.title')}</Title>
           <p class="lead" data-testid="blocked-text">{t('bk10.blocked.text', { name: profile.firstName })}</p>
         </div>
+        {message === null ? <NoMessageNumber name={profile.firstName} /> : null}
         <div class="stack-sm">
           <button type="button" class="btn btn-secondary" aria-expanded={why ? 'true' : 'false'} aria-controls="why" onClick={() => { setWhy((value) => !value); }} data-testid="why">
             {t('bk10.why')}
@@ -112,6 +108,7 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
             {t('bk10.wa.text', { name: profile.firstName })}
           </p>
         </div>
+        {message === null ? <NoMessageNumber name={profile.firstName} /> : null}
 
         <section class="card stack-sm" aria-labelledby="reference-title" data-testid="reference-card">
           <h2 id="reference-title" class="meta">
@@ -165,6 +162,13 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
       <Notice kind="info" icon="check" live="polite" title={t('bk10.sent')} testId="request-sent">
         {t('bk10.sentText', { name: profile.firstName })}
       </Notice>
+
+      {/* CROSS-SYSTEM-12: a verified request is released too when she does not answer in time. */}
+      {result.status !== 'pendingApproval' || result.requestExpiresAt === undefined ? null : (
+        <Notice kind="quiet" icon="clock" testId="request-expires">
+          {t('bk10.wa.expires', { name: profile.firstName, date: format.longDate(result.requestExpiresAt), time: format.time(result.requestExpiresAt) })}
+        </Notice>
+      )}
 
       <Button variant="secondary" onClick={backToPage} testId="back-to-page">
         {t('bk10.back', { name: profile.displayName })}

@@ -17,6 +17,8 @@ import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { MessagePro } from '../../components/MessagePro';
+import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { reencodePhoto, type EncodedPhoto } from '../../lib/image';
@@ -199,7 +201,12 @@ function CheckIn({ token, context }: { token: string; context: FormContext }): J
         {photoError ? <p class="field-error" role="alert"><Icon name="alert" /><span>{t('cl5.err.photo')}</span></p> : null}
       </div>
 
-      {sealFailed ? <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice> : null}
+      {sealFailed ? (
+        <div class="stack-sm">
+          <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
       <ErrorNotice error={failure} />
 
       <p class="well well-icon">

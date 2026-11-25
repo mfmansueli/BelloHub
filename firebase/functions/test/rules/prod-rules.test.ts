@@ -6,6 +6,8 @@ import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { firestoreOf } from './modular.js';
+
 // The existing Firebase project `bello-hub` may receive ONLY these rules until a human creates dev and staging (H4).
 // If this test fails, someone loosened the production rules.
 
@@ -76,9 +78,9 @@ describe('the production Firestore rules behave as deny all on the emulator', ()
 
   it('refuses reads and writes of everyone, even a signed-in professional and even her own documents', async () => {
     await env.withSecurityRulesDisabled(async (context) => {
-      await setDoc(doc(context.firestore(), 'publicProfiles/maria'), { displayName: 'Maria' });
+      await setDoc(doc(firestoreOf(context), 'publicProfiles/maria'), { displayName: 'Maria' });
     });
-    for (const db of [env.authenticatedContext('u1').firestore(), env.unauthenticatedContext().firestore()]) {
+    for (const db of [firestoreOf(env.authenticatedContext('u1')), firestoreOf(env.unauthenticatedContext())]) {
       await assertFails(getDoc(doc(db, 'publicProfiles/maria')));
       await assertFails(setDoc(doc(db, 'accounts/u1'), { locale: 'en' }));
     }

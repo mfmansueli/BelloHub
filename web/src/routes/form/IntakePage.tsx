@@ -25,6 +25,8 @@ import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { TextField } from '../../components/Field';
 import { Icon } from '../../components/Icon';
 import { Footer, ProHeader, Screen, Title, useDocumentTitle } from '../../components/Layout';
+import { MessagePro } from '../../components/MessagePro';
+import { whatsAppUrl } from '../../lib/whatsapp';
 import { useI18n } from '../../i18n';
 import { ltr } from '../../lib/bidi';
 import { EMPTY_INTAKE, buildIntakePayload, intakeProblems, visibleQuestions, type IntakeProblem, type IntakeState } from './payload';
@@ -181,7 +183,12 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
         ) : null}
       </fieldset>
 
-      {sealFailed ? <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice> : null}
+      {sealFailed ? (
+        <div class="stack-sm">
+          <Notice kind="warning" icon="alert" live="assertive" testId="seal-failed">{t('cl4.err.key', { name: pro.firstName })}</Notice>
+          <MessagePro url={whatsAppUrl(pro.whatsappE164, t('wa.sealFailed', { name: pro.firstName }))} name={pro.firstName} variant="secondary" />
+        </div>
+      ) : null}
       <ErrorNotice error={failure} />
       {failure === null ? null : <p class="meta" data-testid="retry-hint">{t('cl4.err.send')}</p>}
 

@@ -6,6 +6,8 @@ import type { RulesTestEnvironment } from '@firebase/rules-unit-testing';
 import { getBytes, ref, uploadString } from 'firebase/storage';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { storageOf } from './modular.js';
+
 // Storage holds only sealed envelopes that do not fit in Firestore. Clients never touch it: functions write and read
 // with the Admin SDK (docs/11-BACKEND-FIREBASE.md section 5).
 
@@ -24,9 +26,9 @@ describe('storage.rules', () => {
 
   it('allows nothing: not even a signed-in professional on her own folder', async () => {
     await env.withSecurityRulesDisabled(async (context) => {
-      await uploadString(ref(context.storage(), 'inbox/alice/item-1.json'), '{"ct":"x"}');
+      await uploadString(ref(storageOf(context), 'inbox/alice/item-1.json'), '{"ct":"x"}');
     });
-    for (const storage of [env.authenticatedContext('alice').storage(), env.unauthenticatedContext().storage()]) {
+    for (const storage of [storageOf(env.authenticatedContext('alice')), storageOf(env.unauthenticatedContext())]) {
       await assertFails(getBytes(ref(storage, 'inbox/alice/item-1.json')));
       await assertFails(uploadString(ref(storage, 'inbox/alice/item-2.json'), 'x'));
       await assertFails(uploadString(ref(storage, 'anything.txt'), 'x'));

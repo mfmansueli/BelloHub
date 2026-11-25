@@ -70,6 +70,9 @@ struct PublishProfileRequest: Encodable, Equatable, Sendable {
         /// D56: she is free inside the visit for this long, from this many minutes after it starts.
         var processingStartMinutes: Int?
         var processingMinutes: Int?
+        /// D62-12: the service asks for a patch test this many hours before the first visit. Information on the page,
+        /// never a block; sent only when the service asks for one.
+        var patchTestHoursBefore: Int?
     }
 
     struct Price: Encodable, Equatable, Sendable {

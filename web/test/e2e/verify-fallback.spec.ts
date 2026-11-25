@@ -58,6 +58,8 @@ test.describe('"I didn\'t get the code" (Bk-6)', () => {
     await openHelp(page);
     await expect(page.getByTestId('help-spam')).toBeVisible();
     await expect(page.getByTestId('help-whatsapp')).toHaveCount(0);
+    // D62-1: and it says calmly that she has no number here, so the client is not left guessing.
+    await expect(page.getByTestId('help-no-number')).toBeVisible();
   });
 
   test('the address can be corrected on the code step, and the code goes to the new one', async ({ page, mock, slugFor, guard }) => {

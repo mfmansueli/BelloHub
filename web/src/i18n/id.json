@@ -18,7 +18,7 @@
   "bk10.reason.newClient": "{name} mengonfirmasi sendiri janji pertama setiap klien baru. Biasanya butuh beberapa jam. Setelah itu Anda bisa membuat janji dengan bebas.",
   "bk10.request": "Permintaan Anda",
   "bk10.sent": "Permintaan terkirim.",
-  "bk10.sentText": "{name} membalas lewat WhatsApp, biasanya dalam beberapa jam. Sampai saat itu belum ada yang terjadwal. Setelah {name} mengonfirmasi, tautan pribadi Anda dikirim lewat WhatsApp agar Anda bisa mengubah atau membatalkan kapan saja.",
+  "bk10.sentText": "Belum ada yang dikonfirmasi sampai {name} membalas. Jawabannya dikirim ke email Anda, bersama tautan pribadi Anda untuk menjadwalkan ulang atau membatalkan.",
   "bk10.title": "{name} akan mengonfirmasi janji ini.",
   "bk10.wa.expires": "Jika {name} belum mengonfirmasi sampai {date} pukul {time}, waktunya dilepas.",
   "bk10.wa.reference": "Referensi Anda",
@@ -253,7 +253,7 @@
   "cl3.pausedGate": "Pemesanan online dijeda untuk sementara. Kirim pesan ke {name} dan akan dicarikan tempat.",
   "cl3.pickFirst": "Pilih jam",
   "cl3.rebook": "Buat janji {when}",
-  "cl3.sentText": "{name} akan mengonfirmasi {service} Anda lewat WhatsApp. Sampai saat itu belum ada yang terjadwal.",
+  "cl3.sentText": "Belum ada yang dikonfirmasi sampai {name} membalas permintaan {service} Anda. Jika Anda memberikan alamat email, jawabannya dikirim ke sana.",
   "cl3.sentTitle": "Permintaan terkirim.",
   "cl3.sub": "Data Anda sudah tersimpan. Tinggal pilih satu jam.",
   "cl3.time": "Pilih jam",
@@ -368,7 +368,7 @@
   "cl9.current": "Jam Anda saat ini",
   "cl9.day": "Pilih hari",
   "cl9.doneAsked": "Permintaan terkirim.",
-  "cl9.doneAskedText": "{name} akan membalas lewat WhatsApp. Jam Anda saat ini ({when}) tetap dipegang sampai saat itu.",
+  "cl9.doneAskedText": "Waktu Anda saat ini ({when}) tetap dipesan sampai {name} membalas. Jawabannya muncul di halaman janji temu Anda dan dikirim ke email Anda jika Anda memberikannya.",
   "cl9.doneMoved": "Janji Anda dipindahkan.",
   "cl9.doneMovedText": "{name} sudah diberi tahu. Tautan Anda tetap sama.",
   "cl9.hold.ask": "Jam Anda saat ini tetap dipegang sampai {name} menyetujui.",
@@ -446,5 +446,9 @@
   "wait.submit": "Gabung ke daftar tunggu",
   "wait.text": "Beri tahu {name} hari apa yang cocok bagi Anda. Jika ada jam kosong, Anda akan mendapat pesan.",
   "wait.title": "Gabung ke daftar tunggu",
-  "wait.to": "Sampai"
+  "wait.to": "Sampai",
+  "wa.sealFailed": "Halo {name}, saya mencoba mengirim sesuatu lewat halaman pemesanan Anda, tetapi tidak berhasil.",
+  "common.noMessageNumber": "Halaman ini tidak memiliki nomor untuk mengirim pesan ke {name}. Silakan hubungi {name} seperti biasa.",
+  "bk9.declinedMove": "{name} belum bisa memindahkan janji temu Anda ke {when}. Janji temu tetap pada waktu di bawah.",
+  "bk2.patchTest": "Untuk klien baru, {name} meminta uji alergi paling lambat {hours} sebelum kunjungan pertama. Anda bisa memesan sekarang dan mengatur ujinya dengan {name}."
 }

@@ -10,7 +10,7 @@ import { navigate, slugRoute } from '../../app/router';
 import { dispatchBooking } from '../../app/booking/store';
 import { priceText } from '../../app/booking/priceText';
 import { servicePrice } from '../../app/booking/summary';
-import { Button, ExternalLink, Link } from '../../components/Button';
+import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
 import { Avatar, Footer, Screen, useDocumentTitle } from '../../components/Layout';
@@ -19,6 +19,7 @@ import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
 import { RuleList, useRules } from '../../components/RuleList';
 import { Sheet } from '../../components/Sheet';
+import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
 
@@ -44,9 +45,7 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
       {t('bk1.book')}
     </Link>
   ) : message === null ? undefined : (
-    <ExternalLink href={message} variant="primary" testId="message-pro">
-      {t('bk1.messageWa', { name: profile.firstName })}
-    </ExternalLink>
+    <MessageButton url={message} name={profile.firstName} />
   );
 
   return (
@@ -75,6 +74,7 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
           {pauseText}
         </Notice>
       )}
+      {accepting || message !== null ? null : <NoMessageNumber name={profile.firstName} />}
 
       {accepting && profile.booking.requiresApproval ? (
         <Notice kind="info" icon="info" testId="approval">

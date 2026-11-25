@@ -8,7 +8,7 @@ import { mintManageLink } from '../../src/owner/mintManageLink.js';
 import { getBooking } from '../../src/token/getBooking.js';
 import { ANA, asBooked, book, bookingDoc } from '../support/booking.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
-import { captureWorld, ownerContext, restoreWorld, seedProfessional } from '../support/seed.js';
+import { captureWorld, ownerContext, publishProfileWithIntake, restoreWorld, seedProfessional } from '../support/seed.js';
 import type { Professional, World } from '../support/seed.js';
 
 // mintManageLink (API.md 6.3): the client's own link to change or cancel, for the message the professional sends from
@@ -49,6 +49,15 @@ function tokenOf(url: string): string {
 }
 
 describe('mintManageLink', () => {
+  it('opens the health form for one client: the same link, with her form waiting (D62-6)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const booked = asBooked(await book(env, pro));
+
+    const token = tokenOf((await mint(booked.bookingId)).url);
+
+    expect(await env.call(getBooking, { token })).toMatchObject({ intakeRequired: true });
+  });
+
   it('returns a full link that opens the booking, stores only its hash and ends with the token', async () => {
     const booked = asBooked(await book(env, pro));
 
@@ -121,14 +130,25 @@ describe('mintManageLink', () => {
     await expect(mint('no-such-booking')).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
-  it('refuses a cancelled or finished visit (BOOKING_NOT_ACTIVE): the app then uses her booking page', async () => {
+  it('refuses a cancelled visit and a visit whose link lapsed (BOOKING_NOT_ACTIVE): the app then uses her booking page', async () => {
     const cancelled = asBooked(await book(env, pro));
     await env.call(cancelBookingByOwner, { bookingId: cancelled.bookingId }, owner());
     await expect(mint(cancelled.bookingId)).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
 
     const past = asBooked(await book(env, pro, { client: { ...ANA, phone: '+5511912345678' }, startsAt: '2026-10-02T17:00:00.000Z' }));
-    env.clock.set(Date.parse(past.endsAt));
+    env.clock.set(Date.parse(past.endsAt) + 7 * 24 * 60 * MINUTE);
     await expect(mint(past.bookingId)).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
+  });
+
+  it('mints a link for a visit that took place, so the check-in she sends afterwards opens it (WEB-03)', async () => {
+    const past = asBooked(await book(env, pro, { client: { ...ANA, phone: '+5511912345678' }, startsAt: '2026-10-02T17:00:00.000Z' }));
+    env.clock.set(Date.parse(past.endsAt) + 2 * 24 * 60 * MINUTE);
+
+    const minted = await mint(past.bookingId);
+
+    const opened = (await env.call(getBooking, { token: tokenOf(minted.url) })) as { bookingId: string; phase: string };
+    expect(opened).toMatchObject({ bookingId: past.bookingId, phase: 'past' });
+    expect(Date.parse(minted.expiresAt)).toBe(Date.parse(past.endsAt) + 7 * 24 * 60 * MINUTE);
   });
 
   it('is limited per professional and needs a signed-in owner', async () => {
