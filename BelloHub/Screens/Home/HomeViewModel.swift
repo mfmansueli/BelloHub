@@ -54,7 +54,7 @@ final class HomeViewModel {
             queue: queueSource.make(now: now),
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
             notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil
+            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false
         )
     }
 
@@ -104,7 +104,8 @@ final class HomeViewModel {
         await loadHours()
     }
 
-    /// The system dialog, asked now that a visit is coming; when she agrees, the visit reminders are scheduled at once.
+    /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
+    /// are scheduled at once.
     func turnOnNotifications() {
         Task {
             guard await permissions?.request(.notifications) == .granted else { return }

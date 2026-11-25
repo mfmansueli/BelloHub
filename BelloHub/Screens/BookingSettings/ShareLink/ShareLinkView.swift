@@ -77,6 +77,8 @@ struct ShareLinkView: View {
         if publishing.state.isLive {
             InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
                 .accessibilityIdentifier("shareLink.online")
+            // The page just went online: the first booking request should not arrive without a sound (ENTRY-02).
+            NotificationOfferSection(isPageLive: true, identifier: "shareLink.notificationOffer")
             if let link = viewModel.savedLink {
                 // She sees what her clients see, inside the app (SET-04).
                 Button { showsPage = true } label: {

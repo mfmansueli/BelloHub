@@ -258,7 +258,7 @@ card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
 | 1.7 Tags | removed from the setup (routine-a): defaults stored, edited in More, Tags | | |
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
-| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming | | `home.today.notificationsButton` |
+| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
 | 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton`, `locked.passcodeButton`, `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
 | Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
@@ -777,7 +777,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Home (item 4).** "New appointment" is a toolbar button (title and icon) in the navigation bar, one tap away on
   every day. Order: greeting; next visit hero or the clear-day `EmptyState` (no button of its own now); **Today**
   (`HomeTodayCard`: booking requests to answer, which switch to Alerts; reminders ready to send; visits to finish
-  closing; the notification offer, only while the system was never asked and a visit is coming); the rest of today;
+  closing; the notification offer, only while the system was never asked and a visit is coming or her page is online,
+  `NotificationOfferCard`, the same words on the booking page screens); the rest of today;
   **To reach out** (`HomeReachOutCard`: the first two clients with their reason, and "See everyone" with the count);
   the week row (`HomeCountRow`, open slots). Removed: the three tiles, the follow-ups card, the win-back link, the
   "Reminders ready" list and the quick actions section (every destination is still reachable).
