@@ -73,6 +73,23 @@ struct ClientLinkPlanTests {
         #expect(ClientLinkPlan.messageLink(page, builtInKey: checkIn, endsAt: ended, now: TestClock.now) == page.link)
     }
 
+    @Test("The health form link travels with her next visit from the booking site (D62-6)")
+    func formVisit() {
+        let later = visit(bookingID: "bk-later", startsIn: 72)
+        let next = visit(bookingID: "bk-next", startsIn: 24)
+        let byHand = visit(bookingID: nil, startsIn: 2)
+        let cancelled = visit(bookingID: "bk-gone", status: .cancelled, startsIn: 4)
+        let past = visit(bookingID: "bk-past", startsIn: -48)
+        let all = [later, byHand, cancelled, past, next]
+        #expect(ClientLinkPlan.formVisit(among: all, now: TestClock.now)?.bookingID == "bk-next")
+        #expect(ClientLinkPlan.formVisit(among: [byHand, cancelled, past], now: TestClock.now) == nil)
+        #expect(ClientLinkPlan.formVisit(among: [], now: TestClock.now) == nil)
+        #expect(ClientLinkPlan.formLink("https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv")
+            == "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/form")
+        #expect(ClientLinkPlan.formLink("https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/")
+            == "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv/form")
+    }
+
     @Test("A minted link is reused for 25 minutes and never after it expired")
     func reuse() throws {
         let url = try #require(URL(string: "https://bellohub.app/m/AbCdEfGhIjKlMnOpQrStUv"))

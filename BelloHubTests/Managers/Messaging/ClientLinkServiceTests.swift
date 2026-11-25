@@ -54,6 +54,22 @@ struct ClientLinkServiceTests {
         #expect(choice == ClientLinkChoice(source: .bookingPage(reason), link: "https://bellohub.app/maria"))
     }
 
+    @Test("The health form link is her own link opened on the form, and nothing when none can be minted (D62-6)")
+    func formLink() async throws {
+        let inbox = FakeInboxRepository()
+        let service = ClientLinkService(repository: inbox, now: { TestClock.now })
+
+        let link = try #require(await service.formLink(for: visit()))
+        #expect(link.hasPrefix("https://bellohub.app/m/") && link.hasSuffix("/form"))
+        #expect(await service.formLink(for: visit(bookingID: nil)) == nil)
+        #expect(try #require(await service.formLink(forVisits: [visit(bookingID: nil), visit()])).hasSuffix("/form"))
+        #expect(await service.formLink(forVisits: [visit(bookingID: nil)]) == nil)
+
+        await inbox.setWriteFailure(.unreachable)
+        service.clear()
+        #expect(await service.formLink(for: visit()) == nil, "offline: no link rather than her booking page")
+    }
+
     @Test("Without a booking page and without a personal link there is no link at all")
     func noLink() async {
         let service = ClientLinkService(repository: FakeInboxRepository(), now: { TestClock.now })

@@ -8,7 +8,7 @@ import { mintManageLink } from '../../src/owner/mintManageLink.js';
 import { getBooking } from '../../src/token/getBooking.js';
 import { ANA, asBooked, book, bookingDoc } from '../support/booking.js';
 import { createTestEnv, resetEmulators } from '../support/env.js';
-import { captureWorld, ownerContext, restoreWorld, seedProfessional } from '../support/seed.js';
+import { captureWorld, ownerContext, publishProfileWithIntake, restoreWorld, seedProfessional } from '../support/seed.js';
 import type { Professional, World } from '../support/seed.js';
 
 // mintManageLink (API.md 6.3): the client's own link to change or cancel, for the message the professional sends from
@@ -49,6 +49,15 @@ function tokenOf(url: string): string {
 }
 
 describe('mintManageLink', () => {
+  it('opens the health form for one client: the same link, with her form waiting (D62-6)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const booked = asBooked(await book(env, pro));
+
+    const token = tokenOf((await mint(booked.bookingId)).url);
+
+    expect(await env.call(getBooking, { token })).toMatchObject({ intakeRequired: true });
+  });
+
   it('returns a full link that opens the booking, stores only its hash and ends with the token', async () => {
     const booked = asBooked(await book(env, pro));
 

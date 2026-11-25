@@ -26,6 +26,9 @@ enum ClientLinkPlan {
     /// The path the check-in page has under the client's own link (web `/m/<token>/checkin`).
     static let checkInPath = "checkin"
 
+    /// The path the health form has under the client's own link (web `/m/<token>/form`, D62-6).
+    static let formPath = "form"
+
     static func request(for appointment: Appointment, now: Date) -> Request {
         guard let bookingID = appointment.bookingID, !bookingID.isEmpty else { return .bookingPage(.addedByHand) }
         if appointment.status.holdsTime, appointment.endsAt > now { return .manageLink(bookingID: bookingID) }
@@ -44,6 +47,24 @@ enum ClientLinkPlan {
             return link
         }
         return link.hasSuffix("/") ? link + checkInPath : link + "/" + checkInPath
+    }
+
+    /// D62-6: the visit a "fill in your health form" link for one client travels with: her next visit from the booking
+    /// site (it has the server's `bookingID`, so the sealed answer reaches the mailbox and is matched to her) that still
+    /// holds its time, the soonest first. `nil` when she has none: a visit added by hand and kept off the site, or no
+    /// visit at all, has no link of her own to carry the form.
+    static func formVisit(among visits: [Appointment], now: Date) -> Appointment? {
+        visits
+            .filter { visit in
+                guard let bookingID = visit.bookingID, !bookingID.isEmpty else { return false }
+                return visit.status.holdsTime && visit.endsAt > now
+            }
+            .min { $0.startsAt < $1.startsAt }
+    }
+
+    /// The client's own link opened on the health form.
+    static func formLink(_ link: String) -> String {
+        link.hasSuffix("/") ? link + formPath : link + "/" + formPath
     }
 
     /// Whether a link fetched at `fetchedAt` can still go into a message now.

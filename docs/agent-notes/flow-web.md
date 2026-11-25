@@ -77,13 +77,26 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   existing verify-fallback / createBooking / gate / manageBooking suites; Playwright `booking.spec.ts`.
 - App: nothing needed; the released request syncs as `declined` like a decline. Worth a look by flow-mailbox: the
   Alerts card for that request should disappear quietly.
+### 7. D62-6 "fill in your health form" link for one client (WEB-15)
+- Design: the form travels with the client's own link (`mintManageLink`, server-minted, hashed, at most five), opened
+  on `/m/<token>/form` (the existing Cl-4 page). The sealed answer goes through `submitSealed` with the booking id,
+  so the mailbox matches it to her exactly as today. No new token kind: a form link with no visit behind it would
+  need a new sealed path and client matching on the server; not worth it for v1 (recorded for the owner).
+- App (additive, no UI): `ClientLinkPlan.formVisit(among:now:)` (her next visit from the booking site that still
+  holds its time), `ClientLinkPlan.formLink`, `ClientLinkService.formLink(for:)` (appointment) and
+  `formLink(forVisits:)` (client profile); `nil` when nothing can be minted (added by hand, offline), never her
+  booking page. Tests: `ClientLinkPlanTests.formVisit`, `ClientLinkServiceTests.formLink`.
+- Server test: `manageLink.test.ts` (a minted link opens the visit with `intakeRequired` when her form is published).
+- Web: nothing new; Cl-4 already opens from `/m/<token>/form` ((eval):1: unmatched ").
 
 ## Decisions for the owner
 - CROSS-SYSTEM-12: an unanswered verified booking request is released 48 hours after it was made, or at the visit start if sooner; the client gets an e-mail "not confirmed in time" with her booking page. Change `VERIFIED_REQUEST_HOURS` in firebase/functions/src/config/limits.ts to tune it.
+- D62-6: the health-form link travels with the client's next visit from the booking site (her own link). A client with no such visit (only visits added by hand and kept off the site) cannot be sent one yet; a stand-alone form link would need a new sealed path on the server.
 
 ## App changes left to the other slices
 - flow-settings: publish the "WhatsApp for clients" number as `profile.whatsappE164` (E.164, optional) in the existing `publishProfile` payload; nothing else is needed on the server or the web. No Swift code writes it yet.
 - flow-work: the "She confirmed" button (WORK-08 / CA-13) only needs to call `AppointmentService.markClientConfirmed(id:)`; for a link visit the server call is queued automatically. No UI was added by flow-web.
+- flow-mailbox (client profile) / flow-work (appointment): add a "Send health form" action that calls `ClientLinkService.formLink(forVisits:)` (profile, with her appointments) or `formLink(for:)` (appointment) and opens the usual message sheet with the link on its own line; hide it when the form is off or the call gives `nil` (no visit from the booking site: say "Her next visit from your booking page will carry the form").
 
 ## Keys for the copywriter (all fourteen localizations drafted, client address: tu/você, Sie, vous, siz, Anda)
 - `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)
