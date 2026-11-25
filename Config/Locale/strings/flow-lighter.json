@@ -33,18 +33,18 @@
   [
    "privacy.recoveryKey.subtitle",
    "Privacy and security: subtitle of the optional backup key row (D63): when the 12 words are needed at all.",
-   "Only needed if iCloud Keychain is off or you change Apple ID",
-   "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple",
-   "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple",
-   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Apple ID",
-   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de ID de Apple",
-   "Serve solo se il Portachiavi iCloud è disattivato o se cambi ID Apple",
-   "Utile seulement si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple",
-   "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst",
-   "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz gerekir",
-   "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID",
-   "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple ID बदलें",
-   "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple"
+   "Only needed if iCloud Keychain is off or you switch Apple Accounts",
+   "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple",
+   "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple",
+   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple",
+   "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Cuenta de Apple",
+   "Serve solo se il Portachiavi iCloud è disattivato o se cambi Account Apple",
+   "Utile seulement si le trousseau iCloud est désactivé ou si vous changez de compte Apple",
+   "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst",
+   "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz gerekir",
+   "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple",
+   "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple खाता बदलें",
+   "لا يلزم إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple"
   ]
  ]
 }

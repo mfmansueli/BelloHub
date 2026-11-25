@@ -90,7 +90,8 @@ Modern Standard Arabic has a natural neutral register, already the rule of §1, 
 - Third person about the client keeps the glossary noun (العميل); this rule is about who the text speaks to.
 
 `check-strings.sh --final` fails on the gendered commands and second-person verbs it can see (both genders, with or
-without harakat; `COPY-01` rule in scripts/check-strings.py), in the app and on the booking pages.
+without harakat; `COPY-01` rule in scripts/check-strings.py), in the app and on the booking pages; the e-mails are
+checked with the same rule by firebase/functions/test/unit/emailLanguage.test.ts (§4.5, after LANG-05).
 
 ### 4.2 Brazilian record terms (COPY-02, decided 2026-11-25)
 
@@ -192,6 +193,27 @@ fiche", de "Felder der Akte", id *rekam*, hi *उपचार रिकॉर्
 scripts/check-legal-status.py checks both in the legal texts. The app and web check (a `LANG-03` rule in
 scripts/check-strings.py for tr *profesyonel* and hi *उपचार*) lands after wave 3, with the keys listed in
 docs/agent-notes/w3-lang.md, because those batch files were being edited on other branches.
+
+**LANG-04 (decided 2026-11-25): Apple's account is called what Apple calls it on iOS 26**, never the old "Apple ID":
+en/en-GB/de *Apple Account* (de: *der Apple Account*, no hyphen: *mit demselben Apple Account*), pt-BR/pt-PT *Conta Apple*
+(feminine: *outra Conta Apple, a mesma*), es/es-MX/es-419 *Cuenta de Apple* (feminine), it *Account Apple* (masculine),
+fr *compte Apple* (capital only at the start of a title), tr *Apple Hesabı* (*Apple Hesabınız, Apple Hesabına*, no
+apostrophe), id *Akun Apple*, hi *Apple खाता* (oblique *Apple खाते* before से / के), ar *حساب Apple*. Glossary row
+"Apple Account"; app, booking pages, legal texts and store texts alike.
+
+**LANG-05 (decided 2026-11-25): `en` is American English everywhere, `en-GB` British.** D65 makes US English the master,
+so the app, the booking pages and the e-mails say *canceled, canceling* (and *cancellation*, the same in both), and en-GB
+says *cancelled, cancelling*. en-GB is never written by hand for spelling: the whole-word list in
+`Config/Locale/en-GB-spelling.json` (canceled, canceling, labeled, traveled, modeled ...) is applied to every derived
+en-GB text by scripts/derive-locales.py (app), web/scripts/derive-locales.py (booking pages) and
+firebase/functions/src/messaging/britishSpelling.ts (e-mails; a unit test keeps it equal to the JSON). Words outside
+that list (colour, organise, towards, waiting list, holiday) stay in the en-GB override files.
+
+**E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
+e-mail, in all fourteen localizations, to scripts/check-client-texts.py, which applies the client rules of
+scripts/check-strings.py plus the polite client address (de Sie, id Anda, tr siz) and the Arabic masculine commands the
+COPY-01 list lacks (*استخدم*, *احتفظ بـ*, *هل تحتاج / هل تريد*). In e-mails the professional is the subject of third-person
+verbs (*ألغى {professional}*): Arabic's masculine generic there, as for the client (§4.3).
 
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 

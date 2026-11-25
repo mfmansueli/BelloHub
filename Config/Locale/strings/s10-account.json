@@ -348,7 +348,7 @@
    "Adınızı yazın.",
    "Masukkan nama kamu.",
    "अपना नाम लिखें।",
-   "أدخلي اسمك."
+   "يُرجى إدخال الاسم."
   ],
   [
    "account.error.nameTooLong",
@@ -380,7 +380,7 @@
    "Değişiklikler kaydedilemedi. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Perubahan tidak dapat disimpan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "बदलाव सहेजे नहीं जा सके। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "account.section.details",
@@ -652,7 +652,7 @@
    "Her şey silinsin mi?",
    "Hapus semuanya?",
    "सब कुछ हटाएँ?",
-   "هل تريدين حذف كل شيء؟"
+   "حذف كل شيء؟"
   ],
   [
    "account.delete.confirm.message",
@@ -667,7 +667,7 @@
    "Dein Konto, deine Kundschaft und alle Akten werden gelöscht. Erst wenn du auf die Taste unten tippst, wird etwas entfernt.",
    "Hesabınız, müşterileriniz ve tüm kayıtlar silinecek. Aşağıdaki düğmeye dokunmadan hiçbir şey kaldırılmaz.",
    "Akun, klien, dan semua catatan kamu akan hilang. Tidak ada yang dihapus sebelum kamu mengetuk tombol di bawah.",
-   "आपका खाता, आपकी क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।",
+   "आपका खाता, आपके क्लाइंट और सभी रिकॉर्ड चले जाएँगे। नीचे वाला बटन दबाने से पहले कुछ भी नहीं हटता।",
    "سيختفي حسابك وعملاؤك وكل السجلات. لا يُحذف أي شيء قبل الضغط على الزر أدناه."
   ],
   [
@@ -700,7 +700,7 @@
    "Hesabınız silinemedi. Bağlantınızı kontrol edip tekrar deneyin.",
    "Akun kamu tidak dapat dihapus. Periksa koneksi dan coba lagi.",
    "आपका खाता नहीं हटाया जा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
-   "تعذّر حذف حسابك. تحققي من الاتصال وحاولي مرة أخرى."
+   "تعذّر حذف حسابك. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
   ],
   [
    "account.delete.done.title",
@@ -731,7 +731,7 @@
    "Dein Arbeitsbereich, deine Kundschaft und deine Akten wurden von diesem iPhone und aus Bello Hub entfernt.",
    "Çalışma alanınız, müşterileriniz ve kayıtlarınız bu iPhone’dan ve Bello Hub’dan kaldırıldı.",
    "Ruang kerja, klien, dan catatan kamu telah dihapus dari iPhone ini dan Bello Hub.",
-   "आपका वर्कस्पेस, आपकी क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।",
+   "आपका वर्कस्पेस, आपके क्लाइंट और आपके रिकॉर्ड इस iPhone और Bello Hub से हटा दिए गए।",
    "تمت إزالة مساحة عملك وعملائك وسجلاتك من هذا iPhone ومن Bello Hub."
   ],
   [
@@ -748,7 +748,7 @@
    "Her şey kaldırıldı. Bello Hub için Apple ile Giriş Yap’ı da kapatmak isterseniz Ayarlar’da adınıza, ardından Apple ile Giriş Yap’a gidin.",
    "Semuanya telah dihapus. Untuk juga menghentikan Masuk dengan Apple untuk Bello Hub, buka Pengaturan, nama kamu, lalu Masuk dengan Apple.",
    "सब कुछ हटा दिया गया। Bello Hub के लिए Apple से साइन इन भी बंद करने के लिए सेटिंग्स, अपना नाम और फिर Apple से साइन इन खोलें।",
-   "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، افتحي الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
+   "تمت إزالة كل شيء. لإيقاف «تسجيل الدخول باستخدام Apple» لـ Bello Hub أيضًا، يمكن فتح الإعدادات ثم اسمك ثم «تسجيل الدخول باستخدام Apple»."
   ],
   [
    "account.delete.done.deviceOnly",
@@ -763,7 +763,7 @@
    "Deine Kundschaft und deine Akten wurden von diesem iPhone entfernt. Den Buchungsteil deines Kontos schließt unser Team kurz darauf.",
    "Müşterileriniz ve kayıtlarınız bu iPhone’dan kaldırıldı. Hesabınızın randevu tarafı kısa süre sonra ekibimiz tarafından kapatılır.",
    "Klien dan catatan kamu telah dihapus dari iPhone ini. Bagian pemesanan akun kamu ditutup oleh tim kami tak lama setelahnya.",
-   "आपकी क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।",
+   "आपके क्लाइंट और रिकॉर्ड इस iPhone से हटा दिए गए। आपके खाते का बुकिंग वाला हिस्सा हमारी टीम कुछ ही समय बाद बंद कर देती है।",
    "تمت إزالة عملائك وسجلاتك من هذا iPhone. يغلق فريقنا جانب الحجز في حسابك بعد ذلك بوقت قصير."
   ],
   [
@@ -860,7 +860,7 @@
    "Değişiklikler kaydedilemedi. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Perubahan tidak dapat disimpan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "बदलाव सहेजे नहीं जा सके। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر حفظ التغييرات. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر حفظ التغييرات. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "languageRegion.section.region",
@@ -1211,7 +1211,7 @@
    "Nachrichten an deine Kundschaft",
    "Müşterilerinize mesajlar",
    "Pesan ke klien kamu",
-   "आपकी क्लाइंट को संदेश",
+   "आपके क्लाइंट को संदेश",
    "رسائل إلى عملائك"
   ],
   [
@@ -1532,7 +1532,7 @@
    "Ödeme şeklini seçin",
    "Pilih cara membayar",
    "भुगतान का तरीक़ा चुनें",
-   "اختاري طريقة الدفع"
+   "اختيار طريقة الدفع"
   ],
   [
    "plan.perMonth",
@@ -1676,7 +1676,7 @@
    "Bir plan seç",
    "Pilih paket",
    "प्लान चुनें",
-   "اختاري خطة"
+   "اختيار خطة"
   ],
   [
    "plan.buy",
@@ -1756,7 +1756,7 @@
    "App Store planları şu anda gösteremedi. Bağlantınızı kontrol edip tekrar deneyin.",
    "App Store tidak dapat menampilkan paket saat ini. Periksa koneksi dan coba lagi.",
    "App Store अभी प्लान नहीं दिखा सका। कनेक्शन जाँचें और फिर कोशिश करें।",
-   "تعذّر على App Store عرض الخطط الآن. تحققي من الاتصال وحاولي مرة أخرى."
+   "تعذّر على App Store عرض الخطط الآن. يُرجى التحقق من الاتصال والمحاولة مرة أخرى."
   ],
   [
    "plan.notice.purchased",
@@ -1772,7 +1772,7 @@
    "Artık Bello Hub Pro kullanıyorsunuz. Teşekkürler.",
    "Kamu kini di Bello Hub Pro. Terima kasih.",
    "आप Bello Hub Pro पर हैं। धन्यवाद।",
-   "أنتِ الآن على Bello Hub Pro. شكرًا لك."
+   "حسابك الآن على Bello Hub Pro. شكرًا لك."
   ],
   [
    "plan.notice.restored",
@@ -1800,7 +1800,7 @@
    "No hay compras que restaurar con esta Cuenta de Apple.",
    "Nessun acquisto da ripristinare con questo Account Apple.",
    "Aucun achat à restaurer avec ce compte Apple.",
-   "Kein Kauf zum Wiederherstellen mit diesem Apple-Account.",
+   "Kein Kauf zum Wiederherstellen mit diesem Apple Account.",
    "Bu Apple Hesabı ile geri yüklenecek satın alım yok.",
    "Tidak ada pembelian untuk dipulihkan dengan Akun Apple ini.",
    "इस Apple खाते से पुनर्स्थापित करने के लिए कोई ख़रीदारी नहीं।",
@@ -1836,7 +1836,7 @@
    "App Store bunu tamamlayamadı. Birazdan tekrar deneyin.",
    "App Store tidak dapat menyelesaikannya. Coba lagi sebentar lagi.",
    "App Store इसे पूरा नहीं कर सका। थोड़ी देर में फिर कोशिश करें।",
-   "تعذّر على App Store إتمام ذلك. حاولي مرة أخرى بعد قليل."
+   "تعذّر على App Store إتمام ذلك. يُرجى المحاولة مرة أخرى بعد قليل."
   ],
   [
    "plan.footer",
@@ -1883,7 +1883,7 @@
    "Wähle, was dich erreicht und was deine Kundschaft erreicht.",
    "Size ve müşterilerinize neyin ulaşacağını seçin.",
    "Pilih apa yang sampai ke kamu, dan apa yang sampai ke klien kamu.",
-   "चुनें कि आप तक क्या पहुँचे और आपकी क्लाइंट तक क्या।",
+   "चुनें कि आप तक क्या पहुँचे और आपके क्लाइंट तक क्या।",
    "اختيار ما يصلك وما يصل إلى عملائك."
   ],
   [
@@ -1996,7 +1996,7 @@
    "Sizin için",
    "Untuk kamu",
    "आपके लिए",
-   "لكِ"
+   "لك"
   ],
   [
    "notificationSettings.checkIns",
@@ -2027,7 +2027,7 @@
    "Wenn jemand antwortet, wie es nach dem Termin geht",
    "Bir müşteri nasıl hissettiğini yanıtladığında",
    "Saat klien menjawab bagaimana perasaannya",
-   "जब कोई क्लाइंट बताए कि वह कैसा महसूस कर रही है",
+   "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं",
    "عندما يجيب العميل عن شعوره"
   ],
   [
@@ -2235,7 +2235,7 @@
    "Für deine Kundschaft",
    "Müşterileriniz için",
    "Untuk klien kamu",
-   "आपकी क्लाइंट के लिए",
+   "आपके क्लाइंट के लिए",
    "لعملائك"
   ],
   [
@@ -2332,7 +2332,7 @@
    "Bu değişiklik kaydedilemedi. Tekrar deneyin.",
    "Perubahan ini tidak dapat disimpan. Coba lagi.",
    "यह बदलाव सहेजा नहीं जा सका। फिर कोशिश करें।",
-   "تعذّر حفظ هذا التغيير. حاولي مرة أخرى."
+   "تعذّر حفظ هذا التغيير. يُرجى المحاولة مرة أخرى."
   ],
   [
    "integrations.title",
@@ -2572,7 +2572,7 @@
    "Randevu bağlantınızı ekleyin",
    "Tambahkan tautan pemesanan kamu",
    "अपना बुकिंग लिंक जोड़ें",
-   "أضيفي رابط الحجز"
+   "إضافة رابط الحجز"
   ],
   [
    "integrations.section.clients",
@@ -2795,7 +2795,7 @@
    "Keine Analyse- oder Werbe-Tools lesen die Daten deiner Kundschaft",
    "Hiçbir analiz veya reklam aracı müşterilerinizin verilerini okumaz",
    "Tidak ada analitik atau iklan yang membaca data klien kamu",
-   "कोई एनालिटिक्स या विज्ञापन आपकी क्लाइंट का डेटा नहीं पढ़ता",
+   "कोई एनालिटिक्स या विज्ञापन आपके क्लाइंट का डेटा नहीं पढ़ता",
    "لا تقرأ أدوات التحليلات أو الإعلانات بيانات عملائك"
   ],
   [
@@ -3500,7 +3500,7 @@
    "Dosyalar’a kaydedin veya paylaşın. Dosya bu iPhone’da oluşturulur ve asla Bello Hub’dan geçmez.",
    "Simpan ke File atau bagikan. Berkas dibuat di iPhone ini dan tidak pernah melewati Bello Hub.",
    "Files में सहेजें या साझा करें। फ़ाइल इसी iPhone पर बनती है और कभी Bello Hub से होकर नहीं जाती।",
-   "احفظي في «الملفات» أو شاركي. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
+   "يمكن الحفظ في «الملفات» أو المشاركة. يُنشأ الملف على هذا iPhone ولا يمر عبر Bello Hub أبدًا."
   ],
   [
    "export.prepare",
@@ -3611,7 +3611,7 @@
    "Die Daten deiner Kundschaft bleiben privat, nur bei dir.",
    "Müşterilerinizin verileri yalnızca sizde kalır.",
    "Data klien kamu tetap pribadi, hanya milik kamu.",
-   "आपकी क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।",
+   "आपके क्लाइंट का डेटा सिर्फ़ आपके पास निजी रहता है।",
    "تبقى بيانات عملائك خاصة بك وحدك."
   ],
   [
@@ -3628,7 +3628,7 @@
    "Dışa aktarım hazırlanamadı. iPhone’unuzda yer olduğundan emin olup tekrar deneyin.",
    "Ekspor tidak dapat disiapkan. Pastikan iPhone kamu punya ruang kosong dan coba lagi.",
    "एक्सपोर्ट तैयार नहीं हो सका। देखें कि आपके iPhone में जगह है और फिर कोशिश करें।",
-   "تعذّر تجهيز التصدير. تأكدي من وجود مساحة كافية في iPhone وحاولي مرة أخرى."
+   "تعذّر تجهيز التصدير. يُرجى التأكد من وجود مساحة كافية في iPhone والمحاولة مرة أخرى."
   ],
   [
    "export.csv.name",
@@ -4193,18 +4193,18 @@
   [
    "recoveryKey.subtitle",
    "Recovery key: intro.",
-   "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID.",
-   "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple.",
-   "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple.",
-   "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID.",
-   "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple.",
-   "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple.",
-   "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple.",
-   "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst.",
-   "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar.",
-   "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID.",
-   "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।",
-   "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
+   "You don't need to do anything. The key to your records is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you switch Apple Accounts.",
+   "Você não precisa fazer nada. A chave das suas fichas fica nas Chaves do iCloud: ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple, suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de Conta Apple.",
+   "Não precisa de fazer nada. A chave das suas fichas fica no Porta-chaves em iCloud: ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple, as suas fichas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de Conta Apple.",
+   "No necesitas hacer nada. La llave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple.",
+   "No necesitas hacer nada. La clave de tus fichas se guarda en el Llavero de iCloud: al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple, tus fichas se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Cuenta de Apple.",
+   "Non devi fare nulla. La chiave delle tue schede è nel Portachiavi iCloud: quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple, le schede si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi Account Apple.",
+   "Vous n’avez rien à faire. La clé de vos dossiers est gardée dans le trousseau iCloud : quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez de compte Apple.",
+   "Du musst nichts tun. Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund: Wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst, öffnen sich deine Akten von selbst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst.",
+   "Bir şey yapmanız gerekmez. Kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur: iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar.",
+   "Kamu tidak perlu melakukan apa pun. Kunci catatanmu disimpan di Rantai Kunci iCloud: saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple.",
+   "आपको कुछ करने की ज़रूरत नहीं। आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है: उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple खाता बदलें।",
+   "لا حاجة إلى فعل أي شيء. مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud: عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple، تُفتح سجلاتك وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple."
   ],
   [
    "recoveryKey.words.title",
@@ -4748,7 +4748,7 @@
    "Bir insanla mı görüşmek istiyorsunuz?",
    "Butuh orang?",
    "किसी व्यक्ति से बात करनी है?",
-   "هل تحتاجين إلى شخص؟"
+   "التحدث مع شخص؟"
   ],
   [
    "help.contact",
@@ -4881,18 +4881,18 @@
   [
    "help.topic.recoveryKey.answer",
    "Help: the answer to the question above.",
-   "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security, under Advanced.",
-   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança, em Avançado.",
-   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança, em Avançado.",
-   "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad, en Avanzado.",
-   "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad, en Avanzado.",
-   "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza, sotto Avanzate.",
-   "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même identifiant Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
-   "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit derselben Apple-ID auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert.",
-   "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Kimliği ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir.",
-   "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan, bagian Lanjutan.",
-   "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।",
-   "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
+   "An optional extra copy of the key to your records. Day to day you never need it: the key is in your iCloud Keychain, so after you restore or transfer your iPhone to a new one with the same Apple Account, your records open by themselves. It only helps if iCloud Keychain is off or you switch Apple Accounts. You find it in Privacy and security, under Advanced.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao restaurar ou transferir seu iPhone para um novo com a mesma Conta Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de Conta Apple. Fica em Privacidade e segurança, em Avançado.",
+   "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao restaurar ou transferir o seu iPhone para um novo com a mesma Conta Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de Conta Apple. Está em Privacidade e segurança, em Avançado.",
+   "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al restaurar o transferir tu iPhone a uno nuevo con la misma Cuenta de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Cuenta de Apple. Está en Privacidad y seguridad, en Avanzado.",
+   "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando ripristini o trasferisci il tuo iPhone su uno nuovo con lo stesso Account Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi Account Apple. La trovi in Privacy e sicurezza, sotto Avanzate.",
+   "Une copie en plus, facultative, de la clé de vos dossiers. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous restaurez ou transférez votre iPhone vers un nouveau avec le même compte Apple, vos dossiers s’ouvrent seuls. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez de compte Apple. Elle se trouve dans Confidentialité et sécurité, sous Avancé.",
+   "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du dein iPhone mit demselben Apple Account auf ein neues überträgst oder wiederherstellst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du den Apple Account wechselst. Du findest sie unter Datenschutz und Sicherheit, im Bereich Erweitert.",
+   "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden iPhone’unuzu aynı Apple Hesabı ile yeni bir iPhone’a geri yüklediğinizde veya aktardığınızda kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Hesabınızı değiştirirseniz işe yarar. Gizlilik ve güvenlik içinde, Gelişmiş bölümündedir.",
+   "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat kamu memulihkan atau memindahkan iPhone ke iPhone baru dengan Akun Apple yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Akun Apple. Ada di Privasi dan keamanan, bagian Lanjutan.",
+   "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple खाते के साथ अपने iPhone को नए iPhone पर रीस्टोर या ट्रांसफ़र करने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple खाता बदलें। यह गोपनीयता और सुरक्षा में, उन्नत के अंदर है।",
+   "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند استعادة iPhone أو نقله إلى iPhone جديد بنفس حساب Apple تُفتح سجلاتك وحدها. لا تفيد إلا عند إيقاف سلسلة مفاتيح iCloud أو تغيير حساب Apple. توجد في «الخصوصية والأمان» ضمن «متقدم»."
   ],
   [
    "help.topic.freeRegistrations.question",
