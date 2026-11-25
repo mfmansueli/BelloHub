@@ -12,7 +12,7 @@ enum FollowUpKind: String, CaseIterable, Codable, Sendable {
     case unfinishedVisit
     /// A visit of today or yesterday: a short check-in is optional.
     case postVisit
-    /// The usual interval of her last service has passed and nothing is booked.
+    /// The follow-up interval of the last visit has passed and nothing is booked.
     case returnDue
     /// Two months or more since the last visit and nothing booked (win back).
     case notBack

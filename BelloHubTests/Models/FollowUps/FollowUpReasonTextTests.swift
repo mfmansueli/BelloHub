@@ -17,12 +17,12 @@ struct FollowUpReasonTextTests {
         ))
     }
 
-    @Test("A return says the service, its usual interval and that nothing is booked")
+    @Test("A return says the service, its follow-up interval and that nothing is booked")
     func returnDue() {
         let reader = text()
         let sentence = reader.why(.returnDue(serviceName: "Glow Facial", intervalWeeks: 6, lastVisit: TestClock.now))
         #expect(sentence.contains("Glow Facial") && sentence.contains(reader.formatters.weeks(6)))
-        #expect(sentence.contains("no return is booked"))
+        #expect(sentence.contains("nothing is booked"))
     }
 
     @Test("Opened is never sent: the line says WhatsApp does not confirm it; her mark is called hers")

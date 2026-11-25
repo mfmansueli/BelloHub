@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// The reminder line of 3.2 Appointment: nothing before a reminder, "Confirmed" once the client said yes, and while
-/// no answer came the amber row with "Client confirmed" (D62-8), "I sent it" (only the chat was opened) and
+/// no answer came the amber row with "Mark as confirmed" (D62-8), "I sent it" (only the chat was opened) and
 /// "Remind again". Opening WhatsApp proves no sending (routine-a item 6): the line says what is known.
 struct AppointmentReminderRow: View {
     let reminder: AppointmentReminder

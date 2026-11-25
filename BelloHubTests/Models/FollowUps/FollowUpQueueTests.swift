@@ -51,7 +51,7 @@ struct FollowUpQueueTests {
         #expect(result.rows(.notBack).first?.items.map(\.kind) == [.notBack])
     }
 
-    @Test("The return reason names the service and its usual interval, from her own data")
+    @Test("The return reason names the service and its follow-up interval, from her own data")
     func returnReason() throws {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")

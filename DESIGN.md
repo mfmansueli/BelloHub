@@ -571,8 +571,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
 - **3.2 Appointment, "Edit"** (`EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
-  opens a native form sheet: the service (a picker of active services; a link visit shows its service read-only with
-  a footer, the booking site cannot change it), its length, a warning when a longer service runs into another visit
+  opens a native form sheet: the service (a picker of active services; a visit her booking page holds shows its service
+  read-only with a footer: "The client booked this service through your link" for a link visit, "This visit is already
+  on your booking page" for one she booked herself), its length, a warning when a longer service runs into another visit
   (Save stays off), the time with "Change time" (hands over to Reschedule), and her private note with a lock header
   and "Only you see this note" footer. Save in the toolbar. Identifiers `appointment.editButton`,
   `appointmentEdit.*`.
@@ -890,7 +891,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
   once, so a new professional is never stuck.
 - **Closed visits** (WORK-06): a cancelled or missed visit leads with "Book a new time" (New appointment for the same
-  client and service). For 15 minutes after she closes a visit, a text link "Undo completed" / "Undo no-show" / "Undo
+  client and service). For 15 minutes after she closes a visit, a text link "Undo completion" / "Undo no-show" / "Undo
   cancellation" reopens it (no undo for a cancelled link visit: the client was already told).
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a

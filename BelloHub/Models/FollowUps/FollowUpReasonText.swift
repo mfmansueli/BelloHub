@@ -37,14 +37,14 @@ struct FollowUpReasonText {
                 return text(LocalizedStringResource(
                     "followUpQueue.reason.returnDue",
                     defaultValue: """
-                    The usual interval for \(BidiIsolate.wrap(service)) (\(interval)) has passed and no return is \
+                    The follow-up interval for \(BidiIsolate.wrap(service)) (\(interval)) has passed and nothing is \
                     booked.
                     """
                 ))
             }
             return text(LocalizedStringResource(
                 "followUpQueue.reason.returnDueNoInterval",
-                defaultValue: "The usual interval for \(BidiIsolate.wrap(service)) has passed and no return is booked."
+                defaultValue: "The follow-up interval for \(BidiIsolate.wrap(service)) has passed and nothing is booked."
             ))
         case let .notBack(days):
             let ago = formatters.daysAgo(days)
