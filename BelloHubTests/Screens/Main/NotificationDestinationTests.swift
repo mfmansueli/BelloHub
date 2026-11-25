@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import SwiftUI
 import Testing
 
 @MainActor
