@@ -14,6 +14,8 @@ import Foundation
 /// services). DEBUG only.
 enum HomeUITestSeeding {
     static let argument = "-uiHome"
+    /// Adds Larissa's visit of yesterday still booked, for "Visits to close".
+    static let visitToCloseArgument = "-uiVisitToClose"
     static let timeZoneID = "America/Sao_Paulo"
 
     static let julia = fixed(1)
@@ -25,16 +27,17 @@ enum HomeUITestSeeding {
     static let juliaVisit = fixed(0x101)
     static let camilaVisit = fixed(0x102)
     static let anaVisit = fixed(0x103)
+    static let larissaOpenVisit = fixed(0x105)
 
     @MainActor
     static func seedIfRequested(
         _ dependencies: AppDependencies, arguments: [String] = ProcessInfo.processInfo.arguments
     ) async {
         guard arguments.contains(argument), let repository = dependencies.vault.repository else { return }
-        await seed(into: repository, now: Date())
+        await seed(into: repository, now: Date(), withVisitToClose: arguments.contains(visitToCloseArgument))
     }
 
-    static func seed(into repository: any ClientRecordRepository, now: Date) async {
+    static func seed(into repository: any ClientRecordRepository, now: Date, withVisitToClose: Bool = false) async {
         let timeZone = TimeZone(identifier: timeZoneID) ?? .current
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = timeZone
@@ -71,6 +74,10 @@ enum HomeUITestSeeding {
             visit(fixed(0x104), beatriz, calendar.date(byAdding: .day, value: -90, to: now) ?? now, .completed)
         ]
         for item in visits { try? await repository.save(item) }
+        if withVisitToClose {
+            let yesterday = calendar.date(byAdding: .day, value: -1, to: now) ?? now
+            try? await repository.save(visit(larissaOpenVisit, larissa, yesterday, .booked))
+        }
     }
 
     private static func fixed(_ number: Int) -> UUID {

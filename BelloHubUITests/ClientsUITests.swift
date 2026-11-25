@@ -12,6 +12,24 @@ final class ClientsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    func testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile() {
+        let app = XCUIApplication.launchedOnHome()
+        app.openClientsTab()
+        let row = app.descendants(matching: .any)["clients.row.A9902200-0000-4000-8000-000000000001"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "no row for Julia")
+        row.tap()
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        app.showRecordSection(2)
+        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
+        app.type("Latex", intoField: "clientKnowledge.addField.allergies")
+        app.tapButton("clientKnowledge.addButton.allergies")
+        app.tapButton("clientKnowledge.doneButton")
+        app.showRecordSection(0)
+        let important = app.element("clientProfile.important")
+        XCTAssertTrue(important.waitForExistence(timeout: 5), "no allergy warning on the profile")
+        XCTAssertTrue(important.label.contains("Latex"))
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))

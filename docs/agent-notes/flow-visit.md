@@ -66,3 +66,8 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
 - ASSUMPTION-6: the suggested return time rounds to the nearest quarter hour (half way goes forward).
 - Not done: "Send aftercare" on the Saved step and the {aftercare} template word (BUSINESS-SETUP-06); session plan
   in the prefill (item 8).
+
+## Pre-existing failure (not from this slice)
+- HomeUITests.testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm fails with "no client picker" also on the base
+  commit c27cc66 (checked in a temporary worktree, removed after): after the visit form is cancelled, Register visit
+  does not present the client picker sheet.
