@@ -132,6 +132,11 @@ final class OnboardingViewModel {
         return true
     }
 
+    /// What is left before clients can book her, for the Ready screen (ENTRY-01).
+    var readyNextSteps: [ReadyNextSteps.Item] {
+        ReadyNextSteps.items(whatsAppChoice: clientWhatsAppChoice, signInPhone: signInPhone)
+    }
+
     /// What goes into her booking setup (`ClientWhatsApp.setupChoice`); nil stores nothing.
     var clientWhatsAppChoice: String? {
         var normalized: String?

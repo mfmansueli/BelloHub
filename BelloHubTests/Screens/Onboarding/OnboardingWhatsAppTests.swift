@@ -42,6 +42,14 @@ struct OnboardingWhatsAppTests {
             == "+5511977771234")
     }
 
+    @Test("Ready says the page is next, and the WhatsApp number when the setup ends with none (ENTRY-01)")
+    func readyNextSteps() {
+        #expect(ReadyNextSteps.items(whatsAppChoice: nil, signInPhone: "+5511987654321") == [.goOnline])
+        #expect(ReadyNextSteps.items(whatsAppChoice: "+5511977771234", signInPhone: nil) == [.goOnline])
+        #expect(ReadyNextSteps.items(whatsAppChoice: nil, signInPhone: nil) == [.goOnline, .whatsApp])
+        #expect(ReadyNextSteps.items(whatsAppChoice: "", signInPhone: "+5511987654321") == [.goOnline, .whatsApp])
+    }
+
     @Test("With a phone sign-in the field starts with her number; with Apple it starts empty")
     func prefill() throws {
         #expect(try makeRig(signInPhone: "+5511987654321").model.clientWhatsAppText.contains("98765"))

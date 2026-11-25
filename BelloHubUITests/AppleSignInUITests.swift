@@ -50,6 +50,11 @@ final class AppleSignInUITests: XCTestCase {
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
+        // ENTRY-01: Ready says the page is next; with a number given, nothing about WhatsApp is left.
+        let card = app.element("onboarding.ready.linkCard")
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+        XCTAssertTrue(card.label.contains("go online"), card.label)
+        XCTAssertFalse(card.label.contains("WhatsApp"), card.label)
         app.tapButton("onboarding.ready.continueButton")
 
         app.openMoreRow("more.bookingPageRow")
