@@ -474,6 +474,8 @@ res: {
   template: object;                   // opaque to the server: the questions published by the app (docs/10 section 5)
   inboxKey: InboxKey;
   intakeCompletedWithinMonths: boolean;   // a sealed intake was submitted in the last 12 months (a flag, no content)
+  checkIn: { available: boolean };        // Cl-5 is open: a confirmed or completed visit (also one added by hand) has
+                                          // ended and its links have not lapsed (purgeAt, the end + 7 days)
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.

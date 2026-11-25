@@ -55,6 +55,16 @@ export function canMintLink(booking: Pick<BookingDoc, 'status' | 'endsAt' | 'pur
   return ACTIVE_BOOKING_STATUSES.includes(booking.status) && now < ms(booking.endsAt);
 }
 
+/**
+ * RECORDS-TREATMENT-03: whether the client's check-in page (Cl-5) is open for this booking now: after a visit that took
+ * place (confirmed or completed, also one she added by hand) has ended, until its links lapse at `purgeAt` (the end
+ * plus seven days). Before the visit ends, and for cancelled, declined and missed visits, it is closed.
+ */
+export function checkInAvailable(booking: Pick<BookingDoc, 'status' | 'endsAt' | 'purgeAt'>, now: number): boolean {
+  if (booking.status !== 'confirmed' && booking.status !== 'completed') return false;
+  return now >= ms(booking.endsAt) && now < ms(booking.purgeAt);
+}
+
 /** The hashes after adding one: at most five tokens stay valid, the oldest is dropped (findBookings mints more). */
 export function withNewTokenHash(hashes: readonly string[], newHash: string): string[] {
   return [...hashes, newHash].slice(-MAX_MANAGE_TOKENS_PER_BOOKING);

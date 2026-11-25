@@ -1345,6 +1345,18 @@
         },
         "intakeCompletedWithinMonths": {
           "type": "boolean"
+        },
+        "checkIn": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "available"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1353,7 +1365,8 @@
         "formVersion",
         "template",
         "inboxKey",
-        "intakeCompletedWithinMonths"
+        "intakeCompletedWithinMonths",
+        "checkIn"
       ],
       "additionalProperties": false
     }
