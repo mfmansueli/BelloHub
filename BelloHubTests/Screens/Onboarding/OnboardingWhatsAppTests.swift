@@ -21,7 +21,8 @@ struct OnboardingWhatsAppTests {
         let vault = VaultService(repository: InMemoryClientRecordRepository())
         let bookingSetup = BookingSetupService(vault: vault)
         let model = OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(), profile: ProfileService(vault: vault),
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(),
+            profile: ProfileService(vault: vault),
             regions: try RegionCatalog.loadBundled(), bookingSetup: bookingSetup, signInPhone: signInPhone,
             deviceTimeZoneID: "America/Sao_Paulo", now: { TestClock.now }, onFinished: {}
         )
@@ -33,7 +34,7 @@ struct OnboardingWhatsAppTests {
     func setupChoice() {
         #expect(ClientWhatsApp.setupChoice(typed: nil, normalized: nil, signInPhone: "+5511987654321") == nil)
         #expect(ClientWhatsApp.setupChoice(typed: " ", normalized: nil, signInPhone: "+5511987654321") == "")
-        #expect(ClientWhatsApp.setupChoice(typed: "", normalized: nil, signInPhone: nil) == nil, "Apple: nothing to hide")
+        #expect(ClientWhatsApp.setupChoice(typed: "", normalized: nil, signInPhone: nil) == nil, "Apple: none to hide")
         #expect(ClientWhatsApp.setupChoice(
             typed: "11 98765-4321", normalized: "+5511987654321", signInPhone: "+5511987654321"
         ) == nil)

@@ -74,7 +74,7 @@ struct RegionCatalogTests {
         }
     }
 
-    @Test("The English-speaking markets are wave 1: the US, the UK, Ireland, Australia, New Zealand, South Africa (D65)")
+    @Test("The English-speaking markets are wave 1: the US, UK, Ireland, Australia, New Zealand, South Africa (D65)")
     func waveOneIsEnglish() throws {
         let catalog = try Self.bundled()
         let waveOne = Set(catalog.presets(inWave: 1).map(\.code))

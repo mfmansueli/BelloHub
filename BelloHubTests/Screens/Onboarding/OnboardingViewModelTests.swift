@@ -234,7 +234,7 @@ struct OnboardingDraftTests {
         #expect(draft.localization == .enGB)
     }
 
-    @Test("A region without a preset reads English and keeps its own currency and time zone (docs/16: NL is en-GB + EUR)")
+    @Test("A region without a preset reads English and keeps its own currency and time zone (docs/16: NL, EUR)")
     func unknownRegionKeepsItsCurrency() {
         // What the setup passes on a Dutch iPhone: the device language, and the interface (English) as preferred.
         let draft = initial(region: "NL", language: "nl", preferred: ["en"], zone: "Europe/Amsterdam")
