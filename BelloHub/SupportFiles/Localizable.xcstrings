@@ -27007,6 +27007,456 @@
         }
       }
     },
+    "availability.review.empty" : {
+      "comment" : "Closing-hours review sheet: shown when every listed appointment was moved inside her new hours.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "كل المواعيد تقع الآن ضمن ساعاتك الجديدة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alle Termine passen in deine neuen Zeiten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Every appointment now fits your new hours."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Every appointment now fits your new hours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas las citas caben en tu nuevo horario."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas las citas caben en tu nuevo horario."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas las citas caben en tu nuevo horario."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tous les rendez-vous tiennent dans vos nouveaux horaires."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी अपॉइंटमेंट अब आपके नए समय में आते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Semua janji temu sudah masuk jam barumu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tutti gli appuntamenti rientrano nel nuovo orario."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todos os agendamentos cabem no seu novo horário."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todas as marcações cabem no seu novo horário."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tüm randevular yeni saatlerinize uyuyor."
+          }
+        }
+      }
+    },
+    "availability.review.message" : {
+      "comment" : "Closing-hours review sheet: what the list is and what she can do. The appointments stay booked unless she moves them; clients can no longer book those times online.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُغلق ساعاتك الجديدة أوقاتًا فيها هذه المواعيد المحجوزة. يمكن نقل ما تريد منها، ويبقى الباقي محجوزًا. ولن يتمكن أحد من الحجز في هذه الأوقات عبر الإنترنت."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine neuen Zeiten schließen Zeiten, in denen diese Termine schon gebucht sind. Verschiebe, welche du willst; die anderen bleiben bestehen. Online kann diese Zeiten niemand mehr buchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your new hours close times when these appointments are booked. Move the ones you want; the rest stay booked. Online, no one can book those times anymore."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your new hours close times when these appointments are booked. Move the ones you want; the rest stay booked. Online, no one can book those times anymore."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nuevo horario cierra horas en las que ya hay estas citas. Cambia las que quieras; las demás se mantienen. En línea, ya nadie podrá reservar esas horas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nuevo horario cierra horas en las que ya hay estas citas. Cambia las que quieras; las demás siguen agendadas. En línea, ya nadie podrá reservar esas horas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu nuevo horario cierra horas en las que ya hay estas citas. Cambia las que quieras; las demás siguen agendadas. En línea, ya nadie podrá reservar esas horas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos nouveaux horaires ferment des créneaux où ces rendez-vous sont déjà prévus. Déplacez ceux que vous voulez ; les autres restent prévus. En ligne, plus personne ne peut réserver ces créneaux."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके नए समय में वे घंटे बंद हो रहे हैं जिनमें ये अपॉइंटमेंट बुक हैं। जिन्हें चाहें उन्हें बदलें; बाकी बुक रहेंगे। ऑनलाइन अब कोई उन समयों पर बुक नहीं कर पाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jam barumu menutup waktu yang sudah ada janji temu ini. Pindahkan yang kamu mau; sisanya tetap terjadwal. Secara online, tidak ada lagi yang bisa memesan jam itu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il nuovo orario chiude fasce in cui ci sono già questi appuntamenti. Sposta quelli che vuoi; gli altri restano fissati. Online nessuno potrà più prenotare in quegli orari."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu novo horário fecha períodos em que estes agendamentos estão marcados. Remarque os que quiser; os outros continuam marcados. On-line, ninguém mais consegue agendar nesses horários."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O seu novo horário fecha períodos em que estas marcações já existem. Remarque as que quiser; as restantes mantêm-se. Online, já ninguém pode marcar nessas horas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeni saatleriniz bu randevuların olduğu saatleri kapatıyor. İstediklerinizi taşıyın; diğerleri yerinde kalır. Bu saatler artık çevrimiçi rezerve edilemez."
+          }
+        }
+      }
+    },
+    "availability.review.move" : {
+      "comment" : "Closing-hours review sheet: button on one appointment, opens Reschedule. Very short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "نقل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Verschieben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Move"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pindahkan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remarcar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remarcar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Taşı"
+          }
+        }
+      }
+    },
+    "availability.review.save" : {
+      "comment" : "Closing-hours review sheet: primary button, saves the new hours; the appointments left in the list stay booked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حفظ الساعات الجديدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Zeiten speichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save my new hours"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Save my new hours"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar mi nuevo horario"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar mi nuevo horario"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar mi nuevo horario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enregistrer mes nouveaux horaires"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मेरा नया समय सेव करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan jam baruku"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salva il nuovo orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Salvar meu novo horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar o meu novo horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeni saatlerimi kaydet"
+          }
+        }
+      }
+    },
+    "availability.review.title" : {
+      "comment" : "Title of the sheet listing booked appointments that a change to her hours leaves outside them (SET-06). Inline title: short.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "محجوزة في هذه الأوقات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schon gebucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Booked at these times"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Booked at these times"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya reservadas a esas horas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya agendadas a esas horas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya agendadas a esas horas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déjà prévus à ces heures"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इन समयों पर बुक"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sudah dipesan di jam ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Già fissati in questi orari"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já marcados nesses horários"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Já marcados nestas horas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu saatlerde randevu var"
+          }
+        }
+      }
+    },
     "availability.section.breaks" : {
       "comment" : "Section header: recurring pauses such as lunch.",
       "extractionState" : "manual",

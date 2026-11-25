@@ -29,6 +29,53 @@ struct AvailabilityViewModelTests {
         StretchDraft(startMinutes: start, endMinutes: end)
     }
 
+    // MARK: - Visits outside the new hours (SET-06)
+
+    @Test("Closing a day with a booked visit waits for her answer; saving keeps the visit, cancelling keeps the hours")
+    func closingOverAVisit() async throws {
+        let stored = makeAvailability()
+        let repository = FakeBookingSetupRepository()
+        await repository.seed(availability: stored)
+        let service = BookingSetupService(repository: repository, now: { TestClock.now })
+        let agenda = InMemoryClientRecordRepository()
+        let vault = VaultService(repository: agenda)
+        let client = makeClient(name: "Ana Souza")
+        _ = await agenda.save(client)
+        let start = TestClock.date("2026-10-06 11:00")
+        let tuesday = Appointment(
+            clientID: client.id, serviceName: "Glow Facial", startsAt: start, endsAt: start.addingTimeInterval(3600),
+            status: .booked, createdAt: TestClock.now
+        )
+        await agenda.save(tuesday)
+        let model = AvailabilityViewModel(
+            service: service, timeZoneID: "America/Sao_Paulo", appointments: AppointmentService(repository: agenda),
+            vault: vault, now: { TestClock.now }
+        )
+        await model.loadAsync()
+
+        await model.setDay(3, open: false)
+        #expect(model.pendingChange?.visits == [tuesday])
+        #expect(model.clientName(of: tuesday) == "Ana Souza")
+        #expect(AvailabilityEditor.isOpen(3, in: model.settings), "nothing changes until she answers")
+        #expect(try await repository.availability() == stored)
+
+        model.discardPendingChange()
+        #expect(model.pendingChange == nil && AvailabilityEditor.isOpen(3, in: model.settings))
+
+        await model.setDay(3, open: false)
+        await model.confirmPendingChange()
+        #expect(!AvailabilityEditor.isOpen(3, in: model.settings))
+        #expect(try await repository.availability()?.weekly.contains { $0.weekday == 3 } == false)
+        #expect(await agenda.appointment(id: tuesday.id)?.status == .booked, "the visit stays booked")
+    }
+
+    @Test("A day with nothing booked closes at once")
+    func closingAnEmptyDay() async throws {
+        let rig = try await make(stored: makeAvailability())
+        await rig.model.setDay(3, open: false)
+        #expect(rig.model.pendingChange == nil && !AvailabilityEditor.isOpen(3, in: rig.model.settings))
+    }
+
     // MARK: - Loading
 
     @Test("With nothing stored the screen shows the starting week and says so")

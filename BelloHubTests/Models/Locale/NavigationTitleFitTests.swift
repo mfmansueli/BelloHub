@@ -50,6 +50,7 @@ struct NavigationTitleFitTests {
         "tags.editor.editTitle", "treatmentFlow.form.title", "treatmentFlow.register.title",
         "visitDetail.title", "reuseVisit.title", "visitDay.title", "organizePhotos.title", "photoCompare.title",
         "personalization.title", "clientPicker.title", "recordTemplate.services.title", "recordTemplate.answers.title",
+        "availability.review.title",
         "optionAdd.chip"
     ]
 
