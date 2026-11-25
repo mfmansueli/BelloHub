@@ -172,7 +172,7 @@ struct IncidentContentView: View {
             .disabled(!viewModel.canSave)
             .accessibilityIdentifier("incident.saveButton")
             if !IncidentRules.canSave(viewModel.draft) {
-                Text("incident.needsSymptom").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                Text("incident.needsChoices").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
     }

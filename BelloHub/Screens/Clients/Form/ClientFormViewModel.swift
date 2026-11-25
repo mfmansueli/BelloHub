@@ -98,7 +98,6 @@ final class ClientFormViewModel {
         shown.lazy.compactMap { if case .phone(let failure) = $0 { failure } else { nil } }.first
     }
     var phoneMismatch: Bool { shown.contains(.phoneMismatch) }
-    var emailMissing: Bool { shown.contains(.emailMissing) }
     var emailIssue: ClientFormRules.Issue? { shown.first { $0 == .emailInvalid } }
     var emailMismatch: Bool { shown.contains(.emailMismatch) }
     var birthdayProblem: BirthdayInput.Problem? {

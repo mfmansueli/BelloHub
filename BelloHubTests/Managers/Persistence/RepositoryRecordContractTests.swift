@@ -144,7 +144,7 @@ struct RepositoryRecordContractTests {
         let appointmentID = UUID()
         let draft = TreatmentRecord(clientID: client.id, appointmentID: appointmentID, serviceName: "Glow",
                                     createdAt: clock.now, performedAt: clock.now, status: .draft,
-                                    notes: "Sentinel-DRAFT")
+                                    returnWeeks: 6, notes: "Sentinel-DRAFT")
         let finalized = record(client)
         try await repository.save(draft)
         try await repository.save(finalized)
@@ -152,6 +152,7 @@ struct RepositoryRecordContractTests {
         let marks = try await repository.recordMarks().sorted { $0.isDraft && !$1.isDraft }
         #expect(marks.map(\.id) == [draft.id, finalized.id])
         #expect(marks[0].appointmentID == appointmentID && marks[0].performedAt == clock.now)
+        #expect(marks[0].returnWeeks == 6, "the chosen return is read from the clear part")
         #expect(marks[1].status == .finalized && marks[1].serviceName == "Glow")
     }
 

@@ -29,6 +29,38 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
     }
 
+    /// D62-7 (WORK-07): a booked visit is edited from its detail; her private note shows on it.
+    func testEditABookedVisitAndWriteHerPrivateNote() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.tapButton("appointment.editButton")
+        XCTAssertTrue(app.element("appointmentEdit.form").waitForExistence(timeout: 8), "Edit did not open")
+        let note = app.element("appointmentEdit.noteField")
+        XCTAssertTrue(note.waitForExistence(timeout: 5))
+        note.tap()
+        note.typeText("Bring the serum")
+        app.tapButton("appointmentEdit.saveButton")
+
+        let shown = app.element("appointment.privateNote")
+        for _ in 0 ..< 6 where !shown.exists { app.swipeUp() }
+        XCTAssertTrue(shown.waitForExistence(timeout: 8), "the note is not on the visit")
+        XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
+    }
+
+    /// D62-8 (WORK-08): the client said yes on WhatsApp; "She confirmed" ends "No answer yet".
+    func testSheConfirmedEndsNoAnswerYet() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.scrollToAndTap("appointment.sheConfirmedButton")
+
+        XCTAssertTrue(app.element("appointment.reminderConfirmed").waitForExistence(timeout: 8), "still waiting")
+        XCTAssertFalse(app.element("appointment.reminderWaiting").exists)
+    }
+
     func testMarkAMissedVisitAsANoShow() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")
@@ -41,5 +73,42 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.element("noShowMark.done").waitForExistence(timeout: 10))
         app.tapButton("noShowMark.doneButton")
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
+    }
+
+    /// WORK-06: a missed visit leads to "Book a new time", and a no-show marked by mistake is undone right after.
+    func testANoShowOffersANewTimeAndCanBeUndone() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+        app.scrollToAndTap("appointment.noShowButton")
+        app.tapButton("noShowMark.confirmButton")
+        XCTAssertTrue(app.element("noShowMark.done").waitForExistence(timeout: 10))
+        app.tapButton("noShowMark.doneButton")
+
+        app.scrollToAndTap("appointment.bookAgainButton")
+        XCTAssertTrue(app.element("newAppointment.confirmButton").waitForExistence(timeout: 8),
+                      "Book a new time did not open New appointment")
+        app.tapButton("newAppointment.cancelButton")
+
+        app.scrollToAndTap("appointment.undoNoShowButton")
+        app.scrollToAndTap("appointment.completeButton")
+        // Completing it again asks to register the visit: it was open again after the undo.
+        XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitForExistence(timeout: 8),
+                      "the visit was not open again after the undo")
+    }
+
+    /// WORK-06: "Mark completed" tapped by mistake is undone from the visit.
+    func testAMistakenCompleteIsUndone() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.missed")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+        app.scrollToAndTap("appointment.completeButton")
+        // "Register now?" shows as a popover on iOS 26 (its Later button is the tap outside).
+        XCTAssertTrue(app.buttons["appointment.registerNowButton"].waitForExistence(timeout: 8))
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.92)).tap()
+
+        app.scrollToAndTap("appointment.undoCompleteButton")
+        XCTAssertTrue(app.buttons["appointment.completeButton"].waitForExistence(timeout: 8),
+                      "Mark completed is not offered again after the undo")
     }
 }

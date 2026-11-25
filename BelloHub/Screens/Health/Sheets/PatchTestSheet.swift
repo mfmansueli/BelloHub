@@ -82,6 +82,11 @@ struct PatchTestSheet: View {
                 resultChip("health.patch.result.mild", result: .mildReaction)
                 resultChip("health.patch.result.reaction", result: .reaction)
             }
+            if viewModel.draft.result == nil {
+                Text("patch.result.choose")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("patch.result.choose")
+            }
         }
     }
 

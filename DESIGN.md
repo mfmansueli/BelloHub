@@ -271,7 +271,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | Personalization (More, Clients) | `Screens/Personalization/PersonalizationView` | none (reads `OptionCatalogService`) | `personalization.*` |
 | Add option (sheet from "+ Add") | `Screens/Shared/Options/OptionAddSheet`, `AddOptionChip` | none (`OptionNameRules` pure) | `optionAdd.*` |
 | 4.2 NewClient (sheet) | `Clients/Form/NewClientView` | `ClientFormViewModel` | `clientForm.*` (inline "already saved" notice, D42 counter) |
-| 4.3 ClientEdit (+ merge sheet) | `Clients/Form/ClientEditView`, `ClientMergeSheet` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
+| 4.3 ClientEdit (+ merge sheet, "Choose what to keep" step) | `Clients/Form/ClientEditView`, `ClientMergeSheet`, `ClientMergeConflictsView` | `ClientFormViewModel`, `ClientMergeViewModel` | `clientEdit.*`, `clientMerge.*` |
 | 4.4 ClientKnowledge | `Clients/Knowledge/ClientKnowledgeView` | `ClientKnowledgeViewModel` | `clientKnowledge.*` |
 | 4.5 ClientHealth "Health and consents", a folder (+ patch test and record sheets; the record sheet keeps health forms and consents) | `Screens/Health/ClientHealthView`, `Health/Sheets/` | `ClientHealthViewModel`, `PatchTestViewModel`, `ConsentRecordViewModel` | `health.*`, `patch.*`, `consent.*` (D55, D60) |
 | 4.6 ImportClients (sheet: sources, contacts, column mapping, result) | `Clients/Import/ImportClientsView` | `ImportClientsViewModel` | `importClients.*`, `onboarding.ready.importButton` |
@@ -286,7 +286,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 6.13 RecordTemplate (+ field sheet, services sheet) | `Screens/RecordTemplate/RecordTemplateView` (`FieldServicesSheet`) | `RecordTemplateViewModel` | `recordTemplate.*` (`.required.<key>`, `.services.action.<key>`, `.services.<id>`, `.services.all`), `fieldEditor.*` |
 | 6.14 FormTemplates | `Screens/Health/FormTemplates/FormTemplatesView` | `FormTemplatesViewModel` | `formTemplates.*` |
 | 2.3 Calendar (day timeline + list, week grid + agenda), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (rules in `Calendar/Support/`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
-| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
+| 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard`, `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
 | 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.outcome`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
@@ -581,6 +581,18 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **4.3 ClientEdit, "Delete data"** (`ClientDeleteDataRow`): a coral `ActionRow` under Merge, a destructive
   confirmation ("Delete the data of Ana?") and an error alert; after it the Clients stack returns to the list.
   Identifiers `clientEdit.deleteDataRow`, `clientEdit.deleteDataConfirmButton`.
+- **3.2 Appointment, "Edit"** (`EditAppointmentView`, D62-7 / WORK-07): a toolbar button while the visit holds its time
+  opens a native form sheet: the service (a picker of active services; a visit her booking page holds shows its service
+  read-only with a footer: "The client booked this service through your link" for a link visit, "This visit is already
+  on your booking page" for one she booked herself), its length, a warning when a longer service runs into another visit
+  (Save stays off), the time with "Change time" (hands over to Reschedule), and her private note with a lock header
+  and "Only you see this note" footer. Save in the toolbar. Identifiers `appointment.editButton`,
+  `appointmentEdit.*`.
+- **4.3 Merge, "Choose what to keep"** (`ClientMergeConflictsView`, CLI-03): pushed in the merge sheet only when both
+  profiles have a different name, phone, e-mail or birthday; one native inline picker per field (the kept profile's
+  value chosen at first), a destructive "Merge profiles" button and a "cannot be undone" footer. Without a conflict the
+  plain confirmation stays. Identifiers `clientMerge.conflicts`, `clientMerge.conflict.<field>.kept|merged`,
+  `clientMerge.conflicts.mergeButton`.
 - **7.7 Privacy, "Booking form key"**: a neutral `MoreRow` at the end of "Where your data lives" with the key id the
   booking form shows in its footer (`privacy.inboxKeyRow`), hidden while the vault is locked.
 - **Booking page error "key mismatch"**: `PublishFailureNotice` with Try again, when the page serves a form key that is
@@ -886,6 +898,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   primary until the visit can be marked completed, then secondary above Mark completed.
 - **Accessibility identifiers on containers**: a section identifier goes on a `.contain` element (or before a
   `safeAreaInset`), so the buttons inside keep their own identifiers (Before you start, the record's Info section).
+- **New appointment with no active service** (WORK-05): under "No active services" an "Open Services" secondary button
+  opens Services in a sheet with Done; back from it the sheet reloads and a service switched on or added is offered at
+  once, so a new professional is never stuck.
+- **Closed visits** (WORK-06): a cancelled or missed visit leads with "Book a new time" (New appointment for the same
+  client and service). For 15 minutes after she closes a visit, a text link "Undo completion" / "Undo no-show" / "Undo
+  cancellation" reopens it (no undo for a cancelled link visit: the client was already told).
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.

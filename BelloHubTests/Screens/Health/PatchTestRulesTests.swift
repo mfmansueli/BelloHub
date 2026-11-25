@@ -13,6 +13,7 @@ struct PatchTestRulesTests {
         var draft = PatchTestDraft(testedAt: TestClock.now)
         draft.product = product
         draft.observedHours = hours
+        draft.result = .noReaction
         return draft
     }
 
@@ -23,6 +24,14 @@ struct PatchTestRulesTests {
         #expect(!PatchTestRules.canSave(draft(product: "  x ")))
         #expect(!PatchTestRules.canSave(draft(hours: 36)))
         #expect(PatchTest.observationOptions == [24, 48, 72])
+    }
+
+    @Test("No result is chosen for her: the sheet cannot be saved until she picks the one she saw")
+    func needsTheResultSheChose() {
+        var untouched = draft()
+        untouched.result = nil
+        #expect(PatchTestDraft(testedAt: TestClock.now).result == nil)
+        #expect(!PatchTestRules.canSave(untouched))
     }
 
     @Test("The entry is trimmed and empty optional text is stored as nothing")

@@ -33,13 +33,13 @@ struct IncidentViewModelTests {
         return World(model: model, repository: world.repository, client: client)
     }
 
-    @Test("The sheet opens on the form with the prototype's defaults")
+    @Test("The sheet opens on the form with nothing chosen for her")
     func opens() async throws {
         let model = try await makeWorld().model
         #expect(model.phase == .form)
-        #expect(model.draft.symptoms == [.redness])
-        #expect(model.draft.severity == .mild)
-        #expect(model.canSave)
+        #expect(model.draft.symptoms.isEmpty)
+        #expect(model.draft.severity == nil)
+        #expect(!model.canSave)
     }
 
     @Test("Opened from a visit it is already tied to that visit's record")
@@ -64,8 +64,11 @@ struct IncidentViewModelTests {
         let model = world.model
         let repository = world.repository
         let client = world.client
+        model.toggle(.redness)
         model.toggle(.swelling)
         model.toggle(IncidentAction.coldCompress)
+        model.toggle(IncidentAction.advisedClient)
+        model.draft.area = .cheeks
         model.draft.severity = .moderate
         model.draft.notes = "Appeared an hour later"
         await model.saveAsync()
@@ -87,7 +90,7 @@ struct IncidentViewModelTests {
         let model = world.model
         let repository = world.repository
         let client = world.client
-        model.toggle(.redness)
+        model.draft.severity = .mild
         #expect(model.draft.symptoms.isEmpty)
         #expect(model.canSave == false)
         await model.saveAsync()
@@ -99,9 +102,9 @@ struct IncidentViewModelTests {
     func toggles() async throws {
         let model = try await makeWorld().model
         model.toggle(.itching)
-        #expect(model.draft.symptoms == [.redness, .itching])
+        #expect(model.draft.symptoms == [.itching])
         model.toggle(.itching)
-        #expect(model.draft.symptoms == [.redness])
+        #expect(model.draft.symptoms.isEmpty)
     }
 
     @Test("A client who is gone is said")

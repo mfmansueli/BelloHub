@@ -151,6 +151,26 @@ final class AppointmentViewModel {
         }
     }
 
+    /// Undoes the close she just made (completed, no-show, cancelled): the visit holds its time again. For a no-show
+    /// from her link the server's count forgets the mark (through `AppointmentService`).
+    func reopen() {
+        Task { await reopenAsync() }
+    }
+
+    func reopenAsync() async {
+        guard !isWorking, let visit, AppointmentTransitions.canReopen(visit.appointment, now: now()) else { return }
+        isWorking = true
+        defer { isWorking = false }
+        do {
+            let changed = try await appointments.reopen(id: appointmentID, now: now())
+            self.visit = VisitContext(appointment: changed, client: visit.client)
+            offersToRegister = false
+            actionErrorMessage = nil
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
     /// She says she sent the reminder herself (routine-a item 6): kept on the visit as her statement.
     func markReminderSent() {
         Task {
@@ -161,6 +181,22 @@ final class AppointmentViewModel {
             } catch {
                 actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
             }
+        }
+    }
+
+    /// "She confirmed" (D62-8, WORK-08): the client said yes to her on WhatsApp or in person. For a visit from her link
+    /// the server hears it through the queue (`AppointmentService.markClientConfirmed`).
+    func markClientConfirmed() {
+        Task { await markClientConfirmedAsync() }
+    }
+
+    func markClientConfirmedAsync() async {
+        do {
+            let changed = try await appointments.markClientConfirmed(id: appointmentID, now: now())
+            if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
+            actionErrorMessage = nil
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
         }
     }
 

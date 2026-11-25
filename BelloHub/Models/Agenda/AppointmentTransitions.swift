@@ -76,6 +76,32 @@ enum AppointmentTransitions {
         return done
     }
 
+    /// How long after she closes a visit (completed, no-show, cancelled) "Undo" is offered: right after the change, for
+    /// a mistaken tap, not as a way to rewrite history days later.
+    static let undoWindow: TimeInterval = 15 * 60
+
+    /// A close she just made can be undone. A cancelled visit from her link (or registered on the booking site) cannot:
+    /// the server has already freed the time and told the client, and there is no server call that restores it.
+    static func canReopen(_ appointment: Appointment, now: Date) -> Bool {
+        guard !appointment.status.holdsTime else { return false }
+        let elapsed = now.timeIntervalSince(appointment.updatedAt)
+        guard elapsed >= 0, elapsed <= undoWindow else { return false }
+        return appointment.status != .cancelled || appointment.bookingID == nil
+    }
+
+    /// Undoes a close: the visit holds its time again, as confirmed when the client had confirmed it. The cancel and
+    /// no-show details go with it, so nothing counts against the client.
+    static func reopened(_ appointment: Appointment, now: Date) -> Appointment {
+        var open = appointment
+        open.status = appointment.clientConfirmedAt == nil ? .booked : .confirmed
+        open.cancelledAt = nil
+        open.cancelledBy = nil
+        open.isLateCancellation = false
+        open.noShowForgiven = false
+        open.updatedAt = now
+        return open
+    }
+
     /// The client said she is running late; the visit keeps its time.
     static func late(_ appointment: Appointment, byMinutes minutes: Int, now: Date) -> Appointment {
         var late = appointment

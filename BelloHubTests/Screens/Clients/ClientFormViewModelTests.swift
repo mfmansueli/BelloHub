@@ -59,7 +59,7 @@ struct ClientFormViewModelTests {
 
         #expect(registrar.registered.isEmpty && model.finish == nil)
         #expect(model.nameIssue == .nameMissing)
-        #expect(model.phoneMissing && model.emailMissing)
+        #expect(model.phoneMissing && model.emailIssue == nil && !model.emailMismatch, "the e-mail is optional")
     }
 
     @Test("A bad number is said next to the field, and fixing it lets the save through")

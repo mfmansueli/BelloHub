@@ -44,6 +44,8 @@ final class RecordUITests: XCTestCase {
 
         app.chooseRecordMenuItem("clientRecord.menu.incident", expecting: "incident.form")
         XCTAssertTrue(app.element("incident.clientName").label.contains("Ana"))
+        // Nothing is chosen for her (CLI-05): the save waits for a symptom and a severity.
+        XCTAssertFalse(app.buttons["incident.saveButton"].isEnabled, "an incident with nothing chosen was savable")
         app.selectChip("incident.symptom.swelling")
         app.selectChip("incident.severity.moderate")
         app.tapButton("incident.saveButton")

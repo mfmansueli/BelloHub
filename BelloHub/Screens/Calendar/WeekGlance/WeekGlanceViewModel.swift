@@ -60,6 +60,7 @@ final class WeekGlanceViewModel {
             var shortest = 60
             var everyone: [Appointment] = []
             var clients: [Client] = []
+            var marks: [RecordMark] = []
             if let repository = vault.repository {
                 shortest = try await repository.services().filter(\.isActive).map(\.durationMinutes).min() ?? 60
                 clients = try await repository.allClients()
@@ -67,6 +68,7 @@ final class WeekGlanceViewModel {
                     start: Date(timeIntervalSince1970: 0), end: week.end.addingTimeInterval(31_536_000)
                 )
                 everyone = try await appointments.appointments(in: history)
+                marks = try await repository.recordMarks()
             }
             summary = WeekSummary.make(
                 WeekSummary.Input(
@@ -77,7 +79,7 @@ final class WeekGlanceViewModel {
                 days: days
             )
             notReturnedCount = FollowUpPlanner.winBack(
-                clients: clients, appointments: everyone, now: now(), calendar: days.calendar
+                clients: clients, appointments: everyone, marks: marks, now: now(), calendar: days.calendar
             ).count
         } catch {
             errorMessage = String(interface: LocalizedStringResource(

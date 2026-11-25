@@ -9,7 +9,8 @@ import Foundation
 /// so each of these must reach it too (`cancelBookingByOwner`, `moveBookingByOwner`, `markNoShow`); otherwise the
 /// client's manage page and the next sync still say "confirmed" (docs/agent-notes/fix-booking-status.md).
 /// Closing a visit has no server call: the server keeps a past booking as confirmed and the importer never lets that
-/// undo her close.
+/// undo her close. Undoing a no-show removes its mark from the server's count (`forgiveNoShow`); the server booking
+/// keeps "noShow" until the server can reopen it, and the importer never lets that override her phone.
 enum LinkVisitChange: Equatable, Sendable {
     case cancelled(bookingID: String)
     case moved(bookingID: String, startsAt: Date)
@@ -38,6 +39,10 @@ enum LinkVisitChange: Equatable, Sendable {
             )
         }
         if after.status == .noShow, after.noShowForgiven, !before.noShowForgiven {
+            return .noShowForgiven(bookingID: bookingID, clientID: after.clientID, markID: after.id)
+        }
+        // She undid a no-show: the server's count forgets the mark, the same call as forgiving it.
+        if before.status == .noShow, after.status.holdsTime {
             return .noShowForgiven(bookingID: bookingID, clientID: after.clientID, markID: after.id)
         }
         if after.status.holdsTime, after.startsAt != before.startsAt {

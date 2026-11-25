@@ -29,6 +29,36 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(important.label.contains("Latex"))
     }
 
+    /// CLI-03: merging two profiles with different phones asks which one to keep, and nothing else.
+    func testMergingProfilesWithTwoPhonesAsksWhichToKeep() {
+        let app = XCUIApplication.launchedOnHome()
+        app.openClientsTab()
+        let ana = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa")).firstMatch
+        XCTAssertTrue(ana.waitForExistence(timeout: 5), "no Ana Costa")
+        ana.tap()
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        app.tapButton("clientProfile.editAction")
+        XCTAssertTrue(app.textFields["clientEdit.nameField"].waitForExistence(timeout: 5))
+        app.swipeUp()
+        app.tapButton("clientEdit.mergeRow")
+        XCTAssertTrue(app.element("clientMerge.list").waitForExistence(timeout: 5))
+        let beatriz = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "clientMerge.row.", "Beatriz"
+        )).firstMatch
+        XCTAssertTrue(beatriz.waitForExistence(timeout: 5), "no Beatriz to merge with")
+        beatriz.tap()
+
+        XCTAssertTrue(app.element("clientMerge.conflicts").waitForExistence(timeout: 5),
+                      "the two phones were not asked")
+        let otherPhone = app.buttons["clientMerge.conflict.phone.merged"]
+        XCTAssertTrue(otherPhone.waitForExistence(timeout: 5), "Beatriz's phone is not offered")
+        otherPhone.tap()
+        app.tapButton("clientMerge.conflicts.mergeButton")
+
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 10), "the merge did not finish")
+        XCTAssertFalse(app.element("clientMerge.conflicts").exists)
+    }
+
     /// Stopping online booking for a client with no phone says the booking page cannot stop her: it knows clients by
     /// phone (CLIENTS-HEALTH-02).
     func testStoppingOnlineBookingWithoutAPhoneSaysItIsOnlyInTheApp() {
@@ -56,6 +86,22 @@ final class ClientsUITests: XCTestCase {
         app.replaceText(inField: "clientEdit.phoneField", with: "")
 
         XCTAssertTrue(app.element("clientEdit.onlineBookingStatus").waitForExistence(timeout: 5), "no note")
+    }
+
+    /// D62-2 (CLI-02): the e-mail is optional; a client with a confirmed phone and no e-mail saves.
+    func testANewClientWithoutAnEmailSaves() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Bia Souza", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+        app.tapButton("newClient.saveButton")
+
+        let name = app.staticTexts["clientProfile.name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 5), "a client without an e-mail did not save")
+        XCTAssertEqual(name.label, "Bia Souza")
     }
 
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {

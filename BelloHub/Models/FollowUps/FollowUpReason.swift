@@ -14,7 +14,8 @@ enum FollowUpReason: Equatable, Sendable {
     case unfinishedVisit(serviceName: String, openSteps: [VisitClosing.Step])
     /// A visit of today or yesterday.
     case postVisit(visitStart: Date, serviceName: String)
-    /// The usual interval of the service has passed since the last visit and no return is booked.
+    /// The follow-up interval of the last visit has passed (the "Come back in" on its record, else the service's) and
+    /// nothing is booked.
     case returnDue(serviceName: String, intervalWeeks: Int?, lastVisit: Date)
     /// Nothing booked since the last visit, this many days ago.
     case notBack(daysSinceLastVisit: Int)

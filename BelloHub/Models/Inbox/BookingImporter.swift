@@ -193,7 +193,9 @@ enum BookingImporter {
         case .completed:
             visit.status = .completed
         case .noShow:
-            visit.status = .noShow
+            // Only she marks a no-show (markNoShow from this app), so the phone already says what she decided last;
+            // after an undo the server still says "noShow" (it has no call to reopen a booking yet).
+            break
         case .pendingApproval, .declined:
             break
         }

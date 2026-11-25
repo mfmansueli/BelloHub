@@ -30,9 +30,12 @@ protocol ClientRepository: Sendable {
     ///
     /// **The registration ledger is not touched** (D42): the merged profile's entry stays, so a merge never frees a
     /// free registration, and it never adds one. Throws `notFound` when either client does not exist, and when the
-    /// two ids are the same (there is no second profile). Returns the kept client as stored.
+    /// two ids are the same (there is no second profile). Returns the kept client as stored. `takingFromMerged` names
+    /// the conflicting fields where she chose the merged profile's value (`ClientMerger.conflicts`).
     @discardableResult
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) async throws -> Client
+    func mergeClient(
+        keeping keptID: UUID, merging mergedID: UUID, takingFromMerged: Set<ClientMergeField>
+    ) async throws -> Client
 
     /// Every client id ever registered, with the day. Includes deleted clients.
     func registrationLedger() async throws -> [RegistrationLedgerEntry]
@@ -51,4 +54,12 @@ protocol ClientRepository: Sendable {
 
     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan]
     func save(_ plan: SessionPlan) async throws
+}
+
+extension ClientRepository {
+    /// A merge where every conflicting field keeps the kept profile's value.
+    @discardableResult
+    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) async throws -> Client {
+        try await mergeClient(keeping: keptID, merging: mergedID, takingFromMerged: [])
+    }
 }

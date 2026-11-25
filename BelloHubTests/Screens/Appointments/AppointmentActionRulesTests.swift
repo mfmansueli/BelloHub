@@ -58,9 +58,9 @@ struct AppointmentActionRulesTests {
             quick: [.registerVisit, .message], secondary: [.noShow, .reschedule, .cancel]),
         Row(name: "completed, no record", status: .completed, minutes: 200, primary: .registerVisit,
             quick: [.message], secondary: []),
-        Row(name: "cancelled, ahead", status: .cancelled, minutes: -200, primary: nil, quick: [.message],
+        Row(name: "cancelled, ahead", status: .cancelled, minutes: -200, primary: .bookAgain, quick: [.message],
             secondary: []),
-        Row(name: "no-show", status: .noShow, minutes: 200, primary: nil, quick: [.message], secondary: [])
+        Row(name: "no-show", status: .noShow, minutes: 200, primary: .bookAgain, quick: [.message], secondary: [])
     ]
 
     @Test("Each status and moment allows exactly its actions", arguments: rows)
@@ -81,11 +81,11 @@ struct AppointmentActionRulesTests {
         #expect(!layout.all.contains(.complete))
     }
 
-    @Test("A cancelled booking or a no-show has nothing to document; a completed one leads to its record")
+    @Test("A cancelled booking or a no-show leads to booking a new time; a completed one leads to its record")
     func closedVisits() {
         for status in [AppointmentStatus.cancelled, .noShow] {
             let layout = AppointmentActionRules.layout(for: visit(status), now: start)
-            #expect(layout.all == [.message], "\(status)")
+            #expect(layout.all == [.bookAgain, .message], "\(status)")
         }
         let done = visit(.completed)
         #expect(AppointmentActionRules.layout(for: done, record: .none, now: start).primary == .registerVisit)
@@ -101,6 +101,33 @@ struct AppointmentActionRulesTests {
         let ended = AppointmentActionRules.layout(for: visit(.booked), record: .none,
                                                   now: start.addingTimeInterval(100 * 60))
         #expect(ended.primary == .complete)
+    }
+
+    @Test("Right after she closes a visit, the undo of that close is offered; after the undo time it is gone",
+          arguments: [(AppointmentStatus.completed, AppointmentAction.undoComplete), (.noShow, .undoNoShow),
+                      (.cancelled, .undoCancel)])
+    func undoRightAfterTheChange(status: AppointmentStatus, undo: AppointmentAction) {
+        var closed = visit(status)
+        closed.updatedAt = start.addingTimeInterval(100 * 60)
+        let justAfter = closed.updatedAt.addingTimeInterval(60)
+        let tooLate = closed.updatedAt.addingTimeInterval(AppointmentTransitions.undoWindow + 1)
+
+        #expect(AppointmentActionRules.layout(for: closed, now: justAfter).secondary == [undo])
+        #expect(AppointmentActionRules.layout(for: closed, now: tooLate).secondary.isEmpty)
+    }
+
+    @Test("A cancelled visit from her link offers no undo: the server already freed the time and told the client")
+    func noUndoForALinkCancel() {
+        var cancelled = visit(.cancelled)
+        cancelled.bookingID = "bk-1"
+        cancelled.updatedAt = start
+        var missed = visit(.noShow)
+        missed.bookingID = "bk-2"
+        missed.updatedAt = start
+
+        #expect(AppointmentActionRules.layout(for: cancelled, now: start.addingTimeInterval(60)).secondary.isEmpty)
+        #expect(AppointmentActionRules.layout(for: missed, now: start.addingTimeInterval(60)).secondary
+            == [.undoNoShow])
     }
 
     @Test("Every action appears at most once in a layout")

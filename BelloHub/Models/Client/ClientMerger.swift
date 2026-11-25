@@ -8,16 +8,37 @@ import Foundation
 /// What two profiles of the same person become when she merges them. Pure: the repositories call it inside the
 /// merge, so both implementations combine the client values the same way, and the merge screen can preview it.
 ///
-/// The rule is "the kept profile wins, the merged one fills the gaps": a single value (phone, email, birthday) stays
-/// the kept profile's unless it has none; lists and tags are joined without repeating an entry; the two private
-/// notes are joined into one paragraph each, or kept as one when one says what the other says. Anything that protects
-/// the client wins: booking stays stopped and reminders stay off if either profile had them that way.
+/// Nothing is lost silently (CLI-03): a single value (name, phone, email, birthday) only one profile has is kept;
+/// when both have a different one (`conflicts`) she chooses, and `takingFromMerged` names the fields where she chose
+/// the merged profile's value (the kept profile's otherwise). Lists and tags are joined without repeating an entry;
+/// the two private notes are joined into one paragraph each, or kept as one when one says what the other says.
+/// Anything that protects the client wins: booking stays stopped and reminders stay off if either profile had them
+/// that way.
 enum ClientMerger {
-    static func merged(keeping kept: Client, merging other: Client) -> Client {
+    /// The fields where both profiles have a value and the values differ: the only questions the merge asks. A name
+    /// written with other capitals or accents, a phone or e-mail typed the same, or a birthday that only one gives a
+    /// year for is the same value.
+    static func conflicts(keeping kept: Client, merging other: Client) -> [ClientMergeField] {
+        ClientMergeField.allCases.filter { field in
+            switch field {
+            case .name: differ(kept.name, other.name, key: comparisonKey)
+            case .phone: differ(kept.phoneE164, other.phoneE164) { $0 }
+            case .email: differ(kept.email, other.email) { $0.lowercased() }
+            case .birthday: birthdaysDiffer(kept.birthday, other.birthday)
+            }
+        }
+    }
+
+    static func merged(
+        keeping kept: Client, merging other: Client, takingFromMerged chosen: Set<ClientMergeField> = []
+    ) -> Client {
         var result = kept
-        result.phoneE164 = kept.phoneE164 ?? other.phoneE164
-        result.email = kept.email ?? other.email
-        result.birthday = kept.birthday ?? other.birthday
+        let asked = Set(conflicts(keeping: kept, merging: other)).intersection(chosen)
+        if asked.contains(.name) { result.name = other.name }
+        result.name = filled(result.name, other.name) ?? result.name
+        result.phoneE164 = asked.contains(.phone) ? other.phoneE164 : filled(kept.phoneE164, other.phoneE164)
+        result.email = asked.contains(.email) ? other.email : filled(kept.email, other.email)
+        result.birthday = asked.contains(.birthday) ? other.birthday : birthday(kept.birthday, other.birthday)
         result.tagIDs = union(kept.tagIDs, other.tagIDs)
         result.noShowCountResetAt = kept.noShowCountResetAt ?? other.noShowCountResetAt
         result.createdAt = min(kept.createdAt, other.createdAt)
@@ -32,6 +53,34 @@ enum ClientMerger {
         result.preferences = union(kept.preferences, other.preferences)
         result.recurringRequests = union(kept.recurringRequests, other.recurringRequests)
         return result
+    }
+
+    // MARK: - Single values
+
+    /// The kept value, or the other one when the kept is missing or blank.
+    private static func filled(_ kept: String?, _ other: String?) -> String? {
+        let keptText = kept?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return keptText.isEmpty ? other : kept
+    }
+
+    private static func differ(_ first: String?, _ second: String?, key: (String) -> String) -> Bool {
+        let one = first?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let two = second?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return !one.isEmpty && !two.isEmpty && key(one) != key(two)
+    }
+
+    /// The same day with a year on one side only is one birthday: the one that knows the year.
+    private static func birthday(_ kept: Birthday?, _ other: Birthday?) -> Birthday? {
+        guard let kept else { return other }
+        guard let other, !birthdaysDiffer(kept, other), kept.year == nil else { return kept }
+        return other
+    }
+
+    private static func birthdaysDiffer(_ first: Birthday?, _ second: Birthday?) -> Bool {
+        guard let first, let second else { return false }
+        if first.month != second.month || first.day != second.day { return true }
+        if let one = first.year, let two = second.year { return one != two }
+        return false
     }
 
     // MARK: - Lists

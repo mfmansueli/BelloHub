@@ -31,6 +31,22 @@ enum CalendarUITestSeeding {
         await seedVisits(into: repository, settings: week, now: Date())
     }
 
+    /// `-uiNoActiveServices`: every service of the seeded workspace switched off, for New appointment's way out to
+    /// Services. Runs after `-uiSeed` made them.
+    static let noActiveServicesArgument = "-uiNoActiveServices"
+
+    @MainActor
+    static func switchServicesOffIfRequested(
+        _ dependencies: AppDependencies, arguments: [String] = ProcessInfo.processInfo.arguments
+    ) async {
+        guard arguments.contains(noActiveServicesArgument), let repository = dependencies.vault.repository,
+              let services = try? await repository.services() else { return }
+        for var service in services where service.isActive {
+            service.isActive = false
+            try? await repository.save(service)
+        }
+    }
+
     private static func seedVisits(
         into repository: any ClientRecordRepository, settings: AvailabilitySettings, now: Date
     ) async {

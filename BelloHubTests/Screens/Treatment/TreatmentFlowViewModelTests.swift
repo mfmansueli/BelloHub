@@ -227,6 +227,17 @@ struct TreatmentFlowViewModelTests {
         await world.model.finalize()
         let stored = try await world.repository.records(for: world.client.id).first
         #expect(stored?.nextSessionSuggestion == world.model.formatters.weeks(6))
+        #expect(stored?.returnWeeks == 6, "the return reminders read the chosen weeks as a number")
+    }
+
+    @Test("A next-session note in her own words stores no return weeks")
+    func ownWordsStoreNoReturnWeeks() async throws {
+        let world = try await TreatmentFlowWorld.make()
+        world.model.set("After her holiday", for: TreatmentFormField.nextSessionKey)
+        await world.model.finalize()
+        let stored = try await world.repository.records(for: world.client.id).first
+        #expect(stored?.nextSessionSuggestion == "After her holiday")
+        #expect(stored?.returnWeeks == nil)
     }
 
     @Test("A quick answer adds its line once and a second tap takes only that line out")

@@ -170,7 +170,7 @@ extension TreatmentFlowViewModel {
             serviceID: service?.id ?? savedRecord?.serviceID ?? request.serviceID, serviceName: serviceName,
             id: recordID, createdAt: savedRecord?.createdAt ?? now(), source: usedTranscript ? .voice : .manual,
             aiAssisted: aiAssisted, performedAt: performedAt, status: status,
-            carried: savedRecord ?? carriedFromBase
+            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks
         )
         let record = TreatmentRecordBuilder.build(draft: draft, fields: reviewFields, context: context, locale: locale)
         do {

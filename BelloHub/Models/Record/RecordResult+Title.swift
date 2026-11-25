@@ -14,6 +14,7 @@ extension RecordResult {
         case .good: "treatmentFlow.result.good"
         case .neutral: "treatmentFlow.result.neutral"
         case .reaction: "treatmentFlow.result.reaction"
+        case .notRecorded: "treatmentFlow.result.notRecorded"
         }
     }
 }

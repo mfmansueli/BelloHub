@@ -32,20 +32,7 @@ struct FollowUpReasonText {
                 defaultValue: "\(BidiIsolate.wrap(service)) on \(day). A short check-in after the visit is optional."
             ))
         case let .returnDue(service, weeks, _):
-            if let weeks {
-                let interval = formatters.weeks(weeks)
-                return text(LocalizedStringResource(
-                    "followUpQueue.reason.returnDue",
-                    defaultValue: """
-                    The usual interval for \(BidiIsolate.wrap(service)) (\(interval)) has passed and no return is \
-                    booked.
-                    """
-                ))
-            }
-            return text(LocalizedStringResource(
-                "followUpQueue.reason.returnDueNoInterval",
-                defaultValue: "The usual interval for \(BidiIsolate.wrap(service)) has passed and no return is booked."
-            ))
+            return returnDue(service: service, weeks: weeks)
         case let .notBack(days):
             let ago = formatters.daysAgo(days)
             return text(LocalizedStringResource(
@@ -62,6 +49,22 @@ struct FollowUpReasonText {
                 "followUpQueue.reason.birthday", defaultValue: "Birthday on \(day)."
             ))
         }
+    }
+
+    /// The interval is the "Come back in" she chose on the last visit's record, else the service's follow-up interval.
+    private func returnDue(service: String, weeks: Int?) -> String {
+        let name = BidiIsolate.wrap(service)
+        guard let weeks else {
+            return text(LocalizedStringResource(
+                "followUpQueue.reason.returnDueNoInterval",
+                defaultValue: "The follow-up interval for \(name) has passed and nothing is booked."
+            ))
+        }
+        let interval = formatters.weeks(weeks)
+        return text(LocalizedStringResource(
+            "followUpQueue.reason.returnDue",
+            defaultValue: "The follow-up interval for \(name) (\(interval)) has passed and nothing is booked."
+        ))
     }
 
     /// Where the message stands. Opening WhatsApp proves neither sending nor delivery, so the opened state says so,

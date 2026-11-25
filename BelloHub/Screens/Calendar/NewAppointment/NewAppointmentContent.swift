@@ -12,6 +12,8 @@ struct NewAppointmentContent: View {
     private let settings: CalendarSettings
 
     @State private var showsNewClient = false
+    /// Services opened from "No active services": the sheet is not a dead end for a new professional.
+    @State private var showsServices = false
     @State private var agendaSheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
@@ -68,7 +70,8 @@ struct NewAppointmentContent: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    let cancelTitle = viewModel.didBook ? "common.close" : "common.cancel"
+                    // A key, not a String: a String would show "common.cancel" itself.
+                    let cancelTitle: LocalizedStringKey = viewModel.didBook ? "common.close" : "common.cancel"
                     let cancelID = viewModel.didBook ? "newAppointment.closeButton" : "newAppointment.cancelButton"
                     Button { dismiss() } label: { Text(cancelTitle) }
                         .accessibilityIdentifier(cancelID)
@@ -76,6 +79,8 @@ struct NewAppointmentContent: View {
             }
             .task { await viewModel.loadAsync() }
             .sheet(isPresented: $showsNewClient) { newClientSheet }
+            // Back from Services: a service switched on or added is offered at once.
+            .sheet(isPresented: $showsServices, onDismiss: viewModel.load) { servicesSheet }
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
@@ -144,9 +149,14 @@ extension NewAppointmentContent {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "newAppointment.section.service")
             if viewModel.services.isEmpty && viewModel.hasLoaded {
-                Text("newAppointment.service.none")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-                    .accessibilityIdentifier("newAppointment.service.none")
+                VStack(alignment: .leading, spacing: Spacing.sm) {
+                    Text("newAppointment.service.none")
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
+                        .accessibilityIdentifier("newAppointment.service.none")
+                    Button { showsServices = true } label: { Text("newAppointment.service.open") }
+                        .buttonStyle(.belloSecondary)
+                        .accessibilityIdentifier("newAppointment.service.openButton")
+                }
             }
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(Array(viewModel.services.enumerated()), id: \.element.id) { index, service in
@@ -279,6 +289,18 @@ extension NewAppointmentContent {
     private func book() {
         Task {
             _ = await viewModel.bookAsync()
+        }
+    }
+
+    private var servicesSheet: some View {
+        NavigationStack {
+            ServicesView()
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button { showsServices = false } label: { Text("common.done") }
+                            .accessibilityIdentifier("newAppointment.services.doneButton")
+                    }
+                }
         }
     }
 

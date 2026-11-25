@@ -376,13 +376,13 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
 | WORK-01 | Treatment plan | A treatment plan cannot be created anywhere, visits never link to it, progress stays at session 1 and "Remind me to rebook" is read by nothing (CA-02); add Create plan on the client and "part of plan" on New appointment | P1 | open | docs/flows/daily-work.md |
-| WORK-02 | Visit form, queue | "Come back in N weeks" is stored as text and feeds nothing; walk-in records never count as a last visit (RT-04) | P1 | open | docs/flows/daily-work.md |
-| WORK-03 | Incident | "Follow up with the client - Reminds you to check in tomorrow" does nothing; incident rows cannot be opened; chips start prefilled with symptoms (RT-07) | P1 | open | docs/flows/daily-work.md |
+| WORK-02 | Visit form, queue | "Come back in N weeks" is stored as text and feeds nothing; walk-in records never count as a last visit (RT-04) | P1 | 🔧 f6d1bdc | docs/flows/daily-work.md |
+| WORK-03 | Incident | "Follow up with the client - Reminds you to check in tomorrow" does nothing; incident rows cannot be opened; chips start prefilled with symptoms (RT-07) | P1 | open (prefill 🔧 30a3fdc; follow-up and opening rows: flow-mailbox) | docs/flows/daily-work.md |
 | WORK-04 | Saved step | No "Send aftercare" after finalizing (RT-03), the service aftercare text never reaches a message (BS-06), and a reaction offers neither Log a reaction nor Book a check visit (RT-14) | P1 | open | docs/flows/daily-work.md |
-| WORK-05 | New appointment | "No active services. Switch one on in Services." has no link: the sheet is a dead end for a new professional | P1 | open | docs/flows/daily-work.md |
-| WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | open | docs/flows/daily-work.md |
-| WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | ❓ decision (edit link visits needs a server update) | docs/flows/daily-work.md |
-| WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue; the button is flow-work's) | docs/flows/daily-work.md |
+| WORK-05 | New appointment | "No active services. Switch one on in Services." has no link: the sheet is a dead end for a new professional | P1 | 🔧 dadc9ba | docs/flows/daily-work.md |
+| WORK-06 | Appointment | A cancelled or no-show visit offers only Message: no "Book a new time", no undo of a mistaken no-show or Mark completed (CA-12) | P1 | 🔧 257c523 (undo of a link-visit cancel waits for a server call) | docs/flows/daily-work.md |
+| WORK-07 | Appointment | Service, add-ons, guests and the private note cannot be edited after booking; the note card has no writer (CA-10) | P2 | 🔧 8c0b498 (D62-7: service while the server does not know the visit, note, time via Reschedule; add-ons/guests and a link visit's service wait for a server call) | docs/flows/daily-work.md |
+| WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue) + flow-work button | docs/flows/daily-work.md |
 | WORK-09 | Cancel, Block time | Done screens never offer the freed time to the waitlist; Cancel has no "Reschedule instead" and no private reason (CA-09) | P2 | open | docs/flows/daily-work.md |
 | WORK-10 | Visit form | Closing a finalized record whose last edit failed loses it silently (RT-05) | P2 | open | docs/flows/daily-work.md |
 | WORK-11 | Visit details | Photo tiles cannot be opened, shared or re-classified after a consent (RT-06) | P2 | open | docs/flows/daily-work.md |
@@ -400,7 +400,7 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | WORK-23 | No-show | Done has no "Open history" or "Book a new time"; "only once its time has started" shown for closed visits (CA-14) | P3 | open | docs/flows/daily-work.md |
 | WORK-24 | Running late | "Offer to reschedule if someone cannot stay" has no Reschedule button | P3 | open | docs/flows/daily-work.md |
 | WORK-25 | Calendar | Empty day and closed day notices have no action; the empty-week strings are unused | P3 | open | docs/flows/daily-work.md |
-| WORK-26 | Visit form | Locked notice tells her to correct from Visit details with no button; unchosen result saved as Neutral (RT-15) | P3 | open | docs/flows/daily-work.md |
+| WORK-26 | Visit form | Locked notice tells her to correct from Visit details with no button; unchosen result saved as Neutral (RT-15) | P3 | open (result 🔧 30a3fdc: saved as "Not recorded") | docs/flows/daily-work.md |
 | WORK-27 | Queue | "Not back" is 60 days for every service, before a long service's return is due | P3 | open | docs/flows/daily-work.md |
 | WORK-28 | Copy | For the copywriter: "inside the free window" in late-cancel notices (says the opposite), "Bello" brand in camera texts, "Finish later" in the queue reason, no-show named three ways, incident named three ways, "booking site" vs "booking page", one verb for writing the record | P2 | open (copywriter pass) | docs/flows/daily-work.md |
 

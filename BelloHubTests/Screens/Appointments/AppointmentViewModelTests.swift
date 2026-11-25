@@ -50,6 +50,42 @@ struct AppointmentViewModelTests {
         #expect(model.layout?.primary == .registerVisit)
     }
 
+    @Test("A Mark completed tapped by mistake is undone right after, and the visit can be closed again")
+    func undoesAMistakenComplete() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: -3)
+        let model = makeModel(store, visitID: visit.id)
+        await model.refreshAsync()
+        await model.completeAsync()
+        #expect(model.layout?.secondary == [.undoComplete])
+
+        await model.reopenAsync()
+
+        #expect(model.actionErrorMessage == nil)
+        #expect(try await store.visit(visit.id)?.status == .booked)
+        #expect(model.layout?.primary == .complete)
+        #expect(!model.offersToRegister)
+    }
+
+    @Test("A no-show of a link visit undone: the server's count forgets the mark")
+    func undoesANoShowOfALinkVisit() async throws {
+        let store = await AppointmentTestStore()
+        let reporter = RecordingLinkChanges()
+        store.appointments.linkChanges = reporter
+        let visit = await store.save(hoursFromNow: -3, bookingID: "bk-9")
+        try await store.appointments.markNoShow(id: visit.id, forgive: false, now: store.now)
+        let model = makeModel(store, visitID: visit.id)
+        await model.refreshAsync()
+        #expect(model.layout?.secondary == [.undoNoShow])
+        #expect(model.layout?.primary == .bookAgain)
+
+        await model.reopenAsync()
+
+        #expect(try await store.visit(visit.id)?.status == .booked)
+        #expect(reporter.changes.last
+            == .noShowForgiven(bookingID: "bk-9", clientID: store.client.id, markID: visit.id))
+    }
+
     @Test("An upcoming visit cannot be completed early")
     func upcomingVisitIsNotCompleted() async throws {
         let store = await AppointmentTestStore()
@@ -84,4 +120,27 @@ struct AppointmentViewModelTests {
         #expect(model.visit == nil)
         #expect(model.layout == nil)
     }
+
+    @Test("She confirmed ends No answer yet, and a link visit tells the booking site (D62-8)")
+    func sheConfirmed() async throws {
+        let store = await AppointmentTestStore()
+        let reporter = RecordingLinkChanges()
+        store.appointments.linkChanges = reporter
+        var visit = await store.save(hoursFromNow: 24, bookingID: "bk-7")
+        visit.reminderSentAt = store.now.addingTimeInterval(-3_600)
+        await store.repository.save(visit)
+        let model = makeModel(store, visitID: visit.id)
+        await model.refreshAsync()
+        guard case .waiting = model.reminder else {
+            Issue.record("expected No answer yet, got \(model.reminder)")
+            return
+        }
+
+        await model.markClientConfirmedAsync()
+
+        #expect(model.reminder == .confirmed(at: store.now))
+        #expect(try await store.visit(visit.id)?.clientConfirmedAt == store.now)
+        #expect(reporter.changes.last == .clientConfirmed(bookingID: "bk-7"))
+    }
+
 }

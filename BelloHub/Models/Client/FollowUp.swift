@@ -14,6 +14,7 @@ struct FollowUp: Equatable, Identifiable, Sendable {
     /// The day the follow-up became due.
     let dueSince: Date
     let daysSinceLastVisit: Int
-    /// The service's follow-up interval that made it due, in weeks (the reason she reads, routine-a item 12).
+    /// The interval that made it due, in weeks (the reason she reads, routine-a item 12): the "Come back in" she chose
+    /// on the visit's record, else the service's follow-up interval.
     var intervalWeeks: Int?
 }

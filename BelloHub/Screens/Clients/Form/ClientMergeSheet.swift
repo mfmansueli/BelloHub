@@ -23,6 +23,8 @@ struct ClientMergeSheet: View {
         NavigationStack {
             content
                 .background(Palette.bg)
+                // Two different values for one field: she chooses before merging (CLI-03).
+                .navigationDestination(isPresented: resolvingShown) { ClientMergeConflictsView(viewModel: viewModel) }
                 .navigationTitle(Text("clientMerge.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -146,8 +148,19 @@ struct ClientMergeSheet: View {
         ).localized(in: locale)
     }
 
+    /// The plain confirmation: nothing to choose between the two profiles.
     private var chosenShown: Binding<Bool> {
-        Binding(get: { viewModel.chosen != nil }, set: { if !$0 { viewModel.chosen = nil } })
+        Binding(
+            get: { viewModel.chosen != nil && viewModel.conflicts.isEmpty },
+            set: { if !$0 { viewModel.chosen = nil } }
+        )
+    }
+
+    private var resolvingShown: Binding<Bool> {
+        Binding(
+            get: { viewModel.chosen != nil && !viewModel.conflicts.isEmpty },
+            set: { if !$0 { viewModel.chosen = nil } }
+        )
     }
 
     /// A merge that failed. A failed load has its own state, so only a loaded sheet raises the alert.
