@@ -52,6 +52,8 @@ extension View {
             case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
             case .runningLate(let id): RunningLateView(appointmentID: id)
             case .blockTime(let day): BlockTimeView(day: day)
+            case .editBlock(let block): BlockTimeView(day: nil, editing: block)
+            case .blockList: BlockListView()
             case .clientMessage(let request): ClientMessageView(request: request)
             }
         }

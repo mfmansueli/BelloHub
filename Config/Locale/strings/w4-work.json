@@ -190,6 +190,183 @@
    {
     "*": "عرض هذا الوقت على المنتظرين (%lld)"
    }
+  ],
+  [
+   "blockTime.edit.title",
+   "Title of the Block time sheet when she opens a block she already made, to change its days, hours or reason, or remove it.",
+   "Change blocked time",
+   "Alterar horário bloqueado",
+   "Alterar horário bloqueado",
+   "Cambiar horario bloqueado",
+   "Cambiar horario bloqueado",
+   "Modifica orario bloccato",
+   "Modifier le créneau bloqué",
+   "Blockierte Zeit ändern",
+   "Kapalı saati değiştir",
+   "Ubah waktu yang diblokir",
+   "ब्लॉक किया समय बदलें",
+   "تعديل الوقت المحجوب"
+  ],
+  [
+   "blockTime.saveChanges",
+   "Primary button of Block time in edit mode: replaces the block she opened with what she chose.",
+   "Save changes",
+   "Salvar alterações",
+   "Guardar alterações",
+   "Guardar cambios",
+   "Guardar cambios",
+   "Salva modifiche",
+   "Enregistrer les modifications",
+   "Änderungen speichern",
+   "Değişiklikleri kaydet",
+   "Simpan perubahan",
+   "बदलाव सहेजें",
+   "حفظ التغييرات"
+  ],
+  [
+   "blockTime.removed.title",
+   "Block time in edit mode, after she removed the block. Below it: 'The time can be booked again.'",
+   "Block removed",
+   "Bloqueio removido",
+   "Bloqueio removido",
+   "Bloqueo eliminado",
+   "Bloqueo eliminado",
+   "Blocco rimosso",
+   "Blocage supprimé",
+   "Blockierung entfernt",
+   "Kapatma kaldırıldı",
+   "Blokir dihapus",
+   "ब्लॉक हटाया गया",
+   "أُزيل الحجب"
+  ],
+  [
+   "blockTime.range.toggle",
+   "Block time: switch that replaces the fourteen day chips with From and Until dates, for a holiday or a leave longer than two weeks or months ahead.",
+   "Several days in a row",
+   "Vários dias seguidos",
+   "Vários dias seguidos",
+   "Varios días seguidos",
+   "Varios días seguidos",
+   "Più giorni di fila",
+   "Plusieurs jours d'affilée",
+   "Mehrere Tage am Stück",
+   "Art arda birkaç gün",
+   "Beberapa hari berturut-turut",
+   "लगातार कई दिन",
+   "عدة أيام متتالية"
+  ],
+  [
+   "blockTime.range.count",
+   "Block time with 'Several days in a row': how many days the From–Until range closes.",
+   {
+    "one": "%lld day",
+    "other": "%lld days"
+   },
+   {
+    "one": "%lld dia",
+    "other": "%lld dias"
+   },
+   {
+    "one": "%lld dia",
+    "other": "%lld dias"
+   },
+   {
+    "one": "%lld día",
+    "other": "%lld días"
+   },
+   {
+    "one": "%lld día",
+    "other": "%lld días"
+   },
+   {
+    "one": "%lld giorno",
+    "other": "%lld giorni"
+   },
+   {
+    "one": "%lld jour",
+    "other": "%lld jours"
+   },
+   {
+    "one": "%lld Tag",
+    "other": "%lld Tage"
+   },
+   {
+    "*": "%lld gün"
+   },
+   {
+    "*": "%lld hari"
+   },
+   {
+    "one": "%lld दिन",
+    "other": "%lld दिन"
+   },
+   {
+    "*": "عدد الأيام: %lld"
+   }
+  ],
+  [
+   "blockList.title",
+   "Title of the list of time she blocked from today on (Calendar ... menu), and its menu item.",
+   "Blocked time",
+   "Horários bloqueados",
+   "Horários bloqueados",
+   "Horarios bloqueados",
+   "Horarios bloqueados",
+   "Orari bloccati",
+   "Créneaux bloqués",
+   "Blockierte Zeiten",
+   "Kapalı saatler",
+   "Waktu yang diblokir",
+   "ब्लॉक किया समय",
+   "الأوقات المحجوبة"
+  ],
+  [
+   "blockList.empty.title",
+   "Empty state of the blocked time list.",
+   "Nothing blocked ahead",
+   "Nada bloqueado pela frente",
+   "Nada bloqueado para os próximos dias",
+   "Nada bloqueado por delante",
+   "Nada bloqueado por delante",
+   "Niente di bloccato in arrivo",
+   "Rien de bloqué à venir",
+   "Nichts blockiert",
+   "Önümüzde kapalı saat yok",
+   "Belum ada yang diblokir",
+   "आगे कुछ ब्लॉक नहीं है",
+   "لا أوقات محجوبة قادمة"
+  ],
+  [
+   "blockList.empty.message",
+   "Empty state message of the blocked time list; the button below is 'Block time'.",
+   "Time you block for a holiday, a course or a day off shows here.",
+   "O horário que você bloquear para férias, um curso ou uma folga aparece aqui.",
+   "O horário que bloquear para férias, um curso ou uma folga aparece aqui.",
+   "El horario que bloquees por vacaciones, un curso o un día libre aparece aquí.",
+   "El horario que bloquees por vacaciones, un curso o un día libre aparece aquí.",
+   "Qui compare l'orario che blocchi per ferie, un corso o un giorno libero.",
+   "Les créneaux que vous bloquez pour des vacances, une formation ou un jour de repos s'affichent ici.",
+   "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag blockierst.",
+   "Tatil, kurs veya izin günü için kapattığınız saatler burada görünür.",
+   "Waktu yang kamu blokir untuk libur, kursus, atau hari istirahat muncul di sini.",
+   "छुट्टी, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
+   "يظهر هنا الوقت المحجوب لعطلة أو دورة أو يوم راحة."
+  ],
+  [
+   "blockList.allDay",
+   "Blocked time list row: the block closes the whole day. Followed by ' · ' and her reason.",
+   "All day",
+   "Dia inteiro",
+   "Dia inteiro",
+   "Todo el día",
+   "Todo el día",
+   "Tutto il giorno",
+   "Toute la journée",
+   "Ganztägig",
+   "Tüm gün",
+   "Sepanjang hari",
+   "पूरा दिन",
+   "اليوم كله"
   ]
  ]
 }

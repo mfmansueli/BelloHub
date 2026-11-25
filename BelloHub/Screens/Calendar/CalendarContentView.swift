@@ -13,14 +13,11 @@ struct CalendarContentView: View {
     private let settings: CalendarSettings
 
     @State private var agendaSheet: AgendaSheet?
-    @State private var blockToRemove: UUID?
-    @State private var removeFailed = false
     @ScaledMetric(relativeTo: .body) private var dayHourHeight: CGFloat = 64
     @ScaledMetric(relativeTo: .caption) private var weekHourHeight: CGFloat = 36
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
-    @Environment(TimeBlockService.self) private var timeBlocks
 
     init(viewModel: CalendarViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -38,20 +35,6 @@ struct CalendarContentView: View {
         .navigationBarTitleDisplayMode(.large)
         .toolbar { toolbar }
         .agendaSheet(item: $agendaSheet)
-        .confirmationDialog(
-            Text("calendar.block.remove.title"), isPresented: Binding(
-                get: { blockToRemove != nil }, set: { if !$0 { blockToRemove = nil } }
-            ), titleVisibility: .visible
-        ) {
-            Button(role: .destructive) { removeBlock() } label: { Text("calendar.block.remove.confirm") }
-                .accessibilityIdentifier("calendar.block.removeConfirm")
-            Button(role: .cancel) { blockToRemove = nil } label: { Text("common.cancel") }
-        } message: {
-            Text("calendar.block.remove.message")
-        }
-        .alert(Text("calendar.block.remove.failed"), isPresented: $removeFailed) {
-            Button { removeFailed = false } label: { Text("common.close") }
-        }
         // No stopListening on disappear (WORK-12): a visit pushed on this stack, a sheet or another tab hides the
         // calendar for a moment, and stopping there emptied the week, so coming back showed the skeleton again. The
         // listeners end with the ViewModel (its TaskBag), which goes with the signed-in session; appearing again only
@@ -159,7 +142,7 @@ struct CalendarContentView: View {
                     clientName: viewModel.clientName(of:), formatters: formatters,
                     onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: day)) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onRemoveBlock: { blockToRemove = $0 }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 .padding(.top, Spacing.sm)
             } else {
@@ -169,7 +152,7 @@ struct CalendarContentView: View {
                     hourHeight: dayHourHeight,
                     onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onRemoveBlock: { blockToRemove = $0 }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 .padding(.top, Spacing.sm)
             }
@@ -224,7 +207,7 @@ struct CalendarContentView: View {
                     now: now, formatters: formatters, hourHeight: weekHourHeight, onSelectDay: openDay,
                     onTapSlot: { agendaSheet = .newAppointment(clientID: nil, startsAt: $0) },
                     onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
-                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }, onEditBlock: editBlock
                 )
                 Button { viewModel.mode = .day } label: {
                     Text("calendar.week.useDayView")
@@ -250,6 +233,10 @@ struct CalendarContentView: View {
                     Label { Text("calendar.toolbar.blockTime") } icon: { Image(icon: .lock) }
                 }
                 .accessibilityIdentifier("calendar.blockTimeButton")
+                Button { agendaSheet = .blockList } label: {
+                    Label { Text("blockList.title") } icon: { Image(systemName: "list.bullet") }
+                }
+                .accessibilityIdentifier("calendar.blockListButton")
             } label: {
                 Image(systemName: "ellipsis")
             }
@@ -273,12 +260,10 @@ struct CalendarContentView: View {
         return layout.workingWindows.first?.start ?? viewModel.days.date(on: day, minutes: 9 * 60)
     }
 
-    private func removeBlock() {
-        guard let id = blockToRemove else { return }
-        blockToRemove = nil
-        Task {
-            do { try await timeBlocks.removeBlock(id: id) } catch { removeFailed = true }
-        }
+    /// A tap on a blocked band opens it to change or remove (WORK-13).
+    private func editBlock(_ id: UUID) {
+        guard let block = viewModel.blocks.first(where: { $0.id == id }) else { return }
+        agendaSheet = .editBlock(block)
     }
 
     /// Brings the part of the day she needs to the top: an hour before now today, otherwise her first visit or her

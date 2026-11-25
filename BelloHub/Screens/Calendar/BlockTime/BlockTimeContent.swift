@@ -13,6 +13,7 @@ struct BlockTimeContent: View {
     private let settings: CalendarSettings
 
     @State private var agendaSheet: AgendaSheet?
+    @State private var asksToRemove = false
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -28,6 +29,7 @@ struct BlockTimeContent: View {
             Group {
                 switch viewModel.phase {
                 case .editing: editing
+                case .removed: removed
                 case .done(let outcome):
                     BlockTimeDoneView(
                         outcome: outcome, formatters: formatters, clientName: viewModel.clientName(for:),
@@ -44,7 +46,7 @@ struct BlockTimeContent: View {
                 }
             }
             .background(Palette.bg)
-            .navigationTitle(Text("blockTime.title"))
+            .navigationTitle(Text(viewModel.editing == nil ? "blockTime.title" : "blockTime.edit.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -52,7 +54,10 @@ struct BlockTimeContent: View {
                         .accessibilityIdentifier("blockTime.cancelButton")
                 }
             }
-            .task { await viewModel.loadAsync() }
+            .task {
+                await viewModel.loadAsync()
+                adoptReason()
+            }
             .agendaSheet(item: $agendaSheet)
         }
         .presentationDetents([.large])
@@ -60,8 +65,25 @@ struct BlockTimeContent: View {
     }
 
     private var isDone: Bool {
-        if case .done = viewModel.phase { return true }
-        return false
+        if case .editing = viewModel.phase { return false }
+        return true
+    }
+
+    /// Edit mode: the block was removed, so the time can be booked again.
+    private var removed: some View {
+        VStack(spacing: Spacing.md) {
+            SuccessSeal(size: 72).padding(.top, Spacing.lg)
+            Text("blockTime.removed.title")
+                .font(Typography.title).foregroundStyle(Palette.ink)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier("blockTime.removed")
+            Text("calendar.block.remove.message").font(Typography.body).foregroundStyle(Palette.ink2)
+            Button { dismiss() } label: { Text("appointment.done") }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("blockTime.removed.doneButton")
+            Spacer(minLength: 0)
+        }
+        .padding(.horizontal, Spacing.gutter)
     }
 
     // MARK: - Editing
@@ -78,7 +100,8 @@ struct BlockTimeContent: View {
                         .accessibilityIdentifier("blockTime.error")
                 }
                 SectionHeader(title: "blockTime.section.days")
-                daysChips
+                rangeToggle
+                if viewModel.usesRange { rangePickers } else { daysChips }
                 SectionHeader(title: "blockTime.section.how")
                 scopeSection
                 SectionHeader(title: "blockTime.section.reason")
@@ -103,6 +126,52 @@ struct BlockTimeContent: View {
                     .accessibilityIdentifier("blockTime.day.\(index)")
             }
         }
+    }
+
+    /// A holiday longer than the fourteen chips, or a stretch months ahead (WORK-13).
+    private var rangeToggle: some View {
+        Toggle(isOn: $viewModel.usesRange) {
+            Text("blockTime.range.toggle").font(Typography.body).foregroundStyle(Palette.ink)
+        }
+        .tint(Palette.sage)
+        .frame(minHeight: Spacing.touchTarget)
+        .padding(.bottom, Spacing.sm)
+        .accessibilityIdentifier("blockTime.rangeToggle")
+    }
+
+    private var rangePickers: some View {
+        VStack(spacing: 0) {
+            DatePicker(
+                selection: Binding(
+                    get: { viewModel.rangeStart }, set: { viewModel.setRange(start: $0, end: viewModel.rangeEnd) }
+                ),
+                displayedComponents: .date
+            ) { Text("blockTime.from").font(Typography.body).foregroundStyle(Palette.ink) }
+            .frame(minHeight: Spacing.touchTarget)
+            .accessibilityIdentifier("blockTime.rangeFrom")
+            Divider().overlay(Palette.hairline)
+            DatePicker(
+                selection: Binding(
+                    get: { viewModel.rangeEnd }, set: { viewModel.setRange(start: viewModel.rangeStart, end: $0) }
+                ),
+                in: viewModel.rangeStart...,
+                displayedComponents: .date
+            ) { Text("blockTime.until").font(Typography.body).foregroundStyle(Palette.ink) }
+            .frame(minHeight: Spacing.touchTarget)
+            .accessibilityIdentifier("blockTime.rangeUntil")
+            Text(LocalizedStringResource(
+                "blockTime.range.count", defaultValue: "\(viewModel.chosenDays.count) days"
+            ).localized(in: locale))
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, Spacing.sm)
+            .accessibilityIdentifier("blockTime.rangeCount")
+        }
+        .environment(\.timeZone, formatters.timeZone)
+        .environment(\.calendar, formatters.calendar)
+        .tint(Palette.roseText)
+        .padding(.horizontal, Spacing.md)
+        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
     }
 
     private var scopeSection: some View {
@@ -229,6 +298,23 @@ struct BlockTimeContent: View {
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)
             .accessibilityIdentifier("blockTime.saveButton")
+            if viewModel.editing != nil {
+                Button(role: .destructive) { asksToRemove = true } label: { Text("calendar.block.remove.confirm") }
+                    .buttonStyle(.belloTertiary)
+                    .disabled(viewModel.isSaving)
+                    .accessibilityIdentifier("blockTime.removeButton")
+            }
+        }
+        .confirmationDialog(
+            Text("calendar.block.remove.title"), isPresented: $asksToRemove, titleVisibility: .visible
+        ) {
+            Button(role: .destructive) { Task { await viewModel.removeEditedBlock() } } label: {
+                Text("calendar.block.remove.confirm")
+            }
+            .accessibilityIdentifier("calendar.block.removeConfirm")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text("calendar.block.remove.message")
         }
         .padding(.horizontal, Spacing.gutter)
         .padding(.vertical, Spacing.md)
@@ -236,11 +322,19 @@ struct BlockTimeContent: View {
     }
 
     private var saveTitle: Text {
-        guard viewModel.cancelsVisits else { return Text("blockTime.save") }
+        guard viewModel.cancelsVisits else {
+            return Text(viewModel.editing == nil ? "blockTime.save" : "blockTime.saveChanges")
+        }
         let count = viewModel.affectedVisits.count
         return Text(LocalizedStringResource(
             "blockTime.saveAndCancel", defaultValue: "Block and cancel \(count) visits"
         ).localized(in: locale))
+    }
+
+    /// A block opened to change shows its reason chip again: the text was stored in her words, so it is matched back.
+    private func adoptReason() {
+        guard viewModel.reason == nil, let stored = viewModel.editing?.reason else { return }
+        viewModel.reason = BlockReason.allCases.first { String(localized: $0.title.localized(in: locale)) == stored }
     }
 
     private var reasonText: String? {

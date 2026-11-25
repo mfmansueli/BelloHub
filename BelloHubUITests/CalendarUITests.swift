@@ -76,6 +76,31 @@ final class CalendarUITests: XCTestCase {
 
     /// WORK-05: with every service switched off, New appointment is not a dead end. "Open Services" opens them in the
     /// sheet; a service switched on there is offered as soon as she is back.
+    /// WORK-13: a block she made is listed, opens to change and can be removed from the list.
+    func testABlockIsListedOpenedAndRemoved() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "clients", "-uiCalendar"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+        app.openCalendarTab()
+
+        app.tapButton("calendar.moreMenu")
+        app.tapButton("calendar.blockTimeButton")
+        XCTAssertTrue(app.element("blockTime.saveButton").waitForExistence(timeout: 5))
+        app.tapButton("blockTime.saveButton")
+        XCTAssertTrue(app.element("blockTime.done").waitForExistence(timeout: 8), "the block was not saved")
+        app.tapButton("blockTime.done.backButton")
+
+        app.tapButton("calendar.moreMenu")
+        app.tapButton("calendar.blockListButton")
+        XCTAssertTrue(app.element("blockList.row.0").waitForExistence(timeout: 8), "the block is not listed")
+        app.tapButton("blockList.row.0")
+        XCTAssertTrue(app.element("blockTime.removeButton").waitForExistence(timeout: 8), "the block did not open")
+        app.tapButton("blockTime.removeButton")
+        app.tapButton("calendar.block.removeConfirm")
+        XCTAssertTrue(app.element("blockTime.removed").waitForExistence(timeout: 8))
+        app.tapButton("blockTime.removed.doneButton")
+        XCTAssertTrue(app.element("blockList.empty").waitForExistence(timeout: 8), "the list still shows the block")
+    }
+
     func testNoActiveServicesOpensServicesFromNewAppointment() {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiNoActiveServices"]

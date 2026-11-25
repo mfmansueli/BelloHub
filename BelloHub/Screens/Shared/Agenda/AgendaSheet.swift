@@ -28,6 +28,10 @@ enum AgendaSheet: Hashable, Identifiable, Sendable {
     case runningLate(appointmentID: UUID)
     /// 6.6 BlockTime.
     case blockTime(day: Date?)
+    /// 6.6 BlockTime on a block she already made, to change or remove it (WORK-13).
+    case editBlock(TimeBlock)
+    /// The blocks ahead, as a list (WORK-13).
+    case blockList
     /// A follow-up, win-back or birthday message to a client (not about one visit).
     case clientMessage(ClientMessageRequest)
 
