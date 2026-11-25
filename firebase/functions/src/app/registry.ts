@@ -23,6 +23,8 @@ import { reserveRegistration } from '../owner/reserveRegistration.js';
 import { reserveRegistrations } from '../owner/reserveRegistrations.js';
 import { respondBookingRequest } from '../owner/respondBookingRequest.js';
 import { respondRescheduleRequest } from '../owner/respondRescheduleRequest.js';
+import { restoreBookingByOwner } from '../owner/restoreBookingByOwner.js';
+import { updateBookingByOwner } from '../owner/updateBookingByOwner.js';
 import { setHoldNewClients } from '../owner/setHoldNewClients.js';
 import { setNotificationPrefs } from '../owner/setNotificationPrefs.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
@@ -62,7 +64,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
-  moveBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
+  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
   previewAccountDeletion, deleteAccount

@@ -13,6 +13,8 @@ const PLACE_TEMPLATES: ReadonlySet<EmailTemplateId> = new Set([
   'bookingPending',
   'bookingApproved',
   'bookingMoved',
+  'bookingRestored',
+  'bookingUpdated',
   'bookingReminder'
 ]);
 

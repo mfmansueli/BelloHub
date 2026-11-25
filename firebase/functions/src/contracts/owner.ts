@@ -128,6 +128,34 @@ export const cancelBookingByOwner = {
   output: z.strictObject({ status: z.literal('cancelled') })
 };
 
+/** WORK-06: she undoes her own cancellation of a link visit, right after it. */
+export const restoreBookingByOwner = {
+  input: z.strictObject({ bookingId: DocId }),
+  output: z.strictObject({ status: z.literal('confirmed') })
+};
+
+/** WORK-07: she changes the service of a visit the server knows; the start stays, the end follows the new length. */
+export const updateBookingByOwner = {
+  input: z.strictObject({
+    bookingId: DocId,
+    serviceName: text(80),
+    serviceId: Uuid.optional(),
+    serviceMinutes: z.number().int().min(5).max(720),
+    addOns: z.array(z.strictObject({
+      id: Uuid, name: text(80), minutes: z.number().int().min(1).max(240)
+    })).max(20).optional(),
+    guestCount: z.number().int().min(0).max(4).optional(),
+    timing: z.strictObject({
+      prepMinutes: z.number().int().min(0).max(60),
+      cleanupMinutes: z.number().int().min(0).max(60),
+      processingStartMinutes: z.number().int().min(0).max(720),
+      processingMinutes: z.number().int().min(0).max(720)
+    }).optional(),
+    endsAt: Instant
+  }),
+  output: z.strictObject({ endsAt: Instant })
+};
+
 /** D62-8: she marks that the client confirmed she is coming. */
 export const markClientConfirmed = {
   input: z.strictObject({ bookingId: DocId }),
@@ -214,7 +242,7 @@ export const removeWaitlistEntry = {
 export const markNoShow = {
   input: z.strictObject({
     phone: E164,
-    action: z.enum(['mark', 'forgive', 'reset']),
+    action: z.enum(['mark', 'forgive', 'unmark', 'reset']),
     markId: Uuid.optional(),
     markedAt: Instant.optional(),
     bookingId: DocId.optional()

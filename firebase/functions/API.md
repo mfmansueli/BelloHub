@@ -653,7 +653,21 @@ respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline
 cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
 markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
+restoreBookingByOwner:    req { bookingId: string }                                       res { status: "confirmed" }
+updateBookingByOwner:     req { bookingId: string; serviceName: string; serviceId?: UUID; serviceMinutes: number;
+                                addOns?: { id: UUID; name: string; minutes: number }[]; guestCount?: number;
+                                timing?: { prepMinutes: number; cleanupMinutes: number; processingStartMinutes: number; processingMinutes: number };
+                                endsAt: Instant }                                         res { endsAt: Instant }
 ```
+`restoreBookingByOwner` (WORK-06): she undoes her own cancellation (`cancelledByPro`) within 60 minutes of it
+(`OWNER_RESTORE_MINUTES`; the app offers the undo for 15) and before the visit ends; the cancel fields go and the booking
+is `confirmed` again when its time is still free by the occupancy check (`CONFLICT` otherwise). The client, who had the
+cancellation e-mail, gets `bookingRestored` with a fresh personal link. A booking already `confirmed` answers the same
+success with no e-mail (a replay from the queue); anything else is `BOOKING_NOT_ACTIVE`. `updateBookingByOwner`
+(WORK-07, Edit visit): she changes the service of a visit the server knows (any `ACTIVE_BOOKING_STATUSES` booking that
+has not ended). The start stays (a time change is `moveBookingByOwner`); `serviceMinutes × (1 + guestCount) + add-on
+minutes` must equal `endsAt - startsAt` as in `registerManualBooking`; the new shape is checked against her calendar
+(`CONFLICT`), snapshotted with a new `purgeAt`, and the client gets `bookingUpdated` with a fresh personal link.
 A cancellation by the professional never counts against the client. `moveBookingByOwner` does not check her own
 rules (she may book outside her hours); the client is emailed if she gave an email. `markClientConfirmed` (D62-8, "She
 confirmed"): the client said yes to her and she marks it in the app; the booking gets `clientConfirmedAt` (and
@@ -712,12 +726,14 @@ change this visit's occupancy.
 
 
 ```ts
-markNoShow: req { phone: E164; action: "mark" | "forgive" | "reset"; markId?: Uuid; markedAt?: Instant; bookingId?: string }
+markNoShow: req { phone: E164; action: "mark" | "forgive" | "unmark" | "reset"; markId?: Uuid; markedAt?: Instant; bookingId?: string }
             res { counted: number }
 setOnlineBookingStopped: req { phone: E164; stopped: boolean }   res { ok: true }
 ```
 `mark` (needs `markId`, idempotent, and `markedAt`) / `forgive` (needs `markId`) / `reset` start her count from zero.
-`bookingId` also sets that booking's status to `noShow`. Marks are per professional; the server counts them within
+`bookingId` also sets that booking's status to `noShow`. `unmark` (WORK-06, needs `markId`): she undid the mark right
+after making it; the mark goes and, with `bookingId`, a `noShow` booking is `confirmed` again, so the client's page and
+the count agree. Marks are per professional; the server counts them within
 `noShow.countingMonths`. `setOnlineBookingStopped` is the "Stop online booking" switch of the client record.
 
 ```ts
@@ -892,7 +908,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 

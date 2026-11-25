@@ -62,6 +62,12 @@ export const PHONE_AUTH_MAX_AGE_SECONDS = 600;
 
 export const MAX_MANAGE_TOKENS_PER_BOOKING = 5;
 /** `mintManageLink` returns the same link for this long, so opening the message sheet twice does not use up a token. */
+/**
+ * WORK-06: how long after her cancellation of a link visit the server still restores it. The app offers the undo for
+ * 15 minutes (`AppointmentTransitions.undoWindow`); the server allows longer so an undo queued offline still lands.
+ */
+export const OWNER_RESTORE_MINUTES = 60;
+
 export const MANAGE_LINK_REUSE_MINUTES = 30;
 /** An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. */
 export const UNVERIFIED_REQUEST_HOURS = 24;

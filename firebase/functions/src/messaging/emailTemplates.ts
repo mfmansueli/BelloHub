@@ -17,6 +17,10 @@ export type EmailTemplateId =
   /** ENTRY-04: she deleted her account; the page and the links are gone, so the e-mail carries no link. */
   | 'bookingCancelledClosed'
   | 'bookingMoved'
+  /** WORK-06: she undid her cancellation. */
+  | 'bookingRestored'
+  /** WORK-07: she changed the service (and so the length) of the visit. */
+  | 'bookingUpdated'
   | 'bookingReminder'
   | 'rescheduleDeclined'
   | 'requestExpired';
@@ -30,6 +34,8 @@ export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'bookingCancelled',
   'bookingCancelledClosed',
   'bookingMoved',
+  'bookingRestored',
+  'bookingUpdated',
   'bookingReminder',
   'rescheduleDeclined',
   'requestExpired'
@@ -81,6 +87,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Seu horário com {professional} mudou',
       body: '{professional} mudou o seu horário de {service} para {when}.\n\nSe esse horário não funcionar, use seu link pessoal para remarcar ou cancelar:\n{link}'
     },
+    bookingRestored: {
+      subject: 'Seu horário com {professional} está de volta',
+      body: '{professional} desfez o cancelamento: o seu horário de {service} continua marcado para {when}.\n\nPara remarcar ou cancelar, use seu link pessoal:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Seu horário com {professional} foi atualizado',
+      body: '{professional} atualizou o seu horário: {service}, {when}.\n\nSe algo não funcionar, use seu link pessoal para remarcar ou cancelar:\n{link}'
+    },
     bookingReminder: {
       subject: 'Amanhã: {service} com {professional}',
       body: 'Lembrete: {service} com {professional}, {when}.\n\nPrecisa remarcar ou cancelar? Use seu link pessoal:\n{link}'
@@ -126,6 +140,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'A sua marcação com {professional} mudou',
       body: '{professional} alterou a sua marcação de {service} para {when}.\n\nSe esta hora não lhe servir, use o seu link pessoal para alterar ou desmarcar:\n{link}'
+    },
+    bookingRestored: {
+      subject: 'A sua marcação com {professional} está de volta',
+      body: '{professional} anulou o cancelamento: a sua marcação de {service} continua para {when}.\n\nPara alterar ou desmarcar, use o seu link pessoal:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'A sua marcação com {professional} foi atualizada',
+      body: '{professional} atualizou a sua marcação: {service}, {when}.\n\nSe algo não lhe der jeito, use o seu link pessoal para alterar ou desmarcar:\n{link}'
     },
     bookingReminder: {
       subject: 'Amanhã: {service} com {professional}',
@@ -173,6 +195,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Tu cita con {professional} cambió',
       body: '{professional} cambió tu cita de {service} a {when}.\n\nSi ese horario no te funciona, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
     },
+    bookingRestored: {
+      subject: 'Tu cita con {professional} sigue en pie',
+      body: '{professional} deshizo la cancelación: tu cita de {service} sigue programada para {when}.\n\nPara cambiarla o cancelarla, usa tu enlace personal:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Tu cita con {professional} se actualizó',
+      body: '{professional} actualizó tu cita: {service}, {when}.\n\nSi algo no te funciona, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
+    },
     bookingReminder: {
       subject: 'Mañana: {service} con {professional}',
       body: 'Recordatorio: {service} con {professional}, {when}.\n\n¿Necesitas cambiarla o cancelarla? Usa tu enlace personal:\n{link}'
@@ -218,6 +248,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Tu cita con {professional} ha cambiado',
       body: '{professional} ha cambiado tu cita de {service} a {when}.\n\nSi esa hora no te va bien, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
+    },
+    bookingRestored: {
+      subject: 'Tu cita con {professional} sigue en pie',
+      body: '{professional} ha deshecho la cancelación: tu cita de {service} sigue prevista para {when}.\n\nPara cambiarla o cancelarla, usa tu enlace personal:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Tu cita con {professional} se ha actualizado',
+      body: '{professional} ha actualizado tu cita: {service}, {when}.\n\nSi algo no te va bien, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
     },
     bookingReminder: {
       subject: 'Mañana: {service} con {professional}',
@@ -265,6 +303,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Your appointment with {professional} was moved',
       body: '{professional} moved your {service} appointment to {when}.\n\nIf that time does not work, use your personal link to change or cancel:\n{link}'
     },
+    bookingRestored: {
+      subject: 'Your appointment with {professional} is back on',
+      body: '{professional} undid the cancellation: your {service} appointment is on {when} as before.\n\nTo change or cancel, use your personal link:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Your appointment with {professional} was updated',
+      body: '{professional} updated your appointment: {service}, {when}.\n\nIf something does not work for you, use your personal link to change or cancel:\n{link}'
+    },
     bookingReminder: {
       subject: 'Tomorrow: {service} with {professional}',
       body: 'A reminder: {service} with {professional}, {when}.\n\nNeed to change or cancel? Use your personal link:\n{link}'
@@ -310,6 +356,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Il tuo appuntamento con {professional} è stato spostato',
       body: "{professional} ha spostato il tuo appuntamento di {service} a {when}.\n\nSe quell'orario non va bene, usa il tuo link personale per modificarlo o annullarlo:\n{link}"
+    },
+    bookingRestored: {
+      subject: 'Il tuo appuntamento con {professional} è di nuovo confermato',
+      body: '{professional} ha annullato la cancellazione: il tuo appuntamento di {service} resta fissato per {when}.\n\nPer modificarlo o annullarlo, usa il tuo link personale:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Il tuo appuntamento con {professional} è stato aggiornato',
+      body: '{professional} ha aggiornato il tuo appuntamento: {service}, {when}.\n\nSe qualcosa non va, usa il tuo link personale per modificarlo o annullarlo:\n{link}'
     },
     bookingReminder: {
       subject: 'Domani: {service} con {professional}',
@@ -357,6 +411,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Votre rendez-vous avec {professional} a été déplacé',
       body: "{professional} a déplacé votre rendez-vous de {service} à {when}.\n\nSi cet horaire ne vous convient pas, utilisez votre lien personnel pour le modifier ou l'annuler :\n{link}"
     },
+    bookingRestored: {
+      subject: 'Votre rendez-vous avec {professional} est rétabli',
+      body: '{professional} a annulé l’annulation : votre rendez-vous de {service} reste prévu pour {when}.\n\nPour le modifier ou l’annuler, utilisez votre lien personnel :\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Votre rendez-vous avec {professional} a été mis à jour',
+      body: '{professional} a mis à jour votre rendez-vous : {service}, {when}.\n\nSi quelque chose ne vous convient pas, utilisez votre lien personnel pour le modifier ou l’annuler :\n{link}'
+    },
     bookingReminder: {
       subject: 'Demain : {service} avec {professional}',
       body: 'Petit rappel : {service} avec {professional}, {when}.\n\nBesoin de le déplacer ou de l’annuler ? Utilisez votre lien personnel :\n{link}'
@@ -402,6 +464,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Ihr Termin bei {professional} wurde verschoben',
       body: '{professional} hat Ihren Termin für {service} auf {when} verschoben.\n\nWenn diese Zeit nicht passt, ändern oder sagen Sie den Termin über Ihren persönlichen Link ab:\n{link}'
+    },
+    bookingRestored: {
+      subject: 'Ihr Termin bei {professional} findet wieder statt',
+      body: '{professional} hat die Absage zurückgenommen: Ihr Termin für {service} bleibt am {when}.\n\nZum Ändern oder Absagen nutzen Sie Ihren persönlichen Link:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Ihr Termin bei {professional} wurde aktualisiert',
+      body: '{professional} hat Ihren Termin aktualisiert: {service}, {when}.\n\nFalls etwas nicht passt, ändern oder sagen Sie ihn über Ihren persönlichen Link ab:\n{link}'
     },
     bookingReminder: {
       subject: 'Morgen: {service} bei {professional}',
@@ -449,6 +519,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: '{professional} ile randevunuz değişti',
       body: '{professional}, {service} randevunuzu {when} olarak değiştirdi.\n\nBu zaman uygun değilse kişisel bağlantınızla değiştirebilir veya iptal edebilirsiniz:\n{link}'
     },
+    bookingRestored: {
+      subject: '{professional} ile randevunuz yeniden geçerli',
+      body: '{professional} iptali geri aldı: {service} randevunuz {when} tarihinde olduğu gibi duruyor.\n\nDeğiştirmek veya iptal etmek için kişisel bağlantınızı kullanın:\n{link}'
+    },
+    bookingUpdated: {
+      subject: '{professional} ile randevunuz güncellendi',
+      body: '{professional} randevunuzu güncelledi: {service}, {when}.\n\nUygun olmayan bir şey varsa, değiştirmek veya iptal etmek için kişisel bağlantınızı kullanın:\n{link}'
+    },
     bookingReminder: {
       subject: 'Yarın: {professional} ile {service}',
       body: 'Hatırlatma: {professional} ile {service}, {when}.\n\nErtelemeniz veya iptal etmeniz mi gerekiyor? Kişisel bağlantınızı kullanın:\n{link}'
@@ -494,6 +572,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'Janji temu Anda dengan {professional} diubah',
       body: '{professional} memindahkan janji temu {service} Anda ke {when}.\n\nJika waktu itu tidak cocok, gunakan tautan pribadi Anda untuk mengubah atau membatalkan:\n{link}'
+    },
+    bookingRestored: {
+      subject: 'Janji temu Anda dengan {professional} berlaku lagi',
+      body: '{professional} membatalkan pembatalan: janji temu {service} Anda tetap pada {when}.\n\nUntuk mengubah atau membatalkan, gunakan tautan pribadi Anda:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'Janji temu Anda dengan {professional} diperbarui',
+      body: '{professional} memperbarui janji temu Anda: {service}, {when}.\n\nJika ada yang tidak cocok, gunakan tautan pribadi Anda untuk mengubah atau membatalkan:\n{link}'
     },
     bookingReminder: {
       subject: 'Besok: {service} dengan {professional}',
@@ -541,6 +627,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: '{professional} के साथ आपकी अपॉइंटमेंट बदल गई',
       body: '{professional} ने आपकी {service} अपॉइंटमेंट {when} पर कर दी है।\n\nअगर यह समय ठीक न हो, तो अपने निजी लिंक से इसे बदलें या रद्द करें:\n{link}'
     },
+    bookingRestored: {
+      subject: '{professional} के साथ आपकी अपॉइंटमेंट फिर से तय है',
+      body: '{professional} ने रद्दीकरण वापस ले लिया है: आपकी {service} अपॉइंटमेंट पहले की तरह {when} को है।\n\nबदलने या रद्द करने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
+    bookingUpdated: {
+      subject: '{professional} के साथ आपकी अपॉइंटमेंट अपडेट हुई',
+      body: '{professional} ने आपकी अपॉइंटमेंट अपडेट की है: {service}, {when}।\n\nअगर कुछ ठीक न लगे, तो बदलने या रद्द करने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
     bookingReminder: {
       subject: 'कल: {professional} के साथ {service}',
       body: 'याद दिला रहे हैं: {professional} के साथ {service}, {when}।\n\nसमय बदलना या रद्द करना है? अपना निजी लिंक इस्तेमाल करें:\n{link}'
@@ -586,6 +680,14 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingMoved: {
       subject: 'تم تغيير موعدك مع {professional}',
       body: 'نقل {professional} موعد {service} الخاص بك إلى {when}.\n\nإذا لم يناسبك هذا الوقت، استخدم رابطك الشخصي لتغييره أو إلغائه:\n{link}'
+    },
+    bookingRestored: {
+      subject: 'عاد موعدك مع {professional}',
+      body: 'تراجع {professional} عن الإلغاء: موعد {service} الخاص بك قائم كما كان في {when}.\n\nللتغيير أو الإلغاء استخدم رابطك الشخصي:\n{link}'
+    },
+    bookingUpdated: {
+      subject: 'تم تحديث موعدك مع {professional}',
+      body: 'حدّث {professional} موعدك: {service}، {when}.\n\nإن لم يناسبك شيء، استخدم رابطك الشخصي للتغيير أو الإلغاء:\n{link}'
     },
     bookingReminder: {
       subject: 'غدًا: {service} مع {professional}',
