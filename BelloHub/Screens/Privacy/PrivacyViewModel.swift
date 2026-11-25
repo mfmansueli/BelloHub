@@ -6,8 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of Privacy and security (7.7): the lock switch and its grace, the lock-screen names switch, the
-/// recovery-key status and the legal texts to read.
+/// State and actions of Privacy and security (7.7): the lock switch and its grace, the lock-screen names switch and
+/// the legal texts to read.
 @MainActor
 @Observable
 final class PrivacyViewModel {
@@ -17,17 +17,15 @@ final class PrivacyViewModel {
     private(set) var graceSeconds: Int
 
     private let lock: AppLockService
-    private let recoveryKey: RecoveryKeyService
     private let notifications: NotificationSettingsService
     private let legal: any LegalNoticeLibrary
     let localization: AppLocalization
 
     init(
-        lock: AppLockService, recoveryKey: RecoveryKeyService, notifications: NotificationSettingsService,
+        lock: AppLockService, notifications: NotificationSettingsService,
         legal: any LegalNoticeLibrary = BundleLegalNoticeLibrary(), localization: AppLocalization
     ) {
         self.lock = lock
-        self.recoveryKey = recoveryKey
         self.notifications = notifications
         self.legal = legal
         self.localization = localization
@@ -37,7 +35,6 @@ final class PrivacyViewModel {
 
     // MARK: - Reading
 
-    var recoveryStatus: RecoveryKeyStatus { recoveryKey.status }
     var biometryKind: BiometryKind { lock.biometryKind }
     var hideNames: Bool { notifications.hideNamesOnLockScreen }
     var graceOptions: [Int] { LockPolicy.graceOptions }

@@ -97,7 +97,7 @@ struct AppDependencies {
                 source: VaultPublishingSource(vault: vault, keys: keyManager), defaults: defaults
             ),
             subscription: subscription,
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, defaults: defaults),
+            recoveryKey: RecoveryKeyService(keyManager: keyManager),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: makeAccountDeleter(client: client),
                 defaults: defaults
@@ -191,7 +191,7 @@ struct AppDependencies {
                 debounce: .milliseconds(300), retryDelays: [.seconds(2)]
             ),
             subscription: subscription,
-            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
+            recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),
             account: AccountService(
                 vault: vault, keyManager: keyManager, keyStore: keyStore, deleter: OfflineAccountDeleter(),
                 defaults: defaults
