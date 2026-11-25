@@ -139,11 +139,11 @@ Copy issues: none beyond ENTRY-03.
 The paywall as a flow (D42, D61): every way a client is created meets the same gate.
 | Way in | What happens at the 11th | Continues after buying? | Status | Note |
 |---|---|---|---|---|
-| New client (4.2) | Save opens `PaywallSheet` (`Clients/Form/NewClientView.swift:74`) | no: after the purchase the paywall's primary turns into "Manage subscription" and the save is not retried | 🟡 | SET-07 / CLI-13 (ENTRY-ACCOUNT-06) |
-| Import (4.6) | the first rows up to 10 are imported; "Import the other N" behind the paywall | yes (counter read again on close) | ✅ | |
+| New client (4.2) | Save opens `PaywallSheet` (`Clients/Form/NewClientView.swift:74`) | yes since d939ba0 + 0b3c3a1: a plan closes the paywall and the save goes on | 🔧 d939ba0 | SET-07 / CLI-13 (ENTRY-ACCOUNT-06) |
+| Import (4.6) | the first rows up to 10 are imported; "Import the other N" behind the paywall | yes: a plan closes the paywall and the rest is imported by itself (d939ba0) | ✅ | |
 | Online booking from a new phone | the server holds it "waiting for approval" (flag `holdNewClients`); Approve opens the paywall | yes: approved by itself once a plan is active | 🔧 42b0ed0 | Known limit (D61): bookings before her iPhone synced the 10th are confirmed |
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |
-| Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | No "x of 10 used" there or on the More row (SET-07) |
+| Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | "x of 10 free registrations used" under No plan yet and on the More row (SET-07, d939ba0) |
 States: checking / none / active (renews or ends on) / grace ("Payment problem"); pending (Ask to Buy) and failed notices.
 Not traced: refund or expiry while the paywall is open; a lapsed plan with held online requests (the flag turns on
 again at the next count read).
