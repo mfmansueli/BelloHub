@@ -15,7 +15,9 @@ import Observation
 /// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; it
 ///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in also raises a generic
 ///   local alert ("A client sent a check-in", no name, no answer), once, when her switch is on;
-/// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`);
+/// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`), and since D67 they are only the
+///   fallback: once the server is known to ring for new items (its push carried `alerted`), or its alert for the item
+///   is still shown, the app does not ring a second time (`MailboxLocalAlert`);
 /// - anything that does not open or does not read is remembered by id and time (`UndecryptableItem`), left on the
 ///   server until its TTL, and the inbox asks her to have the client send it again.
 @MainActor
@@ -28,6 +30,10 @@ final class MailboxService {
     private(set) var imports: [HealthFormImport] = []
     /// Check-ins already announced on the lock screen, so a relaunch (the item is opened again) does not ring twice.
     @ObservationIgnored private var announced: [String] = []
+    /// The server rings for new items (D67, learned from a push that carried `alerted`): the app's alerts stay quiet.
+    @ObservationIgnored private var serverAlerts = false
+    /// The items whose server alert is in Notification Center, read once per sync.
+    @ObservationIgnored private var deliveredAlerts: Set<String> = []
     private(set) var isSyncing = false
     private(set) var errorMessage: String?
 
@@ -38,6 +44,7 @@ final class MailboxService {
     @ObservationIgnored private let bookings: BookingSyncService
     @ObservationIgnored private let resolver: MailboxClientResolver
     @ObservationIgnored private let notifier: any ImmediateNotifying
+    @ObservationIgnored private let delivered: (any DeliveredAlertsReading)?
     @ObservationIgnored private let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -51,6 +58,7 @@ final class MailboxService {
         queue: OutboundQueue,
         bookings: BookingSyncService,
         notifier: any ImmediateNotifying = UserNotificationPoster(),
+        delivered: (any DeliveredAlertsReading)? = nil,
         prefs: (any NotificationPrefsStoring)? = nil,
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() }
@@ -62,6 +70,7 @@ final class MailboxService {
         self.bookings = bookings
         resolver = MailboxClientResolver(vault: vault, bookings: bookings)
         self.notifier = notifier
+        self.delivered = delivered
         // Her switches live in the same defaults suite as everything else of the session (UI tests use their own).
         self.prefs = prefs ?? DefaultsNotificationPrefsStore(defaults: defaults)
         self.defaults = defaults
@@ -78,6 +87,7 @@ final class MailboxService {
         undecryptable = stored.undecryptable
         imports = stored.imports
         announced = stored.announced ?? []
+        serverAlerts = stored.serverAlerts ?? false
         syncNow()
     }
 
@@ -90,6 +100,8 @@ final class MailboxService {
         undecryptable = []
         imports = []
         announced = []
+        serverAlerts = false
+        deliveredAlerts = []
         errorMessage = nil
         isSyncing = false
     }
@@ -123,6 +135,7 @@ final class MailboxService {
             return
         }
         errorMessage = nil
+        await readDeliveredAlerts(before: items)
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }
@@ -218,6 +231,7 @@ final class MailboxService {
             guard imported else { return true }
             imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
             persist()
+            guard ringsLocally(for: item.id) else { return true }
             await notifier.post(MailboxNotification.healthForm(
                 itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
             ))
@@ -240,13 +254,29 @@ final class MailboxService {
     /// A check-in rings once while her "Client check-ins" switch is on, with the event only: never her name, the
     /// service, the time or what she answered (docs/06 section 8). A tap opens its card in Alerts.
     private func announce(_ message: MailboxMessage) async {
-        guard case .checkin = message.content, !announced.contains(message.id),
+        guard case .checkin = message.content, !announced.contains(message.id), ringsLocally(for: message.id),
               let alert = MailboxNotification.checkIn(
                 itemID: message.id, prefs: prefs.load(), now: now(), calendar: .current
               ) else { return }
         announced.append(message.id)
         persist()
         await notifier.post(alert)
+    }
+
+    // MARK: - Server alerts (D67)
+
+    /// The app's own alert for `itemID` is only the fallback of a server that does not ring (`MailboxLocalAlert`).
+    private func ringsLocally(for itemID: String) -> Bool {
+        MailboxLocalAlert.rings(itemID: itemID, serverAlerts: serverAlerts, delivered: deliveredAlerts)
+    }
+
+    /// Notification Center is read only when something new may ring: a server alert there for an item also says the
+    /// server rings for every item.
+    private func readDeliveredAlerts(before items: [MailboxItem]) async {
+        let new = items.contains { item in !messages.contains { $0.id == item.id } }
+        guard new, let delivered else { return }
+        deliveredAlerts = await delivered.alertedMailboxItemIDs()
+        if !deliveredAlerts.isEmpty { serverDidAlert() }
     }
 
     private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason) {
@@ -268,12 +298,17 @@ final class MailboxService {
         var imports: [HealthFormImport] = []
         /// Optional: stores written before check-ins were announced have none.
         var announced: [String]?
+        /// Optional: stores written before D67 have none.
+        var serverAlerts: Bool?
     }
 
     private func persist() {
         guard let userID else { return }
         // Only the newest ids: an item leaves the server within days, so older ones can never come back.
-        let stored = Stored(undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)))
+        let stored = Stored(
+            undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)),
+            serverAlerts: serverAlerts ? true : nil
+        )
         defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
     }
 
@@ -288,6 +323,14 @@ final class MailboxService {
 // MARK: - Her actions
 
 extension MailboxService {
+    /// A push for a new item showed the server's alert (D67): from now on the app's own alerts stay quiet, for this
+    /// item and every later one. Kept per user with the mailbox's ids.
+    func serverDidAlert() {
+        guard !serverAlerts else { return }
+        serverAlerts = true
+        persist()
+    }
+
     /// She dealt with a check-in or a data request: it leaves the inbox and the server.
     func markHandled(messageID: String) {
         messages.removeAll { $0.id == messageID }

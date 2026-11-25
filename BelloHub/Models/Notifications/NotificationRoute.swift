@@ -29,7 +29,8 @@ enum NotificationRoute: Equatable, Sendable {
     case calendarToday
     /// The records she still owes ("records to write"), listed on Alerts.
     case recordsOwed
-    /// One check-in a client sent through her link ("Check-in received"), by its mailbox item id: its card in Alerts.
+    /// One item a client sent through her link ("Check-in received", or the server's "Something new from a client"), by
+    /// its mailbox item id: its card in Alerts.
     case mailboxItem(id: String)
 
     static let serverKindKey = "kind"
@@ -79,7 +80,8 @@ enum NotificationRoute: Equatable, Sendable {
         case .waitlist:
             return .waitlist
         case .mailbox:
-            return .alerts
+            // D67: the generic alert of a new sealed item opens its card on Alerts once the phone has opened it.
+            return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
     }
 
