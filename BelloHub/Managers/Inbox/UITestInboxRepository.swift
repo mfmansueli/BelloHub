@@ -17,7 +17,8 @@ import UIKit
 /// confirmed booking; `-uiInbox clientOnTheWeb` also moves and then cancels it on the server each time the app leaves
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
 /// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
-/// (CALENDAR-APPOINTMENTS-07).
+/// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
+/// (flow-mailbox).
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
@@ -28,6 +29,9 @@ actor UITestInboxRepository: InboxRepository {
         case linkVisit
         case clientOnTheWeb
         case refusesMove
+        /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
+        /// to delete her data and a health form no booking on the phone matches.
+        case mailbox
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove].contains(self) }
@@ -96,18 +100,30 @@ actor UITestInboxRepository: InboxRepository {
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         if !sealed, !scenario.isLinkVisitOnly {
             sealed = true
-            let plaintext = UITestInboxFixtures.intakePlaintext(now: now)
-            let itemID = UITestInboxFixtures.intakeItemID
             if let published = try? await publicKey(), let raw = Data(base64URL: published.pub),
-               let key = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: raw),
-               let envelope = try? EnvelopeOpener.seal(plaintext, to: key, kind: .intake, itemId: itemID) {
-                items.append(MailboxItem(
-                    id: itemID, kind: .intake, bookingId: UITestInboxFixtures.helenaBookingID, keyId: envelope.keyId,
-                    sizeBytes: plaintext.count, createdAt: now.addingTimeInterval(-600), envelope: envelope
-                ))
+               let key = try? Curve25519.KeyAgreement.PublicKey(rawRepresentation: raw) {
+                let form = UITestInboxFixtures.SealedFixture(
+                    id: UITestInboxFixtures.intakeItemID, kind: .intake, bookingID: UITestInboxFixtures.helenaBookingID,
+                    minutesAgo: 10, plaintext: UITestInboxFixtures.intakePlaintext(now: now)
+                )
+                seal(form, to: key)
+                if scenario == .mailbox {
+                    for item in UITestInboxFixtures.mailboxItems(now: now) { seal(item, to: key) }
+                }
             }
         }
         return items
+    }
+
+    private func seal(_ fixture: UITestInboxFixtures.SealedFixture, to key: Curve25519.KeyAgreement.PublicKey) {
+        guard let envelope = try? EnvelopeOpener.seal(
+            fixture.plaintext, to: key, kind: fixture.kind, itemId: fixture.id
+        ) else { return }
+        items.append(MailboxItem(
+            id: fixture.id, kind: fixture.kind, bookingId: fixture.bookingID, keyId: envelope.keyId,
+            sizeBytes: fixture.plaintext.count, createdAt: now.addingTimeInterval(-fixture.minutesAgo * 60),
+            envelope: envelope
+        ))
     }
 
     func mailboxItem(id: String) async throws -> MailboxItem {

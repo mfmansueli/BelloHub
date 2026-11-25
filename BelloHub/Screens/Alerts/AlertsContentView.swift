@@ -12,8 +12,20 @@ struct AlertsContentView: View {
     @State private var viewModel: AlertsViewModel
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var recordSheet: RecordSheet?
+    @State private var clientChoice: ClientChoice?
     @Environment(ProfileService.self) private var profile
+    /// Nil in previews; in the app it carries the place a tapped notification opens (`AlertsFocus`).
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
+    @Environment(\.motionPolicy) private var policy
+
+    /// A mailbox item whose client she is choosing.
+    private struct ClientChoice: Identifiable {
+        let itemID: String
+        let isForm: Bool
+        var id: String { itemID }
+    }
 
     init(viewModel: AlertsViewModel) {
         _viewModel = State(initialValue: viewModel)
@@ -22,6 +34,31 @@ struct AlertsContentView: View {
     private var formatters: Formatters { viewModel.settings.formatters(locale: locale) }
 
     var body: some View {
+        ScrollViewReader { proxy in
+            list
+                .onChange(of: navigation?.alertsFocus, initial: true) { showFocus(proxy) }
+                .onChange(of: viewModel.mailboxAlerts) { showFocus(proxy) }
+                .onChange(of: viewModel.isMailboxSyncing) { showFocus(proxy) }
+        }
+        .navigationTitle(Text("main.tab.alerts"))
+        .navigationBarTitleDisplayMode(.large)
+        .refreshable { await viewModel.refreshAsync() }
+        .task { viewModel.start() }
+        .onAppear { viewModel.appear() }
+        .agendaSheet(item: $agendaSheet)
+        .recordSheet(item: $recordSheet)
+        .treatmentFlow(item: $visitFlow)
+        .sheet(item: $clientChoice) { choice in
+            ClientPickerSheet { client in
+                viewModel.choose(clientID: client.id, for: choice.itemID, isForm: choice.isForm)
+            }
+        }
+        .alert(Text("alerts.mailbox.attach.error"), isPresented: attachFailed) {
+            Button(role: .cancel) { viewModel.dismissAttachFailure() } label: { Text("common.close") }
+        }
+    }
+
+    private var list: some View {
         ScrollView {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.row) {
@@ -49,13 +86,6 @@ struct AlertsContentView: View {
             .padding(.bottom, Spacing.lg)
         }
         .background(Palette.bg)
-        .navigationTitle(Text("main.tab.alerts"))
-        .navigationBarTitleDisplayMode(.large)
-        .refreshable { await viewModel.refreshAsync() }
-        .task { viewModel.start() }
-        .onAppear { viewModel.appear() }
-        .agendaSheet(item: $agendaSheet)
-        .treatmentFlow(item: $visitFlow)
     }
 
     // MARK: - Sections
@@ -79,9 +109,11 @@ struct AlertsContentView: View {
                 )
             }
             if !mailbox.isEmpty {
-                MailboxAlertCards(
-                    alerts: mailbox, onResolve: viewModel.resolve, onImportsSeen: viewModel.markImportsSeen
-                )
+                MailboxAlertCards(alerts: mailbox, formatters: formatters, onAction: handle)
+            }
+            if !toClose.isEmpty || !records.isEmpty {
+                // Where the "records to complete" notification lands (`AlertsFocus.recordsOwed`).
+                Color.clear.frame(height: 0).id(AlertsFocus.recordsOwed.anchor).accessibilityHidden(true)
             }
             if !toClose.isEmpty {
                 VisitsToCloseSection(
@@ -109,6 +141,45 @@ struct AlertsContentView: View {
             list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
             attention: attention, activity: activity
         ))
+    }
+
+    // MARK: - From your clients
+
+    private func handle(_ action: MailboxAlertAction) {
+        switch action {
+        case .resolve(let item): viewModel.resolve(item)
+        case .importSeen(let id): viewModel.markImportSeen(id: id)
+        case .logReaction(let clientID, let appointmentID):
+            recordSheet = .incident(clientID: clientID, appointmentID: appointmentID)
+        case .bookCheckVisit(let clientID, let serviceID):
+            agendaSheet = .newAppointment(
+                clientID: clientID, startsAt: nil,
+                prefill: NewAppointmentPrefill(serviceID: serviceID, visitType: .reactionCheck)
+            )
+        case .message(let clientID):
+            agendaSheet = .clientMessage(ClientMessageRequest(clientID: clientID, kind: .general))
+        case .exportData(let clientID): recordSheet = .exportRecord(clientID: clientID)
+        case .chooseClient(let itemID, let isForm): clientChoice = ClientChoice(itemID: itemID, isForm: isForm)
+        }
+    }
+
+    /// A tapped notification named a place on this list: scroll to it once it is there. A check-in the mailbox is
+    /// still opening is waited for; anything that is not there once the mailbox is done is let go.
+    private func showFocus(_ proxy: ScrollViewProxy) {
+        guard let navigation, let focus = navigation.alertsFocus else { return }
+        let now = Date()
+        let owed = !viewModel.toClose(now: now).isEmpty || !viewModel.records(now: now).isEmpty
+        if focus.isShown(in: viewModel.mailboxAlerts, recordsOwed: owed) {
+            // A scroll is movement: with Reduce Motion it jumps.
+            withAnimation(policy.allowsMovement ? Motion.ease() : nil) { proxy.scrollTo(focus.anchor, anchor: .top) }
+            navigation.alertsFocus = nil
+        } else if !viewModel.isMailboxSyncing, case .recordsOwed = focus {
+            navigation.alertsFocus = nil
+        }
+    }
+
+    private var attachFailed: Binding<Bool> {
+        Binding(get: { viewModel.attachFailed }, set: { if !$0 { viewModel.dismissAttachFailure() } })
     }
 
     // MARK: - Inbox (S8)

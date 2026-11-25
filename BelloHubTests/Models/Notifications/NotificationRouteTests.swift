@@ -41,5 +41,9 @@ struct NotificationRouteTests {
         let client = UUID()
         let form = NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: client.uuidString)
         #expect(NotificationRoute(userInfo: form) == .client(id: client))
+        let checkIn = NotificationRoute.userInfo(local: NotificationRoute.checkInKind, id: "ck-1")
+        #expect(NotificationRoute(userInfo: checkIn) == .mailboxItem(id: "ck-1"))
+        let bare = NotificationRoute.userInfo(local: NotificationRoute.checkInKind)
+        #expect(NotificationRoute(userInfo: bare) == .alerts)
     }
 }

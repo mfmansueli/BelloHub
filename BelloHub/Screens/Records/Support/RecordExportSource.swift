@@ -14,4 +14,7 @@ struct RecordExportSource: Sendable {
     let incidents: [Incident]
     let photos: [Photo]
     let consents: [ConsentRecord]
+    /// Every health form of hers, the ones she sent through her link and the ones filled in at a visit (D62-3).
+    var healthForms: [HealthForm] = []
+    var patchTests: [PatchTest] = []
 }

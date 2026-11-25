@@ -21,6 +21,8 @@ struct MailboxMessage: Identifiable, Equatable, Sendable {
     let content: Content
     let receivedAt: Date
     let submittedAt: Date?
+    /// Whose it is, once the phone (or she) worked it out; nil while nothing matches.
+    var match: MailboxClientMatch?
 
     /// Reads a `checkin` or `datarequest` plaintext. Nil when the JSON is not one of them.
     static func decode(

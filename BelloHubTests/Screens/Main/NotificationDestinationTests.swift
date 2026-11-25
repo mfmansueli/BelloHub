@@ -44,7 +44,10 @@ struct NotificationDestinationTests {
         #expect(resolve(.client(id: client)) == .init(tab: .clients, screen: .client(client)))
         #expect(resolve(.followUps(.reminders)) == .init(tab: .home, screen: .agenda(.followUps(.reminders))))
         #expect(resolve(.calendarToday) == .init(tab: .calendar, screen: nil))
-        #expect(resolve(.recordsOwed) == alerts(nil))
+        #expect(resolve(.recordsOwed) == .init(tab: .alerts, screen: .alertsFocus(.recordsOwed)))
+        #expect(
+            resolve(.mailboxItem(id: "ck-1")) == .init(tab: .alerts, screen: .alertsFocus(.mailboxItem(id: "ck-1")))
+        )
         #expect(resolve(.appointment(id: visit)) == .init(tab: .calendar, screen: .agenda(.appointment(id: visit))))
     }
 
@@ -57,8 +60,13 @@ struct NotificationDestinationTests {
         navigation.open(resolve(.calendarToday))
         #expect(navigation.selection == .calendar)
         #expect(navigation.calendarPath.isEmpty)
+        navigation.open(resolve(.mailboxItem(id: "ck-1")))
+        #expect(navigation.selection == .alerts)
+        #expect(navigation.alertsPath.isEmpty, "a place on the list, nothing pushed")
+        #expect(navigation.alertsFocus == .mailboxItem(id: "ck-1"))
         navigation.reset()
         #expect(navigation.alertsPath.isEmpty)
+        #expect(navigation.alertsFocus == nil)
 
         let taps = NotificationTapService()
         taps.receive(userInfo: ["kind": "waitlist"])

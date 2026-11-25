@@ -183,7 +183,7 @@ struct MailboxServiceTests {
         let message = try #require(rig.mailbox.messages.first)
         #expect(message.content == .checkin(feeling: "irritated", note: "A bit red", photo: nil))
         #expect(await rig.repository.writes.isEmpty, "not acknowledged before she handled it")
-        #expect(rig.notifier.posts.isEmpty)
+        #expect(rig.notifier.posts.count == 1, "some irritation rings, once")
 
         rig.mailbox.markHandled(messageID: "ck-1")
 
@@ -207,4 +207,5 @@ struct MailboxServiceTests {
         #expect(rig.mailbox.messages.isEmpty)
         #expect(rig.mailbox.imports.isEmpty && rig.mailbox.undecryptable.isEmpty)
     }
+
 }

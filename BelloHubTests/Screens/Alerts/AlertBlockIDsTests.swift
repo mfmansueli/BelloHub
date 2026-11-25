@@ -15,7 +15,9 @@ struct AlertBlockIDsTests {
             bookingRequests: [makeIncomingBooking(id: "b1")], reschedules: [makeRescheduleRequest(id: "r1")],
             waitingCount: 2, hasOpenTime: false
         )
-        let mailbox = MailboxAlerts(items: [.unopened(id: "m1")], importedCount: 1)
+        let mailbox = MailboxAlerts(
+            items: [.unopened(id: "m1")], imported: [MailboxAlerts.Imported(id: "f1", clientID: UUID(), name: "Ana")]
+        )
 
         let ids = AlertBlockIDs.make(list: AlertsList(upcomingVisit: nil), inbox: inbox, mailbox: mailbox, reachOut: 3)
 

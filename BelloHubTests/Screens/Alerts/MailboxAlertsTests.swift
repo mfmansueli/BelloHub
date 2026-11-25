@@ -55,12 +55,12 @@ struct MailboxAlertsTests {
         )
 
         #expect(alerts.items.map(\.id) == ["ck-old", "dr-1", "ck-new", "u-1", "u-2"])
-        #expect(alerts.items[0] == .checkin(id: "ck-old", feeling: .okay, note: "Red", photo: nil))
+        #expect(alerts.items[0] == .checkin(id: "ck-old", feeling: .okay, note: "Red", photo: nil, who: nil))
         #expect(alerts.items[1] == .dataRequest(
-            id: "dr-1", isDeletion: true, name: "Ana Costa", phone: "+5511981234410", note: nil
+            id: "dr-1", isDeletion: true, name: "Ana Costa", phone: "+5511981234410", note: nil, who: nil
         ))
         #expect(alerts.items[3] == .unopened(id: "u-1"))
-        #expect(alerts.items[4] == .unmatched(id: "u-2"))
+        #expect(alerts.items[4] == .unmatched(id: "u-2", isForm: true))
         #expect(alerts.items.filter(\.isMessage).count == 3)
     }
 
@@ -69,6 +69,61 @@ struct MailboxAlertsTests {
         let imported = HealthFormImport(id: "it-1", clientID: UUID(), formID: UUID(), at: TestClock.now)
         #expect(!MailboxAlerts.make(messages: [], undecryptable: [], imports: [imported]).isEmpty)
         #expect(MailboxAlerts.make(messages: [], undecryptable: [], imports: []).isEmpty)
+    }
+
+    @Test("A matched message names her client and the visit; a match to a client who is gone names nobody")
+    func namesTheClient() {
+        let ana = UUID()
+        let visit = UUID()
+        var known = checkin("ck-1", minutesAgo: 5, feeling: "reaction")
+        known.match = MailboxClientMatch(
+            clientID: ana, appointmentID: visit, serviceID: nil, serviceName: "Glow Facial", visitStart: TestClock.now
+        )
+        var gone = checkin("ck-2", minutesAgo: 1)
+        gone.match = MailboxClientMatch(clientID: UUID())
+
+        let alerts = MailboxAlerts.make(
+            messages: [known, gone], undecryptable: [], imports: [], clientNames: [ana: "Ana Costa"]
+        )
+
+        let who = MailboxAlerts.Who(
+            clientID: ana, name: "Ana Costa", appointmentID: visit, serviceName: "Glow Facial",
+            visitStart: TestClock.now
+        )
+        #expect(alerts.items[0] == .checkin(id: "ck-1", feeling: .reaction, note: "Red", photo: nil, who: who))
+        #expect(alerts.items[1] == .checkin(id: "ck-2", feeling: .irritated, note: "Red", photo: nil, who: nil))
+        #expect(MailboxAlerts.Feeling.reaction.needsAttention && MailboxAlerts.Feeling.irritated.needsAttention)
+        #expect(!MailboxAlerts.Feeling.good.needsAttention && !MailboxAlerts.Feeling.okay.needsAttention)
+        #expect(who.firstName == "Ana")
+    }
+
+    @Test("Each imported form is its own card with the client's name, oldest first")
+    func importedForms() {
+        let ana = UUID()
+        let gone = UUID()
+        let alerts = MailboxAlerts.make(
+            messages: [], undecryptable: [],
+            imports: [
+                HealthFormImport(id: "f2", clientID: gone, formID: UUID(), at: TestClock.now),
+                HealthFormImport(id: "f1", clientID: ana, formID: UUID(), at: TestClock.days(-1))
+            ],
+            clientNames: [ana: "Ana Costa"]
+        )
+        #expect(alerts.imported == [
+            MailboxAlerts.Imported(id: "f1", clientID: ana, name: "Ana Costa"),
+            MailboxAlerts.Imported(id: "f2", clientID: gone, name: nil)
+        ])
+        #expect(alerts.importedCount == 2)
+    }
+
+    @Test("A notification's place is shown once its card or the records owed are on the list")
+    func focus() {
+        let alerts = MailboxAlerts.make(messages: [checkin("ck-1", minutesAgo: 1)], undecryptable: [], imports: [])
+        #expect(AlertsFocus.mailboxItem(id: "ck-1").isShown(in: alerts, recordsOwed: false))
+        #expect(!AlertsFocus.mailboxItem(id: "ck-9").isShown(in: alerts, recordsOwed: true))
+        #expect(AlertsFocus.recordsOwed.isShown(in: .empty, recordsOwed: true))
+        #expect(!AlertsFocus.recordsOwed.isShown(in: alerts, recordsOwed: false))
+        #expect(AlertsFocus.recordsOwed.anchor != AlertsFocus.mailboxItem(id: "ck-1").anchor)
     }
 
     @Test("Handling a card acknowledges it on the server: messages are handled, unopened items dismissed")

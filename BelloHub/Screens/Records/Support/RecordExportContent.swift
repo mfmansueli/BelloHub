@@ -17,6 +17,14 @@ struct RecordExportContent: Equatable, Sendable {
         var isEmpty: Bool { allergies.isEmpty && sensitivities.isEmpty && importantNote == nil }
     }
 
+    /// What she likes and asks for every time (4.4), part of everything about her (D62-3).
+    struct Knowledge: Equatable, Sendable {
+        var preferences: [String]
+        var recurringRequests: [String]
+
+        var isEmpty: Bool { preferences.isEmpty && recurringRequests.isEmpty }
+    }
+
     struct Treatment: Equatable, Sendable {
         /// Internal notes are nil here unless the options included them.
         var record: TreatmentRecord
@@ -31,4 +39,10 @@ struct RecordExportContent: Equatable, Sendable {
     let treatments: [Treatment]
     let incidents: [Incident]
     let photos: [Photo]
+    /// Nil when there is nothing to say.
+    var knowledge: Knowledge?
+    /// Her health forms, newest first: with the health history.
+    var healthForms: [HealthForm] = []
+    /// Her patch-test log, newest first: with the health history.
+    var patchTests: [PatchTest] = []
 }
