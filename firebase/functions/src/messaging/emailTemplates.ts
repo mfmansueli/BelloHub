@@ -27,7 +27,13 @@ export type EmailTemplateId =
   | 'bookingUpdated'
   | 'bookingReminder'
   | 'rescheduleDeclined'
-  | 'requestExpired';
+  | 'requestExpired'
+  /** JOURNEY-17: the client moved her own visit on her page. */
+  | 'clientMoved'
+  /** JOURNEY-17: the client canceled her own visit on her page. */
+  | 'clientCancelled'
+  /** JOURNEY-17: the client asked to move her visit; it stays where it is until the professional answers. */
+  | 'clientAskedMove';
 
 export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'verificationCode',
@@ -42,7 +48,10 @@ export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'bookingUpdated',
   'bookingReminder',
   'rescheduleDeclined',
-  'requestExpired'
+  'requestExpired',
+  'clientMoved',
+  'clientCancelled',
+  'clientAskedMove'
 ];
 
 export interface EmailText {
@@ -110,6 +119,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Seu pedido para {professional} não foi confirmado a tempo',
       body: 'Seu pedido de {service} para {when} não foi confirmado a tempo, então o horário ficou livre de novo. Você pode agendar outra vez aqui:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Você remarcou o seu horário com {professional}',
+      body: 'Seu horário de {service} com {professional} agora é {when}.\n\nPara remarcar ou cancelar, use seu link pessoal:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Você cancelou o seu horário com {professional}',
+      body: 'Seu horário de {service} com {professional} em {when} está cancelado. Para agendar outro horário, use seu link pessoal:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Enviamos o seu pedido para {professional}',
+      body: 'Você pediu para {professional} mudar o seu horário de {service}. Até {professional} responder, seu horário continua marcado para {when}.\n\nPara ver o seu pedido, use seu link pessoal:\n{link}'
     }
   },
   'pt-PT': {
@@ -164,6 +185,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'O seu pedido para {professional} não foi confirmado a tempo',
       body: 'O seu pedido de {service} para {when} não foi confirmado a tempo, por isso a hora ficou novamente livre. Pode voltar a marcar aqui:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Alterou a sua marcação com {professional}',
+      body: 'A sua marcação de {service} com {professional} passou para {when}.\n\nPara alterar ou desmarcar, use o seu link pessoal:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Desmarcou a sua marcação com {professional}',
+      body: 'A sua marcação de {service} com {professional} em {when} está desmarcada. Para marcar outra hora, use o seu link pessoal:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Enviámos o seu pedido a {professional}',
+      body: 'Pediu a {professional} para alterar a sua marcação de {service}. Até {professional} responder, a sua marcação mantém-se em {when}.\n\nPara ver o seu pedido, use o seu link pessoal:\n{link}'
     }
   },
   'es-MX': {
@@ -218,6 +251,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Tu solicitud para {professional} no se confirmó a tiempo',
       body: 'Tu solicitud de {service} para {when} no se confirmó a tiempo, así que el horario quedó libre de nuevo. Puedes agendar otra vez aquí:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Cambiaste tu cita con {professional}',
+      body: 'Tu cita de {service} con {professional} ahora es el {when}.\n\nPara cambiarla o cancelarla, usa tu enlace personal:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Cancelaste tu cita con {professional}',
+      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Para agendar otro horario, usa tu enlace personal:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Enviamos tu solicitud a {professional}',
+      body: 'Le pediste a {professional} cambiar tu cita de {service}. Hasta que {professional} responda, tu cita sigue el {when}.\n\nPara ver tu solicitud, usa tu enlace personal:\n{link}'
     }
   },
   es: {
@@ -272,6 +317,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Tu solicitud para {professional} no se ha confirmado a tiempo',
       body: 'Tu solicitud de {service} para {when} no se ha confirmado a tiempo, así que esa hora vuelve a estar libre. Puedes reservar de nuevo aquí:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Has cambiado tu cita con {professional}',
+      body: 'Tu cita de {service} con {professional} ahora es el {when}.\n\nPara cambiarla o cancelarla, usa tu enlace personal:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Has cancelado tu cita con {professional}',
+      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Para reservar otra hora, usa tu enlace personal:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Hemos enviado tu solicitud a {professional}',
+      body: 'Has pedido a {professional} cambiar tu cita de {service}. Hasta que {professional} responda, tu cita sigue el {when}.\n\nPara ver tu solicitud, usa tu enlace personal:\n{link}'
     }
   },
   en: {
@@ -326,6 +383,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Your request to {professional} was not confirmed in time',
       body: 'Your request for {service} on {when} was not confirmed in time, so the time is free again. You can book again here:\n{link}'
+    },
+    clientMoved: {
+      subject: 'You moved your appointment with {professional}',
+      body: 'Your {service} with {professional} is now on {when}.\n\nTo change or cancel, use your personal link:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'You canceled your appointment with {professional}',
+      body: 'Your {service} with {professional} on {when} is canceled. To book another time, use your personal link:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'We sent your request to {professional}',
+      body: 'You asked {professional} to move your {service}. Until {professional} answers, your appointment stays on {when}.\n\nTo see your request, use your personal link:\n{link}'
     }
   },
   it: {
@@ -380,6 +449,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'La tua richiesta a {professional} non è stata confermata in tempo',
       body: 'La tua richiesta di {service} per {when} non è stata confermata in tempo, quindi l\'orario è di nuovo libero. Puoi prenotare di nuovo qui:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Hai spostato il tuo appuntamento con {professional}',
+      body: 'Il tuo appuntamento di {service} con {professional} ora è il {when}.\n\nPer modificarlo o annullarlo usa il tuo link personale:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Hai annullato il tuo appuntamento con {professional}',
+      body: 'Il tuo appuntamento di {service} con {professional} del {when} è annullato. Per prenotare un altro orario usa il tuo link personale:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Abbiamo inviato la tua richiesta a {professional}',
+      body: 'Hai chiesto a {professional} di spostare il tuo appuntamento di {service}. Finché {professional} non risponde, il tuo appuntamento resta il {when}.\n\nPer vedere la tua richiesta usa il tuo link personale:\n{link}'
     }
   },
   fr: {
@@ -434,6 +515,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Votre demande à {professional} n\'a pas été confirmée à temps',
       body: 'Votre demande de {service} pour {when} n\'a pas été confirmée à temps : le créneau est de nouveau libre. Vous pouvez réserver à nouveau ici :\n{link}'
+    },
+    clientMoved: {
+      subject: 'Vous avez déplacé votre rendez-vous avec {professional}',
+      body: 'Votre rendez-vous de {service} avec {professional} est maintenant le {when}.\n\nPour le modifier ou l\'annuler, utilisez votre lien personnel :\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Vous avez annulé votre rendez-vous avec {professional}',
+      body: 'Votre rendez-vous de {service} avec {professional} du {when} est annulé. Pour réserver un autre horaire, utilisez votre lien personnel :\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Votre demande a été envoyée à {professional}',
+      body: 'Vous avez demandé à {professional} de déplacer votre rendez-vous de {service}. Tant que {professional} n\'a pas répondu, votre rendez-vous reste le {when}.\n\nPour voir votre demande, utilisez votre lien personnel :\n{link}'
     }
   },
   de: {
@@ -488,6 +581,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Ihre Anfrage bei {professional} wurde nicht rechtzeitig bestätigt',
       body: 'Ihre Anfrage für {service} am {when} wurde nicht rechtzeitig bestätigt, daher ist die Zeit wieder frei. Hier können Sie neu buchen:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Sie haben Ihren Termin bei {professional} verschoben',
+      body: 'Ihr Termin für {service} bei {professional} ist jetzt am {when}.\n\nZum Ändern oder Absagen nutzen Sie Ihren persönlichen Link:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Sie haben Ihren Termin bei {professional} abgesagt',
+      body: 'Ihr Termin für {service} bei {professional} am {when} ist abgesagt. Um eine andere Zeit zu buchen, nutzen Sie Ihren persönlichen Link:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Ihre Anfrage ist bei {professional}',
+      body: 'Sie haben {professional} gebeten, Ihren Termin für {service} zu verschieben. Bis {professional} antwortet, bleibt Ihr Termin am {when}.\n\nUm Ihre Anfrage anzusehen, nutzen Sie Ihren persönlichen Link:\n{link}'
     }
   },
   tr: {
@@ -542,6 +647,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: '{professional} için talebiniz zamanında onaylanmadı',
       body: '{when} için {service} talebiniz zamanında onaylanmadı; bu saat yeniden boş. Buradan yeniden randevu alabilirsiniz:\n{link}'
+    },
+    clientMoved: {
+      subject: '{professional} ile randevunuzu değiştirdiniz',
+      body: '{professional} ile {service} randevunuz artık {when}.\n\nDeğiştirmek veya iptal etmek için kişisel bağlantınızı kullanın:\n{link}'
+    },
+    clientCancelled: {
+      subject: '{professional} ile randevunuzu iptal ettiniz',
+      body: '{professional} ile {when} tarihli {service} randevunuz iptal edildi. Başka bir zaman seçmek için kişisel bağlantınızı kullanın:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Talebiniz {professional} adlı uzmana iletildi',
+      body: '{service} randevunuzun taşınmasını istediniz. {professional} yanıt verene kadar randevunuz {when} olarak kalıyor.\n\nTalebinizi görmek için kişisel bağlantınızı kullanın:\n{link}'
     }
   },
   id: {
@@ -596,6 +713,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'Permintaan Anda kepada {professional} tidak dikonfirmasi tepat waktu',
       body: 'Permintaan {service} Anda untuk {when} tidak dikonfirmasi tepat waktu, jadi waktu itu kembali kosong. Anda dapat memesan lagi di sini:\n{link}'
+    },
+    clientMoved: {
+      subject: 'Anda memindahkan janji temu dengan {professional}',
+      body: 'Janji temu {service} Anda dengan {professional} sekarang pada {when}.\n\nUntuk mengubah atau membatalkan, gunakan tautan pribadi Anda:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'Anda membatalkan janji temu dengan {professional}',
+      body: 'Janji temu {service} Anda dengan {professional} pada {when} sudah dibatalkan. Untuk memilih waktu lain, gunakan tautan pribadi Anda:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'Permintaan Anda sudah dikirim ke {professional}',
+      body: 'Anda meminta {professional} memindahkan janji temu {service} Anda. Sampai {professional} menjawab, janji temu Anda tetap pada {when}.\n\nUntuk melihat permintaan Anda, gunakan tautan pribadi Anda:\n{link}'
     }
   },
   hi: {
@@ -650,6 +779,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: '{professional} के लिए आपके अनुरोध की समय पर पुष्टि नहीं हुई',
       body: '{when} के लिए आपके {service} अनुरोध की समय पर पुष्टि नहीं हुई, इसलिए वह समय फिर से खाली है। आप यहाँ फिर से बुक कर सकते हैं:\n{link}'
+    },
+    clientMoved: {
+      subject: 'आपने {professional} के साथ अपनी अपॉइंटमेंट बदल दी',
+      body: '{professional} के साथ आपकी {service} अपॉइंटमेंट अब {when} पर है।\n\nबदलने या रद्द करने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'आपने {professional} के साथ अपनी अपॉइंटमेंट रद्द कर दी',
+      body: '{professional} के साथ {when} की आपकी {service} अपॉइंटमेंट रद्द हो गई है। दूसरा समय बुक करने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'आपका अनुरोध {professional} को भेज दिया गया है',
+      body: 'आपने {professional} से अपनी {service} अपॉइंटमेंट का समय बदलने को कहा है। जब तक {professional} जवाब नहीं देते, आपकी अपॉइंटमेंट {when} पर ही है।\n\nअपना अनुरोध देखने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
     }
   },
   ar: {
@@ -704,6 +845,18 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     requestExpired: {
       subject: 'لم يُؤكَّد طلبك لدى {professional} في الوقت المناسب',
       body: 'لم يُؤكَّد طلب {service} الخاص بك في {when} في الوقت المناسب، لذلك أصبح هذا الوقت متاحًا من جديد. يمكن الحجز مرة أخرى من هنا:\n{link}'
+    },
+    clientMoved: {
+      subject: 'تم نقل موعدك مع {professional} بناءً على طلبك',
+      body: 'أصبح موعد {service} مع {professional} في {when}.\n\nلتغيير الموعد أو إلغائه، يمكن استخدام رابطك الشخصي:\n{link}'
+    },
+    clientCancelled: {
+      subject: 'تم إلغاء موعدك مع {professional} بناءً على طلبك',
+      body: 'تم إلغاء موعد {service} مع {professional} في {when}. لحجز وقت آخر، يمكن استخدام رابطك الشخصي:\n{link}'
+    },
+    clientAskedMove: {
+      subject: 'تم إرسال طلبك إلى {professional}',
+      body: 'وصل إلى {professional} طلب نقل موعد {service}. إلى أن يصل الرد، يبقى موعدك في {when}.\n\nلعرض الطلب، يمكن استخدام رابطك الشخصي:\n{link}'
     }
   }
 };

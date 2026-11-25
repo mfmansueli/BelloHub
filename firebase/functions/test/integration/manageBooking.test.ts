@@ -384,6 +384,30 @@ describe('rescheduleBooking (direct) and requestReschedule', () => {
     expect((await view(booked.manageToken)).pendingReschedule?.status).toBe('pending');
   });
 
+  it('e-mails the client after she moves, asks to move or cancels her own visit, with the link she used (JOURNEY-17)', async () => {
+    const withEmail = { ...ANA, email: 'ana@example.com' };
+    const booked = asBooked(await book(env, pro, { startsAt: START, client: withEmail }));
+    env.mail.sent.length = 0;
+
+    await env.call(rescheduleBooking, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+    expect(env.mail.sent).toHaveLength(1);
+    expect(env.mail.sent[0]?.to).toBe('ana@example.com');
+    expect(env.mail.sent[0]?.subject).toMatch(/moved|remarcou|cambiaste/i);
+    expect(env.mail.sent[0]?.text).toContain(`/m/${booked.manageToken}`);
+
+    env.clock.set(Date.parse('2026-10-03T17:00:00.000Z') - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T19:30:00.000Z' });
+    expect(env.mail.sent).toHaveLength(2);
+    expect(env.mail.sent[1]?.text).toContain(`/m/${booked.manageToken}`);
+
+    await env.call(cancelBooking, { token: booked.manageToken, acceptLateWarning: true });
+    expect(env.mail.sent).toHaveLength(3);
+    expect(env.mail.sent[2]?.text).toContain(`/m/${booked.manageToken}/rebook`);
+    expect(env.mail.sent[2]?.html).not.toMatch(/Change or cancel/);
+    // Booking facts and a link only (docs/06 section 8).
+    for (const mail of env.mail.sent) expect(mail.text).not.toMatch(/\+55|allerg|health/i);
+  });
+
   it('closes a waiting request when she cancels the visit, and her page stops showing it (JOURNEY-16)', async () => {
     const booked = await bookFriday();
     env.clock.set(Date.parse(START) - 10 * HOUR);

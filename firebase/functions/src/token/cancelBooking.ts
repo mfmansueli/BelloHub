@@ -8,6 +8,7 @@ import type { ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { lateCancelCounts } from '../lib/rules.js';
+import { sendClientChangeEmail } from '../lib/bookingEmails.js';
 import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
@@ -31,7 +32,7 @@ export const cancelBooking = defineUseCase({
     const r = refs(deps.db);
     const reason = input.reason?.length ? input.reason : undefined;
 
-    return runTransaction(deps.db, async (tx) => {
+    const outcome = await runTransaction(deps.db, async (tx) => {
       const reader = txReader(tx);
       const booking = await findBookingByToken(reader, deps.db, input.token, now);
       const actions = clientActions(booking.data, now);
@@ -58,7 +59,10 @@ export const cancelBooking = defineUseCase({
         const marks = withMark(contact?.marks, { id: `lc_${booking.id}`, at: now, kind: 'lateCancel' });
         writeContact(tx, r, booking.data.ownerUid, booking.data.phoneHash, contact, { marks }, now);
       }
-      return { status: 'cancelled' as const, isLateCancellation: isLate };
+      return { result: { status: 'cancelled' as const, isLateCancellation: isLate }, booking: booking.data };
     });
+    // JOURNEY-17: her own change leaves a trace in her inbox too (booking facts and her link, D31; best effort).
+    await sendClientChangeEmail(deps, 'clientCancelled', { ...outcome.booking, status: 'cancelledByClient' }, input.token);
+    return outcome.result;
   }
 });
