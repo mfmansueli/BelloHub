@@ -114,10 +114,10 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | A client is running late | server push (time-sensitive) | client chip on the web | the visit | ✅ | No Reply on its card (HOME-07) |
 | New reschedule request | server push | request after the window | 2.11 | ✅ | |
 | Waitlist update | server push | a client cancels and someone on the waitlist could take the time | 2.9 | ✅ | |
-| (mailbox item) | server push, **silent** | never shows by itself | - | ⛔ | Wakes the sync only while the app is unlocked (HOME-02) |
+| Something new from a client (mailbox item) | server push, generic (D67), quiet hours hold it | a new check-in (unless "Client check-ins" is off), form or data request (always, D71) | the item on Alerts | 🔧 | HOME-02: 1d99874 server, 515b7dc6 app (no double ring) |
 | Check-in received | local, after the mailbox opens the item | "Client check-ins" on, quiet hours hold it (D66-3) | its card on Alerts | 🟡 | Only when the app was open or recently used (HOME-02) |
 | Health form received | local, after import | always, quiet hours hold it | the client's record | 🟡 | Same delivery limit (HOME-02) |
-| (data request) | none | never | - | ⛔ | HOME-03 |
+| Data request received | local fallback, after the mailbox opens the item | always (D71), quiet hours hold it | its card on Alerts | 🔧 | HOME-03 0505a6e5, D71 |
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |
 | Reminders ready | local | the day before, her hour | 2.7 Reminders | ✅ | She sends them herself (D57) |

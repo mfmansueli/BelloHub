@@ -83,6 +83,13 @@ describe('pushDelivery (SET-02)', () => {
     expect(pushDelivery(off, mailbox, local(10), { mailboxKind: 'intake' })).toBe('alert');
     expect(pushDelivery(undefined, mailbox, local(10), { mailboxKind: 'checkin' })).toBe('alert');
   });
+
+  it('rings a data request even with Client check-ins off, passive only inside quiet hours (D71)', () => {
+    const mailbox: PushMessage = { kind: 'mailbox', id: 'i1' };
+    expect(pushDelivery(prefs({ clientCheckIns: false }), mailbox, local(10), { mailboxKind: 'datarequest' })).toBe('alert');
+    const night = prefs({ clientCheckIns: false, quietHours: { fromMinutes: 22 * 60, untilMinutes: 7 * 60 } });
+    expect(pushDelivery(night, mailbox, local(23), { mailboxKind: 'datarequest' })).toBe('passive');
+  });
 });
 
 describe('passive, urgent and mailbox push payloads', () => {

@@ -153194,85 +153194,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عندما يجيب العميل عن شعوره"
+            "value" : "عندما يجيب العميل عن شعوره. تصل طلبات البيانات دائمًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn jemand antwortet, wie es nach dem Termin geht"
+            "value" : "Wenn jemand antwortet, wie es nach dem Termin geht. Anfragen zu Daten kommen immer an"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When a client answers how they feel"
+            "value" : "When a client answers how they feel. Requests about their data always reach you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "When a client answers how they feel"
+            "value" : "When a client answers how they feel. Requests about their data always reach you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand un client dit comment il se sent"
+            "value" : "Quand un client dit comment il se sent. Les demandes sur les données arrivent toujours"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं"
+            "value" : "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं। डेटा से जुड़े अनुरोध हमेशा आते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat klien menjawab bagaimana perasaannya"
+            "value" : "Saat klien menjawab bagaimana perasaannya. Permintaan data selalu masuk"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando un cliente risponde come si sente"
+            "value" : "Quando un cliente risponde come si sente. Le richieste sui dati arrivano sempre"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando um cliente responde como está se sentindo"
+            "value" : "Quando um cliente responde como está se sentindo. Pedidos sobre dados sempre chegam"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando um cliente responde como se sente"
+            "value" : "Quando um cliente responde como se sente. Pedidos sobre dados chegam sempre"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir müşteri nasıl hissettiğini yanıtladığında"
+            "value" : "Bir müşteri nasıl hissettiğini yanıtladığında. Veri talepleri her zaman gelir"
           }
         }
       }

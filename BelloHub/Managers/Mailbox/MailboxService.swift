@@ -253,9 +253,9 @@ final class MailboxService {
         }
     }
 
-    /// A check-in or a data request rings once while her "Client check-ins" switch is on, with the event only: never
-    /// the client's name, the service, the time, what she answered or what she asks (docs/06 section 8). A tap opens
-    /// its card in Alerts.
+    /// A check-in rings once while her "Client check-ins" switch is on, a data request always (D71), with the event
+    /// only: never the client's name, the service, the time, what she answered or what she asks (docs/06 section 8).
+    /// A tap opens its card in Alerts.
     private func announce(_ message: MailboxMessage) async {
         guard !announced.contains(message.id), ringsLocally(for: message.id) else { return }
         let alert: LocalAlert? = switch message.content {

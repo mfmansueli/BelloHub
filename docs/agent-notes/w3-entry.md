@@ -68,8 +68,9 @@ Reused, unchanged: `bookingSetup.retry` (Try again), `help.contact`, `messageCli
 - PRIV-01 in the legal texts (Privacy Policy: the iPhone backup carries the sealed records) belongs to w3-legal.
 - ENTRY-09's `plan.status.none.subtitle` (no count of what is used) is SET-07, w3-settings.
 - `home.empty.message` was left as is: with the HOME-01 card above it, the clear day has a next step.
-- Owner (waiting, not decided here): pt-BR "o cliente" / "a cliente"; the docs/06 section 8 aftercare wording; whether
-  every check-in rings. Today a check-in and a data request ring only while "Client check-ins" is on.
-- Question for the owner, safe default built: should a data request ring even with "Client check-ins" off, since it
-  starts a legal deadline (LGPD/GDPR)? Recommendation: yes, a separate always-on alert; built: it follows the switch,
-  and the request always waits on Alerts with the badge.
+- The other owner items (pt-BR client form, aftercare wording, whether every check-in rings) were already decided in
+  D66/D67.
+- D71 (decided 2026-11-25): a data request rings even with "Client check-ins" off, quiet hours still hold it, generic
+  text, always on Alerts with the badge. Built on both sides: the server filter lets it through (documented, unit and
+  emulator tests), the app's fallback alert no longer reads the switch, and the switch's subtitle says data requests
+  always reach her. Key changed for the copywriter: `notificationSettings.checkIns.subtitle` (s10-account.json).

@@ -61,8 +61,8 @@ struct MailboxAlertTests {
         #expect(NotificationRoute(userInfo: post.userInfo) == .mailboxItem(id: "dr-1"))
     }
 
-    @Test("With her check-ins switch off a data request waits in the inbox without an alert")
-    func dataRequestSwitchOff() async throws {
+    @Test("A data request rings even with her check-ins switch off: it starts a legal deadline (D71)")
+    func dataRequestRingsWithTheSwitchOff() async throws {
         let rig = try await MailboxRig.make()
         defer { rig.cleanUp() }
         var prefs = NotificationPrefs.standard
@@ -76,7 +76,7 @@ struct MailboxAlertTests {
         await rig.start()
 
         #expect(rig.mailbox.messages.map(\.id) == ["dr-1"])
-        #expect(rig.notifier.posts.isEmpty)
+        #expect(rig.notifier.posts.map(\.title) == ["Data request received"])
     }
 
     // MARK: - Helpers

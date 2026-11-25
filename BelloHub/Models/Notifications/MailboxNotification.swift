@@ -6,8 +6,8 @@
 import Foundation
 
 /// The alerts of what the sealed mailbox brings: a health form ("Health form received"), a check-in ("Check-in
-/// received") and a data request ("Data request received", HOME-03), the last two only while her "Client check-ins"
-/// switch is on. Generic: no name, no answer, no feeling, never whether a copy or a deletion is asked. All wait for the
+/// received", only while her "Client check-ins" switch is on) and a data request ("Data request received", HOME-03,
+/// always: D71). Generic: no name, no answer, no feeling, never whether a copy or a deletion is asked. All wait for the
 /// end of her quiet hours, read on the phone's own clock because quiet hours follow where she sleeps. Since D67 they
 /// are the fallback of the server's alert (`MailboxLocalAlert`). Pure: `now` and the calendar are parameters.
 enum MailboxNotification {
@@ -46,11 +46,11 @@ enum MailboxNotification {
         )
     }
 
-    /// A client asked for a copy of their data or for its deletion (HOME-03). Nil when her "Client check-ins" switch is
-    /// off: the request then waits on Alerts without a sound, like a check-in.
-    static func dataRequest(itemID: String, prefs: NotificationPrefs, now: Date, calendar: Calendar) -> LocalAlert? {
-        guard prefs.clientCheckIns else { return nil }
-        return LocalAlert(
+    /// A client asked for a copy of their data or for its deletion (HOME-03). It rings whatever her "Client
+    /// check-ins" switch says (D71): the request starts a legal deadline (LGPD 15 days, GDPR one month). Quiet hours
+    /// still hold it.
+    static func dataRequest(itemID: String, prefs: NotificationPrefs, now: Date, calendar: Calendar) -> LocalAlert {
+        LocalAlert(
             id: "bello.dataRequest.\(itemID)", threadID: threadID,
             title: String(interface: LocalizedStringResource(
                 "push.mailbox.dataRequest.title", defaultValue: "Data request received"
