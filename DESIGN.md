@@ -402,7 +402,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Treatment flow (5.x)**: voice and AI structuring are stubs that say they are unavailable (D53); the manual form is
   fully real. No AI sensitivity card, no photo slider or timeline, no reminder parts in 5.9.
 - **Record (4.7, 4.9, 4.10)**: history with a lock notice and a correction sheet; the export is a PDF shared through the
-  system sheet.
+  system sheet. It holds everything about her (D62-3): with "Health history" on, every health form (who filled it in,
+  every answer) and the patch-test log; always her preferences and recurring requests ("What she likes").
 - **Booking page (6.7, 6.8), S8 publish**: hero status line per publish state; `Go online` (`.belloOnHero`) on the hero
   before online, `.belloPrimary` on Share link; `Stop` (`.belloSecondary`) under the share row with a destructive
   confirmation; failure notice (`ErrorNotice`, "Try again" only for offline, busy, locked or rejected). More's Booking
@@ -549,8 +550,18 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   what to do), a form that could not be opened (rose, "Ask the client to send it again") or that waits for its client
   (peach), and "Health forms received" with a count. Each card has one secondary action ("Mark as handled",
   "Dismiss", "Got it") that clears it and acknowledges it on the server. Identifiers `alerts.mailbox.<itemId>[.action]`,
-  `alerts.mailbox.imported[.action]`. A check-in photo shows under its text (180 pt tall, rounded, spoken "Photo the
-  client sent"), from memory only.
+  `alerts.mailbox.imported.<itemId>[.action|.open]`. A check-in photo shows under its text (180 pt tall, rounded,
+  spoken "Photo the client sent"), from memory only.
+- **Alerts, "From your clients" (flow-mailbox)**: every card says whose it is ("Ana Costa · Glow Facial, Thu 1 Oct"
+  for a check-in matched to its visit; "Not linked to a client yet." otherwise) and leads to the next step. Check-in:
+  for a reaction or irritation `.belloSecondary` "Log a reaction" (Incident sheet for the visit) and "Book a check
+  visit" (reaction check), then a pair (`MailboxButtonPair`, side by side or stacked) "Message <first name>" and "Open
+  record"; without a client, "Choose the client" (`ClientPickerSheet`). Data request: "Export her data" (4.10), for a
+  deletion the edit screen's "Delete data" row on the card, and "Open record". Each health form is its own card
+  ("Health form from Helena", "See her answers" opens her Health section, "Got it"); an unmatched form offers "Choose
+  the client", and "Dismiss" asks first. Ids `alerts.mailbox.<itemId>.logReaction|bookCheck|message|openRecord|
+  chooseClient|export|deleteData|dismissConfirm`. A reaction check-in rings once ("Check-in answered", no name) and its
+  tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
   notice and a primary `ShareLink` "Send the link" with a ready message. Identifiers `bookingRequest.suggestButton`,
@@ -868,7 +879,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.
 - **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
-  (never automatic); after it, "The booking is marked completed." An
+  (never automatic); after it, "The booking is marked completed." Then `SavedFollowUpCards`: after a reaction she
+  noted, a card "You noted a reaction at this visit." with "Log a reaction", "Book a check visit" (secondary) and
+  "Remind me tomorrow" (tertiary, only with notifications allowed; then "We will remind you tomorrow morning."); for a
+  visit with a booking, "Send aftercare" (secondary) opens 3.6 on the Aftercare reply, with the service's aftercare
+  text (`{aftercare}`) and the check-in link. Ids `treatmentFlow.saved.sendAftercare|logReaction|bookCheck|
+  remindTomorrow|reminded`. An
   optional evening notification says only a count.
 - **Client knowledge (4.4)**: the private note, then four lists: allergies (first, rose chips on the profile; they feed
   the allergy notices on the profile, the appointment, Before you start and the export), sensitivities, preferences

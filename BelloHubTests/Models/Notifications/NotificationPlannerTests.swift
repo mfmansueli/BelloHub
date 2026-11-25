@@ -259,7 +259,8 @@ struct NotificationPlannerTests {
         let planned = NotificationPlanner.plan(
             NotificationPlanner.Input(
                 now: TestClock.now, calendar: calendar, appointments: visits, clients: [camila, julia],
-                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2
+                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2,
+                checkIns: [CheckInReminder(clientID: camila.id, fireAt: TestClock.date("2026-10-02 10:00"))]
             ),
             texts: NotificationTexts.localized(in: localization.locale)
         )
