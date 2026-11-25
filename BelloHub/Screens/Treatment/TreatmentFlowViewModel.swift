@@ -100,10 +100,7 @@ final class TreatmentFlowViewModel {
     /// The calendar, to close the visit's booking from the Saved step (`TreatmentFlowViewModel+Booking`); nil in
     /// tests that do not look.
     let appointments: AppointmentService?
-    /// The booking was marked completed from the Saved step; the failure of that, for the line under the button.
-    var isCompletingBooking = false
-    var bookingCompleted = false
-    var bookingCompletionFailed = false
+    var bookingCompletion = BookingCompletion.idle
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let names: FieldNames
@@ -170,17 +167,6 @@ final class TreatmentFlowViewModel {
 
     /// The day the visit happened (or is happening), as set on the form.
     var visitDate: Date { performedAt }
-
-    /// Dates and numbers in her language, in the business time zone.
-    var formatters: Formatters {
-        let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
-    }
-
-    /// "Brazilian Glow · Sep 30, 15:00".
-    var visitSubtitle: String {
-        "\(BidiIsolate.wrap(serviceName)) · \(formatters.dateTime(visitDate))"
-    }
 
     /// The record is finalized and its 24 hours are over: its fields read only, photos can still be added.
     var isLocked: Bool {

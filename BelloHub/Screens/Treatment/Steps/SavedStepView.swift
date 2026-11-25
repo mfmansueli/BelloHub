@@ -33,7 +33,7 @@ struct SavedStepView: View {
                 Text("visitForm.saved.lock").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.saved.lock")
                 if viewModel.offersToCompleteBooking { bookingCard }
-                if viewModel.bookingCompleted {
+                if viewModel.bookingCompletion == .done {
                     InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
                         .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")
                 }
@@ -68,13 +68,13 @@ struct SavedStepView: View {
     private var bookingCard: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("visitForm.saved.bookingOpen").font(Typography.body).foregroundStyle(Palette.ink)
-            if viewModel.bookingCompletionFailed {
+            if viewModel.bookingCompletion == .failed {
                 Text("appointment.error.action").font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
             }
             Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
                 .buttonStyle(.belloSecondary)
-                .disabled(viewModel.isCompletingBooking)
+                .disabled(viewModel.bookingCompletion == .working)
                 .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
         }
         .padding(Spacing.md)

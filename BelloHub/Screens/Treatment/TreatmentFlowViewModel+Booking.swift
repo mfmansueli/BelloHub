@@ -11,7 +11,7 @@ import Foundation
 extension TreatmentFlowViewModel {
     /// True on the Saved step while the linked booking can still be closed.
     var offersToCompleteBooking: Bool {
-        guard isFinalized, !bookingCompleted, appointments != nil, let appointment else { return false }
+        guard isFinalized, bookingCompletion != .done, appointments != nil, let appointment else { return false }
         return AppointmentActionRules.offersCompletionAfterRecord(appointment, now: now())
     }
 
@@ -21,15 +21,13 @@ extension TreatmentFlowViewModel {
     }
 
     func completeBookingAsync() async {
-        guard offersToCompleteBooking, !isCompletingBooking, let appointments, let appointment else { return }
-        isCompletingBooking = true
-        defer { isCompletingBooking = false }
+        guard offersToCompleteBooking, bookingCompletion != .working, let appointments, let appointment else { return }
+        bookingCompletion = .working
         do {
             self.appointment = try await appointments.complete(id: appointment.id, now: now())
-            bookingCompleted = true
-            bookingCompletionFailed = false
+            bookingCompletion = .done
         } catch {
-            bookingCompletionFailed = true
+            bookingCompletion = .failed
         }
     }
 }
