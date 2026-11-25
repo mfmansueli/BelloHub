@@ -33,7 +33,7 @@ struct HelpTopicsTests {
     func mailURL() throws {
         let url = try #require(SupportContact.mailURL(subject: "Bello Hub support"))
         #expect(url.scheme == "mailto")
-        #expect(url.absoluteString.hasPrefix("mailto:support@bellohub.app?subject="))
+        #expect(url.absoluteString.hasPrefix("mailto:appolium.labs@gmail.com?subject="))
         #expect(url.absoluteString.contains("Bello%20Hub%20support"))
         #expect(!url.absoluteString.contains("body="))
     }
