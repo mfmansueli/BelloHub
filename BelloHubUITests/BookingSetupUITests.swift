@@ -127,7 +127,8 @@ final class BookingSetupUITests: XCTestCase {
 
         row.swipeLeft()
         app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()
-        let confirm = app.buttons["availability.dayOff.deleteConfirmButton"]
+        // A dialog button shows up twice in the tree (the button and its label): take the first.
+        let confirm = app.buttons["availability.dayOff.deleteConfirmButton"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "a swipe does not delete without a word")
         XCTAssertTrue(row.exists)
         confirm.tap()

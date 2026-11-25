@@ -142,7 +142,7 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         app.openMoreRow("more.helpRow")
         app.tapButton("help.contactButton")
-        let copy = app.buttons["help.noMail.copyButton"]
+        let copy = app.buttons["help.noMail.copyButton"].firstMatch
         guard copy.waitForExistence(timeout: 5) else {
             throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
         }

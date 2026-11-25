@@ -73,7 +73,7 @@ final class PublishUITests: XCTestCase {
         app.replaceText(inField: "shareLink.addressField", with: "maria-silva-studio")
         XCTAssertTrue(waitUntilEnabled(save))
         save.tap()
-        let confirm = app.buttons["shareLink.changeConfirmButton"]
+        let confirm = app.buttons["shareLink.changeConfirmButton"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "a live address does not change without a word")
         XCTAssertTrue(app.element("shareLink.linkText").label.hasSuffix("bellohub.app/maria-silva"), "not yet")
         confirm.tap()
