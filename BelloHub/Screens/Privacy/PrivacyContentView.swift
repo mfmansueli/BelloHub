@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Where her data lives (this iPhone, her iCloud, the booking server), the recovery key with its status, the lock
-/// and its timing, photos, lock-screen names, the export, retention, the legal texts and the no-analytics promise.
+/// Where her data lives (this iPhone, her iCloud, the booking server), the lock and its timing, photos, lock-screen
+/// names, the export, retention, the optional backup key (an advanced item with no status or warning, D61), the legal
+/// texts and the no-analytics promise.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel
     /// The key id of her booking-form key (docs/06 section 3.2): the page shows the same code in its footer, so she
@@ -16,12 +17,12 @@ struct PrivacyContentView: View {
     @Environment(\.locale) private var locale
 
     init(
-        lock: AppLockService, recoveryKey: RecoveryKeyService, notifications: NotificationSettingsService,
-        localization: AppLocalization, inboxKeyID: String? = nil
+        lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
+        inboxKeyID: String? = nil
     ) {
         self.inboxKeyID = inboxKeyID
         _viewModel = State(initialValue: PrivacyViewModel(
-            lock: lock, recoveryKey: recoveryKey, notifications: notifications, localization: localization
+            lock: lock, notifications: notifications, localization: localization
         ))
     }
 
@@ -32,10 +33,10 @@ struct PrivacyContentView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 Text("privacy.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
                 whereData
-                recoveryKey
                 lockSection
                 photosAndNames
                 clientData
+                advanced
                 legal
             }
             .padding(.horizontal, Spacing.gutter)
@@ -86,16 +87,20 @@ struct PrivacyContentView: View {
         ).localized(in: locale)
     }
 
-    private var recoveryKey: some View {
-        ListCard(dividerInset: 72) {
-            NavigationLink(value: MoreRoute.recoveryKey) {
-                MoreRow(
-                    icon: .key, tint: .sage, title: Text("privacy.recoveryKey"), subtitle: recoveryLine,
-                    showsChevron: true
-                )
+    /// The 12 words, out of the everyday path (D61): her key is in her iCloud Keychain, so they matter only on an
+    /// iPhone that cannot get it from there. No status and no warning, just what it is for.
+    private var advanced: some View {
+        SettingsSection(title: "privacy.section.advanced") {
+            ListCard(dividerInset: 72) {
+                NavigationLink(value: MoreRoute.recoveryKey) {
+                    MoreRow(
+                        icon: .key, tint: .neutral, title: Text("privacy.recoveryKey"),
+                        subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
+                    )
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("privacy.recoveryKeyRow")
             }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("privacy.recoveryKeyRow")
         }
     }
 
@@ -177,18 +182,6 @@ struct PrivacyContentView: View {
     }
 
     // MARK: - Texts
-
-    private var recoveryLine: Text {
-        let formatters = Formatters(locale: locale, timeZone: .current, currencyCode: "EUR")
-        switch PrivacySummary.recoveryLine(viewModel.recoveryStatus, formatters: formatters) {
-        case .notSaved:
-            return Text("privacy.recoveryKey.notSaved")
-        case .saved(let dateText):
-            return Text(LocalizedStringResource(
-                "privacy.recoveryKey.savedOn", defaultValue: "Saved on \(dateText)"
-            ).localized(in: locale))
-        }
-    }
 
     private var lockTitle: LocalizedStringResource {
         switch viewModel.biometryKind {

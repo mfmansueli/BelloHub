@@ -6,16 +6,15 @@
 import Foundation
 import Observation
 
-/// State and actions of Recovery key (7.9): reveal behind Face ID, the text file for Files and the printer, the
-/// "I saved it" confirmation. The revealed phrase lives only in this ViewModel and is dropped with the screen.
+/// State and actions of the optional backup key (7.9): reveal behind Face ID, the text file for Files and the printer.
+/// No "I saved it" step (D61): nothing depends on it. The revealed phrase lives only in this ViewModel and is dropped
+/// with the screen.
 @MainActor
 @Observable
 final class RecoveryKeyViewModel {
     private(set) var phrase: RecoveryPhrase?
     private(set) var isRevealing = false
     private(set) var revealNotice: RevealNotice?
-    var confirmsSafe = false
-    private(set) var done = false
     private(set) var exportFile: ProtectedTemporaryFile?
 
     enum RevealNotice: Equatable, Sendable {
@@ -35,11 +34,9 @@ final class RecoveryKeyViewModel {
 
     // MARK: - Reading
 
-    var status: RecoveryKeyStatus { service.status }
     var biometryKind: BiometryKind { service.biometryKind }
     var isRevealed: Bool { phrase != nil }
     var cells: [RecoveryWordsPresentation.Cell] { RecoveryWordsPresentation.cells(phrase) }
-    var canConfirm: Bool { isRevealed && confirmsSafe }
 
     // MARK: - Reveal
 
@@ -84,13 +81,7 @@ final class RecoveryKeyViewModel {
         )
     }
 
-    // MARK: - Confirm
-
-    func confirmSaved() {
-        guard canConfirm else { return }
-        service.markSaved()
-        done = true
-    }
+    // MARK: - Leaving
 
     /// The screen leaves: the words leave memory and the temp file goes.
     func clear() {

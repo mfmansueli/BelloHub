@@ -29,10 +29,6 @@ enum DefaultsKey {
     /// The user id whose page she took offline from this phone (`PublishingService.stop()`), so the screens keep saying
     /// "Offline" (and not "Not online yet") after a relaunch; going online again removes it.
     static let publishingStoppedUserID = "publishing.stoppedUserID"
-    /// When she said she put her 12 words somewhere safe (a `Date`); absent until she does.
-    static let recoveryKeySavedAt = "recoveryKey.savedAt"
-    /// "Later" on the Home reminder to save the 12 words (a `Date`): the card returns after it.
-    static let recoveryKeyReminderSnoozedUntil = "recoveryKey.reminderSnoozedUntil"
     /// Her notification choices (`NotificationPrefs` as JSON).
     static let notificationPrefs = "notifications.prefs"
     /// Notifications say "A client" instead of a name on the lock screen. Default on.
@@ -50,8 +46,8 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, recoveryKeyReminderSnoozedUntil,
-        notificationPrefs, hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
+        appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
         publishingStoppedUserID, accountDeletionConfirmed
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
