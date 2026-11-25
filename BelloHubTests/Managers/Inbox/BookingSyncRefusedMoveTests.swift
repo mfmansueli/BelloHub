@@ -12,8 +12,14 @@ import Testing
 @MainActor
 @Suite("BookingSyncService: refused moves")
 struct BookingSyncRefusedMoveTests {
+    private struct Refused {
+        let rig: InboxRig
+        let visit: Appointment
+        let attempted: Date
+    }
+
     /// Starts with one confirmed link visit and moves it while the server is away, then lets the server refuse it.
-    private func refusedMove(with failure: BookingRepositoryError) async throws -> (InboxRig, Appointment, Date) {
+    private func refusedMove(with failure: BookingRepositoryError) async throws -> Refused {
         let rig = InboxRig(repository: FakeInboxRepository(
             bookings: [makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: 2)]
         ))
@@ -26,12 +32,15 @@ struct BookingSyncRefusedMoveTests {
         await rig.repository.setWriteFailure(failure)
         await rig.queue.flushAsync()
         await rig.repository.setWriteFailure(nil)
-        return (rig, visit, attempted)
+        return Refused(rig: rig, visit: visit, attempted: attempted)
     }
 
     @Test("A move refused because the time was taken online goes back to the server's time and says so")
     func timeTaken() async throws {
-        let (rig, visit, attempted) = try await refusedMove(with: .conflict)
+        let refused = try await refusedMove(with: .conflict)
+        let rig = refused.rig
+        let visit = refused.visit
+        let attempted = refused.attempted
         defer { rig.cleanUp() }
 
         let settled = await Wait.until {
@@ -46,7 +55,8 @@ struct BookingSyncRefusedMoveTests {
 
     @Test("Keeping the current time clears the refusal from the visit and from Alerts")
     func keepCurrentTime() async throws {
-        let (rig, visit, _) = try await refusedMove(with: .conflict)
+        let refused = try await refusedMove(with: .conflict)
+        let (rig, visit) = (refused.rig, refused.visit)
         defer { rig.cleanUp() }
         #expect(await Wait.untilMain { rig.sync.refusedMoves.count == 1 })
 
@@ -58,7 +68,8 @@ struct BookingSyncRefusedMoveTests {
 
     @Test("Moving the visit again replaces the refusal")
     func movingAgain() async throws {
-        let (rig, visit, _) = try await refusedMove(with: .rejected)
+        let refused = try await refusedMove(with: .rejected)
+        let (rig, visit) = (refused.rig, refused.visit)
         defer { rig.cleanUp() }
         #expect(await Wait.until { await rig.visits(bookingID: "bk-1").first?.moveRefusal?.reason == .refused })
 
