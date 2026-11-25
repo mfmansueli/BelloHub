@@ -156,6 +156,37 @@ test.describe('rescheduling (Cl-9)', () => {
   });
 });
 
+test.describe('after the visit: book again (WEB-06)', () => {
+  test('a completed visit offers the next one with the same service and her details kept @core', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -3 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('status')).toHaveText(/completed/i);
+    await expect(page.getByTestId('checkin-link')).toBeVisible();
+    const next = page.getByTestId('book-next');
+    await expect(next).toBeVisible();
+    await next.getByTestId('book-again').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}/rebook$`));
+    const slots = page.locator('[data-testid^="slot-"]');
+    await expect(slots.first()).toBeVisible();
+    await slots.first().click();
+    await page.getByTestId('rebook').click();
+    await expect(page.getByTestId('done-text')).toBeVisible();
+    expect((await mock.bookings(slug)).filter((booking) => booking.status === 'confirmed')).toHaveLength(2);
+  });
+
+  test('a missed visit says so plainly and offers another time instead of nothing', async ({ page, mock, slugFor }) => {
+    const { token } = await mock.seed({ slug: slugFor('maria'), startsInMinutes: -3 * HOUR, status: 'noShow' });
+    await open(page, `/m/${token}`);
+    const missed = page.getByTestId('missed');
+    await expect(missed).toContainText(/missed/i);
+    await expect(page.getByTestId('actions')).toHaveCount(0);
+    await missed.getByTestId('book-again').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}/rebook$`));
+    await expect(page.locator('[data-testid^="slot-"]').first()).toBeVisible();
+  });
+});
+
 test.describe('the rules of the booking (D47)', () => {
   test('the management page states the rules that apply from the time of booking, worded from the booking\'s own policy', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');

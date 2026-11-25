@@ -106,6 +106,8 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
   const status = statusOf(booking, attend === 'yes');
   const active = (booking.status === 'confirmed' || booking.status === 'pendingApproval') && booking.phase !== 'past' && now < endsAt;
   const gone = booking.status === 'cancelledByClient' || booking.status === 'cancelledByPro' || booking.status === 'declined';
+  // WEB-06: a visit that is over (done or missed) leads to the next one, with her details kept (Cl-3).
+  const missed = booking.status === 'noShow';
   const place = pro.city ?? pro.timeZoneID.split('/').at(-1)?.replace(/_/g, ' ') ?? pro.timeZoneID;
 
   const { actions } = booking;
@@ -416,6 +418,16 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
         </section>
       ) : null}
 
+      {missed ? (
+        <section class="card stack-sm" data-testid="missed">
+          <h2 class="strong">{t('bk9.missedTitle')}</h2>
+          <p class="meta">{t('bk9.missedText')}</p>
+          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+            {t('bk9.bookAgain')}
+          </Link>
+        </section>
+      ) : null}
+
       {active ? (
         <ul class="card card-flush list" data-testid="calendar-actions">
           <li>{row(t('cal.add'), null, { onClick: () => { setCalendarOpen(true); } }, { testId: 'add-calendar' })}</li>
@@ -430,6 +442,16 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
           </span>
           <Icon name="chevron" class="icon-quiet" />
         </Link>
+      ) : null}
+
+      {isCompleted(booking) ? (
+        <section class="card stack-sm" aria-labelledby="next-title" data-testid="book-next">
+          <h2 id="next-title" class="strong">{t('bk9.next.title')}</h2>
+          <p class="meta">{t('bk9.next.text')}</p>
+          <Link to={manageRoute(token, 'rebook')} class="btn btn-primary" testId="book-again">
+            {t('cl2.bookAgain')}
+          </Link>
+        </section>
       ) : null}
 
       {active && booking.intakeRequired ? (
