@@ -9,7 +9,7 @@ in twice (D66 a68a0e8; w3-server + w3-settings, then w3-lang, before the final r
 |---|---|---|
 | 1 CLI-05: open and edit a saved patch test (no prefill) | 8006723 | PatchTestRulesTests.editing, PatchTestViewModelTests.editsASavedTest, HealthUITests.testKeepAHealthFormAndRecordAPatchTest (extended) |
 | 2 WORK-03 / CLI-14: Follow up toggle (reminder, chip, Incident detail), incident rows open | d7eba0d | IncidentFollowUpTests, RecordUITests.testIncidentFromTheProfileIsSaved (extended) |
-| 3 WORK-07: add-ons and guests in Edit visit; link visits through updateBookingByOwner after the w3-server merge | c3003e87, merge commit | AppointmentEditRulesTests (extrasChangeTheLength, baseMinutesOfAnOlderVisit, linkVisitChangesItsExtras, noChange), AppointmentUITests.testAddAGuestToABookedVisit |
+| 3 WORK-07: add-ons and guests in Edit visit; link visits through updateBookingByOwner after the w3-server merge | c3003e87, 1adc15d1 (merge), 685ee0b3 | AppointmentEditRulesTests (extrasChangeTheLength, baseMinutesOfAnOlderVisit, linkVisitChangesItsExtras, noChange), AppointmentUITests.testAddAGuestToABookedVisit |
 | 4 WORK-06: an undo after its window says "This can only be undone right after the change" | 137daf04 | AppointmentViewModelTests.undoTooLate |
 | 5 D62-6: Send health form (record menu, appointment) with an honest no-link state | 6346e625 | ClientMessageHealthFormTests, RecordUITests.testSendHealthFormSaysWhenThereIsNoLink |
 | 6 Aftercare: no app advice, no check-in line without a check-in link, note for her | 1928e6e5 | AftercareMessageTests (aftercareText, noCheckInLine, checkInLink, upgradeFromSecondWording, builtIn) |
