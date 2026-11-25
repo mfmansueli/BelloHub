@@ -143,7 +143,8 @@ final class AppointmentService {
     }
 
     /// Her edit of a visit that still holds its time (D62-7): `edit` returns the visit to store
-    /// (`AppointmentEditRules.edited`). Throws `AppointmentTransitions.Refusal.closed` once it no longer holds its time.
+    /// (`AppointmentEditRules.edited`). Throws `AppointmentTransitions.Refusal.closed` once it no longer holds its
+    /// time.
     @discardableResult
     func edit(
         id: UUID, now: Date = Date(), _ edit: (Appointment) -> Appointment

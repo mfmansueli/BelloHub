@@ -77,7 +77,7 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
   phone with no "Optional"). String `clientForm.email.missing` removed (s4-clients-ui.json, merge --prune).
 - Tests: ClientFormRulesTests, ClientFormViewModelTests, ClientsUITests.testANewClientWithoutAnEmailSaves.
 
-## 7. WORK-07 / D62-7: edit a booked visit (code done, tests running)
+## 7. WORK-07 / D62-7: edit a booked visit (done)
 - Toolbar "Edit" on 3.2 Appointment while the visit holds its time → `EditAppointmentView` (Screens/Appointments/Edit/):
   service picker, length, overlap warning, time + "Change time" (switches the sheet to Reschedule, which already
   tells the server), private note. Rules: `AppointmentEditRules` (Support/); store: `AppointmentService.edit`.
