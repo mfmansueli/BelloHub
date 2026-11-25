@@ -53,13 +53,14 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
         openMore(app)
         app.tapButton("more.accountRow")
+        XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         let notice = app.element("deleteAccount.upcomingNotice")
         XCTAssertTrue(notice.waitForExistence(timeout: 5), "the count is missing")
         XCTAssertTrue(notice.label.contains("2"), notice.label)
         app.tapButton("deleteAccount.keepButton")
-        XCTAssertTrue(app.buttons["account.deleteButton"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.waitUntilGone(notice), "Keep my account did not close the sheet")
     }
 
     /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
@@ -77,6 +78,21 @@ final class AccountUITests: XCTestCase {
         app.tapButton("languageRegion.discardButton")
         XCTAssertTrue(app.buttons["account.languageRegionRow"].waitForExistence(timeout: 5), "back on Account")
         XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
+    }
+
+    /// PRIV-03: "Export or delete one client's data" opens the client picker, then that client's Edit, where Export
+    /// data and Delete data are.
+    func testPrivacyOpensOneClientsDataActions() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        openMore(app)
+        app.tapButton("more.privacyRow")
+        let row = app.buttons["privacy.perClientRow"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        app.bringIntoView(row)
+        row.tap()
+        app.scrollToAndTap(prefix: "clientPicker.client.")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.exportDataRow"]), "Edit did not open")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
     }
 
     /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
