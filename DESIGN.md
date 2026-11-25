@@ -574,7 +574,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   chooseClient|export|deleteData|dismissConfirm`. Every check-in rings once while "Client check-ins" is on ("Check-in received", no name, no answer;
   quiet hours hold it) and its tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
 - **2.10 BookingRequest, answering (HOME-04)**: Decline asks first in a system confirmation dialog ("Decline Ana's
-  request?", the client is told the time is not available) with Decline (destructive), "Suggest another time instead"
+  request?", "Nothing is booked. If Ana gave an e-mail, we send them a link to choose another time.") with Decline (destructive), "Suggest another time instead"
   (opens `SuggestTimeSheet`) and Cancel. Under the outcome notice `RequestNextStepsRow` (rule `RequestNextSteps`)
   offers `belloSecondary` buttons: after an approval Open visit (once the visit is on her calendar) and Message <name>
   (3.6 about the visit); after a decline Message <name> only (her client's message sheet, or a WhatsApp chat with the

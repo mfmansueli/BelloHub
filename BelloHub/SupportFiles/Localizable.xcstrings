@@ -1982,91 +1982,91 @@
       }
     },
     "account.delete.upcoming.message" : {
-      "comment" : "Delete account, under the count of online visits that will be cancelled: what happens to those clients.",
+      "comment" : "Delete account, under the count of online visits that will be canceled: those clients are e-mailed that their visit is canceled, only those who gave an e-mail.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتلقى كل عميل من هؤلاء رسالة بريد إلكتروني تفيد بإلغاء الموعد."
+            "value" : "نُبلغ بالبريد الإلكتروني كل عميل ترك عنوان بريده."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle Betroffenen bekommen eine E-Mail, dass der Termin abgesagt ist."
+            "value" : "Wir informieren alle Betroffenen per E-Mail, wenn sie eine Adresse angegeben haben."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Each of those clients gets an e-mail saying the visit is canceled."
+            "value" : "We let each of those clients know by e-mail, if they gave one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Each of those clients gets an e-mail saying the visit is cancelled."
+            "value" : "We let each of those clients know by e-mail, if they gave one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada cliente recibe un correo que le avisa de que la cita se ha cancelado."
+            "value" : "Avisamos por correo a cada cliente que haya dejado uno."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada cliente recibe un correo que le avisa que la cita se canceló."
+            "value" : "Avisamos por correo a cada cliente que dejó uno."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada cliente recibe un correo que le avisa que la cita se canceló."
+            "value" : "Avisamos por correo a cada cliente que dejó uno."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chaque client reçoit un e-mail l'informant de l'annulation."
+            "value" : "Nous prévenons par e-mail chaque client qui en a laissé un."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इन सभी क्लाइंट को ईमेल जाएगा कि अपॉइंटमेंट रद्द हो गया है।"
+            "value" : "जिन क्लाइंट ने ईमेल दिया है, उन्हें हम ईमेल से बता देते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Setiap klien itu menerima e-mail bahwa janji temunya dibatalkan."
+            "value" : "Kami memberi tahu lewat e-mail setiap klien yang memberikan alamat e-mail."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ogni cliente riceve un'e-mail che avvisa dell'annullamento."
+            "value" : "Avvisiamo via e-mail ogni cliente che ne ha lasciata una."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada cliente recebe um e-mail avisando que o agendamento foi cancelado."
+            "value" : "Avisamos por e-mail cada cliente que deixou um e-mail."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada cliente recebe um e-mail a avisar que a marcação foi cancelada."
+            "value" : "Avisamos por e-mail cada cliente que deixou um e-mail."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu müşterilerin her birine randevunun iptal edildiğini bildiren bir e-posta gider."
+            "value" : "E-posta bırakan her müşteriye e-postayla haber veririz."
           }
         }
       }
@@ -3938,7 +3938,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatanmu tetap di iPhone ini. Masuk dengan akun yang sama untuk membukanya"
+            "value" : "Berkas klienmu tetap di iPhone ini. Masuk dengan akun yang sama untuk membukanya"
           }
         },
         "it" : {
@@ -3962,7 +3962,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınız bu iPhone’da kalır. Açmak için aynı hesapla giriş yapın"
+            "value" : "Müşteri dosyalarınız bu iPhone’da kalır. Açmak için aynı hesapla giriş yapın"
           }
         }
       }
@@ -33236,91 +33236,91 @@
       }
     },
     "bookingRequest.decline.confirmMessage" : {
-      "comment" : "Booking request: message of the decline confirmation. %@ is the client's first name. The client is told (by e-mail) the time is not available.",
+      "comment" : "Booking request: message of the decline confirmation. %@ is the client's first name. The decline e-mail (with a link to choose another time) goes only to a client who gave an e-mail: a request confirmed on WhatsApp may have none.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سيُبلَّغ %@ بأن الوقت غير متاح. لن يُحجز شيء."
+            "value" : "لن يُحجز شيء. إن ترك %@ بريدًا إلكترونيًا، نرسل رابطًا لاختيار وقت آخر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ erfährt, dass die Zeit nicht frei ist. Es wird nichts gebucht."
+            "value" : "Es wird nichts gebucht. Hat %@ eine E-Mail-Adresse angegeben, schicken wir einen Link, um eine andere Zeit zu wählen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%@ is told the time is not available. Nothing is booked."
+            "value" : "Nothing is booked. If %@ gave an e-mail, we send them a link to choose another time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ is told the time is not available. Nothing is booked."
+            "value" : "Nothing is booked. If %@ gave an e-mail, we send them a link to choose another time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le avisaremos a %@ de que la hora no está disponible. No se reserva nada."
+            "value" : "No se reserva nada. Si %@ dejó un correo, le enviamos un enlace para elegir otra hora."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le avisaremos a %@ que el horario no está disponible. No se reserva nada."
+            "value" : "No se reserva nada. Si %@ dejó un correo, le enviamos un enlace para elegir otro horario."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le avisaremos a %@ que el horario no está disponible. No se reserva nada."
+            "value" : "No se reserva nada. Si %@ dejó un correo, le enviamos un enlace para elegir otro horario."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ sera prévenu·e que l'horaire n'est pas disponible. Rien n'est réservé."
+            "value" : "Rien n’est réservé. Si %@ a laissé un e-mail, nous envoyons un lien pour choisir un autre horaire."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ को बताया जाएगा कि यह समय उपलब्ध नहीं है। कुछ भी बुक नहीं होगा।"
+            "value" : "कुछ भी बुक नहीं होगा। अगर %@ ने ईमेल दिया है, तो हम दूसरा समय चुनने का लिंक भेजते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ akan diberi tahu waktunya tidak tersedia. Tidak ada yang dipesan."
+            "value" : "Tidak ada yang dipesan. Jika %@ memberikan e-mail, kami kirimkan tautan untuk memilih waktu lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diremo a %@ che l'orario non è disponibile. Non viene prenotato nulla."
+            "value" : "Non viene prenotato nulla. Se %@ ha lasciato un’e-mail, inviamo un link per scegliere un altro orario."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ vai saber que o horário não está disponível. Nada é agendado."
+            "value" : "Nada é agendado. Se %@ deixou um e-mail, enviamos um link para escolher outro horário."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ vai saber que o horário não está disponível. Nada é marcado."
+            "value" : "Nada fica marcado. Se %@ deixou um e-mail, enviamos um link para escolher outro horário."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ saatin uygun olmadığını öğrenir. Hiçbir şey ayrılmaz."
+            "value" : "Randevu oluşturulmaz. %@ e-posta bıraktıysa başka bir saat seçmesi için bağlantı göndeririz."
           }
         }
       }
@@ -128036,7 +128036,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اعرضي مواعيدك في تقويم iPhone"
+            "value" : "عرض مواعيدك في تقويم iPhone"
           }
         },
         "de" : {
@@ -133622,7 +133622,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beim Abmelden bleiben deine Daten geschützt auf diesem iPhone. Der Support hilft dir unter %@."
+            "value" : "Beim Abmelden bleiben deine Akten geschützt auf diesem iPhone. Der Support hilft dir unter %@."
           }
         },
         "en" : {
@@ -133646,19 +133646,19 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+            "value" : "Cerrar sesión mantiene tus fichas en este iPhone, protegidas. Soporte puede ayudarte en %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+            "value" : "Cerrar sesión mantiene tus fichas en este iPhone, protegidas. Soporte puede ayudarte en %@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous déconnecter garde vos données sur cet iPhone, toujours protégées. Le support peut vous aider à %@."
+            "value" : "Vous déconnecter garde vos dossiers sur cet iPhone, toujours protégés. Le support peut vous aider à %@."
           }
         },
         "hi" : {
@@ -133670,13 +133670,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keluar tetap menyimpan catatanmu di iPhone ini dengan aman. Dukungan bisa membantu di %@."
+            "value" : "Keluar tetap menyimpan berkas klienmu di iPhone ini dengan aman. Dukungan bisa membantu di %@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uscendo, i tuoi dati restano su questo iPhone, sempre protetti. L'assistenza può aiutarti a %@."
+            "value" : "Uscendo, le tue schede restano su questo iPhone, sempre protette. L’assistenza può aiutarti a %@."
           }
         },
         "pt-BR" : {
@@ -133688,13 +133688,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminar sessão mantém os seus registos neste iPhone, sempre protegidos. O apoio pode ajudar em %@."
+            "value" : "Terminar sessão mantém as suas fichas neste iPhone, sempre protegidas. O apoio pode ajudar em %@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çıkış yapmak kayıtlarınızı bu iPhone'da korumalı olarak tutar. Destek ekibine %@ adresinden ulaşabilirsiniz."
+            "value" : "Çıkış yapmak müşteri dosyalarınızı bu iPhone’da korumalı olarak tutar. Destek ekibine %@ adresinden ulaşabilirsiniz."
           }
         }
       }
@@ -153194,85 +153194,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عندما يجيب العميل عن شعوره. تصل طلبات البيانات دائمًا"
+            "value" : "عندما يجيب العميل عن شعوره. تصلك طلبات بيانات العملاء دائمًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn jemand antwortet, wie es nach dem Termin geht. Anfragen zu Daten kommen immer an"
+            "value" : "Wenn jemand antwortet, wie es nach dem Termin geht. Datenanfragen deiner Kundschaft erreichen dich immer"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "When a client answers how they feel. Requests about their data always reach you"
+            "value" : "When a client answers how they feel. Data requests from clients always reach you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "When a client answers how they feel. Requests about their data always reach you"
+            "value" : "When a client answers how they feel. Data requests from clients always reach you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes de datos de tus clientes siempre te llegan"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes de datos de tus clientes siempre te llegan"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes sobre sus datos siempre llegan"
+            "value" : "Cuando un cliente responde cómo se siente. Las solicitudes de datos de tus clientes siempre te llegan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand un client dit comment il se sent. Les demandes sur les données arrivent toujours"
+            "value" : "Quand un client dit comment il se sent. Les demandes de données des clients vous parviennent toujours"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं। डेटा से जुड़े अनुरोध हमेशा आते हैं"
+            "value" : "जब कोई क्लाइंट बताए कि वे कैसा महसूस कर रहे हैं। क्लाइंट के डेटा अनुरोध आप तक हमेशा पहुँचते हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat klien menjawab bagaimana perasaannya. Permintaan data selalu masuk"
+            "value" : "Saat klien menjawab bagaimana perasaannya. Permintaan data dari klien selalu sampai ke kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando un cliente risponde come si sente. Le richieste sui dati arrivano sempre"
+            "value" : "Quando un cliente risponde come si sente. Le richieste di dati dei clienti ti arrivano sempre"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando um cliente responde como está se sentindo. Pedidos sobre dados sempre chegam"
+            "value" : "Quando um cliente responde como está se sentindo. Pedidos de dados dos clientes sempre chegam até você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando um cliente responde como se sente. Pedidos sobre dados chegam sempre"
+            "value" : "Quando um cliente responde como se sente. Os pedidos de dados dos clientes chegam sempre"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir müşteri nasıl hissettiğini yanıtladığında. Veri talepleri her zaman gelir"
+            "value" : "Bir müşteri nasıl hissettiğini yanıtladığında. Müşterilerin veri talepleri size her zaman ulaşır"
           }
         }
       }
@@ -154544,85 +154544,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن إخفاء الأسماء على شاشة القفل من الخصوصية والأمان."
+            "value" : "لا تظهر الأسماء على شاشة القفل أبدًا. يمكن إخفاء الأسماء في تقويم Apple من الخصوصية والأمان."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Namen lassen sich im Sperrbildschirm unter Datenschutz und Sicherheit ausblenden."
+            "value" : "Der Sperrbildschirm zeigt nie Namen. Namen im Apple Kalender lassen sich unter Datenschutz und Sicherheit ausblenden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Names can be hidden on the lock screen in Privacy and security."
+            "value" : "Your lock screen never shows a client’s name. Names in Apple Calendar can be hidden in Privacy and security."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Names can be hidden on the lock screen in Privacy and security."
+            "value" : "Your lock screen never shows a client’s name. Names in Apple Calendar can be hidden in Privacy and security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los nombres se pueden ocultar en la pantalla bloqueada en Privacidad y seguridad."
+            "value" : "La pantalla de bloqueo nunca muestra nombres. Los nombres en Calendario de Apple se pueden ocultar en Privacidad y seguridad."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los nombres se pueden ocultar en la pantalla bloqueada en Privacidad y seguridad."
+            "value" : "La pantalla de bloqueo nunca muestra nombres. Los nombres en Calendario de Apple se pueden ocultar en Privacidad y seguridad."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los nombres se pueden ocultar en la pantalla bloqueada en Privacidad y seguridad."
+            "value" : "La pantalla de bloqueo nunca muestra nombres. Los nombres en Calendario de Apple se pueden ocultar en Privacidad y seguridad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les noms peuvent être masqués sur l’écran verrouillé dans Confidentialité et sécurité."
+            "value" : "L’écran verrouillé n’affiche jamais de nom. Les noms dans Calendrier Apple peuvent être masqués dans Confidentialité et sécurité."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "निजता और सुरक्षा में लॉक स्क्रीन पर नाम छिपाए जा सकते हैं।"
+            "value" : "लॉक स्क्रीन पर कभी किसी का नाम नहीं दिखता। Apple कैलेंडर में नाम निजता और सुरक्षा में छिपाए जा सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nama bisa disembunyikan di layar kunci lewat Privasi dan keamanan."
+            "value" : "Layar kunci tidak pernah menampilkan nama. Nama di Kalender Apple bisa disembunyikan lewat Privasi dan keamanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I nomi si possono nascondere nella schermata di blocco in Privacy e sicurezza."
+            "value" : "La schermata di blocco non mostra mai i nomi. I nomi in Calendario Apple si possono nascondere in Privacy e sicurezza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os nomes podem ser ocultados na tela bloqueada em Privacidade e segurança."
+            "value" : "A tela de bloqueio nunca mostra o nome de ninguém. Os nomes no Calendário da Apple podem ser ocultados em Privacidade e segurança."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os nomes podem ser ocultados no ecrã bloqueado em Privacidade e segurança."
+            "value" : "O ecrã de bloqueio nunca mostra o nome de ninguém. Os nomes no Calendário da Apple podem ser ocultados em Privacidade e segurança."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adlar, Gizlilik ve güvenlik’ten kilit ekranında gizlenebilir."
+            "value" : "Kilit ekranında hiçbir zaman isim görünmez. Apple Takvim’deki adlar Gizlilik ve güvenlik’ten gizlenebilir."
           }
         }
       }
@@ -158234,85 +158234,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اعرف متى يحتاجك شيء."
+            "value" : "تنبيهات عند الحاجة إليك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erfahre, wenn etwas dich braucht."
+            "value" : "Erfahre, wenn etwas dich braucht"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Know when something needs you."
+            "value" : "Know when something needs you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Know when something needs you."
+            "value" : "Know when something needs you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entérate cuando algo te necesite."
+            "value" : "Entérate cuando algo te necesite"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entérate cuando algo te necesite."
+            "value" : "Entérate cuando algo te necesite"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Entérate cuando algo te necesite."
+            "value" : "Entérate cuando algo te necesite"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sachez quand quelque chose a besoin de vous."
+            "value" : "Sachez quand quelque chose a besoin de vous"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जानिए कब किसी चीज़ को आपकी ज़रूरत है।"
+            "value" : "जानिए कब किसी चीज़ को आपकी ज़रूरत है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tahu saat ada yang membutuhkan kamu."
+            "value" : "Tahu saat ada yang membutuhkan kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sappi quando qualcosa ha bisogno di te."
+            "value" : "Sappi quando qualcosa ha bisogno di te"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saiba quando algo precisa de você."
+            "value" : "Saiba quando algo precisa de você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saiba quando algo precisa de si."
+            "value" : "Saiba quando algo precisa de si"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir şey sizi beklediğinde haberiniz olsun."
+            "value" : "Bir şey sizi beklediğinde haberiniz olsun"
           }
         }
       }
@@ -179546,7 +179546,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masquer les noms dans Calendrier d’Apple"
+            "value" : "Masquer les noms dans Calendrier Apple"
           }
         },
         "hi" : {
@@ -179564,7 +179564,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nascondi i nomi in Calendario di Apple"
+            "value" : "Nascondi i nomi in Calendario Apple"
           }
         },
         "pt-BR" : {
@@ -179594,85 +179594,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يعرض تقويم Bello Hub عبارة «موعد Bello Hub» بدلًا من الاسم"
+            "value" : "يعرض تقويم Bello Hub عبارة «موعد Bello Hub» بدلًا من الاسم والخدمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Bello Hub-Kalender zeigt „Bello Hub-Termin“ statt des Namens"
+            "value" : "Dein Bello Hub-Kalender zeigt „Bello Hub-Termin“ statt Name und Leistung"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name"
+            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name and service"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name"
+            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name and service"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre y el servicio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre y el servicio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre y el servicio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre calendrier Bello Hub affiche « Rendez-vous Bello Hub » au lieu du nom"
+            "value" : "Votre calendrier Bello Hub affiche « Rendez-vous Bello Hub » au lieu du nom et de la prestation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका Bello Hub कैलेंडर नाम की जगह “Bello Hub अपॉइंटमेंट” दिखाता है"
+            "value" : "आपका Bello Hub कैलेंडर नाम और सेवा की जगह “Bello Hub अपॉइंटमेंट” दिखाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalender Bello Hub-mu menampilkan “Janji temu Bello Hub”, bukan nama"
+            "value" : "Kalender Bello Hub-mu menampilkan “Janji temu Bello Hub”, bukan nama dan layanan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo calendario Bello Hub mostra “Appuntamento Bello Hub” invece del nome"
+            "value" : "Il tuo calendario Bello Hub mostra “Appuntamento Bello Hub” invece del nome e del servizio"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu calendário do Bello Hub mostra “Agendamento Bello Hub” em vez do nome"
+            "value" : "Seu calendário do Bello Hub mostra “Agendamento Bello Hub” em vez do nome e do serviço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu calendário do Bello Hub mostra “Marcação Bello Hub” em vez do nome"
+            "value" : "O seu calendário do Bello Hub mostra “Marcação Bello Hub” em vez do nome e do serviço"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub takviminiz ad yerine “Bello Hub randevusu” gösterir"
+            "value" : "Bello Hub takviminiz ad ve hizmet yerine “Bello Hub randevusu” gösterir"
           }
         }
       }
@@ -181328,19 +181328,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige un cliente para exportar o borrar sus datos"
+            "value" : "Elige un cliente para exportar o eliminar sus datos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige un cliente para exportar o borrar sus datos"
+            "value" : "Elige un cliente para exportar o eliminar sus datos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elige un cliente para exportar o borrar sus datos"
+            "value" : "Elige un cliente para exportar o eliminar sus datos"
           }
         },
         "fr" : {
@@ -181352,7 +181352,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "डेटा एक्सपोर्ट या डिलीट करने के लिए क्लाइंट चुनें"
+            "value" : "डेटा एक्सपोर्ट करने या हटाने के लिए क्लाइंट चुनें"
           }
         },
         "id" : {
@@ -181370,13 +181370,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha um cliente para exportar ou apagar os dados"
+            "value" : "Escolha um cliente para exportar ou excluir os dados"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escolha um cliente para exportar ou apagar os dados"
+            "value" : "Escolha um cliente para exportar ou eliminar os dados"
           }
         },
         "tr" : {
@@ -182834,85 +182834,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا نسخة منفصلة في iCloud"
+            "value" : "لا نسخة من Bello Hub في iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine eigene Kopie in iCloud"
+            "value" : "Keine Kopie von Bello Hub in iCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No separate copy in iCloud"
+            "value" : "No Bello Hub copy in iCloud"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No separate copy in iCloud"
+            "value" : "No Bello Hub copy in iCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia aparte en iCloud"
+            "value" : "Sin copia de Bello Hub en iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia aparte en iCloud"
+            "value" : "Sin copia de Bello Hub en iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin copia aparte en iCloud"
+            "value" : "Sin copia de Bello Hub en iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune copie à part dans iCloud"
+            "value" : "Aucune copie Bello Hub dans iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud में अलग कॉपी नहीं"
+            "value" : "iCloud में Bello Hub की कोई कॉपी नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada salinan terpisah di iCloud"
+            "value" : "Tidak ada salinan Bello Hub di iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna copia a parte in iCloud"
+            "value" : "Nessuna copia di Bello Hub su iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem cópia à parte no iCloud"
+            "value" : "Nenhuma cópia do Bello Hub no iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem cópia à parte no iCloud"
+            "value" : "Nenhuma cópia do Bello Hub em iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud’da ayrı kopya yok"
+            "value" : "iCloud’da Bello Hub kopyası yok"
           }
         }
       }
@@ -182924,85 +182924,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عند تشغيل النسخ الاحتياطي على iCloud، تحمل نسخة iPhone الاحتياطية سجلاتك مختومة. ومفتاحها محفوظ في سلسلة مفاتيح iCloud"
+            "value" : "عند تشغيل النسخ الاحتياطي على iCloud، تتضمن نسخة iPhone الاحتياطية سجلاتك مختومة. والمفتاح محفوظ في سلسلة مفاتيح iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit aktivem iCloud-Backup enthält das Backup deines iPhone deine Akten, versiegelt. Ihr Schlüssel liegt in deinem iCloud-Schlüsselbund"
+            "value" : "Mit aktivem iCloud-Backup enthält das Backup deines iPhone deine Akten, versiegelt. Der Schlüssel liegt in deinem iCloud-Schlüsselbund"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "With iCloud Backup on, your iPhone backup carries your records, sealed. Their key is in your iCloud Keychain"
+            "value" : "With iCloud Backup on, your iPhone backup includes your records, sealed. The key is in your iCloud Keychain"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "With iCloud Backup on, your iPhone backup carries your records, sealed. Their key is in your iCloud Keychain"
+            "value" : "With iCloud Backup on, your iPhone backup includes your records, sealed. The key is in your iCloud Keychain"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con la copia de seguridad de iCloud activada, la copia del iPhone lleva tus fichas, selladas. Su clave está en el Llavero de iCloud"
+            "value" : "Con la copia de seguridad de iCloud activada, la copia del iPhone incluye tus fichas, selladas. La clave está en el Llavero de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone lleva tus fichas, selladas. Su llave está en el Llavero de iCloud"
+            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone incluye tus fichas, selladas. La llave está en el Llavero de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone lleva tus fichas, selladas. Su llave está en el Llavero de iCloud"
+            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone incluye tus fichas, selladas. La llave está en el Llavero de iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si la sauvegarde iCloud est activée, la sauvegarde de l’iPhone contient vos dossiers, scellés. Leur clé est dans le trousseau iCloud"
+            "value" : "Si la sauvegarde iCloud est activée, la sauvegarde de l’iPhone inclut vos dossiers, scellés. La clé est dans le trousseau iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud बैकअप चालू हो तो iPhone का बैकअप आपके रिकॉर्ड सील करके रखता है। उनकी कुंजी आपके iCloud कीचेन में रहती है"
+            "value" : "iCloud बैकअप चालू हो तो iPhone के बैकअप में आपके रिकॉर्ड सील होकर शामिल रहते हैं। कुंजी आपके iCloud कीचेन में रहती है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jika Cadangan iCloud aktif, cadangan iPhone membawa catatanmu dalam keadaan tersegel. Kuncinya ada di Rantai Kunci iCloud"
+            "value" : "Jika Cadangan iCloud aktif, cadangan iPhone ikut menyimpan berkas klienmu dalam keadaan tersegel. Kuncinya ada di Rantai Kunci iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Con il backup iCloud attivo, il backup dell’iPhone contiene le tue schede, sigillate. La loro chiave è nel Portachiavi iCloud"
+            "value" : "Con il backup iCloud attivo, il backup dell’iPhone include le tue schede, sigillate. La chiave è nel Portachiavi iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com o Backup do iCloud ativado, o backup do iPhone leva suas fichas, seladas. A chave delas fica nas Chaves do iCloud"
+            "value" : "Com o Backup do iCloud ativado, o backup do iPhone inclui suas fichas, seladas. A chave fica nas Chaves do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Com a Cópia de segurança em iCloud ativa, a cópia do iPhone leva as suas fichas, seladas. A chave delas fica no Porta-chaves em iCloud"
+            "value" : "Com a Cópia de segurança em iCloud ativa, a cópia de segurança do iPhone inclui as suas fichas, seladas. A chave fica no Porta-chaves em iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud Yedekleme açıksa iPhone yedeği kayıtlarınızı mühürlü olarak taşır. Anahtarları iCloud Anahtar Zinciri’nde durur"
+            "value" : "iCloud Yedekleme açıksa iPhone yedeği müşteri dosyalarınızı mühürlü olarak içerir. Anahtar iCloud Anahtar Zinciri’nde durur"
           }
         }
       }
@@ -183158,7 +183158,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan dan foto, dikunci dengan Face ID"
+            "value" : "Berkas klien, catatan, dan foto, dikunci dengan Face ID"
           }
         },
         "it" : {
@@ -183182,7 +183182,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlar, notlar ve fotoğraflar, Face ID ile kilitli"
+            "value" : "Müşteri dosyaları, notlar ve fotoğraflar, Face ID ile kilitli"
           }
         }
       }
@@ -189680,43 +189680,43 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jemand hat eine Anfrage zu den eigenen Daten gestellt."
+            "value" : "Jemand hat eine Anfrage zu den eigenen Daten geschickt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A client asked about their data."
+            "value" : "A client sent a request about their data."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A client asked about their data."
+            "value" : "A client sent a request about their data."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente ha hecho una solicitud sobre sus datos."
+            "value" : "Un cliente ha enviado una solicitud sobre sus datos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente hizo una solicitud sobre sus datos."
+            "value" : "Un cliente envió una solicitud sobre sus datos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente hizo una solicitud sobre sus datos."
+            "value" : "Un cliente envió una solicitud sobre sus datos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un client a fait une demande concernant ses données."
+            "value" : "Un client a envoyé une demande concernant ses données."
           }
         },
         "hi" : {
@@ -189728,31 +189728,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seorang klien mengajukan permintaan tentang datanya."
+            "value" : "Seorang klien mengirim permintaan tentang datanya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente ha fatto una richiesta sui suoi dati."
+            "value" : "Un cliente ha inviato una richiesta sui propri dati."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente fez um pedido sobre os próprios dados."
+            "value" : "Um cliente enviou um pedido sobre os próprios dados."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente fez um pedido sobre os seus dados."
+            "value" : "Um cliente enviou um pedido sobre os seus dados."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir müşteri verileriyle ilgili talepte bulundu."
+            "value" : "Bir müşteri verileriyle ilgili bir talep gönderdi."
           }
         }
       }
@@ -189764,7 +189764,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وصل طلب بشأن البيانات"
+            "value" : "وصل طلب بيانات"
           }
         },
         "de" : {
@@ -189806,7 +189806,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Demande sur des données reçue"
+            "value" : "Demande de données reçue"
           }
         },
         "hi" : {
@@ -189824,19 +189824,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Richiesta sui dati ricevuta"
+            "value" : "Richiesta di dati ricevuta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedido sobre dados recebido"
+            "value" : "Pedido de dados recebido"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pedido sobre dados recebido"
+            "value" : "Pedido de dados recebido"
           }
         },
         "tr" : {
@@ -226592,85 +226592,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحذف شيء. يُرجى إغلاق التطبيق وفتحه من جديد. إن تكرر ذلك، يُرجى إعادة تشغيل iPhone."
+            "value" : "لم يُحذف شيء. إن تكرر ذلك، يُرجى إعادة تشغيل iPhone أو الكتابة إلى الدعم."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es wurde nichts gelöscht. Schließe die App und öffne sie erneut. Passiert es weiterhin, starte dein iPhone neu."
+            "value" : "Es wurde nichts gelöscht. Passiert es weiterhin, starte dein iPhone neu oder schreib an den Support."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing was deleted. Close the app and open it again. If this keeps happening, restart your iPhone."
+            "value" : "Nothing was deleted. If it keeps happening, restart your iPhone or write to support."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nothing was deleted. Close the app and open it again. If this keeps happening, restart your iPhone."
+            "value" : "Nothing was deleted. If it keeps happening, restart your iPhone or write to support."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha borrado nada. Cierra la app y ábrela de nuevo. Si sigue ocurriendo, reinicia el iPhone."
+            "value" : "No se ha borrado nada. Si sigue ocurriendo, reinicia el iPhone o escribe a soporte."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se borró nada. Cierra la app y ábrela de nuevo. Si sigue pasando, reinicia el iPhone."
+            "value" : "No se borró nada. Si sigue pasando, reinicia el iPhone o escribe a soporte."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se borró nada. Cierra la app y ábrela de nuevo. Si sigue pasando, reinicia el iPhone."
+            "value" : "No se borró nada. Si sigue pasando, reinicia el iPhone o escribe a soporte."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rien n'a été supprimé. Fermez l'app et rouvrez-la. Si cela continue, redémarrez votre iPhone."
+            "value" : "Rien n’a été supprimé. Si cela continue, redémarrez votre iPhone ou écrivez au support."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कुछ भी मिटाया नहीं गया। ऐप बंद करके फिर खोलें। अगर ऐसा होता रहे तो iPhone रीस्टार्ट करें।"
+            "value" : "कुछ भी मिटाया नहीं गया। अगर ऐसा होता रहे तो iPhone रीस्टार्ट करें या सपोर्ट को लिखें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada yang terhapus. Tutup aplikasi lalu buka lagi. Jika terus terjadi, nyalakan ulang iPhone kamu."
+            "value" : "Tidak ada yang terhapus. Jika terus terjadi, nyalakan ulang iPhone kamu atau tulis ke dukungan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato cancellato nulla. Chiudi l'app e riaprila. Se succede ancora, riavvia l'iPhone."
+            "value" : "Non è stato cancellato nulla. Se succede ancora, riavvia l’iPhone o scrivi all’assistenza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada foi apagado. Feche o app e abra de novo. Se continuar acontecendo, reinicie o iPhone."
+            "value" : "Nada foi apagado. Se continuar acontecendo, reinicie o iPhone ou escreva para o suporte."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nada foi apagado. Feche a aplicação e abra-a de novo. Se continuar a acontecer, reinicie o iPhone."
+            "value" : "Nada foi apagado. Se continuar a acontecer, reinicie o iPhone ou escreva para o apoio."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hiçbir şey silinmedi. Uygulamayı kapatıp yeniden açın. Sorun devam ederse iPhone'unuzu yeniden başlatın."
+            "value" : "Hiçbir şey silinmedi. Sorun devam ederse iPhone’unuzu yeniden başlatın veya desteğe yazın."
           }
         }
       }
@@ -226688,7 +226688,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Daten konnten nicht geöffnet werden"
+            "value" : "Deine Akten konnten nicht geöffnet werden"
           }
         },
         "en" : {
@@ -226706,25 +226706,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hemos podido abrir tus registros"
+            "value" : "No hemos podido abrir tus fichas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No pudimos abrir tus registros"
+            "value" : "No pudimos abrir tus fichas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No pudimos abrir tus registros"
+            "value" : "No pudimos abrir tus fichas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nous n'avons pas pu ouvrir vos données"
+            "value" : "Nous n’avons pas pu ouvrir vos dossiers"
           }
         },
         "hi" : {
@@ -226736,13 +226736,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami tidak dapat membuka catatan kamu"
+            "value" : "Kami tidak dapat membuka berkas klien kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non siamo riusciti ad aprire i tuoi dati"
+            "value" : "Non siamo riusciti ad aprire le tue schede"
           }
         },
         "pt-BR" : {
@@ -226754,13 +226754,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não conseguimos abrir os seus registos"
+            "value" : "Não conseguimos abrir as suas fichas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınız açılamadı"
+            "value" : "Müşteri dosyalarınız açılamadı"
           }
         }
       }

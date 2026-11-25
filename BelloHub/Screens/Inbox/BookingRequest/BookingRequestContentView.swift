@@ -135,7 +135,7 @@ struct BookingRequestContentView: View {
         let name = BidiIsolate.wrap(viewModel.clientFirstName)
         return LocalizedStringResource(
             "bookingRequest.decline.confirmMessage",
-            defaultValue: "\(name) is told the time is not available. Nothing is booked."
+            defaultValue: "Nothing is booked. If \(name) gave an e-mail, we send them a link to choose another time."
         ).localized(in: locale)
     }
 

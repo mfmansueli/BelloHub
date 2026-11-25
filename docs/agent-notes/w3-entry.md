@@ -74,3 +74,14 @@ Reused, unchanged: `bookingSetup.retry` (Try again), `help.contact`, `messageCli
   text, always on Alerts with the badge. Built on both sides: the server filter lets it through (documented, unit and
   emulator tests), the app's fallback alert no longer reads the switch, and the switch's subtitle says data requests
   always reach her. Key changed for the copywriter: `notificationSettings.checkIns.subtitle` (s10-account.json).
+
+## Copy review (copywriter, 2026-11-26)
+
+English settled first, then every localization. Honest e-mail claims: Decline and the delete offer say clients are
+e-mailed only if they gave an e-mail (a request confirmed on WhatsApp may have none). The iCloud row says "No Bello Hub
+copy in iCloud" and that the iPhone backup includes the sealed records. "Hide names in Apple Calendar" says the name and
+the service are replaced. `notificationSettings.privacy.note` no longer says names can be hidden on the lock screen.
+Record words per LANG-02 in tr (müşteri dosyası) and id (berkas klien) on the keys of this slice; `storage.unavailable.*`
+and `locked.help.message` aligned. Privacy Policy 2026-11 already states the backup fact in all 14 localizations: no
+legal change. Left for w3-legal or the owner: the policy still lists "recordings" among what she keeps (PRIV-05 removed
+it from the app, voice notes are deferred, D53).

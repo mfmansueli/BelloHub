@@ -56,7 +56,7 @@ enum MailboxNotification {
                 "push.mailbox.dataRequest.title", defaultValue: "Data request received"
             )),
             body: String(interface: LocalizedStringResource(
-                "push.mailbox.dataRequest.body", defaultValue: "A client asked about their data."
+                "push.mailbox.dataRequest.body", defaultValue: "A client sent a request about their data."
             )),
             // A tap opens its card on Alerts, where Export their data and Delete their data are.
             userInfo: NotificationRoute.userInfo(local: NotificationRoute.dataRequestKind, id: itemID),
