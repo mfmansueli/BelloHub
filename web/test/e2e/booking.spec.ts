@@ -209,7 +209,7 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
   test('a service that asks for a patch test says so, and the booking goes on (D62-12)', async ({ page, slugFor }) => {
     await open(page, `/${slugFor('maria')}/service`);
     await page.getByTestId('option-p360').click();
-    await expect(page.getByTestId('patch-test')).toContainText(/patch test 48 hours before/i);
+    await expect(page.getByTestId('patch-test')).toContainText(/patch test at least 48 hours before/i);
     await page.getByTestId('option-glow').click();
     await expect(page.getByTestId('patch-test')).toHaveCount(0);
     await page.getByTestId('option-p360').click();

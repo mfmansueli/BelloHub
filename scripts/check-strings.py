@@ -61,7 +61,7 @@ LANG_PENDING = {
     "account.delete.offer.message", "account.delete.subtitle", "account.signOut.subtitle", "aiSettings.ai.detail",
     "aiSettings.cloud.detail", "aiSettings.fields.title", "alerts.mailbox.imported.message",
     "alerts.mailbox.request.message", "alerts.mailbox.unmatched.message", "alerts.mailbox.unopened.message",
-    "alerts.section.fromClients", "br.confirm", "cl4.keyId", "clientProfile.record.export",
+    "alerts.section.fromClients", "clientProfile.record.export",
     "clientProfile.record.title", "export.csv.client", "export.footer", "export.include.clients",
     "export.include.photos.subtitle", "export.pdf.counts", "exportRecord.audience.client",
     "exportRecord.audience.clientHint", "exportRecord.audience.doctorHint", "exportRecord.doc.fileSuffix",

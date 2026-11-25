@@ -80,11 +80,11 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     rescheduleDeclined: {
       subject: '{professional} não pôde mudar o seu horário',
-      body: '{professional} não conseguiu mudar o seu horário de {service} para a hora que você pediu. Seu horário continua em {when}.\n\nPara ver ou pedir outra mudança, use seu link pessoal:\n{link}'
+      body: '{professional} não conseguiu mudar o seu horário de {service} para a hora que você pediu. Seu horário continua marcado para {when}.\n\nPara ver ou pedir outra mudança, use seu link pessoal:\n{link}'
     },
     requestExpired: {
       subject: 'Seu pedido para {professional} não foi confirmado a tempo',
-      body: '{professional} não confirmou a tempo o seu pedido de {service} para {when}, então esse horário ficou livre de novo. Você pode escolher outro horário aqui:\n{link}'
+      body: 'Seu pedido de {service} para {when} não foi confirmado a tempo, então o horário ficou livre de novo. Você pode agendar outra vez aqui:\n{link}'
     }
   },
   'pt-PT': {
@@ -126,7 +126,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'O seu pedido para {professional} não foi confirmado a tempo',
-      body: '{professional} não confirmou a tempo o seu pedido de {service} para {when}, por isso essa hora ficou livre. Pode escolher outra hora aqui:\n{link}'
+      body: 'O seu pedido de {service} para {when} não foi confirmado a tempo, por isso a hora ficou novamente livre. Pode voltar a marcar aqui:\n{link}'
     }
   },
   'es-MX': {
@@ -168,7 +168,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'Tu solicitud para {professional} no se confirmó a tiempo',
-      body: '{professional} no confirmó a tiempo tu solicitud de {service} para {when}, así que ese horario quedó libre. Puedes elegir otro horario aquí:\n{link}'
+      body: 'Tu solicitud de {service} para {when} no se confirmó a tiempo, así que el horario quedó libre de nuevo. Puedes agendar otra vez aquí:\n{link}'
     }
   },
   es: {
@@ -210,7 +210,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'Tu solicitud para {professional} no se ha confirmado a tiempo',
-      body: '{professional} no ha confirmado a tiempo tu solicitud de {service} para {when}, así que esa hora vuelve a estar libre. Puedes elegir otra hora aquí:\n{link}'
+      body: 'Tu solicitud de {service} para {when} no se ha confirmado a tiempo, así que esa hora vuelve a estar libre. Puedes reservar de nuevo aquí:\n{link}'
     }
   },
   en: {
@@ -251,8 +251,8 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       body: '{professional} could not move your {service} to the time you asked for. Your appointment stays on {when}.\n\nTo see it or ask for another change, use your personal link:\n{link}'
     },
     requestExpired: {
-      subject: 'Your request for {professional} was not confirmed in time',
-      body: '{professional} did not confirm your request for {service} on {when} in time, so that time is free again. You can choose another time here:\n{link}'
+      subject: 'Your request to {professional} was not confirmed in time',
+      body: 'Your request for {service} on {when} was not confirmed in time, so the time is free again. You can book again here:\n{link}'
     }
   },
   it: {
@@ -294,7 +294,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'La tua richiesta a {professional} non è stata confermata in tempo',
-      body: '{professional} non ha confermato in tempo la tua richiesta di {service} per {when}, quindi quell\'orario è di nuovo libero. Puoi scegliere un altro orario qui:\n{link}'
+      body: 'La tua richiesta di {service} per {when} non è stata confermata in tempo, quindi l\'orario è di nuovo libero. Puoi prenotare di nuovo qui:\n{link}'
     }
   },
   fr: {
@@ -336,7 +336,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'Votre demande à {professional} n\'a pas été confirmée à temps',
-      body: '{professional} n\'a pas confirmé à temps votre demande de {service} pour {when} : ce créneau est de nouveau libre. Vous pouvez choisir un autre horaire ici :\n{link}'
+      body: 'Votre demande de {service} pour {when} n\'a pas été confirmée à temps : le créneau est de nouveau libre. Vous pouvez réserver à nouveau ici :\n{link}'
     }
   },
   de: {
@@ -378,7 +378,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'Ihre Anfrage bei {professional} wurde nicht rechtzeitig bestätigt',
-      body: '{professional} hat Ihre Anfrage für {service} am {when} nicht rechtzeitig bestätigt, daher ist die Zeit wieder frei. Hier können Sie eine andere Zeit wählen:\n{link}'
+      body: 'Ihre Anfrage für {service} am {when} wurde nicht rechtzeitig bestätigt, daher ist die Zeit wieder frei. Hier können Sie neu buchen:\n{link}'
     }
   },
   tr: {
@@ -419,8 +419,8 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       body: '{professional}, {service} randevunuzu istediğiniz saate taşıyamadı. Randevunuz {when} olarak kalıyor.\n\nGörmek veya başka bir değişiklik istemek için kişisel bağlantınızı kullanın:\n{link}'
     },
     requestExpired: {
-      subject: '{professional} talebinizi zamanında onaylamadı',
-      body: '{professional}, {when} için {service} talebinizi zamanında onaylamadı; bu saat yeniden boş. Başka bir zamanı buradan seçebilirsiniz:\n{link}'
+      subject: '{professional} için talebiniz zamanında onaylanmadı',
+      body: '{when} için {service} talebiniz zamanında onaylanmadı; bu saat yeniden boş. Buradan yeniden randevu alabilirsiniz:\n{link}'
     }
   },
   id: {
@@ -462,7 +462,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'Permintaan Anda kepada {professional} tidak dikonfirmasi tepat waktu',
-      body: '{professional} tidak mengonfirmasi permintaan {service} Anda untuk {when} tepat waktu, jadi waktu itu kembali kosong. Anda dapat memilih waktu lain di sini:\n{link}'
+      body: 'Permintaan {service} Anda untuk {when} tidak dikonfirmasi tepat waktu, jadi waktu itu kembali kosong. Anda dapat memesan lagi di sini:\n{link}'
     }
   },
   hi: {
@@ -503,8 +503,8 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       body: '{professional} आपकी {service} अपॉइंटमेंट को आपके माँगे समय पर नहीं बदल सके। आपकी अपॉइंटमेंट {when} पर ही है।\n\nइसे देखने या कोई और बदलाव माँगने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
     },
     requestExpired: {
-      subject: '{professional} ने आपके अनुरोध की समय पर पुष्टि नहीं की',
-      body: '{professional} ने {when} के लिए आपके {service} अनुरोध की समय पर पुष्टि नहीं की, इसलिए वह समय फिर से खाली है। आप यहाँ दूसरा समय चुन सकते हैं:\n{link}'
+      subject: '{professional} के लिए आपके अनुरोध की समय पर पुष्टि नहीं हुई',
+      body: '{when} के लिए आपके {service} अनुरोध की समय पर पुष्टि नहीं हुई, इसलिए वह समय फिर से खाली है। आप यहाँ फिर से बुक कर सकते हैं:\n{link}'
     }
   },
   ar: {
@@ -546,7 +546,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     requestExpired: {
       subject: 'لم يُؤكَّد طلبك لدى {professional} في الوقت المناسب',
-      body: 'لم يؤكد {professional} طلب {service} الخاص بك في {when} في الوقت المناسب، لذلك أصبح هذا الوقت متاحًا من جديد. يمكنك اختيار وقت آخر هنا:\n{link}'
+      body: 'لم يُؤكَّد طلب {service} الخاص بك في {when} في الوقت المناسب، لذلك أصبح هذا الوقت متاحًا من جديد. يمكن الحجز مرة أخرى من هنا:\n{link}'
     }
   }
 };

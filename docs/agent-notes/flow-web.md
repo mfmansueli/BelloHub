@@ -146,3 +146,18 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - Not done: Bk-10 shows no on-screen personal link (WEB-08 first half); the form link buttons, the "She confirmed"
   button, the WhatsApp number in Business setup and the slug change warning are app UI left to the other slices
   (see above).
+
+## Copy review (bellohub-copywriter, 2026-11-25)
+- Merged `flow-completeness` again (LANG-01 / LANG-02 in scripts/check-strings.py) and applied the 17 web rows of
+  docs/agent-notes/flow-lang-pending.json (pt-BR, pt-PT, it, fr, hi, es-MX, es); `br.confirm` and `cl4.keyId` left
+  LANG_PENDING; es-419 re-derived (its `cl4.keyId` now says "formulario").
+- Rewritten in all fourteen localizations: `bk10.sentText`, `cl3.sentText`, `cl9.doneAskedText` (no "soon" or "a few
+  hours" promise; e-mail is said to be sent, and for rebook / reschedule only if an address is on the booking, since
+  `client.email` is optional there), `common.noMessageNumber` (about the page, no "yet"), `wa.sealFailed` ("booking
+  page"), `bk9.declinedMove` (names the appointment), `bk2.patchTest` ("for new clients ... at least {hours}", as the
+  app's service switch says; glossary terms it patch test, fr test cutané, de Allergietest, id uji alergi, hi एलर्जी टेस्ट).
+  es-419 overrides: `bk2.patchTest`, `cl9.doneAskedText` (reservar); the two that now match es-MX were removed.
+- E-mail `requestExpired` (twelve written languages): passive, no blame on the professional, "book again here" (the
+  link is her booking page). `rescheduleDeclined` pt-BR: "continua marcado para {when}". `bookingReminder` unchanged.
+- Checks: check-strings --final, web i18n, test-web quick, Playwright booking + manage + verify-fallback (111),
+  test-firebase static + unit (1014).
