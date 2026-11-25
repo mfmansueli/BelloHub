@@ -28897,6 +28897,96 @@
         }
       }
     },
+    "beforeYouStart.photoReminder" : {
+      "comment" : "Before you start (3.3): shown when the visit's service has 'Remind me to take before and after photos' switched on in Services (her own reminder). %@ is the service name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُرجى التقاط صور قبل وبعد. هذا التذكير مفعّل لخدمة %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mach die Vorher-Nachher-Fotos. Du hast diese Erinnerung für %@ eingeschaltet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Take the before and after photos. You set this reminder for %@."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Take the before and after photos. You set this reminder for %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Haz las fotos de antes y después. Activaste este recordatorio para %@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toma las fotos de antes y después. Activaste este recordatorio para %@."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toma las fotos de antes y después. Activaste este recordatorio para %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Prenez les photos avant et après. Vous avez activé ce rappel pour %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले और बाद की फ़ोटो लें। आपने %@ के लिए यह रिमाइंडर चालू किया है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ambil foto sebelum dan sesudah. Kamu menyalakan pengingat ini untuk %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scatta le foto prima e dopo. Hai attivato questo promemoria per %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tire as fotos de antes e depois. Você ativou este lembrete para %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tire as fotografias de antes e depois. Ativou este lembrete para %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Öncesi ve sonrası fotoğraflarını çekin. Bu hatırlatmayı %@ için açtınız."
+          }
+        }
+      }
+    },
     "beforeYouStart.rememberToday" : {
       "comment" : "Before you start: the note left on the previous visit for this one",
       "extractionState" : "manual",

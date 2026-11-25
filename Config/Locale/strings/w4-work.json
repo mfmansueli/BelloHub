@@ -77,6 +77,22 @@
    "“%@” tidak bisa disimpan untuk lain kali. Masih ada di kunjungan ini.",
    "“%@” को अगली बार के लिए सहेजा नहीं जा सका। यह इस विज़िट में बना हुआ है।",
    "تعذّر حفظ “%@” للمرة القادمة. لا يزال في هذه الزيارة."
+  ],
+  [
+   "beforeYouStart.photoReminder",
+   "Before you start (3.3): shown when the visit's service has 'Remind me to take before and after photos' switched on in Services (her own reminder). %@ is the service name.",
+   "Take the before and after photos. You set this reminder for %@.",
+   "Tire as fotos de antes e depois. Você ativou este lembrete para %@.",
+   "Tire as fotografias de antes e depois. Ativou este lembrete para %@.",
+   "Toma las fotos de antes y después. Activaste este recordatorio para %@.",
+   "Haz las fotos de antes y después. Activaste este recordatorio para %@.",
+   "Scatta le foto prima e dopo. Hai attivato questo promemoria per %@.",
+   "Prenez les photos avant et après. Vous avez activé ce rappel pour %@.",
+   "Mach die Vorher-Nachher-Fotos. Du hast diese Erinnerung für %@ eingeschaltet.",
+   "Öncesi ve sonrası fotoğraflarını çekin. Bu hatırlatmayı %@ için açtınız.",
+   "Ambil foto sebelum dan sesudah. Kamu menyalakan pengingat ini untuk %@.",
+   "पहले और बाद की फ़ोटो लें। आपने %@ के लिए यह रिमाइंडर चालू किया है।",
+   "يُرجى التقاط صور قبل وبعد. هذا التذكير مفعّل لخدمة %@."
   ]
  ]
 }

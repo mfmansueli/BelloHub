@@ -54,6 +54,25 @@ struct ClientMessageHealthFormTests {
         #expect(model.client?.name == "Ana Costa")
     }
 
+    @Test("The service's before-and-after photo reminder reaches the checklist only when she switched it on (WORK-17)")
+    func photoReminder() {
+        let client = makeClient()
+        let start = TestClock.now.addingTimeInterval(86_400)
+        let visit = Appointment(
+            clientID: client.id, serviceName: "Facial", startsAt: start, endsAt: start.addingTimeInterval(3600),
+            createdAt: TestClock.days(-1)
+        )
+        func checklist(_ service: Service?) -> PreVisitChecklist {
+            PreVisitChecklist.make(
+                PreVisitChecklist.Input(client: client, appointment: visit, service: service), now: TestClock.now,
+                calendar: TestClock.calendar()
+            )
+        }
+        #expect(checklist(Service(name: "Facial", durationMinutes: 60, remindBeforeAfterPhotos: true)).remindsPhotos)
+        #expect(!checklist(Service(name: "Facial", durationMinutes: 60)).remindsPhotos)
+        #expect(!checklist(nil).remindsPhotos)
+    }
+
     @Test("Send health form shows on a visit ahead with no form, or one due for review; never on a closed visit")
     func offeredWhenNoForm() {
         let client = makeClient()

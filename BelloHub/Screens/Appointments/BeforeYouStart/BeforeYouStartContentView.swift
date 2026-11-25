@@ -85,6 +85,7 @@ struct BeforeYouStartContentView: View {
                     .accessibilityIdentifier("beforeYouStart.saveError")
                 }
                 if hasImportant(checklist) { important(checklist, formatters: formatters) }
+                if checklist.remindsPhotos { photoReminder(serviceName: visit.appointment.serviceName) }
                 if let plan = checklist.plan { planRow(plan, clientID: visit.client.id) }
                 if let previous = viewModel.records.previousVisit {
                     BeforeYouStartLastVisit(
@@ -152,6 +153,15 @@ struct BeforeYouStartContentView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("beforeYouStart.important")
         }
+    }
+
+    /// The service's own reminder she switched on in Services (WORK-17): said here, where the photos are taken.
+    private func photoReminder(serviceName: String) -> some View {
+        InlineNotice(style: .info, title: Text(LocalizedStringResource(
+            "beforeYouStart.photoReminder",
+            defaultValue: "Take the before and after photos. You set this reminder for \(serviceName)."
+        ).localized(in: locale)))
+        .accessibilityIdentifier("beforeYouStart.photoReminder")
     }
 
     private func planRow(_ plan: PreVisitChecklist.Plan, clientID: UUID) -> some View {
