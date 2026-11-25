@@ -31,7 +31,7 @@ struct LanguageRegionContentView: View {
                 notices
                 AppLanguageSection()
                 regionSection
-                timeZoneSection
+                TimeZoneSection(options: viewModel.timeZoneOptions, selection: timeZoneBinding)
                 languageSection
                 setsSection
                 currencySection
@@ -99,32 +99,6 @@ struct LanguageRegionContentView: View {
                         viewModel.choose(preset)
                     }
                 }
-            }
-        }
-    }
-
-    /// The business time zone (SET-12): shown, and changed here, with the region's zones first.
-    private var timeZoneSection: some View {
-        SettingsSection(
-            title: "languageRegion.section.timeZone", subtitle: "languageRegion.section.timeZone.subtitle"
-        ) {
-            ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.timeZone").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: timeZoneBinding) {
-                        ForEach(viewModel.timeZoneOptions, id: \.self) { identifier in
-                            Text(verbatim: TimeZoneLabel.text(identifier, locale: locale)).tag(identifier)
-                        }
-                    } label: {
-                        Text("languageRegion.timeZone")
-                    }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.timeZoneMenu")
-                }
-                .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
             }
         }
     }

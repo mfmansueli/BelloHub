@@ -11,8 +11,7 @@ import SwiftUI
 struct AvailabilityContentView: View {
     @State private var viewModel: AvailabilityViewModel
     @State private var editor: AvailabilityEditorMode?
-    /// A day off she swiped to delete, waiting for her yes (SET-21): a swipe is easy to make by mistake, and the page
-    /// takes bookings on those days again at once.
+    /// A day off she swiped to delete, waiting for her yes (`DayOffDeletionDialog`).
     @State private var dayOffToDelete: DayOff?
     /// Her week start (`ProfessionalProfile.weekConfig`); the phone's until her profile is read.
     private let weekStart: Int?
@@ -67,19 +66,9 @@ struct AvailabilityContentView: View {
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .sheet(item: $editor) { mode in sheet(for: mode) }
-        .confirmationDialog(
-            Text("availability.dayOff.deleteConfirm.title"),
-            isPresented: Binding(get: { dayOffToDelete != nil }, set: { if !$0 { dayOffToDelete = nil } }),
-            titleVisibility: .visible, presenting: dayOffToDelete
-        ) { dayOff in
-            Button(role: .destructive) { Task { await viewModel.deleteDayOff(id: dayOff.id) } } label: {
-                Text("availability.dayOffSheet.delete")
-            }
-            .accessibilityIdentifier("availability.dayOff.deleteConfirmButton")
-            Button(role: .cancel) {} label: { Text("common.cancel") }
-        } message: { _ in
-            Text("availability.dayOff.deleteConfirm.message")
-        }
+        .modifier(DayOffDeletionDialog(dayOff: $dayOffToDelete) { dayOff in
+            Task { await viewModel.deleteDayOff(id: dayOff.id) }
+        })
     }
 
     // MARK: - Sections

@@ -60,15 +60,9 @@ struct ShareLinkView: View {
         .navigationBarTitleDisplayMode(.large)
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
-        .confirmationDialog(
-            Text("shareLink.change.title"), isPresented: $confirmsAddressChange, titleVisibility: .visible
-        ) {
-            Button("shareLink.change.confirm") { Task { await viewModel.saveAddress() } }
-                .accessibilityIdentifier("shareLink.changeConfirmButton")
-            Button("common.cancel", role: .cancel) {}
-        } message: {
-            Text(changeMessage)
-        }
+        .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
+            Task { await viewModel.saveAddress() }
+        })
     }
 
     // MARK: - Publishing
@@ -271,14 +265,6 @@ struct ShareLinkView: View {
     }
 
     // MARK: - Words and drawing
-
-    /// The whole sentence is in the catalog; the default only carries the day count's type.
-    private var changeMessage: LocalizedStringResource {
-        let days = AddressChangeRule.redirectDays
-        return LocalizedStringResource(
-            "shareLink.change.message", defaultValue: "Old links keep working for \(days) days."
-        ).localized(in: locale)
-    }
 
     private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
         switch issue {
