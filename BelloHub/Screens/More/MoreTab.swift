@@ -42,6 +42,7 @@ struct MoreTab: View {
         switch route {
         case .products: ProductsView()
         case .bookingPage: BookingSettingsView()
+        case .shareLink: ShareLinkScreen()
         case .availability: AvailabilityView()
         case .credentials: CredentialsView()
         case .team: TeamView()
