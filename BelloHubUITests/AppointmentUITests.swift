@@ -49,6 +49,18 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
     }
 
+    /// D62-8 (WORK-08): the client said yes on WhatsApp; "She confirmed" ends "No answer yet".
+    func testSheConfirmedEndsNoAnswerYet() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.scrollToAndTap("appointment.sheConfirmedButton")
+
+        XCTAssertTrue(app.element("appointment.reminderConfirmed").waitForExistence(timeout: 8), "still waiting")
+        XCTAssertFalse(app.element("appointment.reminderWaiting").exists)
+    }
+
     func testMarkAMissedVisitAsANoShow() {
         let app = XCUIApplication.launchedOnAppointments()
         app.tapButton("debugAppointments.missed")

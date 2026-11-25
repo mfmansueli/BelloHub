@@ -253,6 +253,14 @@ struct AppointmentContentView: View {
                 .font(Typography.meta)
                 .foregroundStyle(Palette.amberText)
                 .fixedSize(horizontal: false, vertical: true)
+                // The client answered her on WhatsApp or in person: one tap ends "No answer yet" (D62-8, WORK-08).
+                Button { viewModel.markClientConfirmed() } label: {
+                    Text("appointment.reminder.sheConfirmed")
+                        .font(Typography.metaStrong)
+                        .foregroundStyle(Palette.roseText)
+                        .frame(minHeight: Spacing.touchTarget)
+                }
+                .accessibilityIdentifier("appointment.sheConfirmedButton")
                 HStack(spacing: Spacing.row) {
                     if state.isOpened {
                         Button { viewModel.markReminderSent() } label: {

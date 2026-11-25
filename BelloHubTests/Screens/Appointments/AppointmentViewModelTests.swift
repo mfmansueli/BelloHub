@@ -120,4 +120,27 @@ struct AppointmentViewModelTests {
         #expect(model.visit == nil)
         #expect(model.layout == nil)
     }
+
+    @Test("She confirmed ends No answer yet, and a link visit tells the booking site (D62-8)")
+    func sheConfirmed() async throws {
+        let store = await AppointmentTestStore()
+        let reporter = RecordingLinkChanges()
+        store.appointments.linkChanges = reporter
+        var visit = await store.save(hoursFromNow: 24, bookingID: "bk-7")
+        visit.reminderSentAt = store.now.addingTimeInterval(-3_600)
+        await store.repository.save(visit)
+        let model = makeModel(store, visitID: visit.id)
+        await model.refreshAsync()
+        guard case .waiting = model.reminder else {
+            Issue.record("expected No answer yet, got \(model.reminder)")
+            return
+        }
+
+        await model.markClientConfirmedAsync()
+
+        #expect(model.reminder == .confirmed(at: store.now))
+        #expect(try await store.visit(visit.id)?.clientConfirmedAt == store.now)
+        #expect(reporter.changes.last == .clientConfirmed(bookingID: "bk-7"))
+    }
+
 }

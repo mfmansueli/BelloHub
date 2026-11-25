@@ -92,3 +92,9 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
 - ASSUMPTION: add-ons and guests stay as booked when the service changes; a longer service that overlaps another
   visit cannot be saved (change the time first).
 - Tests: AppointmentEditRulesTests, EditAppointmentViewModelTests, AppointmentUITests.testEditABookedVisitAndWriteHerPrivateNote.
+
+## 8. WORK-08 / D62-8: "She confirmed" button (done)
+- flow-web added the server call and the queue (a4b9005); the app part: "She confirmed" in the "No answer yet" row of
+  3.2 Appointment (`appointment.sheConfirmedButton`) → `AppointmentViewModel.markClientConfirmed` →
+  `AppointmentService.markClientConfirmed` (a link visit reports `LinkVisitChange.clientConfirmed`).
+- Tests: AppointmentViewModelTests.sheConfirmed, AppointmentUITests.testSheConfirmedEndsNoAnswerYet.

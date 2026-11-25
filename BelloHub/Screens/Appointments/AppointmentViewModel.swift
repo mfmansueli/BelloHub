@@ -184,6 +184,22 @@ final class AppointmentViewModel {
         }
     }
 
+    /// "She confirmed" (D62-8, WORK-08): the client said yes to her on WhatsApp or in person. For a visit from her link
+    /// the server hears it through the queue (`AppointmentService.markClientConfirmed`).
+    func markClientConfirmed() {
+        Task { await markClientConfirmedAsync() }
+    }
+
+    func markClientConfirmedAsync() async {
+        do {
+            let changed = try await appointments.markClientConfirmed(id: appointmentID, now: now())
+            if let visit { self.visit = VisitContext(appointment: changed, client: visit.client) }
+            actionErrorMessage = nil
+        } catch {
+            actionErrorMessage = String(interface: LocalizedStringResource("appointment.error.action"))
+        }
+    }
+
     /// She keeps the visit at the time the booking site holds after it refused her move (CALENDAR-APPOINTMENTS-07).
     func keepCurrentTime() {
         Task { await keepCurrentTimeAsync() }

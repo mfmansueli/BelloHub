@@ -397,6 +397,22 @@
    "Kami tidak bisa menyimpan perubahan Anda. Tidak ada yang berubah. Coba lagi.",
    "हम आपके बदलाव सहेज नहीं पाए। कुछ नहीं बदला। फिर से कोशिश करें।",
    "تعذّر حفظ التغييرات. لم يتغيّر شيء. يُرجى المحاولة مرة أخرى."
+  ],
+  [
+   "appointment.reminder.sheConfirmed",
+   "Appointment detail, reminder row with no answer yet: she taps it when the client said yes on WhatsApp or in person. 'She' is the client.",
+   "She confirmed",
+   "Ela confirmou",
+   "Ela confirmou",
+   "Ella confirmó",
+   "Ella confirmó",
+   "Ha confermato",
+   "Elle a confirmé",
+   "Sie hat bestätigt",
+   "Onayladı",
+   "Klien sudah konfirmasi",
+   "क्लाइंट ने पुष्टि की",
+   "أكّدت العميلة"
   ]
  ]
 }
