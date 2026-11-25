@@ -46,7 +46,9 @@ struct WaitlistContentView: View {
                 .padding(.bottom, Spacing.lg)
             }
             .safeAreaInset(edge: .bottom) {
-                if board.openTime != nil, !board.offerable.isEmpty, !viewModel.isTimeTaken { offerAllBar }
+                if board.offerable.contains(where: { viewModel.match(for: $0, now: context.date) != nil }) {
+                    offerAllBar
+                }
             }
         }
         .background(Palette.bg)
@@ -55,6 +57,7 @@ struct WaitlistContentView: View {
         .refreshable { await viewModel.refreshAsync() }
         .confirmationSeal(whenIncreases: viewModel.sent.count)
         .task { await viewModel.loadHabits() }
+        .sheet(item: $viewModel.choosingTimeFor) { entry in WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry) }
     }
 
     // MARK: - States
@@ -71,17 +74,18 @@ struct WaitlistContentView: View {
                 .accessibilityIdentifier("waitlist.empty")
         } else {
             if let open = board.openTime { hero(open) }
+            if board.openTimes.count > 1 { moreTimes(Array(board.openTimes.dropFirst())) }
             if viewModel.isTimeTaken {
                 InlineNotice(style: .warning, title: "waitlist.slotTaken").accessibilityIdentifier("waitlist.slotTaken")
             }
             if !board.forThatDay.isEmpty {
                 SectionHeader(title: "waitlist.section.thatDay")
-                people(board.forThatDay, canOffer: true, now: now)
+                people(board.forThatDay, now: now)
                 FooterNote(text: "waitlist.footnote", icon: .info)
             }
             if !board.others.isEmpty {
                 SectionHeader(title: board.openTime == nil ? "waitlist.section.waiting" : "waitlist.section.others")
-                people(board.others, canOffer: false, now: now)
+                people(board.others, now: now)
             }
         }
     }
@@ -115,19 +119,44 @@ struct WaitlistContentView: View {
         }
     }
 
-    private func people(_ entries: [WaitlistRequest], canOffer: Bool, now: Date) -> some View {
+    private func people(_ entries: [WaitlistRequest], now: Date) -> some View {
         ListCard {
             ForEach(entries) { entry in
+                let match = viewModel.match(for: entry, now: now)
                 WaitlistPersonRow(
-                    entry: entry, formatters: formatters, canOffer: canOffer && !viewModel.isTimeTaken,
+                    entry: entry, formatters: formatters, canOffer: match != nil,
                     cancelsOften: viewModel.cancelsOften(entry),
                     isOffering: viewModel.offering.contains(entry.id), result: viewModel.result(for: entry, now: now),
                     canOfferAgain: viewModel.canOfferAgain(entry, now: now),
+                    fitsAt: match.map(\.startsAt), canChooseTime: viewModel.canChooseTime(for: entry, now: now),
                     canSend: viewModel.canSend, isSent: viewModel.sent.contains(entry.id),
                     onOffer: { viewModel.offer(entry) }, onSend: { viewModel.send(entry) },
+                    onChooseTime: { viewModel.beginChoosingTime(for: entry) },
                     onRemove: { viewModel.remove(entry) }
                 )
                 .motionRow()
+            }
+        }
+    }
+
+    /// HOME-08: the other times that opened up, after the earliest one on the hero card.
+    private func moreTimes(_ times: [WaitlistBoard.OpenTime]) -> some View {
+        VStack(alignment: .leading, spacing: Spacing.row) {
+            SectionHeader(title: "waitlist.section.moreTimes")
+            ListCard {
+                ForEach(times, id: \.bookingID) { open in
+                    VStack(alignment: .leading, spacing: Spacing.xxs) {
+                        Text(verbatim: "\(formatters.weekdayDayMonth(open.startsAt)), \(formatters.time(open.startsAt))"
+                        )
+                            .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                        Text(verbatim: "\(formatters.minutes(open.minutes)) · \(open.serviceName)")
+                            .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Spacing.md)
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("waitlist.openTime.\(open.bookingID)")
+                }
             }
         }
     }

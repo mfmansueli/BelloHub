@@ -44,6 +44,19 @@ struct HomePendingTests {
         #expect(quiet.isEmpty)
     }
 
+    @Test("HOME-08: a time people on the waitlist can take shows right after the requests")
+    func waitlistRow() {
+        let pending = HomePending.make(
+            queue: queue([]), requestCount: 1, notificationsUndecided: false, hasUpcomingVisit: false,
+            waitlistCount: 2
+        )
+        #expect(pending.items == [.bookingRequests(count: 1), .waitlist(count: 2)])
+        let none = HomePending.make(
+            queue: queue([]), requestCount: 0, notificationsUndecided: false, hasUpcomingVisit: false
+        )
+        #expect(none.items.isEmpty)
+    }
+
     @Test("With her page online, notifications are offered on a day with no visit coming (ENTRY-02)")
     func notificationsOnceThePageIsOnline() {
         let pending = HomePending.make(

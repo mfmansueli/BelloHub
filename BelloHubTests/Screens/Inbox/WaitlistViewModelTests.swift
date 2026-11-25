@@ -100,6 +100,53 @@ struct WaitlistViewModelTests {
         #expect(model.result(for: entry, now: TestClock.now) == .offered(until: Self.heldUntil, holdKey: "hold"))
     }
 
+    @Test("HOME-08: the offer carries the person's own service")
+    func offersOwnService() async throws {
+        var brows = makeWaitlistRequest(id: "a")
+        brows.serviceId = "svc-brows"
+        brows.serviceName = "Brows"
+        let (model, rig) = await makeModel(waitlist: [brows])
+        defer { rig.cleanUp() }
+        let entry = try #require(model.board(now: TestClock.now).offerable.first)
+        await model.offerAsync(entry, now: TestClock.now)
+        #expect(await rig.repository.offers.first?.serviceId == "svc-brows")
+        #expect(rig.sync.snapshot.liveOffer(.waitlist, targetID: "a", now: TestClock.now)?.serviceName == "Brows")
+    }
+
+    @Test("HOME-08: somebody no open time fits can be offered a time she chooses")
+    func choosesTime() async throws {
+        let (model, rig) = await makeModel(
+            waitlist: [makeWaitlistRequest(id: "z", from: "2026-11-01", until: "2026-11-03")]
+        )
+        defer { rig.cleanUp() }
+        let entry = try #require(model.board(now: TestClock.now).others.first)
+        #expect(model.match(for: entry, now: TestClock.now) == nil)
+        #expect(model.canChooseTime(for: entry, now: TestClock.now))
+        model.beginChoosingTime(for: entry)
+        #expect(model.choosingTimeFor == entry)
+        let start = TestClock.date("2026-11-02 10:00")
+        model.chosenStart = start
+        await model.offerChosenTimeAsync()
+        let sent = try #require(await rig.repository.offers.first)
+        #expect(sent.waitlistId == "z" && sent.startsAt == start && sent.serviceId == "svc-glow")
+        #expect(model.choosingTimeFor == nil, "the sheet closes once the server holds the time")
+    }
+
+    @Test("HOME-08: a chosen time that is not free says so and keeps the sheet open")
+    func chosenTimeTaken() async throws {
+        let (model, rig) = await makeModel(
+            waitlist: [makeWaitlistRequest(id: "z", from: "2026-11-01", until: "2026-11-03")]
+        )
+        defer { rig.cleanUp() }
+        await rig.repository.setOfferOutcome(.slotTaken)
+        let entry = try #require(model.board(now: TestClock.now).others.first)
+        model.beginChoosingTime(for: entry)
+        model.chosenStart = TestClock.date("2026-11-02 10:00")
+        await model.offerChosenTimeAsync()
+        #expect(model.errorMessage != nil && model.choosingTimeFor == entry)
+        #expect(model.canChooseTime(for: entry, now: TestClock.now), "she can pick another time")
+    }
+
     @Test("Offer to everyone reaches everybody waiting for that day, oldest first")
     func offerAll() async {
         let (model, rig) = await makeModel()

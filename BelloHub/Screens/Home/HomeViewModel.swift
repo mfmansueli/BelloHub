@@ -54,7 +54,8 @@ final class HomeViewModel {
             queue: queueSource.make(now: now),
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
             notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false
+            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false,
+            waitlistCount: requests?.canTakeOpenTime ?? 0
         )
     }
 

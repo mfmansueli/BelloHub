@@ -60,6 +60,37 @@ struct WaitlistBoardTests {
         #expect(WaitlistBoard.openTime(in: [past, retaken, taker], now: TestClock.now) == nil)
     }
 
+    @Test("HOME-08: every open time shows, and each person is matched to the earliest one their days cover")
+    func everyOpenTime() throws {
+        let first = makeIncomingBooking(id: "bk-1", status: .cancelledByClient, daysAhead: 2, hour: 10)
+        let second = makeIncomingBooking(id: "bk-2", status: .cancelledByPro, daysAhead: 9, hour: 15)
+        let board = WaitlistBoard.make(
+            snapshot: makeSnapshot(bookings: [second, first], waitlist: [
+                makeWaitlistRequest(id: "early", from: "2026-10-01", until: "2026-10-05"),
+                makeWaitlistRequest(id: "late", from: "2026-10-09", until: "2026-10-12"),
+                makeWaitlistRequest(id: "none", from: "2026-10-20", until: "2026-10-21")
+            ]),
+            timeZone: zone, now: TestClock.now
+        )
+        #expect(board.openTimes.map(\.bookingID) == ["bk-1", "bk-2"])
+        #expect(board.matches["early"]?.bookingID == "bk-1" && board.matches["late"]?.bookingID == "bk-2")
+        #expect(board.forThatDay.map(\.id) == ["early", "late"] && board.others.map(\.id) == ["none"])
+        #expect(board.offerable.map(\.id) == ["early", "late"])
+    }
+
+    @Test("HOME-08: an offer carries the person's own service, or the cancelled one when they named none")
+    func ownService() throws {
+        let cancelled = makeIncomingBooking(id: "bk-c", status: .cancelledByClient, daysAhead: 3, hour: 15)
+        let open = try #require(WaitlistBoard.openTime(in: [cancelled], now: TestClock.now))
+        var own = makeWaitlistRequest(id: "own")
+        own.serviceId = "svc-brows"
+        own.serviceName = "Brows"
+        var unnamed = makeWaitlistRequest(id: "unnamed")
+        unnamed.serviceId = nil
+        #expect(WaitlistBoard.service(for: own, at: open) == ("svc-brows", "Brows"))
+        #expect(WaitlistBoard.service(for: unnamed, at: open).id == open.serviceID)
+    }
+
     @Test("The day of the open time is read in the business time zone, not in UTC")
     func dayInBusinessZone() {
         // 22:30 in São Paulo on Oct 1 is already Oct 2 in UTC.

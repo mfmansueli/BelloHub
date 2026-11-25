@@ -25,6 +25,8 @@ struct InboxAlerts: Equatable, Sendable {
     let waitingCount: Int
     /// A cancelled time is free again: the waitlist card says so.
     let hasOpenTime: Bool
+    /// People waiting whose days an open time fits and who were not offered yet (Home's "Today" row, HOME-08).
+    var canTakeOpenTime = 0
 
     var isEmpty: Bool {
         bookingRequests.isEmpty && reschedules.isEmpty && suggestions.isEmpty && waitingCount == 0
@@ -45,7 +47,8 @@ struct InboxAlerts: Equatable, Sendable {
             reschedules: snapshot.pendingReschedules.filter { !answering.contains($0.id) },
             suggestions: suggestions,
             waitingCount: board.forThatDay.count + board.others.count,
-            hasOpenTime: board.openTime != nil && !board.offerable.isEmpty
+            hasOpenTime: board.openTime != nil && !board.offerable.isEmpty,
+            canTakeOpenTime: board.offerable.count
         )
     }
 }

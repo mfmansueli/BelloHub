@@ -22,6 +22,11 @@ final class WaitlistViewModel {
     private(set) var offering: Set<String> = []
     /// People whose offer the server refused because the time is gone (this visit of the screen).
     private(set) var takenFor: Set<String> = []
+    /// Open times the server said are gone: nobody is offered them again from this screen.
+    private(set) var takenTimes: Set<Date> = []
+    /// HOME-08: the person she offers a time of her choice (nobody's cancelled time fits their days).
+    var choosingTimeFor: WaitlistRequest?
+    var chosenStart = Date()
     private(set) var errorMessage: String?
     /// Phones of her clients who cancel often (`CancelsOftenLookup`), for the chip on their rows.
     private(set) var cancelsOftenPhones: Set<String> = []
@@ -81,8 +86,19 @@ final class WaitlistViewModel {
 
     private static let anyTime = DateInterval(start: .distantPast, end: .distantFuture)
 
-    /// The time was given to somebody else, or the server said it is gone: no more offers.
-    var isTimeTaken: Bool { !takenFor.isEmpty }
+    /// An open time was given to somebody else, or the server said it is gone.
+    var isTimeTaken: Bool { !takenTimes.isEmpty }
+
+    /// The open time this person can be offered: the earliest their days cover that the server has not refused.
+    func match(for entry: WaitlistRequest, now: Date) -> WaitlistBoard.OpenTime? {
+        board(now: now).matches[entry.id].flatMap { takenTimes.contains($0.startsAt) ? nil : $0 }
+    }
+
+    /// Nobody's cancelled time fits, but the person named a service: she can offer a time of her choice.
+    func canChooseTime(for entry: WaitlistRequest, now: Date) -> Bool {
+        board(now: now).matches[entry.id] == nil && entry.serviceId?.isEmpty == false
+            && (entry.isWaiting || canOfferAgain(entry, now: now))
+    }
 
     /// HOME-05: an offer held on the server is read from the inbox snapshot, so it survives leaving the screen and
     /// ends when its hold expires.
@@ -104,30 +120,65 @@ final class WaitlistViewModel {
     }
 
     func offerAsync(_ entry: WaitlistRequest, now: Date = Date()) async {
-        guard let open = board(now: now).openTime, entry.isWaiting || canOfferAgain(entry, now: now),
-              !offering.contains(entry.id), !isTimeTaken else {
-            return
+        guard let open = match(for: entry, now: now) else { return }
+        let service = WaitlistBoard.service(for: entry, at: open)
+        if await send(offerTo: entry, serviceID: service.id, serviceName: service.name, at: open.startsAt, now: now) {
+            takenTimes.insert(open.startsAt)
+            takenFor.insert(entry.id)
         }
+    }
+
+    /// HOME-08: opens the time picker on the next day at the same hour as now, rounded to the hour.
+    func beginChoosingTime(for entry: WaitlistRequest) {
+        let start = now().addingTimeInterval(86_400)
+        chosenStart = Date(timeIntervalSince1970: (start.timeIntervalSince1970 / 3_600).rounded(.up) * 3_600)
+        errorMessage = nil
+        choosingTimeFor = entry
+    }
+
+    func offerChosenTime() {
+        Task { await offerChosenTimeAsync() }
+    }
+
+    /// Offers the person's own service at the time she chose; the server says whether it fits her rules.
+    func offerChosenTimeAsync() async {
+        guard let entry = choosingTimeFor, let serviceID = entry.serviceId, chosenStart > now() else { return }
+        let taken = await send(
+            offerTo: entry, serviceID: serviceID, serviceName: entry.serviceName ?? "", at: chosenStart, now: now()
+        )
+        if taken {
+            errorMessage = String(interface: LocalizedStringResource("waitlist.chooseTime.taken"))
+        } else if errorMessage == nil {
+            choosingTimeFor = nil
+        }
+    }
+
+    /// One offer to the server; true when it said the time is not free.
+    private func send(
+        offerTo entry: WaitlistRequest, serviceID: String, serviceName: String, at startsAt: Date, now: Date
+    ) async -> Bool {
+        guard entry.isWaiting || canOfferAgain(entry, now: now), !offering.contains(entry.id) else { return false }
         offering.insert(entry.id)
         errorMessage = nil
         defer { offering.remove(entry.id) }
         do {
-            let offer = WaitlistOffer(waitlistId: entry.id, serviceId: open.serviceID, startsAt: open.startsAt)
-            let outcome = try await sync.offer(offer, serviceName: open.serviceName)
-            if case .slotTaken = outcome { takenFor.insert(entry.id) }
+            let offer = WaitlistOffer(waitlistId: entry.id, serviceId: serviceID, startsAt: startsAt)
+            guard case .slotTaken = try await sync.offer(offer, serviceName: serviceName) else { return false }
+            return true
         } catch {
             errorMessage = BookingSyncService.text(for: error)
+            return false
         }
     }
 
-    /// Offers the open time to everybody waiting for that day, one after the other; stops when it is taken.
+    /// Offers each person waiting their open time, one after the other; a time the server refused is not offered again.
     func offerAll(now: Date = Date()) {
         Task { await offerAllAsync(now: now) }
     }
 
     func offerAllAsync(now: Date = Date()) async {
-        for entry in board(now: now).offerable {
-            guard !isTimeTaken, errorMessage == nil else { return }
+        for entry in board(now: now).offerable where match(for: entry, now: now) != nil {
+            guard errorMessage == nil else { return }
             await offerAsync(entry, now: now)
         }
     }
