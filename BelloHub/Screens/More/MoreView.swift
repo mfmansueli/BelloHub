@@ -15,7 +15,6 @@ struct MoreView: View {
     @Environment(AppLockService.self) private var lock
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
-    @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(PublishingService.self) private var publishing
     @Environment(\.locale) private var locale
 
@@ -93,10 +92,7 @@ struct MoreView: View {
                     MoreRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)
                 }
                 link(.privacy, identifier: "more.privacyRow") {
-                    MoreRow(
-                        icon: .shield, tint: .sage, title: Text("more.row.privacy"), subtitle: privacySubtitle,
-                        showsChevron: true
-                    )
+                    MoreRow(icon: .shield, tint: .sage, title: Text("more.row.privacy"), showsChevron: true)
                 }
                 link(.help, identifier: "more.helpRow") {
                     MoreRow(icon: .help, tint: .neutral, title: Text("more.row.help"), showsChevron: true)
@@ -231,12 +227,6 @@ struct MoreView: View {
     }
 
     private var planSubtitle: Text? { subtitles.plan }
-
-    /// Reminds her to save the recovery key until she does.
-    private var privacySubtitle: Text? {
-        guard let recoveryKey, !recoveryKey.status.isSaved else { return nil }
-        return Text("more.row.privacy.keyNotSaved")
-    }
 
     private var summary: MoreSummary {
         MoreSummary(tags: profile.tags, template: profile.template, professions: profile.profile?.professions ?? [])

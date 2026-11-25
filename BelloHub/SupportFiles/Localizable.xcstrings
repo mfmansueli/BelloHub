@@ -104426,85 +104426,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يفتح سجلاتك من جديد إذا فقد هذا iPhone مفتاحه، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد. احفظيه اليوم من الخصوصية والأمان."
+            "value" : "نسخة إضافية اختيارية من مفتاح سجلاتك. لا حاجة إليها في الاستخدام اليومي: المفتاح محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح سجلاتك وحدها. لا تفيد إلا إذا كانت سلسلة مفاتيح iCloud متوقفة أو تغيّر معرّف Apple. تجدها في الخصوصية والأمان."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er öffnet deine Akten wieder, falls dieses iPhone seinen Schlüssel verliert, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone. Sichere ihn heute unter Datenschutz und Sicherheit."
+            "value" : "Eine optionale zusätzliche Kopie des Schlüssels zu deinen Akten. Im Alltag brauchst du sie nie: Der Schlüssel liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sich deine Akten von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Sie hilft nur, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst. Du findest sie unter Datenschutz und Sicherheit."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It opens your records again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone. Save it in Privacy and security today."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It opens your records again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone. Save it in Privacy and security today."
+            "value" : "An optional extra copy of the key to your records. Day to day you never need it: the key is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, your records open by themselves. It only helps if iCloud Keychain is off or you change Apple ID. You find it in Privacy and security."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su clave, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la clave de tus fichas. En el día a día nunca la necesitas: la clave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de ID de Apple. Está en Privacidad y seguridad."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelve a abrir tus fichas si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo. Guárdala hoy en Privacidad y seguridad."
+            "value" : "Una copia extra y opcional de la llave de tus fichas. En el día a día nunca la necesitas: la llave se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID tus fichas se abren solas. Solo sirve si el Llavero de iCloud está desactivado o cambias de Apple ID. Está en Privacidad y seguridad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle rouvre vos fiches si cet iPhone perd sa clé, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone. Enregistrez-la dès aujourd’hui dans Confidentialité et sécurité."
+            "value" : "Une copie en plus, facultative, de la clé de vos fiches. Au quotidien, vous n’en avez jamais besoin : la clé est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, vos fiches s’ouvrent seules. Elle ne sert que si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple. Elle se trouve dans Confidentialité et sécurité."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगर यह iPhone कभी अपनी कुंजी खो दे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो यह आपके रिकॉर्ड फिर से खोलती है। इसे आज ही निजता और सुरक्षा में सहेजें।"
+            "value" : "आपके रिकॉर्ड की कुंजी की एक वैकल्पिक अतिरिक्त कॉपी। रोज़ के काम में इसकी कभी ज़रूरत नहीं: कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर आपके रिकॉर्ड अपने आप खुल जाते हैं। यह सिर्फ़ तब काम आती है जब iCloud कीचेन बंद हो या आप Apple ID बदलें। यह निजता और सुरक्षा में है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunci ini membuka catatanmu lagi jika iPhone ini kehilangan kuncinya, misalnya setelah cadangan dipulihkan ke iPhone baru. Simpan hari ini di Privasi dan keamanan."
+            "value" : "Salinan tambahan opsional dari kunci catatanmu. Sehari-hari kamu tidak pernah memerlukannya: kunci disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatanmu terbuka sendiri. Kunci ini hanya membantu jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID. Ada di Privasi dan keamanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Riapre le tue schede se questo iPhone perde la chiave, per esempio dopo aver ripristinato un backup su un nuovo iPhone. Salvala oggi in Privacy e sicurezza."
+            "value" : "Una copia in più, facoltativa, della chiave delle tue schede. Ogni giorno non ti serve: la chiave è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple le tue schede si aprono da sole. Serve solo se il Portachiavi iCloud è disattivato o cambi ID Apple. La trovi in Privacy e sicurezza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela abre suas fichas de novo se este iPhone perder a chave, por exemplo depois de restaurar um backup em um iPhone novo. Guarde-a hoje em Privacidade e segurança."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia você nunca precisa dela: a chave fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple suas fichas abrem sozinhas. Ela só ajuda se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple. Fica em Privacidade e segurança."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volta a abrir as suas fichas se este iPhone perder a chave, por exemplo depois de restaurar uma cópia de segurança num iPhone novo. Guarde-a hoje em Privacidade e segurança."
+            "value" : "Uma cópia extra e opcional da chave das suas fichas. No dia a dia nunca precisa dela: a chave fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple as suas fichas abrem sozinhas. Só ajuda se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple. Está em Privacidade e segurança."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone anahtarını kaybederse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, kayıtlarınızı yeniden açar. Bugün Gizlilik ve güvenlik bölümünden kaydedin."
+            "value" : "Kayıtlarınızın anahtarının isteğe bağlı ek bir kopyası. Günlük kullanımda hiç gerekmez: anahtar iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kayıtlarınız kendiliğinden açılır. Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar. Gizlilik ve güvenlik bölümündedir."
           }
         }
       }
@@ -104516,85 +104516,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما فائدة مفتاح الاسترداد؟"
+            "value" : "ما المفتاح الاحتياطي؟"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wofür ist der Wiederherstellungsschlüssel?"
+            "value" : "Was ist der Backup-Schlüssel?"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What is the recovery key for?"
+            "value" : "What is the backup key?"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What is the recovery key for?"
+            "value" : "What is the backup key?"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Para qué sirve la clave de recuperación?"
+            "value" : "¿Qué es la clave de reserva?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Para qué sirve la clave de recuperación?"
+            "value" : "¿Qué es la clave de respaldo?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Para qué sirve la clave de recuperación?"
+            "value" : "¿Qué es la clave de respaldo?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "À quoi sert la clé de récupération ?"
+            "value" : "Qu’est-ce que la clé de secours ?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकवरी कुंजी किस लिए है?"
+            "value" : "बैकअप कुंजी क्या है?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk apa kunci pemulihan?"
+            "value" : "Apa itu kunci cadangan?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cosa serve la chiave di recupero?"
+            "value" : "Che cos’è la chiave di backup?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para que serve a chave de recuperação?"
+            "value" : "O que é a chave de backup?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para que serve a chave de recuperação?"
+            "value" : "O que é a chave de reserva?"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarı ne işe yarar?"
+            "value" : "Yedek anahtar nedir?"
           }
         }
       }
@@ -104606,85 +104606,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "على هذا iPhone فقط، مختومة بحيث لا يقرؤها سواك: لا توجد نسخة في iCloud بعد. صدّري كل شيء بانتظام واحفظي كلماتك الـ 12 في مكان آمن. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
+            "value" : "على هذا iPhone فقط، مختومة بحيث لا يقرؤها سواك؛ لا توجد نسخة من السجلات في iCloud بعد. المفتاح الذي يفتحها محفوظ في سلسلة مفاتيح iCloud. يمكن تصدير كل شيء في أي وقت. لا تحتفظ خوادم Bello Hub إلا بالحجوزات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst: Eine Kopie in iCloud gibt es noch nicht. Exportiere regelmäßig alles und bewahre deine 12 Wörter sicher auf. Bello-Hub-Server halten nur Buchungen."
+            "value" : "Nur auf diesem iPhone, versiegelt, sodass nur du sie lesen kannst; eine Kopie der Akten in iCloud gibt es noch nicht. Der Schlüssel, der sie öffnet, liegt in deinem iCloud-Schlüsselbund. Du kannst jederzeit alles exportieren. Bello-Hub-Server halten nur Buchungen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Only on this iPhone, sealed so only you can read them: there is no iCloud copy yet. Export everything regularly and keep your 12 words safe. Bello Hub servers hold only bookings."
+            "value" : "Only on this iPhone, sealed so only you can read them; there is no iCloud copy of the records yet. The key that opens them is kept in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Only on this iPhone, sealed so only you can read them: there is no iCloud copy yet. Export everything regularly and keep your 12 words safe. Bello Hub servers hold only bookings."
+            "value" : "Only on this iPhone, sealed so only you can read them; there is no iCloud copy of the records yet. The key that opens them is kept in your iCloud Keychain. You can export everything any time. Bello Hub servers hold only bookings."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo a menudo y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La clave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo con frecuencia y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo en este iPhone, selladas para que solo tú las leas: todavía no hay copia en iCloud. Exporta todo con frecuencia y guarda bien tus 12 palabras. Los servidores de Bello Hub solo guardan reservas."
+            "value" : "Solo en este iPhone, selladas para que solo tú las leas; todavía no hay copia de las fichas en iCloud. La llave que las abre se guarda en el Llavero de iCloud. Puedes exportar todo cuando quieras. Los servidores de Bello Hub solo guardan reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uniquement sur cet iPhone, scellées pour n’être lisibles que par vous : il n’y a pas encore de copie dans iCloud. Exportez tout régulièrement et gardez vos 12 mots en lieu sûr. Les serveurs Bello Hub ne gardent que les réservations."
+            "value" : "Uniquement sur cet iPhone, scellées pour n’être lisibles que par vous ; il n’y a pas encore de copie des fiches dans iCloud. La clé qui les ouvre est gardée dans le trousseau iCloud. Vous pouvez tout exporter quand vous voulez. Les serveurs Bello Hub ne gardent que les réservations."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ इस iPhone पर, सील करके ताकि केवल आप पढ़ सकें: अभी iCloud में कोई कॉपी नहीं है। सब कुछ नियमित रूप से एक्सपोर्ट करें और अपने 12 शब्द सुरक्षित रखें। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
+            "value" : "सिर्फ़ इस iPhone पर, सील करके ताकि केवल आप पढ़ सकें; अभी रिकॉर्ड की कोई कॉपी iCloud में नहीं है। उन्हें खोलने वाली कुंजी आपके iCloud कीचेन में रहती है। सब कुछ कभी भी एक्सपोर्ट किया जा सकता है। Bello Hub सर्वर पर सिर्फ़ बुकिंग रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya di iPhone ini, disegel agar hanya kamu yang bisa membacanya: belum ada salinan di iCloud. Ekspor semuanya secara rutin dan simpan 12 katamu dengan aman. Server Bello Hub hanya menyimpan pemesanan."
+            "value" : "Hanya di iPhone ini, disegel agar hanya kamu yang bisa membacanya; belum ada salinan catatan di iCloud. Kunci yang membukanya disimpan di Rantai Kunci iCloud. Kamu bisa mengekspor semuanya kapan saja. Server Bello Hub hanya menyimpan pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo su questo iPhone, sigillate perché solo tu possa leggerle: per ora non c’è una copia in iCloud. Esporta tutto con regolarità e custodisci le tue 12 parole. I server di Bello Hub conservano solo le prenotazioni."
+            "value" : "Solo su questo iPhone, sigillate perché solo tu possa leggerle; per ora non c’è una copia delle schede in iCloud. La chiave che le apre è nel Portachiavi iCloud. Puoi esportare tutto quando vuoi. I server di Bello Hub conservano solo le prenotazioni."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só neste iPhone, seladas para que só você as leia: ainda não há cópia no iCloud. Exporte tudo com frequência e guarde bem suas 12 palavras. Os servidores do Bello Hub guardam apenas agendamentos."
+            "value" : "Só neste iPhone, seladas para que só você as leia; ainda não há cópia das fichas no iCloud. A chave que as abre fica nas Chaves do iCloud. Você pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas agendamentos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só neste iPhone, seladas para que só possam ser lidas por si: ainda não há cópia no iCloud. Exporte tudo com regularidade e guarde bem as suas 12 palavras. Os servidores do Bello Hub guardam apenas marcações."
+            "value" : "Só neste iPhone, seladas para que só possam ser lidas por si; ainda não há cópia das fichas no iCloud. A chave que as abre fica no Porta-chaves em iCloud. Pode exportar tudo quando quiser. Os servidores do Bello Hub guardam apenas marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü: henüz iCloud kopyası yok. Her şeyi düzenli olarak dışa aktarın ve 12 kelimenizi güvende tutun. Bello Hub sunucuları yalnızca randevuları tutar."
+            "value" : "Yalnızca bu iPhone’da, yalnızca sizin okuyabileceğiniz şekilde mühürlü; kayıtların henüz iCloud kopyası yok. Onları açan anahtar iCloud Anahtar Zinciri’nde durur. Her şeyi istediğiniz zaman dışa aktarabilirsiniz. Bello Hub sunucuları yalnızca randevuları tutar."
           }
         }
       }
@@ -106845,366 +106845,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Takip edilecekler"
-          }
-        }
-      }
-    },
-    "home.recoveryKey.action" : {
-      "comment" : "Home reminder: opens the Recovery key screen.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "احفظيه الآن"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jetzt sichern"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save it now"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Save it now"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardarla ahora"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardarla ahora"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardarla ahora"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L'enregistrer maintenant"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अभी सहेजें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Simpan sekarang"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvala ora"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar agora"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar agora"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Şimdi kaydet"
-          }
-        }
-      }
-    },
-    "home.recoveryKey.later" : {
-      "comment" : "Home reminder: puts it off for a week.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "لاحقًا"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Später"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Later"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Later"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Más tarde"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Después"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Después"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Plus tard"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "बाद में"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nanti"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Più tardi"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Depois"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mais tarde"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sonra"
-          }
-        }
-      }
-    },
-    "home.recoveryKey.message" : {
-      "comment" : "Home: reminder card message.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "سجلاتك موجودة على هذا iPhone فقط. إذا فقد مفتاحه يومًا، فهذه الكلمات الـ 12 هي الطريق الوحيد للعودة."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Deine Daten liegen nur auf diesem iPhone. Verliert es seinen Schlüssel, sind diese 12 Wörter der einzige Weg zurück."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your records live only on this iPhone. If it ever loses its key, these 12 words are the only way back in."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your records live only on this iPhone. If it ever loses its key, these 12 words are the only way back in."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus fichas están solo en este iPhone. Si alguna vez pierde su clave, estas 12 palabras son la única forma de volver a entrar."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus registros viven solo en este iPhone. Si alguna vez pierde su llave, estas 12 palabras son la única forma de volver a entrar."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tus registros viven solo en este iPhone. Si alguna vez pierde su llave, estas 12 palabras son la única forma de volver a entrar."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vos données ne sont que sur cet iPhone. S'il perd sa clé, ces 12 mots sont le seul moyen d'y revenir."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड सिर्फ़ इसी iPhone पर हैं। अगर यह कभी अपनी कुंजी खो दे, तो ये 12 शब्द ही वापस आने का एकमात्र तरीक़ा हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Catatanmu hanya ada di iPhone ini. Jika kuncinya hilang, 12 kata ini satu-satunya jalan untuk masuk kembali."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I tuoi dati sono solo su questo iPhone. Se perde la chiave, queste 12 parole sono l'unico modo per rientrare."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Seus registros ficam só neste iPhone. Se ele perder a chave, estas 12 palavras são o único caminho de volta."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os seus registos ficam só neste iPhone. Se ele perder a chave, estas 12 palavras são o único caminho de volta."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kayıtlarınız yalnızca bu iPhone'da. Anahtarını kaybederse geri dönmenin tek yolu bu 12 kelimedir."
-          }
-        }
-      }
-    },
-    "home.recoveryKey.title" : {
-      "comment" : "Home: reminder card title until she saved her 12 recovery words.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "احفظي مفتاح الاسترداد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sichere deinen Wiederherstellungsschlüssel"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save your recovery key"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Save your recovery key"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistrez votre clé de récupération"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपनी रिकवरी की सहेजें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Simpan kunci pemulihanmu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salva la tua chiave di recupero"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarde sua chave de recuperação"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarde a sua chave de recuperação"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kurtarma anahtarınızı kaydedin"
           }
         }
       }
@@ -125870,85 +125510,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يملك هذا iPhone مفتاح سجلاتك. استعده بمفتاح الاسترداد."
+            "value" : "لا يملك هذا iPhone مفتاح سجلاتك بعد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieses iPhone hat den Schlüssel zu deinen Daten nicht. Stelle ihn mit deinem Wiederherstellungsschlüssel wieder her."
+            "value" : "Dieses iPhone hat den Schlüssel zu deinen Daten noch nicht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone does not have the key to your records. Restore it with your recovery key."
+            "value" : "This iPhone does not have the key to your records yet."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone does not have the key to your records. Restore it with your recovery key."
+            "value" : "This iPhone does not have the key to your records yet."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone no tiene la clave de tus fichas. Restáurala con tu clave de recuperación."
+            "value" : "Este iPhone todavía no tiene la clave de tus fichas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone no tiene la llave de tus registros. Restáurala con tu clave de recuperación."
+            "value" : "Este iPhone todavía no tiene la llave de tus registros."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone no tiene la llave de tus registros. Restáurala con tu clave de recuperación."
+            "value" : "Este iPhone todavía no tiene la llave de tus registros."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet iPhone n'a pas la clé de vos données. Restaurez-la avec votre clé de récupération."
+            "value" : "Cet iPhone n’a pas encore la clé de vos données."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में आपके रिकॉर्ड की कुंजी नहीं है। अपनी रिकवरी की से उसे वापस लाएँ।"
+            "value" : "इस iPhone में अभी आपके रिकॉर्ड की कुंजी नहीं है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini tidak memiliki kunci catatanmu. Pulihkan dengan kunci pemulihanmu."
+            "value" : "iPhone ini belum memiliki kunci catatanmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo iPhone non ha la chiave dei tuoi dati. Ripristinala con la chiave di recupero."
+            "value" : "Questo iPhone non ha ancora la chiave dei tuoi dati."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone não tem a chave dos seus registros. Restaure com a sua chave de recuperação."
+            "value" : "Este iPhone ainda não tem a chave dos seus registros."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone não tem a chave dos seus registos. Restaure-a com a sua chave de recuperação."
+            "value" : "Este iPhone ainda não tem a chave dos seus registos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da kayıtlarınızın anahtarı yok. Kurtarma anahtarınızla geri yükleyin."
+            "value" : "Bu iPhone’da kayıtlarınızın anahtarı henüz yok."
           }
         }
       }
@@ -126500,85 +126140,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ليس لديك مفتاح الاسترداد؟ تبقى السجلات على هذا iPhone مختومة: لا يمكن لأحد فتحها من دونه، ولا حتى Bello Hub."
+            "value" : "عند تشغيل سلسلة مفاتيح iCloud واستخدام نفس معرّف Apple، يصل المفتاح عادةً وحده. حاوِل مجددًا بعد بضع دقائق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kein Wiederherstellungsschlüssel? Die Daten auf diesem iPhone bleiben versiegelt: Ohne ihn kann niemand sie öffnen, auch Bello Hub nicht."
+            "value" : "Mit aktivem iCloud-Schlüsselbund und derselben Apple-ID kommt der Schlüssel meist von selbst. Versuche es in ein paar Minuten noch einmal."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+            "value" : "With iCloud Keychain on and the same Apple ID, the key usually arrives on its own. Try again in a few minutes."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+            "value" : "With iCloud Keychain on and the same Apple ID, the key usually arrives on its own. Try again in a few minutes."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sin clave de recuperación? Las fichas de este iPhone quedan selladas: nadie, ni siquiera Bello Hub, puede abrirlas sin ella."
+            "value" : "Con el Llavero de iCloud activado y el mismo ID de Apple, la clave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+            "value" : "Con el Llavero de iCloud activado y el mismo Apple ID, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+            "value" : "Con el Llavero de iCloud activado y el mismo Apple ID, la llave suele llegar sola. Vuelve a intentarlo en unos minutos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas de clé de récupération ? Les données de cet iPhone restent scellées : personne, pas même Bello Hub, ne peut les ouvrir sans elle."
+            "value" : "Avec le trousseau iCloud activé et le même identifiant Apple, la clé arrive en général toute seule. Réessayez dans quelques minutes."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकवरी की नहीं है? इस iPhone के रिकॉर्ड सील रहते हैं: उसके बिना कोई भी, Bello Hub भी, उन्हें नहीं खोल सकता।"
+            "value" : "iCloud कीचेन चालू हो और Apple ID वही हो, तो कुंजी आम तौर पर अपने आप आ जाती है। कुछ मिनट बाद फिर कोशिश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak punya kunci pemulihan? Catatan di iPhone ini tetap tersegel: tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Bello Hub."
+            "value" : "Dengan Rantai Kunci iCloud aktif dan Apple ID yang sama, kunci biasanya datang sendiri. Coba lagi dalam beberapa menit."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niente chiave di recupero? I dati su questo iPhone restano sigillati: nessuno, nemmeno Bello Hub, può aprirli senza."
+            "value" : "Con il Portachiavi iCloud attivo e lo stesso ID Apple, la chiave di solito arriva da sola. Riprova tra qualche minuto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem a chave de recuperação? Os registros deste iPhone ficam lacrados: ninguém, nem o Bello Hub, consegue abri-los sem ela."
+            "value" : "Com as Chaves do iCloud ativadas e o mesmo ID Apple, a chave costuma chegar sozinha. Tente de novo em alguns minutos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem a chave de recuperação? Os registos deste iPhone ficam selados: ninguém, nem o Bello Hub, os consegue abrir sem ela."
+            "value" : "Com o Porta-chaves em iCloud ativado e o mesmo ID Apple, a chave costuma chegar sozinha. Tente novamente dentro de alguns minutos."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarınız yok mu? Bu iPhone'daki kayıtlar mühürlü kalır: onsuz kimse, Bello Hub bile, onları açamaz."
+            "value" : "iCloud Anahtar Zinciri açıksa ve Apple Kimliği aynıysa anahtar genellikle kendiliğinden gelir. Birkaç dakika sonra yeniden deneyin."
           }
         }
       }
@@ -126680,85 +126320,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاستعادة بمفتاح الاسترداد"
+            "value" : "استخدام مفتاحي الاحتياطي ذي الـ 12 كلمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mit meinem Wiederherstellungsschlüssel wiederherstellen"
+            "value" : "Meinen Backup-Schlüssel aus 12 Wörtern verwenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Restore with my recovery key"
+            "value" : "Use my 12-word backup key"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restore with my recovery key"
+            "value" : "Use my 12-word backup key"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurar con mi clave de recuperación"
+            "value" : "Usar mi clave de reserva de 12 palabras"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurar con mi clave de recuperación"
+            "value" : "Usar mi clave de respaldo de 12 palabras"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurar con mi clave de recuperación"
+            "value" : "Usar mi clave de respaldo de 12 palabras"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurer avec ma clé de récupération"
+            "value" : "Utiliser ma clé de secours de 12 mots"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मेरी रिकवरी कुंजी से पुनर्स्थापित करें"
+            "value" : "मेरी 12 शब्दों वाली बैकअप कुंजी इस्तेमाल करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pulihkan dengan kunci pemulihan saya"
+            "value" : "Gunakan kunci cadangan 12 kata saya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ripristina con la mia chiave di recupero"
+            "value" : "Usa la mia chiave di backup di 12 parole"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurar com minha chave de recuperação"
+            "value" : "Usar minha chave de backup de 12 palavras"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restaurar com a minha chave de recuperação"
+            "value" : "Usar a minha chave de reserva de 12 palavras"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarımla geri yükle"
+            "value" : "12 kelimelik yedek anahtarımı kullan"
           }
         }
       }
@@ -131259,96 +130899,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gizlilik ve güvenlik"
-          }
-        }
-      }
-    },
-    "more.row.privacy.keyNotSaved" : {
-      "comment" : "More: subtitle of the privacy row until she confirmed she saved the recovery key.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "احفظي مفتاح الاسترداد"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sichere deinen Wiederherstellungsschlüssel"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save your recovery key"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Save your recovery key"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarda tu clave de recuperación"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistrez votre clé de récupération"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपनी रिकवरी कुंजी सहेजें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Simpan kunci pemulihan kamu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salva la tua chiave di recupero"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarde sua chave de recuperação"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guarde a sua chave de recuperação"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kurtarma anahtarını kaydet"
           }
         }
       }
@@ -172562,265 +172112,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مفتاح الاسترداد"
+            "value" : "المفتاح الاحتياطي (اختياري)"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wiederherstellungsschlüssel"
+            "value" : "Backup-Schlüssel (optional)"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recovery key"
+            "value" : "Backup key (optional)"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recovery key"
+            "value" : "Backup key (optional)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de reserva (opcional)"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de respaldo (opcional)"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de respaldo (opcional)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clé de récupération"
+            "value" : "Clé de secours (facultative)"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकवरी कुंजी"
+            "value" : "बैकअप कुंजी (वैकल्पिक)"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunci pemulihan"
+            "value" : "Kunci cadangan (opsional)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiave di recupero"
+            "value" : "Chiave di backup (facoltativa)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação"
+            "value" : "Chave de backup (opcional)"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação"
+            "value" : "Chave de reserva (opcional)"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarı"
+            "value" : "Yedek anahtar (isteğe bağlı)"
           }
         }
       }
     },
-    "privacy.recoveryKey.notSaved" : {
-      "comment" : "Privacy: recovery key row subtitle until she confirmed.",
+    "privacy.recoveryKey.subtitle" : {
+      "comment" : "Privacy and security: subtitle of the optional backup key row (D63): when the 12 words are needed at all.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم يُحفظ بعد. افعلي ذلك اليوم."
+            "value" : "لا يلزم إلا إذا كانت سلسلة مفاتيح iCloud متوقفة أو تغيّر معرّف Apple"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch nicht gesichert. Mach es heute."
+            "value" : "Nur nötig, wenn der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not saved yet. Do it today."
+            "value" : "Only needed if iCloud Keychain is off or you change Apple ID"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not saved yet. Do it today."
+            "value" : "Only needed if iCloud Keychain is off or you change Apple ID"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún sin guardar. Hazlo hoy."
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de ID de Apple"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún sin guardar. Hazlo hoy."
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Apple ID"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún sin guardar. Hazlo hoy."
+            "value" : "Solo hace falta si el Llavero de iCloud está desactivado o si cambias de Apple ID"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas encore enregistrée. Faites-le aujourd’hui."
+            "value" : "Utile seulement si le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी सहेजी नहीं गई। आज ही करें।"
+            "value" : "सिर्फ़ तब ज़रूरी, जब iCloud कीचेन बंद हो या आप Apple ID बदलें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Belum disimpan. Lakukan hari ini."
+            "value" : "Hanya diperlukan jika Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non ancora salvata. Fallo oggi."
+            "value" : "Serve solo se il Portachiavi iCloud è disattivato o se cambi ID Apple"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não salva. Faça isso hoje."
+            "value" : "Só é preciso se as Chaves do iCloud estiverem desativadas ou se você trocar de ID Apple"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não guardada. Faça-o hoje."
+            "value" : "Só é preciso se o Porta-chaves em iCloud estiver desativado ou se mudar de ID Apple"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz kaydedilmedi. Bugün kaydedin."
-          }
-        }
-      }
-    },
-    "privacy.recoveryKey.savedOn" : {
-      "comment" : "Privacy: recovery key row subtitle. %@ is a short date.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "حُفظ في %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Gesichert am %@"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Saved on %@"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saved on %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardada el %@"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardada el %@"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardada el %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistrée le %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ को सहेजी गई"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Disimpan pada %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvata il %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salva em %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardada a %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ tarihinde kaydedildi"
+            "value" : "Yalnızca iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz gerekir"
           }
         }
       }
@@ -173001,6 +172461,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Siz veya müşteri silinmesini isteyene kadar"
+          }
+        }
+      }
+    },
+    "privacy.section.advanced" : {
+      "comment" : "Privacy and security: header of the section with the optional backup key (D63).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متقدم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erweitert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Advanced"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Advanced"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avanzado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avanzado"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avanzado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avancé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उन्नत"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lanjutan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avanzate"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avançado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Avançado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gelişmiş"
           }
         }
       }
@@ -173912,85 +173462,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تغادر أي نسخة هذا iPhone حاليًا: التصدير والكلمات الـ 12 هي نسختك الاحتياطية"
+            "value" : "تبقى السجلات على هذا iPhone؛ ومفتاحها فقط محفوظ في سلسلة مفاتيح iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch verlässt keine Kopie dieses iPhone: Dein Export und deine 12 Wörter sind deine Sicherung"
+            "value" : "Die Akten bleiben auf diesem iPhone; nur ihr Schlüssel liegt in deinem iCloud-Schlüsselbund"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No copy leaves this iPhone yet: your export and your 12 words are your backup"
+            "value" : "Records stay on this iPhone; only their key is kept in your iCloud Keychain"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No copy leaves this iPhone yet: your export and your 12 words are your backup"
+            "value" : "Records stay on this iPhone; only their key is kept in your iCloud Keychain"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu copia de seguridad"
+            "value" : "Las fichas se quedan en este iPhone; solo su clave se guarda en el Llavero de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu respaldo"
+            "value" : "Las fichas se quedan en este iPhone; solo su llave se guarda en el Llavero de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por ahora ninguna copia sale de este iPhone: tu exportación y tus 12 palabras son tu respaldo"
+            "value" : "Las fichas se quedan en este iPhone; solo su llave se guarda en el Llavero de iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour l’instant, aucune copie ne quitte cet iPhone : votre export et vos 12 mots sont votre sauvegarde"
+            "value" : "Les fiches restent sur cet iPhone ; seule leur clé est gardée dans le trousseau iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अभी कोई कॉपी इस iPhone से बाहर नहीं जाती: आपका एक्सपोर्ट और आपके 12 शब्द ही आपका बैकअप हैं"
+            "value" : "रिकॉर्ड इसी iPhone पर रहते हैं; सिर्फ़ उनकी कुंजी आपके iCloud कीचेन में रहती है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk saat ini tidak ada salinan yang keluar dari iPhone ini: ekspor dan 12 kata kamu adalah cadanganmu"
+            "value" : "Catatan tetap di iPhone ini; hanya kuncinya yang disimpan di Rantai Kunci iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per ora nessuna copia lascia questo iPhone: l’esportazione e le tue 12 parole sono il tuo backup"
+            "value" : "Le schede restano su questo iPhone; solo la loro chiave è nel Portachiavi iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma cópia sai deste iPhone por enquanto: sua exportação e suas 12 palavras são o seu backup"
+            "value" : "As fichas ficam neste iPhone; só a chave delas fica nas Chaves do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por agora nenhuma cópia sai deste iPhone: a sua exportação e as suas 12 palavras são a sua cópia de segurança"
+            "value" : "As fichas ficam neste iPhone; só a chave delas fica no Porta-chaves em iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Şimdilik hiçbir kopya bu iPhone’dan çıkmaz: yedeğiniz dışa aktarımınız ve 12 kelimenizdir"
+            "value" : "Kayıtlar bu iPhone’da kalır; yalnızca anahtarları iCloud Anahtar Zinciri’nde durur"
           }
         }
       }
@@ -193885,456 +193435,6 @@
         }
       }
     },
-    "recoveryKey.confirm.action" : {
-      "comment" : "Recovery key: confirm button.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "حفظت مفتاحي"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ich habe meinen Schlüssel gesichert"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I saved my key"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I saved my key"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "He guardado mi clave"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardé mi clave"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardé mi clave"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "J’ai enregistré ma clé"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "मैंने अपनी कुंजी सहेज ली"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saya sudah menyimpan kunci saya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ho salvato la mia chiave"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvei minha chave"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardei a minha chave"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anahtarımı kaydettim"
-          }
-        }
-      }
-    },
-    "recoveryKey.confirm.subtitle" : {
-      "comment" : "Recovery key: confirmation switch subtitle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ليس في لقطة شاشة أو رسالة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Nicht als Screenshot oder Nachricht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Not in a screenshot or a message"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Not in a screenshot or a message"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No en una captura de pantalla ni en un mensaje"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No en una captura de pantalla ni en un mensaje"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "No en una captura de pantalla ni en un mensaje"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pas dans une capture d’écran ni un message"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्क्रीनशॉट या संदेश में नहीं"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bukan di tangkapan layar atau pesan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Non in uno screenshot o in un messaggio"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não em uma captura de tela ou mensagem"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Não numa captura de ecrã ou mensagem"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ekran görüntüsünde veya mesajda değil"
-          }
-        }
-      }
-    },
-    "recoveryKey.confirm.title" : {
-      "comment" : "Recovery key: confirmation switch.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "حفظته في مكان آمن"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ich habe ihn sicher aufbewahrt"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I saved it somewhere safe"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "I saved it somewhere safe"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La he guardado en un lugar seguro"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La guardé en un lugar seguro"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La guardé en un lugar seguro"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Je l’ai enregistrée en lieu sûr"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "मैंने इसे सुरक्षित जगह सहेज लिया"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saya sudah menyimpannya di tempat aman"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "L’ho salvata in un posto sicuro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardei em um lugar seguro"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardei-a num lugar seguro"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Güvenli bir yere kaydettim"
-          }
-        }
-      }
-    },
-    "recoveryKey.done.message" : {
-      "comment" : "Recovery key: notice message after confirming.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "إذا طلب Bello Hub يومًا مفتاح الاسترداد، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد، أدخلي هذه الكلمات الـ 12. يمكنك رؤيتها هنا مجددًا في أي وقت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wenn Bello Hub einmal nach deinem Wiederherstellungsschlüssel fragt, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone, gib diese 12 Wörter ein. Du kannst sie hier jederzeit wieder ansehen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "If Bello Hub ever asks for your recovery key, for example after a backup is restored onto a new iPhone, enter these 12 words. You can see them again here any time."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "If Bello Hub ever asks for your recovery key, for example after a backup is restored onto a new iPhone, enter these 12 words. You can see them again here any time."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar un respaldo en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si algún día Bello Hub te pide tu clave de recuperación, por ejemplo al restaurar un respaldo en un iPhone nuevo, escribe estas 12 palabras. Puedes volver a verlas aquí cuando quieras."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Si un jour Bello Hub vous demande votre clé de récupération, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone, saisissez ces 12 mots. Vous pouvez les revoir ici à tout moment."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अगर कभी Bello Hub आपकी रिकवरी की माँगे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो ये 12 शब्द दर्ज करें। आप इन्हें यहाँ कभी भी फिर देख सकती हैं।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Jika suatu saat Bello Hub meminta kunci pemulihanmu, misalnya setelah cadangan dipulihkan ke iPhone baru, masukkan 12 kata ini. Kamu bisa melihatnya lagi di sini kapan saja."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se un giorno Bello Hub ti chiede la chiave di recupero, per esempio dopo aver ripristinato un backup su un nuovo iPhone, inserisci queste 12 parole. Puoi rivederle qui quando vuoi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se um dia o Bello Hub pedir sua chave de recuperação, por exemplo depois de restaurar um backup em um iPhone novo, digite estas 12 palavras. Você pode vê-las de novo aqui quando quiser."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Se um dia o Bello Hub pedir a sua chave de recuperação, por exemplo depois de restaurar uma cópia de segurança num iPhone novo, escreva estas 12 palavras. Pode voltar a vê-las aqui quando quiser."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bello Hub bir gün kurtarma anahtarınızı isterse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, bu 12 kelimeyi girin. Onları burada istediğiniz zaman yeniden görebilirsiniz."
-          }
-        }
-      }
-    },
-    "recoveryKey.done.title" : {
-      "comment" : "Recovery key: notice after confirming.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "تم حفظ مفتاحك."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dein Schlüssel ist gesichert."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Your key is saved."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Your key is saved."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu clave está guardada."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu clave está guardada."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tu clave está guardada."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Votre clé est enregistrée."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आपकी कुंजी सहेज ली गई।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kunci kamu tersimpan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "La tua chiave è salvata."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sua chave está salva."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "A sua chave está guardada."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Anahtarınız kaydedildi."
-          }
-        }
-      }
-    },
     "recoveryKey.error.noKey.message" : {
       "comment" : "Recovery key: no vault key, message.",
       "extractionState" : "manual",
@@ -194702,85 +193802,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مفتاح استرداد Bello Hub"
+            "value" : "المفتاح الاحتياطي لـ Bello Hub"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello-Hub-Wiederherstellungsschlüssel"
+            "value" : "Bello-Hub-Backup-Schlüssel"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello Hub recovery key"
+            "value" : "Bello Hub backup key"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub recovery key"
+            "value" : "Bello Hub backup key"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación de Bello Hub"
+            "value" : "Clave de reserva de Bello Hub"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación de Bello Hub"
+            "value" : "Clave de respaldo de Bello Hub"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación de Bello Hub"
+            "value" : "Clave de respaldo de Bello Hub"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clé de récupération Bello Hub"
+            "value" : "Clé de secours Bello Hub"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub रिकवरी कुंजी"
+            "value" : "Bello Hub बैकअप कुंजी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunci pemulihan Bello Hub"
+            "value" : "Kunci cadangan Bello Hub"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiave di recupero di Bello Hub"
+            "value" : "Chiave di backup di Bello Hub"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação do Bello Hub"
+            "value" : "Chave de backup do Bello Hub"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação do Bello Hub"
+            "value" : "Chave de reserva do Bello Hub"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub kurtarma anahtarı"
+            "value" : "Bello Hub yedek anahtarı"
           }
         }
       }
@@ -194792,85 +193892,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احتفظي بهذا بعيدًا عن iPhone. أي شخص يملك هذه الكلمات يمكنه قراءة سجلاتك."
+            "value" : "أي شخص يملك هذه الكلمات يمكنه قراءة سجلاتك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Getrennt vom iPhone aufbewahren. Wer diese Wörter hat, kann deine Akten lesen."
+            "value" : "Wer diese Wörter hat, kann deine Akten lesen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep this away from your iPhone. Anyone with these words can read your records."
+            "value" : "Anyone with these words can read your records."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep this away from your iPhone. Anyone with these words can read your records."
+            "value" : "Anyone with these words can read your records."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guárdala lejos de tu iPhone. Cualquiera con estas palabras puede leer tus fichas."
+            "value" : "Cualquiera con estas palabras puede leer tus fichas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guárdala lejos de tu iPhone. Cualquiera con estas palabras puede leer tus fichas."
+            "value" : "Cualquiera con estas palabras puede leer tus fichas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guárdala lejos de tu iPhone. Cualquiera con estas palabras puede leer tus fichas."
+            "value" : "Cualquiera con estas palabras puede leer tus fichas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gardez-la loin de votre iPhone. Quiconque possède ces mots peut lire vos fiches."
+            "value" : "Quiconque possède ces mots peut lire vos fiches."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसे अपने iPhone से दूर रखें। जिसके पास ये शब्द हैं वह आपके रिकॉर्ड पढ़ सकता है।"
+            "value" : "जिसके पास ये शब्द हैं वह आपके रिकॉर्ड पढ़ सकता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Simpan jauh dari iPhone kamu. Siapa pun yang memiliki kata-kata ini dapat membaca catatan kamu."
+            "value" : "Siapa pun yang memiliki kata-kata ini dapat membaca catatan kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tienila lontana dal tuo iPhone. Chiunque abbia queste parole può leggere le tue schede."
+            "value" : "Chiunque abbia queste parole può leggere le tue schede."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarde longe do seu iPhone. Qualquer pessoa com estas palavras pode ler suas fichas."
+            "value" : "Qualquer pessoa com estas palavras pode ler suas fichas."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarde longe do seu iPhone. Qualquer pessoa com estas palavras pode ler as suas fichas."
+            "value" : "Qualquer pessoa com estas palavras pode ler as suas fichas."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bunu iPhone’unuzdan uzak tutun. Bu kelimelere sahip olan herkes kayıtlarınızı okuyabilir."
+            "value" : "Bu kelimelere sahip olan herkes kayıtlarınızı okuyabilir."
           }
         }
       }
@@ -194972,85 +194072,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "احتفظي بالورقة في مكان آمن"
+            "value" : "نسخة ورقية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bewahre das Blatt sicher auf"
+            "value" : "Eine Kopie auf Papier"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keep the paper somewhere safe"
+            "value" : "A paper copy"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keep the paper somewhere safe"
+            "value" : "A paper copy"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarda el papel en un lugar seguro"
+            "value" : "Una copia en papel"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarda el papel en un lugar seguro"
+            "value" : "Una copia en papel"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarda el papel en un lugar seguro"
+            "value" : "Una copia en papel"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gardez le papier en lieu sûr"
+            "value" : "Une copie papier"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "काग़ज़ को सुरक्षित जगह रखें"
+            "value" : "काग़ज़ पर एक कॉपी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Simpan kertasnya di tempat aman"
+            "value" : "Salinan kertas"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conserva il foglio in un posto sicuro"
+            "value" : "Una copia su carta"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarde o papel em um lugar seguro"
+            "value" : "Uma cópia em papel"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Guarde o papel num lugar seguro"
+            "value" : "Uma cópia em papel"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kâğıdı güvenli bir yerde saklayın"
+            "value" : "Kâğıt bir kopya"
           }
         }
       }
@@ -195062,85 +194162,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إظهار مفتاح الاسترداد."
+            "value" : "إظهار المفتاح الاحتياطي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deinen Wiederherstellungsschlüssel anzeigen."
+            "value" : "Deinen Backup-Schlüssel anzeigen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Show your recovery key."
+            "value" : "Show your backup key."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Show your recovery key."
+            "value" : "Show your backup key."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar tu clave de recuperación."
+            "value" : "Mostrar tu clave de reserva."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar tu clave de recuperación."
+            "value" : "Mostrar tu clave de respaldo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar tu clave de recuperación."
+            "value" : "Mostrar tu clave de respaldo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Afficher votre clé de récupération."
+            "value" : "Afficher votre clé de secours."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपनी रिकवरी कुंजी दिखाएँ।"
+            "value" : "अपनी बैकअप कुंजी दिखाएँ।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tampilkan kunci pemulihan kamu."
+            "value" : "Tampilkan kunci cadangan kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostra la tua chiave di recupero."
+            "value" : "Mostra la tua chiave di backup."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar sua chave de recuperação."
+            "value" : "Mostrar sua chave de backup."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mostrar a sua chave de recuperação."
+            "value" : "Mostrar a sua chave de reserva."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarınızı gösterin."
+            "value" : "Yedek anahtarınızı gösterin."
           }
         }
       }
@@ -195692,85 +194792,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سجلات عميلاتك مختومة بحيث لا يقرؤها سواك. تفتحها هذه الكلمات الـ 12 من جديد إذا فقد هذا iPhone مفتاحه، مثلًا بعد استعادة نسخة احتياطية على iPhone جديد."
+            "value" : "لا حاجة إلى فعل أي شيء: مفتاح سجلاتك محفوظ في سلسلة مفاتيح iCloud، لذلك عند الانتقال إلى iPhone جديد بنفس معرّف Apple تُفتح وحدها. هذه الكلمات الـ 12 نسخة إضافية، لحالة إيقاف سلسلة مفاتيح iCloud أو تغيير معرّف Apple."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Akten deiner Kundschaft sind versiegelt, sodass nur du sie lesen kannst. Diese 12 Wörter öffnen sie wieder, falls dieses iPhone seinen Schlüssel verliert, etwa nach dem Wiederherstellen einer Sicherung auf einem neuen iPhone."
+            "value" : "Du musst nichts tun: Der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund, deshalb öffnen sie sich von selbst, wenn du auf ein neues iPhone mit derselben Apple-ID wechselst. Diese 12 Wörter sind eine zusätzliche Kopie, falls der iCloud-Schlüsselbund aus ist oder du die Apple-ID wechselst."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your clients' records are sealed so only you can read them. These 12 words open them again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone."
+            "value" : "You don't need to do anything: the key to your records is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, they open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your clients' records are sealed so only you can read them. These 12 words open them again if this iPhone ever loses its key, for example after a backup is restored onto a new iPhone."
+            "value" : "You don't need to do anything: the key to your records is kept in your iCloud Keychain, so when you move to a new iPhone with the same Apple ID, they open by themselves. These 12 words are an extra copy, for when iCloud Keychain is off or you change Apple ID."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su clave, por ejemplo al restaurar una copia de seguridad en un iPhone nuevo."
+            "value" : "No necesitas hacer nada: la clave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo ID de Apple se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de ID de Apple."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo."
+            "value" : "No necesitas hacer nada: la llave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las fichas de tus clientes están selladas para que solo tú las leas. Estas 12 palabras las vuelven a abrir si este iPhone pierde su llave, por ejemplo al restaurar un respaldo en un iPhone nuevo."
+            "value" : "No necesitas hacer nada: la llave de tus fichas se guarda en el Llavero de iCloud, así que al pasar a un iPhone nuevo con el mismo Apple ID se abren solas. Estas 12 palabras son una copia extra, para cuando el Llavero de iCloud esté desactivado o cambies de Apple ID."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les fiches de vos clients sont scellées pour n’être lisibles que par vous. Ces 12 mots les rouvrent si cet iPhone perd sa clé, par exemple après la restauration d’une sauvegarde sur un nouvel iPhone."
+            "value" : "Vous n’avez rien à faire : la clé de vos fiches est gardée dans le trousseau iCloud, donc quand vous passez à un nouvel iPhone avec le même identifiant Apple, elles s’ouvrent seules. Ces 12 mots sont une copie en plus, pour le cas où le trousseau iCloud est désactivé ou si vous changez d’identifiant Apple."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी क्लाइंट के रिकॉर्ड सील हैं ताकि केवल आप पढ़ सकें। अगर यह iPhone कभी अपनी कुंजी खो दे, जैसे किसी नए iPhone पर बैकअप वापस लाने के बाद, तो ये 12 शब्द उन्हें फिर से खोलते हैं।"
+            "value" : "आपको कुछ करने की ज़रूरत नहीं: आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है, इसलिए उसी Apple ID के साथ नए iPhone पर जाने पर वे अपने आप खुल जाते हैं। ये 12 शब्द एक अतिरिक्त कॉपी हैं, उस स्थिति के लिए जब iCloud कीचेन बंद हो या आप Apple ID बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan klien kamu disegel agar hanya kamu yang bisa membacanya. 12 kata ini membukanya lagi jika iPhone ini kehilangan kuncinya, misalnya setelah cadangan dipulihkan ke iPhone baru."
+            "value" : "Kamu tidak perlu melakukan apa pun: kunci catatanmu disimpan di Rantai Kunci iCloud, jadi saat pindah ke iPhone baru dengan Apple ID yang sama, catatan terbuka sendiri. 12 kata ini adalah salinan tambahan, untuk saat Rantai Kunci iCloud nonaktif atau kamu mengganti Apple ID."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le schede dei tuoi clienti sono sigillate perché solo tu possa leggerle. Queste 12 parole le riaprono se questo iPhone perde la chiave, per esempio dopo aver ripristinato un backup su un nuovo iPhone."
+            "value" : "Non devi fare nulla: la chiave delle tue schede è nel Portachiavi iCloud, quindi quando passi a un nuovo iPhone con lo stesso ID Apple si aprono da sole. Queste 12 parole sono una copia in più, per quando il Portachiavi iCloud è disattivato o cambi ID Apple."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas dos seus clientes são seladas para que só você as leia. Estas 12 palavras as abrem de novo se este iPhone perder a chave, por exemplo depois de restaurar um backup em um iPhone novo."
+            "value" : "Você não precisa fazer nada: a chave das suas fichas fica nas Chaves do iCloud, então ao passar para um iPhone novo com o mesmo ID Apple elas abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando as Chaves do iCloud estiverem desativadas ou você trocar de ID Apple."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As fichas dos seus clientes estão seladas para que só possam ser lidas por si. Estas 12 palavras voltam a abri-las se este iPhone perder a chave, por exemplo depois de restaurar uma cópia de segurança num iPhone novo."
+            "value" : "Não precisa de fazer nada: a chave das suas fichas fica no Porta-chaves em iCloud, por isso ao passar para um iPhone novo com o mesmo ID Apple abrem sozinhas. Estas 12 palavras são uma cópia extra, para quando o Porta-chaves em iCloud estiver desativado ou mudar de ID Apple."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilerinizin kayıtları yalnızca sizin okuyabileceğiniz şekilde mühürlüdür. Bu iPhone anahtarını kaybederse, örneğin bir yedek yeni bir iPhone’a geri yüklendiğinde, bu 12 kelime onları yeniden açar."
+            "value" : "Bir şey yapmanız gerekmez: kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur, bu yüzden aynı Apple Kimliği ile yeni bir iPhone’a geçtiğinizde kendiliğinden açılırlar. Bu 12 kelime ek bir kopyadır; iCloud Anahtar Zinciri kapalıysa veya Apple Kimliğinizi değiştirirseniz işe yarar."
           }
         }
       }
@@ -195782,85 +194882,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مفتاح الاسترداد"
+            "value" : "المفتاح الاحتياطي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wiederherstellungsschlüssel"
+            "value" : "Backup-Schlüssel"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recovery key"
+            "value" : "Backup key"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recovery key"
+            "value" : "Backup key"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de reserva"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de respaldo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clave de recuperación"
+            "value" : "Clave de respaldo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clé de récupération"
+            "value" : "Clé de secours"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकवरी कुंजी"
+            "value" : "बैकअप कुंजी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kunci pemulihan"
+            "value" : "Kunci cadangan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chiave di recupero"
+            "value" : "Chiave di backup"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação"
+            "value" : "Chave de backup"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chave de recuperação"
+            "value" : "Chave de reserva"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarı"
+            "value" : "Yedek anahtar"
           }
         }
       }
@@ -195872,85 +194972,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يرى Bello Hub هذا المفتاح أبدًا ولا يمكنه استرداده لك. من دونه، تبقى السجلات المختومة لك مختومة. احتفظي به بعيدًا عن iPhone."
+            "value" : "فقط على iPhone لا يستطيع الحصول على المفتاح من سلسلة مفاتيح iCloud. لا يرى Bello Hub هذا المفتاح أبدًا ولا يمكنه استرداده."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub sieht diesen Schlüssel nie und kann ihn nicht für dich wiederherstellen. Ohne ihn bleiben für dich versiegelte Akten versiegelt. Bewahre ihn getrennt von deinem iPhone auf."
+            "value" : "Nur auf einem iPhone, das den Schlüssel nicht aus dem iCloud-Schlüsselbund bekommt. Bello Hub sieht diesen Schlüssel nie und kann ihn nicht für dich wiederherstellen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello Hub never sees this key and cannot recover it for you. Without it, records sealed for you stay sealed. Keep it away from your iPhone."
+            "value" : "Only on an iPhone that cannot get the key from iCloud Keychain. Bello Hub never sees this key and cannot recover it for you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub never sees this key and cannot recover it for you. Without it, records sealed for you stay sealed. Keep it away from your iPhone."
+            "value" : "Only on an iPhone that cannot get the key from iCloud Keychain. Bello Hub never sees this key and cannot recover it for you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub nunca ve esta clave y no puede recuperarla por ti. Sin ella, las fichas selladas para ti siguen selladas. Guárdala lejos de tu iPhone."
+            "value" : "Solo en un iPhone que no puede recibir la clave desde el Llavero de iCloud. Bello Hub nunca ve esta clave y no puede recuperarla por ti."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub nunca ve esta clave y no puede recuperarla por ti. Sin ella, las fichas selladas para ti siguen selladas. Guárdala lejos de tu iPhone."
+            "value" : "Solo en un iPhone que no puede recibir la llave desde el Llavero de iCloud. Bello Hub nunca ve esta clave y no puede recuperarla por ti."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub nunca ve esta clave y no puede recuperarla por ti. Sin ella, las fichas selladas para ti siguen selladas. Guárdala lejos de tu iPhone."
+            "value" : "Solo en un iPhone que no puede recibir la llave desde el Llavero de iCloud. Bello Hub nunca ve esta clave y no puede recuperarla por ti."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub ne voit jamais cette clé et ne peut pas la récupérer pour vous. Sans elle, les fiches scellées pour vous restent scellées. Gardez-la loin de votre iPhone."
+            "value" : "Seulement sur un iPhone qui ne peut pas recevoir la clé depuis le trousseau iCloud. Bello Hub ne voit jamais cette clé et ne peut pas la récupérer pour vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub यह कुंजी कभी नहीं देखता और इसे आपके लिए वापस नहीं ला सकता। इसके बिना आपके लिए सील किए गए रिकॉर्ड सील ही रहेंगे। इसे अपने iPhone से दूर रखें।"
+            "value" : "सिर्फ़ ऐसे iPhone पर जो iCloud कीचेन से कुंजी नहीं ले पाता। Bello Hub यह कुंजी कभी नहीं देखता और इसे आपके लिए वापस नहीं ला सकता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub tidak pernah melihat kunci ini dan tidak bisa memulihkannya untuk kamu. Tanpanya, catatan yang disegel untuk kamu tetap tersegel. Simpan jauh dari iPhone kamu."
+            "value" : "Hanya di iPhone yang tidak bisa mendapatkan kunci dari Rantai Kunci iCloud. Bello Hub tidak pernah melihat kunci ini dan tidak bisa memulihkannya untuk kamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub non vede mai questa chiave e non può recuperarla per te. Senza, le schede sigillate per te restano sigillate. Tienila lontana dal tuo iPhone."
+            "value" : "Solo su un iPhone che non riceve la chiave dal Portachiavi iCloud. Bello Hub non vede mai questa chiave e non può recuperarla per te."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub nunca vê esta chave e não pode recuperá-la para você. Sem ela, as fichas seladas para você continuam seladas. Guarde-a longe do seu iPhone."
+            "value" : "Só em um iPhone que não consegue receber a chave das Chaves do iCloud. O Bello Hub nunca vê esta chave e não pode recuperá-la para você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub nunca vê esta chave e não a pode recuperar por si. Sem ela, as fichas seladas para si continuam seladas. Guarde-a longe do seu iPhone."
+            "value" : "Só num iPhone que não consegue receber a chave do Porta-chaves em iCloud. O Bello Hub nunca vê esta chave e não a pode recuperar por si."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub bu anahtarı asla görmez ve sizin için kurtaramaz. Anahtar olmadan, sizin için mühürlenen kayıtlar mühürlü kalır. Anahtarı iPhone’unuzdan uzakta saklayın."
+            "value" : "Yalnızca anahtarı iCloud Anahtar Zinciri’nden alamayan bir iPhone’da. Bello Hub bu anahtarı asla görmez ve sizin için kurtaramaz."
           }
         }
       }
@@ -195962,85 +195062,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لماذا هذا مهم"
+            "value" : "متى يلزم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Warum das wichtig ist"
+            "value" : "Wann du ihn brauchst"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Why it matters"
+            "value" : "When you need it"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Why it matters"
+            "value" : "When you need it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por qué importa"
+            "value" : "Cuándo la necesitas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por qué importa"
+            "value" : "Cuándo la necesitas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por qué importa"
+            "value" : "Cuándo la necesitas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pourquoi c’est important"
+            "value" : "Quand elle est utile"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह क्यों ज़रूरी है"
+            "value" : "इसकी ज़रूरत कब है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mengapa ini penting"
+            "value" : "Kapan diperlukan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perché è importante"
+            "value" : "Quando serve"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por que importa"
+            "value" : "Quando você precisa dela"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Porque é importante"
+            "value" : "Quando precisa dela"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neden önemli"
+            "value" : "Ne zaman gerekir"
           }
         }
       }
@@ -196142,85 +195242,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "دوّنيها بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
+            "value" : "لحفظ نسخة، دوّني الكلمات بالترتيب. تختفي مجددًا عند مغادرة هذه الشاشة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schreibe sie der Reihe nach auf. Sie werden wieder verborgen, wenn du diesen Bildschirm verlässt."
+            "value" : "Für eine Kopie schreibe sie der Reihe nach auf. Sie werden wieder verborgen, wenn du diesen Bildschirm verlässt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Write them down in order. They hide again when you leave this screen."
+            "value" : "To keep a copy, write them down in order. They hide again when you leave this screen."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Write them down in order. They hide again when you leave this screen."
+            "value" : "To keep a copy, write them down in order. They hide again when you leave this screen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
+            "value" : "Para tener una copia, anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
+            "value" : "Para tener una copia, anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
+            "value" : "Para tener una copia, anótalas en orden. Se ocultan de nuevo cuando salgas de esta pantalla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notez-les dans l’ordre. Ils se masquent à nouveau quand vous quittez cet écran."
+            "value" : "Pour en garder une copie, notez-les dans l’ordre. Ils se masquent à nouveau quand vous quittez cet écran."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इन्हें क्रम में लिख लें। इस स्क्रीन से जाने पर ये फिर छिप जाते हैं।"
+            "value" : "कॉपी रखने के लिए इन्हें क्रम में लिख लें। इस स्क्रीन से जाने पर ये फिर छिप जाते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tulis berurutan. Kata-kata ini disembunyikan lagi saat kamu meninggalkan layar ini."
+            "value" : "Untuk menyimpan salinan, tulis berurutan. Kata-kata ini disembunyikan lagi saat kamu meninggalkan layar ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scrivile in ordine. Si nascondono di nuovo quando esci da questa schermata."
+            "value" : "Per tenerne una copia, scrivile in ordine. Si nascondono di nuovo quando esci da questa schermata."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anote na ordem. Elas se escondem de novo quando você sair desta tela."
+            "value" : "Para ter uma cópia, anote na ordem. Elas se escondem de novo quando você sair desta tela."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anote-as por ordem. Voltam a esconder-se quando sair deste ecrã."
+            "value" : "Para ter uma cópia, anote-as por ordem. Voltam a esconder-se quando sair deste ecrã."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sırayla not alın. Bu ekrandan çıkınca yeniden gizlenirler."
+            "value" : "Bir kopya için sırayla not alın. Bu ekrandan çıkınca yeniden gizlenirler."
           }
         }
       }
@@ -199658,85 +198758,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كلمات الاسترداد"
+            "value" : "الكلمات الاحتياطية"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wiederherstellungswörter"
+            "value" : "Backup-Wörter"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Recovery words"
+            "value" : "Backup words"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recovery words"
+            "value" : "Backup words"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras de recuperación"
+            "value" : "Palabras de la clave de reserva"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras de recuperación"
+            "value" : "Palabras de respaldo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palabras de recuperación"
+            "value" : "Palabras de respaldo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mots de récupération"
+            "value" : "Mots de secours"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकवरी शब्द"
+            "value" : "बैकअप शब्द"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kata pemulihan"
+            "value" : "Kata cadangan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Parole di recupero"
+            "value" : "Parole di backup"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palavras de recuperação"
+            "value" : "Palavras de backup"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Palavras de recuperação"
+            "value" : "Palavras da chave de reserva"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma kelimeleri"
+            "value" : "Yedek kelimeler"
           }
         }
       }
@@ -199838,85 +198938,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتبي كلمات مفتاح الاسترداد الـ 12 بالترتيب، مفصولة بمسافات."
+            "value" : "اكتب كلمات المفتاح الاحتياطي الـ 12 بالترتيب، مفصولة بمسافات."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib die 12 Wörter deines Wiederherstellungsschlüssels der Reihe nach ein, durch Leerzeichen getrennt."
+            "value" : "Gib die 12 Wörter deines Backup-Schlüssels der Reihe nach ein, durch Leerzeichen getrennt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Type the 12 words of your recovery key, in order, separated by spaces."
+            "value" : "Type the 12 words of your backup key, in order, separated by spaces."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Type the 12 words of your recovery key, in order, separated by spaces."
+            "value" : "Type the 12 words of your backup key, in order, separated by spaces."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe las 12 palabras de tu clave de recuperación, en orden, separadas por espacios."
+            "value" : "Escribe las 12 palabras de tu clave de reserva, en orden, separadas por espacios."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe las 12 palabras de tu clave de recuperación, en orden, separadas por espacios."
+            "value" : "Escribe las 12 palabras de tu clave de respaldo, en orden, separadas por espacios."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe las 12 palabras de tu clave de recuperación, en orden, separadas por espacios."
+            "value" : "Escribe las 12 palabras de tu clave de respaldo, en orden, separadas por espacios."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saisissez les 12 mots de votre clé de récupération, dans l’ordre, séparés par des espaces."
+            "value" : "Saisissez les 12 mots de votre clé de secours, dans l’ordre, séparés par des espaces."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपनी रिकवरी कुंजी के 12 शब्द क्रम में, स्पेस से अलग करके लिखें।"
+            "value" : "अपनी बैकअप कुंजी के 12 शब्द क्रम में, स्पेस से अलग करके लिखें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ketik 12 kata kunci pemulihan kamu, berurutan, dipisahkan spasi."
+            "value" : "Ketik 12 kata kunci cadangan kamu, berurutan, dipisahkan spasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inserisci le 12 parole della tua chiave di recupero, in ordine, separate da spazi."
+            "value" : "Inserisci le 12 parole della tua chiave di backup, in ordine, separate da spazi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Digite as 12 palavras da sua chave de recuperação, na ordem, separadas por espaços."
+            "value" : "Digite as 12 palavras da sua chave de backup, na ordem, separadas por espaços."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escreva as 12 palavras da sua chave de recuperação, por ordem, separadas por espaços."
+            "value" : "Escreva as 12 palavras da sua chave de reserva, por ordem, separadas por espaços."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kurtarma anahtarınızın 12 kelimesini sırayla, boşlukla ayırarak yazın."
+            "value" : "Yedek anahtarınızın 12 kelimesini sırayla, boşlukla ayırarak yazın."
           }
         }
       }

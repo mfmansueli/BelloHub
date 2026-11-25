@@ -9,7 +9,6 @@ import SwiftUI
 /// `PrivacyContentView`, which owns the ViewModel.
 struct PrivacyView: View {
     @Environment(AppLockService.self) private var lock
-    @Environment(RecoveryKeyService.self) private var recoveryKey
     @Environment(NotificationSettingsService.self) private var notifications
     @Environment(ProfileService.self) private var profile
     @Environment(KeyManager.self) private var keys
@@ -17,7 +16,7 @@ struct PrivacyView: View {
 
     var body: some View {
         PrivacyContentView(
-            lock: lock, recoveryKey: recoveryKey, notifications: notifications,
+            lock: lock, notifications: notifications,
             // The terms and the privacy policy she reads: the interface language.
             localization: AppLocalization(resolving: locale),
             inboxKeyID: (try? keys.currentInboxPublicKey())?.keyId
