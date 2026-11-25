@@ -31,9 +31,10 @@ history; the app and the page pick the newest version by number.
 These are things the drafts cannot settle without knowing the operator or without local advice. They are listed so the
 reviewer starts from the right places and nobody mistakes a draft for a finished text.
 
-1. **Operator identity and law.** `{{OPERATOR_NAME}}`, `{{OPERATOR_ADDRESS}}` and `{{OPERATOR_EMAIL}}` are not filled in
-   (human task H17). The governing-law clause points to "the place where we are established". If the operator is outside
-   the EU/UK, an EU/UK representative (GDPR art. 27) and a data protection officer or contact may be required.
+1. **Operator identity and law.** `{{OPERATOR_NAME}}`, `{{OPERATOR_ADDRESS}}` and `{{OPERATOR_EMAIL}}` are filled from
+   `Config/Legal/operator.json` (H17-operator, 2026-11-25): Appolium Labs (Iago Xavier de Lima), Italy. The governing-law
+   clause points to "the place where we are established". The operator is in the EU, so no EU representative (GDPR
+   art. 27) applies; a UK representative and a data protection contact may still be required.
 2. **Roles.** The drafts treat the professional as controller and Bello Hub as processor for client data, and Bello Hub as
    controller of the professional's account. Confirm this split, especially for the booking pages shown to clients.
 3. **Minors.** The product says clients are 18 or older; for a minor the form records the young person's name and the

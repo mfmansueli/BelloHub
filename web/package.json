@@ -11,7 +11,7 @@
     "gen": "tsx scripts/gen-regions.ts && tsx scripts/gen-tokens.ts && tsx scripts/build-legal.ts",
     "dev": "npm run gen && vite",
     "mock": "tsx test/mock-server/main.ts",
-    "build": "npm run gen && vite build && tsx scripts/check-size.ts",
+    "build": "BELLO_STRICT_LEGAL=1 npm run gen && vite build && tsx scripts/check-size.ts",
     "preview": "vite preview",
     "i18n": "python3 scripts/derive-locales.py --check && tsx scripts/check-i18n.ts --quiet",
     "contrast": "tsx scripts/check-contrast.ts",
