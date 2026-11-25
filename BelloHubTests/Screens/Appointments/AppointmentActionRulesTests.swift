@@ -116,16 +116,21 @@ struct AppointmentActionRulesTests {
         #expect(AppointmentActionRules.layout(for: closed, now: tooLate).secondary.isEmpty)
     }
 
-    @Test("A cancelled visit from her link offers no undo: the server already freed the time and told the client")
-    func noUndoForALinkCancel() {
+    @Test("Her own cancel of a link visit can be undone (WORK-06); one the client made on her page cannot")
+    func undoForHerLinkCancelOnly() {
         var cancelled = visit(.cancelled)
         cancelled.bookingID = "bk-1"
+        cancelled.cancelledBy = .professional
         cancelled.updatedAt = start
+        var byClient = cancelled
+        byClient.cancelledBy = .client
         var missed = visit(.noShow)
         missed.bookingID = "bk-2"
         missed.updatedAt = start
 
-        #expect(AppointmentActionRules.layout(for: cancelled, now: start.addingTimeInterval(60)).secondary.isEmpty)
+        #expect(AppointmentActionRules.layout(for: cancelled, now: start.addingTimeInterval(60)).secondary
+            == [.undoCancel])
+        #expect(AppointmentActionRules.layout(for: byClient, now: start.addingTimeInterval(60)).secondary.isEmpty)
         #expect(AppointmentActionRules.layout(for: missed, now: start.addingTimeInterval(60)).secondary
             == [.undoNoShow])
     }

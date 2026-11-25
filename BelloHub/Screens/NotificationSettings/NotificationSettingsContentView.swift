@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// What reaches her: a line for the booking alerts the server always sends (no switch: the server does not read her
-/// choices yet, SET-02), then the switches of what this iPhone raises itself (check-ins, follow-ups, birthdays, the
-/// daily summary, records), quiet hours for those, and the reminders she sends her clients and when they are ready.
+/// What reaches her: the New bookings and Cancellations switches the server's pushes follow (SET-02), a line for what
+/// always comes, then the switches of what this iPhone raises itself (check-ins, follow-ups, birthdays, the daily
+/// summary, records), quiet hours, and the reminders she sends her clients and when they are ready.
 /// The system permission is explained honestly at the top: ask once, then Settings.
 struct NotificationSettingsContentView: View {
     @State private var viewModel: NotificationSettingsViewModel
@@ -77,6 +77,10 @@ struct NotificationSettingsContentView: View {
     private var forYou: some View {
         SettingsSection(title: "notificationSettings.section.forYou") {
             ListCard(dividerInset: Spacing.md) {
+                toggle("notificationSettings.newBookings", "notificationSettings.newBookings.subtitle",
+                       \.newBookings, "notificationSettings.newBookingsSwitch")
+                toggle("notificationSettings.cancellations", "notificationSettings.cancellations.subtitle",
+                       \.cancellations, "notificationSettings.cancellationsSwitch")
                 Text("notificationSettings.fromPage")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .frame(maxWidth: .infinity, alignment: .leading)

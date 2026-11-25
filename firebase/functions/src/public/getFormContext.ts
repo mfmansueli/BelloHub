@@ -1,7 +1,7 @@
 import { defineUseCase } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
-import { findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
+import { checkInAvailable, findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
 import type { ContactDoc, IntakeFormDoc, PublicProfileDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
@@ -10,7 +10,8 @@ import { dataOf, msOpt, plainReader, refs } from '../lib/store.js';
 
 /**
  * What the browser needs to seal a form (docs/10 section 5, docs/06 section 3.5): the questions, the professional's
- * PUBLIC key, and only a flag for "already completed within 12 months". Nothing about the client, and no consent text:
+ * PUBLIC key, only a flag for "already completed within 12 months", and whether the check-in page is open now
+ * (`checkInAvailable`: after the visit, until its links lapse). Nothing about the client, and no consent text:
  * consents are the professional's own business (D55); a `consent` map left in an older document is not returned.
  */
 export const getFormContext = defineUseCase({
@@ -40,7 +41,8 @@ export const getFormContext = defineUseCase({
       formVersion: form.formVersion,
       template: form.template,
       inboxKey: profile.inboxKey,
-      intakeCompletedWithinMonths: intakeIsCurrent(msOpt(contact?.lastIntakeAt), now)
+      intakeCompletedWithinMonths: intakeIsCurrent(msOpt(contact?.lastIntakeAt), now),
+      checkIn: { available: checkInAvailable(booking, now) }
     };
   }
 });

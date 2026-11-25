@@ -20,18 +20,37 @@ extension BookingSyncService {
         case .moved(let bookingID, let startsAt):
             queue.enqueue(.moveBookingByOwner(bookingId: bookingID, startsAt: startsAt))
         case .noShow(let bookingID, let clientID, let markID, let markedAt, let forgiven):
-            Task {
-                guard let phone = await phone(bookingID: bookingID, clientID: clientID) else { return }
-                queue.enqueue(.markNoShow(bookingId: bookingID, phone: phone, markId: markID, markedAt: markedAt))
-                if forgiven { queue.enqueue(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID)) }
+            enqueue(bookingID: bookingID, clientID: clientID) { phone in
+                var actions: [OutboundAction.Kind] = [
+                    .markNoShow(bookingId: bookingID, phone: phone, markId: markID, markedAt: markedAt)
+                ]
+                if forgiven { actions.append(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID)) }
+                return actions
             }
         case .clientConfirmed(let bookingID):
             queue.enqueue(.markClientConfirmed(bookingId: bookingID))
         case .noShowForgiven(let bookingID, let clientID, let markID):
-            Task {
-                guard let phone = await phone(bookingID: bookingID, clientID: clientID) else { return }
-                queue.enqueue(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID))
+            enqueue(bookingID: bookingID, clientID: clientID) {
+                [.forgiveNoShow(bookingId: bookingID, phone: $0, markId: markID)]
             }
+        case .noShowUndone(let bookingID, let clientID, let markID):
+            enqueue(bookingID: bookingID, clientID: clientID) {
+                [.unmarkNoShow(bookingId: bookingID, phone: $0, markId: markID)]
+            }
+        case .restored(let bookingID):
+            queue.enqueue(.restoreBookingByOwner(bookingId: bookingID))
+        case .serviceChanged(let change):
+            queue.enqueue(.updateBookingByOwner(change))
+        }
+    }
+
+    /// Enqueues the no-show actions once the phone they count by is known (`phone(bookingID:clientID:)`).
+    private func enqueue(
+        bookingID: String, clientID: UUID, _ actions: @escaping @MainActor (String) -> [OutboundAction.Kind]
+    ) {
+        Task {
+            guard let phone = await phone(bookingID: bookingID, clientID: clientID) else { return }
+            for action in actions(phone) { queue.enqueue(action) }
         }
     }
 

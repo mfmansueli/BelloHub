@@ -57,6 +57,26 @@ struct RemoteInboxRepositoryTests {
         #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
     }
 
+    @Test("Her notification choices match the server's schema, with no quiet hours left out (SET-02)")
+    func notificationPrefs() async throws {
+        let rig = Rig()
+        rig.client.answer("setNotificationPrefs", with: #"{"ok":true}"#)
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: false, cancellations: true,
+            quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420), timeZoneID: "America/Sao_Paulo"
+        ))
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: true, cancellations: true, quietHours: nil, timeZoneID: "Europe/Lisbon"
+        ))
+        let calls = rig.client.calls
+        #expect(calls.count == 2)
+        for call in calls {
+            #expect(call.function == "setNotificationPrefs")
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        #expect(calls.last?.object["quietHours"] == nil)
+    }
+
     @Test("More bookings than one page all arrive, each once, even when several share a start")
     func pages() async throws {
         let rig = Rig()
@@ -137,6 +157,35 @@ struct RemoteInboxRepositoryTests {
         #expect(calls[2].object["markId"] as? String == mark.uuidString.lowercased())
         #expect(calls[3].object["action"] as? String == "forgive")
         #expect(calls[3].object["bookingId"] == nil, "a missing field is left out, never sent as null")
+    }
+
+    @Test("Her undo of a no-show or a cancel, and a new service, match the server's schemas (WORK-06/07)")
+    func undoAndEditMatchContract() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("markNoShow", with: #"{"counted":0}"#)
+        client.answer("restoreBookingByOwner", with: #"{"status":"confirmed"}"#)
+        client.answer("updateBookingByOwner", with: #"{"endsAt":"2026-10-03T14:30:00.000Z"}"#)
+        var visit = Appointment(
+            clientID: UUID(), serviceID: UUID(), serviceName: "Deep Cleansing", startsAt: TestClock.now,
+            endsAt: TestClock.now.addingTimeInterval(90 * 60), totalMinutes: 90, status: .confirmed,
+            origin: .bookingLink, bookingID: "bk-1", createdAt: TestClock.days(-1)
+        )
+        visit.serviceMinutes = 90
+        visit.serviceTiming = VisitTiming(prepMinutes: 10)
+        let change = try #require(BookingServiceChange(appointment: visit))
+
+        try await repository.unmarkNoShow(phone: "+5511981234410", markId: UUID(), bookingId: "bk-1")
+        try await repository.restoreBookingByOwner(id: "bk-1")
+        try await repository.updateBookingByOwner(change)
+
+        let calls = client.calls
+        #expect(calls.map(\.function) == ["markNoShow", "restoreBookingByOwner", "updateBookingByOwner"])
+        for call in calls {
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty, "\(call.function)")
+        }
+        #expect(calls[0].object["action"] as? String == "unmark")
+        #expect(calls[0].object["bookingId"] as? String == "bk-1")
     }
 
     @Test("A booking that no longer holds time is refused for good, so the queue drops the change")

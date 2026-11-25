@@ -314,7 +314,9 @@ export const getFormContext = {
     formVersion: z.number().int(),
     template: z.record(z.string(), z.unknown()),
     inboxKey: InboxKeySchema,
-    intakeCompletedWithinMonths: z.boolean()
+    intakeCompletedWithinMonths: z.boolean(),
+    /** RECORDS-TREATMENT-03: the check-in page (Cl-5) is open: the visit took place and its links have not lapsed. */
+    checkIn: z.strictObject({ available: z.boolean() })
   })
 };
 

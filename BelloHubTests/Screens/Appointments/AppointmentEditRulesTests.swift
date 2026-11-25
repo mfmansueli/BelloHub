@@ -48,14 +48,15 @@ struct AppointmentEditRulesTests {
         #expect(edited.startsAt == visit.startsAt && edited.endsAt == visit.startsAt.addingTimeInterval(90 * 60))
     }
 
-    @Test("A visit the booking site knows keeps the service the client booked; her note still changes")
-    func linkVisitKeepsItsService() {
-        let visit = makeVisit(bookingID: "b1")
+    @Test("A visit the booking site knows can change its service too (WORK-07); guests it booked count in the length")
+    func linkVisitChangesItsService() {
+        var visit = makeVisit(bookingID: "b1")
+        visit.guestCount = 1
 
-        let edited = AppointmentEditRules.edited(visit, service: makeService(), note: "  Bring the serum  ")
+        let edited = AppointmentEditRules.edited(visit, service: makeService(minutes: 90), note: "  Bring the serum  ")
 
-        #expect(!AppointmentEditRules.canChangeService(visit))
-        #expect(edited.serviceName == "Glow Facial" && edited.totalMinutes == 60)
+        #expect(AppointmentEditRules.canChangeService(visit))
+        #expect(edited.serviceName == "Deep Cleansing" && edited.totalMinutes == 180)
         #expect(edited.privateNote == "Bring the serum")
     }
 

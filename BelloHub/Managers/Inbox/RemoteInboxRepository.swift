@@ -145,6 +145,10 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("setHoldNewClients", HoldNewClientsRequest(hold: hold))
     }
 
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let _: Acknowledged = try await perform("setNotificationPrefs", prefs)
+    }
+
     func mailboxItem(id: String) async throws -> MailboxItem {
         let answer: MailboxItemAnswer = try await perform("getMailboxItem", ItemIDRequest(itemId: id))
         return MailboxItem(
@@ -283,6 +287,8 @@ struct RemoteInboxRepository: InboxRepository {
 
     private struct CountAnswer: Decodable { let counted: Int }
 
+    private struct UpdateAnswer: Decodable { let endsAt: Date }
+
     private struct ItemIDRequest: Encodable { let itemId: String }
 
     private struct MailboxItemAnswer: Decodable {
@@ -340,6 +346,21 @@ extension RemoteInboxRepository {
     func forgiveNoShow(phone: String, markId: UUID) async throws {
         let request = NoShowRequest(phone: phone, action: "forgive", markId: markId.uuidString.lowercased())
         let _: CountAnswer = try await perform("markNoShow", request)
+    }
+
+    func unmarkNoShow(phone: String, markId: UUID, bookingId: String) async throws {
+        let request = NoShowRequest(
+            phone: phone, action: "unmark", markId: markId.uuidString.lowercased(), bookingId: bookingId
+        )
+        let _: CountAnswer = try await perform("markNoShow", request)
+    }
+
+    func restoreBookingByOwner(id: String) async throws {
+        let _: CancelAnswer = try await perform("restoreBookingByOwner", BookingIDRequest(bookingId: id))
+    }
+
+    func updateBookingByOwner(_ change: BookingServiceChange) async throws {
+        let _: UpdateAnswer = try await perform("updateBookingByOwner", change)
     }
 
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {

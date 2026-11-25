@@ -8,7 +8,8 @@ import Observation
 
 /// Her notification choices (7.4) and the system permission behind them, shared so the settings screen and, in S6,
 /// the local scheduler read the same values. The scheduling itself is not here (S6 "home" owns it): this is the
-/// model and the permission flow only. The published value changes only after the store confirmed the write.
+/// model and the permission flow only. The published value changes only after the store confirmed the write; then
+/// the part the server's pushes follow goes to the server (SET-02, `sendToServer`).
 @MainActor
 @Observable
 final class NotificationSettingsService {
@@ -18,6 +19,10 @@ final class NotificationSettingsService {
     private let store: any NotificationPrefsStoring
     private let permissions: PermissionService
     private let defaults: UserDefaults
+    /// SET-02: where the choices the server's pushes follow go (`BookingSyncService`), wired by `AppDependencies`.
+    @ObservationIgnored weak var serverPrefs: (any NotificationPrefsSending)?
+    /// Her iPhone's time zone, read when the choices are sent (quiet hours are her own night).
+    @ObservationIgnored var timeZone: @MainActor () -> TimeZone = { .current }
 
     /// `store` defaults to the JSON store in the same `defaults` suite, so a UI-test launch (its own suite, wiped at
     /// every start) and the account deletion (which clears that suite) never see another run's switches.
@@ -58,6 +63,13 @@ final class NotificationSettingsService {
     func save(_ updated: NotificationPrefs) throws {
         try store.save(updated)
         prefs = updated
+        sendToServer()
+    }
+
+    /// Tells the booking server her "New bookings" and "Cancellations" switches and quiet hours (SET-02), so its pushes
+    /// follow them. Sent after every change and at every start of the session; the queue drops a repeat.
+    func sendToServer() {
+        serverPrefs?.sendNotificationPrefs(ServerNotificationPrefs(prefs: prefs, timeZone: timeZone()))
     }
 
     /// Privacy and security's switch: notifications say "A client" instead of a name (docs/06 section 4.4).

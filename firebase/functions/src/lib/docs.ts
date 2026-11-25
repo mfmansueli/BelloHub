@@ -4,6 +4,7 @@
 import type { Timestamp } from 'firebase-admin/firestore';
 
 import type { LocaleId } from '../contracts/common.js';
+import type { NotificationPrefsDoc } from './notificationPrefs.js';
 import type { CancellationPolicy, NoShowAction, NoShowMark, NoShowPolicy, PendingReason, PlanState } from './rules.js';
 
 export const C = {
@@ -62,6 +63,8 @@ export interface AccountDoc {
    */
   holdNewClients?: boolean;
   holdNewClientsAt?: Timestamp;
+  /** SET-02: her notification choices for the pushes (`setNotificationPrefs`). Absent: every alert, no quiet hours. */
+  notificationPrefs?: NotificationPrefsDoc;
   inboxKeyring: InboxKeyringEntry[];
   /** When the cleanup job should drop retired keys that no envelope can reference any more (absent: nothing to drop). */
   inboxKeyringPruneAt?: Timestamp;

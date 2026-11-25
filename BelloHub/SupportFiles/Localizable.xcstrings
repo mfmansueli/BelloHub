@@ -22957,182 +22957,92 @@
         }
       }
     },
-    "appointmentEdit.service.locked" : {
-      "comment" : "Edit appointment sheet: under the service of a visit the client booked through her link; the service cannot be changed.",
+    "appointmentEdit.service.onPage" : {
+      "comment" : "Edit appointment sheet: under the service of a visit her booking page holds (booked through her link or registered there). Changing the service updates the booking on the server and e-mails the client when they gave an address.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجز العميل هذه الخدمة عبر رابطك، لذا تبقى كما حُجزت."
+            "value" : "هذا الموعد موجود في صفحة الحجز، لذا يظهر تغيير الخدمة هناك أيضًا. وإن ترك العميل عنوان بريده الإلكتروني تصله رسالة بذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kundschaft hat diese Leistung über deinen Link gebucht, deshalb bleibt sie wie gebucht."
+            "value" : "Dieser Termin steht auf deiner Buchungsseite, deshalb ändert sich die Leistung auch dort. Hat die Person eine E-Mail-Adresse hinterlegt, bekommt sie eine Nachricht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The client booked this service through your link, so it stays as booked."
+            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve allí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le client a réservé cette prestation via votre lien : elle reste telle quelle."
+            "value" : "Ce rendez-vous est sur votre page de réservation : un changement de prestation y apparaît aussi. Si le client a laissé son e-mail, il est prévenu."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट ने यह सेवा आपके लिंक से बुक की है, इसलिए यह वैसी ही रहती है।"
+            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है, इसलिए सेवा बदलने पर वहाँ भी बदल जाती है। अगर क्लाइंट ने ईमेल पता दिया है, तो उन्हें ईमेल से बताया जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien memesan layanan ini lewat tautanmu, jadi tetap seperti yang dipesan."
+            "value" : "Janji temu ini ada di halaman pemesananmu, jadi perubahan layanan juga terlihat di sana. Jika klien memberi alamat email, mereka menerima pemberitahuan lewat email."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il cliente ha prenotato questo servizio dal tuo link, quindi resta come prenotato."
+            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio si vede anche lì. Se il cliente ha lasciato l’e-mail, riceve un avviso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente agendou este serviço pelo seu link, então ele fica como foi agendado."
+            "value" : "Este atendimento está na sua página de agendamento, então a troca de serviço aparece lá também. Se o cliente deixou um e-mail, ele recebe o aviso."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O cliente marcou este serviço pelo seu link, por isso fica como foi marcado."
+            "value" : "Esta marcação está na sua página de marcações, por isso a troca de serviço também aparece lá. Se o cliente deixou um e-mail, recebe o aviso."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri bu hizmeti bağlantınız üzerinden rezerve etti, bu yüzden rezerve edildiği gibi kalır."
-          }
-        }
-      }
-    },
-    "appointmentEdit.service.lockedOnPage" : {
-      "comment" : "Edit appointment sheet: under the service of a visit she booked herself that her booking page already holds (registered on the server); the service cannot be changed.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "هذا الموعد موجود بالفعل في صفحة الحجز، لذا تبقى الخدمة كما حُجزت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dieser Termin steht schon auf deiner Buchungsseite, deshalb bleibt die Leistung wie gebucht."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "This visit is already on your booking page, so its service stays as booked."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se reservó."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta cita ya está en tu página de reservas, así que el servicio queda como se agendó."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ce rendez-vous est déjà sur votre page de réservation : la prestation reste telle quelle."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर पहले से है, इसलिए सेवा वैसी ही रहती है जैसी बुक हुई थी।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Janji temu ini sudah ada di halaman pemesananmu, jadi layanannya tetap seperti yang dipesan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Questo appuntamento è già sulla tua pagina di prenotazione, quindi il servizio resta come prenotato."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Este atendimento já está na sua página de agendamento, então o serviço fica como foi agendado."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Esta marcação já está na sua página de marcações, por isso o serviço fica como foi marcado."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu randevu zaten randevu sayfanızda, bu yüzden hizmet alındığı gibi kalır."
+            "value" : "Bu randevu, randevu sayfanızda yer alıyor; hizmeti değiştirirseniz orada da değişir. Müşteri e-posta adresi bıraktıysa bir e-posta alır."
           }
         }
       }
@@ -150121,6 +150031,186 @@
         }
       }
     },
+    "notificationSettings.cancellations" : {
+      "comment" : "Notification settings toggle (SET-02): the server's push when a client cancels.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الإلغاءات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Absagen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancellations"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellations"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelaciones"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelaciones"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelaciones"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Annulations"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रद्दीकरण"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pembatalan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancellazioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cancelamentos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desmarcações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İptaller"
+          }
+        }
+      }
+    },
+    "notificationSettings.cancellations.subtitle" : {
+      "comment" : "Notification settings toggle subtitle (SET-02).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عندما يلغي عميل موعدًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn jemand einen Termin absagt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a client cancels a visit"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "When a client cancels a visit"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente cancela una cita"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente cancela una cita"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente cancela una cita"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quand un client annule un rendez-vous"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब कोई क्लाइंट अपॉइंटमेंट रद्द करे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saat klien membatalkan janji temu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando un cliente cancella un appuntamento"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando um cliente cancela um atendimento"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando um cliente desmarca"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşteri randevusunu iptal ettiğinde"
+          }
+        }
+      }
+    },
     "notificationSettings.checkIns" : {
       "comment" : "Notification settings toggle.",
       "extractionState" : "manual",
@@ -150752,91 +150842,271 @@
       }
     },
     "notificationSettings.fromPage" : {
-      "comment" : "Notification settings: line in \"For you\" in place of the booking switches. Alerts about bookings come from the server, which does not read her choices yet: they are always on (never promise they always arrive).",
+      "comment" : "Notification settings: line under the New bookings and Cancellations switches (SET-02). What the server always sends, whatever the switches say: requests that wait for her answer, changes, and anything about a visit today.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنبيهات الحجوزات والطلبات والتغييرات والإلغاءات من صفحتك مفعّلة دائمًا."
+            "value" : "تصلك دائمًا الطلبات التي تنتظر ردّك والتغييرات وكل ما يخص مواعيد اليوم."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hinweise zu Buchungen, Anfragen, Änderungen und Absagen über deine Seite sind immer an."
+            "value" : "Anfragen, die auf deine Antwort warten, Änderungen und alles zu den heutigen Terminen erreichen dich immer."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alerts for bookings, requests, changes and cancellations from your page are always on."
+            "value" : "Requests that need your answer, changes, and anything about today's visits always reach you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alerts for bookings, requests, changes and cancellations from your page are always on."
+            "value" : "Requests that need your answer, changes, and anything about today's visits always reach you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos de reservas, solicitudes, cambios y cancelaciones de tu página están siempre activados."
+            "value" : "Las solicitudes que esperan tu respuesta, los cambios y todo lo de las citas de hoy siempre te llegan."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos de reservas, solicitudes, cambios y cancelaciones de tu página están siempre activados."
+            "value" : "Las solicitudes que esperan tu respuesta, los cambios y todo lo de las citas de hoy siempre te llegan."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos de reservas, solicitudes, cambios y cancelaciones de tu página están siempre activados."
+            "value" : "Las solicitudes que esperan tu respuesta, los cambios y todo lo de las citas de hoy siempre te llegan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les alertes de réservations, demandes, modifications et annulations de votre page restent toujours activées."
+            "value" : "Les demandes qui attendent votre réponse, les modifications et tout ce qui concerne les rendez-vous du jour vous parviennent toujours."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके पेज से आने वाली बुकिंग, अनुरोध, बदलाव और रद्दीकरण की सूचनाएँ हमेशा चालू रहती हैं।"
+            "value" : "आपके जवाब का इंतज़ार करते अनुरोध, बदलाव और आज की विज़िट से जुड़ी हर बात आप तक हमेशा पहुँचती है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notifikasi booking, permintaan, perubahan, dan pembatalan dari halamanmu selalu aktif."
+            "value" : "Permintaan yang menunggu jawabanmu, perubahan, dan semua tentang kunjungan hari ini selalu sampai kepadamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gli avvisi di prenotazioni, richieste, modifiche e cancellazioni dalla tua pagina sono sempre attivi."
+            "value" : "Le richieste che aspettano la tua risposta, le modifiche e tutto ciò che riguarda gli appuntamenti di oggi ti arrivano sempre."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os alertas de agendamentos, pedidos, mudanças e cancelamentos da sua página ficam sempre ativados."
+            "value" : "Pedidos que esperam sua resposta, mudanças e tudo sobre os atendimentos de hoje sempre chegam até você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os alertas de marcações, pedidos, alterações e desmarcações da sua página estão sempre ativos."
+            "value" : "Pedidos que esperam a sua resposta, alterações e tudo sobre as visitas de hoje chegam-lhe sempre."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sayfanızdan gelen randevu, talep, değişiklik ve iptal bildirimleri her zaman açıktır."
+            "value" : "Yanıtınızı bekleyen talepler, değişiklikler ve bugünkü randevularla ilgili her şey size her zaman ulaşır."
+          }
+        }
+      }
+    },
+    "notificationSettings.newBookings" : {
+      "comment" : "Notification settings toggle (SET-02): the server's push for a new booking from her page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحجوزات الجديدة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Buchungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New bookings"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "New bookings"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevas reservas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevas reservas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuevas reservas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelles réservations"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नई बुकिंग"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Booking baru"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuove prenotazioni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Novos agendamentos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Novas marcações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yeni randevular"
+          }
+        }
+      }
+    },
+    "notificationSettings.newBookings.subtitle" : {
+      "comment" : "Notification settings toggle subtitle (SET-02).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عندما يحجز عميل من صفحتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wenn jemand über deine Seite bucht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When a client books on your page"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "When a client books on your page"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente reserva en tu página"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente reserva en tu página"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cuando un cliente reserva en tu página"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quand un client réserve sur votre page"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब कोई क्लाइंट आपके पेज से बुक करे"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saat klien memesan lewat halamanmu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando un cliente prenota dalla tua pagina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando um cliente agenda pela sua página"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quando um cliente marca pela sua página"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşteri sayfanızdan randevu aldığında"
           }
         }
       }
@@ -151922,91 +152192,91 @@
       }
     },
     "notificationSettings.quietHours.urgent" : {
-      "comment" : "Notification settings: note under the quiet hours. Says what waits (the iPhone's own reminders) and what does not (alerts the server sends about bookings); a Focus is the system's do-not-disturb.",
+      "comment" : "Notification settings: note under the quiet hours. Says what waits (the iPhone's own reminders), that alerts from her page arrive silently (SET-02: the server sends them passive), and what still rings (a client running late, anything about today's visits); a Focus is the system's do-not-disturb.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنتظر التذكيرات والملخصات وأعياد الميلاد والمتابعات والسجلات غير المكتملة والاستمارات الصحية وردود العملاء حتى تنتهي ساعات الهدوء. أما تنبيهات الحجوزات من صفحتك فتصل رغم ذلك، ولإسكاتها أيضًا يمكن تشغيل وضع التركيز على iPhone."
+            "value" : "تنتظر التذكيرات والملخصات وأعياد الميلاد والمتابعات والسجلات غير المكتملة حتى تنتهي ساعات الهدوء. تصل تنبيهات صفحتك والاستمارات الصحية وردود العملاء دون صوت، أما تأخّر أحد العملاء وكل ما يخص مواعيد اليوم فيرنّ رغم ذلك. ولإسكات كل شيء يمكن تشغيل وضع التركيز على iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erinnerungen, Übersichten, Geburtstage, Folgetermine, offene Einträge, Gesundheitsfragebögen und Rückmeldungen warten, bis die Ruhezeit endet. Hinweise zu Buchungen über deine Seite kommen trotzdem: Um auch sie stummzuschalten, schalte auf deinem iPhone einen Fokus ein."
+            "value" : "Erinnerungen, Übersichten, Geburtstage, Folgetermine und offene Einträge warten, bis die Ruhezeit endet. Hinweise über deine Seite, Gesundheitsfragebögen und Rückmeldungen kommen ohne Ton; eine Verspätung und alles zu den heutigen Terminen klingeln trotzdem. Um alles stummzuschalten, schalte auf deinem iPhone einen Fokus ein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders, summaries, birthdays, follow-ups, records to complete, health forms and check-ins wait until quiet hours end. Alerts about bookings from your page still come through: to silence them too, turn on a Focus on your iPhone."
+            "value" : "Reminders, summaries, birthdays, follow-ups and records to complete wait until quiet hours end. Alerts from your page, health forms and check-ins arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reminders, summaries, birthdays, follow-ups, records to complete, health forms and check-ins wait until quiet hours end. Alerts about bookings from your page still come through: to silence them too, turn on a Focus on your iPhone."
+            "value" : "Reminders, summaries, birthdays, follow-ups and records to complete wait until quiet hours end. Alerts from your page, health forms and check-ins arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y respuestas tras la visita esperan a que terminen las horas de silencio. Los avisos de reservas de tu página siguen llegando: para silenciarlos también, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y las respuestas tras la visita llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y check-ins esperan a que terminen las horas de silencio. Los avisos de reservas de tu página siguen llegando: para silenciarlos también, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y los check-ins llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y check-ins esperan a que terminen las horas de silencio. Los avisos de reservas de tu página siguen llegando: para silenciarlos también, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y los check-ins llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rappels, résumés, anniversaires, suivis, fiches de soin à compléter, fiches santé et nouvelles des clients attendent la fin des heures calmes. Les alertes de réservation de votre page arrivent quand même : pour les faire taire aussi, activez un mode de concentration sur votre iPhone."
+            "value" : "Rappels, résumés, anniversaires, suivis et fiches de soin à compléter attendent la fin des heures calmes. Les alertes de votre page, les fiches santé et les nouvelles des clients arrivent sans son ; un client en retard et tout ce qui concerne les rendez-vous du jour sonnent quand même. Pour tout faire taire, activez un mode de concentration sur votre iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप, पूरे करने वाले रिकॉर्ड, स्वास्थ्य फ़ॉर्म और चेक-इन शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज से बुकिंग की सूचनाएँ फिर भी आती हैं: उन्हें भी चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
+            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप और पूरे करने वाले रिकॉर्ड शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ, स्वास्थ्य फ़ॉर्म और चेक-इन बिना आवाज़ के आते हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, catatan yang perlu dilengkapi, formulir kesehatan, dan check-in menunggu sampai jam tenang selesai. Notifikasi booking dari halamanmu tetap masuk: untuk membisukannya juga, nyalakan mode Fokus di iPhone."
+            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, dan catatan yang perlu dilengkapi menunggu sampai jam tenang selesai. Notifikasi dari halamanmu, formulir kesehatan, dan check-in masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Promemoria, riepiloghi, compleanni, richiami, schede trattamento da completare, schede sanitarie e check-in aspettano la fine delle ore di silenzio. Gli avvisi delle prenotazioni dalla tua pagina arrivano comunque: per silenziare anche quelli, attiva una modalità Full immersion sull’iPhone."
+            "value" : "Promemoria, riepiloghi, compleanni, richiami e schede trattamento da completare aspettano la fine delle ore di silenzio. Gli avvisi dalla tua pagina, le schede sanitarie e i check-in arrivano senza suono; un cliente in ritardo e tutto ciò che riguarda gli appuntamenti di oggi suonano comunque. Per silenziare tutto, attiva una modalità Full immersion sull’iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes, resumos, aniversários, retornos, registros para completar, fichas de saúde e check-ins esperam o fim do horário de silêncio. Os alertas de agendamentos da sua página continuam chegando: para silenciá-los também, ative um modo Foco no iPhone."
+            "value" : "Lembretes, resumos, aniversários, retornos e registros para completar esperam o fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre os atendimentos de hoje continuam tocando. Para silenciar tudo, ative um modo Foco no iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes, resumos, aniversários, seguimentos, registos por completar, fichas de saúde e check-ins esperam pelo fim do horário de silêncio. Os alertas de marcações da sua página continuam a chegar: para os silenciar também, ative um modo de Foco no iPhone."
+            "value" : "Lembretes, resumos, aniversários, seguimentos e registos por completar esperam pelo fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler, tamamlanacak kayıtlar, sağlık formları ve check-in’ler sessiz saatler bitene kadar bekler. Sayfanızdan gelen randevu bildirimleri yine de gelir: bunları da susturmak için iPhone’unuzda bir Odak modu açın."
+            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler ve tamamlanacak kayıtlar sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler, sağlık formları ve check-in’ler sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın."
           }
         }
       }
@@ -185967,6 +186237,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sağlık formu geldi"
+          }
+        }
+      }
+    },
+    "push.mailbox.new" : {
+      "comment" : "Lock-screen push alert sent by the server (loc-key, no arguments, no name; D67). Short. A client sent something through their personal link (a check-in after a visit, a health form or a data request); the alert never says which, who, or anything from it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "شيء جديد من أحد العملاء"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neues aus deiner Kundschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something new from a client"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Something new from a client"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente te ha enviado algo nuevo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente te envió algo nuevo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente te envió algo nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du nouveau de la part d’un client"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किसी क्लाइंट की ओर से कुछ नया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ada kabar baru dari klien"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Novità da un cliente"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um cliente enviou algo novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um cliente enviou algo novo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşteriden yeni bir şey var"
           }
         }
       }

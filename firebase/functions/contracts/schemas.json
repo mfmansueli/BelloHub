@@ -517,11 +517,17 @@
             "failed",
             "skipped"
           ]
+        },
+        "cancelledBookings": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
         }
       },
       "required": [
         "ok",
-        "appleRevocation"
+        "appleRevocation",
+        "cancelledBookings"
       ],
       "additionalProperties": false
     }
@@ -1345,6 +1351,18 @@
         },
         "intakeCompletedWithinMonths": {
           "type": "boolean"
+        },
+        "checkIn": {
+          "type": "object",
+          "properties": {
+            "available": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "available"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [
@@ -1353,7 +1371,8 @@
         "formVersion",
         "template",
         "inboxKey",
-        "intakeCompletedWithinMonths"
+        "intakeCompletedWithinMonths",
+        "checkIn"
       ],
       "additionalProperties": false
     }
@@ -2608,6 +2627,7 @@
           "enum": [
             "mark",
             "forgive",
+            "unmark",
             "reset"
           ]
         },
@@ -2822,6 +2842,30 @@
           "additionalProperties": false
         }
       ]
+    }
+  },
+  "previewAccountDeletion": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "upcomingBookings": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "upcomingBookings"
+      ],
+      "additionalProperties": false
     }
   },
   "publishAvailability": {
@@ -4676,6 +4720,37 @@
       "additionalProperties": false
     }
   },
+  "restoreBookingByOwner": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        }
+      },
+      "required": [
+        "bookingId"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "confirmed"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
   "sendEmailCode": {
     "access": "public",
     "input": {
@@ -4763,6 +4838,68 @@
       },
       "required": [
         "hold"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "setNotificationPrefs": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "newBookings": {
+          "type": "boolean"
+        },
+        "cancellations": {
+          "type": "boolean"
+        },
+        "clientCheckIns": {
+          "type": "boolean"
+        },
+        "quietHours": {
+          "type": "object",
+          "properties": {
+            "fromMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "untilMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            }
+          },
+          "required": [
+            "fromMinutes",
+            "untilMinutes"
+          ],
+          "additionalProperties": false
+        },
+        "timeZoneID": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "newBookings",
+        "cancellations",
+        "timeZoneID"
       ],
       "additionalProperties": false
     },
@@ -5046,6 +5183,122 @@
       },
       "required": [
         "ok"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "updateBookingByOwner": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "serviceName": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "serviceId": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+        },
+        "serviceMinutes": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 720
+        },
+        "addOns": {
+          "maxItems": 20,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$"
+              },
+              "name": {
+                "type": "string",
+                "maxLength": 320
+              },
+              "minutes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 240
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "minutes"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "guestCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "timing": {
+          "type": "object",
+          "properties": {
+            "prepMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "cleanupMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "processingStartMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            },
+            "processingMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 720
+            }
+          },
+          "required": [
+            "prepMinutes",
+            "cleanupMinutes",
+            "processingStartMinutes",
+            "processingMinutes"
+          ],
+          "additionalProperties": false
+        },
+        "endsAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "bookingId",
+        "serviceName",
+        "serviceMinutes",
+        "endsAt"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "endsAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "endsAt"
       ],
       "additionalProperties": false
     }

@@ -308,7 +308,7 @@ Friction: in the app the request lands on a card with no button to that client's
 |---|---|---|---|---|
 | Verification code | Bk-5 / Bk-11 | none | ✅ | |
 | Booking confirmed | instant booking with a proven e-mail (`lib/bookingCreate.ts:305-312`); an approved unverified request | `/m/{token}` | ✅ | |
-| Request received | pending approval | `/m/{token}` | ✅ | The page itself (Bk-10) does not show that link |
+| Request received | pending approval | `/m/{token}` | ✅ | Bk-10 shows that link too (6d77038) |
 | Approved | she approves | `/m/{token}` | ✅ | |
 | Declined | she declines | `/{slug}` | ✅ | |
 | Cancelled by her | she cancels (`owner/cancelBookingByOwner.ts:45-50`) | `/{slug}` | 🟡 | Could carry `/m/{token}/rebook` so the client keeps her details |
@@ -333,7 +333,7 @@ Wave 1 already fixed, not repeated below: rebook re-checks the current offer ins
 | WEB-05 | Client web | Expired / unknown link page has no way out, and its text ("Ask the person who sent it for a new one") cannot be followed after the visit (`app/TokenLayout.tsx:62-65`; `mintManageLink.ts:36-38`; Bk-11 upcoming only). Offer "Book with {name}" via a non-personal slug | P2 | open | client-web.md |
 | WEB-06 | Client web | Completed or missed visit on Bk-9 has no "Book again" (`ManagePage.tsx:103` covers cancelled and declined only); a missed visit shows no action at all (WEB-CLIENT-09) | P2 | open | client-web.md |
 | WEB-07 | Client web | Declined reschedule request is invisible: no e-mail (`owner/respondRescheduleRequest.ts:80-87`), the notice just vanishes (`ManagePage.tsx:42-44`), and `cl9.doneAskedText` promised an answer on WhatsApp (WEB-CLIENT-11) | P2 | 🔧 daa7f55 | client-web.md |
-| WEB-08 | Client web | Bk-10 pending shows no personal link or status, and `bk10.sentText` / `cl3.sentText` say the answer and the link come on WhatsApp while v1 sends e-mail (WEB-CLIENT-08) | P2 | 🔧 daa7f55 (copy; Bk-10 shows the release time, 56ee2e2; no on-screen link yet) | client-web.md |
+| WEB-08 | Client web | Bk-10 pending shows no personal link or status, and `bk10.sentText` / `cl3.sentText` say the answer and the link come on WhatsApp while v1 sends e-mail (WEB-CLIENT-08) | P2 | 🔧 daa7f55, 6d77038 (Bk-10 shows the request's personal link and "View your request") | client-web.md |
 | WEB-09 | Client web | Sealed pages after a key rotation: the retry seals to the same `context.inboxKey` (`routes/form/IntakePage.tsx:122,131-136`, same in `CheckInPage.tsx:113,122-127` and `MyDataPage.tsx:155-170`), so it fails until a reload; "Please message {name}" has no button (WEB-CLIENT-10) | P2 | open | client-web.md |
 | WEB-10 | Client web | Reschedule and rebook pickers show only the first 10 / 12 days with free time inside 28 / 35 days (`ReschedulePage.tsx:26-27,81`, `RebookPage.tsx:39-40,135`); reuse the Bk-4 month calendar (WEB-CLIENT-12) | P2 | open | client-web.md |
 | WEB-11 | Client web | es-419 overrides still ask for the phone number on the e-mail "Find my appointment" (`i18n/overrides/es-419.json`: `bk11.sub`, `bk11.none`, `bk11.notExpected`) (WEB-CLIENT-07) | P2 | open | client-web.md |
