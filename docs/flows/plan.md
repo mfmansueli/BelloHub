@@ -20,6 +20,7 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | running |
 | 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | next |
 | 3 | Legal texts, new version: the records stay on her iPhone (no iCloud copy while CloudKit is off), no SMS verification in v1 (e-mail), no online health form (D60); then the app, the web and the Appolium /bello pages render it | legal/ 2026-11 | next |
+| 3 | D65 market priority in data: regions.json `wave` (US, GB, IE, AU, NZ, ZA = 1, BR = 2, the rest = 3, SA/AE 4 kept for residency) and RegionCatalogTests; check the English fallback for an unknown region | D65 | next |
 | 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
 | 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
 | 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
