@@ -252,19 +252,27 @@ struct NotificationPlannerTests {
             name: "Julia Mendes", phoneE164: "+5511955550009", birthday: Birthday(month: 10, day: 3),
             createdAt: TestClock.now
         )
+        let lucia = reachable(name: "Lucia Prado")
+        let peel = makeService(name: "Lactic Peel")
         let visits = [
             makeVisit(clientID: camila.id, start: TestClock.date("2026-10-02 10:00"), serviceName: "Glow Facial"),
             makeVisit(clientID: julia.id, start: TestClock.date("2026-10-02 11:30"), serviceName: "Deep Cleansing")
         ]
+        let returning = makeAppointment(
+            clientID: lucia.id, daysFromNow: -26, serviceID: peel.id, serviceName: "Lactic Peel"
+        )
         let planned = NotificationPlanner.plan(
             NotificationPlanner.Input(
-                now: TestClock.now, calendar: calendar, appointments: visits, clients: [camila, julia],
-                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2
+                now: TestClock.now, calendar: calendar, appointments: visits, clients: [camila, julia, lucia],
+                prefs: prefs(birthdays: true, dailySummary: true, reminders: true), recordsToWrite: 2,
+                history: visits + [returning], services: [peel]
             ),
             texts: NotificationTexts.localized(in: localization.locale)
         )
         let kinds = Set(planned.map(\.kind))
-        let forbidden = ["Camila", "Rocha", "Julia", "Mendes", "Glow", "Facial", "Deep", "Cleansing"]
+        let forbidden = [
+            "Camila", "Rocha", "Julia", "Mendes", "Glow", "Facial", "Deep", "Cleansing", "Lucia", "Prado", "Lactic"
+        ]
 
         #expect(kinds == Set(LocalNotificationKind.allCases))
         for notification in planned {

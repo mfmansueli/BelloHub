@@ -143983,6 +143983,372 @@
         }
       }
     },
+    "notification.followUpsDue.body" : {
+      "comment" : "Local notification body, no name: %lld is how many clients are due to come back today.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "عميلات حان موعد عودتهن: %lld"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Person ist wieder fällig."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Personen sind wieder fällig."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld client is due to come back."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld clients are due to come back."
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld client is due to come back."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clients are due to come back."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clienta le toca volver."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clientas les toca volver."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clienta le toca volver."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clientas les toca volver."
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clienta le toca volver."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "A %lld clientas les toca volver."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld client doit revenir."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clients doivent revenir."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld क्लाइंट के वापस आने का समय हो गया है।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld क्लाइंट के वापस आने का समय हो गया है।"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld klien sudah waktunya kembali."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cliente deve tornare."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clienti devono tornare."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cliente está na hora de voltar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes estão na hora de voltar."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld cliente está na altura de voltar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld clientes estão na altura de voltar."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld müşterinin tekrar gelme zamanı geldi."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld müşterinin tekrar gelme zamanı geldi."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification.followUpsDue.title" : {
+      "comment" : "Local notification title, no name: clients are due to come back (follow-up interval of their service reached).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متابعات مستحقة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fällige Folgetermine"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Follow-ups due"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Follow-ups due"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos pendientes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos pendientes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos pendientes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Suivis à faire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "देय फ़ॉलो-अप"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tindak lanjut jatuh tempo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Richiami in scadenza"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retornos pendentes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimentos pendentes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Zamanı gelen takipler"
+          }
+        }
+      }
+    },
     "notification.nextVisit.body" : {
       "comment" : "Local notification: the next visit is about to start. Generic: no name.",
       "extractionState" : "manual",
@@ -145075,186 +145441,6 @@
         }
       }
     },
-    "notificationSettings.cancellations" : {
-      "comment" : "Notification settings toggle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "الإلغاءات"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Absagen"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cancellations"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancellations"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancelaciones"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancelaciones"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancelaciones"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Annulations"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "रद्दीकरण"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pembatalan"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancellazioni"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cancelamentos"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Desmarcações"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "İptaller"
-          }
-        }
-      }
-    },
-    "notificationSettings.cancellations.subtitle" : {
-      "comment" : "Notification settings toggle subtitle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "ووقت متاح لقائمة الانتظار"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Und ein frei gewordener Termin für die Warteliste"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "And a freed time for the waitlist"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "And a freed time for the waiting list"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Y un horario liberado para la lista de espera"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Y un horario liberado para la lista de espera"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Y un horario liberado para la lista de espera"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Et un créneau libéré pour la liste d’attente"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "और प्रतीक्षा सूची के लिए ख़ाली हुआ समय"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dan waktu yang kosong untuk daftar tunggu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "E un orario liberato per la lista d’attesa"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "E um horário liberado para a lista de espera"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "E um horário libertado para a lista de espera"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ve bekleme listesi için boşalan bir saat"
-          }
-        }
-      }
-    },
     "notificationSettings.checkIns" : {
       "comment" : "Notification settings toggle.",
       "extractionState" : "manual",
@@ -145802,265 +145988,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عميلات جاهزات لسماع أخبارك"
+            "value" : "صباحًا، عندما يحين موعد عودة عميلة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wer bereit ist, wieder von dir zu hören"
+            "value" : "Morgens, wenn jemand wieder fällig ist"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Clients ready to hear from you"
+            "value" : "In the morning, when a client is due to come back"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clients ready to hear from you"
+            "value" : "In the morning, when a client is due to come back"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientas listas para saber de ti"
+            "value" : "Por la mañana, cuando a una clienta le toca volver"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientas listas para saber de ti"
+            "value" : "Por la mañana, cuando a una clienta le toca volver"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientas listas para saber de ti"
+            "value" : "Por la mañana, cuando a una clienta le toca volver"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientes prêtes à avoir de vos nouvelles"
+            "value" : "Le matin, quand un client doit revenir"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट जो आपसे सुनने को तैयार हैं"
+            "value" : "सुबह, जब किसी क्लाइंट के वापस आने का समय हो"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien yang siap mendengar kabar kamu"
+            "value" : "Pagi hari, saat klien sudah waktunya kembali"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clienti pronte a sentirti"
+            "value" : "Al mattino, quando per una cliente è ora di tornare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientes prontas para ouvir de você"
+            "value" : "De manhã, quando uma cliente está na hora de voltar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientes prontas para ter notícias suas"
+            "value" : "De manhã, quando um cliente está na altura de voltar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sizden haber bekleyen müşteriler"
+            "value" : "Sabah, bir müşterinin tekrar gelme zamanı geldiğinde"
           }
         }
       }
     },
-    "notificationSettings.newBookings" : {
-      "comment" : "Notification settings toggle.",
+    "notificationSettings.fromPage" : {
+      "comment" : "Notification settings: line in \"For you\" in place of switches. Alerts about bookings come from the server and always arrive.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجوزات جديدة"
+            "value" : "تصلك الحجوزات والطلبات والتغييرات والإلغاءات من صفحتك فور حدوثها دائمًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neue Buchungen"
+            "value" : "Buchungen, Anfragen, Änderungen und Absagen über deine Seite erreichen dich immer sofort."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New bookings"
+            "value" : "Bookings, requests, changes and cancellations from your page always reach you as they happen."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "New bookings"
+            "value" : "Bookings, requests, changes and cancellations from your page always reach you as they happen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas"
+            "value" : "Las reservas, solicitudes, cambios y cancelaciones de tu página siempre te llegan al momento."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas"
+            "value" : "Las reservas, solicitudes, cambios y cancelaciones de tu página siempre te llegan al momento."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas"
+            "value" : "Las reservas, solicitudes, cambios y cancelaciones de tu página siempre te llegan al momento."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouvelles réservations"
+            "value" : "Les réservations, demandes, modifications et annulations de votre page vous parviennent toujours tout de suite."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई बुकिंग"
+            "value" : "आपके पेज से बुकिंग, अनुरोध, बदलाव और रद्दीकरण हमेशा तुरंत आप तक पहुँचते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pemesanan baru"
+            "value" : "Booking, permintaan, perubahan, dan pembatalan dari halamanmu selalu sampai saat itu juga."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuove prenotazioni"
+            "value" : "Prenotazioni, richieste, modifiche e cancellazioni dalla tua pagina ti arrivano sempre subito."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novos agendamentos"
+            "value" : "Agendamentos, pedidos, mudanças e cancelamentos da sua página sempre chegam na hora."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novas marcações"
+            "value" : "Marcações, pedidos, alterações e desmarcações da sua página chegam sempre na hora."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni randevular"
-          }
-        }
-      }
-    },
-    "notificationSettings.newBookings.subtitle" : {
-      "comment" : "Notification settings toggle subtitle.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "عندما تحجز إحداهن معك"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Wenn jemand bei dir bucht"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "When someone books with you"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "When someone books with you"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuando alguien reserva contigo"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuando alguien reserva contigo"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Cuando alguien reserva contigo"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quand quelqu’un réserve chez vous"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "जब कोई आपके साथ बुकिंग करे"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Saat seseorang memesan dengan kamu"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quando qualcuno prenota con te"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quando alguém agenda com você"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Quando alguém marca consigo"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Biri sizden randevu aldığında"
+            "value" : "Sayfanızdan gelen randevular, talepler, değişiklikler ve iptaller size her zaman anında ulaşır."
           }
         }
       }
@@ -146972,85 +147068,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كتم التنبيهات ليلًا وفي أيام الإجازة"
+            "value" : "أجّلي تذكيرات Bello Hub ليلًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hinweise nachts und an freien Tagen stummschalten"
+            "value" : "Hinweise von Bello Hub nachts zurückhalten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Silence alerts at night and on days off"
+            "value" : "Hold Bello Hub's reminders at night"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silence alerts at night and on days off"
+            "value" : "Hold Bello Hub's reminders at night"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silencia los avisos de noche y en días libres"
+            "value" : "Retén los avisos de Bello Hub por la noche"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silencia los avisos de noche y en días libres"
+            "value" : "Retén los avisos de Bello Hub por la noche"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silencia los avisos de noche y en días libres"
+            "value" : "Retén los avisos de Bello Hub por la noche"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Coupez les alertes la nuit et les jours de repos"
+            "value" : "Retenez les rappels de Bello Hub la nuit"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रात और छुट्टी के दिन अलर्ट शांत रखें"
+            "value" : "रात में Bello Hub के रिमाइंडर रोकें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bisukan peringatan di malam hari dan hari libur"
+            "value" : "Tahan pengingat Bello Hub di malam hari"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silenzia gli avvisi di notte e nei giorni liberi"
+            "value" : "Trattieni i promemoria di Bello Hub di notte"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silencie alertas à noite e nos dias de folga"
+            "value" : "Segure os lembretes do Bello Hub à noite"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silencie alertas à noite e nos dias de folga"
+            "value" : "Guarde os lembretes do Bello Hub durante a noite"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gece ve izin günlerinde uyarıları sessize al"
+            "value" : "Bello Hub hatırlatmalarını gece beklet"
           }
         }
       }
@@ -147146,91 +147242,91 @@
       }
     },
     "notificationSettings.quietHours.urgent" : {
-      "comment" : "Notification settings: note under the quiet hours.",
+      "comment" : "Notification settings: note under the quiet hours. Says what waits (the iPhone's own reminders) and what does not (alerts the server sends about bookings); a Focus is the system's do-not-disturb.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تصل التنبيهات العاجلة رغم ذلك: عميلة متأخرة وإلغاءات في اليوم نفسه. كل ما عدا ذلك ينتظر حتى الصباح."
+            "value" : "تنتظر التذكيرات وأعياد الميلاد والملخصات والسجلات والمتابعات ورسائل العميلات حتى ينتهي. أما الحجوزات والتغييرات والإلغاءات من صفحتك فتصل فورًا: للهدوء التام، استخدمي وضع التركيز على iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dringende Hinweise kommen trotzdem durch: Verspätungen und Absagen am selben Tag. Alles andere wartet bis zum Morgen."
+            "value" : "Erinnerungen, Geburtstage, Übersichten, Einträge, Folgetermine und Rückmeldungen warten bis zum Ende. Buchungen, Änderungen und Absagen über deine Seite kommen sofort: Für völlige Ruhe nutze einen Fokus auf deinem iPhone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Urgent alerts still come through: a client running late and same-day cancellations. Everything else waits until the morning."
+            "value" : "Reminders, birthdays, summaries, records, follow-ups and check-ins wait until it ends. Bookings, changes and cancellations from your page arrive as they happen: for full silence, use a Focus on your iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Urgent alerts still come through: a client running late and same-day cancellations. Everything else waits until the morning."
+            "value" : "Reminders, birthdays, summaries, records, follow-ups and check-ins wait until it ends. Bookings, changes and cancellations from your page arrive as they happen: for full silence, use a Focus on your iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos urgentes sí llegan: una clienta que se retrasa y cancelaciones del mismo día. Lo demás espera hasta la mañana."
+            "value" : "Recordatorios, cumpleaños, resúmenes, registros, seguimientos y check-ins esperan hasta que termine. Las reservas, cambios y cancelaciones de tu página llegan al momento: para silencio total, usa un modo de concentración en tu iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos urgentes sí llegan: una clienta retrasada y cancelaciones del mismo día. Lo demás espera hasta la mañana."
+            "value" : "Recordatorios, cumpleaños, resúmenes, registros, seguimientos y check-ins esperan hasta que termine. Las reservas, cambios y cancelaciones de tu página llegan al momento: para silencio total, usa un modo de concentración en tu iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los avisos urgentes sí llegan: una clienta retrasada y cancelaciones del mismo día. Lo demás espera hasta la mañana."
+            "value" : "Recordatorios, cumpleaños, resúmenes, registros, seguimientos y check-ins esperan hasta que termine. Las reservas, cambios y cancelaciones de tu página llegan al momento: para silencio total, usa un modo de concentración en tu iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les alertes urgentes passent quand même : un client en retard et les annulations du jour. Le reste attend le matin."
+            "value" : "Rappels, anniversaires, résumés, fiches, suivis et nouvelles des clients attendent la fin. Les réservations, modifications et annulations de votre page arrivent tout de suite : pour un silence total, utilisez un mode de concentration sur votre iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ज़रूरी अलर्ट फिर भी आते हैं: देर से आ रही क्लाइंट और उसी दिन के रद्दीकरण। बाक़ी सब सुबह तक इंतज़ार करता है।"
+            "value" : "रिमाइंडर, जन्मदिन, सारांश, रिकॉर्ड, फ़ॉलो-अप और चेक-इन इसके ख़त्म होने तक रुकते हैं। आपके पेज से बुकिंग, बदलाव और रद्दीकरण तुरंत आते हैं: पूरी शांति के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Peringatan mendesak tetap masuk: klien yang terlambat dan pembatalan di hari yang sama. Yang lain menunggu sampai pagi."
+            "value" : "Pengingat, ulang tahun, ringkasan, catatan, tindak lanjut, dan check-in menunggu sampai selesai. Booking, perubahan, dan pembatalan dari halamanmu masuk saat itu juga: untuk hening total, pakai mode Fokus di iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gli avvisi urgenti passano comunque: una cliente in ritardo e le cancellazioni dello stesso giorno. Il resto aspetta fino al mattino."
+            "value" : "Promemoria, compleanni, riepiloghi, schede, richiami e check-in aspettano la fine. Prenotazioni, modifiche e cancellazioni dalla tua pagina arrivano subito: per il silenzio totale, usa una modalità Full immersion sull’iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alertas urgentes ainda passam: cliente atrasada e cancelamentos no mesmo dia. O resto espera até de manhã."
+            "value" : "Lembretes, aniversários, resumos, registros, retornos e check-ins esperam até o fim. Agendamentos, mudanças e cancelamentos da sua página chegam na hora: para silêncio total, use um modo Foco no iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os alertas urgentes continuam a passar: um cliente atrasado e desmarcações no próprio dia. O resto espera até de manhã."
+            "value" : "Lembretes, aniversários, resumos, registos, seguimentos e check-ins esperam até ao fim. Marcações, alterações e desmarcações da sua página chegam na hora: para silêncio total, use um modo Foco no iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Acil uyarılar yine gelir: geç kalan bir müşteri ve aynı gün iptaller. Diğer her şey sabaha kadar bekler."
+            "value" : "Hatırlatmalar, doğum günleri, özetler, kayıtlar, takipler ve check-in’ler bitene kadar bekler. Sayfanızdan gelen randevular, değişiklikler ve iptaller hemen gelir: tam sessizlik için iPhone’unuzda bir Odak modu kullanın."
           }
         }
       }
@@ -147422,265 +147518,265 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تذكيرات تُرسل إلى العميلات"
+            "value" : "تذكيرات لعميلاتك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erinnerungen an deine Kundschaft"
+            "value" : "Erinnerungen für deine Kundschaft"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders sent to clients"
+            "value" : "Reminders for your clients"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reminders sent to clients"
+            "value" : "Reminders for your clients"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios enviados a clientes"
+            "value" : "Recordatorios para tus clientes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios enviados a clientes"
+            "value" : "Recordatorios para tus clientes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios enviados a clientes"
+            "value" : "Recordatorios para tus clientes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rappels envoyés aux clients"
+            "value" : "Rappels pour vos clients"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट को भेजे गए रिमाइंडर"
+            "value" : "आपकी क्लाइंट के लिए रिमाइंडर"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengingat dikirim ke klien"
+            "value" : "Pengingat untuk klien kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Promemoria inviati ai clienti"
+            "value" : "Promemoria per i tuoi clienti"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes enviados aos clientes"
+            "value" : "Lembretes para seus clientes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes enviados aos clientes"
+            "value" : "Lembretes para os seus clientes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilere gönderilen hatırlatmalar"
+            "value" : "Müşterileriniz için hatırlatmalar"
           }
         }
       }
     },
     "notificationSettings.reminders.subtitle" : {
-      "comment" : "Notification settings toggle subtitle.",
+      "comment" : "Notification settings: subtitle of the client reminders switch. The app never sends by itself: it prepares the list and she sends each one.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عبر واتساب قبل كل موعد"
+            "value" : "يجهّزها Bello Hub، وترسلين كل واحد منها عبر WhatsApp"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per WhatsApp, vor jedem Termin"
+            "value" : "Bello Hub bereitet sie vor; du schickst jede per WhatsApp"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "By WhatsApp, before each appointment"
+            "value" : "Bello Hub gets them ready; you send each one by WhatsApp"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "By WhatsApp, before each appointment"
+            "value" : "Bello Hub gets them ready; you send each one by WhatsApp"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por WhatsApp, antes de cada cita"
+            "value" : "Bello Hub los deja listos; tú envías cada uno por WhatsApp"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por WhatsApp, antes de cada cita"
+            "value" : "Bello Hub los deja listos; tú envías cada uno por WhatsApp"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por WhatsApp, antes de cada cita"
+            "value" : "Bello Hub los deja listos; tú envías cada uno por WhatsApp"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Par WhatsApp, avant chaque rendez-vous"
+            "value" : "Bello Hub les prépare ; vous envoyez chacun par WhatsApp"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर अपॉइंटमेंट से पहले WhatsApp पर"
+            "value" : "Bello Hub इन्हें तैयार करता है; आप हर एक WhatsApp से भेजती हैं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lewat WhatsApp, sebelum setiap janji temu"
+            "value" : "Bello Hub menyiapkannya; kamu kirim satu per satu lewat WhatsApp"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Su WhatsApp, prima di ogni appuntamento"
+            "value" : "Bello Hub li prepara; tu invii ciascuno su WhatsApp"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pelo WhatsApp, antes de cada atendimento"
+            "value" : "O Bello Hub deixa prontos; você envia cada um pelo WhatsApp"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Por WhatsApp, antes de cada marcação"
+            "value" : "O Bello Hub deixa-os prontos; envia cada um por WhatsApp"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Her randevudan önce WhatsApp ile"
+            "value" : "Bello Hub hazırlar; her birini WhatsApp’tan siz gönderirsiniz"
           }
         }
       }
     },
     "notificationSettings.reminders.time" : {
-      "comment" : "Notification settings: time of day the reminder goes out the day before.",
+      "comment" : "Notification settings: time of day the reminders are ready (she is told) the day before.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُرسل في اليوم السابق الساعة"
+            "value" : "تجهز في اليوم السابق الساعة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Am Vortag um"
+            "value" : "Bereit am Vortag um"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sent the day before at"
+            "value" : "Ready the day before at"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sent the day before at"
+            "value" : "Ready the day before at"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se envía el día anterior a las"
+            "value" : "Listos el día anterior a las"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se envía el día anterior a las"
+            "value" : "Listos el día anterior a las"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se envía el día anterior a las"
+            "value" : "Listos el día anterior a las"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyé la veille à"
+            "value" : "Prêts la veille à"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक दिन पहले इस समय"
+            "value" : "एक दिन पहले तैयार, इस समय"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dikirim sehari sebelumnya pukul"
+            "value" : "Siap sehari sebelumnya pukul"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inviato il giorno prima alle"
+            "value" : "Pronti il giorno prima alle"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviado no dia anterior às"
+            "value" : "Prontos no dia anterior às"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviado no dia anterior às"
+            "value" : "Prontos no dia anterior às"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir gün önce şu saatte"
+            "value" : "Bir gün önce hazır olma saati"
           }
         }
       }
@@ -180741,6 +180837,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Onayınızı bekleyen yeni bir randevu talebi"
+          }
+        }
+      }
+    },
+    "push.mailbox.checkIn.body" : {
+      "comment" : "Local notification body, no name, no content: a client sent a check-in after a visit.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أرسلت عميلة رسالة متابعة بعد زيارتها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jemand hat sich nach dem Termin zurückgemeldet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A client sent a check-in after a visit."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A client sent a check-in after a visit."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una clienta ha enviado un check-in después de su visita."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una clienta envió un check-in después de su visita."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una clienta envió un check-in después de su visita."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un client vous a donné des nouvelles après sa visite."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक क्लाइंट ने विज़िट के बाद चेक-इन भेजा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seorang klien mengirim check-in setelah kunjungan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Una cliente ha inviato un check-in dopo la visita."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uma cliente enviou um check-in após o atendimento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um cliente enviou um check-in após a marcação."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşteri ziyaret sonrası check-in gönderdi."
+          }
+        }
+      }
+    },
+    "push.mailbox.checkIn.title" : {
+      "comment" : "Local notification title, no name: a client sent a check-in (how she feels after a visit) through the sealed mailbox.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وصلت رسالة متابعة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rückmeldung erhalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-in received"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in received"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in recibido"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in recibido"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in recibido"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelles d’un client"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चेक-इन मिला"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in diterima"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in ricevuto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in recebido"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in recebido"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in alındı"
           }
         }
       }

@@ -73,7 +73,7 @@ final class AccountAuditUITests: XCTestCase {
 
     private func walkNotificationsAndIntegrations(_ app: XCUIApplication, tag: String) throws {
         try walk(
-            app, row: "more.notificationsRow", first: app.switches["notificationSettings.newBookingsSwitch"],
+            app, row: "more.notificationsRow", first: app.switches["notificationSettings.checkInsSwitch"],
             tag: "\(tag) notifications"
         ) {
             // At AX5 the row stacks the label over the switch, so the flip tries several points until the pickers show.

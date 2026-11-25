@@ -13,7 +13,9 @@ import Observation
 /// - a health form goes into the client's record **once per item** (`importHealthForm` is idempotent by item id, so a
 ///   crash between the import and the acknowledge is safe), is acknowledged through the `OutboundQueue`, and raises
 ///   a generic local alert ("A client sent her health form", no name);
-/// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged;
+/// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; a
+///   check-in also raises a generic local alert ("A client sent a check-in"), once, when her switch is on;
+/// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`);
 /// - anything that does not open or does not read is remembered by id and time (`UndecryptableItem`), left on the
 ///   server until its TTL, and the inbox asks her to have the client send it again.
 @MainActor
@@ -33,10 +35,14 @@ final class MailboxService {
     @ObservationIgnored private let queue: OutboundQueue
     @ObservationIgnored private let bookings: BookingSyncService
     @ObservationIgnored private let notifier: any ImmediateNotifying
+    @ObservationIgnored private let prefs: any NotificationPrefsStoring
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
+    /// Check-ins already announced: a check-in is opened again after every unlock (it is kept in memory only), and
+    /// must not ring twice. Ids only, pruned to what the server still lists.
+    @ObservationIgnored private var announced: Set<String> = []
 
     init(
         repository: any InboxRepository,
@@ -45,6 +51,7 @@ final class MailboxService {
         queue: OutboundQueue,
         bookings: BookingSyncService,
         notifier: any ImmediateNotifying = UserNotificationPoster(),
+        prefs: (any NotificationPrefsStoring)? = nil,
         defaults: UserDefaults = .standard,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -54,6 +61,8 @@ final class MailboxService {
         self.queue = queue
         self.bookings = bookings
         self.notifier = notifier
+        // Her switches live in the same defaults suite as everything else of the session (UI tests use their own).
+        self.prefs = prefs ?? DefaultsNotificationPrefsStore(defaults: defaults)
         self.defaults = defaults
         self.now = now
     }
@@ -67,6 +76,7 @@ final class MailboxService {
         let stored: Stored = Self.load(defaults, key: Self.key(userId)) ?? Stored()
         undecryptable = stored.undecryptable
         imports = stored.imports
+        announced = Set(stored.announced ?? [])
         syncNow()
     }
 
@@ -78,6 +88,7 @@ final class MailboxService {
         messages = []
         undecryptable = []
         imports = []
+        announced = []
         errorMessage = nil
         isSyncing = false
     }
@@ -111,6 +122,11 @@ final class MailboxService {
             return
         }
         errorMessage = nil
+        let listed = Set(items.map(\.id))
+        if !announced.isSubset(of: listed) {
+            announced.formIntersection(listed)
+            persist()
+        }
         for item in items where self.userID == userID {
             if let known = undecryptable.first(where: { $0.id == item.id }), known.reason != .unmatched { continue }
             if messages.contains(where: { $0.id == item.id }) { continue }
@@ -182,12 +198,24 @@ final class MailboxService {
         case .intake:
             await importIntake(plaintext, item: item)
         case .checkin, .datarequest:
-            guard let message = MailboxMessage.decode(
-                plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
-            ) else { return record(item, .badPayload) }
-            messages.append(message)
-            forget(item.id)
+            await keepMessage(plaintext, kind: kind, item: item)
         }
+    }
+
+    /// A check-in or a data request waits in the inbox (in memory); a check-in also rings once.
+    private func keepMessage(_ plaintext: Data, kind: MailboxKind, item: MailboxItem) async {
+        guard let message = MailboxMessage.decode(
+            plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
+        ) else { return record(item, .badPayload) }
+        messages.append(message)
+        forget(item.id)
+        guard kind == .checkin, !announced.contains(item.id),
+              let alert = MailboxNotification.checkIn(
+                itemID: item.id, prefs: prefs.load(), now: now(), calendar: .current
+              ) else { return }
+        announced.insert(item.id)
+        persist()
+        await notifier.post(alert)
     }
 
     private func importIntake(_ plaintext: Data, item: MailboxItem) async {
@@ -212,17 +240,9 @@ final class MailboxService {
             guard imported else { return }
             imports.append(HealthFormImport(id: item.id, clientID: clientID, formID: form.id, at: now()))
             persist()
-            await notifier.post(
-                id: "bello.mailbox.\(item.id)", threadID: "bello.mailbox",
-                title: String(interface: LocalizedStringResource(
-                    "push.mailbox.form.title", defaultValue: "Health form received"
-                )),
-                body: String(interface: LocalizedStringResource(
-                    "push.mailbox.form.body", defaultValue: "A client sent a health form."
-                )),
-                // A tap opens the client's record, where the form now is (T1).
-                userInfo: NotificationRoute.userInfo(local: NotificationRoute.healthFormKind, id: clientID.uuidString)
-            )
+            await notifier.post(MailboxNotification.healthForm(
+                itemID: item.id, clientID: clientID, prefs: prefs.load(), now: now(), calendar: .current
+            ))
         } catch {
             errorMessage = BookingSyncService.text(for: error)
         }
@@ -272,11 +292,13 @@ final class MailboxService {
     private struct Stored: Codable {
         var undecryptable: [UndecryptableItem] = []
         var imports: [HealthFormImport] = []
+        /// Optional so what an older version stored still reads.
+        var announced: [String]?
     }
 
     private func persist() {
         guard let userID else { return }
-        let stored = Stored(undecryptable: undecryptable, imports: imports)
+        let stored = Stored(undecryptable: undecryptable, imports: imports, announced: announced.sorted())
         defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
     }
 
