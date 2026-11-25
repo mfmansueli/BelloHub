@@ -252,6 +252,23 @@ struct ImportClientsViewModelTests {
         #expect(!rig.model.canImportRest)
     }
 
+    @Test("A plan bought in the paywall imports the rows that waited as soon as it closes; without one nothing runs")
+    func paywallClosedContinues() async throws {
+        let rig = try ImportViewModelRig(contacts: (1...5).map { makeContact("Person \($0)") }, ledgerCount: 8)
+        await rig.model.pickContacts()
+        rig.registrar.importResult = ClientImportResult(registered: 2, blocked: 3)
+        await rig.model.importSelected()
+
+        await rig.model.paywallClosedAsync()
+        #expect(rig.registrar.imported.count == 1, "closed without a plan: the rest waits")
+
+        rig.registrar.usage = RegistrationUsage(quota: RegistrationQuota(ledgerCount: 10, hasActivePlan: true))
+        rig.registrar.importResult = ClientImportResult(registered: 3, duplicates: 2)
+        await rig.model.paywallClosedAsync()
+        #expect(rig.registrar.imported.count == 2)
+        #expect(rig.model.result?.registered == 5 && rig.model.result?.blocked == 0)
+    }
+
     @Test("Opening the screen refreshes the counter")
     func startRefreshesUsage() async throws {
         let rig = try ImportViewModelRig()
