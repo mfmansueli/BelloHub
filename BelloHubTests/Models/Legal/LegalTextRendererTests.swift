@@ -103,7 +103,8 @@ struct LegalTextRendererTests {
 
     @Test("Titles, section headings and paragraphs are split, without their hashes")
     func blocks() {
-        let body = "# Privacy policy\n\nIn effect from May.\n\n# Part A. Common part\n\n## A1. Who we are\n**Bello Hub** is run by Op.\nSecond line.\n\n- one\n- two"
+        let body = "# Privacy policy\n\nIn effect from May.\n\n# Part A. Common part\n\n"
+            + "## A1. Who we are\n**Bello Hub** is run by Op.\nSecond line.\n\n- one\n- two"
         let blocks = LegalTextRenderer.blocks(body)
         #expect(blocks.map(\.kind) == [.title, .paragraph, .title, .section, .paragraph, .paragraph])
         #expect(blocks[0].text == "Privacy policy" && blocks[2].text == "Part A. Common part")
@@ -116,7 +117,9 @@ struct LegalTextRendererTests {
     func headingWithoutBlankLine() {
         let blocks = LegalTextRenderer.blocks("Intro.\n## 2. Next\nBody.")
         #expect(blocks == [
-            .init(kind: .paragraph, text: "Intro."), .init(kind: .section, text: "2. Next"), .init(kind: .paragraph, text: "Body."),
+            .init(kind: .paragraph, text: "Intro."),
+            .init(kind: .section, text: "2. Next"),
+            .init(kind: .paragraph, text: "Body.")
         ])
     }
 

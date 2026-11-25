@@ -95,17 +95,18 @@ enum LegalTextRenderer {
 
     // MARK: - Blocks
 
+    /// What a block of a notice is.
+    enum BlockKind: Equatable, Sendable {
+        /// `# ` lines: the document title and, in the European texts, "Part A" and "Part B".
+        case title
+        /// `## ` lines: the numbered sections.
+        case section
+        case paragraph
+    }
+
     /// One piece of a notice as the sheet lays it out.
     struct Block: Equatable, Sendable {
-        enum Kind: Equatable, Sendable {
-            /// `# ` lines: the document title and, in the European texts, "Part A" and "Part B".
-            case title
-            /// `## ` lines: the numbered sections.
-            case section
-            case paragraph
-        }
-
-        let kind: Kind
+        let kind: BlockKind
         /// The text without its heading marks; inline Markdown (`**bold**`) and list dashes stay as written.
         let text: String
     }
@@ -121,7 +122,9 @@ enum LegalTextRenderer {
             blocks.append(Block(kind: .paragraph, text: paragraph.joined(separator: "\n")))
             paragraph = []
         }
-        for rawLine in body.replacingOccurrences(of: "\r\n", with: "\n").split(separator: "\n", omittingEmptySubsequences: false) {
+        let lines = body.replacingOccurrences(of: "\r\n", with: "\n")
+            .split(separator: "\n", omittingEmptySubsequences: false)
+        for rawLine in lines {
             let line = rawLine.trimmingCharacters(in: .whitespaces)
             if line.isEmpty {
                 flushParagraph()

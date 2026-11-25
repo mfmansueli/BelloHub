@@ -452,7 +452,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **7.6 Integrations**: Google Calendar is "Coming soon" (H9); Apple Calendar is a switch, one way.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
   (the optional backup key, a neutral row with no status, D63) and Legal. The More row has no subtitle.
-  The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle;
+  The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle, laid out as title,
+  section and paragraph blocks (`LegalTextRenderer.blocks`: titles in `Typography.subtitle`, numbered sections in
+  `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.
 - **7.8 Export**: D18 copy (Save to Files or share, no e-mail link, no format choice).
 - **7.9 Backup key (optional, D63)**: opened only from Privacy > Advanced ("Only needed if iCloud Keychain is off or
