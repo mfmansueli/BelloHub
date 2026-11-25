@@ -812,6 +812,13 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   visits of the last 30 days still booked or confirmed (`VisitsToClose`), each with Mark completed, No-show (sheet)
   and Cancel appointment (sheet). "To follow up" (Home, three rows, then "See all in Alerts") and "Records to complete" (Alerts,
   every one) list completed bookings of the last 14 days with nothing written and drafts, one line per visit.
+- **Visit form, booking link**: opened without a booking (profile, Home, Alerts), the form links itself to the one
+  booking of that client that has started today or starts within the hour ("Linked to the booking at 15:00 · Glow",
+  "Not this booking"); when several fit it asks "Which booking is this visit?" (chips, "None of these"). Visit detail's
+  menu offers "Link to a booking" (a confirmation dialog of that day's bookings with no record) for a record without
+  one, also once locked (the link changes no word of it).
+- **Before you start**: the bottom bar offers Register visit (or Continue a draft) from an hour before the start,
+  primary until the visit can be marked completed, then secondary above Mark completed.
 - **Saved step**: when the record's booking is still open and has started, a card says so and offers Mark completed
   (never automatic); after it, "The booking is marked completed." An
   optional evening notification says only a count.

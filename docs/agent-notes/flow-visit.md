@@ -34,3 +34,23 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
 - ASSUMPTION-2: "Visits to close" looks back 30 days; older open visits are closed from the visit detail. No
   auto-close (owner decision pending in the audit).
 - Left: the records-owed notification routing (RECORDS-TREATMENT-10 first half) is not done.
+
+## 4. RECORDS-TREATMENT-01 (done)
+- Pure rule `Models/Agenda/BookingForVisit` (candidates: same day, not cancelled/no-show, no record; match: started
+  or starting within 60 min). `TreatmentFlowViewModel+BookingLink` (auto-link one, ask when several, "Not this
+  booking"; only before the record is first stored), `Form/VisitBookingLinkCard` on the visit form.
+- Repair: Visit detail menu "Link to a booking" (`VisitDetailViewModel+BookingLink`, confirmation dialog).
+  `TreatmentRecordSaveRule` now lets a locked record gain its booking once when it had none and nothing else changes.
+- Tests: BookingForVisitTests, TreatmentFlowBookingLinkTests, RepositoryRecordContractTests (both flavors).
+- ASSUMPTION-3: exactly one booking of today that started (or starts within 60 min) and has no record is linked
+  automatically, with an undo on the form; two or more are asked; the choice is final once the record is stored.
+- ASSUMPTION-4: linking a locked record to a booking is allowed once (metadata, not clinical text); no correction
+  entry is logged for it.
+
+## 5. CALENDAR-APPOINTMENTS-05 (done)
+- `AppointmentActionRules`: before the start, the record action is a quick action from
+  `earlyStartMinutes` (60, same as BookingForVisit.earlyMinutes) before, or whenever a draft exists.
+- Before you start: bottom bar shows Register visit / Continue (primary before the start, secondary next to Mark
+  completed after it) via `BeforeYouStartViewModel.canStartVisit`; opens the visit form on the booking.
+- Tests: AppointmentActionRulesTests rows (-1, -60, -61 min), BeforeYouStartViewModelTests.
+- ASSUMPTION-5: "before the booked time" means up to 60 minutes before, so a record is never started days ahead.

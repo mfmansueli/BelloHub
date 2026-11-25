@@ -12,6 +12,9 @@ import Foundation
 enum AppointmentActionRules {
     /// After the record of a visit is finalized: offer to close its booking too while the booking is still open and
     /// its time has come (a record never closes it by itself; a visit that has not started cannot be completed).
+    /// How long before the booked time the record (and its "before" photos) can be started: the client arrived early.
+    static let earlyStartMinutes = BookingForVisit.earlyMinutes
+
     static func offersCompletionAfterRecord(_ appointment: Appointment, now: Date) -> Bool {
         AppointmentTransitions.canMoveOrCancel(appointment) && appointment.startsAt <= now
     }
@@ -28,9 +31,11 @@ enum AppointmentActionRules {
             return AppointmentActionLayout(primary: documentAction, quick: [.message], secondary: [])
         }
         if now < appointment.startsAt {
-            // Photos "before" may be taken before the start: a draft already started stays one tap away.
-            let quick: [AppointmentAction] = record == .none
-                ? [.message, .runningLate] : [documentAction, .message, .runningLate]
+            // The record and its "before" photos can start up to an hour early; a draft already started stays one
+            // tap away whenever it was started.
+            let opensEarly = appointment.startsAt.addingTimeInterval(TimeInterval(-earlyStartMinutes * 60))
+            let quick: [AppointmentAction] = record != .none || now >= opensEarly
+                ? [documentAction, .message, .runningLate] : [.message, .runningLate]
             return AppointmentActionLayout(primary: .beforeYouStart, quick: quick, secondary: [.reschedule, .cancel])
         }
         if now < appointment.endsAt {

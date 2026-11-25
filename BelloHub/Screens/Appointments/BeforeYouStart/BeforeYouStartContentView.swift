@@ -109,7 +109,7 @@ struct BeforeYouStartContentView: View {
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
         }
-        .safeAreaInset(edge: .bottom) { if viewModel.canComplete { completeButton } }
+        .safeAreaInset(edge: .bottom) { bottomBar }
         .accessibilityIdentifier("beforeYouStart.overview")
     }
 
@@ -195,15 +195,34 @@ struct BeforeYouStartContentView: View {
         .accessibilityIdentifier("beforeYouStart.lastVisit")
     }
 
+    /// Start the record (primary until the visit can be completed), and Mark completed once it has started.
+    @ViewBuilder
+    private var bottomBar: some View {
+        if viewModel.canStartVisit || viewModel.canComplete {
+            VStack(spacing: Spacing.sm) {
+                if viewModel.canStartVisit { startButton }
+                if viewModel.canComplete { completeButton }
+            }
+            .padding(.horizontal, Spacing.gutter)
+            .padding(.vertical, Spacing.md)
+            .background(Palette.bg)
+        }
+    }
+
+    private var startButton: some View {
+        Button { visitFlow = viewModel.visitFlowRequest } label: {
+            Text(viewModel.records.record == nil ? "clientRecord.register" : "visitDetail.draft.continue")
+        }
+        .buttonStyle(viewModel.canComplete ? .belloSecondary : .belloPrimary)
+        .accessibilityIdentifier("beforeYouStart.startButton")
+    }
+
     private var completeButton: some View {
         Button { viewModel.complete() } label: {
             if viewModel.isWorking { ProgressView() } else { Text("appointment.action.complete") }
         }
         .buttonStyle(.belloPrimary)
         .disabled(viewModel.isWorking)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
         .accessibilityIdentifier("beforeYouStart.completeButton")
     }
 }

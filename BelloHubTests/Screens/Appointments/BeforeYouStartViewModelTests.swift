@@ -56,6 +56,21 @@ struct BeforeYouStartViewModelTests {
         #expect(try await store.visit(visit.id)?.status == .booked)
     }
 
+    @Test("The record can be started from an hour before the visit, on the booking; not days ahead")
+    func startBeforeTheVisit() async throws {
+        let store = await AppointmentTestStore()
+        let soon = await store.save(hoursFromNow: 0.25)
+        let later = await store.save(hoursFromNow: 48)
+        let early = makeModel(store, visitID: soon.id)
+        await early.loadAsync()
+        #expect(early.canStartVisit && !early.canComplete)
+        #expect(early.visitFlowRequest?.appointmentID == soon.id)
+
+        let ahead = makeModel(store, visitID: later.id)
+        await ahead.loadAsync()
+        #expect(!ahead.canStartVisit)
+    }
+
     @Test("A missing health form catalog does not block the glance")
     func catalogFailureStillLoads() async {
         let store = await AppointmentTestStore()
