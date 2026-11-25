@@ -19628,55 +19628,55 @@
       }
     },
     "appointment.reminder.sheConfirmed" : {
-      "comment" : "Appointment detail, reminder row with no answer yet: she taps it when the client said yes on WhatsApp or in person. 'She' is the client.",
+      "comment" : "Appointment detail, reminder row with no answer yet: she taps it when the client said yes on WhatsApp or in person.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أكّدت العميلة"
+            "value" : "أكّد العميل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie hat bestätigt"
+            "value" : "Bestätigung erhalten"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "She confirmed"
+            "value" : "Client confirmed"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "She confirmed"
+            "value" : "Client confirmed"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ella confirmó"
+            "value" : "Cliente confirmó"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ella confirmó"
+            "value" : "Cliente confirmó"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ella confirmó"
+            "value" : "Cliente confirmó"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Elle a confirmé"
+            "value" : "Le client a confirmé"
           }
         },
         "hi" : {
@@ -19694,25 +19694,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ha confermato"
+            "value" : "Il cliente ha confermato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela confirmou"
+            "value" : "Cliente confirmou"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ela confirmou"
+            "value" : "Cliente confirmou"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onayladı"
+            "value" : "Müşteri onayladı"
           }
         }
       }
@@ -20948,7 +20948,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami tidak bisa membaca janji ini. Pastikan iPhone Anda tidak terkunci, lalu coba lagi."
+            "value" : "Kami tidak bisa membaca janji ini. Pastikan iPhone-mu tidak terkunci, lalu coba lagi."
           }
         },
         "it" : {
@@ -20972,7 +20972,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu okunamadı. iPhone'unun kilidinin açık olduğunu kontrol edip yeniden dene."
+            "value" : "Bu randevu okunamadı. iPhone'unuzun kilidinin açık olduğunu kontrol edip yeniden deneyin."
           }
         }
       }
@@ -21038,7 +21038,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami tidak bisa menyimpan perubahan Anda. Tidak ada yang berubah. Coba lagi."
+            "value" : "Kami tidak bisa menyimpan perubahanmu. Tidak ada yang berubah. Coba lagi."
           }
         },
         "it" : {
@@ -21062,7 +21062,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişiklikler kaydedilemedi. Hiçbir şey değişmedi. Yeniden dene."
+            "value" : "Değişiklikler kaydedilemedi. Hiçbir şey değişmedi. Yeniden deneyin."
           }
         }
       }
@@ -21218,7 +21218,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji ini sudah tidak ada di kalender Anda."
+            "value" : "Janji ini sudah tidak ada di kalendermu."
           }
         },
         "it" : {
@@ -21242,7 +21242,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu artık takviminde değil."
+            "value" : "Bu randevu artık takviminizde değil."
           }
         }
       }
@@ -21254,13 +21254,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذه الملاحظة لك وحدك، ولا تُرسَل إلى العميلة أبدًا."
+            "value" : "هذه الملاحظة لك وحدك، ولا تُرسَل إلى العميل أبدًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nur du siehst diese Notiz. Sie wird nie an die Kundin geschickt."
+            "value" : "Nur du siehst diese Notiz. Sie wird nie an die Kundschaft geschickt."
           }
         },
         "en" : {
@@ -21278,25 +21278,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves esta nota. Nunca se envía a la clienta."
+            "value" : "Solo tú ves esta nota. Nunca se envía al cliente."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves esta nota. Nunca se envía a la clienta."
+            "value" : "Solo tú ves esta nota. Nunca se envía al cliente."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tú ves esta nota. Nunca se envía a la clienta."
+            "value" : "Solo tú ves esta nota. Nunca se envía al cliente."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous seule voyez cette note. Elle n'est jamais envoyée à la cliente."
+            "value" : "Cette note n'est visible que par vous. Elle n'est jamais envoyée au client."
           }
         },
         "hi" : {
@@ -21308,31 +21308,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hanya Anda yang melihat catatan ini. Catatan ini tidak pernah dikirim ke klien."
+            "value" : "Hanya kamu yang melihat catatan ini. Catatan ini tidak pernah dikirim ke klien."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo tu vedi questa nota. Non viene mai inviata alla cliente."
+            "value" : "Solo tu vedi questa nota. Non viene mai inviata al cliente."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só você vê esta nota. Ela nunca é enviada à cliente."
+            "value" : "Só você vê esta nota. Ela nunca é enviada ao cliente."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Só você vê esta nota. Nunca é enviada à cliente."
+            "value" : "Esta nota é só sua. Nunca é enviada ao cliente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu notu yalnızca sen görürsün. Müşteriye asla gönderilmez."
+            "value" : "Bu notu yalnızca siz görürsünüz. Müşteriye asla gönderilmez."
           }
         }
       }
@@ -21512,7 +21512,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu hizmetle randevu başka biriyle çakışıyor. Önce saati değiştir ya da hizmeti koru."
+            "value" : "Bu hizmetle randevu başka biriyle çakışıyor. Önce saati değiştirin ya da hizmeti koruyun."
           }
         }
       }
@@ -21704,13 +21704,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجزت العميلة هذه الخدمة عبر رابطك، لذا تبقى كما حُجزت."
+            "value" : "حجز العميل هذه الخدمة عبر رابطك، لذا تبقى كما حُجزت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Kundin hat diese Leistung über deinen Link gebucht, deshalb bleibt sie wie gebucht."
+            "value" : "Die Kundschaft hat diese Leistung über deinen Link gebucht, deshalb bleibt sie wie gebucht."
           }
         },
         "en" : {
@@ -21728,25 +21728,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La clienta reservó este servicio con tu enlace, así que queda como se reservó."
+            "value" : "El cliente reservó este servicio con tu enlace, así que queda como se reservó."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cliente a réservé cette prestation via votre lien : elle reste telle quelle."
+            "value" : "Le client a réservé cette prestation via votre lien : elle reste telle quelle."
           }
         },
         "hi" : {
@@ -21758,31 +21758,31 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien memesan layanan ini lewat tautan Anda, jadi tetap seperti yang dipesan."
+            "value" : "Klien memesan layanan ini lewat tautanmu, jadi tetap seperti yang dipesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cliente ha prenotato questo servizio dal tuo link, quindi resta come prenotato."
+            "value" : "Il cliente ha prenotato questo servizio dal tuo link, quindi resta come prenotato."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cliente agendou este serviço pelo seu link, então ele fica como foi agendado."
+            "value" : "O cliente agendou este serviço pelo seu link, então ele fica como foi agendado."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cliente marcou este serviço pela sua ligação, por isso fica como foi marcado."
+            "value" : "O cliente marcou este serviço pela sua ligação, por isso fica como foi marcado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri bu hizmeti bağlantın üzerinden aldı, bu yüzden alındığı gibi kalır."
+            "value" : "Müşteri bu hizmeti bağlantınız üzerinden aldı, bu yüzden alındığı gibi kalır."
           }
         }
       }
@@ -61340,7 +61340,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İki profil burada farklı. Kalacak olanı seç; iki profilin geri kalan her şeyi korunur."
+            "value" : "İki profil burada farklı. Kalacak olanı seçin; iki profilin geri kalan her şeyi korunur."
           }
         }
       }
@@ -61430,7 +61430,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neyin kalacağını seç"
+            "value" : "Neyin kalacağını seçin"
           }
         }
       }
@@ -163706,7 +163706,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gördüğün sonucu seç."
+            "value" : "Gördüğünüz sonucu seçin."
           }
         }
       }
