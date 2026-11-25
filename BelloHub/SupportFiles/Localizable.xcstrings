@@ -192014,85 +192014,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. لدي بعض المواعيد المتاحة هذا الشهر. هل أحجز لك موعدًا؟ {link}"
+            "value" : "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. هل أبحث لك عن موعد مناسب؟ {link}"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Ich habe diesen Monat noch ein paar freie Termine. Soll ich Ihnen einen reservieren? {link}"
+            "value" : "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Soll ich Ihnen einen Termin heraussuchen? {link}"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}"
+            "value" : "Hi {name}! It has been a while since your {service}. Want me to find you a time? {link}"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}"
+            "value" : "Hi {name}! It has been a while since your {service}. Want me to find you a time? {link}"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos huecos libres este mes. ¿Quieres que te reserve uno? {link}"
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un hueco? {link}"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}"
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un horario? {link}"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}"
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un horario? {link}"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. J'ai quelques créneaux libres ce mois-ci. Souhaitez-vous que je vous en réserve un ? {link}"
+            "value" : "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. Souhaitez-vous que je vous trouve un créneau ? {link}"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। इस महीने मेरे पास कुछ समय खाली हैं। क्या मैं आपके लिए एक समय रोक दूँ? {link}"
+            "value" : "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। क्या मैं आपके लिए कोई समय ढूँढ दूँ? {link}"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Bulan ini saya punya beberapa slot kosong. Mau saya simpankan satu waktu? {link}"
+            "value" : "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Mau saya carikan waktu? {link}"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Ho qualche posto libero questo mese. Vuoi che ti tenga da parte un orario? {link}"
+            "value" : "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Vuoi che ti trovi un orario? {link}"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Tenho alguns horários livres neste mês. Quer que eu reserve um para você? {link}"
+            "value" : "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Quer que eu encontre um horário para você? {link}"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Tenho algumas vagas este mês. Quer que lhe guarde uma hora? {link}"
+            "value" : "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Quer que lhe encontre uma hora? {link}"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Bu ay birkaç boş saatim var. Sizin için bir saat ayırmamı ister misiniz? {link}"
+            "value" : "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Sizin için uygun bir saat bulmamı ister misiniz? {link}"
           }
         }
       }
