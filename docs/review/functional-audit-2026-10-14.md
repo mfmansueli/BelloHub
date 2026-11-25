@@ -1,5 +1,16 @@
 # Functional audit — 2026-10-14
 
+## Follow-up verification — 2026-11-02
+
+The original findings below describe the October 14 audit baseline. Production fixes were subsequently committed
+in `b53fa2f` through `627ed06`; they must be considered when reading the original recommendations.
+
+At `627ed06`, the isolated server audit now passes all **12 tests**, including manual registration conflicts,
+owner moves, self-exclusion of published busy intervals, cancellation, manual rescheduling, offer snapshots and
+guest rebooking. Evidence: `build/logs/functional-audit-server-20261102.log`, run against local demo emulators.
+Backend unit tests also pass (1,005), and `scripts/test-web.sh quick` passes with initial JavaScript at 51.0 KB gzip.
+These runs do not establish real-device delivery, two-device iCloud behavior or a full browser/UI regression.
+
 ## Scope and working state
 
 User requested a functional audit across professional iPhone workflows and client web workflows, including realistic routines, interrupted flows, redundant actions, misleading controls and consistency across app/web/server. Preserve the current visual design. Diagnose first; production fixes are not part of this audit. Prioritize economical testing and preserve progress across model changes. User monitors plan usage and changes models manually.

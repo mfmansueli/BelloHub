@@ -114,6 +114,28 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-02: resumed on `main` at `627ed06`.** The October 12 resume entries below are historical: client records
+were merged through PR #18, and the October 14 functional audit was followed by six production-fix commits
+(`b53fa2f` through `627ed06`). These address manual-booking overlap and identity, conflict handling, durable offline
+retry, persistent retry failures, offer snapshots, and imported guests/timing. Do not restart the uncompiled branch
+or treat the original audit's observations as the current implementation without checking those fixes.
+
+**Paused at the owner's request on 2026-11-02.** Changes remain uncommitted. The clean simulator Debug warning
+check passed on the final sources. The device check stalled in its old generated SDK stat cache and was interrupted;
+that cache was removed for regeneration. Release was still compiling when the owner requested the pause; its
+process tree was stopped. Release, device and test-target warning checks remain unfinished. Resume those checks
+before claiming the complete zero-warning gate. Do not automatically continue while paused.
+
+Validation: simulator Debug build passed after regenerating a stalled generated SDK stat cache; Fast passed
+**2,544 tests in 378 suites**; web quick passed (initial JavaScript 51.0 KB gzip); backend unit passed **1,005 tests**;
+the opt-in server audit passed **12 tests** against demo emulators; project settings and privacy checks passed.
+Fixed four existing lint warnings: comment wrapping, excessive nesting of the pending-record kind, live dependency
+factory length, and UTF-8 decoding of the Keychain allowance. SwiftLint now passes without warnings. The first Fast
+build preceded the final factory extraction; the clean warning gate validates the final sources next.
+Logs: `build/logs/{build-Debug-20261102-172535,test-Fast-20261102-172636,test-web-quick-20261102-172305,
+firebase-unit-20261102-172356,functional-audit-server-20261102}.log`.
+Keep physical-device, two-device iCloud and real delivery checks separate from local automated evidence.
+
 **2026-10-12: Client records and agenda on `claude/practical-dijkstra-hy0d79` (not merged, NOT COMPILED).** Written in a
 Linux cloud container without a Swift toolchain at the owner's request; notes, decisions, scenarios and limits in
 `docs/agent-notes/client-records.md`, stage log "Client records and agenda". The client record is the center
