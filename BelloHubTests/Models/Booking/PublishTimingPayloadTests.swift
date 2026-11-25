@@ -38,6 +38,18 @@ struct PublishTimingPayloadTests {
         #expect(sent.last?.prepMinutes == nil && sent.last?.processingMinutes == nil)
     }
 
+    @Test("A service that asks for a patch test says how long before; others say nothing (D62-12)")
+    func patchTest() {
+        var patch = Service(name: "Lashes", durationMinutes: 90, position: 0)
+        patch.requiresPatchTest = true
+        patch.patchTestHoursBefore = 48
+        var plain = Service(name: "Glow", durationMinutes: 60, position: 1)
+        plain.patchTestHoursBefore = 24
+        let sent = PublishPayloads.profile(makePublishInputs(services: [patch, plain]), now: now).profile.services
+        #expect(sent.first?.patchTestHoursBefore == 48)
+        #expect(sent.last?.patchTestHoursBefore == nil)
+    }
+
     @Test("Processing that does not fit the visit is not sent")
     func misfit() {
         let fields = PublishTimingFields(VisitTiming(processingStartMinutes: 50, processingMinutes: 45),

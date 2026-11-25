@@ -218,7 +218,8 @@ enum PublishPayloads {
             prepMinutes: timing.prepMinutes,
             cleanupMinutes: timing.cleanupMinutes,
             processingStartMinutes: timing.processingStartMinutes,
-            processingMinutes: timing.processingMinutes
+            processingMinutes: timing.processingMinutes,
+            patchTestHoursBefore: service.requiresPatchTest ? min(max(service.patchTestHoursBefore, 1), 336) : nil
         )
     }
 

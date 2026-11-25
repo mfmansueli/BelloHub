@@ -456,5 +456,6 @@
   "wait.to": "Até",
   "wa.sealFailed": "Olá, {name}, tentei enviar-lhe algo pela sua página, mas não foi possível.",
   "common.noMessageNumber": "{name} ainda não adicionou um número para mensagens nesta página. Contacte {name} da forma habitual.",
-  "bk9.declinedMove": "{name} não pôde passar para {when}. A sua marcação mantém-se na hora abaixo."
+  "bk9.declinedMove": "{name} não pôde passar para {when}. A sua marcação mantém-se na hora abaixo.",
+  "bk2.patchTest": "Este serviço pede um teste de alergia {hours} antes da primeira sessão. Pode marcar já; {name} combina o teste consigo."
 }

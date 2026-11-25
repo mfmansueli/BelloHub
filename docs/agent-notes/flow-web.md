@@ -101,6 +101,14 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   year), Playwright `booking.spec.ts`.
 - Not done: the other public calls on a left address (`getSlots`, `createBooking`, …) answer `NOT_FOUND`; the web
   never makes them, as it switches to the new slug first.
+### 9. D62-12 a patch test is information on the web, never a block (SET-10)
+- Server: `ServicePublishSchema.patchTestHoursBefore` (optional, 1..336 h), returned with the public page; API.md and
+  schemas.json (synced to the app test bundle) updated.
+- App (additive): `PublishProfileRequest.Service.patchTestHoursBefore`, sent by `PublishPayloads` only when the
+  service `requiresPatchTest`. Test: `PublishTimingPayloadTests.patchTest`.
+- Web: Bk-2 shows a quiet notice under the services when the chosen one asks for it (`patch-test`, new key
+  `bk2.patchTest`, "This service asks for a patch test 48 hours before the first visit. You can book now; {name} will
+  arrange the test with you."); Continue stays enabled. Mock: Protocol 360. Playwright `booking.spec.ts`.
 
 ## Decisions for the owner
 - CROSS-SYSTEM-12: an unanswered verified booking request is released 48 hours after it was made, or at the visit start if sooner; the client gets an e-mail "not confirmed in time" with her booking page. Change `VERIFIED_REQUEST_HOURS` in firebase/functions/src/config/limits.ts to tune it.
@@ -116,5 +124,6 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)
 - E-mail templates (firebase/functions/src/messaging/emailTemplates.ts): `bookingReminder`, `rescheduleDeclined`, `requestExpired` (new, all twelve written languages)
 - `bk10.sentText`, `cl3.sentText`, `cl9.doneAskedText` (rewritten: no WhatsApp promise), `bk9.declinedMove` (new)
+- `bk2.patchTest` (new; pt-BR uses "agendar", pt-PT "marcar")
 
 ## Left for the coordinator

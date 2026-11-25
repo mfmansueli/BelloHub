@@ -89,7 +89,8 @@ function base(slug: string, inboxKey: InboxKey, overrides: Partial<WireProfile> 
       { id: 'glow', name: 'Glow Facial', durationMinutes: 60, price: { display: 'show', amount: 70 } },
       { id: 'brazilian', name: 'Brazilian Glow', durationMinutes: 90, price: { display: 'show', amount: 120 } },
       { id: 'deep', name: 'Deep Cleansing', durationMinutes: 75, price: { display: 'startingFrom', amount: 80 } },
-      { id: 'p360', name: 'Protocol 360', durationMinutes: 120, price: { display: 'onRequest' } },
+      // D62-12: a patch test is information on the page, never a block.
+      { id: 'p360', name: 'Protocol 360', durationMinutes: 120, price: { display: 'onRequest' }, patchTestHoursBefore: 48 },
     ],
     addOns: [
       { id: 'brow', name: 'Eyebrow tint', minutes: 15, priceText: '+ R$ 20' },

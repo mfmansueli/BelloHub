@@ -456,5 +456,6 @@
   "wait.to": "Bis",
   "wa.sealFailed": "Hallo {name}, ich wollte Ihnen über Ihre Seite etwas schicken, aber es hat nicht geklappt.",
   "common.noMessageNumber": "{name} hat auf dieser Seite noch keine Nummer für Nachrichten hinterlegt. Bitte erreichen Sie {name} wie gewohnt.",
-  "bk9.declinedMove": "{name} konnte den Termin nicht auf {when} verschieben. Ihr Termin bleibt zur Zeit unten."
+  "bk9.declinedMove": "{name} konnte den Termin nicht auf {when} verschieben. Ihr Termin bleibt zur Zeit unten.",
+  "bk2.patchTest": "Für diese Leistung wird {hours} vor dem ersten Termin ein Verträglichkeitstest erbeten. Sie können jetzt buchen; {name} vereinbart den Test mit Ihnen."
 }

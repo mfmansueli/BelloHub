@@ -206,6 +206,17 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await expect(page.getByTestId('approval')).toHaveCount(0);
   });
 
+  test('a service that asks for a patch test says so, and the booking goes on (D62-12)', async ({ page, slugFor }) => {
+    await open(page, `/${slugFor('maria')}/service`);
+    await page.getByTestId('option-p360').click();
+    await expect(page.getByTestId('patch-test')).toContainText(/patch test 48 hours before/i);
+    await page.getByTestId('option-glow').click();
+    await expect(page.getByTestId('patch-test')).toHaveCount(0);
+    await page.getByTestId('option-p360').click();
+    await page.getByRole('button', { name: /continue/i }).click();
+    await expect(page).toHaveURL(/\/time$/);
+  });
+
   test('an address she left opens her new page and the address bar shows the new one (D62-10)', async ({ page, slugFor }) => {
     const slug = slugFor('maria');
     await open(page, `/moved-${slug}/find`);

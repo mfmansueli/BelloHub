@@ -1892,6 +1892,11 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 720
+                  },
+                  "patchTestHoursBefore": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 336
                   }
                 },
                 "required": [
@@ -3506,6 +3511,11 @@
                     "type": "integer",
                     "minimum": 0,
                     "maximum": 720
+                  },
+                  "patchTestHoursBefore": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 336
                   }
                 },
                 "required": [

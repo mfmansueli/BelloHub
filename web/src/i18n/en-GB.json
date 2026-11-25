@@ -456,5 +456,6 @@
   "wait.to": "To",
   "wa.sealFailed": "Hello {name}, I tried to send you something from your page, but it did not go through.",
   "common.noMessageNumber": "{name} has not added a number for messages on this page yet. Please contact {name} the way you usually do.",
-  "bk9.declinedMove": "{name} could not move it to {when}. Your appointment stays at the time below."
+  "bk9.declinedMove": "{name} could not move it to {when}. Your appointment stays at the time below.",
+  "bk2.patchTest": "This service asks for a patch test {hours} before the first visit. You can book now; {name} will arrange the test with you."
 }

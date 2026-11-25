@@ -449,5 +449,6 @@
   "wait.to": "Sampai",
   "wa.sealFailed": "Halo {name}, saya mencoba mengirim sesuatu dari halaman Anda, tetapi tidak berhasil.",
   "common.noMessageNumber": "{name} belum menambahkan nomor untuk pesan di halaman ini. Silakan hubungi {name} seperti biasa Anda lakukan.",
-  "bk9.declinedMove": "{name} belum bisa memindahkannya ke {when}. Janji temu Anda tetap pada waktu di bawah."
+  "bk9.declinedMove": "{name} belum bisa memindahkannya ke {when}. Janji temu Anda tetap pada waktu di bawah.",
+  "bk2.patchTest": "Layanan ini meminta tes alergi {hours} sebelum kunjungan pertama. Anda bisa memesan sekarang; {name} akan mengatur tesnya dengan Anda."
 }

@@ -456,5 +456,6 @@
   "wait.to": "Até",
   "wa.sealFailed": "Olá, {name}, tentei te enviar algo pela sua página, mas não foi.",
   "common.noMessageNumber": "{name} ainda não colocou um número para mensagens nesta página. Fale com {name} pelo caminho de sempre.",
-  "bk9.declinedMove": "{name} não pôde mudar para {when}. Seu horário continua o de baixo."
+  "bk9.declinedMove": "{name} não pôde mudar para {when}. Seu horário continua o de baixo.",
+  "bk2.patchTest": "Este serviço pede um teste de alergia {hours} antes da primeira sessão. Você pode agendar agora; {name} combina o teste com você."
 }

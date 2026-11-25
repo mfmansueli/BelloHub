@@ -456,5 +456,6 @@
   "wait.to": "Al",
   "wa.sealFailed": "Ciao {name}, ho provato a inviarti qualcosa dalla tua pagina, ma non è andato a buon fine.",
   "common.noMessageNumber": "{name} non ha ancora aggiunto un numero per i messaggi su questa pagina. Contatta {name} come fai di solito.",
-  "bk9.declinedMove": "{name} non ha potuto spostarlo a {when}. Il tuo appuntamento resta all’orario qui sotto."
+  "bk9.declinedMove": "{name} non ha potuto spostarlo a {when}. Il tuo appuntamento resta all’orario qui sotto.",
+  "bk2.patchTest": "Questo servizio richiede un test di sensibilità {hours} prima della prima seduta. Puoi prenotare ora; {name} concorderà il test con te."
 }

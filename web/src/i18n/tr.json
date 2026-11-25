@@ -456,5 +456,6 @@
   "wait.to": "Bitiş",
   "wa.sealFailed": "Merhaba {name}, sayfanızdan size bir şey göndermeye çalıştım ama gitmedi.",
   "common.noMessageNumber": "{name} bu sayfaya henüz mesaj için bir numara eklemedi. Lütfen {name} ile her zamanki yoldan iletişime geçin.",
-  "bk9.declinedMove": "{name} randevuyu {when} saatine taşıyamadı. Randevunuz aşağıdaki saatte kalıyor."
+  "bk9.declinedMove": "{name} randevuyu {when} saatine taşıyamadı. Randevunuz aşağıdaki saatte kalıyor.",
+  "bk2.patchTest": "Bu hizmet ilk randevudan {hours} önce bir alerji testi ister. Şimdi randevu alabilirsiniz; {name} testi sizinle ayarlayacak."
 }

@@ -97,6 +97,14 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
         ))}
       </fieldset>
 
+      {/* D62-12: a patch test is information, never a block; she arranges it with the client. */}
+      {((hours) =>
+        hours === undefined ? null : (
+          <Notice kind="quiet" icon="info" testId="patch-test">
+            {t('bk2.patchTest', { name: profile.firstName, hours: format.hours(hours) })}
+          </Notice>
+        ))(profile.services.find((candidate) => candidate.id === draft.serviceId)?.patchTestHoursBefore)}
+
       {profile.addOns.length === 0 ? null : (
         <fieldset>
           <legend class="section">{t('bk2.addOns')}</legend>
