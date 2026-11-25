@@ -50,7 +50,7 @@ Não vendemos dados pessoais e não os compartilhamos para publicidade.
 Eles tratam os dados apenas para prestar o próprio serviço e estão sujeitos a termos de tratamento de dados. Avisamos os profissionais no aplicativo antes de incluir ou trocar algum.
 
 ## 8. Transferência internacional
-Nossos servidores ficam na União Europeia. Ao usar o Bello Hub no Brasil, os dados de agendamento são transferidos para a União Europeia para operar o serviço, com base no art. 33 da LGPD e nas cláusulas contratuais padrão e garantias que cada provedor oferece, observada a regulamentação da ANPD. Os dados clínicos nunca chegam legíveis aos nossos servidores.
+Nossos servidores ficam na União Europeia. Ao usar o Bello Hub no Brasil, os dados de agendamento são transferidos para a União Europeia para operar o serviço, com base no art. 33 da LGPD e nas cláusulas contratuais padrão e garantias que cada provedor oferece, observada a regulamentação da ANPD. As respostas de saúde e as fichas dos clientes nunca chegam legíveis aos nossos servidores.
 
 ## 9. Por quanto tempo guardamos
 - Agendamentos, os pedidos ligados a eles e o link pessoal: até 7 dias depois do atendimento.

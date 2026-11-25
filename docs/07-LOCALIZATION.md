@@ -17,9 +17,9 @@ Localization is not translation at the end: **every string is written in all fou
 | `en-GB` | English (UK) | UK, Ireland, Australia, New Zealand, South Africa, India | LTR | friendly, British spelling (*colour, organise, programme*) | **Derived** from `en` (§2.3) |
 | `it` | Italian | Italy | LTR | app: *tu*; client web pages: *tu* (beauty sector register) | Written natively |
 | `fr` | French | France (also Belgium, Switzerland, Canada fall back to it) | LTR | **vous** everywhere | Written natively |
-| `de` | German | Germany, Austria, Switzerland | LTR | app for the professional: *du*; **client web pages: *Sie*** | Written natively |
+| `de` | German | Germany, Austria, Switzerland | LTR | app for the professional: *du*; **client web pages and every legal text: *Sie*** (§4.6) | Written natively |
 | `tr` | Turkish | Turkey | LTR | polite *siz* | Written natively |
-| `id` | Indonesian | Indonesia | LTR | app: *kamu*; client web pages: *Anda* | Written natively |
+| `id` | Indonesian | Indonesia | LTR | app: *kamu*; client web pages and every legal text: *Anda* (§4.6) | Written natively |
 | `hi` | Hindi (Devanagari) | India | LTR | polite *आप*; common English loanwords written in Devanagari where Hindi equivalents sound stiff (*अपॉइंटमेंट*, *क्लाइंट*) | Written natively |
 | `ar` | Arabic (Modern Standard, Gulf-friendly vocabulary) | Saudi Arabia, UAE (and any Arabic device) | **RTL** | polite, plain; **no gendered second person** to anyone (COPY-01, §4.1): verbal nouns and impersonal forms |  Written natively |
 
@@ -178,6 +178,58 @@ fiche", de "Felder der Akte", id *rekam*, hi *उपचार रिकॉर्
 | hi | आप / आप | Devanagari loanwords the trade uses (अपॉइंटमेंट, क्लाइंट, बुकिंग, ट्रीटमेंट); आप + masculine plural (§4.3) |
 | ar | neutral (§4.1) / neutral | Modern Standard with Gulf-friendly words (موعد، الجوال، سجل العميل); Arabic punctuation |
 
+### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
+
+The terms are a contract with a business and carry the data processing agreement; the privacy policy is read by
+professionals and clients alike; the client notice and the data-request page are read by clients. So **every legal text,
+in every document, uses the address the language uses with clients**, which in each of these markets is also the register
+of a contract. In ten languages that is the app's own address; in German and Indonesian the legal texts are more formal
+than the app, on purpose:
+
+| Language | App to the professional | Every legal text (terms, privacy policy, client notice, data requests) | Why |
+|---|---|---|---|
+| de | *du* | **Sie** | German contracts between businesses, and every AVV, are written in *Sie*; she may hand the terms to her Steuerberater or a Datenschutzbeauftragter. Moving from an app's *du* to its contract's *Sie* is ordinary German practice and reads as care, not coldness; a *du* contract would make a business tool read like a consumer app. The privacy policy and the client texts are read by clients, who get *Sie* (§1). |
+| id | *kamu* | **Anda** | Indonesian contracts, policies and official texts use *Anda*; *kamu* in a contract reads like a chat. |
+| fr | *vous* | *vous* | already the register of a contract |
+| it | *tu* | *tu* | the Italian beauty trade and the client pages say *tu*; *Lei* in the terms would read like a bank and give one product two voices. The formality comes from the legal wording, not the pronoun. |
+| tr | *siz* | *siz* | already the register of a contract |
+| pt-PT | no *você*: the verb and *o seu* | the same | the formal third person is already the contract register |
+| pt-BR | *você* | *você* | Brazilian contracts with professionals say *você* |
+| es, es-MX, es-419 | *tú* | *tú* | the beauty trade uses *tú* with clients, and terms of *tú* brands say *tú*; never *usted* |
+| hi | आप | आप | |
+| ar | neutral (§4.1) | neutral (§4.1) | |
+| en, en-GB | *you* | *you* | |
+
+The link in the app that opens the terms says nothing about the address; the switch happens in the document.
+
+Rules for legal wording that came out of the native pass over hi, id, tr and ar (version 2026-11):
+
+- **Every language: no clinical words.** "Clinical information never reaches our servers" became "health answers and
+  client records never reach our servers" in every localization that said it (organizer, not clinician).
+- **tr:** never a case suffix on `{{PROFESSIONAL_NAME}}` (*'in*, *'e*, *'dir*): its vowel harmony depends on the name
+  (Ayşe'nin, Ahmet'in). Write "{{PROFESSIONAL_NAME}} tarafından", "{{PROFESSIONAL_NAME}} ile", "kendi iPhone'unda", or put
+  the suffix on a noun. A token is *belirteç* (not *jeton*); a request that lapses *düşer* (not *serbest bırakılır*);
+  "Availability" of a service is *hizmetin sürekliliği* (*erişilebilirlik* is accessibility). The treatment in running
+  text is *işlem*, because *uygulama* is the app in the same sentence; the glossary compound *uygulama kaydı* stays.
+- **id:** a request accepted is *disetujui* (*diterima* is "received", which the same list also says); a request that
+  lapses *otomatis gugur*; the UU PDP terms: *Pengendali / Prosesor Data Pribadi*, *data pribadi yang bersifat spesifik*,
+  *kegagalan pelindungan data pribadi*, *dasar pemrosesan*; formal verbs (*memberikan*, *menggunakan*), no sentence that
+  starts with a numeral.
+- **hi:** *ट्रीटमेंट*, never *उपचार* (§4.4; the app catalog still uses *उपचार*, see docs/agent-notes/w3-lang.md);
+  "compromised" is *सर्वर में सेंध लगना*, never the calque *समझौता होना*; the Act is named "डिजिटल व्यक्तिगत डेटा संरक्षण
+  अधिनियम, 2023 (DPDP अधिनियम)", its roles *डेटा फ़िड्यूशियरी* and *भारतीय डेटा संरक्षण बोर्ड*; *रिमाइंडर* as on the
+  booking pages; a copy is *कॉपी*.
+- **ar:** the roles are named once with the Saudi PDPL terms in brackets, *المتحكّم (جهة التحكم)* and *المعالِج (جهة
+  المعالجة)*, then the short form; the keyed fingerprint is *بصمة رقمية مولَّدة بمفتاح سري*; replies reach *عنوان الدعم*
+  (an inbox), not *فريق الدعم*; no gendered second person (§4.1), so the past "you paid" is *المبالغ المدفوعة عن حسابك*.
+
+`scripts/check-legal-status.py` applies to the newest version of the four documents in use the client-text style rules of
+`scripts/check-strings.py` (loaded from that file, one owner: glossary words per region, LANG-01 gender, COPY-01 Arabic
+address and punctuation, no gender slashes) and its own `LEGAL_STYLE` list: the LEGAL-REG address per language above,
+the Turkish placeholder suffix, Hindi *उपचार* and the clinical words in every language. Older versions are history a
+professional may have accepted and are never rewritten, so they are not checked.
+
+
 ## 5. Profession catalog
 
 `Resources/Professions/professions-<localization>.json` (flat in the bundle, so the name carries the language): per profession the localized name, suggested services (name, default minutes), suggested tags, default record fields, default follow-up weeks, default contraindications, and terminology options. The prototype's English lists (`Onb-2…Onb-6b`) are the **seed**; write each language natively (Brazil in `16-MARKETS.md` §4; Spain: *esteticista, peluquería, manicura, cejas y pestañas, barbería, micropigmentación y tatuaje, masajista*), not as literal translations. `es-419` and `en-GB` are copies of `es-MX` and `en` with a few names replaced (S3 wrote them in full: the app loads one file per language and never merges). `scripts/check-professions.sh` requires every file to have the same professions, keys, minutes, follow-ups and defaults as English, so a translation can never change behavior; when a language genuinely needs different services, relax that check for it and say why. Mark generated copy `needs_review` for a human native reader (H10). Data, not code: adding a profession never changes Swift. Professions and services that are culturally different are allowed to differ by language (for example henna brows in `hi`/`ar`/`id`, hammam-style massage in `tr`, threading in `hi`); do not add a profession that has no screen support, only catalog entries.
@@ -198,7 +250,7 @@ fiche", de "Felder der Akte", id *rekam*, hi *उपचार रिकॉर्
 
 ## 8. Legal texts (`LEGAL-REVIEW`)
 
-**D55:** consents are the professional's own business; the app only records their status. Bello Hub writes no consent, treatment-agreement, photo-consent or guardian text, so the three consent documents below are no longer produced, shipped or shown anywhere (the 2026-10 drafts stay in `legal/` as history only). The app bundle holds no legal text at all: `BelloHub/Resources/Legal/` and `scripts/sync-legal-resources` / `check-legal-resources` are gone; the app's own consent strings are the `health.consent.*` and `consent.*` keys of `Config/Locale/strings/s4-health-forms.json` (a status record, never a text to sign).
+**D55:** consents are the professional's own business; the app only records their status. Bello Hub writes no consent, treatment-agreement, photo-consent or guardian text, so the three consent documents below are no longer produced, shipped or shown anywhere (the 2026-10 drafts stay in `legal/` as history only). The app bundles only the terms and the privacy policy, copied flat into `BelloHub/Resources/Legal/` by `scripts/sync-legal-resources.sh` and checked by `scripts/check-legal-resources.sh` (`legal/STATUS.md`); it bundles no consent text; the app's own consent strings are the `health.consent.*` and `consent.*` keys of `Config/Locale/strings/s4-health-forms.json` (a status record, never a text to sign).
 
 Stored as versioned documents `legal/<doc>/<localization>/<version>.md`, rendered in the app and on the web, referenced by `textVersion`. **All fourteen localizations get provisional drafts**, but because the legal frameworks differ, write them in **region sets**: Brazil (`pt-BR`, LGPD), Portugal (`pt-PT`), Spain (`es`), Mexico (`es-MX`), Latin America (`es-419`, generic with country notes), United States (`en`), English-speaking markets (`en-GB`, UK GDPR), Italy, France, Germany, Turkey, Indonesia, India (`hi` and `en-GB`), Arabic markets (`ar`). Each draft is marked in file headers and `legal/STATUS.md` (`draft | reviewed`, reviewer, date); the professional-facing app does not show "draft". Start with Brazil and the European core and write them most carefully (D36).
 

@@ -51,7 +51,7 @@ Non vendiamo dati personali e non li condividiamo per pubblicità.
 Trattano i dati solo per fornire il proprio servizio e sono vincolati da condizioni sul trattamento dei dati. Avvisiamo i professionisti nell'app prima di aggiungerne o sostituirne uno.
 
 ## A8. Trasferimenti fuori dall'Europa
-I nostri server sono nell'Unione europea. Quando un fornitore può accedere ai dati da un altro paese, ci basiamo su una decisione di adeguatezza o su clausole contrattuali tipo e sulle misure supplementari che richiedono. Le informazioni cliniche non arrivano mai leggibili sui nostri server.
+I nostri server sono nell'Unione europea. Quando un fornitore può accedere ai dati da un altro paese, ci basiamo su una decisione di adeguatezza o su clausole contrattuali tipo e sulle misure supplementari che richiedono. Le risposte sulla salute e le schede dei clienti non arrivano mai leggibili sui nostri server.
 
 ## A9. Per quanto tempo li conserviamo
 - Prenotazioni, le richieste collegate e il link personale: fino a 7 giorni dopo l'appuntamento.

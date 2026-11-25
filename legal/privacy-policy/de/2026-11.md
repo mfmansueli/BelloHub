@@ -51,7 +51,7 @@ Wir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung wei
 Sie verarbeiten Daten nur, um ihren Dienst zu erbringen, und sind an Bedingungen zur Auftragsverarbeitung gebunden. Bevor wir einen hinzufügen oder ersetzen, informieren wir die Fachkräfte in der App.
 
 ## A8. Übermittlungen außerhalb Europas
-Unsere Server stehen in der Europäischen Union. Kann ein Anbieter aus einem anderen Land auf Daten zugreifen, stützen wir uns auf einen Angemessenheitsbeschluss oder auf Standardvertragsklauseln und die dafür nötigen zusätzlichen Maßnahmen. Klinische Daten erreichen unsere Server nie in lesbarer Form.
+Unsere Server stehen in der Europäischen Union. Kann ein Anbieter aus einem anderen Land auf Daten zugreifen, stützen wir uns auf einen Angemessenheitsbeschluss oder auf Standardvertragsklauseln und die dafür nötigen zusätzlichen Maßnahmen. Gesundheitsangaben und die Akten der Kundschaft erreichen unsere Server nie in lesbarer Form.
 
 ## A9. Speicherdauer
 - Buchungen, die zugehörigen Anfragen und der persönliche Link: bis 7 Tage nach dem Termin.

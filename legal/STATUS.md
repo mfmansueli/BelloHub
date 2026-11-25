@@ -94,7 +94,9 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
 18. **Indonesian and Indian answer times.** The id data-requests text says the professional answers "within the time the
     PDP Law sets" without a number; the hi text keeps 30 days. Confirm both against local rules (DPDP Rules 2025).
 19. **German form of address.** The legal texts use *Sie* to the professional and to clients, as German contracts do,
-    while the app speaks *du* to her. The translator agent should confirm this split.
+    while the app speaks *du* to her. **Confirmed by the translator (2026-11-25, LEGAL-REG, docs/07 section 4.6):** every
+    legal text uses the language's client address, which is also its contract register (de *Sie*, id *Anda*; the other
+    languages match the app); `scripts/check-legal-status.sh` checks it. Notes: docs/agent-notes/w3-lang.md.
 
 <!-- table:start -->
 | Document | Localization | Region set | Version | Status | Framework |
