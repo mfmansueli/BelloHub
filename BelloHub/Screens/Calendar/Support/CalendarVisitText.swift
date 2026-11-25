@@ -42,6 +42,25 @@ struct CalendarVisitText {
         ))
     }
 
+    /// What a visit block flags with its badge (WORK-20): the booking page refused her last move, or never received or
+    /// rejected a visit she added. Nil for a visit that needs nothing, and for one that no longer holds its time.
+    static func attention(of appointment: Appointment) -> LocalizedStringResource? {
+        guard appointment.status.holdsTime else { return nil }
+        if appointment.moveRefusal != nil { return LocalizedStringResource("appointment.moveRefused.title") }
+        switch appointment.manualBookingSyncIssue {
+        case .conflict: return LocalizedStringResource("appointment.manualSync.conflict.title")
+        case .failed: return LocalizedStringResource("appointment.manualSync.failed.title")
+        case nil: return nil
+        }
+    }
+
+    /// The block's VoiceOver label with what its badge flags, so the warning is heard and not only seen.
+    func accessibilityLabel(withAttentionFor appointment: Appointment, clientName: String) -> String {
+        let base = accessibilityLabel(for: appointment, clientName: clientName)
+        guard let attention = Self.attention(of: appointment) else { return base }
+        return "\(base), \(String(localized: attention.localized(in: formatters.locale)))"
+    }
+
     /// What the free hour says to VoiceOver: "Add an appointment at 10:00".
     func addLabel(at date: Date) -> String {
         String(localized: LocalizedStringResource(

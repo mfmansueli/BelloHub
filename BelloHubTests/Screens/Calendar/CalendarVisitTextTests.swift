@@ -37,6 +37,21 @@ struct CalendarVisitTextTests {
         #expect(label.hasPrefix("Client,"))
     }
 
+    @Test("A visit the booking page refused or never received is flagged, and VoiceOver says why (WORK-20)")
+    func attention() {
+        var visit = makeVisit(start: friday("15:00"), minutes: 60)
+        #expect(CalendarVisitText.attention(of: visit) == nil)
+        visit.manualBookingSyncIssue = .failed
+        let text = CalendarVisitText(formatters: formatters)
+        let plain = text.accessibilityLabel(for: visit, clientName: "Ana")
+        let flagged = text.accessibilityLabel(withAttentionFor: visit, clientName: "Ana")
+        #expect(flagged.hasPrefix(plain) && flagged.count > plain.count + 2)
+        visit.manualBookingSyncIssue = .conflict
+        #expect(CalendarVisitText.attention(of: visit) != nil)
+        visit.status = .cancelled
+        #expect(CalendarVisitText.attention(of: visit) == nil, "a closed visit needs nothing")
+    }
+
     @Test("A free hour says what a tap does")
     func addLabel() {
         let label = CalendarVisitText(formatters: formatters).addLabel(at: friday("10:00"))

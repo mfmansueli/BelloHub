@@ -7,7 +7,8 @@ import SwiftUI
 
 /// A visit drawn on the timeline: its time, the client and the service, on the wash of its status with a bar on the
 /// leading edge. One button, one VoiceOver element that reads client, service, day, time and status. The same block
-/// serves the day view (full text) and the week grid (the client's name only, because a column is narrow).
+/// serves the day view (full text) and the week grid (the client's name only, because a column is narrow). A visit the
+/// booking page refused or never received carries a badge (WORK-20), said in its VoiceOver label too.
 struct VisitBlock: View {
     enum Density {
         case full
@@ -35,6 +36,7 @@ struct VisitBlock: View {
                 Spacer(minLength: 0)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .overlay(alignment: .topTrailing) { if CalendarVisitText.attention(of: appointment) != nil { badge } }
             .background(style.background)
             .clipShape(RoundedRectangle(
                 cornerRadius: density == .full ? Radius.control : Radius.block, style: .continuous
@@ -42,7 +44,7 @@ struct VisitBlock: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(Text(verbatim: text.accessibilityLabel(for: appointment, clientName: clientName)))
+        .accessibilityLabel(Text(verbatim: text.accessibilityLabel(withAttentionFor: appointment, clientName: clientName)))
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
         .contextMenu {
             // A completed visit or a no-show is history: no menu brings it back to "booked".
@@ -52,6 +54,16 @@ struct VisitBlock: View {
                 Button(role: .destructive, action: onCancel) { Text("calendar.visit.cancel") }
             }
         }
+    }
+
+    /// The amber mark of a visit that needs her: the appointment says what and offers the step.
+    private var badge: some View {
+        Image(systemName: "exclamationmark.circle.fill")
+            .font(.system(size: density == .full ? 15 : 10, weight: .semibold))
+            .foregroundStyle(Palette.amberText)
+            .padding(density == .full ? Spacing.xs : 1)
+            .accessibilityHidden(true)
+            .accessibilityIdentifier("calendar.visit.badge")
     }
 
     @ViewBuilder
