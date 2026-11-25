@@ -294,7 +294,7 @@ describe('push payloads (docs/11 section 7)', () => {
     const message = buildFcmMessage('token-123', { kind: 'bookingLate', id: 'b1' });
 
     expect(message.apns?.headers?.['apns-priority']).toBe('10');
-    expect(message.apns?.payload?.aps.customData).toEqual({ 'interruption-level': 'time-sensitive' });
+    expect(message.apns?.payload?.aps['interruption-level']).toBe('time-sensitive');
   });
 
   it('has a localization key for every alert kind, all under push.*', () => {

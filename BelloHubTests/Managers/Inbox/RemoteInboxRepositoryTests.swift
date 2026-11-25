@@ -57,6 +57,26 @@ struct RemoteInboxRepositoryTests {
         #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
     }
 
+    @Test("Her notification choices match the server's schema, with no quiet hours left out (SET-02)")
+    func notificationPrefs() async throws {
+        let rig = Rig()
+        rig.client.answer("setNotificationPrefs", with: #"{"ok":true}"#)
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: false, cancellations: true, quietHours: QuietHoursWindow(fromMinutes: 1_320, untilMinutes: 420),
+            timeZoneID: "America/Sao_Paulo"
+        ))
+        try await rig.repository.setNotificationPrefs(ServerNotificationPrefs(
+            newBookings: true, cancellations: true, quietHours: nil, timeZoneID: "Europe/Lisbon"
+        ))
+        let calls = rig.client.calls
+        #expect(calls.count == 2)
+        for call in calls {
+            #expect(call.function == "setNotificationPrefs")
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        #expect(calls.last?.object["quietHours"] == nil)
+    }
+
     @Test("More bookings than one page all arrive, each once, even when several share a start")
     func pages() async throws {
         let rig = Rig()

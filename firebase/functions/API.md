@@ -765,7 +765,19 @@ List with a Firestore query on `inbox/{uid}/items` (metadata and small envelopes
 ```ts
 registerDevice:   req { fcmToken: string; platform: "ios"; locale?: LocaleId }   res { ok: true }
 unregisterDevice: req { fcmToken: string }                                        res { ok: true }
+setNotificationPrefs: req { newBookings: boolean; cancellations: boolean;
+                            quietHours?: { fromMinutes: number; untilMinutes: number } /* 0...1439, from local midnight */;
+                            timeZoneID: TimeZoneId }
+                      res { ok: true }
 ```
+`setNotificationPrefs` (SET-02): her "New bookings" and "Cancellations" switches and her quiet hours, stored as
+`accounts/{uid}.notificationPrefs` (replaced as a whole; absent means every alert and no quiet hours). The pushes of
+section 7 follow them: "New bookings" off skips `booking`/`new`, "Cancellations" off skips `booking`/`cancelled`; a
+request, a move, a confirmation, a reschedule request and the waitlist always come. Inside her quiet hours (in
+`timeZoneID`, a window with `fromMinutes` after `untilMinutes` crosses midnight) an alert is sent **passive** (no sound,
+`interruption-level: passive`). Never skipped or quieted: anything about a visit **today** (a booking, request, move or
+cancellation whose visit starts today, before or after a move), a client running late, and the silent mailbox push.
+Owner-written on purpose: it only decides what reaches her own phone. Limit: the owner-call rate.
 
 ### 6.7 Deletion (D30)
 
@@ -812,6 +824,10 @@ a unit test fails when it drifts from `PUSH_ALERT_KEYS`), copied into the iOS te
 `scripts/sync-server-contract.sh`, and an iOS test checks the catalog against it. A new key ships in the app first,
 then on the server.
 
+Her notification choices (`setNotificationPrefs`, 6.6) apply first: a push she switched off is not sent, one inside her
+quiet hours carries no sound and `interruption-level: passive`; `bookingLate` carries `interruption-level:
+time-sensitive`. A visit she added by hand (`registerManualBooking`, origin `manual`) is never pushed back to her.
+
 Invalid tokens are removed from `devices/{uid}/tokens` automatically.
 
 ## 8. What the app may read from Firestore directly (rules in `firebase/firestore.rules`)
@@ -820,7 +836,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 
 | Path | Read | Contents (selected fields) |
 |---|---|---|
-| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
+| `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
 | `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `createdAt`, `updatedAt`, `purgeAt` |
@@ -869,6 +885,6 @@ Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
-`deleteClientServerData` `deleteAccount`
+`setNotificationPrefs` `deleteClientServerData` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

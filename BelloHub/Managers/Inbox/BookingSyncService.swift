@@ -62,6 +62,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored var ledger = LinkChangeLedger()
     /// D61: the "hold new online clients" value this session already queued (+NewClientHold).
     @ObservationIgnored var sentNewClientHold: Bool?
+    /// SET-02: the notification choices this session already queued (+NotificationPrefs).
+    @ObservationIgnored var sentNotificationPrefs: ServerNotificationPrefs?
     /// D61: new clients from the booking page were saved, so the registration gate reads its count again.
     @ObservationIgnored var clientsDidArrive: (@MainActor () async -> Void)?
 
@@ -128,6 +130,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         answering = []
         slotTaken = []
         sentNewClientHold = nil
+        sentNotificationPrefs = nil
         lastFailure = nil
         errorMessage = nil
         isLoading = true
@@ -326,6 +329,8 @@ extension BookingSyncService {
             didFailOnlineBooking(phone: phone, failure: failure)
         case (.setHoldNewClients, .failed):
             didFailNewClientHold()
+        case (.setNotificationPrefs, .failed):
+            didFailNotificationPrefs()
         case (.moveBookingByOwner(let bookingID, let startsAt), .failed(let failure)):
             didRefuseMove(bookingID: bookingID, attemptedStart: startsAt, failure: failure)
         case (let kind, _) where kind.changedBookingID != nil:

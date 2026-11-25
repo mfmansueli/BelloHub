@@ -18,6 +18,11 @@ export interface PushMessage {
   id: string;
   /** Only for `booking`: what happened. Missing means `new` (the meaning the key had before events existed). */
   event?: BookingPushEvent;
+  /**
+   * SET-02: inside her quiet hours the alert is passive (no sound, the screen stays dark; it waits in Notification
+   * Center). Set by `notifyOwner`, never by a caller.
+   */
+  passive?: true;
 }
 
 export interface PushTarget {

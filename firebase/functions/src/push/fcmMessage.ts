@@ -24,6 +24,7 @@ export function buildFcmMessage(token: string, message: PushMessage): Message {
   }
   const key = PUSH_ALERT_KEYS[pushAlertOf(message) ?? 'booking.new'];
   const urgent = message.kind === 'bookingLate';
+  const passive = message.passive === true && !urgent;
   return {
     token,
     data,
@@ -32,9 +33,12 @@ export function buildFcmMessage(token: string, message: PushMessage): Message {
       payload: {
         aps: {
           alert: { locKey: key },
-          sound: 'default',
-          // A client running late is urgent and ignores quiet hours (docs/05 NotificationPrefs).
-          ...(urgent ? { customData: { 'interruption-level': 'time-sensitive' } } : {})
+          // Inside her quiet hours (SET-02): no sound, and `passive` keeps the screen dark; it waits in the list.
+          ...(passive ? {} : { sound: 'default' }),
+          // `interruption-level` is an aps key of its own (the SDK copies unknown aps keys as they are). A client
+          // running late is urgent and ignores quiet hours (docs/05 NotificationPrefs).
+          ...(urgent ? { 'interruption-level': 'time-sensitive' } : {}),
+          ...(passive ? { 'interruption-level': 'passive' } : {})
         }
       }
     }

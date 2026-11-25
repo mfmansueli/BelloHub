@@ -43,6 +43,9 @@ struct OfflineInboxRepository: InboxRepository {
         throw BookingRepositoryError.notPublishedYet
     }
     func setHoldNewClients(_ hold: Bool) async throws { throw BookingRepositoryError.notPublishedYet }
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        throw BookingRepositoryError.notPublishedYet
+    }
     func mailboxItems(uid: String) async throws -> [MailboxItem] { [] }
     func mailboxItem(id: String) async throws -> MailboxItem { throw BookingRepositoryError.notPublishedYet }
     func acknowledgeMailboxItem(id: String) async throws { throw BookingRepositoryError.notPublishedYet }

@@ -23,6 +23,7 @@ import { reserveRegistrations } from '../owner/reserveRegistrations.js';
 import { respondBookingRequest } from '../owner/respondBookingRequest.js';
 import { respondRescheduleRequest } from '../owner/respondRescheduleRequest.js';
 import { setHoldNewClients } from '../owner/setHoldNewClients.js';
+import { setNotificationPrefs } from '../owner/setNotificationPrefs.js';
 import { setOnlineBookingStopped } from '../owner/setOnlineBookingStopped.js';
 import { mintManageLink } from '../owner/mintManageLink.js';
 import { registerManualBooking } from '../owner/registerManualBooking.js';
@@ -62,7 +63,8 @@ export const USE_CASES: readonly AnyUseCase[] = [
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
   moveBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
-  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, deleteClientServerData, deleteAccount
+  getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
+  deleteAccount
 ];
 
 export const USE_CASE_NAMES: readonly string[] = USE_CASES.map((useCase) => useCase.name);

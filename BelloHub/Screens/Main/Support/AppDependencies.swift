@@ -56,6 +56,8 @@ struct AppDependencies {
         // and clients who arrive from the booking page change the count.
         registration.newClientHold = inbox.bookings
         inbox.bookings.clientsDidArrive = { [weak registration] in await registration?.refreshUsage() }
+        // SET-02: her New bookings / Cancellations switches and quiet hours reach the server's pushes.
+        notificationSettings.serverPrefs = inbox.bookings
         return self
     }
 

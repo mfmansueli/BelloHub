@@ -50,6 +50,8 @@ actor UITestInboxRepository: InboxRepository {
     private(set) var devices: [String] = []
     /// What the app last sent with `setHoldNewClients` (D61).
     private(set) var holdsNewClients: Bool?
+    /// What the app last sent with `setNotificationPrefs` (SET-02).
+    private(set) var notificationPrefs: ServerNotificationPrefs?
 
     init(
         scenario: Scenario, publicKey: @escaping @Sendable @MainActor () throws -> InboxPublicKey,
@@ -202,6 +204,10 @@ actor UITestInboxRepository: InboxRepository {
 
     func setHoldNewClients(_ hold: Bool) async throws {
         holdsNewClients = hold
+    }
+
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        notificationPrefs = prefs
     }
 
     func markClientConfirmed(bookingId: String) async throws {

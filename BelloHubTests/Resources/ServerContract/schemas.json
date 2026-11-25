@@ -4781,6 +4781,65 @@
       "additionalProperties": false
     }
   },
+  "setNotificationPrefs": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "newBookings": {
+          "type": "boolean"
+        },
+        "cancellations": {
+          "type": "boolean"
+        },
+        "quietHours": {
+          "type": "object",
+          "properties": {
+            "fromMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            },
+            "untilMinutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1439
+            }
+          },
+          "required": [
+            "fromMinutes",
+            "untilMinutes"
+          ],
+          "additionalProperties": false
+        },
+        "timeZoneID": {
+          "type": "string",
+          "maxLength": 64
+        }
+      },
+      "required": [
+        "newBookings",
+        "cancellations",
+        "timeZoneID"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "ok"
+      ],
+      "additionalProperties": false
+    }
+  },
   "setOnlineBookingStopped": {
     "access": "owner",
     "input": {

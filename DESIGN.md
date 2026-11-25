@@ -655,9 +655,11 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   system's in-app browser (`SafariView`, full-screen cover). A "How clients reach you" section holds "WhatsApp for
   clients" (`bookingSettings.whatsAppRow` → `ClientWhatsAppView`: `clientWhatsApp.{numberField,saveButton,hideButton,
   hiddenNotice}`), prefilled with her sign-in phone and published with the page (D62-1); Account calls its phone fact
-  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations are replaced by
-  one line (`notificationSettings.fromPageNote`) until the server reads them; Client check-ins and Follow-ups due
-  raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
+  "Sign-in phone". Notification settings show only switches that act: New bookings and Cancellations
+  (`notificationSettings.{newBookingsSwitch,cancellationsSwitch}`) are read by the server's pushes (SET-02,
+  `setNotificationPrefs`), with one line under them on what always comes (`notificationSettings.fromPageNote`:
+  requests, changes, anything about today's visits); inside quiet hours the server's alerts arrive silently, a client
+  running late and today's visits still ring; Client check-ins and Follow-ups due raise local alerts. AI settings hide Voice notes, Organize with the assistant and Delete recordings (D62-11).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.

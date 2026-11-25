@@ -308,6 +308,19 @@ export const registerDevice = {
   output: OkSchema
 };
 
+/** SET-02: her notification choices for the pushes; quiet hours in minutes from local midnight of `timeZoneID`. */
+export const setNotificationPrefs = {
+  input: z.strictObject({
+    newBookings: z.boolean(),
+    cancellations: z.boolean(),
+    quietHours: z
+      .strictObject({ fromMinutes: z.number().int().min(0).max(1439), untilMinutes: z.number().int().min(0).max(1439) })
+      .optional(),
+    timeZoneID: TimeZoneId
+  }),
+  output: OkSchema
+};
+
 export const unregisterDevice = {
   input: z.strictObject({ fcmToken: z.string().min(20).max(4096) }),
   output: OkSchema

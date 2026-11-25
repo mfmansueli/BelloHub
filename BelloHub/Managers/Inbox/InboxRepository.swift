@@ -54,6 +54,9 @@ protocol InboxRepository: Sendable {
     /// D61 (`setHoldNewClients`): while `hold` is on, a new phone that books online waits for her approval. Her iPhone
     /// decides it (D59); setting the same value again is harmless.
     func setHoldNewClients(_ hold: Bool) async throws
+    /// SET-02 (`setNotificationPrefs`): her "New bookings" and "Cancellations" switches and quiet hours, so the pushes
+    /// the server sends follow them. The whole choice is replaced; the same value again is harmless.
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws
 
     /// The sealed items waiting for her, metadata and small envelopes.
     func mailboxItems(uid: String) async throws -> [MailboxItem]

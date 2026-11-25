@@ -145,6 +145,10 @@ struct RemoteInboxRepository: InboxRepository {
         let _: Acknowledged = try await perform("setHoldNewClients", HoldNewClientsRequest(hold: hold))
     }
 
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let _: Acknowledged = try await perform("setNotificationPrefs", prefs)
+    }
+
     func mailboxItem(id: String) async throws -> MailboxItem {
         let answer: MailboxItemAnswer = try await perform("getMailboxItem", ItemIDRequest(itemId: id))
         return MailboxItem(

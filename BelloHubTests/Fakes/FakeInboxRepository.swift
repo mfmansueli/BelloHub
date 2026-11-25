@@ -175,6 +175,11 @@ actor FakeInboxRepository: InboxRepository {
         try write("setHoldNewClients:\(hold)")
     }
 
+    func setNotificationPrefs(_ prefs: ServerNotificationPrefs) async throws {
+        let quiet = prefs.quietHours.map { "\($0.fromMinutes)-\($0.untilMinutes)" } ?? "none"
+        try write("setNotificationPrefs:\(prefs.newBookings):\(prefs.cancellations):\(quiet)")
+    }
+
     /// Bookings `bookings(uid:since:)` leaves out, as if they sat outside the window (still served by id).
     private var unlisted: Set<String> = []
 
