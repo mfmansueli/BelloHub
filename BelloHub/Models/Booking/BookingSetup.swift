@@ -23,6 +23,10 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
     /// Where she works ("Where you work"): nil until she saves an address. Optional and added later, so a setup stored
     /// before it reads as nil.
     var location: BusinessLocation?
+    /// "WhatsApp for clients" (D62-1): the number every "message her" button of the page opens. Nil until she chose
+    /// one (her sign-in phone stands in, `ClientWhatsApp`); empty when she chose to show none. Added later, so a setup
+    /// stored before it reads as nil.
+    var clientWhatsAppE164: String?
     var updatedAt: Date
 
     init(
@@ -31,6 +35,7 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
         noShow: NoShowPolicy = .standard,
         slug: String? = nil,
         location: BusinessLocation? = nil,
+        clientWhatsAppE164: String? = nil,
         updatedAt: Date
     ) {
         self.id = Self.singletonID
@@ -39,6 +44,7 @@ struct BookingSetup: Identifiable, Hashable, Codable, Sendable {
         self.noShow = noShow
         self.slug = slug
         self.location = location
+        self.clientWhatsAppE164 = clientWhatsAppE164
         self.updatedAt = updatedAt
     }
 

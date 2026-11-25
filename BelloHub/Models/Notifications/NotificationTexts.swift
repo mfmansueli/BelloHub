@@ -22,6 +22,9 @@ struct NotificationTexts: Sendable {
     let recordsToWriteTitle: String
     /// "2 visits are waiting for their record".
     let recordsToWriteBody: @Sendable (Int) -> String
+    let followUpsDueTitle: String
+    /// "2 clients are due to come back".
+    let followUpsDueBody: @Sendable (Int) -> String
 
     static func localized(in locale: Locale) -> NotificationTexts {
         NotificationTexts(
@@ -59,6 +62,14 @@ struct NotificationTexts: Sendable {
             recordsToWriteBody: { count in
                 LocalizedStringResource(
                     "notification.recordsToWrite.body", defaultValue: "\(count) visits are waiting for their record."
+                ).resolved(in: locale)
+            },
+            followUpsDueTitle: LocalizedStringResource(
+                "notification.followUpsDue.title", defaultValue: "Follow-ups due"
+            ).resolved(in: locale),
+            followUpsDueBody: { count in
+                LocalizedStringResource(
+                    "notification.followUpsDue.body", defaultValue: "\(count) clients are due to come back."
                 ).resolved(in: locale)
             }
         )

@@ -6,7 +6,8 @@
 import Foundation
 
 /// Decides which local notifications the iPhone schedules: the next-visit reminder to the professional, birthdays (the
-/// day before), the daily summary and "reminders ready" (the evening before, D31). Pure: `now` and the calendar (the
+/// day before), the daily summary, "reminders ready" (the evening before, D31), "records to complete" and "follow-ups
+/// due" (the morning a client's return falls due). Pure: `now` and the calendar (the
 /// business time zone) come in, and the texts come from `NotificationTexts`, which cannot carry a name.
 ///
 /// Quiet hours hold a notification until the window ends, or drop it when that would be too late to matter. The urgent
@@ -21,6 +22,10 @@ enum NotificationPlanner {
         var prefs: NotificationPrefs
         /// Visits waiting for their record right now (`RecordPending`): only the count reaches the planner.
         var recordsToWrite = 0
+        /// Every visit she has (past ones included) and her services, for "follow-ups due": the rule needs each
+        /// client's last completed visit and its service's interval. Empty when the switch is off.
+        var history: [Appointment] = []
+        var services: [Service] = []
     }
 
     /// Minutes before a visit that the professional is told.
@@ -31,6 +36,8 @@ enum NotificationPlanner {
     static let dailySummaryMinutes = 8 * 60
     /// "Records to complete" arrives at this time, at the end of a working day (minutes from midnight).
     static let recordsToWriteMinutes = 19 * 60
+    /// "Follow-ups due" arrives at this time on the day a client's return falls due (minutes from midnight).
+    static let followUpsDueMinutes = 10 * 60
     /// How many days ahead the planner looks. The phone keeps only 64 pending notifications, so the plan is rebuilt
     /// after every calendar change and every time the app opens.
     static let horizonDays = 14
@@ -44,6 +51,7 @@ enum NotificationPlanner {
         if input.prefs.dailySummary { planned += dailySummaries(input, texts: texts) }
         if input.prefs.clientRemindersEnabled { planned += remindersReady(input, texts: texts) }
         if input.prefs.recordsToWrite { planned += recordsToWrite(input, texts: texts) }
+        if input.prefs.followUpsDue { planned += followUpsDue(input, texts: texts) }
         return Array(planned.sorted { ($0.fireDate, $0.id) < ($1.fireDate, $1.id) }.prefix(maximumCount))
     }
 
@@ -158,6 +166,35 @@ enum NotificationPlanner {
             id: "\(PlannedNotification.identifierPrefix)recordsToWrite", kind: .recordsToWrite, fireDate: delivery,
             title: texts.recordsToWriteTitle, body: texts.recordsToWriteBody(input.recordsToWrite)
         )]
+    }
+
+    /// One notification on each coming day on which at least one client's return falls due (her service's follow-up
+    /// interval after her last completed visit, with nothing booked: `FollowUpPlanner.dueFollowUps`). Clients already
+    /// overdue are not announced again: they wait in Follow-ups, so the phone does not repeat itself every morning.
+    private static func followUpsDue(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
+        let today = input.calendar.startOfDay(for: input.now)
+        guard let horizon = input.calendar.date(byAdding: .day, value: horizonDays, to: today) else { return [] }
+        let booked = Set(input.history.filter { $0.status.holdsTime && $0.startsAt >= input.now }.map(\.clientID))
+        // Evaluated at the end of the horizon so returns that fall due in the coming days are known now; a client
+        // with a visit booked from today on is left out (the rule itself would only look past the horizon).
+        let due = FollowUpPlanner.dueFollowUps(
+            clients: input.clients, appointments: input.history, services: input.services, now: horizon,
+            calendar: input.calendar
+        )
+        .filter { !booked.contains($0.clientID) && $0.dueSince >= today && $0.dueSince < horizon }
+        let byDay = Dictionary(grouping: due) { input.calendar.startOfDay(for: $0.dueSince) }
+        return byDay.compactMap { day, followUps -> PlannedNotification? in
+            guard let fire = time(followUpsDueMinutes, on: day, calendar: input.calendar), fire > input.now,
+                  let delivery = deliveryDate(
+                    kind: .followUpsDue, fireAt: fire, visitStartsAt: nil, window: input.prefs.quietHours,
+                    calendar: input.calendar
+                  ) else { return nil }
+            return PlannedNotification(
+                id: "\(PlannedNotification.identifierPrefix)followUpsDue.\(key(of: day, calendar: input.calendar))",
+                kind: .followUpsDue, fireDate: delivery, title: texts.followUpsDueTitle,
+                body: texts.followUpsDueBody(Set(followUps.map(\.clientID)).count)
+            )
+        }
     }
 
     // MARK: - Helpers

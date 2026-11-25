@@ -45,12 +45,6 @@ struct ProductEditorSheet: View {
                         title: Text("products.editor.note"), text: $draft.note, prompt: "products.editor.notePrompt",
                         identifier: "productEditor.noteField"
                     )
-                    ListCard(dividerInset: Spacing.md) {
-                        ToggleRow(
-                            title: text("products.editor.share"), subtitle: text("products.editor.shareHint"),
-                            isOn: $draft.sharedWithClient, identifier: "productEditor.shareToggle"
-                        )
-                    }
                     if let product = mode.product { deleteButton(for: product) }
                 }
                 .padding(.horizontal, Spacing.gutter)
@@ -145,10 +139,6 @@ struct ProductEditorSheet: View {
         if issues.contains(.nameTaken) { return "products.error.nameTaken" }
         if issues.contains(.nameTooLong) { return "services.error.nameTooLong" }
         return nil
-    }
-
-    private func text(_ key: LocalizedStringResource) -> String {
-        String(localized: key.localized(in: locale))
     }
 
     // MARK: - Actions
