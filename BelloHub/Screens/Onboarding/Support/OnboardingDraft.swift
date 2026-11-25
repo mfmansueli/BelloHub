@@ -58,6 +58,10 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     /// The starting point from what the phone says about its owner: the business region is the device region (or the
     /// closest preset), the language is the closest of the fourteen, and the time zone is the phone's when the region
     /// uses it. She can change region and language later (7.2).
+    ///
+    /// A device region with no preset (the Netherlands) borrows the closest preset by language, but keeps its own
+    /// currency and time zone (docs/16 section 1: "NL gets en-GB + EUR"): prices in pounds and London hours would be
+    /// wrong from her first service.
     static func initial(
         regions: RegionCatalog, deviceRegion: String?, languageCode: String?, preferredLanguages: [String],
         deviceTimeZoneID: String
@@ -65,8 +69,14 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
         let preset = regions.preset(deviceRegion: deviceRegion, languageCode: languageCode)
         let localization = AppLocalization.resolve(preferredLanguages: preferredLanguages, regionCode: deviceRegion)
             ?? AppLocalization(rawValue: preset.defaultLocalization) ?? .en
-        let timeZoneID = preset.timeZones.contains(deviceTimeZoneID)
+        let hasOwnPreset = regions.preset(for: deviceRegion) != nil
+        let timeZoneID = preset.timeZones.contains(deviceTimeZoneID) || (!hasOwnPreset && deviceRegion != nil)
             ? deviceTimeZoneID : (preset.timeZones.first ?? deviceTimeZoneID)
-        return OnboardingDraft(preset: preset, timeZoneID: timeZoneID, localization: localization)
+        var draft = OnboardingDraft(preset: preset, timeZoneID: timeZoneID, localization: localization)
+        if !hasOwnPreset, let deviceRegion, let currency = RegionCatalog.currencyCode(forRegion: deviceRegion),
+           Locale.commonISOCurrencyCodes.contains(currency) {
+            draft.currencyCode = currency
+        }
+        return draft
     }
 }

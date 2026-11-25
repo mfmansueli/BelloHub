@@ -20,11 +20,13 @@ struct SetupView: View {
         self.onFinished = onFinished
         self.onExit = onExit
         // The region and time zone come from the iPhone; the business language starts as the language she reads the
-        // app in, and the catalog (professions, services, fields she reads now) is in that language too.
+        // app in, and the catalog (professions, services, fields she reads now) is in that language too. A region with
+        // no preset borrows the closest one by the iPhone's own language (a Dutch iPhone gets the British preset, as
+        // docs/16 says), not by the interface, which reads American English for any language we do not speak.
         let interface = InterfaceLocale.localization
         var draft = OnboardingDraft.initial(
             regions: regions, deviceRegion: Locale.current.region?.identifier,
-            languageCode: interface.languageCode,
+            languageCode: Locale.current.language.languageCode?.identifier ?? interface.languageCode,
             preferredLanguages: [interface.rawValue], deviceTimeZoneID: TimeZone.current.identifier
         )
         // Apple gives the name once, on the first sign-in; she can edit it on the About-you step.

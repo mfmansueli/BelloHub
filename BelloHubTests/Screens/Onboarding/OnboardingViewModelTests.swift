@@ -234,6 +234,22 @@ struct OnboardingDraftTests {
         #expect(draft.localization == .enGB)
     }
 
+    @Test("A region without a preset reads English and keeps its own currency and time zone (docs/16: NL is en-GB + EUR)")
+    func unknownRegionKeepsItsCurrency() {
+        // What the setup passes on a Dutch iPhone: the device language, and the interface (English) as preferred.
+        let draft = initial(region: "NL", language: "nl", preferred: ["en"], zone: "Europe/Amsterdam")
+        #expect(draft.regionCode == "GB")
+        #expect(draft.localization == .en)
+        #expect(draft.currencyCode == "EUR")
+        #expect(draft.timeZoneID == "Europe/Amsterdam")
+    }
+
+    @Test("A region with its own preset keeps the preset's currency")
+    func knownRegionKeepsPresetCurrency() {
+        let draft = initial(region: "IE", language: "en", preferred: ["en-IE"], zone: "Europe/Dublin")
+        #expect(draft.regionCode == "IE" && draft.currencyCode == "EUR" && draft.localization == .enGB)
+    }
+
     @Test("Moving the business to another region changes currency, time zone and booking languages only")
     func changeRegion() throws {
         var draft = initial(region: "BR", language: "pt", preferred: ["pt-BR"], zone: "America/Sao_Paulo")
