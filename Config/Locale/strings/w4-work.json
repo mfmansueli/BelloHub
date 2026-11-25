@@ -93,6 +93,103 @@
    "Ambil foto sebelum dan sesudah. Kamu menyalakan pengingat ini untuk %@.",
    "पहले और बाद की फ़ोटो लें। आपने %@ के लिए यह रिमाइंडर चालू किया है।",
    "يُرجى التقاط صور قبل وبعد. هذا التذكير مفعّل لخدمة %@."
+  ],
+  [
+   "cancelAppointment.reason.title",
+   "3.5 Cancel: title of the optional private reason field; also the label over that reason on a cancelled appointment. Hers only, never sent to the client.",
+   "Private reason",
+   "Motivo particular",
+   "Motivo pessoal",
+   "Motivo privado",
+   "Motivo privado",
+   "Motivo privato",
+   "Motif privé",
+   "Privater Grund",
+   "Özel neden",
+   "Alasan pribadi",
+   "निजी कारण",
+   "سبب خاص"
+  ],
+  [
+   "cancelAppointment.reason.prompt",
+   "Placeholder of the private reason field on 3.5 Cancel.",
+   "Optional. Only you see it.",
+   "Opcional. Só você vê.",
+   "Opcional. Só o próprio vê.",
+   "Opcional. Solo tú lo ves.",
+   "Opcional. Solo tú lo ves.",
+   "Facoltativo. Lo vedi solo tu.",
+   "Facultatif. Vous seul le voyez.",
+   "Optional. Nur du siehst ihn.",
+   "İsteğe bağlı. Yalnızca siz görürsünüz.",
+   "Opsional. Hanya kamu yang melihatnya.",
+   "वैकल्पिक। इसे सिर्फ़ आप देखते हैं।",
+   "اختياري. يظهر لك وحدك."
+  ],
+  [
+   "cancelAppointment.rescheduleInstead",
+   "3.5 Cancel, tertiary button under Cancel appointment: closes this sheet and opens Reschedule for the same visit (a client who asks to move often lands on Cancel first).",
+   "Reschedule instead",
+   "Remarcar em vez disso",
+   "Remarcar em vez disso",
+   "Mejor reprogramar",
+   "Mejor cambiar la cita",
+   "Sposta invece",
+   "Déplacer plutôt",
+   "Lieber verschieben",
+   "Bunun yerine ertele",
+   "Jadwalkan ulang saja",
+   "इसके बजाय समय बदलें",
+   "إعادة الجدولة بدلًا من ذلك"
+  ],
+  [
+   "cancelAppointment.done.waitlist",
+   "3.5 Cancel done screen: opens the waitlist with the time this cancellation freed. %lld = people on the waitlist for that day.",
+   {
+    "one": "Offer this time to %lld person waiting",
+    "other": "Offer this time to %lld people waiting"
+   },
+   {
+    "one": "Oferecer este horário a %lld pessoa na espera",
+    "other": "Oferecer este horário a %lld pessoas na espera"
+   },
+   {
+    "one": "Oferecer este horário a %lld pessoa em espera",
+    "other": "Oferecer este horário a %lld pessoas em espera"
+   },
+   {
+    "one": "Ofrecer este horario a %lld persona en espera",
+    "other": "Ofrecer este horario a %lld personas en espera"
+   },
+   {
+    "one": "Ofrecer esta hora a %lld persona en espera",
+    "other": "Ofrecer esta hora a %lld personas en espera"
+   },
+   {
+    "one": "Offri questo orario a %lld persona in attesa",
+    "other": "Offri questo orario a %lld persone in attesa"
+   },
+   {
+    "one": "Proposer ce créneau à %lld personne en attente",
+    "other": "Proposer ce créneau à %lld personnes en attente"
+   },
+   {
+    "one": "Diese Zeit %lld wartenden Person anbieten",
+    "other": "Diese Zeit %lld wartenden Personen anbieten"
+   },
+   {
+    "*": "Bu saati bekleyen %lld kişiye sun"
+   },
+   {
+    "*": "Tawarkan waktu ini ke %lld orang yang menunggu"
+   },
+   {
+    "one": "यह समय इंतज़ार कर रहे %lld व्यक्ति को दें",
+    "other": "यह समय इंतज़ार कर रहे %lld लोगों को दें"
+   },
+   {
+    "*": "عرض هذا الوقت على المنتظرين (%lld)"
+   }
   ]
  ]
 }

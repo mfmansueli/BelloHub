@@ -44,7 +44,9 @@ extension View {
             case .editAppointment(let id):
                 // "Change time" hands over to Reschedule: one sheet at a time.
                 EditAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
-            case .cancel(let id): CancelAppointmentView(appointmentID: id)
+            case .cancel(let id):
+                // "Reschedule instead" hands over to Reschedule: one sheet at a time (WORK-09).
+                CancelAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
             case .message(let id, let suggested): MessageClientView(appointmentID: id, suggested: suggested)
             case .noShowMark(let id): NoShowMarkView(appointmentID: id)
             case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)

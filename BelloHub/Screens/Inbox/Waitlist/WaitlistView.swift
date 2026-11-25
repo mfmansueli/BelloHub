@@ -8,6 +8,8 @@ import SwiftUI
 /// 2.9 Waitlist, pushed with `AgendaRoute.waitlist` (from Alerts). It reads the Services from the environment and
 /// hands them to `WaitlistContentView`, which owns the ViewModel.
 struct WaitlistView: View {
+    /// A time she just freed (Cancel's done screen, WORK-09); nil shows the next time the server knows is free.
+    var freed: WaitlistBoard.OpenTime?
     @Environment(BookingSyncService.self) private var sync
     @Environment(ProfileService.self) private var profile
     @Environment(VaultService.self) private var vault
@@ -20,7 +22,7 @@ struct WaitlistView: View {
             viewModel: WaitlistViewModel(
                 sync: sync, timeZone: settings.timeZone, vault: vault, messages: messages,
                 link: setup.setup.slug.map { BookingLink(slug: $0) },
-                business: AgendaBusinessContext(profile: profile.profile)
+                business: AgendaBusinessContext(profile: profile.profile), freed: freed
             ),
             settings: settings
         )
