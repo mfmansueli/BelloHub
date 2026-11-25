@@ -188,6 +188,14 @@ final class ClientHealthViewModel {
         startConsent(kind: .healthForm)
     }
 
+    /// Opens the sheet another screen asked for (`ClientHealthStart`), once the folder has loaded.
+    func start(_ start: ClientHealthStart) {
+        switch start {
+        case .consent: startConsent()
+        case .patchTest: startPatchTest()
+        }
+    }
+
     /// Edits an existing consent record in the same sheet.
     func open(_ consent: ConsentRecord) {
         guard let repository, consentSheet == nil else { return }

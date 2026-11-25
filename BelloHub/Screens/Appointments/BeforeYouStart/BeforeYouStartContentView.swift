@@ -12,6 +12,8 @@ struct BeforeYouStartContentView: View {
     @State private var viewModel: BeforeYouStartViewModel
     @State private var recordRoute: RecordRoute?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var healthStart: ClientHealthStart?
+    @State private var agendaSheet: AgendaSheet?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -26,6 +28,9 @@ struct BeforeYouStartContentView: View {
             content
                 .background(Palette.bg)
                 .recordDestination(item: $recordRoute)
+                .navigationDestination(item: $healthStart) { start in
+                    if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
+                }
                 .navigationTitle(Text("beforeYouStart.title"))
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -50,6 +55,7 @@ struct BeforeYouStartContentView: View {
             Text("appointment.register.message")
         }
         .treatmentFlow(item: $visitFlow)
+        .agendaSheet(item: $agendaSheet)
         // Back from the visit form opened after completing: the sheet's job is done.
         .onChange(of: visitFlow) { old, new in if old != nil, new == nil { viewModel.finishAfterCompleting() } }
         .presentationDetents([.large])
@@ -98,8 +104,21 @@ struct BeforeYouStartContentView: View {
                     lastVisit(last, formatters: formatters, now: now)
                 }
                 PreVisitChecksCard(
-                    checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now
+                    checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now,
+                    onRecord: { healthStart = $0 }
                 )
+                if HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now) {
+                    // The same step the appointment offers under its checks (D62-6), so the line is not a dead end.
+                    Button {
+                        agendaSheet = .clientMessage(ClientMessageRequest(
+                            clientID: visit.client.id, kind: .healthForm(appointmentID: visit.appointment.id)
+                        ))
+                    } label: {
+                        Label { Text("appointment.sendHealthForm") } icon: { Image(icon: .document) }
+                    }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("beforeYouStart.sendHealthFormButton")
+                }
                 NavigationLink { ClientHealthView(clientID: visit.client.id) } label: {
                     Text("beforeYouStart.openHealth")
                         .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
