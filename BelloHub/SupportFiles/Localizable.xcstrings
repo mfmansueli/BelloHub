@@ -5401,6 +5401,96 @@
         }
       }
     },
+    "addOns.limitNotice" : {
+      "comment" : "Add-ons, notice when more than 30 add-ons are switched on (SET-15): the booking page offers only the first 30, in the order of her list. %lld is 30. Use the screen's own word for add-on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعرض صفحتك أول %lld من الإضافات المفعّلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Seite bietet deine ersten %lld aktiven Zusatzleistungen an"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page offers your first %lld add-ons that are on"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your page offers your first %lld add-ons that are on"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página ofrece tus primeros %lld complementos activados"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página ofrece tus primeros %lld adicionales activados"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página ofrece tus primeros %lld adicionales activados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page propose vos %lld premiers suppléments activés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका पेज चालू की गई आपकी पहली %lld अतिरिक्त सेवाएँ दिखाता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halamanmu menawarkan %lld tambahan aktif pertama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina offre i primi %lld extra attivi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página oferece seus primeiros %lld adicionais ativados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página oferece os primeiros %lld extras ativados"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanız açık olan ilk %lld ek hizmetinizi sunar"
+          }
+        }
+      }
+    },
     "addOns.new" : {
       "comment" : "Row and button: add a new add-on.",
       "extractionState" : "manual",
@@ -83871,6 +83961,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bu değişiklik kaydedilemedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin."
+          }
+        }
+      }
+    },
+    "credentials.limitNotice" : {
+      "comment" : "Training and credentials, notice when more than 20 credentials are shown (SET-15): the booking page lists only the first 20, in the order of her list. %lld is 20. Use the screen's own word ('Your credentials').",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعرض صفحتك أول %lld من شهاداتك"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Seite zeigt deine ersten %lld Zertifikate"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page shows your first %lld credentials"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your page shows your first %lld credentials"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld certificados"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld certificados"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página muestra tus primeros %lld certificados"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page affiche vos %lld premiers diplômes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका पेज आपके पहले %lld प्रमाणपत्र दिखाता है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halamanmu menampilkan %lld sertifikat pertama"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina mostra i primi %lld attestati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página mostra suas primeiras %lld formações"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página mostra as primeiras %lld formações"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanız ilk %lld sertifikanızı gösterir"
           }
         }
       }

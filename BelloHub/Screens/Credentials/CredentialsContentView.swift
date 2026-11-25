@@ -91,6 +91,20 @@ struct CredentialsContentView: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        if viewModel.leavesCredentialsOut {
+            Section {
+                InlineNotice(
+                    style: .info,
+                    title: Text(LocalizedStringResource(
+                        "credentials.limitNotice",
+                        defaultValue: "Your page shows your first \(PublishPayloads.credentialsLimit) credentials"
+                    ).localized(in: locale))
+                )
+                .accessibilityIdentifier("credentials.limitNotice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     // MARK: - Page switch

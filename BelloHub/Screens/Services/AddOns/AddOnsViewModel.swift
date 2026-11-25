@@ -44,6 +44,9 @@ final class AddOnsViewModel {
     /// The add-ons clients can tick, for the "What clients see" card.
     var offered: [AddOn] { AddOnRules.offered(addOns) }
 
+    /// More add-ons switched on than a page offers: the screen says only the first ones show (SET-15).
+    var leavesAddOnsOut: Bool { PublishPayloads.leavesAddOnsOut(addOns) }
+
     func draft(for addOn: AddOn?) -> AddOnDraft {
         addOn.map { AddOnDraft($0, locale: locale) } ?? AddOnDraft()
     }

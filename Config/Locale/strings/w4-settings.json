@@ -1,0 +1,50 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "addOns.limitNotice",
+   "Add-ons, notice when more than 30 add-ons are switched on (SET-15): the booking page offers only the first 30, in the order of her list. %lld is 30. Use the screen's own word for add-on.",
+   "Your page offers your first %lld add-ons that are on",
+   "Sua página oferece seus primeiros %lld adicionais ativados",
+   "A sua página oferece os primeiros %lld extras ativados",
+   "Tu página ofrece tus primeros %lld adicionales activados",
+   "Tu página ofrece tus primeros %lld complementos activados",
+   "La tua pagina offre i primi %lld extra attivi",
+   "Votre page propose vos %lld premiers suppléments activés",
+   "Deine Seite bietet deine ersten %lld aktiven Zusatzleistungen an",
+   "Sayfanız açık olan ilk %lld ek hizmetinizi sunar",
+   "Halamanmu menawarkan %lld tambahan aktif pertama",
+   "आपका पेज चालू की गई आपकी पहली %lld अतिरिक्त सेवाएँ दिखाता है",
+   "تعرض صفحتك أول %lld من الإضافات المفعّلة"
+  ],
+  [
+   "credentials.limitNotice",
+   "Training and credentials, notice when more than 20 credentials are shown (SET-15): the booking page lists only the first 20, in the order of her list. %lld is 20. Use the screen's own word ('Your credentials').",
+   "Your page shows your first %lld credentials",
+   "Sua página mostra suas primeiras %lld formações",
+   "A sua página mostra as primeiras %lld formações",
+   "Tu página muestra tus primeros %lld certificados",
+   "Tu página muestra tus primeros %lld certificados",
+   "La tua pagina mostra i primi %lld attestati",
+   "Votre page affiche vos %lld premiers diplômes",
+   "Deine Seite zeigt deine ersten %lld Zertifikate",
+   "Sayfanız ilk %lld sertifikanızı gösterir",
+   "Halamanmu menampilkan %lld sertifikat pertama",
+   "आपका पेज आपके पहले %lld प्रमाणपत्र दिखाता है",
+   "تعرض صفحتك أول %lld من شهاداتك"
+  ]
+ ]
+}

@@ -30,6 +30,26 @@ struct PublishPayloadsTests {
         #expect(sent.last?.name == "S59")
     }
 
+    @Test("A page offers at most 30 add-ons and 20 credentials, the first in her order, and says when more are left out")
+    func addOnAndCredentialLimits() {
+        let addOns = (0..<31).map {
+            AddOn(id: UUID(), name: "A\($0)", minutes: 10, priceAmount: nil, isOffered: true, position: $0)
+        }
+        let credentials = (0..<21).map { Credential(title: "C\($0)", position: $0) }
+        #expect(PublishPayloads.leavesAddOnsOut(addOns))
+        let off = AddOn(id: UUID(), name: "Off", minutes: 10, priceAmount: nil, isOffered: false, position: 40)
+        #expect(!PublishPayloads.leavesAddOnsOut(Array(addOns.prefix(30)) + [off]))
+        #expect(PublishPayloads.leavesCredentialsOut(credentials))
+        let hidden = Credential(title: "Hidden", showOnBookingPage: false, position: 30)
+        #expect(!PublishPayloads.leavesCredentialsOut(Array(credentials.prefix(20)) + [hidden]))
+        var inputs = makePublishInputs()
+        inputs.addOns = addOns
+        inputs.credentials = credentials
+        let sent = profile(inputs)
+        #expect(sent.addOns.map(\.name) == addOns.prefix(30).map(\.name))
+        #expect(sent.credentials.map(\.title) == credentials.prefix(20).map(\.title))
+    }
+
     @Test("A page needs an address and at least one active service; the workplace is optional")
     func blockers() {
         #expect(PublishPayloads.blocker(makePublishInputs()) == nil)
