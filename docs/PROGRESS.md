@@ -114,6 +114,13 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25: flow-completeness audit on `main` at `fc50aa8`** (owner: "no dead ends until each function reaches its
+purpose"). Consolidated themes T1-T20 and phases in `docs/review/flow-audit-2026-11-25.md`; area reports with file:line
+evidence in `docs/review/flow-audit-2026-11-25/`. Same day: `check-warnings.sh` zero warnings on all four builds (the
+gate left open on 2026-11-02 is closed) and Fast passed. `scripts/lib.sh` cannot parse the runtime key
+`iOS-27-2-iPhone19-4`; set `SIM_UDID` until it is fixed. `feature/flow-improvements` (254d911) is unfinished web work
+(see the audit). Next: owner decisions, then phase 0.
+
 **2026-11-02: resumed on `main` at `627ed06`.** The October 12 resume entries below are historical: client records
 were merged through PR #18, and the October 14 functional audit was followed by six production-fix commits
 (`b53fa2f` through `627ed06`). These address manual-booking overlap and identity, conflict handling, durable offline
