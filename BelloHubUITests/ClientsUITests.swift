@@ -12,6 +12,23 @@ final class ClientsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    func testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile() {
+        let app = XCUIApplication.launchedOnHome()
+        app.openClientsTab()
+        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 5), "no clients")
+        app.clientRows.firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        app.showRecordSection(2)
+        app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
+        app.type("Latex", intoField: "clientKnowledge.addField.allergies")
+        app.tapButton("clientKnowledge.addButton.allergies")
+        app.tapButton("clientKnowledge.doneButton")
+        app.showRecordSection(0)
+        let important = app.element("clientProfile.important")
+        XCTAssertTrue(important.waitForExistence(timeout: 5), "no allergy warning on the profile")
+        XCTAssertTrue(important.label.contains("Latex"))
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))

@@ -98,6 +98,25 @@ struct ClientKnowledgeViewModelTests {
         #expect(stored.name == "Ana Costa" && stored.id == client.id)
     }
 
+    @Test("Allergies are a list of their own: added, saved on the client and offered from her saved allergies")
+    func allergies() async throws {
+        let world = try await ClientsWorld.make()
+        let gate = ClientRegistrationService(vault: world.vault)
+        let (model, client) = try await loadedModel(world, registrar: gate)
+        #expect(model.entries(in: .allergies).isEmpty)
+        #expect(KnowledgeSection.allergies.optionContext == .allergy)
+        model.pending[.allergies] = " Latex "
+        model.add(to: .allergies)
+        model.add("Lidocaine", to: .allergies)
+        #expect(!model.offers("Latex", in: .allergies) && model.offers("Latex", in: .sensitivities))
+
+        await model.doneAsync()
+
+        let stored = try #require(try await world.repository.client(id: client.id))
+        #expect(stored.allergies == ["Latex", "Lidocaine"])
+        #expect(stored.sensitivities == ["Cheeks", "Eyes"], "the other lists stay as they were")
+    }
+
     @Test("Done never counts against the free registrations")
     func doneNeverCounts() async throws {
         let world = try await ClientsWorld.make()

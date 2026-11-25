@@ -41,6 +41,27 @@ struct RepositoryRecordContractTests {
         #expect(try await repository.record(id: treatment.id)?.notes == "edited before the lock")
     }
 
+    @Test("A locked record can gain its booking once, and nothing else with it", arguments: RepositoryFlavor.allCases)
+    func lockedRecordGainsItsBooking(flavor: RepositoryFlavor) async throws {
+        let (repository, client) = try seeded(flavor)
+        try await repository.save(record(client))
+        clock.advance(by: 86_400 * 3)
+        let locked = try #require(try await repository.records(for: client.id).first)
+
+        var linked = locked
+        linked.appointmentID = UUID()
+        var edited = linked
+        edited.notes = "changed with the link"
+        await #expect(throws: VaultRepositoryError.recordLocked) { try await repository.save(edited) }
+        try await repository.save(linked)
+        #expect(try await repository.record(id: locked.id)?.appointmentID == linked.appointmentID)
+        #expect(try await repository.record(id: locked.id)?.notes == "Sentinel-REC")
+
+        var moved = linked
+        moved.appointmentID = UUID()
+        await #expect(throws: VaultRepositoryError.recordLocked) { try await repository.save(moved) }
+    }
+
     @Test("An edit before the lock can never move the lock time", arguments: RepositoryFlavor.allCases)
     func editDoesNotMoveTheLock(flavor: RepositoryFlavor) async throws {
         let (repository, client) = try seeded(flavor)

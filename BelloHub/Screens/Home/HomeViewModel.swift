@@ -60,6 +60,11 @@ final class HomeViewModel {
         source.records(now: now)
     }
 
+    /// Past visits still booked (`VisitsToClose`): the same list as Alerts'.
+    func toClose(now: Date) -> [Appointment] {
+        source.toClose(now: now)
+    }
+
     var clientNames: [UUID: String] { source.clientNames }
 
     func reachOut(now: Date) -> HomeReachOut {

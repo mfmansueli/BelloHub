@@ -18,6 +18,17 @@ struct AppointmentActionRulesTests {
         )
     }
 
+    @Test("After a record is finalized, closing the booking is offered only while it is open and has started")
+    func offersCompletionAfterRecord() {
+        let started = start.addingTimeInterval(10 * 60)
+        #expect(AppointmentActionRules.offersCompletionAfterRecord(visit(.booked), now: started))
+        #expect(AppointmentActionRules.offersCompletionAfterRecord(visit(.confirmed), now: started))
+        #expect(!AppointmentActionRules.offersCompletionAfterRecord(visit(.booked), now: start.addingTimeInterval(-60)))
+        for status in [AppointmentStatus.completed, .noShow, .cancelled] {
+            #expect(!AppointmentActionRules.offersCompletionAfterRecord(visit(status), now: started))
+        }
+    }
+
     private struct Row: Sendable, CustomTestStringConvertible {
         let name: String
         let status: AppointmentStatus
@@ -34,6 +45,10 @@ struct AppointmentActionRulesTests {
         Row(name: "booked, ahead", status: .booked, minutes: -120, primary: .beforeYouStart,
             quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
         Row(name: "confirmed, ahead", status: .confirmed, minutes: -1, primary: .beforeYouStart,
+            quick: [.registerVisit, .message, .runningLate], secondary: [.reschedule, .cancel]),
+        Row(name: "booked, an hour ahead", status: .booked, minutes: -60, primary: .beforeYouStart,
+            quick: [.registerVisit, .message, .runningLate], secondary: [.reschedule, .cancel]),
+        Row(name: "booked, just over an hour ahead", status: .booked, minutes: -61, primary: .beforeYouStart,
             quick: [.message, .runningLate], secondary: [.reschedule, .cancel]),
         Row(name: "booked, starts exactly now", status: .booked, minutes: 0, primary: .registerVisit,
             quick: [.complete, .beforeYouStart, .message], secondary: [.runningLate, .reschedule, .noShow, .cancel]),

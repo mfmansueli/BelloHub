@@ -56,6 +56,14 @@ final class BeforeYouStartViewModel {
         return AppointmentActionRules.layout(for: appointment, now: now()).all.contains(.complete)
     }
 
+    /// The record can be started (or its draft continued) from here: from an hour before the start
+    /// (`AppointmentActionRules`), so an early client's "before" photos are taken on the booking.
+    var canStartVisit: Bool {
+        guard let appointment = visit?.appointment else { return false }
+        let actions = AppointmentActionRules.layout(for: appointment, record: .of(records.record), now: now()).all
+        return actions.contains(.registerVisit) || actions.contains(.continueRecord)
+    }
+
     /// The visit form for this appointment; it reopens the linked record when there is one, never a second record.
     var visitFlowRequest: TreatmentFlowRequest? {
         visit.map {

@@ -97,6 +97,14 @@ final class TreatmentFlowViewModel {
     let closings: FollowUpQueueService?
     /// Her saved options (techniques), for "+ Add"; nil in tests that do not look.
     let options: OptionCatalogService?
+    /// The calendar, to close the visit's booking from the Saved step (`TreatmentFlowViewModel+Booking`); nil in
+    /// tests that do not look.
+    let appointments: AppointmentService?
+    var bookingCompletion = BookingCompletion.idle
+    /// The booking this visit was linked to by itself, or the ones she is asked to choose from
+    /// (`TreatmentFlowViewModel+BookingLink`).
+    var bookingAutoLinked = false
+    var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let names: FieldNames
@@ -129,6 +137,7 @@ final class TreatmentFlowViewModel {
         photoProcessing: any PhotoProcessing = ImageIOPhotoProcessing(),
         closings: FollowUpQueueService? = nil,
         options: OptionCatalogService? = nil,
+        appointments: AppointmentService? = nil,
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -142,6 +151,7 @@ final class TreatmentFlowViewModel {
         self.photoProcessing = photoProcessing
         self.closings = closings
         self.options = options
+        self.appointments = appointments
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now
@@ -154,24 +164,8 @@ final class TreatmentFlowViewModel {
 
     var clientID: UUID { request.clientID }
 
-    var serviceName: String {
-        let name = service?.name ?? appointment?.serviceName ?? savedRecord?.serviceName ?? ""
-        return name.isEmpty ? names.serviceFallback : name
-    }
-
     /// The day the visit happened (or is happening), as set on the form.
     var visitDate: Date { performedAt }
-
-    /// Dates and numbers in her language, in the business time zone.
-    var formatters: Formatters {
-        let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return Formatters(locale: locale, timeZone: zone, currencyCode: profile.profile?.currencyCode ?? "USD")
-    }
-
-    /// "Brazilian Glow · Sep 30, 15:00".
-    var visitSubtitle: String {
-        "\(BidiIsolate.wrap(serviceName)) · \(formatters.dateTime(visitDate))"
-    }
 
     /// The record is finalized and its 24 hours are over: its fields read only, photos can still be added.
     var isLocked: Bool {
@@ -225,6 +219,10 @@ final class TreatmentFlowViewModel {
             services = try await repository.services().filter(\.isActive)
             let records = try await repository.records(for: loaded.id)
             let existing = existingRecord(in: records)
+            if existing == nil {
+                let bookings = (try? await repository.appointments(for: loaded.id)) ?? []
+                suggestBooking(appointments: bookings, records: records)
+            }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = try await repository.services().first { $0.id == serviceID } }
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))

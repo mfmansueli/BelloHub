@@ -9,7 +9,8 @@ import Foundation
 /// `AgendaSheet?` state and adds `.agendaSheet(item:)`.
 enum AgendaSheet: Hashable, Identifiable, Sendable {
     /// 3.1 NewAppointment, for a client and a time when the caller knows them.
-    case newAppointment(clientID: UUID?, startsAt: Date?)
+    /// `prefill` carries what the hand-off already knows (the service of the visit just written, a reaction check).
+    case newAppointment(clientID: UUID?, startsAt: Date?, prefill: NewAppointmentPrefill = NewAppointmentPrefill())
     /// 3.4 Reschedule.
     case reschedule(appointmentID: UUID)
     /// 3.5 CancelAppointment.

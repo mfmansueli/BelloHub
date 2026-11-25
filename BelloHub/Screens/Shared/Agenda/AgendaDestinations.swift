@@ -28,7 +28,8 @@ extension View {
     func agendaSheet(item: Binding<AgendaSheet?>) -> some View {
         sheet(item: item) { sheet in
             switch sheet {
-            case .newAppointment(let clientID, let startsAt): NewAppointmentView(clientID: clientID, startsAt: startsAt)
+            case .newAppointment(let clientID, let startsAt, let prefill):
+                NewAppointmentView(clientID: clientID, startsAt: startsAt, prefill: prefill)
             case .reschedule(let id): RescheduleView(appointmentID: id)
             case .cancel(let id): CancelAppointmentView(appointmentID: id)
             case .message(let id): MessageClientView(appointmentID: id)

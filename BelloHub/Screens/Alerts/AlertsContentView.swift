@@ -63,6 +63,7 @@ struct AlertsContentView: View {
         let mailbox = viewModel.mailboxAlerts
         let count = viewModel.reachOutCount(now: now)
         let records = viewModel.records(now: now)
+        let toClose = viewModel.toClose(now: now)
         // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
@@ -70,6 +71,13 @@ struct AlertsContentView: View {
             if !mailbox.isEmpty {
                 MailboxAlertCards(
                     alerts: mailbox, onResolve: viewModel.resolve, onImportsSeen: viewModel.markImportsSeen
+                )
+            }
+            if !toClose.isEmpty {
+                VisitsToCloseSection(
+                    visits: toClose, clientNames: viewModel.clientNames, formatters: formatters, now: now,
+                    onNoShow: { agendaSheet = .noShowMark(appointmentID: $0) },
+                    onCancel: { agendaSheet = .cancel(appointmentID: $0) }
                 )
             }
             if !records.isEmpty {
@@ -88,7 +96,7 @@ struct AlertsContentView: View {
             }
         }
         .motionRows(ids: AlertBlockIDs.make(
-            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count
+            list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose
         ))
     }
 

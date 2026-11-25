@@ -71,6 +71,11 @@ final class AlertsViewModel {
         source.records(now: now)
     }
 
+    /// Past visits still booked (`VisitsToClose`): the same list as Home's.
+    func toClose(now: Date) -> [Appointment] {
+        source.toClose(now: now)
+    }
+
     var clientNames: [UUID: String] { source.clientNames }
 
     /// Requests and the waitlist from the server; empty when there is no inbox.
@@ -92,7 +97,7 @@ final class AlertsViewModel {
     func phase(now: Date) -> ScreenPhase {
         source.phase(
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
-                && mailboxAlerts.isEmpty && records(now: now).isEmpty
+                && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
         )
     }
 

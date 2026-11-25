@@ -32,6 +32,11 @@ struct SavedStepView: View {
                 }
                 Text("visitForm.saved.lock").font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.saved.lock")
+                if viewModel.offersToCompleteBooking { bookingCard }
+                if viewModel.bookingCompletion == .done {
+                    InlineNotice(style: .info, title: "visitForm.saved.bookingCompleted")
+                        .accessibilityIdentifier("treatmentFlow.saved.bookingCompleted")
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.lg)
@@ -50,13 +55,33 @@ struct SavedStepView: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("treatmentFlow.saved.historyButton")
                 Button {
-                    onBook(.newAppointment(clientID: viewModel.clientID,
-                                           startsAt: viewModel.suggestedDate(calendar: calendar)))
+                    onBook(.newAppointment(
+                        clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
+                        prefill: viewModel.returnVisitPrefill
+                    ))
                 } label: { Text("visitForm.saved.book") }
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("treatmentFlow.next.bookButton")
             }
         }
+    }
+
+    /// The booking is still "booked": an offer to close it too, never done by itself.
+    private var bookingCard: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("visitForm.saved.bookingOpen").font(Typography.body).foregroundStyle(Palette.ink)
+            if viewModel.bookingCompletion == .failed {
+                Text("appointment.error.action").font(Typography.footnote).foregroundStyle(Palette.coralText)
+                    .accessibilityIdentifier("treatmentFlow.saved.completeBookingError")
+            }
+            Button { viewModel.completeBooking() } label: { Text("appointment.action.complete") }
+                .buttonStyle(.belloSecondary)
+                .disabled(viewModel.bookingCompletion == .working)
+                .accessibilityIdentifier("treatmentFlow.saved.completeBooking")
+        }
+        .padding(Spacing.md)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .belloCard()
     }
 
     private var summary: String? {

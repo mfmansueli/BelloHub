@@ -6,7 +6,8 @@
 import Foundation
 import Observation
 
-/// State and actions of "client knowledge" (4.4): the private note and the three lists she keeps about a client.
+/// State and actions of "client knowledge" (4.4): the private note and the lists she keeps about a client (allergies,
+/// sensitivities, preferences, recurring requests).
 /// Nothing is saved until Done, which goes through the registration gate like every client write (it returns
 /// `updated` and never counts). A half-typed entry is added by Done rather than lost.
 @MainActor

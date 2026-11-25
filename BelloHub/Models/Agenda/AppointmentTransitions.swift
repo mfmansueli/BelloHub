@@ -9,6 +9,21 @@ import Foundation
 /// section 2): the services and every screen call these, so the calendar, the client's history and the booking page
 /// never disagree. Time comes in as `now`.
 enum AppointmentTransitions {
+    /// Why a transition was refused. Thrown by `AppointmentService`, so no entry (a menu, a stale sheet) can bring a
+    /// closed visit back.
+    enum Refusal: Error, Equatable {
+        /// The visit no longer holds its time (completed, a no-show or cancelled).
+        case closed
+    }
+
+    /// A visit can be moved or cancelled only while it still holds its time. A completed visit or a no-show is
+    /// history: moving it would make it "booked" again, drop it from follow-ups and plan progress and leave its record
+    /// attached to a booking that has not happened, and the server refuses it anyway (BOOKING_NOT_ACTIVE). The
+    /// calendar menus, the visit detail, Reschedule and Cancel all ask this one rule.
+    static func canMoveOrCancel(_ appointment: Appointment) -> Bool {
+        appointment.status.holdsTime
+    }
+
     /// Moves a visit to a new start, keeping its length. Counts the move and puts it back to `booked` (a client's
     /// earlier confirmation no longer applies to the new time).
     static func rescheduled(_ appointment: Appointment, to start: Date, now: Date) -> Appointment {

@@ -35,6 +35,15 @@ struct AppointmentTransitionsTests {
         #expect(moved.lateByMinutes == nil)
     }
 
+    @Test("Only a visit that still holds its time can be moved or cancelled")
+    func moveOrCancelOnlyWhileOpen() {
+        for status in AppointmentStatus.allCases {
+            var visit = makeAppointment()
+            visit.status = status
+            #expect(AppointmentTransitions.canMoveOrCancel(visit) == (status == .booked || status == .confirmed))
+        }
+    }
+
     @Test("A client cancelling inside the free window is late; outside it is not")
     func cancelByClient() {
         let policy = CancellationPolicy.standard

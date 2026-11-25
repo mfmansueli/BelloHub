@@ -20,12 +20,14 @@ struct TreatmentFlowView: View {
     @Environment(\.locale) private var locale
     @Environment(FollowUpQueueService.self) private var closings: FollowUpQueueService?
     @Environment(OptionCatalogService.self) private var options: OptionCatalogService?
+    @Environment(AppointmentService.self) private var appointments: AppointmentService?
 
     var body: some View {
         TreatmentFlowHost(
             viewModel: TreatmentFlowViewModel(
                 request: request, repository: vault.repository, profile: profile, voice: voice,
                 structuring: structuring, photoProcessing: photoProcessing, closings: closings, options: options,
+                appointments: appointments,
                 names: TreatmentFlowViewModel.FieldNames(
                     serviceFallback: text("treatmentFlow.serviceFallback", "Treatment"),
                     notes: text("treatmentFlow.field.notes", "Observations"),

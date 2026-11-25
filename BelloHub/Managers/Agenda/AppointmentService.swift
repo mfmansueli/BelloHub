@@ -83,17 +83,21 @@ final class AppointmentService {
         try await repository.deleteAppointment(id: id)
     }
 
+    /// Throws `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
     func reschedule(id: UUID, to start: Date, now: Date = Date()) async throws -> Appointment {
-        try await change(id) { AppointmentTransitions.rescheduled($0, to: start, now: now) }
+        try await change(id, onlyWhileOpen: true) { AppointmentTransitions.rescheduled($0, to: start, now: now) }
     }
 
-    /// `policy` is the one that applied when the visit was booked (a snapshot), never today's policy (D47).
+    /// `policy` is the one that applied when the visit was booked (a snapshot), never today's policy (D47). Throws
+    /// `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
     func cancel(
         id: UUID, by who: CancelledBy, policy: CancellationPolicy, now: Date = Date()
     ) async throws -> Appointment {
-        try await change(id) { AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now) }
+        try await change(id, onlyWhileOpen: true) {
+            AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now)
+        }
     }
 
     @discardableResult
@@ -137,9 +141,14 @@ final class AppointmentService {
 
     // MARK: - Private
 
-    private func change(_ id: UUID, _ transition: (Appointment) -> Appointment) async throws -> Appointment {
+    private func change(
+        _ id: UUID, onlyWhileOpen: Bool = false, _ transition: (Appointment) -> Appointment
+    ) async throws -> Appointment {
         let repository = try requireRepository()
         guard let current = try await repository.appointment(id: id) else { throw VaultRepositoryError.notFound }
+        if onlyWhileOpen, !AppointmentTransitions.canMoveOrCancel(current) {
+            throw AppointmentTransitions.Refusal.closed
+        }
         let changed = transition(current)
         try await repository.save(changed)
         // Only after the vault took it: a failed save changes nothing anywhere.

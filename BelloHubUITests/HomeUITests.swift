@@ -67,10 +67,45 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "no visit form for Julia")
     }
 
+    func testAPastVisitStillBookedIsClosedFromHome() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiVisitToClose"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        let complete = "toClose.visit.\(Self.larissaOpenVisit).complete"
+        app.scrollToAndTap(prefix: complete)
+        let card = app.element("toClose.visit.\(Self.larissaOpenVisit)")
+        let gone = NSPredicate(format: "exists == false")
+        expectation(for: gone, evaluatedWith: card)
+        waitForExpectations(timeout: 10)
+    }
+
+    func testTheRecordStartsFromBeforeYouStartAheadOfTheBookedTime() {
+        let app = XCUIApplication.launchedOnHome()
+        // Camila's visit starts in half an hour: Before you start already opens her record on the booking.
+        app.tapButton("home.next.beforeYouStart")
+        XCTAssertTrue(app.element("beforeYouStart.overview").waitForExistence(timeout: 10), "no Before you start")
+        XCTAssertTrue(app.buttons["beforeYouStart.startButton"].waitForExistence(timeout: 10), "no Start")
+        app.tapButton("beforeYouStart.startButton")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
+    }
+
+    func testBookReturnFromTheSavedStepOpensNewAppointment() {
+        let app = XCUIApplication.launchedOnHome()
+        app.scrollToAndTap(prefix: "home.records.unwritten:")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
+        app.typeNotes("Calm skin.")
+        app.tapButton("treatmentFlow.form.saveButton")
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        app.tapButton("treatmentFlow.next.bookButton")
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 10), "no New appointment")
+        XCTAssertTrue(app.buttons["newAppointment.service.0"].waitForExistence(timeout: 5), "no service chosen")
+    }
+
     // MARK: - Helpers
 
     /// Julia Mendes in `HomeUITestSeeding`.
     private static let julia = "A9902200-0000-4000-8000-000000000001"
+    /// Larissa's visit of yesterday, still booked, with `-uiVisitToClose`.
+    private static let larissaOpenVisit = "A9902200-0000-4000-8000-000000000105"
 
     func testTheAvatarOpensQuickAccessAndARowOpensItsScreenInMore() {
         let app = XCUIApplication.launchedOnHome()

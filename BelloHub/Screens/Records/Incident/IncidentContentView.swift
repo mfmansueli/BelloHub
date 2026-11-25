@@ -192,7 +192,11 @@ struct IncidentContentView: View {
                     defaultValue: "\(name)'s record now has this entry with today's date and time. It cannot be edited."
                 ).localized(in: locale))
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
-                Button { agendaSheet = .newAppointment(clientID: viewModel.clientID, startsAt: nil) } label: {
+                Button {
+                    agendaSheet = .newAppointment(
+                        clientID: viewModel.clientID, startsAt: nil, prefill: viewModel.checkVisitPrefill
+                    )
+                } label: {
                     Text("incident.saved.bookCheck")
                 }
                 .buttonStyle(.belloPrimary)

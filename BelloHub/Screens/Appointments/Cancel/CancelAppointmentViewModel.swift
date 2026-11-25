@@ -54,9 +54,9 @@ final class CancelAppointmentViewModel {
 
     // MARK: - Derived
 
-    /// Only a visit that still holds its time can be cancelled.
+    /// Only a visit that still holds its time can be cancelled (`AppointmentTransitions.canMoveOrCancel`).
     var canCancel: Bool {
-        visit?.appointment.status.holdsTime ?? false
+        visit.map { AppointmentTransitions.canMoveOrCancel($0.appointment) } ?? false
     }
 
     var offersMessage: Bool {

@@ -34,6 +34,8 @@ final class VisitDetailViewModel: RecordCorrecting {
     /// The correction (or edit) she is writing, nil when the sheet is closed.
     var draft: RecordCorrectionDraft?
     var draftProblem: RecordEditRules.Problem?
+    /// Bookings of the visit's day this record could be linked to (`VisitDetailViewModel+BookingLink`).
+    var bookingCandidates: [Appointment] = []
 
     let vault: VaultService
     let profile: ProfileService
@@ -140,6 +142,7 @@ final class VisitDetailViewModel: RecordCorrecting {
             documents = consents.filter { $0.recordID == recordID }
             photoConsents = consents
             templateFields = makeTemplateFields()
+            await loadBookingCandidates()
             errorMessage = nil
             isMissing = false
             isLoading = false
