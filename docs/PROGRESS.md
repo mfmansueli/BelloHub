@@ -123,7 +123,7 @@ Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs
   w4-home: 3 commits, 0 uncommitted
   w4-plans: 1 commits, 0 uncommitted
   w3-lang2: 2 commits, 0 uncommitted
-  On resume: for each, read docs/agent-notes/w4-<name>.md (w4-clients, w4-work, w4-web, w4-settings may have no final
+  Uncommitted work of w4-clients and w4-web was saved as a last "WIP: stopped at the usage limit" commit on each branch (unbuilt, untested). On resume: for each, read docs/agent-notes/w4-<name>.md (w4-clients, w4-work, w4-web, w4-settings may have no final
   notes: use git log and git status), finish or revert uncommitted edits, run fast + its UI tests, copywriter pass,
   merge. w3-lang2 is finished (merge after a green fast). w4-plans: git apply docs/agent-notes/w4-plans.patch.
   w4-home: run the HOME-08 tests first.
