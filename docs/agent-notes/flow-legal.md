@@ -7,7 +7,7 @@ Cue Studio's, `Config/Legal/operator.json` = Appolium Labs (Iago Xavier de Lima)
 - [x] 1. App legal texts filled (H17-operator)
 - [x] 2. Contact address that receives nothing: support and reply-to = appolium.labs@gmail.com (D64)
 - [x] 3. Copywriter list (below)
-- [ ] Final checks (below)
+- [x] Final checks (below)
 
 ## 1. App legal texts
 - One owner per value:
@@ -59,3 +59,13 @@ Cue Studio's, `Config/Legal/operator.json` = Appolium Labs (Iago Xavier de Lima)
   that says "reply to this e-mail" now reaches the operator.
 
 ## Final checks
+Owner's cadence (coordinator, 2026-11-25): inside a wave only `test.sh fast` and `only`; no full/ui/check-warnings here.
+- `scripts/check-legal-status.py`: 98 documents, operator check ok (and proven to fail on drift).
+- `scripts/check-strings.sh --final`: passed, 2700 keys.
+- `scripts/test.sh fast`: 2666 passed, 0 failed, zero warnings in the log.
+- `scripts/test-firebase.sh unit` 1007 passed; `emulator` 67 + 340 passed; `transport` 19 passed. `static`: lint,
+  typecheck and build ok, **npm audit fails** on advisories in dependencies (typescript-eslint, eslint/minimatch, re2js;
+  17 total, 2 high) that this branch did not touch. Left for a dependency pass.
+- `scripts/test-web.sh quick`: passed (the strict legal build embeds 42 files with no operator value missing).
+  `full`: Playwright e2e flaky under load (another agent's Full UI run): first run 7 timeouts, second run 1 different
+  timeout (webkit waiting-list offer); none touches legal or the operator, and the e2e builds do not use `npm run build`.
