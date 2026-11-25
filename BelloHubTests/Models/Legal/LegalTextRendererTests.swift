@@ -99,6 +99,33 @@ struct LegalTextRendererTests {
                 == "{{OPERATOR_EMAIL}} **x**")
     }
 
+    // MARK: - Blocks
+
+    @Test("Titles, section headings and paragraphs are split, without their hashes")
+    func blocks() {
+        let body = "# Privacy policy\n\nIn effect from May.\n\n# Part A. Common part\n\n## A1. Who we are\n**Bello Hub** is run by Op.\nSecond line.\n\n- one\n- two"
+        let blocks = LegalTextRenderer.blocks(body)
+        #expect(blocks.map(\.kind) == [.title, .paragraph, .title, .section, .paragraph, .paragraph])
+        #expect(blocks[0].text == "Privacy policy" && blocks[2].text == "Part A. Common part")
+        #expect(blocks[3].text == "A1. Who we are")
+        #expect(blocks[4].text == "**Bello Hub** is run by Op.\nSecond line.")
+        #expect(blocks[5].text == "- one\n- two")
+    }
+
+    @Test("A heading straight after a paragraph line still starts its own block")
+    func headingWithoutBlankLine() {
+        let blocks = LegalTextRenderer.blocks("Intro.\n## 2. Next\nBody.")
+        #expect(blocks == [
+            .init(kind: .paragraph, text: "Intro."), .init(kind: .section, text: "2. Next"), .init(kind: .paragraph, text: "Body."),
+        ])
+    }
+
+    @Test("A line that only looks like a heading stays text")
+    func hashesInsideText() {
+        let blocks = LegalTextRenderer.blocks("#hashtag and ### three\nNumber #1")
+        #expect(blocks == [.init(kind: .paragraph, text: "#hashtag and ### three\nNumber #1")])
+    }
+
     // MARK: - Markdown
 
     @Test("Bold words become bold text and the rest stays as written")

@@ -1,0 +1,94 @@
+---
+document: privacy-policy
+localization: de
+region: Germany, Austria, Switzerland
+version: 2026-11
+status: draft
+framework: DSGVO + BDSG (DE); DSG (AT); revDSG (CH)
+structure: gdpr-core + annex DE (with AT and CH notes)
+review: LEGAL-REVIEW
+---
+# Datenschutzerklärung
+
+Gültig ab {{EFFECTIVE_DATE}}. Diese Erklärung gilt für die App Bello Hub und die Buchungsseiten unter {{WEB_BASE_URL}}. Teil A ist der gemeinsame Teil, in allen europäischen Sprachen gleich. Teil B ist der nationale Anhang für Deutschland, mit Hinweisen für Österreich und die Schweiz.
+
+# Teil A. Gemeinsamer Teil
+
+## A1. Wer wir sind
+Bello Hub wird betrieben von {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Für Hilfe und alle Fragen zu Ihren Daten schreiben Sie an {{OPERATOR_EMAIL}}. Wir haben zwei Rollen. Für das Konto der Fachkraft selbst sind wir verantwortlich im Sinne der DSGVO. Für die Buchungen und Daten der Kundschaft, die eine Fachkraft in Bello Hub führt, **ist die Fachkraft verantwortlich im Sinne der DSGVO, und wir sind Auftragsverarbeiter**; wir handeln nach den Weisungen der Fachkraft, gemäß der Vereinbarung zur Auftragsverarbeitung in unseren Nutzungsbedingungen.
+
+## A2. Was auf dem iPhone der Fachkraft bleibt
+Alles, was eine Fachkraft über eine Person aus ihrer Kundschaft festhält, liegt auf dem iPhone der Fachkraft: Gesundheitsangaben, Gesundheitsbögen und Einwilligungsvermerke (auch Fotos oder Dateien der Papierfassungen), Notizen, Allergien, Behandlungsfotos und Aufnahmen. Die App verschlüsselt die sensiblen Teile mit einem Schlüssel aus dem iCloud-Schlüsselbund der Fachkraft, nie bei uns. Die verschlüsselten Akten sind außerdem Teil des eigenen iPhone-Backups der Fachkraft (in iCloud mit dem iCloud-Backup oder auf einem Computer); so gelangen sie auf ein neues iPhone. Bello Hub bewahrt keine Kopie davon auf, und unsere Server halten sie nie in lesbarer Form.
+
+## A3. Was unsere Server speichern
+- **Die Fachkraft:** die Kennung von „Mit Apple anmelden“ und die E-Mail-Adresse, die Apple weitergibt (eventuell eine private Weiterleitungsadresse); die Adresse der Buchungsseite, Land, Sprache und Zeitzone; das öffentliche Profil, das die Fachkraft veröffentlicht (Name, Name des Betriebs, Foto, Vorstellung, Stadt, Qualifikationen, Leistungen und Preise, Regeln, die WhatsApp-Nummer für die Kundschaft und, falls gewählt, die Adresse); Arbeitszeiten und belegte Zeiten (nur die Zeiten, ohne Kundendaten); Push-Token; Kontoeinstellungen. Das Abo wird auf dem iPhone mit Apple geprüft; Zahlungsdaten erhalten wir nicht.
+- **Eine Person, die online bucht:** Name, Handynummer, E-Mail-Adresse (per Code bestätigt), die Leistung, Extras und Anzahl der Begleitpersonen, die Uhrzeit, eine optionale kurze Notiz, der Status der Buchung, Wartelisteneinträge, Anfragen zum Verschieben oder Absagen, eine Verspätungsmeldung und die Sprache. Trägt die Fachkraft einen Termin von Hand ein, während die Buchungsseite online ist, werden dieselben Buchungsdaten (die E-Mail-Adresse ist optional) gespeichert, damit die Person einen persönlichen Link erhält.
+- **Um wiederkehrende Personen zu erkennen:** je Fachkraft ein schlüsselbasierter Fingerabdruck der Handynummer (nicht die Nummer selbst), die Zahl der Buchungen, von der Fachkraft vermerkte Nichterscheinen oder kurzfristige Absagen, ob die Online-Buchung für diese Person gesperrt ist, ob die Person zu den kostenlosen Registrierungen der Fachkraft zählt, und das Datum des letzten Gesundheitsbogens, damit nicht vor Ablauf von 12 Monaten erneut danach gefragt wird.
+- **Was eine Person versiegelt sendet:** einen Gesundheitsbogen, eine Rückmeldung nach der Behandlung (wie es sich anfühlt, optional eine Notiz und ein Foto) und Anfragen zu den eigenen Daten. Den Gesundheitsbogen der Fachkraft kann die Person nach der Buchung ausfüllen, über die Bestätigung oder den persönlichen Link, oder über einen Link, den die Fachkraft für einen gebuchten Termin schickt. Alles wird im Browser der Person mit dem Schlüssel der Fachkraft verschlüsselt, und wir können es nicht lesen. Wir sehen nur, dass etwas gesendet wurde, wann und wie groß es ungefähr ist.
+- **Sicherheitsprotokolle:** was wann geschah (etwa ein Schlüsselwechsel oder eine Kontolöschung), mit einer pseudonymen Kennung und ohne Inhalt.
+- **Sonst nichts.** Keine Werbe-IDs, keine Analyse, keine Tracking-Cookies, kein Absturzbericht, der Text liest.
+
+## A4. Im Browser der Kundschaft
+Die Buchungsseite speichert im Browser die gewählte Sprache; nach einer per Code bestätigten Buchung ein Token, mit dem dieser Browser den Code beim nächsten Mal auf dieser Seite überspringt (90 Tage, gelöscht mit „Dieses Gerät vergessen“), zusammen mit der E-Mail-Adresse, für die es ausgestellt wurde; und während der Buchung die bisherigen Angaben (Leistung, Uhrzeit, Name, Handynummer) im Speicher des Tabs, den der Browser beim Schließen des Tabs löscht. Gesundheitsangaben, Codes und persönliche Links werden nie im Browser gespeichert. Wir verwenden keine Cookies.
+
+## A5. E-Mails und WhatsApp
+- Buchungs-E-Mails kommen von agenda@mail.bellohub.app: der Bestätigungscode; die Bestätigung oder „Anfrage erhalten“; eine angenommene oder abgelehnte Anfrage; ein verschobener oder abgesagter Termin; eine abgelehnte Änderung; eine Erinnerung am Vortag; und, wenn die Fachkraft eine Anfrage nicht innerhalb von 48 Stunden oder vor dem Termin beantwortet, ein Hinweis, dass sie nicht rechtzeitig bestätigt wurde, mit einem Link für eine andere Zeit. Sie enthalten nur Buchungsangaben (was, wann, wo, den persönlichen Link, die Regeln), nie Gesundheitsangaben.
+- Antworten auf diese E-Mails gehen an unsere Support-Adresse ({{OPERATOR_EMAIL}}), nicht an die Fachkraft. Um die Fachkraft zu erreichen, nutzen Sie die WhatsApp-Schaltfläche oder die Kontaktdaten auf der Buchungsseite.
+- Die Buchungsseite zeigt die WhatsApp-Nummer der Fachkraft. Ein Tippen öffnet WhatsApp mit einer vorbereiteten Nachricht; dieses Gespräch findet zwischen der Person und der Fachkraft auf WhatsApp und nach den Bedingungen von WhatsApp statt und läuft nicht über Bello Hub. Kommt der Code nicht an, kann die Person die Buchung stattdessen über WhatsApp mit der Fachkraft bestätigen: Die Buchung bleibt eine unbestätigte Anfrage mit einer kurzen Referenz und wird nach 24 Stunden freigegeben, wenn die Fachkraft sie nicht annimmt.
+- Wir versenden keine SMS.
+
+## A6. Zwecke und Rechtsgrundlagen
+- Bereitstellung der App und der Buchungsseiten, Bestätigung von E-Mail-Adressen und Versand der genannten E-Mails: Vertragserfüllung (Art. 6 Abs. 1 Buchst. b DSGVO).
+- Sicherheit des Dienstes, Missbrauchsabwehr und Fehlerbehebung: berechtigte Interessen (Buchst. f).
+- Erfüllung rechtlicher Pflichten: Buchst. c.
+- Bei Buchungen und Daten der Kundschaft sind wir Auftragsverarbeiter: Es gilt die Rechtsgrundlage der Fachkraft. Gesundheitsdaten sind besondere Kategorien personenbezogener Daten (Art. 9); werden sie verarbeitet, dann auf der Grundlage, auf die sich die Fachkraft stützt, in der Regel die ausdrückliche Einwilligung der Person, die die Fachkraft persönlich einholt. Bello Hub stellt keinen Einwilligungstext bereit und verlangt keine Unterschrift.
+Wir verkaufen keine personenbezogenen Daten und geben sie nicht für Werbung weiter.
+
+## A7. Wer Daten für uns verarbeitet (Unterauftragsverarbeiter)
+- Google (Firebase und Google Cloud: Datenbank, Funktionen, Anmeldung, Hosting, Push-Nachrichten, Dateispeicher), mit unseren Servern in der Europäischen Union; außerdem der E-Mail-Dienst von Google, in dem unser Support-Postfach liegt.
+- Resend, das unsere E-Mails zustellt, eingestellt auf seine europäische Region.
+- Apple, für „Mit Apple anmelden“, die Zustellung von Mitteilungen und die Abrechnung im App Store. Der iCloud-Schlüsselbund und die iPhone-Backups sind eigene Apple-Dienste der Fachkraft.
+Sie verarbeiten Daten nur, um ihren Dienst zu erbringen, und sind an Bedingungen zur Auftragsverarbeitung gebunden. Bevor wir einen hinzufügen oder ersetzen, informieren wir die Fachkräfte in der App.
+
+## A8. Übermittlungen außerhalb Europas
+Unsere Server stehen in der Europäischen Union. Kann ein Anbieter aus einem anderen Land auf Daten zugreifen, stützen wir uns auf einen Angemessenheitsbeschluss oder auf Standardvertragsklauseln und die dafür nötigen zusätzlichen Maßnahmen. Klinische Daten erreichen unsere Server nie in lesbarer Form.
+
+## A9. Speicherdauer
+- Buchungen, die zugehörigen Anfragen und der persönliche Link: bis 7 Tage nach dem Termin.
+- Eine Anfrage, die die Fachkraft nicht beantwortet: freigegeben nach 24 Stunden, wenn sie unbestätigt ist, sonst nach 48 Stunden, in jedem Fall zum Termin.
+- Wartelisteneinträge: bis 7 Tage nach dem letzten gewünschten Tag.
+- Versiegelte Umschläge: gelöscht, sobald das iPhone der Fachkraft sie empfangen hat, spätestens 30 Tage nach dem Senden.
+- Browser-Token für wiederkehrende Personen: 90 Tage. Bestätigungscodes: 30 Minuten.
+- Der Fingerabdruck für wiederkehrende Personen (A3): bis die Fachkraft diese Person oder das Konto löscht.
+- Sicherheitsprotokolle: etwa 13 Monate.
+- Das Löschen einer Person entfernt deren Daten von den Servern. Das Löschen des Kontos entfernt alles innerhalb von 30 Tagen; Sicherungskopien laufen kurz danach ab. Server-Logs enthalten keine personenbezogenen Daten.
+- Wie lange die Akten auf dem iPhone bleiben, entscheidet die Fachkraft nach den Regeln ihres Berufs.
+
+## A10. Sicherheit
+Sensible Felder werden auf dem Gerät verschlüsselt, Verbindungen sind verschlüsselt, die Datenbank verweigert direkten Zugriff, und die Seite, die Gesundheitsbögen versiegelt, kommt von unserer eigenen Domain mit einer strengen Inhaltsrichtlinie. Kein System ist vollkommen sicher: Würde unser Server kompromittiert, könnte die versiegelnde Seite theoretisch verändert werden. Wir verringern dieses Risiko mit den in unseren Sicherheitshinweisen beschriebenen Kontrollen, behaupten aber nicht, dass es ausgeschlossen ist. Mitteilungen nennen nur das Ereignis (eine neue Buchung, etwas Neues aus der Kundschaft), nie die Person oder das Gesendete.
+
+## A11. Künstliche Intelligenz
+Bello Hub sendet nichts aus den Akten an einen Dienst für künstliche Intelligenz. Die App stellt keine Diagnosen und gibt keine Hinweise zu Behandlungen.
+
+## A12. Ihre Rechte
+Sie können Auskunft, Berichtigung, Löschung, Einschränkung und Datenübertragbarkeit verlangen und der Verarbeitung widersprechen; eine Einwilligung können Sie jederzeit widerrufen, ohne dass das Bisherige berührt wird. Kundschaft kann die Seite „Ihre Daten“ der Buchung nutzen oder sich an die Fachkraft wenden, die für diese Daten verantwortlich ist; wir unterstützen die Fachkraft bei der Antwort. Fachkräfte können die App nutzen oder an {{OPERATOR_EMAIL}} schreiben. Wir antworten innerhalb eines Monats. Sie können sich bei der in Teil B genannten Aufsichtsbehörde beschweren. Die Ausübung Ihrer Rechte hat nie Nachteile für Sie.
+
+## A13. Minderjährige
+Der Dienst richtet sich an Fachkräfte und an Kundschaft ab 18 Jahren. Eltern oder Vormund können für eine minderjährige Person buchen; der Gesundheitsbogen fragt dann nur nach deren Namen, und die Einwilligung für die Behandlung holt die Fachkraft persönlich ein.
+
+## A14. Änderungen
+Ändern wir diese Erklärung wesentlich, sagen wir das in der App und auf dieser Seite, bevor die Änderung gilt, und bewahren frühere Fassungen auf.
+
+# Teil B. Nationaler Anhang: Deutschland (mit Hinweisen für Österreich und die Schweiz)
+
+## B1. Deutschland
+Es gelten die DSGVO und das Bundesdatenschutzgesetz (BDSG). Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren, insbesondere bei der Behörde Ihres Bundeslandes. Fachkräfte mit Geschäftsseite in Deutschland müssen gegebenenfalls ein Impressum bereitstellen.
+
+## B2. Österreich
+Es gelten die DSGVO und das Datenschutzgesetz (DSG). Zuständige Aufsichtsbehörde ist die Datenschutzbehörde (dsb.gv.at).
+
+## B3. Schweiz
+Es gilt das revidierte Datenschutzgesetz (revDSG). Zuständig ist der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB, edoeb.admin.ch). Die Schweiz anerkennt die Europäische Union als Staat mit angemessenem Datenschutz.
+
+## B4. Kontakt
+{{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}, {{OPERATOR_EMAIL}}.

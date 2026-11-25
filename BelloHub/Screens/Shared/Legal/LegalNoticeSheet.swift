@@ -22,11 +22,15 @@ struct LegalNoticeSheet: View {
     var body: some View {
         NavigationStack {
             ScrollView {
-                Text(LegalTextRenderer.attributed(filledBody))
-                .font(Typography.body)
+                VStack(alignment: .leading, spacing: Spacing.md) {
+                    ForEach(Array(LegalTextRenderer.blocks(filledBody).enumerated()), id: \.offset) { _, block in
+                        blockView(block)
+                    }
+                }
                 .foregroundStyle(Palette.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Spacing.gutter)
+                .accessibilityElement(children: .contain)
                 .accessibilityIdentifier("legalNotice.body")
             }
             .background(Palette.bg)
@@ -40,5 +44,27 @@ struct LegalNoticeSheet: View {
             }
         }
         .presentationBackground(Palette.bg)
+    }
+
+    // MARK: - Blocks
+
+    /// Titles and section headings are headers for VoiceOver's rotor; a long policy is read section by section.
+    @ViewBuilder
+    private func blockView(_ block: LegalTextRenderer.Block) -> some View {
+        let text = Text(LegalTextRenderer.attributed(block.text))
+        switch block.kind {
+        case .title:
+            text
+                .font(Typography.subtitle)
+                .accessibilityAddTraits(.isHeader)
+        case .section:
+            text
+                .font(Typography.bodyStrong)
+                .padding(.top, Spacing.sm)
+                .accessibilityAddTraits(.isHeader)
+        case .paragraph:
+            text
+                .font(Typography.body)
+        }
     }
 }
