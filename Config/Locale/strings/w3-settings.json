@@ -142,6 +142,54 @@
    "Halaman pemesananmu akan menawarkan jadwal lagi di hari-hari itu.",
    "आपका बुकिंग पेज इन दिनों में फिर से समय दिखाएगा।",
    "ستعرض صفحة الحجز مواعيد في هذه الأيام من جديد."
+  ],
+  [
+   "languageRegion.section.timeZone",
+   "Language and region: header of the business time zone section (SET-12).",
+   "Time zone",
+   "Fuso horário",
+   "Fuso horário",
+   "Zona horaria",
+   "Zona horaria",
+   "Fuso orario",
+   "Fuseau horaire",
+   "Zeitzone",
+   "Saat dilimi",
+   "Zona waktu",
+   "समय क्षेत्र",
+   "المنطقة الزمنية"
+  ],
+  [
+   "languageRegion.section.timeZone.subtitle",
+   "Language and region: what the business time zone sets. Hours, reminders and the booking page read the clock in it.",
+   "Your hours, reminders and booking page follow this clock.",
+   "Seus horários, lembretes e sua página de agendamento seguem este relógio.",
+   "O seu horário, os lembretes e a sua página de marcações seguem este relógio.",
+   "Tu horario, tus recordatorios y tu página de reservas siguen esta hora.",
+   "Tu horario, tus recordatorios y tu página de reservas siguen esta hora.",
+   "I tuoi orari, i promemoria e la pagina di prenotazione seguono quest’ora.",
+   "Vos horaires, vos rappels et votre page de réservation suivent cette heure.",
+   "Deine Zeiten, Erinnerungen und deine Buchungsseite richten sich nach dieser Uhrzeit.",
+   "Çalışma saatleriniz, hatırlatıcılar ve randevu sayfanız bu saate göre çalışır.",
+   "Jam kerja, pengingat, dan halaman pemesananmu mengikuti jam ini.",
+   "आपके घंटे, रिमाइंडर और बुकिंग पेज इसी घड़ी के हिसाब से चलते हैं।",
+   "تتبع ساعات العمل والتذكيرات وصفحة الحجز هذا التوقيت."
+  ],
+  [
+   "languageRegion.timeZone",
+   "Language and region: label of the time zone menu.",
+   "Business time zone",
+   "Fuso horário do negócio",
+   "Fuso horário do negócio",
+   "Zona horaria del negocio",
+   "Zona horaria del negocio",
+   "Fuso orario dell’attività",
+   "Fuseau horaire de l’activité",
+   "Zeitzone des Geschäfts",
+   "İşletme saat dilimi",
+   "Zona waktu usaha",
+   "बिज़नेस का समय क्षेत्र",
+   "المنطقة الزمنية للنشاط"
   ]
  ]
 }

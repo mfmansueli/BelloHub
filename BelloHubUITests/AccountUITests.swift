@@ -47,6 +47,23 @@ final class AccountUITests: XCTestCase {
         XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
     }
 
+    /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
+    func testLanguageAndRegionShowsTheTimeZoneAndAsksBeforeDroppingChanges() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        app.tapButton("account.languageRegionRow")
+        XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitForExistence(timeout: 5)
+            || app.element("languageRegion.timeZoneMenu").waitForExistence(timeout: 2), "the time zone is shown")
+        XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
+
+        app.tapButton("languageRegion.region.DE")
+        app.tapButton("languageRegion.cancelButton")
+        app.tapButton("languageRegion.discardButton")
+        XCTAssertTrue(app.buttons["account.languageRegionRow"].waitForExistence(timeout: 5), "back on Account")
+        XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
+    }
+
     /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
     func testTheBackupKeyIsOptionalAndRevealsBehindFaceID() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
