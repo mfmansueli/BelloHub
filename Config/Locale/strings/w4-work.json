@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "visitForm.unsaved.title",
+   "Dialog title when she closes the visit form and its last change could not be saved (the vault refused it, or a needed field of a finalized record is empty).",
+   "Your last change is not saved",
+   "A última alteração não foi salva",
+   "A última alteração não foi guardada",
+   "Tu último cambio no se guardó",
+   "Tu último cambio no se ha guardado",
+   "L'ultima modifica non è stata salvata",
+   "Votre dernière modification n'est pas enregistrée",
+   "Deine letzte Änderung ist nicht gespeichert",
+   "Son değişikliğiniz kaydedilmedi",
+   "Perubahan terakhirmu belum tersimpan",
+   "आपका आख़िरी बदलाव सहेजा नहीं गया",
+   "لم يُحفظ التغيير الأخير"
+  ],
+  [
+   "visitForm.unsaved.message",
+   "Message of the unsaved-change dialog on closing the visit form. Buttons: Try again, Close without this change, Keep writing.",
+   "If you close now, this change is lost.",
+   "Se você fechar agora, essa alteração será perdida.",
+   "Se fechar agora, esta alteração perde-se.",
+   "Si cierras ahora, este cambio se pierde.",
+   "Si cierras ahora, este cambio se pierde.",
+   "Se chiudi ora, questa modifica va persa.",
+   "Si vous fermez maintenant, cette modification sera perdue.",
+   "Wenn du jetzt schließt, geht diese Änderung verloren.",
+   "Şimdi kapatırsanız bu değişiklik kaybolur.",
+   "Kalau kamu tutup sekarang, perubahan ini hilang.",
+   "अभी बंद करने पर यह बदलाव खो जाएगा।",
+   "عند الإغلاق الآن يضيع هذا التغيير."
+  ],
+  [
+   "visitForm.unsaved.discard",
+   "Destructive button of the unsaved-change dialog: closes the visit form and drops the change that could not be saved.",
+   "Close without this change",
+   "Fechar sem essa alteração",
+   "Fechar sem esta alteração",
+   "Cerrar sin este cambio",
+   "Cerrar sin este cambio",
+   "Chiudi senza questa modifica",
+   "Fermer sans cette modification",
+   "Ohne diese Änderung schließen",
+   "Bu değişiklik olmadan kapat",
+   "Tutup tanpa perubahan ini",
+   "इस बदलाव के बिना बंद करें",
+   "الإغلاق دون هذا التغيير"
+  ]
+ ]
+}
