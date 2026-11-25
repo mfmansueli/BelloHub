@@ -114,6 +114,18 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25 (end of session, usage limit).** On `flow-completeness` (not on main, nothing pushed): wave 1, flow/copy,
+flow/gate (D61, deployed to dev), flow/lighter (D63, renumbered from D61), flow/human (docs/14-HUMAN-TASKS.md rewritten),
+flow maps A and B (docs/flows/), D62 (13 owner decisions). Still in worktrees, told to commit and stop: flow-mailbox,
+flow-work, flow-settings, flow-web, flow-copy2 (read each docs/agent-notes/flow-*.md, merge, then copywriter on their
+strings, then scripts/test.sh full + check-warnings, deploy dev, reinstall on the owner's iPhone). Owner said yes to:
+turning OFF the Firebase Auth Phone provider in bello-hub (not done: gcloud is not installed; use the Identity Toolkit
+admin API with fields=signIn.phoneNumber so no hash config is printed), and the legal operator = the Cue Studio data:
+"Appolium Labs (Iago Xavier de Lima)", appolium.labs@gmail.com, no postal address (Cue publishes none). Not done: write
+Config/Legal/operator.json and make OPERATOR_ADDRESS optional in the legal templates (they say "{{OPERATOR_NAME}},
+{{OPERATOR_ADDRESS}}"), then redeploy Hosting. Later: map C (entry/account, Home, Alerts, Privacy, journeys), session
+plans (D62-9), /terms + support pages, consolidate docs/flows backlog items into backlog.md.
+
 **2026-11-25 (later): wave 1 merged on `flow-completeness` (not on main, nothing pushed).** Branches flow/session,
 flow/visit and flow/booking merged (`ffce8a7`, `943f595`, `5286c32`); notes in `docs/agent-notes/flow-{session,visit,booking}.md`.
 Approved decisions D-A..D-E applied (D-A: the server no longer holds online approvals for the free registrations).
