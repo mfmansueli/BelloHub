@@ -32,6 +32,8 @@ export const C = {
   idempotency: 'idempotency',
   rate: 'rate',
   audit: 'audit',
+  /** WEB-05: a personal link whose booking was purged, kept only to lead the client back to her booking page. */
+  lapsedLinks: 'lapsedLinks',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -79,6 +81,18 @@ export interface AccountDoc {
 export interface RegistrationDoc {
   registeredAt: Timestamp;
   source: 'app' | 'booking' | 'alias';
+}
+
+/**
+ * WEB-05: `lapsedLinks/{tokenHash}`, written when a booking leaves the server (D30, `purgeAt`) for each of its manage
+ * token hashes. It holds the professional's public address and nothing about the client, so an old personal link (a
+ * confirmation e-mail opened months later) can still offer "Book with {name}" instead of a dead end. Gone after
+ * `LAPSED_LINK_DAYS`, and with her account.
+ */
+export interface LapsedLinkDoc {
+  slug: string;
+  ownerUid: string;
+  expiresAt: Timestamp;
 }
 
 export interface SlugDoc {

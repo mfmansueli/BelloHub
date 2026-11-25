@@ -8,6 +8,7 @@ import { cancelBooking } from '../../src/token/cancelBooking.js';
 import { confirmPresence } from '../../src/token/confirmPresence.js';
 import { getPortal } from '../../src/public/getPortal.js';
 import { getBooking } from '../../src/token/getBooking.js';
+import { runCleanup } from '../../src/jobs/cleanup.js';
 import { rebook } from '../../src/token/rebook.js';
 import { reportLate } from '../../src/token/reportLate.js';
 import { requestReschedule } from '../../src/token/requestReschedule.js';
@@ -124,7 +125,25 @@ describe('getBooking', () => {
 
     await expect(view('x'.repeat(22))).rejects.toMatchObject({ code: 'NOT_FOUND' });
     env.clock.set(Date.parse(START) + HOUR + 7 * 24 * HOUR);
-    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'TOKEN_EXPIRED' });
+    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'TOKEN_EXPIRED', details: { slug: pro.slug } });
+  });
+
+  it('keeps leading an old link to her booking page after the booking is purged, then forgets it (WEB-05)', async () => {
+    const booked = await bookFriday();
+    const purgedAt = Date.parse(START) + HOUR + 7 * 24 * HOUR;
+    env.clock.set(purgedAt);
+    expect((await runCleanup(env.deps, purgedAt)).bookings).toBe(1);
+
+    const error = (await view(booked.manageToken).catch((caught: unknown) => caught)) as AppError;
+    expect(error).toMatchObject({ code: 'TOKEN_EXPIRED', details: { slug: pro.slug } });
+    // Only her public address stays: nothing about the client or the visit.
+    const rows = await env.deps.db.collection('lapsedLinks').get();
+    expect(rows.docs.map((row) => Object.keys(row.data()).sort())).toEqual([['expiresAt', 'ownerUid', 'slug']]);
+
+    const later = purgedAt + 181 * 24 * HOUR;
+    env.clock.set(later);
+    expect((await runCleanup(env.deps, later)).lapsedLinks).toBe(1);
+    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
   it('lets a cancelled booking be seen, with nothing to do', async () => {

@@ -110,7 +110,7 @@ per professional, listed on each function. The numbers are in `functions/src/con
 | `APP_CHECK_REQUIRED` | 401 | Enforcement is on and the App Check token is missing or invalid | |
 | `FORBIDDEN` | 403 | Signed in but not allowed (not the owner of the resource) | |
 | `NOT_FOUND` | 404 | Unknown slug, token, id | |
-| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked) | |
+| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked) | A manage link: `slug`, the professional's public address (WEB-05), also for 180 days after the booking was purged (`lapsedLinks`); nothing about the client |
 | `RATE_LIMITED` | 429 | Too many calls | `{ retryAfterSeconds }` |
 | `VERIFICATION_FAILED` | 403 | The phone ID token, the email proof or the trusted-device token is missing, wrong, used, expired or for another contact or page | |
 | `VERIFICATION_REQUIRED` | 400 | `createBooking` with a trusted-device token (`device`) for a booking that would not be confirmed at once (approval needed, no-show limit): verify by e-mail code instead | |

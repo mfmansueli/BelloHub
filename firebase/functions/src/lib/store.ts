@@ -40,7 +40,8 @@ export function refs(db: Firestore) {
     trustedDevice: (tokenHash: string) => db.collection(C.trustedDevices).doc(tokenHash),
     idempotency: (keyHash: string) => db.collection(C.idempotency).doc(keyHash),
     rate: (key: string) => db.collection(C.rate).doc(key),
-    audits: () => db.collection(C.audit)
+    audits: () => db.collection(C.audit),
+    lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash)
   };
 }
 

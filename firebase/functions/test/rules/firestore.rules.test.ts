@@ -94,7 +94,8 @@ const FUNCTION_ONLY = [
   'emailProofs/proof-1',
   'idempotency/key-1',
   'rate/rate-1',
-  'audit/audit-1'
+  'audit/audit-1',
+  'lapsedLinks/link-1'
 ];
 
 describe('professionals cannot read each other', () => {

@@ -212,7 +212,8 @@ export class MockApi {
   private readonly manageTokens = new Map<string, string>();
   private readonly portalTokens = new Map<string, Portal>();
   private readonly holds = new Map<string, Hold>();
-  private readonly expiredTokens = new Set<string>();
+  /** Links of purged bookings, with the public address they still lead to (WEB-05, the server's lapsedLinks). */
+  private readonly expiredTokens = new Map<string, string>();
   private readonly idempotent = new Map<string, { request: string; result: BookingOutcome }>();
   private readonly attempts = new Map<string, number>();
   private readonly items = new Map<string, string>();
@@ -314,9 +315,10 @@ export class MockApi {
     const text = str(value, 'token');
     const id = this.manageTokens.get(text);
     const booking = id === undefined ? undefined : this.bookings.get(id);
-    // An expired token and one that never existed carry no detail (API.md: `details` never holds personal data).
-    if (booking === undefined) throw new MockError(this.expiredTokens.has(text) ? 'TOKEN_EXPIRED' : 'NOT_FOUND');
-    if (booking.endsAt + 7 * DAY < now) throw new MockError('TOKEN_EXPIRED');
+    // WEB-05: an expired link names only the professional's public address; one that never existed names nothing.
+    const lapsed = this.expiredTokens.get(text);
+    if (booking === undefined) throw lapsed === undefined ? new MockError('NOT_FOUND') : new MockError('TOKEN_EXPIRED', { slug: lapsed });
+    if (booking.endsAt + 7 * DAY < now) throw new MockError('TOKEN_EXPIRED', { slug: booking.slug });
     return booking;
   }
 
@@ -1006,7 +1008,7 @@ export class MockApi {
   seedExpired(slug: string): string {
     this.scenario(slug);
     const value = token();
-    this.expiredTokens.add(value);
+    this.expiredTokens.set(value, slug);
     return value;
   }
 

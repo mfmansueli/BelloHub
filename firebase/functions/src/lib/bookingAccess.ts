@@ -2,11 +2,11 @@ import type { DocumentReference, Firestore } from 'firebase-admin/firestore';
 
 import { MAX_MANAGE_TOKENS_PER_BOOKING } from '../config/limits.js';
 import { base64url, keyedDigest, sha256Hex } from './crypto.js';
-import type { BookingDoc } from './docs.js';
+import type { BookingDoc, LapsedLinkDoc } from './docs.js';
 import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import { AppError } from './errors.js';
 import type { Reader } from './store.js';
-import { ms, refs } from './store.js';
+import { dataOf, ms, refs } from './store.js';
 
 export interface TokenBooking {
   id: string;
@@ -21,16 +21,20 @@ export function tokenHash(token: string): string {
 /**
  * The booking a manage token opens (docs/06 section 5): the token's SHA-256 is looked up, the token itself is never
  * stored. Valid until the visit ends + 7 days (`purgeAt`), after which the booking is gone anyway.
- * Unknown tokens are NOT_FOUND; a known one past its time is TOKEN_EXPIRED.
+ * Unknown tokens are NOT_FOUND; a known one past its time is TOKEN_EXPIRED with `details.slug`, her public address
+ * (WEB-05: the page offers "Book with {name}"), also once the booking was purged (`lapsedLinks`).
  */
 export async function findBookingByToken(reader: Reader, db: Firestore, token: string, now: number): Promise<TokenBooking> {
-  const result = await reader.query(
-    refs(db).bookings().where('manageTokenHashes', 'array-contains', tokenHash(token)).limit(1)
-  );
+  const hash = tokenHash(token);
+  const result = await reader.query(refs(db).bookings().where('manageTokenHashes', 'array-contains', hash).limit(1));
   const snapshot = result.docs[0];
-  if (!snapshot) throw new AppError('NOT_FOUND');
+  if (!snapshot) {
+    const lapsed = dataOf<LapsedLinkDoc>(await reader.doc(refs(db).lapsedLink(hash)));
+    if (lapsed && now < ms(lapsed.expiresAt)) throw new AppError('TOKEN_EXPIRED', { slug: lapsed.slug });
+    throw new AppError('NOT_FOUND');
+  }
   const data = snapshot.data() as BookingDoc;
-  if (now >= ms(data.purgeAt)) throw new AppError('TOKEN_EXPIRED');
+  if (now >= ms(data.purgeAt)) throw new AppError('TOKEN_EXPIRED', { slug: data.slug });
   return { id: snapshot.id, ref: snapshot.ref, data };
 }
 

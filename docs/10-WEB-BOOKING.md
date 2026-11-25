@@ -37,7 +37,7 @@ Screens are in the prototype as `Bk-1…Bk-11` (booking) and `Cl-1…Cl-9` (clie
 | `/p/{token}` | `Cl-2-Portal` | Portal: next session, past visits, aftercare she shared |
 | `/p/{token}/rebook` | `Cl-3-Rebook` | Rebook the same service |
 
-Token pages: `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`. Unknown or expired token → a friendly page (`States` equivalent) with "Message <Name>" and the professional's WhatsApp link if public. Slugs: lowercase letters, digits and hyphens, 3–30 chars, reserved list (`m`, `p`, `api`, `admin`, `app`, `www`, …).
+Token pages: `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, `X-Robots-Tag: noindex`. Unknown or expired token → a friendly page (`States` equivalent). An unknown token names nobody. An expired manage link (WEB-05: `TOKEN_EXPIRED` carries `details.slug`, her public address, also for 180 days after the booking is purged, in `lapsedLinks`) offers "Book with <Name>" (her page) and "Find your appointment". Slugs: lowercase letters, digits and hyphens, 3–30 chars, reserved list (`m`, `p`, `api`, `admin`, `app`, `www`, …).
 
 ## 3. The booking flow
 

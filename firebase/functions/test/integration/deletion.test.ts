@@ -87,6 +87,8 @@ async function fillAccount(): Promise<{ aBooking: string; aToken: string; large:
   env.clock.set(Date.parse(START) - 10 * HOUR);
   await env.call(requestReschedule, { token: first.manageToken, startsAt: '2026-10-03T19:30:00.000Z' });
   env.clock.set(Date.UTC(2026, 9, 1, 15, 0));
+  // WEB-05: an old link of a purged booking still leads to her page.
+  await env.deps.db.collection('lapsedLinks').doc('hash-of-an-old-link').set({ slug: pro.slug, ownerUid: pro.uid, expiresAt: ts(Date.UTC(2027, 3, 1)) });
   return { aBooking: first.bookingId, aToken: first.manageToken, large: large.itemId };
 }
 
@@ -94,7 +96,7 @@ describe('deleteAccount (D30)', () => {
   it('leaves no document, no Storage object and no Auth user of the professional anywhere', async () => {
     const footprint = await fillAccount();
     const before = await everything(env.deps.db);
-    for (const collection of ['accounts/', 'bookings/', 'holds/', 'inbox/', 'waitlist/', 'rescheduleRequests/', 'portal/', 'contacts/', 'devices/', 'availability/', 'publicProfiles/', 'slugs/', 'calendarLocks/', 'intakeForms/']) {
+    for (const collection of ['accounts/', 'bookings/', 'holds/', 'inbox/', 'waitlist/', 'rescheduleRequests/', 'portal/', 'contacts/', 'devices/', 'availability/', 'publicProfiles/', 'slugs/', 'calendarLocks/', 'intakeForms/', 'lapsedLinks/']) {
       expect(before.some((found) => found.path.startsWith(collection) && (found.text.includes(pro.uid) || found.path.includes(pro.uid) || found.path.includes('maria'))), collection).toBe(true);
     }
     expect(await envelopeBlobs(env, pro.uid, footprint.large)).toHaveLength(1);

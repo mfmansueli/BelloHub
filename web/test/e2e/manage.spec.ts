@@ -73,17 +73,36 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await expect.poll(async () => (await mock.bookings(slug))[0]?.lateByMinutes).toBe(10);
   });
 
-  test('an unknown link and an expired one look the same, and a malformed path is not found', async ({ page, mock, slugFor }) => {
+  test('an unknown link names nobody, and a malformed path is not found', async ({ page }) => {
     // A guessed token must not tell the guesser whether it ever existed.
     await open(page, '/m/AAAAAAAAAAAAAAAAAAAAAA');
     await expect(page.getByTestId('expired')).toBeVisible();
-    const expired = await mock.seedExpired(slugFor('maria'));
-    await open(page, `/m/${expired}`);
-    await expect(page.getByTestId('expired')).toBeVisible();
-    // API.md section 3: an error never names the professional, so there is nobody to message from here.
+    await expect(page.getByTestId('expired-book')).toHaveCount(0);
     await expect(page.getByTestId('message-pro')).toHaveCount(0);
     await open(page, '/m/short');
     await expect(page.getByTestId('not-found')).toBeVisible();
+  });
+
+  test('a link of a visit long over leads to her booking page and to Find my appointment (WEB-05)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const expired = await mock.seedExpired(slug);
+    await open(page, `/m/${expired}`);
+    await expect(page.getByTestId('expired')).toContainText('This link was for a visit that is over');
+    await expect(page.getByTestId('expired-find')).toHaveAttribute('href', `/${slug}/find`);
+    const book = page.getByTestId('expired-book');
+    await expect(book).toHaveText('Book with Maria');
+    await book.click();
+    await expect(page).toHaveURL(new RegExp(`/${slug}$`));
+    await expect(page.locator('[data-testid^="service-"]').first()).toBeVisible();
+    // Still nothing about the client or the visit.
+    await expect(page.getByTestId('message-pro')).toHaveCount(0);
+  });
+
+  test('a link seven days after the visit leads to her page the same way', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -8 * 24 * HOUR, status: 'completed' });
+    await open(page, `/m/${token}`);
+    await expect(page.getByTestId('expired-book')).toHaveAttribute('href', `/${slug}`);
   });
 
   test('a strict professional sends reschedule and late cancellations to WhatsApp', async ({ page, mock, slugFor }) => {

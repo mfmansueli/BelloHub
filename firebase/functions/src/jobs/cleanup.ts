@@ -20,6 +20,8 @@ export interface CleanupReport {
   portals: number;
   /** D62-10: addresses she left, released after a year. */
   movedSlugs: number;
+  /** WEB-05: personal links of purged bookings, released after LAPSED_LINK_DAYS. */
+  lapsedLinks: number;
   blobs: number;
   accounts: number;
   /** Key rings that lost retired keys nobody can need any more (D51). */
@@ -50,7 +52,8 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     rows: temporary.rows,
     waitlist: temporary.waitlist,
     portals: temporary.portals,
-    movedSlugs: temporary.movedSlugs
+    movedSlugs: temporary.movedSlugs,
+    lapsedLinks: temporary.lapsedLinks
   });
   return report;
 }
