@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "newAppointment.service.open",
+   "New appointment: button under 'No active services. Switch one on in Services.', opens the Services screen to add a service or switch one on.",
+   "Open Services",
+   "Abrir Serviços",
+   "Abrir Serviços",
+   "Abrir Servicios",
+   "Abrir Servicios",
+   "Apri Servizi",
+   "Ouvrir les prestations",
+   "Leistungen öffnen",
+   "Hizmetleri aç",
+   "Buka Layanan",
+   "सेवाएँ खोलें",
+   "فتح الخدمات"
+  ]
+ ]
+}

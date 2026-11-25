@@ -68,6 +68,7 @@ enum UITestSeeding {
         await TreatmentFlowUITestSeeding.seedIfRequested(dependencies)
         await RecordUITestSeeding.seedIfRequested(dependencies)
         await PerformanceUITestSeeding.seedIfRequested(dependencies)
+        await CalendarUITestSeeding.switchServicesOffIfRequested(dependencies)
     }
 }
 #endif
