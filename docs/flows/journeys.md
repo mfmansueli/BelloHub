@@ -234,7 +234,22 @@ was imported into her vault, which is not true for a check-in).
 | JOURNEY-19 | Booking activity and waitlist after a move | Her own Accept of a reschedule comes back to her as "{name} rescheduled" and a badge (`Managers/Inbox/BookingSyncService.swift:366-372` marks nothing seen); a moved and then confirmed booking always reads "rescheduled" (`Screens/Alerts/Support/BookingActivity.swift:61-63`); the card gives the new time without the old one; a client's move frees her old time, but the waitlist is matched on cancels only (`triggers/handleBookingWritten.ts:51-55`, `lib/waitlistMatch.ts` reads the new start). Needs: her answers marked seen; "from → to" on the card; a waitlist match on the time a move freed | P3 | open | docs/flows/journeys.md J11 |
 | JOURNEY-20 | Copy | For the copywriter: `appointment.message.noShow` "we missed you today" (sent days later too); `bk10.whyText` names missed appointments also when the pause is her "Online booking stopped" (`lib/rules.ts:179`); `quickReplies.default.comeBack.text` "I have a few openings this month" with no look at her calendar; `bk9.late.knows` "{name} knows." (the server only sends a push); `cl5.closed.text` "is not asking for a check-in" when the page is opened before the visit end (JOURNEY-13) | P3 | open (copywriter pass) | docs/flows/journeys.md J8-J11 |
 
-## Not mapped yet
-The README's other journeys: a working day (late client, no-show, closing the day), a client who disappears, a
-reaction reported after a procedure (J2 steps 10-12 cover its start), online reschedule and cancel inside and outside
-the window. Their screens are mapped in daily-work.md and client-web.md.
+## Stale rows found on the way (for the owners of those maps)
+Rows that still say open or ⛔ although the code is fixed; not edited here, so the parallel wave-4 slices own their files.
+- daily-work.md: WORK-04 (backlog says open) → 🔧 ded76e96, and the 5.6 rows "Send aftercare to the client ⛔" and
+  "Reaction noted 🟡"; 3.2 "No-show / cancelled visit: Message only ⛔" → WORK-06 🔧 257c523; 2.12 "Long wait notice,
+  text only" → WORK-24 🔧 de45d471; 3.7 "Done: Done 🟡" → WORK-23 🔧 1aa77ae5; 5.5 / 5.6 "Come back in feeds nothing
+  ⛔ RT-04" and 2.7 "walk-ins never count", "a fixed 60 days" → WORK-02 🔧 f6d1bdc, WORK-27 🔧 c7bd8a8d; 4.9 "Follow
+  up... read by nothing ⛔" → WORK-03 🔧 30a3fdc, d7eba0d.
+- clients.md: CLI-01 is half done (b509ce8); its row and the hand-off rows (`clients.md` "Alerts, mailbox cards" and
+  "Check-in ... only Handled") should keep only what J10 says is left.
+- client-web.md: WEB-01 "the app must still publish `whatsappE164`" → done (1a7e0100, 9068580c, e2e fd03100); the
+  "How the client reaches the professional" table and the Bk-1, Bk-10, Bk-9, Cl-9, Cl-6, Cl-3 "no button / Absent" rows
+  → 🔧 5f9e935; Cl-5 "Reached from ... ⛔" and the "After the visit" e-mail row → WEB-03 🔧 6a000bc; Bk-9 "a declined
+  reschedule request ... no word" and the "Reschedule request declined ⛔" e-mail row → WEB-07 🔧 daa7f55; WEB-20's
+  WhatsApp promises (`bk10.sentText`, `cl3.sentText`, `cl9.doneAskedText`) now say e-mail (daa7f55).
+- business-settings.md: the SET-02 screen rows ("read nowhere", "server pushes ignore them") → 🔧 782fa3b.
+
+## Not covered
+- Nothing was run (read only); background delivery of pushes and the iOS limits behind JOURNEY-03 need a device check.
+- StoreKit edge states, the second-setup check of ENTRY-05 and visual checks stay outside these journeys.
