@@ -14,8 +14,8 @@ import Observation
 ///   a generic local alert ("A client sent her health form", no name);
 /// - a check-in or a data request is shown in the inbox until she marks it handled, and only then acknowledged; it
 ///   names its client (`MailboxClientMatcher`) so the card can open her record, and a check-in also raises a generic
-///   local alert ("A client sent a check-in", no name, no answer; a data request "A client sent a request about their data"),
-///   once, when her switch is on;
+///   local alert ("A client sent a check-in", no name, no answer; a data request "A client sent a request about their
+///   data"), once, when her switch is on;
 /// - both alerts wait for the end of her quiet hours (`NotificationPrefs.quietHours`), and since D67 they are only the
 ///   fallback: once the server is known to ring for new items (its push carried `alerted`), or its alert for the item
 ///   is still shown, the app does not ring a second time (`MailboxLocalAlert`);
