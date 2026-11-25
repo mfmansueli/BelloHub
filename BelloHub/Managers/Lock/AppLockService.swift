@@ -110,6 +110,14 @@ final class AppLockService {
         isLocked = true
     }
 
+    /// The vault holds records but this iPhone has no key for them: the Locked screen offers the 12 words (and its
+    /// way out) instead of opening a vault that cannot read them.
+    func requireRestore() {
+        keyManager.lock()
+        failure = .keyMissing
+        isLocked = true
+    }
+
     /// Asks for Face ID or the passcode and opens the vault. Safe to call from a button and from `.task`: a second
     /// call while the first is on screen does nothing.
     func unlock() async {

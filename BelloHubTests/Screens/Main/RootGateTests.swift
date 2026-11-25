@@ -28,10 +28,10 @@ struct RootGateTests {
         #expect(stage(.signedOut, mode: .existing) == .signIn(.existing))
     }
 
-    @Test("Signed in without a finished setup goes to the onboarding, even if locked")
+    @Test("Signed in without a finished setup goes to the onboarding, and to Locked while the keys are cleared")
     func setup() {
         #expect(stage(.signedIn(user)) == .setup)
-        #expect(stage(.signedIn(user), locked: true) == .setup)
+        #expect(stage(.signedIn(user), locked: true) == .locked)
     }
 
     @Test("A set-up workspace is locked or open")

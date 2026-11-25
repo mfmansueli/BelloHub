@@ -17,12 +17,17 @@ final class RootViewModel {
     private let appLock: AppLockService
     private let keyManager: KeyManager
     private let profile: ProfileService
+    private let vault: VaultService
 
-    init(session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService) {
+    init(
+        session: SessionService, appLock: AppLockService, keyManager: KeyManager, profile: ProfileService,
+        vault: VaultService
+    ) {
         self.session = session
         self.appLock = appLock
         self.keyManager = keyManager
         self.profile = profile
+        self.vault = vault
     }
 
     var stage: RootStage {
@@ -34,13 +39,16 @@ final class RootViewModel {
 
     // MARK: - Launch
 
-    /// Reads the saved session. A set-up workspace starts locked; a new one waits for the onboarding.
+    /// Reads the saved session. A set-up workspace starts locked; a setup in progress gets its vault keys back, so
+    /// what she saves next (her profile, an import on Ready) can be sealed.
     func start() async {
         await session.restore()
         guard session.user != nil else { return }
         if session.hasCompletedSetup {
             appLock.prepareForLaunch()
             if !appLock.isLocked { await profile.load() }
+        } else {
+            await prepareKeysForResumedSetup()
         }
     }
 
@@ -64,7 +72,7 @@ final class RootViewModel {
         } else {
             // A phone that has never had a key creates one now. A phone that lost its key must restore it instead
             // (S10): `createIfMissing` is only safe because no record can exist yet on a first sign-in.
-            try? keyManager.prepare(createIfMissing: true)
+            prepareKeys(createIfMissing: true)
         }
     }
 
@@ -77,6 +85,38 @@ final class RootViewModel {
     /// The Locked screen opened the vault.
     func didUnlock() async {
         await profile.load()
+    }
+
+    // MARK: - Vault keys
+
+    /// The app was killed (or reinstalled) during the onboarding: only `didSignIn` used to install the keys, so the
+    /// resumed setup ran with an empty key holder and every sealed write failed (ENTRY-ACCOUNT-02). A key that is
+    /// gone is created again only while the vault holds nothing it could have sealed; otherwise the 12 words must
+    /// bring the old one back, or her imported clients would become unreadable.
+    private func prepareKeysForResumedSetup() async {
+        prepareKeys(createIfMissing: false)
+        guard keyManager.status == .needsRestore else { return }
+        if await vaultIsEmpty() {
+            prepareKeys(createIfMissing: true)
+        } else {
+            appLock.requireRestore()
+        }
+    }
+
+    /// A Keychain that does not answer (the error `try?` used to swallow) leaves her on the Locked screen, whose
+    /// Unlock reads the key again, instead of in a setup that cannot save.
+    private func prepareKeys(createIfMissing: Bool) {
+        do {
+            try keyManager.prepare(createIfMissing: createIfMissing)
+        } catch {
+            appLock.lockNow()
+        }
+    }
+
+    /// No client is stored yet. A client whose sealed part cannot be read throws, which counts as "not empty".
+    private func vaultIsEmpty() async -> Bool {
+        guard let repository = vault.repository else { return false }
+        return (try? await repository.allClients().isEmpty) ?? false
     }
 
     func signOut() async {
