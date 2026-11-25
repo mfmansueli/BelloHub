@@ -314,3 +314,27 @@ test.describe('a dimmed Continue says what is missing (WEB-17)', () => {
     await expect(page.getByTestId('time-missing')).toHaveCount(0);
   });
 });
+
+test.describe('the answer survives a reload (WEB-16)', () => {
+  test('Bk-8 shows the booking and its link again after a reload and after Back then Forward', async ({ page, slugFor }) => {
+    const slug = slugFor('maria');
+    await bookEverything(page, slug, { serviceId: 'glow', addOns: ['brow'], guests: 1 });
+    const link = (await page.getByTestId('personal-link').innerText()).trim();
+    await page.reload();
+    await expect(page.getByTestId('booking-card')).toContainText('Glow Facial');
+    await expect(page.getByTestId('personal-link')).toHaveText(link);
+    await expect(page).toHaveURL(new RegExp(`/${slug}/booked$`));
+    await page.goBack();
+    await page.goForward();
+    await expect(page.getByTestId('personal-link')).toHaveText(link);
+  });
+
+  test('Bk-10 shows the request again after a reload', async ({ page, slugFor }) => {
+    const slug = slugFor('maria-approval');
+    await bookUntilResult(page, slug);
+    await expect(page.getByTestId('review-reason')).toBeVisible();
+    await page.reload();
+    await expect(page.getByTestId('review-reason')).toBeVisible();
+    await expect(page.getByTestId('personal-link')).toContainText('/m/');
+  });
+});

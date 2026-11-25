@@ -18,6 +18,7 @@ import { useFormatter } from '../../app/context';
 import { manageRoute, navigate, slugRoute } from '../../app/router';
 import { allowedStep } from '../../app/booking/machine';
 import { dispatchBooking, useBooking } from '../../app/booking/store';
+import { useRecall } from '../../app/booking/recall';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Notice, Seal } from '../../components/Feedback';
@@ -31,12 +32,13 @@ import { whatsAppUrl } from '../../lib/whatsapp';
 export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
   const { t } = useI18n();
   const format = useFormatter();
-  const [state] = useBooking(profile.slug, profile.regionCode);
+  const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
+  const recalling = useRecall(profile.slug, state, dispatch);
   const [why, setWhy] = useState(false);
   const result = state.result;
   useDocumentTitle(result?.status === 'paused' ? t('bk10.blocked.title') : t('bk10.title', { name: profile.firstName }));
 
-  const redirect = allowedStep('review', state) !== 'review';
+  const redirect = !recalling && allowedStep('review', state) !== 'review';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug), true);
   }, [redirect, profile.slug]);

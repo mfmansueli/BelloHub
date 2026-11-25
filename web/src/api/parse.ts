@@ -31,6 +31,7 @@ import type {
   WireSlotsResponse,
 } from './types';
 import { DEFAULT_LOCALE, isLocaleId, type LocaleId } from '../lib/locales';
+import type { PolicyValues } from '../lib/policy';
 
 function bad(): never {
   throw new ApiError('server');
@@ -259,15 +260,20 @@ export function parseWireBooking(raw: unknown): WireBooking {
   return value as unknown as WireBooking;
 }
 
+/** JOURNEY-15: the booking's policy with its no-show rule, which the server sends next to it, folded in. */
+export function bookingPolicy(wire: WireBooking): PolicyValues {
+  return { ...wire.policy, lateCancelCounts: wire.lateCancelCounts === true, noShowLimit: typeof wire.noShowLimit === 'number' ? wire.noShowLimit : null };
+}
+
 /** The booking with the professional's public profile beside it (one `getPublicPage` per token page). */
 export function bookingView(wire: WireBooking, professional: ProfessionalLite): BookingView {
-  const { professional: header, rulesText, client, location: rawLocation, lateCancelCounts, noShowLimit, ...rest } = wire;
+  // `lateCancelCounts` and `noShowLimit` ride along in `rest` unread: the pages read them inside `policy`.
+  const { professional: header, rulesText, client, location: rawLocation, ...rest } = wire;
   const businessName = header.businessName ?? professional.businessName;
   const location = parseLocation(rawLocation);
   return {
     ...rest,
-    // JOURNEY-15: the server sends the no-show rule next to the policy; the pages read it inside.
-    policy: { ...rest.policy, lateCancelCounts: lateCancelCounts === true, noShowLimit: typeof noShowLimit === 'number' ? noShowLimit : null },
+    policy: bookingPolicy(wire),
     ...(location === undefined ? {} : { location }),
     professional: { ...professional, ...(businessName === undefined ? {} : { businessName }) },
     client: { name: client.name, firstName: firstNameOf(client.name) },

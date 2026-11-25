@@ -67,8 +67,23 @@ export type BookingEvent =
   | { readonly type: 'needsCode' }
   | { readonly type: 'setFirstVisit'; readonly answers: FirstVisitAnswers }
   | { readonly type: 'result'; readonly result: BookingResult }
+  /** WEB-16: Bk-8 / Bk-10 reloaded or reached with Back and Forward: the result kept in that history entry. */
+  | { readonly type: 'recall'; readonly recalled: RecalledResult }
   | { readonly type: 'back' }
   | { readonly type: 'reset' };
+
+/**
+ * WEB-16: what Bk-8 and Bk-10 need to be shown again after a reload: the server's answer and the choice it answers.
+ * Only the first name of the client, never her phone or e-mail.
+ */
+export interface RecalledResult {
+  readonly result: BookingResult;
+  readonly serviceId: string | null;
+  readonly addOnIds: readonly string[];
+  readonly guests: number;
+  readonly startsAt: string | null;
+  readonly firstName: string;
+}
 
 export const EMPTY_FIRST_VISIT: FirstVisitAnswers = { note: '' };
 
@@ -214,6 +229,12 @@ export function reduce(state: BookingState, event: BookingEvent): BookingState {
           return reduce(state, { type: 'slotTaken', alternatives: result.alternatives });
       }
       return state;
+    }
+    case 'recall': {
+      const { result, serviceId, addOnIds, guests, startsAt, firstName } = event.recalled;
+      if (result.status === 'slotTaken') return state;
+      const recalledDraft = { ...draft, serviceId, addOnIds, guests, startsAt, name: firstName };
+      return reduce({ ...state, draft: recalledDraft }, { type: 'result', result });
     }
     case 'back':
       return { ...state, phase: backOf(state.phase) };
