@@ -5,7 +5,7 @@ docs/flows/business-settings.md that needs no owner decision, plus D62 items 1, 
 Strings of this slice: Config/Locale/strings/flow-settings.json (merged with scripts/merge-strings.py; existing keys
 edited in their own batch files). Privacy, the lock and the recovery key were not touched (flow-lighter).
 
-## SET-02 Notifications: no switch may lie (done)
+## SET-02 Notifications: no switch may lie (done, b07b872)
 Verified: newBookings, cancellations, clientCheckIns, followUpsDue were read by nothing; quiet hours only by the local
 planner; check-ins (sealed mailbox, silent push) raised no alert at all.
 - New bookings and Cancellations switches are HIDDEN. Booking pushes come from the server, which does not read her
@@ -40,7 +40,7 @@ cover pushes:
 3. App part then: call it from `NotificationSettingsService.save` (behind InboxRepository or a new repository) and show
    the two switches again (`notificationSettings.newBookings*` / `cancellations*` were pruned from the catalog; re-add).
 
-## SET-03, SET-16, SET-04 Booking page: rows that open the fix, View my page (done)
+## SET-03, SET-16, SET-04 Booking page: rows that open the fix, View my page (done, 1a7e010)
 - Readiness: the "Offered services" row is a NavigationLink to MoreRoute.services; a new "Your hours" row (summary of
   her week, "Suggested hours. Check them before clients book." while `BookingSetupService.isStarterAvailability`)
   opens MoreRoute.availability (BS-18: informative, never blocking). Every readiness row now opens its screen. The
@@ -56,7 +56,7 @@ cover pushes:
 - Tests: BookingSettingsReadinessTests (new); PublishUITests: testReadinessRowsOpenWhatFixesThem (new) and the go-online
   flow now opens and closes the live page (the browser's own "Done" is the only element found by label).
 
-## D62-1 (SET-01) WhatsApp for clients (done)
+## D62-1 (SET-01) WhatsApp for clients (done, 1a7e010)
 - `BookingSetup.clientWhatsAppE164` (nil: not chosen, her sign-in phone stands in; "": none; else her number) and the
   pure rule `ClientWhatsApp` (published / prefill / isShown, E.164 check). Published as
   `publishProfile.profile.whatsappE164` (already accepted by contracts/profile.ts and returned by getPublicPage through
@@ -68,3 +68,36 @@ cover pushes:
 - Tests: PublishWhatsAppPayloadTests, ClientWhatsAppViewModelTests, ClientWhatsAppUITests.
 - Coordinator: verify end to end on the emulator that a published number shows the WhatsApp exits on the page.
   Copy that says "can write to you" (pause sheet, policies) is now true when a number is shown.
+
+## D62-5 (SET-11), D62-11 (SET-09), D62-13 (SET-25): hidden until they work (done, 3500a6b)
+- Products: the Shared/Private chip, the editor's "Share with clients" switch and the footer are gone; subtitle and
+  empty message say the list is only hers. `Product.sharedWithClient`, `ProductRules.setting` and
+  `ProductsViewModel.setSharedAsync` (tested) stay for the portal. The app never published a portal, so nothing else
+  to hide. Strings `products.footer`, `products.chip.*`, `products.editor.share*` are kept in the catalog (unused) for
+  when it comes back.
+- AI settings: Voice notes, Organize with the assistant and Delete recordings switches are not shown; their values stay
+  in `AIPreferences` (keys `aiSettings.voice.*`, `ai.*`, `delete.*` kept). RecordUITests checks they are absent.
+- More: the Team row is gone; `MoreRoute.team` and `TeamView` stay. ServicesAuditUITests no longer walks it.
+
+## Merge of flow-completeness (copy2 rules)
+- Merged at cc48382. check-strings --final found two gendered Arabic commands in this slice (احفظي, استخدمي);
+  rewritten with يمكن + verbal noun. All Arabic strings of this slice now say العملاء (no feminine plural for
+  clients) and no command (راجعيها -> يُرجى مراجعتها).
+
+## For the copywriter (new or changed keys of this slice)
+flow-settings.json (all keys), notificationSettings.{fromPage, followUps.subtitle, quietHours.subtitle, quietHours.urgent,
+reminders, reminders.subtitle, reminders.time}, bookingSettings.requirements.workplace, readyMessage,
+account.field.phone, products.subtitle, products.empty.message.
+
+## Tests run (final)
+- scripts/test.sh fast after the merge and every item: 2676 passed, 0 failed, no warnings left.
+- scripts/test.sh only PublishUITests, ClientWhatsAppUITests, RecordUITests/testAISettingsKeepCloudHelpOffAndReviewLocked,
+  ServicesAuditUITests, AccountAuditUITests, MoreUITests: 9 of 10 passed; ServicesAuditUITests/testCatalogAtLargestSize
+  failed once at the AX5 contraindications scroll in the service form (code this slice did not touch), passed on rerun.
+- scripts/check-strings.sh --final: passes. Per the owner's test cadence, full/ui/check-warnings were not run.
+
+## Left
+- Server change for the two booking switches and quiet hours on pushes (SET-02, above).
+- Copywriter review of the keys listed above.
+- Not done (beyond the ~8 items): SET-18 policy loop, SET-19 Instagram link, SET-21 day-off delete confirm, SET-12 time
+  zone, the "Import clients" row of SET-25.
