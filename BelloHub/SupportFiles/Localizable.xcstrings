@@ -153721,6 +153721,96 @@
         }
       }
     },
+    "onb.about.whatsAppHint" : {
+      "comment" : "Setup, About you: hint under the optional 'WhatsApp for clients' field (D62-1). Her booking page shows a WhatsApp button with it (wa.me link, no automation).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختياري. تعرضه صفحة الحجز ليتمكن العملاء من مراسلتك. يمكن تغييره لاحقًا من المزيد، صفحة الحجز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional. Deine Buchungsseite zeigt sie, damit deine Kundschaft dir schreiben kann. Du kannst sie später unter Mehr, Buchungsseite ändern."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional. Your booking page shows it so clients can message you. You can change it later in More, Booking page."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Optional. Your booking page shows it so clients can message you. You can change it later in More, Booking page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facultatif. Votre page de réservation l’affiche pour que votre clientèle puisse vous écrire. Vous pourrez le modifier dans Plus, Page de réservation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वैकल्पिक। आपका बुकिंग पेज इसे दिखाता है ताकि क्लाइंट आपको मैसेज कर सकें। इसे बाद में और, बुकिंग पेज में बदल सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opsional. Halaman pemesananmu menampilkannya agar klien bisa mengirim pesan. Kamu bisa mengubahnya nanti di Lainnya, Halaman pemesanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Facoltativo. La tua pagina di prenotazione lo mostra perché la clientela ti possa scrivere. Puoi cambiarlo dopo in Altro, Pagina di prenotazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional. Sua página de agendamento mostra esse número para os clientes falarem com você. Dá para mudar depois em Mais, Página de agendamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Opcional. A sua página de marcações mostra este número para os clientes falarem consigo. Pode alterá-lo depois em Mais, Página de marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İsteğe bağlı. Randevu sayfanız bu numarayı gösterir, böylece müşterileriniz size yazabilir. Daha sonra Daha fazla, Randevu sayfası bölümünden değiştirebilirsiniz."
+          }
+        }
+      }
+    },
     "onb.apple.error.failed" : {
       "comment" : "Sign-in: message under the Apple button when Apple sign-in did not complete (not shown when the person just closes the Apple sheet).",
       "extractionState" : "manual",

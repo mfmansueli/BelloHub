@@ -36,6 +36,9 @@ struct OnboardingDraft: Equatable, Codable, Sendable {
     var intakeOverrides: [String: Bool] = [:]
     /// Profession whose record fields the Record step shows.
     var recordProfession: ProfessionID?
+    /// "WhatsApp for clients" as she typed it on About you; nil while she has not touched the field (it then shows her
+    /// sign-in phone). Optional, so progress saved before the field existed still reads.
+    var clientWhatsApp: String?
 
     init(preset: RegionPreset, timeZoneID: String, localization: AppLocalization) {
         self.regionCode = preset.code
