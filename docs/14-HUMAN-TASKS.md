@@ -9,7 +9,7 @@ Who is who: **Iago** owns the Apple Developer account (Individual, team `X5392U6
 1. **Domain (H6, Iago/Mateus).** Register `bellohub.app`, attach it to Firebase Hosting, then tell Claude Code: it sets
    `BELLO_WEB_BASE_URL` (app and web), redeploys, and the terms and privacy URLs for the stores become
    `https://bellohub.app/legal/…`.
-2. **E-mail sender, CRITICAL (H7, Mateus).** Without it **no client can book on the web**: the e-mail code is the only
+2. **E-mail sender, CRITICAL (H7, Mateus). Done for dev on the domain `mail.bellohub.app` (see H7).** Without it **no client can book on the web**: the e-mail code is the only
    verification (D46, D57). Firebase does not sell e-mail sending. Create a Resend account in the EU region, sign its
    DPA, verify the domain by pasting the SPF, DKIM and DMARC records at the DNS host (the registrar), put the API key
    into the Secret Manager secret `EMAIL_API_KEY` and set `EMAIL_FROM`. Claude Code then redeploys the functions and
@@ -93,6 +93,8 @@ iOS: register **App Attest** (and DeviceCheck fallback) in Firebase App Check. W
 Register **`bellohub.app`** (recommended: HTTPS-only top-level domain, short, no local-presence rules), point it to Firebase Hosting (prod) and a staging subdomain (`staging.bellohub.app`), enable HTTPS, serve `/.well-known/apple-app-site-association` with app id `X5392U638Q.com.bellohub` when universal links are wanted. **Expected:** `BELLO_WEB_BASE_URL` values in `Config/*.xcconfig` and `web/.env.*`.
 
 ### H7 · Email provider
+
+> **Status 2026-11-25: done for dev.** `bellohub.app` is registered (DNS on Cloudflare); the Resend domain `mail.bellohub.app` is verified (DKIM published), the key is in the Secret Manager secret `EMAIL_API_KEY`, and `EMAIL_FROM` is `Bello Hub <agenda@mail.bellohub.app>` in `firebase/functions/.env.bello-hub` (commit `2b47bb8`). Resend's free plan allows 100 e-mails a day and 3,000 a month; above that the paid plan is about US$20 a month.
 > **Critical for production (D57):** the e-mail code is the only client verification and e-mail the only automatic
 > channel in v1, so the Resend key and a verified sending domain must exist before real clients book.
 
