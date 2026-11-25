@@ -1,0 +1,66 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "home.pageOffline.title",
+   "Home: card title on the first days, while her booking page is not online yet (never published). Goes away once the page is live.",
+   "Your booking page is not online yet",
+   "Sua página de agendamento ainda não está no ar",
+   "A sua página de marcações ainda não está online",
+   "Tu página de reservas aún no está en línea",
+   "Tu página de reservas aún no está en línea",
+   "La tua pagina di prenotazione non è ancora online",
+   "Votre page de réservation n’est pas encore en ligne",
+   "Deine Buchungsseite ist noch nicht online",
+   "Randevu sayfanız henüz yayında değil",
+   "Halaman pemesananmu belum online",
+   "आपका बुकिंग पेज अभी ऑनलाइन नहीं है",
+   "صفحة الحجز لم تُفعَّل بعد"
+  ],
+  [
+   "home.pageOffline.message",
+   "Home: line under \"Your booking page is not online yet\". Says what going online gives her.",
+   "Once it is online, clients can book you from your link, any time.",
+   "Quando estiver no ar, os clientes agendam com você pelo seu link, a qualquer hora.",
+   "Quando estiver online, os clientes marcam consigo pelo seu link, a qualquer hora.",
+   "Cuando esté en línea, tus clientes podrán reservar desde tu enlace a cualquier hora.",
+   "Cuando esté en línea, tus clientes podrán reservar desde tu enlace a cualquier hora.",
+   "Quando sarà online, i clienti potranno prenotare dal tuo link, a qualsiasi ora.",
+   "Une fois en ligne, vos clients pourront réserver depuis votre lien, à toute heure.",
+   "Sobald sie online ist, kann deine Kundschaft jederzeit über deinen Link buchen.",
+   "Yayına girdiğinde müşterileriniz bağlantınızdan istedikleri zaman randevu alabilir.",
+   "Setelah online, klien bisa memesan lewat link-mu kapan saja.",
+   "ऑनलाइन होते ही क्लाइंट आपके लिंक से कभी भी बुकिंग कर सकेंगे।",
+   "بعد تفعيلها، يمكن للعملاء الحجز من رابطك في أي وقت."
+  ],
+  [
+   "home.pageOffline.action",
+   "Home: the button of the \"not online yet\" card. Opens the booking page settings, where Go online is.",
+   "Put my page online",
+   "Colocar minha página no ar",
+   "Pôr a minha página online",
+   "Poner mi página en línea",
+   "Poner mi página en línea",
+   "Metti online la mia pagina",
+   "Mettre ma page en ligne",
+   "Meine Seite online stellen",
+   "Sayfamı yayına al",
+   "Online-kan halamanku",
+   "मेरा पेज ऑनलाइन करें",
+   "تفعيل صفحتي"
+  ]
+ ]
+}

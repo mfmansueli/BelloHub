@@ -235,6 +235,13 @@ simulator's appearance switch does not reach apps.
 Home's two starts, "New booking" and "Register visit", sit side by side under the greeting as `belloSecondary` buttons
 (stacked at the accessibility sizes); the next visit card keeps the screen's one primary action.
 
+While her booking page is not online yet (never published, or a first publish running or failed; rule
+`HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
+"Your booking page is not online yet", one line on what going online gives her, and "Put my page online"
+(`belloPrimary`, the screen's one primary action while it shows), which opens More > Booking page, where Go online and
+the readiness checklist are. It goes away once the link works for clients; a page she took offline herself shows no
+card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
+
 ## Screen inventory
 
 | Screen | Folder | ViewModel | Identifiers |

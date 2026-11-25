@@ -38,6 +38,31 @@ final class HomeUITests: XCTestCase {
         XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5))
     }
 
+    /// HOME-01: on a first day her page is not online; the Home card opens the booking page settings, where Go online
+    /// is, and goes away once the page is live.
+    func testPageNotOnlineCardOpensTheBookingPageAndLeavesOnceLive() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiOnline", "fake"]
+        )
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.element("home.pageOffline").waitForExistence(timeout: 5), "no card while the page is offline")
+        app.tapButton("home.pageOffline.button")
+        XCTAssertTrue(app.element("bookingSettings.notOnline").waitForExistence(timeout: 8), "no booking page")
+
+        // Choose the suggested address and go online, as on the booking page settings.
+        app.tapButton("bookingSettings.chooseAddressButton")
+        app.tapButton("shareLink.suggestion.maria-silva")
+        let save = app.buttons["shareLink.saveAddressButton"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        save.tap()
+        app.tapButton("shareLink.goOnlineButton")
+        XCTAssertTrue(app.element("shareLink.online").waitForExistence(timeout: 10))
+
+        app.tab(0).tap()
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.waitUntilGone(app.element("home.pageOffline")), "the card stayed after going online")
+    }
+
     func testNewAppointmentIsOneTapAwayAndTheQueueGroupsAClient() {
         let app = XCUIApplication.launchedOnHome()
         XCTAssertTrue(app.buttons["home.quick.newAppointment"].isHittable, "New appointment is not one tap away")
