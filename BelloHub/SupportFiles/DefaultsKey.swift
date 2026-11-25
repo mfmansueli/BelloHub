@@ -55,6 +55,10 @@ enum DefaultsKey {
     /// The server already deleted this account (`"<userID>|<outcome>"`, `AccountService`): a retry after a wipe that
     /// failed or an app killed mid-way goes straight to the wipe instead of asking a server that no longer knows her.
     static let accountDeletionConfirmed = "account.deletionConfirmed"
+    /// The user id whose account was deleted and whose iPhone was wiped (`AccountService`). Kept outside the cleared
+    /// keys on purpose: an app killed before the session ended finds it at launch and signs out instead of opening the
+    /// onboarding for an account that no longer exists (ENTRY-ACCOUNT-09). Removed at sign-out.
+    static let deletedAccountUserID = "account.deletedUserID"
     /// Prefix of the per-user queue of writes waiting for the server (`OutboundQueue`, JSON): `<prefix>.<userID>`.
     static let outboundQueue = "inbox.outbound"
     /// Prefix of the per-user `InboxSnapshot` (`BookingSyncService`, JSON): `<prefix>.<userID>`.

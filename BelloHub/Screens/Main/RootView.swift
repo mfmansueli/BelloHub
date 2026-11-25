@@ -239,6 +239,11 @@ extension RootView {
                 WelcomeView(
                     session: session, onSignedIn: { await model.didSignIn() }, onUsePhone: { model.choose(.create) }
                 )
+                .sheet(isPresented: deletionDonePresented) {
+                    if let outcome = account.completedDeletion {
+                        AccountDeletedSheet(outcome: outcome, onDone: account.acknowledgeDeletion)
+                    }
+                }
             case .signIn(let mode):
                 SignInView(
                     mode: mode, session: session, regions: regions, initialRegion: initialRegion,
@@ -284,6 +289,14 @@ extension RootView {
     private var mainView: some View {
         MainView(onSignOut: { Task { await model.signOut() } })
             .id(language.localization)
+    }
+
+    /// The done screen of a deleted account, over Welcome once the session has ended (ENTRY-ACCOUNT-09).
+    private var deletionDonePresented: Binding<Bool> {
+        Binding(
+            get: { account.completedDeletion != nil },
+            set: { if !$0 { account.acknowledgeDeletion() } }
+        )
     }
 
     /// Her setup resumes where she left it after a relaunch (per user, in the app's defaults).

@@ -49,3 +49,12 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
 - Tests: RootViewModelTests.signOutFromLockedKeepsData. No UI test (the dialog is native; covered by the VM path).
 - ASSUMPTION-6: no "start a new workspace" from Locked (destructive, owner question in the audit); the way out keeps
   data. After sign-out, another Apple ID meets the D-B screen, which can erase.
+
+## ENTRY-ACCOUNT-09 · deleting the account ends the session
+- AccountViewModel signs out right after the wipe (no longer on Done). `AccountService.completedDeletion` carries the
+  outcome; RootView shows `AccountDeletedSheet` over Welcome (same ids deleteAccount.doneTitle/doneButton, so
+  AccountUITests still apply). DeleteAccountSheet's done state is only a progress view now and cannot be swiped.
+- `DefaultsKey.deletedAccountUserID` is written after the wipe; `SessionService.restore` signs that user out on the
+  next launch (app killed before the session ended). Removed at sign-out.
+- Tests: AccountViewModelTests.deletion (signs out at once), AccountServiceTests.cascade (completedDeletion + marker),
+  SessionServiceTests.restoreAfterDeletion / restoreOtherThanDeleted.

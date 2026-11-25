@@ -15,6 +15,9 @@ import Observation
 final class AccountService {
     private(set) var isDeleting = false
     private(set) var errorMessage: String?
+    /// The account was deleted and this iPhone wiped: the root ends the session and shows the done screen over
+    /// Welcome, whatever happens to the sheet she started from. Cleared when she leaves that screen.
+    private(set) var completedDeletion: AccountDeletionOutcome?
 
     private let vault: VaultService
     private let keyManager: KeyManager
@@ -46,6 +49,8 @@ final class AccountService {
         do {
             let outcome = try await serverOutcome(for: request)
             try await wipeDevice(deletingSeed: true)
+            defaults.set(request.userID, forKey: DefaultsKey.deletedAccountUserID)
+            completedDeletion = outcome
             return outcome
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
@@ -58,6 +63,11 @@ final class AccountService {
 
     func dismissError() {
         errorMessage = nil
+    }
+
+    /// She read the done screen.
+    func acknowledgeDeletion() {
+        completedDeletion = nil
     }
 
     /// Erases the workspace another Apple ID left on this iPhone (D-B): the vault and the account's local settings go,

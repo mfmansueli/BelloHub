@@ -53,7 +53,7 @@ struct OtherWorkspaceViewModelTests {
         #expect(rig.model.isConfirmingErase)
         await rig.model.eraseAsync()
 
-        #expect(try await rig.repository.allClients().isEmpty)
+        #expect(await rig.repository.allClients().isEmpty)
         #expect(rig.defaults.string(forKey: DefaultsKey.workspaceOwnerUserID) == nil)
         #expect(rig.defaults.string(forKey: DefaultsKey.setupCompletedUserID) == nil)
         #expect(try rig.keyStore.loadSeed() != nil)

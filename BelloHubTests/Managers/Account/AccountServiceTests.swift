@@ -75,6 +75,10 @@ struct AccountServiceTests {
         #expect(world.defaults.object(forKey: DefaultsKey.recoveryKeySavedAt) == nil)
         #expect(world.defaults.integer(forKey: DefaultsKey.lockGraceSeconds) == 60, "device settings stay")
         #expect(world.service.errorMessage == nil)
+        #expect(world.service.completedDeletion == .deleted, "the root ends the session and shows the done screen")
+        #expect(world.defaults.string(forKey: DefaultsKey.deletedAccountUserID) == "u1")
+        world.service.acknowledgeDeletion()
+        #expect(world.service.completedDeletion == nil)
     }
 
     @Test("A server refusal leaves the iPhone untouched and explains")

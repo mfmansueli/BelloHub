@@ -100,7 +100,7 @@ struct RootViewModelTests {
         await rig.model.signOut()
 
         #expect(rig.model.stage == .welcome)
-        #expect(try await rig.repository.allClients().count == 1)
+        #expect(await rig.repository.allClients().count == 1)
         #expect(try rig.store.loadSeed() == Self.seed)
         try await rig.session.signInWithApple(AppleCredential.devStub)
         await rig.model.didSignIn()

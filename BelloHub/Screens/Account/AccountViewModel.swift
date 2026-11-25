@@ -156,10 +156,8 @@ final class AccountViewModel {
             return
         }
         send(.finished(outcome))
-    }
-
-    /// After the done screen: the session ends and the app returns to Welcome.
-    func leaveAfterDeletion() {
+        // The session ends now, not when she taps Done: a swipe on the sheet or a killed app left a signed-in,
+        // deleted account (ENTRY-ACCOUNT-09). The done screen shows over Welcome (`AccountService.completedDeletion`).
         signOut()
     }
 

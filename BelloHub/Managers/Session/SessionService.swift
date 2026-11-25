@@ -44,11 +44,13 @@ final class SessionService {
 
     /// Reads the user the provider kept from the last launch. Call once, when the app starts.
     func restore() async {
-        if let user = await provider.currentUser() {
-            state = .signedIn(user)
-        } else {
-            state = .signedOut
+        let user = await provider.currentUser()
+        if let user, defaults.string(forKey: DefaultsKey.deletedAccountUserID) == user.id {
+            // The account was deleted but the app stopped before the session ended: the provider still holds it.
+            await signOut()
+            return
         }
+        state = user.map(State.signedIn) ?? .signedOut
         refreshSetupFlag()
     }
 
@@ -88,6 +90,7 @@ final class SessionService {
 
     func signOut() async {
         try? await provider.signOut()
+        defaults.removeObject(forKey: DefaultsKey.deletedAccountUserID)
         state = .signedOut
         hasCompletedSetup = false
     }

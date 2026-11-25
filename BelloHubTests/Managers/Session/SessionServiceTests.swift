@@ -29,6 +29,34 @@ struct SessionServiceTests {
         #expect(session.user == user)
     }
 
+    @Test("A launch after a deletion whose session never ended signs the deleted account out")
+    func restoreAfterDeletion() async {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        defaults.set("u1", forKey: DefaultsKey.deletedAccountUserID)
+        let provider = FakeAuthProvider(user: AuthUser(id: "u1", method: .apple))
+        let session = SessionService(provider: provider, defaults: defaults)
+
+        await session.restore()
+
+        #expect(session.state == .signedOut)
+        #expect(provider.didSignOut)
+        #expect(defaults.string(forKey: DefaultsKey.deletedAccountUserID) == nil)
+    }
+
+    @Test("Another account than the deleted one is restored as usual")
+    func restoreOtherThanDeleted() async {
+        let (defaults, name) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: name) }
+        defaults.set("u-old", forKey: DefaultsKey.deletedAccountUserID)
+        let user = AuthUser(id: "u1", method: .apple)
+        let session = SessionService(provider: FakeAuthProvider(user: user), defaults: defaults)
+
+        await session.restore()
+
+        #expect(session.state == .signedIn(user))
+    }
+
     @Test("Signing in with Apple signs her in without a phone, and a failure leaves her signed out")
     func appleSignIn() async throws {
         let (defaults, name) = makeDefaults()
