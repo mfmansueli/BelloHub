@@ -43,37 +43,53 @@ firebase/ and web/ untouched. Strings: Config/Locale/strings/flow-mailbox.json (
 - `.recordsOwed` now resolves to Alerts with `AlertsFocus.recordsOwed`: the tab scrolls to "Visits to close" /
   "Records to complete" (anchor before those sections).
 
-## Tests run
-- `scripts/test.sh fast` (SIM_UDID 0FBF1349-…): 2662 passed, 0 failed, after items 1-3 + 5 (commit "Mailbox: name the
-  client…" + "Mailbox strings: gender-neutral German"). `check-strings.sh` passed.
-- NOT yet run: `test.sh only` for MailboxAlertsUITests (ids changed: the imported-form card is now
-  `alerts.mailbox.imported.<itemID>` / `.action` / `.open`; the test still uses the old `alerts.mailbox.imported`
-  ids and must be updated), no new XCUITest written yet, `check-warnings.sh` not run.
+## Item 4 · RECORDS-TREATMENT-03 + BS-06 (done)
+- New word `{aftercare}` (QuickReplyVariable): the service's standard aftercare text (`Service.aftercareTemplate`),
+  never the record's own aftercare field; on lines of its own, removed with its line when empty
+  (`QuickReplyRenderer.without(_:in:)`). In the visit message it falls back to general advice
+  (`clientText.aftercareGeneral`, the old built-in's advice) so the line is never empty there.
+- Built-in Aftercare reply rewritten: "Hi {name}! After your {service}:\n{aftercare}\nIf anything feels off, message
+  me. In a day or two, tell me how you feel in one tap:\n{link}". Old wording kept as
+  `quickReplies.default.aftercare.text.v1` in `previousTexts`, so QuickReplyUpgrade updates replies she never edited.
+- `{link}` for Aftercare / Check-in: `<client's own link>/checkin` when `ClientLinkService` gives the manage link
+  (`AppointmentMessageComposer.link`), else the booking page as before.
+- `AgendaSheet.message(appointmentID:suggested:)` (default nil); `MessageClientViewModel(suggested:)` picks that reply
+  first and loads the service's aftercare text. Saved step card "Send aftercare" (`SavedFollowUpCards`) for a visit
+  that has an appointment.
 
-## Stopped here (usage limit) - what is left
-- UI test: update MailboxAlertsUITests ids; add a flow test with `-uiInbox mailbox` (seeding is ready:
-  `UITestInboxFixtures.mailboxItems` seals Helena's reaction check-in, Camila's delete request and an unmatched form;
-  ids `checkinItemID`/`deletionItemID`/`unmatchedItemID`). Card ids: `alerts.mailbox.<id>.logReaction`,
-  `.bookCheck`, `.message`, `.openRecord`, `.chooseClient`, `.export`, `.deleteData`, `.action`.
-- Item 4 (RECORDS-TREATMENT-03, Send aftercare) - not started in code. Plan: `QuickReplyVariable.aftercare`
-  (service.aftercareTemplate only, never the record's aftercare; removed with its line when empty, generalize
-  `QuickReplyRenderer.withoutAddress`); new built-in aftercare text with `{aftercare}` and a check-in `{link}`, old
-  text as `quickReplies.default.aftercare.text.v1` in `previousTexts` (QuickReplyUpgrade); `MessageClientViewModel`
-  gets `suggested: BuiltInQuickReply?`, loads the service, and for aftercare/checkIn with a manage link uses
-  `<manage link>/checkin`; new `AgendaSheet.visitMessage(appointmentID:suggested:)`; SavedStepView card
-  "Send aftercare".
-- Item 6 (RECORDS-TREATMENT-14) - not started. Plan: Saved step card when the result is a reaction: Log a reaction,
-  Book a check visit (.reactionCheck prefill), "Remind me tomorrow" (a persisted reminder store in DefaultsKey feeding
-  NotificationPlanner as a new LocalNotificationKind with generic text, cleared on sign-out).
-- DESIGN.md not yet updated for the new Alerts cards (check-in/request/form/unmatched) and the export sections.
-- Copywriter review: all keys in Config/Locale/strings/flow-mailbox.json, plus the changed values of
-  `exportRecord.health.detail` (s7-record.json).
+## Item 6 · RECORDS-TREATMENT-14 (done)
+- Saved step, when the result is Reaction or the reaction field is filled: "You noted a reaction at this visit." +
+  Log a reaction (RecordSheet.incident with the visit and record; `TreatmentFlowHost` now presents record sheets),
+  Book a check visit (`.reactionCheck`, same service), Remind me tomorrow (only with notifications allowed).
+- Reminder: `CheckInReminder` (client id + time, tomorrow 10:00 business zone, one per client) in
+  `DefaultsKey.checkInReminders` (also in clearedOnAccountDeletion; cleared by `NotificationService.removeAll`),
+  planned by `NotificationPlanner` as `LocalNotificationKind.checkInReminder` (quiet hours hold it; no switch, she
+  asked for it), generic text "Time to check in" / "You asked to see how a client is after her visit.", tap ->
+  `.client(id)` (her record).
+- ASSUMPTION-4: the reminder is not tied to a notification-settings switch (she pressed it herself).
+- ASSUMPTION-5: the store is device-wide, not per user id (cleared on sign-out and account deletion instead).
+
+## Tests run
+- `scripts/test.sh fast`: 2683 passed, 0 failed (after merging flow-completeness at e8d918e). One earlier fast run had
+  74 timeouts while the Mac's load average was ~500 (other worktrees); the rerun with --no-build passed clean.
+- `scripts/test.sh only` MailboxFlowUITests (5 new), MailboxAlertsUITests, NotificationTapUITests: 7/7 passed;
+  after the merge MailboxFlowUITests + MailboxAlertsUITests + NotificationTapUITests 8/8 passed again;
+  TreatmentFlowUITests 5/5 (incl. new testAReactionOffersItsNextSteps). The four older TreatmentFlowUITests first
+  failed in `dismissKeyboard`: the simulator kept the software keyboard below the screen (return key not hittable);
+  the helper now skips a return key it cannot tap.
+- `scripts/check-strings.sh --final`: passed (neutral Arabic, siz in Turkish fixed by rewriting).
+- check-warnings / full / ui not run, per the owner's test cadence (2026-11-25).
+
+## Copywriter review
+- All keys in Config/Locale/strings/flow-mailbox.json; changed values: `exportRecord.health.detail` (s7-record.json),
+  `quickReplies.default.aftercare.text` (s5-booking.json, new wording with {aftercare} and {link}).
 
 ## For the coordinator (server / web, not done here)
-- Check-in link after the visit: `mintManageLink` refuses bookings that ended or are not active, so the check-in page
-  (`/m/<token>/checkin`) cannot be linked from an aftercare message once the visit is over. Needed: allow minting
-  (contract `{bookingId}`) for a completed/ended booking during the check-in window (e.g. 7 days after endsAt),
-  check-in route only.
+- Check-in link after the visit: `mintManageLink` refuses bookings that ended or are not active, so after the visit
+  the aftercare message falls back to the booking page instead of `/m/<token>/checkin`. Needed: allow minting
+  (contract `{bookingId}`) for a completed/ended booking during a check-in window (e.g. 7 days after endsAt).
+  Manual visits (registerManualBooking) have the same need.
 - `getFormContext` does not return `checkIn.available`, which web CheckInPage expects: add it.
-- docs/06 §8 says messages never carry aftercare details; the planned item 4 sends only the service's standard
-  aftercare text (business text, the same for every client). Needs the owner's/coordinator's OK or a docs/06 update.
+- docs/06 §8 says messages never carry aftercare details; the aftercare message carries only the service's standard
+  aftercare text (business text, the same for every client of that service), never the record. Needs the owner's OK
+  or a docs/06 §8 wording update.

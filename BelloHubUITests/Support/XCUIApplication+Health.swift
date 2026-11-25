@@ -119,7 +119,10 @@ extension XCUIApplication {
         guard keyboards.firstMatch.exists else { return }
         let returnKey = keyboards.buttons.matching(NSPredicate(format: "label ==[c] 'return' OR label ==[c] 'done'"))
             .firstMatch
-        if returnKey.exists { returnKey.tap() }
+        // With a hardware keyboard attached the simulator keeps the software keyboard below the screen: its return
+        // key exists but cannot be tapped, and there is nothing on screen to dismiss.
+        guard returnKey.exists, returnKey.isHittable else { return }
+        returnKey.tap()
         _ = keyboards.firstMatch.waitForNonExistence(timeout: 5)
     }
 

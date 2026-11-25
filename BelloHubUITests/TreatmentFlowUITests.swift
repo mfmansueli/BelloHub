@@ -77,7 +77,7 @@ final class TreatmentFlowUITests: XCTestCase {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
         app.typeNotes("Redness on the left cheek.")
-        let reaction = app.buttons["treatmentFlow.result.reaction"]
+        let reaction = app.buttons["treatmentFlow.form.result.reaction"]
         app.scrollAboveBottomBar(reaction)
         reaction.tap()
         app.tapButton("treatmentFlow.form.saveButton")
