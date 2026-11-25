@@ -22964,85 +22964,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد موجود في صفحة الحجز. إذا غيّرت الخدمة تتغير هناك أيضًا، ويتلقى العميل رسالة بريد إلكتروني إن ترك عنوانه."
+            "value" : "هذا الموعد موجود في صفحة الحجز، لذا يظهر تغيير الخدمة هناك أيضًا. وإن ترك العميل عنوان بريده الإلكتروني تصله رسالة بذلك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Termin steht auf deiner Buchungsseite. Wenn du die Leistung änderst, ändert sie sich dort auch, und deine Kundschaft bekommt eine E-Mail, falls eine Adresse hinterlegt ist."
+            "value" : "Dieser Termin steht auf deiner Buchungsseite, deshalb ändert sich die Leistung auch dort. Hat die Person eine E-Mail-Adresse hinterlegt, bekommt sie eine Nachricht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This visit is on your booking page. If you change the service, it changes there too, and the client gets an e-mail if they left an address."
+            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This visit is on your booking page. If you change the service, it changes there too, and the client gets an e-mail if they left an address."
+            "value" : "This visit is on your booking page, so a change of service shows there too. If the client left an email address, they get an email."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia allí, y el cliente recibe un correo si dejó su dirección."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve allí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia ahí, y el cliente recibe un correo si dejó su dirección."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta cita está en tu página de reservas. Si cambias el servicio, también cambia ahí, y el cliente recibe un correo si dejó su dirección."
+            "value" : "Esta cita está en tu página de reservas, así que el cambio de servicio también se ve ahí. Si el cliente dejó su correo, recibe un aviso."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce rendez-vous est sur votre page de réservation. Si vous changez la prestation, elle change aussi là-bas, et le client reçoit un e-mail s'il a laissé son adresse."
+            "value" : "Ce rendez-vous est sur votre page de réservation : un changement de prestation y apparaît aussi. Si le client a laissé son e-mail, il est prévenu."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है। अगर आप सेवा बदलते हैं, तो वहाँ भी बदल जाती है, और अगर क्लाइंट ने ईमेल पता दिया है तो उन्हें ईमेल मिलता है।"
+            "value" : "यह अपॉइंटमेंट आपके बुकिंग पेज पर है, इसलिए सेवा बदलने पर वहाँ भी बदल जाती है। अगर क्लाइंट ने ईमेल पता दिया है, तो उन्हें ईमेल से बताया जाता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini ada di halaman pemesananmu. Jika kamu mengganti layanan, di sana juga berubah, dan klien menerima email jika meninggalkan alamat."
+            "value" : "Janji temu ini ada di halaman pemesananmu, jadi perubahan layanan juga terlihat di sana. Jika klien memberi alamat email, mereka menerima pemberitahuan lewat email."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo appuntamento è sulla tua pagina di prenotazione. Se cambi il servizio, cambia anche lì, e il cliente riceve un'e-mail se ha lasciato l'indirizzo."
+            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio si vede anche lì. Se il cliente ha lasciato l’e-mail, riceve un avviso."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este atendimento está na sua página de agendamento. Se você mudar o serviço, ele muda lá também, e o cliente recebe um e-mail se deixou o endereço."
+            "value" : "Este atendimento está na sua página de agendamento, então a troca de serviço aparece lá também. Se o cliente deixou um e-mail, ele recebe o aviso."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta marcação está na sua página de marcações. Se mudar o serviço, muda lá também, e o cliente recebe um e-mail se deixou o endereço."
+            "value" : "Esta marcação está na sua página de marcações, por isso a troca de serviço também aparece lá. Se o cliente deixou um e-mail, recebe o aviso."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu randevu randevu sayfanızda. Hizmeti değiştirirseniz orada da değişir ve müşteri bir adres bıraktıysa e-posta alır."
+            "value" : "Bu randevu, randevu sayfanızda yer alıyor; hizmeti değiştirirseniz orada da değişir. Müşteri e-posta adresi bıraktıysa bir e-posta alır."
           }
         }
       }
@@ -150176,13 +150176,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब कोई क्लाइंट विज़िट रद्द करे"
+            "value" : "जब कोई क्लाइंट अपॉइंटमेंट रद्द करे"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat klien membatalkan kunjungan"
+            "value" : "Saat klien membatalkan janji temu"
           }
         },
         "it" : {
@@ -150200,7 +150200,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quando um cliente desmarca uma visita"
+            "value" : "Quando um cliente desmarca"
           }
         },
         "tr" : {
@@ -151082,7 +151082,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat klien booking lewat halamanmu"
+            "value" : "Saat klien memesan lewat halamanmu"
           }
         },
         "it" : {
@@ -152198,85 +152198,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تنتظر التذكيرات والملخصات وأعياد الميلاد والمتابعات والسجلات غير المكتملة والاستمارات الصحية وردود العملاء حتى تنتهي ساعات الهدوء. تصل تنبيهات صفحتك دون صوت، أما تأخّر أحد العملاء وكل ما يخص مواعيد اليوم فيرنّ رغم ذلك. ولإسكات كل شيء يمكن تشغيل وضع التركيز على iPhone."
+            "value" : "تنتظر التذكيرات والملخصات وأعياد الميلاد والمتابعات والسجلات غير المكتملة حتى تنتهي ساعات الهدوء. تصل تنبيهات صفحتك والاستمارات الصحية وردود العملاء دون صوت، أما تأخّر أحد العملاء وكل ما يخص مواعيد اليوم فيرنّ رغم ذلك. ولإسكات كل شيء يمكن تشغيل وضع التركيز على iPhone."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erinnerungen, Übersichten, Geburtstage, Folgetermine, offene Einträge, Gesundheitsfragebögen und Rückmeldungen warten, bis die Ruhezeit endet. Hinweise über deine Seite kommen ohne Ton; eine Verspätung und alles zu den heutigen Terminen klingeln trotzdem. Um alles stummzuschalten, schalte auf deinem iPhone einen Fokus ein."
+            "value" : "Erinnerungen, Übersichten, Geburtstage, Folgetermine und offene Einträge warten, bis die Ruhezeit endet. Hinweise über deine Seite, Gesundheitsfragebögen und Rückmeldungen kommen ohne Ton; eine Verspätung und alles zu den heutigen Terminen klingeln trotzdem. Um alles stummzuschalten, schalte auf deinem iPhone einen Fokus ein."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reminders, summaries, birthdays, follow-ups, records to complete, health forms and check-ins wait until quiet hours end. Alerts from your page arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
+            "value" : "Reminders, summaries, birthdays, follow-ups and records to complete wait until quiet hours end. Alerts from your page, health forms and check-ins arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reminders, summaries, birthdays, follow-ups, records to complete, health forms and check-ins wait until quiet hours end. Alerts from your page arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
+            "value" : "Reminders, summaries, birthdays, follow-ups and records to complete wait until quiet hours end. Alerts from your page, health forms and check-ins arrive silently; a client running late and anything about today's visits still ring. To silence everything, turn on a Focus on your iPhone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y respuestas tras la visita esperan a que terminen las horas de silencio. Los avisos de tu página llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y las respuestas tras la visita llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y check-ins esperan a que terminen las horas de silencio. Los avisos de tu página llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y los check-ins llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos, registros por completar, fichas de salud y check-ins esperan a que terminen las horas de silencio. Los avisos de tu página llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
+            "value" : "Recordatorios, resúmenes, cumpleaños, seguimientos y registros por completar esperan a que terminen las horas de silencio. Los avisos de tu página, las fichas de salud y los check-ins llegan sin sonido; un cliente que llega tarde y todo lo de las citas de hoy siguen sonando. Para silenciarlo todo, activa un modo de concentración en tu iPhone."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rappels, résumés, anniversaires, suivis, fiches de soin à compléter, fiches santé et nouvelles des clients attendent la fin des heures calmes. Les alertes de votre page arrivent sans son ; un client en retard et tout ce qui concerne les rendez-vous du jour sonnent quand même. Pour tout faire taire, activez un mode de concentration sur votre iPhone."
+            "value" : "Rappels, résumés, anniversaires, suivis et fiches de soin à compléter attendent la fin des heures calmes. Les alertes de votre page, les fiches santé et les nouvelles des clients arrivent sans son ; un client en retard et tout ce qui concerne les rendez-vous du jour sonnent quand même. Pour tout faire taire, activez un mode de concentration sur votre iPhone."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप, पूरे करने वाले रिकॉर्ड, स्वास्थ्य फ़ॉर्म और चेक-इन शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ बिना आवाज़ के आती हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
+            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप और पूरे करने वाले रिकॉर्ड शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ, स्वास्थ्य फ़ॉर्म और चेक-इन बिना आवाज़ के आते हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, catatan yang perlu dilengkapi, formulir kesehatan, dan check-in menunggu sampai jam tenang selesai. Notifikasi dari halamanmu masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone."
+            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, dan catatan yang perlu dilengkapi menunggu sampai jam tenang selesai. Notifikasi dari halamanmu, formulir kesehatan, dan check-in masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Promemoria, riepiloghi, compleanni, richiami, schede trattamento da completare, schede sanitarie e check-in aspettano la fine delle ore di silenzio. Gli avvisi dalla tua pagina arrivano senza suono; un cliente in ritardo e tutto ciò che riguarda gli appuntamenti di oggi suonano comunque. Per silenziare tutto, attiva una modalità Full immersion sull’iPhone."
+            "value" : "Promemoria, riepiloghi, compleanni, richiami e schede trattamento da completare aspettano la fine delle ore di silenzio. Gli avvisi dalla tua pagina, le schede sanitarie e i check-in arrivano senza suono; un cliente in ritardo e tutto ciò che riguarda gli appuntamenti di oggi suonano comunque. Per silenziare tutto, attiva una modalità Full immersion sull’iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes, resumos, aniversários, retornos, registros para completar, fichas de saúde e check-ins esperam o fim do horário de silêncio. Os alertas da sua página chegam sem som; um cliente atrasado e tudo sobre os atendimentos de hoje continuam tocando. Para silenciar tudo, ative um modo Foco no iPhone."
+            "value" : "Lembretes, resumos, aniversários, retornos e registros para completar esperam o fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre os atendimentos de hoje continuam tocando. Para silenciar tudo, ative um modo Foco no iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes, resumos, aniversários, seguimentos, registos por completar, fichas de saúde e check-ins esperam pelo fim do horário de silêncio. Os alertas da sua página chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone."
+            "value" : "Lembretes, resumos, aniversários, seguimentos e registos por completar esperam pelo fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler, tamamlanacak kayıtlar, sağlık formları ve check-in’ler sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın."
+            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler ve tamamlanacak kayıtlar sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler, sağlık formları ve check-in’ler sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın."
           }
         }
       }
@@ -186272,25 +186272,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo nuevo de un cliente"
+            "value" : "Un cliente te ha enviado algo nuevo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo nuevo de un cliente"
+            "value" : "Un cliente te envió algo nuevo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo nuevo de un cliente"
+            "value" : "Un cliente te envió algo nuevo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du nouveau d’un client"
+            "value" : "Du nouveau de la part d’un client"
           }
         },
         "hi" : {
@@ -186308,19 +186308,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Qualcosa di nuovo da un cliente"
+            "value" : "Novità da un cliente"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo novo de um cliente"
+            "value" : "Um cliente enviou algo novo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo novo de um cliente"
+            "value" : "Um cliente enviou algo novo"
           }
         },
         "tr" : {
