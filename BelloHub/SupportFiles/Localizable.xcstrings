@@ -1628,85 +1628,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف الحساب لا يلغي الاشتراك. يُرجى إلغاؤه من اشتراكات App Store لتجنّب أي رسوم جديدة."
+            "value" : "حذف الحساب لا يلغي الاشتراك. يُرجى النقر على إدارة الاشتراك وإلغاؤه لتجنّب أي رسوم جديدة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn du dein Konto löschst, endet das Abo nicht. Kündige es in deinen App Store-Abos, damit nichts mehr abgebucht wird."
+            "value" : "Wenn du dein Konto löschst, endet das Abo nicht. Tippe auf Abo verwalten und kündige es, damit nichts mehr abgebucht wird."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deleting your account does not cancel it. Cancel it in your App Store subscriptions so you are not billed again."
+            "value" : "Deleting your account does not cancel your subscription. Tap Manage subscription and cancel it so you are not billed again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deleting your account does not cancel it. Cancel it in your App Store subscriptions so you are not billed again."
+            "value" : "Deleting your account does not cancel your subscription. Tap Manage subscription and cancel it so you are not billed again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+            "value" : "Eliminar tu cuenta no cancela tu suscripción. Toca Gestionar suscripción y cancélala para que no se te vuelva a cobrar."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+            "value" : "Eliminar tu cuenta no cancela tu suscripción. Toca Administrar suscripción y cancélala para que no se te vuelva a cobrar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar tu cuenta no la cancela. Cancélala en tus suscripciones de App Store para que no se vuelva a cobrar."
+            "value" : "Eliminar tu cuenta no cancela tu suscripción. Toca Administrar suscripción y cancélala para que no se te vuelva a cobrar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Supprimer votre compte ne le résilie pas. Résiliez-le dans vos abonnements App Store pour éviter de nouveaux prélèvements."
+            "value" : "Supprimer votre compte ne résilie pas votre abonnement. Touchez Gérer l’abonnement et résiliez-le pour éviter de nouveaux prélèvements."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए इसे App Store की सदस्यताओं में रद्द करें।"
+            "value" : "खाता हटाने से सदस्यता रद्द नहीं होती। दोबारा बिल न आए, इसके लिए सदस्यता प्रबंधित करें पर टैप करके इसे रद्द करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Menghapus akun tidak membatalkan langganan. Batalkan di langganan App Store agar tidak ditagih lagi."
+            "value" : "Menghapus akun tidak membatalkan langganan. Ketuk Kelola langganan dan batalkan agar tidak ditagih lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare l’account non la annulla. Annullala nei tuoi abbonamenti dell’App Store per non ricevere altri addebiti."
+            "value" : "Eliminare l’account non annulla l’abbonamento. Tocca Gestisci abbonamento e annullalo per non ricevere altri addebiti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Excluir sua conta não cancela a assinatura. Cancele nas suas assinaturas da App Store para evitar novas cobranças."
+            "value" : "Excluir sua conta não cancela a assinatura. Toque em Gerenciar assinatura e cancele para evitar novas cobranças."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminar a conta não cancela a subscrição. Cancele-a nas suas subscrições da App Store para evitar novas cobranças."
+            "value" : "Eliminar a conta não cancela a subscrição. Toque em Gerir subscrição e cancele-a para evitar novas cobranças."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hesabınızı silmek aboneliği iptal etmez. Tekrar ücret alınmaması için App Store aboneliklerinizden iptal edin."
+            "value" : "Hesabınızı silmek aboneliğinizi iptal etmez. Tekrar ücret alınmaması için Aboneliği yönet seçeneğine dokunup iptal edin."
           }
         }
       }
@@ -25124,85 +25124,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ستعرض صفحة الحجز مواعيد في هذه الأيام من جديد."
+            "value" : "تُتاح هذه الأيام للحجز من جديد ضمن ساعات العمل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Buchungsseite bietet an diesen Tagen wieder Zeiten an."
+            "value" : "Diese Tage sind wieder buchbar, innerhalb deiner Arbeitszeiten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your booking page offers times on these days again."
+            "value" : "These days open for booking again, within your working hours."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your booking page offers times on these days again."
+            "value" : "These days open for booking again, within your working hours."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas vuelve a ofrecer horas esos días."
+            "value" : "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas vuelve a ofrecer horarios esos días."
+            "value" : "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página de reservas vuelve a ofrecer horarios esos días."
+            "value" : "Estos días vuelven a estar disponibles para citas, dentro de tu horario de trabajo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre page de réservation propose de nouveau des horaires ces jours-là."
+            "value" : "Ces jours sont de nouveau ouverts aux réservations, selon vos horaires de travail."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका बुकिंग पेज इन दिनों में फिर से समय दिखाएगा।"
+            "value" : "ये दिन आपके काम के घंटों में फिर से बुकिंग के लिए खुल जाएँगे।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halaman pemesananmu akan menawarkan jadwal lagi di hari-hari itu."
+            "value" : "Hari-hari ini bisa dipesan lagi, sesuai jam kerjamu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua pagina di prenotazione torna a offrire orari in quei giorni."
+            "value" : "Questi giorni tornano prenotabili nei tuoi orari di lavoro."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página de agendamento volta a oferecer horários nesses dias."
+            "value" : "Esse período volta a ficar livre para agendamento, dentro do seu horário de trabalho."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página de marcações volta a oferecer horários nesses dias."
+            "value" : "Esse período volta a ficar disponível para marcações, dentro do seu horário de trabalho."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu sayfanız bu günlerde yeniden saat sunar."
+            "value" : "Bu günler, çalışma saatleriniz içinde yeniden randevuya açılır."
           }
         }
       }
@@ -42158,85 +42158,175 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعرض صفحتك أول %lld خدمة نشطة"
+            "value" : "تعرض صفحتك %lld خدمة كحد أقصى"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Seite zeigt deine ersten %lld aktiven Leistungen"
+            "value" : "Deine Seite zeigt höchstens %lld Leistungen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your page lists your first %lld active services"
+            "value" : "Your page shows %lld services at most"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your page lists your first %lld active services"
+            "value" : "Your page shows %lld services at most"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página muestra tus primeros %lld servicios activos"
+            "value" : "Tu página muestra como máximo %lld servicios"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página muestra tus primeros %lld servicios activos"
+            "value" : "Tu página muestra como máximo %lld servicios"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu página muestra tus primeros %lld servicios activos"
+            "value" : "Tu página muestra como máximo %lld servicios"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre page affiche vos %lld premiers services actifs"
+            "value" : "Votre page affiche au maximum %lld prestations"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका पेज आपकी पहली %lld सक्रिय सेवाएँ दिखाता है"
+            "value" : "आपका पेज ज़्यादा से ज़्यादा %lld सेवाएँ दिखाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halamanmu menampilkan %lld layanan aktif pertama"
+            "value" : "Halamanmu menampilkan paling banyak %lld layanan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tua pagina mostra i primi %lld servizi attivi"
+            "value" : "La tua pagina mostra al massimo %lld servizi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua página mostra seus primeiros %lld serviços ativos"
+            "value" : "Sua página mostra no máximo %lld serviços"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A sua página mostra os primeiros %lld serviços ativos"
+            "value" : "A sua página mostra no máximo %lld serviços"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sayfanız ilk %lld etkin hizmetinizi gösterir"
+            "value" : "Sayfanız en fazla %lld hizmet gösterir"
+          }
+        }
+      }
+    },
+    "bookingSettings.servicesLimit.message" : {
+      "comment" : "Booking page, under the services-limit notice (SET-15): which services the page lists (the first ones in her services list that are switched on) and how she chooses them (reorder with Edit in More, Services).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يرى العملاء الخدمات الأولى في قائمتك. لاختيار ما يظهر منها، يمكن نقلها إلى الأعلى من المزيد، الخدمات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Kundschaft sieht die ersten deiner Liste. Um sie auszuwählen, schieb sie unter Mehr, Leistungen nach oben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clients see the first ones on your list. To choose which ones, move them up in More, Services."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clients see the first ones on your list. To choose which ones, move them up in More, Services."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes ven los primeros de tu lista. Para elegir cuáles, súbelos en Más, Servicios."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos clients voient les premières de votre liste. Pour choisir lesquelles, remontez-les dans Plus, Prestations."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लाइंट आपकी सूची की पहली सेवाएँ देखते हैं। कौन-सी दिखें, यह चुनने के लिए उन्हें और, सेवाएँ में ऊपर ले जाएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien melihat layanan teratas di daftarmu. Untuk memilih yang tampil, pindahkan ke atas di Lainnya, Layanan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I clienti vedono i primi della tua lista. Per scegliere quali, spostali in alto in Altro, Servizi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes veem os primeiros da sua lista. Para escolher quais, mova-os para cima em Mais, Serviços."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşteriler listenizdeki ilk hizmetleri görür. Hangilerinin görüneceğini seçmek için Daha fazla, Hizmetler bölümünde onları yukarı taşıyın."
           }
         }
       }
@@ -108938,13 +109028,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Write to %@ from any e-mail app."
+            "value" : "Write to %@ from any email app."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Write to %@ from any e-mail app."
+            "value" : "Write to %@ from any email app."
           }
         },
         "es" : {
@@ -130280,85 +130370,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتبع ساعات العمل والتذكيرات وصفحة الحجز هذا التوقيت."
+            "value" : "تعتمد ساعات العمل والتذكيرات وصفحة الحجز هذه المنطقة الزمنية."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Zeiten, Erinnerungen und deine Buchungsseite richten sich nach dieser Uhrzeit."
+            "value" : "Deine Arbeitszeiten, Erinnerungen und deine Buchungsseite richten sich nach dieser Zeitzone."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your hours, reminders and booking page follow this clock."
+            "value" : "Your working hours, reminders and booking page use this time zone."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your hours, reminders and booking page follow this clock."
+            "value" : "Your working hours, reminders and booking page use this time zone."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu horario, tus recordatorios y tu página de reservas siguen esta hora."
+            "value" : "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu horario, tus recordatorios y tu página de reservas siguen esta hora."
+            "value" : "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu horario, tus recordatorios y tu página de reservas siguen esta hora."
+            "value" : "Tu horario de trabajo, tus recordatorios y tu página de reservas usan esta zona horaria."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos horaires, vos rappels et votre page de réservation suivent cette heure."
+            "value" : "Vos horaires de travail, vos rappels et votre page de réservation suivent ce fuseau horaire."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके घंटे, रिमाइंडर और बुकिंग पेज इसी घड़ी के हिसाब से चलते हैं।"
+            "value" : "आपके काम के घंटे, रिमाइंडर और बुकिंग पेज इसी समय क्षेत्र के हिसाब से चलते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jam kerja, pengingat, dan halaman pemesananmu mengikuti jam ini."
+            "value" : "Jam kerja, pengingat, dan halaman pemesananmu memakai zona waktu ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi orari, i promemoria e la pagina di prenotazione seguono quest’ora."
+            "value" : "I tuoi orari di lavoro, i promemoria e la pagina di prenotazione usano questo fuso orario."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus horários, lembretes e sua página de agendamento seguem este relógio."
+            "value" : "Seu horário de trabalho, seus lembretes e sua página de agendamento usam este fuso horário."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu horário, os lembretes e a sua página de marcações seguem este relógio."
+            "value" : "O seu horário de trabalho, os lembretes e a sua página de marcações usam este fuso horário."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Çalışma saatleriniz, hatırlatıcılar ve randevu sayfanız bu saate göre çalışır."
+            "value" : "Çalışma saatleriniz, hatırlatıcılar ve randevu sayfanız bu saat dilimini kullanır."
           }
         }
       }
@@ -154718,85 +154808,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختياري. تعرضه صفحة الحجز ليتمكن العملاء من مراسلتك. يمكن تغييره لاحقًا من المزيد، صفحة الحجز."
+            "value" : "اختياري. تعرضه صفحة الحجز ليتمكن العملاء من مراسلتك. يمكن تغييره في أي وقت من المزيد، صفحة الحجز."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Deine Buchungsseite zeigt sie, damit deine Kundschaft dir schreiben kann. Du kannst sie später unter Mehr, Buchungsseite ändern."
+            "value" : "Optional. Deine Buchungsseite zeigt sie, damit deine Kundschaft dir schreiben kann. Ändere sie jederzeit unter Mehr, Buchungsseite."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Optional. Your booking page shows it so clients can message you. You can change it later in More, Booking page."
+            "value" : "Optional. Your booking page shows it so clients can message you. Change it anytime in More, Booking page."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Optional. Your booking page shows it so clients can message you. You can change it later in More, Booking page."
+            "value" : "Optional. Your booking page shows it so clients can message you. Change it anytime in More, Booking page."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Cámbialo cuando quieras en Más, Página de reservas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Cámbialo cuando quieras en Más, Página de reservas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Puedes cambiarlo después en Más, Página de reservas."
+            "value" : "Opcional. Tu página de reservas lo muestra para que tu clientela te escriba. Cámbialo cuando quieras en Más, Página de reservas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Votre page de réservation l’affiche pour que votre clientèle puisse vous écrire. Vous pourrez le modifier dans Plus, Page de réservation."
+            "value" : "Facultatif. Votre page de réservation l’affiche pour que votre clientèle puisse vous écrire. Modifiez-le quand vous voulez dans Plus, Page de réservation."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। आपका बुकिंग पेज इसे दिखाता है ताकि क्लाइंट आपको मैसेज कर सकें। इसे बाद में और, बुकिंग पेज में बदल सकते हैं।"
+            "value" : "वैकल्पिक। आपका बुकिंग पेज इसे दिखाता है ताकि क्लाइंट आपको मैसेज कर सकें। इसे कभी भी और, बुकिंग पेज में बदलें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opsional. Halaman pemesananmu menampilkannya agar klien bisa mengirim pesan. Kamu bisa mengubahnya nanti di Lainnya, Halaman pemesanan."
+            "value" : "Opsional. Halaman pemesananmu menampilkannya agar klien bisa mengirim pesan. Ubah kapan saja di Lainnya, Halaman pemesanan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facoltativo. La tua pagina di prenotazione lo mostra perché la clientela ti possa scrivere. Puoi cambiarlo dopo in Altro, Pagina di prenotazione."
+            "value" : "Facoltativo. La tua pagina di prenotazione lo mostra perché la clientela ti possa scrivere. Cambialo quando vuoi in Altro, Pagina di prenotazione."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Sua página de agendamento mostra esse número para os clientes falarem com você. Dá para mudar depois em Mais, Página de agendamento."
+            "value" : "Opcional. Sua página de agendamento mostra esse número para os clientes falarem com você. Mude quando quiser em Mais, Página de agendamento."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. A sua página de marcações mostra este número para os clientes falarem consigo. Pode alterá-lo depois em Mais, Página de marcações."
+            "value" : "Opcional. A sua página de marcações mostra este número para os clientes falarem consigo. Pode alterá-lo quando quiser em Mais, Página de marcações."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İsteğe bağlı. Randevu sayfanız bu numarayı gösterir, böylece müşterileriniz size yazabilir. Daha sonra Daha fazla, Randevu sayfası bölümünden değiştirebilirsiniz."
+            "value" : "İsteğe bağlı. Randevu sayfanız bu numarayı gösterir, böylece müşterileriniz size yazabilir. İstediğiniz zaman Daha fazla, Randevu sayfası bölümünden değiştirebilirsiniz."
           }
         }
       }
@@ -155708,85 +155798,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تتم العودة إلى البداية لتسجيل الدخول من جديد."
+            "value" : "يتم تسجيل الخروج والعودة إلى البداية لتسجيل الدخول من جديد."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du kehrst zum Anfang zurück und meldest dich neu an."
+            "value" : "Du meldest dich ab und kehrst zum Anfang zurück, um dich neu anzumelden."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You go back to the start and sign in again."
+            "value" : "You'll sign out and go back to the start to sign in again."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You go back to the start and sign in again."
+            "value" : "You'll sign out and go back to the start to sign in again."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelves al inicio e inicias sesión de nuevo."
+            "value" : "Se cierra tu sesión y vuelves al inicio para entrar de nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelves al inicio e inicias sesión de nuevo."
+            "value" : "Se cierra tu sesión y vuelves al inicio para entrar de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vuelves al inicio e inicias sesión de nuevo."
+            "value" : "Se cierra tu sesión y vuelves al inicio para entrar de nuevo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous revenez au début et vous vous reconnectez."
+            "value" : "Vous vous déconnectez et revenez au début pour vous reconnecter."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप शुरुआत पर लौटकर फिर से साइन इन करेंगे।"
+            "value" : "आप साइन आउट होकर शुरुआत पर लौटेंगे, ताकि फिर से साइन इन कर सकें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu kembali ke awal dan masuk lagi."
+            "value" : "Kamu akan keluar dan kembali ke awal untuk masuk lagi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Torni all’inizio e accedi di nuovo."
+            "value" : "Esci dall’account e torni all’inizio per accedere di nuovo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você volta ao início e entra de novo."
+            "value" : "Você sai da conta e volta ao início para entrar de novo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Volta ao início e inicia sessão novamente."
+            "value" : "Termina a sessão e volta ao início para iniciar sessão novamente."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başa dönersiniz ve yeniden giriş yaparsınız."
+            "value" : "Oturumunuz kapanır ve yeniden giriş yapmak için başa dönersiniz."
           }
         }
       }
@@ -156968,7 +157058,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن أيضًا إضافة واتساب للعملاء هناك ليتمكن العملاء من مراسلتك."
+            "value" : "يمكن أيضًا إضافة واتساب للعملاء هناك ليتمكنوا من مراسلتك."
           }
         },
         "de" : {
@@ -156980,13 +157070,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add WhatsApp for clients there too, so clients can message you."
+            "value" : "Add WhatsApp for clients there too, so they can message you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add WhatsApp for clients there too, so clients can message you."
+            "value" : "Add WhatsApp for clients there too, so they can message you."
           }
         },
         "es" : {
@@ -157016,13 +157106,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वहीं क्लाइंट के लिए WhatsApp भी जोड़ें, ताकि क्लाइंट आपको मैसेज कर सकें।"
+            "value" : "वहीं क्लाइंट के लिए WhatsApp भी जोड़ें, ताकि वे आपको मैसेज कर सकें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan juga WhatsApp untuk klien di sana, agar klien bisa mengirim pesan."
+            "value" : "Tambahkan juga WhatsApp untuk klien di sana, agar mereka bisa mengirim pesan kepadamu."
           }
         },
         "it" : {
@@ -157046,7 +157136,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterilerin size yazabilmesi için oraya Müşteriler için WhatsApp numarasını da ekleyin."
+            "value" : "Size yazabilmeleri için oraya Müşteriler için WhatsApp numarasını da ekleyin."
           }
         }
       }

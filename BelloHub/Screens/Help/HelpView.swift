@@ -36,7 +36,7 @@ struct HelpView: View {
             Button(role: .cancel) {} label: { Text("common.done") }
         } message: {
             Text(LocalizedStringResource(
-                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any e-mail app."
+                "help.noMail.message", defaultValue: "Write to \(SupportContact.email) from any email app."
             ).localized(in: locale))
         }
     }

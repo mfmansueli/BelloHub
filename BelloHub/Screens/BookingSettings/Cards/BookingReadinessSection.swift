@@ -188,8 +188,9 @@ struct BookingReadinessSection: View {
                 style: .info,
                 title: Text(LocalizedStringResource(
                     "bookingSettings.servicesLimit",
-                    defaultValue: "Your page lists your first \(PublishPayloads.servicesLimit) active services"
-                ).localized(in: locale))
+                    defaultValue: "Your page shows \(PublishPayloads.servicesLimit) services at most"
+                ).localized(in: locale)),
+                message: Text("bookingSettings.servicesLimit.message")
             )
             .accessibilityIdentifier("bookingSettings.servicesLimitNotice")
         }

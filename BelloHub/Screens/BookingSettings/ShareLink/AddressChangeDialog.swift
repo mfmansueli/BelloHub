@@ -25,11 +25,15 @@ struct AddressChangeDialog: ViewModifier {
         }
     }
 
-    /// The whole sentence is in the catalog; the default only carries the day count's type.
+    /// The default is the English master's "other" form; the catalog carries every plural form.
     private var message: LocalizedStringResource {
         let days = AddressChangeRule.redirectDays
         return LocalizedStringResource(
-            "shareLink.change.message", defaultValue: "Old links keep working for \(days) days."
+            "shareLink.change.message",
+            defaultValue: """
+            Links and QR codes you already shared keep working for \(days) days and take clients to your new \
+            address. After that, only the new address works.
+            """
         ).localized(in: locale)
     }
 }
