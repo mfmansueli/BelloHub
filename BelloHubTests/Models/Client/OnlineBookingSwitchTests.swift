@@ -21,7 +21,9 @@ struct OnlineBookingSwitchTests {
         let open = makeClient()
         let stopped = makeClient(stopped: true)
         #expect(OnlineBookingSwitch.changes(from: open, to: stopped) == [.init(phone: "+5511981234410", stopped: true)])
-        #expect(OnlineBookingSwitch.changes(from: stopped, to: open) == [.init(phone: "+5511981234410", stopped: false)])
+        #expect(
+            OnlineBookingSwitch.changes(from: stopped, to: open) == [.init(phone: "+5511981234410", stopped: false)]
+        )
         #expect(OnlineBookingSwitch.changes(from: open, to: open).isEmpty)
         #expect(OnlineBookingSwitch.changes(from: stopped, to: stopped).isEmpty)
     }
