@@ -57,6 +57,8 @@ struct LaunchOptions: Equatable {
     var uiRegisteredClients: Int?
     /// `-uiUpcomingBookings 2`: the online visits a deletion would cancel (ENTRY-04), for the delete offer step.
     var uiUpcomingBookings: Int?
+    /// `-uiStorageUnavailable`: the vault fails to open at launch and opens on Try again (ENTRY-08).
+    var storageUnavailable = false
     /// Shows one screen directly instead of the tab bar, for UI tests of a screen another stage has not wired in yet:
     /// `health` (4.5, for the seeded client), `formTemplates` (6.14) or `treatmentFlow` (5.1 to 5.9).
     var route: String?
@@ -107,6 +109,7 @@ struct LaunchOptions: Equatable {
         uiSpreadsheet = Self.value(after: "-uiSpreadsheet", in: arguments)
         uiRegisteredClients = Self.value(after: "-uiRegisteredClients", in: arguments).flatMap(Int.init)
         uiUpcomingBookings = Self.value(after: "-uiUpcomingBookings", in: arguments).flatMap(Int.init)
+        storageUnavailable = arguments.contains("-uiStorageUnavailable")
         route = Self.value(after: "-uiRoute", in: arguments)
         uiPlan = Self.value(after: "-uiPlan", in: arguments)
         uiVoice = Self.value(after: "-uiVoice", in: arguments)

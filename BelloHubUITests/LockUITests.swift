@@ -36,6 +36,16 @@ final class LockUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
     }
 
+    /// ENTRY-08: when the vault does not open, the screen offers Try again and the support address; once the store
+    /// opens the app goes on from where the launch stopped.
+    func testStorageUnavailableTriesAgain() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiStorageUnavailable"])
+        XCTAssertTrue(app.element("storage.unavailable").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["storage.supportButton"].exists, "no way to reach support")
+        app.tapButton("storage.retryButton")
+        XCTAssertTrue(app.waitUntilGone(app.element("storage.unavailable"), timeout: 8), "Try again did not open it")
+    }
+
     func testLockNowFromMoreLocksTheApp() {
         // Face ID succeeds once (the cold-launch unlock) and is dismissed after that, so the lock stays visible.
         let app = XCUIApplication.launchedForUITests(
