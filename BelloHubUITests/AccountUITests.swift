@@ -143,6 +143,19 @@ final class AccountUITests: XCTestCase {
         app.bringIntoView(app.buttons["more.aiSettingsRow"])
         app.tapButton("more.aiSettingsRow")
         XCTAssertTrue(app.element("aiSettings.screen").waitForExistence(timeout: 30))
+
+        // SET-17: Record fields from here can limit a field to some services too.
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["aiSettings.fieldsRow"]))
+        app.tapButton("aiSettings.fieldsRow")
+        let field = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.field.'")).firstMatch
+        XCTAssertTrue(field.waitForExistence(timeout: 8))
+        field.swipeLeft()
+        let action = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.services.action.'"))
+            .firstMatch
+        XCTAssertTrue(action.waitForExistence(timeout: 5))
+        action.tap()
+        XCTAssertTrue(app.buttons["recordTemplate.services.save"].waitForExistence(timeout: 5), "the services sheet")
     }
 
     func testPlanScreenAndPaywall() {

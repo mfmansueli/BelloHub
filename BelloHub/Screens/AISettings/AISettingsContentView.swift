@@ -10,6 +10,9 @@ struct AISettingsContentView: View {
     @State private var viewModel: AISettingsViewModel
     private let profile: ProfileService
     @Environment(\.locale) private var locale
+    /// Her services, so "Only for these services" works when Record fields opens from here too (SET-17). Optional so
+    /// previews without a vault still build.
+    @Environment(VaultService.self) private var vault: VaultService?
 
     init(profile: ProfileService, voice: any VoiceCapturing, locale: Locale) {
         self.profile = profile
@@ -132,7 +135,7 @@ struct AISettingsContentView: View {
                 reviewRow
                 languageRow
                 NavigationLink {
-                    RecordTemplateView(profile: profile)
+                    RecordTemplateView(profile: profile, services: vault?.repository)
                 } label: {
                     linkLabel(title: "aiSettings.fields.title", detail: "aiSettings.fields.detail")
                 }
