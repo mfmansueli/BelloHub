@@ -3884,85 +3884,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكنك تسجيل الدخول مرة أخرى في أي وقت"
+            "value" : "تبقى سجلاتك على هذا الـ iPhone. يمكن فتحها بتسجيل الدخول بالحساب نفسه"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Du kannst dich jederzeit wieder anmelden"
+            "value" : "Deine Akten bleiben auf diesem iPhone. Melde dich mit demselben Konto an, um sie zu öffnen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "You can sign back in any time"
+            "value" : "Your records stay on this iPhone. Sign in with the same account to open them"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "You can sign back in any time"
+            "value" : "Your records stay on this iPhone. Sign in with the same account to open them"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puedes volver a iniciar sesión cuando quieras"
+            "value" : "Tus fichas se quedan en este iPhone. Inicia sesión con la misma cuenta para abrirlas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puedes volver a iniciar sesión cuando quieras"
+            "value" : "Tus fichas se quedan en este iPhone. Inicia sesión con la misma cuenta para abrirlas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puedes volver a iniciar sesión cuando quieras"
+            "value" : "Tus fichas se quedan en este iPhone. Inicia sesión con la misma cuenta para abrirlas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous pourrez vous reconnecter à tout moment"
+            "value" : "Vos dossiers restent sur cet iPhone. Reconnectez-vous avec le même compte pour les ouvrir"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप कभी भी फिर से साइन इन कर सकते हैं"
+            "value" : "आपके रिकॉर्ड इसी iPhone पर रहते हैं। उन्हें खोलने के लिए उसी खाते से साइन इन करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu bisa masuk lagi kapan saja"
+            "value" : "Catatanmu tetap di iPhone ini. Masuk dengan akun yang sama untuk membukanya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Puoi accedere di nuovo quando vuoi"
+            "value" : "Le tue schede restano su questo iPhone. Accedi con lo stesso account per aprirle"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Você pode entrar de novo quando quiser"
+            "value" : "Suas fichas ficam neste iPhone. Entre com a mesma conta para abri-las"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode voltar a iniciar sessão quando quiser"
+            "value" : "As suas fichas ficam neste iPhone. Inicie sessão com a mesma conta para as abrir"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İstediğiniz zaman yeniden giriş yapabilirsiniz"
+            "value" : "Kayıtlarınız bu iPhone’da kalır. Açmak için aynı hesapla giriş yapın"
           }
         }
       }
@@ -133616,85 +133616,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub مقفل."
+            "value" : "Bello Hub مقفل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub ist gesperrt."
+            "value" : "Bello Hub ist gesperrt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello Hub is locked."
+            "value" : "Bello Hub is locked"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub is locked."
+            "value" : "Bello Hub is locked"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub está bloqueado."
+            "value" : "Bello Hub está bloqueado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub está bloqueado."
+            "value" : "Bello Hub está bloqueado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub está bloqueado."
+            "value" : "Bello Hub está bloqueado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub est verrouillé."
+            "value" : "Bello Hub est verrouillé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub लॉक है।"
+            "value" : "Bello Hub लॉक है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub terkunci."
+            "value" : "Bello Hub terkunci"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub è bloccato."
+            "value" : "Bello Hub è bloccato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub está bloqueado."
+            "value" : "O Bello Hub está bloqueado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub está bloqueado."
+            "value" : "O Bello Hub está bloqueado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub kilitli."
+            "value" : "Bello Hub kilitli"
           }
         }
       }
@@ -157244,85 +157244,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حجوزات جديدة وإلغاءات ورسائل العملاء. تبقى الأسماء مخفية على شاشة القفل إن أردت."
+            "value" : "حجوزات جديدة وإلغاءات ورسائل العملاء. لا تظهر الأسماء على شاشة القفل أبدًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Neue Buchungen, Absagen und Rückmeldungen deiner Kundschaft. Namen bleiben auf dem Sperrbildschirm auf Wunsch verborgen."
+            "value" : "Neue Buchungen, Absagen und Rückmeldungen deiner Kundschaft. Der Sperrbildschirm zeigt nie Namen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New bookings, cancellations and client check-ins. Names stay hidden on your lock screen if you prefer."
+            "value" : "New bookings, cancellations and client check-ins. Your lock screen never shows a client’s name."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "New bookings, cancellations and client check-ins. Names stay hidden on your lock screen if you prefer."
+            "value" : "New bookings, cancellations and client check-ins. Your lock screen never shows a client’s name."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. Los nombres se ocultan en la pantalla de bloqueo si lo prefieres."
+            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. La pantalla de bloqueo nunca muestra nombres."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. Los nombres se ocultan en la pantalla de bloqueo si lo prefieres."
+            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. La pantalla de bloqueo nunca muestra nombres."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. Los nombres se ocultan en la pantalla de bloqueo si lo prefieres."
+            "value" : "Nuevas reservas, cancelaciones y avisos de tus clientes. La pantalla de bloqueo nunca muestra nombres."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouvelles réservations, annulations et messages de vos clients. Les noms restent masqués sur l'écran verrouillé si vous le souhaitez."
+            "value" : "Nouvelles réservations, annulations et messages de vos clients. L’écran verrouillé n’affiche jamais de nom."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नई बुकिंग, रद्द करना और क्लाइंट के संदेश। चाहें तो नाम लॉक स्क्रीन पर छिपे रहते हैं।"
+            "value" : "नई बुकिंग, रद्द करना और क्लाइंट के संदेश। लॉक स्क्रीन पर कभी किसी का नाम नहीं दिखता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pemesanan baru, pembatalan, dan check-in klien. Nama tetap tersembunyi di layar kunci jika kamu mau."
+            "value" : "Pemesanan baru, pembatalan, dan check-in klien. Layar kunci tidak pernah menampilkan nama."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nuove prenotazioni, cancellazioni e check-in dei clienti. I nomi restano nascosti nella schermata di blocco, se preferisci."
+            "value" : "Nuove prenotazioni, cancellazioni e check-in dei clienti. La schermata di blocco non mostra mai i nomi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novos agendamentos, cancelamentos e check-ins de clientes. Os nomes ficam ocultos na tela de bloqueio, se você preferir."
+            "value" : "Novos agendamentos, cancelamentos e check-ins de clientes. A tela de bloqueio nunca mostra o nome de ninguém."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novas marcações, desmarcações e check-ins de clientes. Os nomes ficam ocultos no ecrã de bloqueio, se preferir."
+            "value" : "Novas marcações, desmarcações e check-ins de clientes. O ecrã de bloqueio nunca mostra o nome de ninguém."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni randevular, iptaller ve müşteri bildirimleri. İsterseniz isimler kilit ekranında gizli kalır."
+            "value" : "Yeni randevular, iptaller ve müşteri bildirimleri. Kilit ekranında hiçbir zaman isim görünmez."
           }
         }
       }
@@ -158504,85 +158504,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub الخاص بك جاهز."
+            "value" : "Bello Hub الخاص بك جاهز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Bello Hub ist bereit."
+            "value" : "Dein Bello Hub ist bereit"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your Bello Hub is ready."
+            "value" : "Your Bello Hub is ready"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your Bello Hub is ready."
+            "value" : "Your Bello Hub is ready"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu Bello Hub está listo."
+            "value" : "Tu Bello Hub está listo"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu Bello Hub está listo."
+            "value" : "Tu Bello Hub está listo"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu Bello Hub está listo."
+            "value" : "Tu Bello Hub está listo"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre Bello Hub est prêt."
+            "value" : "Votre Bello Hub est prêt"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका Bello Hub तैयार है।"
+            "value" : "आपका Bello Hub तैयार है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub kamu siap."
+            "value" : "Bello Hub kamu siap"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il tuo Bello Hub è pronto."
+            "value" : "Il tuo Bello Hub è pronto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seu Bello Hub está pronto."
+            "value" : "Seu Bello Hub está pronto"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O seu Bello Hub está pronto."
+            "value" : "O seu Bello Hub está pronto"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub'ınız hazır."
+            "value" : "Bello Hub'ınız hazır"
           }
         }
       }
@@ -178424,85 +178424,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إخفاء الأسماء على شاشة القفل"
+            "value" : "إخفاء الأسماء في تقويم Apple"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Namen im Sperrbildschirm ausblenden"
+            "value" : "Namen im Apple Kalender ausblenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hide names on the lock screen"
+            "value" : "Hide names in Apple Calendar"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hide names on the lock screen"
+            "value" : "Hide names in Apple Calendar"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar nombres en la pantalla bloqueada"
+            "value" : "Ocultar nombres en Calendario de Apple"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar nombres en la pantalla bloqueada"
+            "value" : "Ocultar nombres en Calendario de Apple"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar nombres en la pantalla bloqueada"
+            "value" : "Ocultar nombres en Calendario de Apple"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masquer les noms sur l’écran verrouillé"
+            "value" : "Masquer les noms dans Calendrier d’Apple"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "लॉक स्क्रीन पर नाम छिपाएँ"
+            "value" : "Apple कैलेंडर में नाम छिपाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sembunyikan nama di layar kunci"
+            "value" : "Sembunyikan nama di Kalender Apple"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nascondi i nomi nella schermata di blocco"
+            "value" : "Nascondi i nomi in Calendario di Apple"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar nomes na tela bloqueada"
+            "value" : "Ocultar nomes no Calendário da Apple"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ocultar nomes no ecrã bloqueado"
+            "value" : "Ocultar nomes no Calendário da Apple"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kilit ekranında adları gizle"
+            "value" : "Apple Takvim’de adları gizle"
           }
         }
       }
@@ -178514,85 +178514,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تقول الإشعارات «عميل» بدلًا من الاسم"
+            "value" : "يعرض تقويم Bello Hub عبارة «موعد Bello Hub» بدلًا من الاسم"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mitteilungen zeigen „Eine Person“ statt des Namens"
+            "value" : "Dein Bello Hub-Kalender zeigt „Bello Hub-Termin“ statt des Namens"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Notifications say “A client” instead of a name"
+            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notifications say “A client” instead of a name"
+            "value" : "Your Bello Hub calendar shows “Bello Hub appointment” instead of the client’s name"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las notificaciones dicen “Un cliente” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las notificaciones dicen “Un cliente” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las notificaciones dicen “Un cliente” en lugar del nombre"
+            "value" : "Tu calendario de Bello Hub muestra “Cita de Bello Hub” en lugar del nombre"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les notifications disent « Un client » au lieu du nom"
+            "value" : "Votre calendrier Bello Hub affiche « Rendez-vous Bello Hub » au lieu du nom"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सूचनाओं में नाम की जगह “एक क्लाइंट” लिखा होता है"
+            "value" : "आपका Bello Hub कैलेंडर नाम की जगह “Bello Hub अपॉइंटमेंट” दिखाता है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notifikasi menyebut “Seorang klien” alih-alih nama"
+            "value" : "Kalender Bello Hub-mu menampilkan “Janji temu Bello Hub”, bukan nama"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le notifiche dicono “Un cliente” invece del nome"
+            "value" : "Il tuo calendario Bello Hub mostra “Appuntamento Bello Hub” invece del nome"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As notificações dizem “Um cliente” em vez do nome"
+            "value" : "Seu calendário do Bello Hub mostra “Agendamento Bello Hub” em vez do nome"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As notificações dizem “Um cliente” em vez do nome"
+            "value" : "O seu calendário do Bello Hub mostra “Marcação Bello Hub” em vez do nome"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bildirimlerde ad yerine “Bir müşteri” yazar"
+            "value" : "Bello Hub takviminiz ad yerine “Bello Hub randevusu” gösterir"
           }
         }
       }
@@ -180224,85 +180224,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "من ملفها الشخصي، ضمن تعديل"
+            "value" : "يمكن اختيار عميل لتصدير بياناته أو حذفها"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In ihrem Profil unter Bearbeiten"
+            "value" : "Wähle eine Person, um ihre Daten zu exportieren oder zu löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "From the client's profile, under Edit"
+            "value" : "Choose a client to export or delete their data"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "From the client's profile, under Edit"
+            "value" : "Choose a client to export or delete their data"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desde su perfil, en Editar"
+            "value" : "Elige un cliente para exportar o borrar sus datos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desde su perfil, en Editar"
+            "value" : "Elige un cliente para exportar o borrar sus datos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Desde su perfil, en Editar"
+            "value" : "Elige un cliente para exportar o borrar sus datos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Depuis sa fiche, sous Modifier"
+            "value" : "Choisissez un client pour exporter ou supprimer ses données"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उसकी प्रोफ़ाइल से, संपादित करें में"
+            "value" : "डेटा एक्सपोर्ट या डिलीट करने के लिए क्लाइंट चुनें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dari profilnya, di bawah Edit"
+            "value" : "Pilih klien untuk mengekspor atau menghapus datanya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dal suo profilo, in Modifica"
+            "value" : "Scegli un cliente per esportare o eliminare i suoi dati"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No perfil do cliente, em Editar"
+            "value" : "Escolha um cliente para exportar ou apagar os dados"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No perfil do cliente, em Editar"
+            "value" : "Escolha um cliente para exportar ou apagar os dados"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Profilinden, Düzenle bölümünde"
+            "value" : "Verilerini dışa aktarmak ya da silmek için bir müşteri seçin"
           }
         }
       }
@@ -181754,85 +181754,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ليس في iCloud"
+            "value" : "لا نسخة منفصلة في iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht in iCloud"
+            "value" : "Keine eigene Kopie in iCloud"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not in iCloud"
+            "value" : "No separate copy in iCloud"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not in iCloud"
+            "value" : "No separate copy in iCloud"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de iCloud"
+            "value" : "Sin copia aparte en iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de iCloud"
+            "value" : "Sin copia aparte en iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de iCloud"
+            "value" : "Sin copia aparte en iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pas dans iCloud"
+            "value" : "Aucune copie à part dans iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud में नहीं"
+            "value" : "iCloud में अलग कॉपी नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak di iCloud"
+            "value" : "Tidak ada salinan terpisah di iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuori da iCloud"
+            "value" : "Nessuna copia a parte in iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora do iCloud"
+            "value" : "Sem cópia à parte no iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora do iCloud"
+            "value" : "Sem cópia à parte no iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iCloud’da değil"
+            "value" : "iCloud’da ayrı kopya yok"
           }
         }
       }
@@ -181844,85 +181844,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يحتفظ Bello Hub بنسخة هناك؛ مفتاح سجلاتك فقط محفوظ في سلسلة مفاتيح iCloud"
+            "value" : "عند تشغيل النسخ الاحتياطي على iCloud، تحمل نسخة iPhone الاحتياطية سجلاتك مختومة. ومفتاحها محفوظ في سلسلة مفاتيح iCloud"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub legt dort keine Kopie ab; nur der Schlüssel zu deinen Akten liegt in deinem iCloud-Schlüsselbund"
+            "value" : "Mit aktivem iCloud-Backup enthält das Backup deines iPhone deine Akten, versiegelt. Ihr Schlüssel liegt in deinem iCloud-Schlüsselbund"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bello Hub keeps no copy there; only the key to your records is in your iCloud Keychain"
+            "value" : "With iCloud Backup on, your iPhone backup carries your records, sealed. Their key is in your iCloud Keychain"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub keeps no copy there; only the key to your records is in your iCloud Keychain"
+            "value" : "With iCloud Backup on, your iPhone backup carries your records, sealed. Their key is in your iCloud Keychain"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub no guarda copia ahí; solo la clave de tus fichas está en el Llavero de iCloud"
+            "value" : "Con la copia de seguridad de iCloud activada, la copia del iPhone lleva tus fichas, selladas. Su clave está en el Llavero de iCloud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub no guarda copia ahí; solo la llave de tus fichas está en el Llavero de iCloud"
+            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone lleva tus fichas, selladas. Su llave está en el Llavero de iCloud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub no guarda copia ahí; solo la llave de tus fichas está en el Llavero de iCloud"
+            "value" : "Con el respaldo en iCloud activado, el respaldo del iPhone lleva tus fichas, selladas. Su llave está en el Llavero de iCloud"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub n’y garde aucune copie ; seule la clé de vos dossiers est dans le trousseau iCloud"
+            "value" : "Si la sauvegarde iCloud est activée, la sauvegarde de l’iPhone contient vos dossiers, scellés. Leur clé est dans le trousseau iCloud"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub वहाँ कोई कॉपी नहीं रखता; सिर्फ़ आपके रिकॉर्ड की कुंजी आपके iCloud कीचेन में रहती है"
+            "value" : "iCloud बैकअप चालू हो तो iPhone का बैकअप आपके रिकॉर्ड सील करके रखता है। उनकी कुंजी आपके iCloud कीचेन में रहती है"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub tidak menyimpan salinan di sana; hanya kunci catatanmu yang ada di Rantai Kunci iCloud"
+            "value" : "Jika Cadangan iCloud aktif, cadangan iPhone membawa catatanmu dalam keadaan tersegel. Kuncinya ada di Rantai Kunci iCloud"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub non ci tiene copie; solo la chiave delle tue schede è nel Portachiavi iCloud"
+            "value" : "Con il backup iCloud attivo, il backup dell’iPhone contiene le tue schede, sigillate. La loro chiave è nel Portachiavi iCloud"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica nas Chaves do iCloud"
+            "value" : "Com o Backup do iCloud ativado, o backup do iPhone leva suas fichas, seladas. A chave delas fica nas Chaves do iCloud"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Bello Hub não guarda cópia lá; só a chave das suas fichas fica no Porta-chaves em iCloud"
+            "value" : "Com a Cópia de segurança em iCloud ativa, a cópia do iPhone leva as suas fichas, seladas. A chave delas fica no Porta-chaves em iCloud"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub orada kopya tutmaz; yalnızca kayıtlarınızın anahtarı iCloud Anahtar Zinciri’nde durur"
+            "value" : "iCloud Yedekleme açıksa iPhone yedeği kayıtlarınızı mühürlü olarak taşır. Anahtarları iCloud Anahtar Zinciri’nde durur"
           }
         }
       }
@@ -182024,85 +182024,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "السجلات والملاحظات والصور والتسجيلات، مقفلة بـ Face ID"
+            "value" : "السجلات والملاحظات والصور، مقفلة بـ Face ID"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten, Notizen, Fotos und Aufnahmen, gesichert mit Face ID"
+            "value" : "Akten, Notizen und Fotos, gesichert mit Face ID"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Records, notes, photos and recordings, locked with Face ID"
+            "value" : "Records, notes and photos, locked with Face ID"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Records, notes, photos and recordings, locked with Face ID"
+            "value" : "Records, notes and photos, locked with Face ID"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, notas, fotos y grabaciones, protegidas con Face ID"
+            "value" : "Fichas, notas y fotos, protegidas con Face ID"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, notas, fotos y grabaciones, protegidas con Face ID"
+            "value" : "Fichas, notas y fotos, protegidas con Face ID"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, notas, fotos y grabaciones, protegidas con Face ID"
+            "value" : "Fichas, notas y fotos, protegidas con Face ID"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiches, notes, photos et enregistrements, verrouillés par Face ID"
+            "value" : "Fiches, notes et photos, verrouillées par Face ID"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड, नोट, फ़ोटो और रिकॉर्डिंग, Face ID से लॉक"
+            "value" : "रिकॉर्ड, नोट और फ़ोटो, Face ID से लॉक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan, foto, dan rekaman, dikunci dengan Face ID"
+            "value" : "Catatan dan foto, dikunci dengan Face ID"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede, note, foto e registrazioni, protette con Face ID"
+            "value" : "Schede, note e foto, protette con Face ID"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, notas, fotos e gravações, protegidas com Face ID"
+            "value" : "Fichas, notas e fotos, protegidas com Face ID"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas, notas, fotos e gravações, protegidas com Face ID"
+            "value" : "Fichas, notas e fotos, protegidas com Face ID"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlar, notlar, fotoğraflar ve ses kayıtları, Face ID ile kilitli"
+            "value" : "Kayıtlar, notlar ve fotoğraflar, Face ID ile kilitli"
           }
         }
       }
