@@ -230,62 +230,11 @@ struct AppointmentContentView: View {
         .accessibilityIdentifier("appointment.allergyNotice")
     }
 
-    @ViewBuilder
     private func reminderRow(_ visit: VisitContext, formatters: Formatters, now: Date) -> some View {
-        switch viewModel.reminder {
-        case .notSent:
-            EmptyView()
-        case .confirmed:
-            Label { Text("appointment.reminder.confirmed") } icon: { Image(icon: .check) }
-                .font(Typography.meta)
-                .foregroundStyle(Palette.sageText)
-                .accessibilityIdentifier("appointment.reminderConfirmed")
-        case .waiting(let state):
-            // Opening WhatsApp proves no sending (routine-a item 6): the line says what is known, her own mark is
-            // called hers, and "I sent it" is offered while only the chat was opened.
-            VStack(alignment: .leading, spacing: Spacing.sm) {
-                Label {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: FollowUpReasonText(formatters: formatters).delivery(state))
-                        Text("appointment.reminder.noReply")
-                    }
-                } icon: { Image(icon: .clock) }
-                .font(Typography.meta)
-                .foregroundStyle(Palette.amberText)
-                .fixedSize(horizontal: false, vertical: true)
-                // The client answered her on WhatsApp or in person: one tap ends "No answer yet" (D62-8, WORK-08).
-                Button { viewModel.markClientConfirmed() } label: {
-                    Text("appointment.reminder.sheConfirmed")
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                }
-                .accessibilityIdentifier("appointment.sheConfirmedButton")
-                HStack(spacing: Spacing.row) {
-                    if state.isOpened {
-                        Button { viewModel.markReminderSent() } label: {
-                            Text("followUpQueue.action.sent")
-                                .font(Typography.metaStrong)
-                                .foregroundStyle(Palette.roseText)
-                                .frame(minHeight: Spacing.touchTarget)
-                        }
-                        .accessibilityIdentifier("appointment.reminderSentButton")
-                    }
-                    Spacer(minLength: Spacing.sm)
-                    Button { sheet = .message(appointmentID: visit.appointment.id) } label: {
-                        Text("appointment.reminder.remind")
-                            .font(Typography.metaStrong)
-                            .foregroundStyle(Palette.roseText)
-                            .frame(minHeight: Spacing.touchTarget)
-                    }
-                    .accessibilityIdentifier("appointment.remindAgainButton")
-                }
-            }
-            .padding(Spacing.md)
-            .background(Palette.amberBg, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("appointment.reminderWaiting")
-        }
+        AppointmentReminderRow(
+            reminder: viewModel.reminder, formatters: formatters, onConfirmed: viewModel.markClientConfirmed,
+            onMarkSent: viewModel.markReminderSent, onRemind: { sheet = .message(appointmentID: visit.appointment.id) }
+        )
     }
 }
 
