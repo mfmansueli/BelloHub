@@ -138,6 +138,9 @@ struct RootView: View {
             await UITestSeeding.seedIfRequested(dependencies, options: LaunchOptions.current)
             #endif
             await model.start()
+            #if DEBUG
+            SessionUITestSeeding.afterStart(dependencies, options: LaunchOptions.current)
+            #endif
             await subscription.start()
         }
         .onChange(of: scenePhase) { _, phase in

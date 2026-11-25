@@ -20,6 +20,7 @@ enum UITestSeeding {
     /// `clientWithHealth` adds one client with nothing in her health record yet; `clients` adds the demo clients.
     @MainActor
     static func seedIfRequested(_ dependencies: AppDependencies, options: LaunchOptions) async {
+        SessionUITestSeeding.seedIfRequested(options: options)
         await ImportUITestSeeding.seedIfRequested(dependencies, options: options)
         await CatalogUITestSeeding.seedIfRequested(dependencies)
         await CalendarUITestSeeding.seedIfRequested(dependencies)

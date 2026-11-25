@@ -123,6 +123,15 @@ final class SessionService {
         expiryPromptDismissedAt = now()
     }
 
+    #if DEBUG
+    /// `-uiSessionExpired`: the development provider's session cannot expire, so the test ends it here.
+    func expireForUITests() {
+        guard user != nil else { return }
+        isExpired = true
+        expiryPromptDismissedAt = nil
+    }
+    #endif
+
     private func clearExpiry() {
         isExpired = false
         expiryPromptDismissedAt = nil
