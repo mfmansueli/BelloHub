@@ -47,6 +47,7 @@ struct VisitFormStepView: View {
         let sections = viewModel.sections
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
+                VisitBookingLinkCard(viewModel: viewModel)
                 VisitDetailsCard(viewModel: viewModel)
                 notices
                 VisitPhotosSection(viewModel: viewModel)

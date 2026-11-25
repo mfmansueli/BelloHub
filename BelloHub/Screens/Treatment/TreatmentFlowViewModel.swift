@@ -101,6 +101,10 @@ final class TreatmentFlowViewModel {
     /// tests that do not look.
     let appointments: AppointmentService?
     var bookingCompletion = BookingCompletion.idle
+    /// The booking this visit was linked to by itself, or the ones she is asked to choose from
+    /// (`TreatmentFlowViewModel+BookingLink`).
+    var bookingAutoLinked = false
+    var bookingChoices: [Appointment] = []
     let now: @Sendable () -> Date
     let makeID: @Sendable () -> UUID
     let names: FieldNames
@@ -220,6 +224,10 @@ final class TreatmentFlowViewModel {
             services = try await repository.services().filter(\.isActive)
             let records = try await repository.records(for: loaded.id)
             let existing = existingRecord(in: records)
+            if existing == nil {
+                let bookings = (try? await repository.appointments(for: loaded.id)) ?? []
+                suggestBooking(appointments: bookings, records: records)
+            }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
             if let serviceID { service = try await repository.services().first { $0.id == serviceID } }
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
