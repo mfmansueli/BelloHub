@@ -68,6 +68,7 @@ export const respondBookingRequest = defineCallable(useCase('respondBookingReque
 export const respondRescheduleRequest = defineCallable(useCase('respondRescheduleRequest'));
 export const cancelBookingByOwner = defineCallable(useCase('cancelBookingByOwner'));
 export const moveBookingByOwner = defineCallable(useCase('moveBookingByOwner'));
+export const markClientConfirmed = defineCallable(useCase('markClientConfirmed'));
 export const suggestBookingTime = defineCallable(useCase('suggestBookingTime'));
 export const mintManageLink = defineCallable(useCase('mintManageLink'));
 export const registerManualBooking = defineCallable(useCase('registerManualBooking'));

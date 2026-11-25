@@ -45,11 +45,22 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
   `retention.test.ts` adjusted (automation off no longer means "skipped").
 - Same commit adds the e-mail templates of items 5 and 6 (`rescheduleDeclined`, `requestExpired`), twelve written
   languages (es-419 / en-GB read es-MX / en as before).
+### 4. D62-8 "She confirmed" reaches the server (WORK-08)
+- New owner call `markClientConfirmed { bookingId } -> { clientConfirmedAt }`
+  (`firebase/functions/src/owner/markClientConfirmed.ts`, contract, registry, export, API.md 6.x, schemas.json synced to
+  the app test bundle): sets `clientConfirmedAt` and `confirmedBy: 'professional'` on a confirmed booking of hers that
+  has not ended; idempotent; `lastClientAction` untouched (no push back to her). Bk-9 then shows "You will be there"
+  and hides the attend card, as if the client had confirmed. Emulator test `markClientConfirmed.test.ts`.
+- App (additive): `AppointmentService.markClientConfirmed(id:now:)` sets `clientConfirmedAt`;
+  `LinkVisitChange.clientConfirmed` (a link visit that gains `clientConfirmedAt`) -> `BookingSyncService` enqueues
+  `OutboundAction.Kind.markClientConfirmed` -> `OutboundQueue` -> `InboxRepository.markClientConfirmed` (Remote,
+  Offline, UITest, Fake). Test: `LinkVisitChangeTests.clientConfirmed`.
 
 ## Decisions for the owner
 
 ## App changes left to the other slices
 - flow-settings: publish the "WhatsApp for clients" number as `profile.whatsappE164` (E.164, optional) in the existing `publishProfile` payload; nothing else is needed on the server or the web. No Swift code writes it yet.
+- flow-work: the "She confirmed" button (WORK-08 / CA-13) only needs to call `AppointmentService.markClientConfirmed(id:)`; for a link visit the server call is queued automatically. No UI was added by flow-web.
 
 ## Keys for the copywriter (all fourteen localizations drafted, client address: tu/você, Sie, vous, siz, Anda)
 - `common.noMessageNumber` (new), `wa.sealFailed` (new, the prefilled WhatsApp text after a seal failure)

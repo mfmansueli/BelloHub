@@ -233,6 +233,8 @@ export interface BookingDoc extends TimingFields {
   /** D47: what the no-show policy meant for this client at booking time. Absent on bookings made before the snapshot. */
   noShowPolicy?: { isOn: boolean; limit: number; lateCancelCounts: boolean };
   clientConfirmedAt?: Timestamp;
+  /** D62-8: who set `clientConfirmedAt`. Absent: the client herself on her page. */
+  confirmedBy?: 'professional';
   lateByMinutes?: number;
   lateReportedAt?: Timestamp;
   rescheduleCount: number;

@@ -24,6 +24,9 @@ protocol InboxRepository: Sendable {
     /// She cancelled a link visit in the app (`cancelBookingByOwner`): the booking becomes `cancelledByPro` and the
     /// client is told. `BOOKING_NOT_ACTIVE` (`rejected`) when it no longer holds time on the server.
     func cancelBookingByOwner(id: String) async throws
+    /// D62-8 "She confirmed": the client said yes to her, so her page shows the visit as confirmed
+    /// (`markClientConfirmed`).
+    func markClientConfirmed(bookingId: String) async throws
     /// She moved a link visit in the app (`moveBookingByOwner`); the server keeps the booking's length.
     func moveBookingByOwner(id: String, startsAt: Date) async throws
     /// `markNoShow` `mark` with the booking: her count for that phone, and the booking's status becomes `noShow`.

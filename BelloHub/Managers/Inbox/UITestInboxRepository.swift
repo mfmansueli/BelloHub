@@ -188,6 +188,12 @@ actor UITestInboxRepository: InboxRepository {
         holdsNewClients = hold
     }
 
+    func markClientConfirmed(bookingId: String) async throws {
+        try change(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = Date() }
+        }
+    }
+
     func cancelBookingByOwner(id: String) async throws {
         try change(id) {
             $0.status = .cancelledByPro

@@ -49,4 +49,18 @@ struct LinkVisitChangeTests {
             to: AppointmentTransitions.cancelled(manual, by: .client, policy: .standard, now: TestClock.now)
         ) == nil)
     }
+
+    @Test("\"She confirmed\" on a link visit is sent once; on a manual visit it stays on the phone (D62-8)")
+    func clientConfirmed() {
+        let visit = makeVisit()
+        var confirmed = visit
+        confirmed.clientConfirmedAt = TestClock.now
+        var manual = makeVisit(bookingID: nil)
+        let manualBefore = manual
+        manual.clientConfirmedAt = TestClock.now
+
+        #expect(LinkVisitChange.change(from: visit, to: confirmed) == .clientConfirmed(bookingID: "bk-1"))
+        #expect(LinkVisitChange.change(from: confirmed, to: confirmed) == nil)
+        #expect(LinkVisitChange.change(from: manualBefore, to: manual) == nil)
+    }
 }

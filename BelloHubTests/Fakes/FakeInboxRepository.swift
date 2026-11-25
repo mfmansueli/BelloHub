@@ -187,6 +187,13 @@ actor FakeInboxRepository: InboxRepository {
         return bookings.first { $0.id == id }
     }
 
+    func markClientConfirmed(bookingId: String) async throws {
+        try write("markClientConfirmed:\(bookingId)")
+        try changeActive(bookingId) {
+            if $0.clientConfirmedAt == nil { $0.clientConfirmedAt = TestClock.now }
+        }
+    }
+
     func cancelBookingByOwner(id: String) async throws {
         try write("cancelBookingByOwner:\(id)")
         try changeActive(id) {

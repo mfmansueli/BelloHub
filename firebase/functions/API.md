@@ -649,9 +649,14 @@ respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline
                           res { status: "accepted" | "declined" | "slotTaken" }
 cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
+markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
 ```
 A cancellation by the professional never counts against the client. `moveBookingByOwner` does not check her own
-rules (she may book outside her hours); the client is emailed if she gave an email.
+rules (she may book outside her hours); the client is emailed if she gave an email. `markClientConfirmed` (D62-8, "She
+confirmed"): the client said yes to her and she marks it in the app; the booking gets `clientConfirmedAt` (and
+`confirmedBy: "professional"`) as if the client had confirmed on her page, so Bk-9 shows "You will be there". Only a
+`confirmed` booking of hers that has not ended (`BOOKING_NOT_ACTIVE` otherwise); idempotent (the first instant stays);
+`lastClientAction` is untouched, so no push goes back to her.
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
@@ -861,7 +866,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `deleteClientServerData` `deleteAccount`
 

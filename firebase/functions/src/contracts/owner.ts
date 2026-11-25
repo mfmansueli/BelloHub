@@ -128,6 +128,12 @@ export const cancelBookingByOwner = {
   output: z.strictObject({ status: z.literal('cancelled') })
 };
 
+/** D62-8: she marks that the client confirmed she is coming. */
+export const markClientConfirmed = {
+  input: z.strictObject({ bookingId: DocId }),
+  output: z.strictObject({ clientConfirmedAt: Instant })
+};
+
 export const moveBookingByOwner = {
   input: z.strictObject({ bookingId: DocId, startsAt: Instant }),
   output: z.strictObject({ startsAt: Instant, endsAt: Instant })

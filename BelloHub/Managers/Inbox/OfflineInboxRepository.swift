@@ -13,6 +13,7 @@ struct OfflineInboxRepository: InboxRepository {
     func waitlist(uid: String) async throws -> [WaitlistRequest] { [] }
     func booking(uid: String, id: String) async throws -> IncomingBooking? { nil }
     func cancelBookingByOwner(id: String) async throws { throw BookingRepositoryError.notPublishedYet }
+    func markClientConfirmed(bookingId: String) async throws { throw BookingRepositoryError.notPublishedYet }
     func moveBookingByOwner(id: String, startsAt: Date) async throws { throw BookingRepositoryError.notPublishedYet }
     func markNoShow(phone: String, markId: UUID, markedAt: Date, bookingId: String) async throws {
         throw BookingRepositoryError.notPublishedYet

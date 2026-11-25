@@ -25,6 +25,8 @@ extension BookingSyncService {
                 queue.enqueue(.markNoShow(bookingId: bookingID, phone: phone, markId: markID, markedAt: markedAt))
                 if forgiven { queue.enqueue(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID)) }
             }
+        case .clientConfirmed(let bookingID):
+            queue.enqueue(.markClientConfirmed(bookingId: bookingID))
         case .noShowForgiven(let bookingID, let clientID, let markID):
             Task {
                 guard let phone = await phone(bookingID: bookingID, clientID: clientID) else { return }
