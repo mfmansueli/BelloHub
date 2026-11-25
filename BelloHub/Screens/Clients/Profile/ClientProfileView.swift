@@ -175,6 +175,12 @@ struct ClientProfileView: View {
                 Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
             }
             .accessibilityIdentifier("clientRecord.menu.book")
+            Button {
+                onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
+            } label: {
+                Label { Text("clientRecord.menu.sendHealthForm") } icon: { Image(icon: .document) }
+            }
+            .accessibilityIdentifier("clientRecord.menu.sendHealthForm")
             Button { onRecordSheet(.incident(clientID: clientID, appointmentID: nil)) } label: {
                 Label { Text("clientProfile.record.incident") } icon: { Image(icon: .alert) }
             }

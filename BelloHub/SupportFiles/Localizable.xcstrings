@@ -21067,6 +21067,96 @@
         }
       }
     },
+    "appointment.sendHealthForm" : {
+      "comment" : "Visit detail: button under the pre-visit checks when there is no health form or it is time to ask again. Opens a message with the client's own link to the form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال نموذج الصحة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gesundheitsfragebogen senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send health form"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send health form"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer la fiche santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हेल्थ फ़ॉर्म भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim formulir kesehatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia scheda sanitaria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sağlık formunu gönder"
+          }
+        }
+      }
+    },
     "appointment.share.button" : {
       "comment" : "Button: open the system share sheet with the message.",
       "extractionState" : "manual",
@@ -63685,6 +63775,276 @@
         }
       }
     },
+    "clientMessage.healthForm" : {
+      "comment" : "Message to the client with the link to the health form, sent from her own WhatsApp before a visit. Keep {name} and {link} ({link} on its own line). The client reads it: polite address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! قبل موعدك، يُرجى تعبئة نموذج الصحة هنا:\n{link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Bitte füllen Sie vor Ihrem Termin hier den Gesundheitsfragebogen aus:\n{link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! Before your visit, please fill in the health form here:\n{link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! Before your visit, please fill in the health form here:\n{link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, rellena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, llena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Antes de tu cita, llena la ficha de salud aquí:\n{link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Avant votre rendez-vous, merci de remplir la fiche santé ici :\n{link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! अपनी विज़िट से पहले कृपया यहाँ हेल्थ फ़ॉर्म भरें:\n{link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Sebelum kunjungan Anda, mohon isi formulir kesehatan di sini:\n{link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! Prima dell'appuntamento, compila la scheda sanitaria qui:\n{link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Antes do seu atendimento, preencha a ficha de saúde aqui:\n{link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Antes da sua marcação, preencha a ficha de saúde aqui:\n{link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! Randevunuzdan önce lütfen sağlık formunu buradan doldurun:\n{link}"
+          }
+        }
+      }
+    },
+    "clientMessage.healthForm.noLink.message" : {
+      "comment" : "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept in Health and consents).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُفتح النموذج من رابط العميل الخاص، الذي يصل مع موعد محجوز عبر صفحة الحجز. حتى ذلك الحين، املآ النموذج معًا في الموعد واحفظه في الصحة والموافقات."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Fragebogen öffnet sich über den eigenen Link der Kundschaft, der mit einem Termin über deine Buchungsseite kommt. Bis dahin füllt ihn beim Termin gemeinsam aus und bewahre ihn unter Gesundheit und Einwilligungen auf."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The form opens from the client's own link, which comes with a visit booked on your booking page. Until then, fill in your form together at the visit and keep it in Health and consents."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The form opens from the client's own link, which comes with a visit booked on your booking page. Until then, fill in your form together at the visit and keep it in Health and consents."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La ficha se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, rellenadla juntos en la cita y guárdala en Salud y consentimientos."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La ficha se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, llénenla juntos en la cita y guárdala en Salud y consentimientos."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La ficha se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, llénenla juntos en la cita y guárdala en Salud y consentimientos."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La fiche s'ouvre depuis le lien personnel du client, qui arrive avec un rendez-vous réservé sur votre page de réservation. D'ici là, remplissez-la ensemble au rendez-vous et gardez-la dans Santé et consentements."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म क्लाइंट के अपने लिंक से खुलता है, जो आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है। तब तक विज़िट पर साथ मिलकर फ़ॉर्म भरें और उसे स्वास्थ्य और सहमतियाँ में रखें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir dibuka dari tautan klien sendiri, yang datang bersama kunjungan yang dipesan di halaman pemesananmu. Sampai saat itu, isi formulir bersama saat kunjungan dan simpan di Kesehatan dan persetujuan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La scheda si apre dal link personale del cliente, che arriva con un appuntamento prenotato sulla tua pagina di prenotazione. Fino ad allora, compilatela insieme all'appuntamento e conservala in Salute e consensi."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ficha abre pelo link do próprio cliente, que vem com um atendimento agendado na sua página de agendamento. Até lá, preencham a ficha juntos no atendimento e guarde em Saúde e consentimentos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A ficha abre pelo link do próprio cliente, que chega com uma marcação feita na sua página de marcações. Até lá, preencham a ficha juntos na marcação e guarde-a em Saúde e consentimentos."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form, müşterinin kendi bağlantısından açılır; bu bağlantı randevu sayfandan alınan bir randevuyla gelir. O zamana kadar formu randevuda birlikte doldurun ve Sağlık ve onaylar bölümünde sakla."
+          }
+        }
+      }
+    },
+    "clientMessage.healthForm.noLink.title" : {
+      "comment" : "Health form message sheet: the server could not give the client's own link (no visit booked on her booking page, or offline).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يوجد رابط للنموذج بعد"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Noch kein Link für den Fragebogen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No link for the form yet"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No link for the form yet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aún no hay enlace para la ficha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas encore de lien pour la fiche"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म के लिए अभी कोई लिंक नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Belum ada tautan untuk formulir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ancora nessun link per la scheda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não há link para a ficha"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não há link para a ficha"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form için henüz bağlantı yok"
+          }
+        }
+      }
+    },
     "clientMessage.missing.message" : {
       "comment" : "Message sheet: the client was removed or merged.",
       "extractionState" : "manual",
@@ -73053,6 +73413,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "İşlemler"
+          }
+        }
+      }
+    },
+    "clientRecord.menu.sendHealthForm" : {
+      "comment" : "Client record actions menu: opens a message with the client's own link to the health form.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال نموذج الصحة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gesundheitsfragebogen senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send health form"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send health form"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de salud"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer la fiche santé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हेल्थ फ़ॉर्म भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim formulir kesehatan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia scheda sanitaria"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar ficha de saúde"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sağlık formunu gönder"
           }
         }
       }
