@@ -79,3 +79,10 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
 - Root causes they found: the "beforeYouStart.overview" identifier set after safeAreaInset renamed the bottom bar's
   buttons; ClientInfoSection's "clientRecord.info" identifier renamed every button in the section (now a .contain
   element). Both fixed in the views.
+
+## Final state (2026-11-25)
+- Fast: passes. check-warnings: zero warnings (simulator, device, Release, test targets). check-strings --final: passes.
+- UI classes run: HomeUITests (new tests), ClientsUITests (new test), AppointmentUITests, TreatmentFlowUITests pass;
+  only the pre-existing HomeUITests.testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm fails (also on c27cc66).
+- Not started: item 7 (RECORDS-TREATMENT-04, next weeks as a number for FollowUpPlanner), item 8 (CA-02, RT-07),
+  and the "Send aftercare" part of item 6.
