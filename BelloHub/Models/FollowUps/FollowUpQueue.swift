@@ -57,8 +57,12 @@ struct FollowUpQueue: Equatable, Sendable {
 
     static func make(_ input: Input) -> FollowUpQueue {
         let byID = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID) + returns(input)
-            + notBack(input) + birthdays(input)
+        let away = notBack(input)
+        // Not back replaces Return due for the same client (JOURNEY-09): one reason, one message, not two lines that
+        // both say "come back soon" and stay "Ready to send" after the win-back went.
+        let awayIDs = Set(away.map(\.clientID))
+        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID)
+            + returns(input).filter { !awayIDs.contains($0.clientID) } + away + birthdays(input)
         let delivered = items.map { withDelivery($0, input: input) }
         var active: [FollowUpItem] = []
         var aside: [FollowUpItem] = []

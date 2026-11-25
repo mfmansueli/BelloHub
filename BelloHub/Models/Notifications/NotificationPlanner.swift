@@ -28,6 +28,9 @@ enum NotificationPlanner {
         /// client's last completed visit and its service's interval. Empty when the switch is off.
         var history: [Appointment] = []
         var services: [Service] = []
+        /// The records' clear marks (JOURNEY-09): a walk-in she recorded counts as a last visit, and "Come back in N
+        /// weeks" times the return, as in Follow-ups, so the alert rings on the day the Returns list has her.
+        var recordMarks: [RecordMark] = []
     }
 
     /// Minutes before a visit that the professional is told.
@@ -198,8 +201,8 @@ enum NotificationPlanner {
         // Evaluated at the end of the horizon so returns that fall due in the coming days are known now; a client
         // with a visit booked from today on is left out (the rule itself would only look past the horizon).
         let due = FollowUpPlanner.dueFollowUps(
-            clients: input.clients, appointments: input.history, services: input.services, now: horizon,
-            calendar: input.calendar
+            clients: input.clients, appointments: input.history, services: input.services, marks: input.recordMarks,
+            now: horizon, calendar: input.calendar
         )
         .filter { !booked.contains($0.clientID) && $0.dueSince >= today && $0.dueSince < horizon }
         let byDay = Dictionary(grouping: due) { input.calendar.startOfDay(for: $0.dueSince) }

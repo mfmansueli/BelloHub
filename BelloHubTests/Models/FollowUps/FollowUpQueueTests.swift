@@ -39,16 +39,15 @@ struct FollowUpQueueTests {
         makeAppointment(clientID: client.id, daysFromNow: -daysAgo, serviceID: service.id)
     }
 
-    @Test("A client due for a return and away for months is one row with both reasons, the return first")
+    @Test("A client due for a return and away for months is one Not back reason, never both (JOURNEY-09)")
     func grouping() {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")
         let result = queue([completed(ana, glow, daysAgo: 90)], clients: [ana], services: [glow])
 
         #expect(result.rows.count == 1)
-        #expect(result.rows[0].items.map(\.kind) == [.returnDue, .notBack])
-        #expect(result.count(.returns) == 1 && result.count(.notBack) == 1 && result.count(.all) == 1)
-        #expect(result.rows(.notBack).first?.items.map(\.kind) == [.notBack])
+        #expect(result.rows[0].items.map(\.kind) == [.notBack])
+        #expect(result.count(.returns) == 0 && result.count(.notBack) == 1 && result.count(.all) == 1)
     }
 
     @Test("The return reason names the service and its follow-up interval, from her own data")
