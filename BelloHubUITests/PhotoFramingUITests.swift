@@ -33,7 +33,7 @@ final class PhotoFramingUITests: XCTestCase {
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
 
         // First photo, before anything is written: nothing to line up with yet.
-        app.tapButton("treatmentFlow.photos.takeButton")
+        takePhoto(app)
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
         XCTAssertFalse(app.switches["treatmentFlow.camera.referenceToggle"].exists, "no earlier photo, no reference")
         app.tapButton("treatmentFlow.camera.captureButton")
@@ -41,7 +41,7 @@ final class PhotoFramingUITests: XCTestCase {
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
 
         // Second photo: the first one is the reference, adjustable and switchable.
-        app.tapButton("treatmentFlow.photos.takeButton")
+        takePhoto(app)
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
         let toggle = app.switches["treatmentFlow.camera.referenceToggle"]
         XCTAssertTrue(toggle.waitForExistence(timeout: 10), "the visit's first photo is offered")
@@ -60,5 +60,14 @@ final class PhotoFramingUITests: XCTestCase {
         app.tapButton("treatmentFlow.camera.captureButton")
         XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitForExistence(timeout: 10),
                       "taking the photo works as before")
+    }
+
+    /// Opens the camera from the form. At AX3 the pinned Finalize bar is tall enough to cover "Take photo" where the
+    /// form first shows it, and a tap there lands on the bar, so the button is scrolled above the bar first.
+    private func takePhoto(_ app: XCUIApplication) {
+        let take = app.buttons["treatmentFlow.photos.takeButton"]
+        XCTAssertTrue(take.waitForExistence(timeout: 10))
+        app.scrollAboveBottomBar(take)
+        app.tapButton("treatmentFlow.photos.takeButton")
     }
 }
