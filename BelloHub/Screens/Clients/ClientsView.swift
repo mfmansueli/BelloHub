@@ -171,13 +171,32 @@ struct ClientsView: View {
             .accessibilityIdentifier("clients.count")
     }
 
+    /// An empty result always has a way out: clear the search, back to everyone, or the archived clients it found.
     private var noMatches: some View {
-        Text(viewModel.isSearching ? "clients.noMatches.search" : "clients.noMatches.filter")
-            .font(Typography.meta)
-            .foregroundStyle(Palette.ink2)
-            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget * 2)
-            .listRowBackground(Palette.surface)
-            .accessibilityIdentifier("clients.noMatches")
+        VStack(spacing: Spacing.sm) {
+            Text(viewModel.isSearching ? "clients.noMatches.search" : "clients.noMatches.filter")
+                .font(Typography.meta)
+                .foregroundStyle(Palette.ink2)
+                .multilineTextAlignment(.center)
+                .accessibilityIdentifier("clients.noMatches")
+            if viewModel.archivedMatchCount > 0 {
+                Button("clients.noMatches.showArchived", action: viewModel.showArchived)
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("clients.noMatches.showArchivedButton")
+            }
+            if viewModel.isSearching {
+                Button("clients.noMatches.clearSearch", action: viewModel.clearSearch)
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.noMatches.clearSearchButton")
+            } else if viewModel.filter != .all {
+                Button("clients.noMatches.showAll", action: viewModel.showAll)
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.noMatches.showAllButton")
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget * 2)
+        .padding(.vertical, Spacing.sm)
+        .listRowBackground(Palette.surface)
     }
 
     // MARK: - Toolbar
