@@ -68,7 +68,7 @@ Bello Hub no envía nada de las fichas a ningún servicio de inteligencia artifi
 Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, cancelación y oposición, limitar el uso o revocar tu consentimiento. Los clientes pueden usar la página "Tu información" de su cita o contactar al profesional, que es el responsable de sus datos; nosotros ayudamos al profesional a responder. Escribe a {{OPERATOR_EMAIL}} para cualquier otra cosa. Responderemos en un máximo de 20 días hábiles. Puedes acudir a la autoridad de protección de datos de México.
 
 ## 13. Menores
-El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor; la ficha de salud pide entonces solo el nombre de la persona menor, y el consentimiento para su tratamiento lo recaba el profesional en persona.
+El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor y llenar por ella la ficha de salud, con el nombre de la persona menor; el consentimiento para su tratamiento lo recaba el profesional en persona.
 
 ## 14. Cambios al aviso
 Si cambiamos este aviso de forma relevante, te avisaremos en la app y en esta página antes de que aplique, y conservaremos las versiones anteriores.

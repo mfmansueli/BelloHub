@@ -24,24 +24,47 @@ Branch flow/w3-lang (from flow-completeness, legal version 2026-11). Language le
 - scripts/check-strings.py: the en-GB "-ize" rule needed three letters before "iz", so "size" (and "seize", "prize") no
   longer counts as American spelling.
 
-## Follow-ups (not done here, outside the legal slice)
+## Second pass (2026-11-25): the four open items, decided
 
-- **hi app catalog uses उपचार** for treatment ("उपचार के रिकॉर्ड", "नया उपचार", "उपचार सहमति", the aftercare row of the
-  glossary "उपचार के बाद की देखभाल"), against docs/07 §4.4 and the glossary row "treatment record" (ट्रीटमेंट रिकॉर्ड).
-  The legal texts now say ट्रीटमेंट. A language pass on the hi app strings should settle one word (ट्रीटमेंट, the trade's
-  word) and fix the glossary aftercare row with it.
-- **tr glossary "professional" is Profesyonel**, while the legal texts and the booking pages say *uzman* (güzellik
-  uzmanı, the trade's word). Both read naturally; the row note should say which one the running text uses.
-- **tr web strings**: check web/src/i18n/tr.json for case suffixes glued to {name} (the legal rule above); none found
-  with "}'" today.
+- **LANG-03 tr "professional" = uzman** for the whole product (docs/07 §4.5 note). Glossary row "professional" tr
+  Profesyonel -> Uzman. The booking pages and the legal texts already said *uzman*; the app said *profesyonel* in four
+  strings. docs/store/tr.md keeps "bağımsız çalışan profesyoneller için" (store text, the marketing writer's; an
+  adjective-like plural before a list that already says "kirpik ve kaş uzmanları").
+- **LANG-03 hi treatment = ट्रीटमेंट** in the app and web strings; glossary aftercare hi -> ट्रीटमेंट के बाद की देखभाल.
+- **terms-dpa 7.3** restored "retain or use it outside providing the service" in tr, id, hi, ar, and also in pt-BR,
+  es-MX and es-419, which had the same omission. The European six keep the GDPR art. 28 wording (a market adaptation
+  of the master, not an omission). Checked by `LEGAL_REQUIRED` in scripts/check-legal-status.py.
+- **Minor's health form**: the code (web/src/routes/form/payload.ts, IntakePage.tsx) keeps every question when "under 18"
+  is chosen, shows "A parent or guardian answers for them" and adds the young person's name. The privacy policies in
+  13 localizations said the form "asks only the young person's name": fixed in all 13 (en never said it), and the fact
+  added to legal/README.md item 5. Checked by a LEGAL-FACT rule in LEGAL_STYLE.
 
-## Facts that look worth a second look (not changed: wording only)
+## Apply after wave 3 (files other branches are editing)
 
-- terms-dpa 7.3 in tr, id, hi, ar: the English master says "We do not sell it, share it for advertising, **retain or use
-  it outside providing the service**, or combine it with other data"; these four omit the bold part (partly covered by
-  "for no purpose of our own"). The European and pt-BR versions were not compared.
-- privacy-policy §13 (Children) in tr, id, hi, ar says the health form then asks only the minor's name, as en-GB A13
-  does; the US master does not say it. Worth confirming in web/src/routes/form/IntakePage.tsx.
+Config/Locale/strings/s7-record.json and s5-booking.json (flow/w3-work), web/src/i18n/hi.json (flow/w3-server):
+
+| File | Key | Before | After |
+|---|---|---|---|
+| s7-record.json | aiSettings.voice.detail (hi) | उपचार दर्ज करते समय बोलकर लिखवाने का विकल्प दें | ट्रीटमेंट दर्ज करते समय बोलकर लिखवाने का विकल्प दें |
+| s7-record.json | clientProfile.record.history.detail (hi) | उपचार, सुधार और फ़ोटो | ट्रीटमेंट, सुधार और फ़ोटो |
+| s7-record.json | recordHistory.empty.message (hi) | इस क्लाइंट के लिए दर्ज किए गए उपचार संपादन इतिहास के साथ यहाँ दिखते हैं। | इस क्लाइंट के लिए दर्ज किए गए ट्रीटमेंट संपादन इतिहास के साथ यहाँ दिखते हैं। |
+| s7-record.json | exportRecord.summary.treatments (hi) | उपचार: %lld | ट्रीटमेंट: %lld |
+| s7-record.json | exportRecord.treatments (hi) | उपचार | ट्रीटमेंट |
+| s5-booking.json | quickReplies.default.aftercare.title (hi) | उपचार के बाद की देखभाल | ट्रीटमेंट के बाद की देखभाल |
+| s5-booking.json | noShowPolicy.footer (tr) | … başka profesyonellerle hiçbir şey paylaşılmaz. | … başka uzmanlarla hiçbir şey paylaşılmaz. |
+| web/src/i18n/hi.json | cl2.careEmpty | {name} ने अभी तक उपचार के बाद की देखभाल साझा नहीं की है। | {name} ने अभी तक ट्रीटमेंट के बाद की देखभाल साझा नहीं की है। |
+| web/src/i18n/hi.json | cl2.usedIn | आपके उपचार में इस्तेमाल हुआ | आपके ट्रीटमेंट में इस्तेमाल हुआ |
+| web/src/i18n/hi.json | cl7.records | उपचार के रिकॉर्ड | ट्रीटमेंट रिकॉर्ड (glossary "treatment record") |
+
+Then add to STYLE_RULES in scripts/check-strings.py (also edited on flow/w3-work), next to the LANG-02 hi rule:
+
+    ("tr", "all", r"(?i)\bprofesyonel", "LANG-03 tr: the professional is uzman (glossary)"),
+    ("hi", "all", r"उपचार", "LANG-03 hi: ट्रीटमेंट, never उपचार (glossary)"),
+
+and drop the now redundant hi "उपचार रिकॉर्ड" rule. Run merge-strings.py and check-strings.sh --final.
+
+## Facts that look worth a second look (not changed)
+
 - privacy-policy tr §8 rests the transfer on KVKK art. 9 "to the extent needed to perform the contract" plus standard
   contracts; after the 2024 amendment standard contracts must be notified to the Board. A question for the lawyer, not
   for the wording.

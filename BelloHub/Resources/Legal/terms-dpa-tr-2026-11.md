@@ -33,7 +33,7 @@ Bello Hub, müşterilerinize gizlilik politikasında açıklanan randevu e-posta
 Bu madde, Bello Hub'ın sizin adınıza işlediği müşteri kişisel verilerine uygulanır ve KVKK madde 12 uyarınca veri sorumlusu ile veri işleyen arasındaki sözleşmedir.
 1. **Konu ve süre.** Herkese açık randevu sayfanızı, randevularınızı ve taleplerinizi, müşterilerinizin e-posta doğrulamasını, randevu e-postalarını ve müşterilerinizin size gönderdikleri için mühürlü posta kutusunu, hesabınız var olduğu sürece ve ardından gizlilik politikasındaki silme süreleri boyunca barındırmak.
 2. **Veriler ve ilgili kişiler.** Müşterilerinizin adı, cep telefonu, e-postası, hizmet, saat, durum, sayfada yazılan notlar ve dil; geri gelen müşteriyi tanımak için cep telefonu numarasının anahtarlı bir parmak izi (numaranın kendisi değil); açamadığımız mühürlü zarflar.
-3. **Talimatlar.** Verileri yalnızca belgelenmiş talimatlarınıza, yani bu koşullara ve uygulamayı kullanımınıza göre ve kendi amacımız olmadan işleriz. Satmayız, reklam için paylaşmayız ve başka verilerle birleştirmeyiz.
+3. **Talimatlar.** Verileri yalnızca belgelenmiş talimatlarınıza, yani bu koşullara ve uygulamayı kullanımınıza göre ve kendi amacımız olmadan işleriz. Satmayız, reklam için paylaşmayız, hizmeti sunmak dışında saklamayız veya kullanmayız ve başka verilerle birleştirmeyiz.
 4. **Gizlilik.** Bizim için çalışan ve verilere erişebilen kişiler gizlilik yükümlülüğü altındadır. Mühürlü zarfları okuyamayız.
 5. **Güvenlik.** Gizlilik politikasında açıklanan, riske uygun teknik ve idari tedbirleri uygularız.
 6. **Alt işleyenler.** Gizlilik politikasında adı geçen alt işleyenlere izin verirsiniz. Birini eklemeden veya değiştirmeden önce sizi uygulamada bilgilendiririz; hesabınızı kapatarak itiraz edebilirsiniz.

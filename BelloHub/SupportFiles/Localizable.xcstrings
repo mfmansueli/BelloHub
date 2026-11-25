@@ -80150,7 +80150,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, उपचार की फ़ोटो की तरह।"
+            "value" : "वैकल्पिक। इस iPhone पर एन्क्रिप्टेड रखा जाता है, ट्रीटमेंट की फ़ोटो की तरह।"
           }
         },
         "id" : {
@@ -104462,7 +104462,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार सहमति"
+            "value" : "ट्रीटमेंट की सहमति"
           }
         },
         "id" : {
@@ -140690,7 +140690,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नया उपचार"
+            "value" : "नया ट्रीटमेंट"
           }
         },
         "id" : {
@@ -218078,7 +218078,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार योजना"
+            "value" : "ट्रीटमेंट प्लान"
           }
         },
         "id" : {
@@ -225500,7 +225500,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her profesyonelin kendi takvimi ve randevu saatleri vardır."
+            "value" : "Sahibi sizsiniz ve her şeyi her zaman görürsünüz. Her uzmanın kendi takvimi ve randevu saatleri vardır."
           }
         }
       }
@@ -225590,7 +225590,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu sürümde Bello Hub tek bir profesyonel içindir, bu yüzden burada henüz bir şey değiştirilemez."
+            "value" : "Bu sürümde Bello Hub tek bir uzman içindir, bu yüzden burada henüz bir şey değiştirilemez."
           }
         }
       }
@@ -226580,7 +226580,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Profesyoneller ekleyin ve neleri görebileceklerine karar verin."
+            "value" : "Uzman ekleyin ve neleri görebileceklerine karar verin."
           }
         }
       }
@@ -244754,7 +244754,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार"
+            "value" : "ट्रीटमेंट"
           }
         },
         "id" : {
@@ -251144,7 +251144,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "उपचार का विवरण"
+            "value" : "ट्रीटमेंट का विवरण"
           }
         },
         "id" : {

@@ -173,10 +173,25 @@ fiche", de "Felder der Akte", id *rekam*, hi *उपचार रिकॉर्
 | it | tu / tu | "appuntamento, scheda cliente, scheda trattamento, patch test, richiamo" |
 | fr | vous / vous | "rendez-vous, dossier client, fiche de soin, prestation, test cutané" |
 | de | du / Sie | "Termin, absagen, Akte, Eintrag, Kundschaft (collective) or die Person (one)"; no gender stars |
-| tr | siz / siz | "randevu, iptal, müşteri dosyası, uygulama kaydı"; polite imperative (*deneyin*), never *sen* forms |
+| tr | siz / siz | "randevu, iptal, müşteri dosyası, uygulama kaydı, uzman"; polite imperative (*deneyin*), never *sen* forms; the professional is *uzman* (LANG-03 below) |
 | id | kamu / Anda | "janji temu, berkas klien, catatan perawatan, layanan" |
-| hi | आप / आप | Devanagari loanwords the trade uses (अपॉइंटमेंट, क्लाइंट, बुकिंग, ट्रीटमेंट); आप + masculine plural (§4.3) |
+| hi | आप / आप | Devanagari loanwords the trade uses (अपॉइंटमेंट, क्लाइंट, बुकिंग, ट्रीटमेंट); आप + masculine plural (§4.3); treatment is always *ट्रीटमेंट* (LANG-03 below) |
 | ar | neutral (§4.1) / neutral | Modern Standard with Gulf-friendly words (موعد، الجوال، سجل العميل); Arabic punctuation |
+
+**LANG-03 (decided 2026-11-25): one word for the professional and for the treatment, app, web, e-mails and legal alike.**
+
+- **tr: the professional is *uzman*, never *profesyonel*.** It is the trade's own word (güzellik uzmanı, cilt bakım uzmanı,
+  kirpik uzmanı, tırnak uzmanı), the word Turkish booking pages use for the person you book with ("Uzman tarafından iptal
+  edildi"), and the one the legal texts already used (*veri sorumlusu uzmandır*). *Profesyonel* is an adjective in
+  Turkish ("profesyonel ürün"); as a noun for her it reads translated. A health professional stays qualified (*sağlık
+  uzmanı*), so the bare *uzman* is always her. Marketing may still use *profesyonel* as an adjective.
+- **hi: the treatment is *ट्रीटमेंट*, never *उपचार*** (उपचार is the doctor's word, §4.4): *ट्रीटमेंट रिकॉर्ड*, *नया ट्रीटमेंट*,
+  *ट्रीटमेंट प्लान*, *ट्रीटमेंट की सहमति*, *ट्रीटमेंट का विवरण*, *ट्रीटमेंट के बाद की देखभाल* (aftercare, glossary).
+  *ट्रीटमेंट* takes masculine agreement (*आपके ट्रीटमेंट में*).
+
+scripts/check-legal-status.py checks both in the legal texts. The app and web check (a `LANG-03` rule in
+scripts/check-strings.py for tr *profesyonel* and hi *उपचार*) lands after wave 3, with the keys listed in
+docs/agent-notes/w3-lang.md, because those batch files were being edited on other branches.
 
 ### 4.6 Legal texts: address and register (LEGAL-REG, decided 2026-11-25)
 
@@ -215,10 +230,17 @@ Rules for legal wording that came out of the native pass over hi, id, tr and ar 
   lapses *otomatis gugur*; the UU PDP terms: *Pengendali / Prosesor Data Pribadi*, *data pribadi yang bersifat spesifik*,
   *kegagalan pelindungan data pribadi*, *dasar pemrosesan*; formal verbs (*memberikan*, *menggunakan*), no sentence that
   starts with a numeral.
-- **hi:** *ट्रीटमेंट*, never *उपचार* (§4.4; the app catalog still uses *उपचार*, see docs/agent-notes/w3-lang.md);
+- **hi:** *ट्रीटमेंट*, never *उपचार* (§4.4, LANG-03);
   "compromised" is *सर्वर में सेंध लगना*, never the calque *समझौता होना*; the Act is named "डिजिटल व्यक्तिगत डेटा संरक्षण
   अधिनियम, 2023 (DPDP अधिनियम)", its roles *डेटा फ़िड्यूशियरी* and *भारतीय डेटा संरक्षण बोर्ड*; *रिमाइंडर* as on the
   booking pages; a copy is *कॉपी*.
+- **Facts, every language (LEGAL-FACT).** A text says what the code does, in the words of legal/README.md's facts sheet.
+  For a minor, the parent or guardian **fills in the health form for them and gives the young person's name** (the form
+  shows its questions and adds a name field, `web/src/routes/form/payload.ts`); never "the form asks only the minor's
+  name". Terms section 7.3 keeps the US master's processor clause, "retain or use it outside providing the service", in
+  every localization that follows the master (en, pt-BR, es-MX, es-419, tr, id, hi, ar); the European ones carry the GDPR
+  article 28 wording ("unless the law requires it") instead.
+- **tr:** the professional is *uzman* in every document (LANG-03), never *profesyonel*.
 - **ar:** the roles are named once with the Saudi PDPL terms in brackets, *المتحكّم (جهة التحكم)* and *المعالِج (جهة
   المعالجة)*, then the short form; the keyed fingerprint is *بصمة رقمية مولَّدة بمفتاح سري*; replies reach *عنوان الدعم*
   (an inbox), not *فريق الدعم*; no gendered second person (§4.1), so the past "you paid" is *المبالغ المدفوعة عن حسابك*.
@@ -226,7 +248,8 @@ Rules for legal wording that came out of the native pass over hi, id, tr and ar 
 `scripts/check-legal-status.py` applies to the newest version of the four documents in use the client-text style rules of
 `scripts/check-strings.py` (loaded from that file, one owner: glossary words per region, LANG-01 gender, COPY-01 Arabic
 address and punctuation, no gender slashes) and its own `LEGAL_STYLE` list: the LEGAL-REG address per language above,
-the Turkish placeholder suffix, Hindi *उपचार* and the clinical words in every language. Older versions are history a
+the Turkish placeholder suffix, Turkish *profesyonel*, Hindi *उपचार*, the clinical words in every language and the
+LEGAL-FACT phrases above (the minor's form, and the section 7.3 clause it requires per localization in `LEGAL_REQUIRED`). Older versions are history a
 professional may have accepted and are never rewritten, so they are not checked.
 
 
