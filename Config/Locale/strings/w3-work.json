@@ -17,18 +17,18 @@
   [
    "patch.edit.title",
    "Title of the patch test sheet when she opens a saved test to change it (the result she read later, the date, a note).",
-   "Patch test",
-   "Teste de alergia",
-   "Teste de alergia",
-   "Prueba de alergia",
-   "Prueba de alergia",
-   "Patch test",
-   "Test cutané",
-   "Allergietest",
-   "Alerji testi",
-   "Uji alergi",
-   "एलर्जी टेस्ट",
-   "اختبار الحساسية"
+   "Edit patch test",
+   "Editar teste de alergia",
+   "Editar teste de alergia",
+   "Editar prueba de alergia",
+   "Editar prueba de alergia",
+   "Modifica patch test",
+   "Modifier le test cutané",
+   "Allergietest bearbeiten",
+   "Alerji testini düzenle",
+   "Ubah uji alergi",
+   "एलर्जी टेस्ट बदलें",
+   "تعديل اختبار الحساسية"
   ],
   [
    "patch.saveChanges",
@@ -65,7 +65,7 @@
   [
    "incident.followUp.detailNoAlerts",
    "4.9 toggle subtitle when notifications are off: the note is marked 'To follow up' on the client's record, no reminder rings.",
-   "Marked on the record until you switch it off",
+   "Marked on the record until you turn it off",
    "Fica marcado na ficha até você desligar",
    "Fica marcado na ficha até o desligar",
    "Queda marcado en la ficha hasta que lo apagues",
@@ -123,13 +123,13 @@
    "Reaktionsnotiz",
    "Reaksiyon notu",
    "Catatan reaksi",
-   "रिएक्शन नोट",
+   "प्रतिक्रिया नोट",
    "ملاحظة التفاعل"
   ],
   [
    "incidentDetail.followUp.detail",
    "Subtitle of the 'Follow up with the client' switch on a saved reaction note: she turns it off once she has checked in.",
-   "Switch it off once you have checked in",
+   "Turn it off once you have checked on the client",
    "Desligue depois de falar com o cliente",
    "Desligue depois de falar com o cliente",
    "Apágalo cuando ya hayas hablado con el cliente",
@@ -137,7 +137,7 @@
    "Disattivalo dopo aver sentito il cliente",
    "Désactivez-le une fois que vous avez pris des nouvelles",
    "Schalte es aus, sobald du nachgefragt hast",
-   "Haber aldıktan sonra kapat",
+   "Haber aldıktan sonra kapatın",
    "Matikan setelah kamu menghubungi klien",
    "हालचाल पूछने के बाद इसे बंद करें",
    "يُرجى إيقافه بعد السؤال عن العميل"
@@ -187,8 +187,8 @@
    "Hallo {name}! Bitte füllen Sie vor Ihrem Termin hier den Gesundheitsfragebogen aus:\n{link}",
    "Merhaba {name}! Randevunuzdan önce lütfen sağlık formunu buradan doldurun:\n{link}",
    "Halo {name}! Sebelum kunjungan Anda, mohon isi formulir kesehatan di sini:\n{link}",
-   "नमस्ते {name}! अपनी विज़िट से पहले कृपया यहाँ हेल्थ फ़ॉर्म भरें:\n{link}",
-   "مرحبًا {name}! قبل موعدك، يُرجى تعبئة نموذج الصحة هنا:\n{link}"
+   "नमस्ते {name}! अपनी विज़िट से पहले कृपया यहाँ स्वास्थ्य फ़ॉर्म भरें:\n{link}",
+   "مرحبًا {name}! قبل موعدك، يُرجى تعبئة الاستمارة الصحية هنا:\n{link}"
   ],
   [
    "clientMessage.healthForm.noLink.title",
@@ -204,23 +204,23 @@
    "Form için henüz bağlantı yok",
    "Belum ada tautan untuk formulir",
    "फ़ॉर्म के लिए अभी कोई लिंक नहीं",
-   "لا يوجد رابط للنموذج بعد"
+   "لا يوجد رابط للاستمارة بعد"
   ],
   [
    "clientMessage.healthForm.noLink.message",
    "Health form message sheet, under 'No link for the form yet': why, and the next step (the paper form at the visit, kept in Health and consents).",
-   "The form opens from the client's own link, which comes with a visit booked on your booking page. Until then, fill in your form together at the visit and keep it in Health and consents.",
-   "A ficha de saúde abre pelo link do próprio cliente, que vem com um atendimento agendado na sua página de agendamento. Até lá, preencha a ficha de saúde no atendimento, com o cliente, e guarde em Saúde e consentimentos.",
-   "A ficha de saúde abre pelo link do próprio cliente, que chega com uma marcação feita na sua página de marcações. Até lá, preencha a ficha de saúde na marcação, com o cliente, e guarde-a em Saúde e consentimentos.",
-   "La ficha de salud se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, llénala en la cita con el cliente y guárdala en Salud y consentimientos.",
-   "La ficha de salud se abre desde el enlace propio del cliente, que llega con una cita reservada en tu página de reservas. Mientras tanto, rellénala en la cita con el cliente y guárdala en Salud y consentimientos.",
-   "La scheda sanitaria si apre dal link personale del cliente, che arriva con un appuntamento prenotato sulla tua pagina di prenotazione. Fino ad allora, compilala all'appuntamento con il cliente e conservala in Salute e consensi.",
-   "La fiche santé s'ouvre depuis le lien personnel du client, qui arrive avec un rendez-vous réservé sur votre page de réservation. D'ici là, remplissez-la ensemble au rendez-vous et gardez-la dans Santé et consentements.",
-   "Der Fragebogen öffnet sich über den eigenen Link der Person, der mit einem Termin über deine Buchungsseite kommt. Bis dahin füll ihn beim Termin gemeinsam aus und bewahre ihn unter Gesundheit und Einwilligungen auf.",
-   "Form, müşterinin kendi bağlantısından açılır; bu bağlantı randevu sayfandan alınan bir randevuyla gelir. O zamana kadar formu randevuda birlikte doldur ve Sağlık ve onaylar bölümünde sakla.",
-   "Formulir dibuka dari tautan klien sendiri, yang datang bersama kunjungan yang dipesan di halaman pemesananmu. Sampai saat itu, isi formulir bersama saat kunjungan dan simpan di Kesehatan dan persetujuan.",
-   "फ़ॉर्म क्लाइंट के अपने लिंक से खुलता है, जो आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है। तब तक विज़िट पर साथ मिलकर फ़ॉर्म भरें और उसे स्वास्थ्य और सहमतियाँ में रखें।",
-   "يُفتح النموذج من رابط العميل الخاص، الذي يصل مع موعد محجوز عبر صفحة الحجز. حتى ذلك الحين، يمكن تعبئة النموذج معًا في الموعد وحفظه في الصحة والموافقات."
+   "A form link comes with a visit on your booking page. None was found for this client, or you are offline. You can use your own form at the visit and keep a photo or file of it in Health and consents.",
+   "O link da ficha de saúde vem com um atendimento na sua página de agendamento. Nenhum foi encontrado para este cliente, ou você está sem conexão. Você pode usar a sua própria ficha de saúde no atendimento e guardar uma foto ou um arquivo dela em Saúde e consentimentos.",
+   "O link da ficha de saúde vem com uma marcação na sua página de marcações. Não foi encontrada nenhuma para este cliente, ou está sem ligação. Pode usar a sua própria ficha de saúde no atendimento e guardar uma fotografia ou um ficheiro dela em Saúde e consentimentos.",
+   "El enlace de la ficha de salud llega con una cita en tu página de reservas. No se encontró ninguna para este cliente, o estás sin conexión. Puedes usar tu propia ficha de salud en la cita y guardar una foto o un archivo de ella en Salud y consentimientos.",
+   "El enlace de la ficha de salud llega con una cita en tu página de reservas. No se encontró ninguna para este cliente, o estás sin conexión. Puedes usar tu propia ficha de salud en la cita y guardar una foto o un archivo de ella en Salud y consentimientos.",
+   "Il link della scheda sanitaria arriva con un appuntamento sulla tua pagina di prenotazione. Non ne è stato trovato nessuno per questo cliente, oppure sei offline. Puoi usare la tua scheda sanitaria all'appuntamento e conservarne una foto o un file in Salute e consensi.",
+   "Le lien de la fiche santé arrive avec un rendez-vous sur votre page de réservation. Aucun n'a été trouvé pour ce client, ou vous êtes hors ligne. Vous pouvez utiliser votre propre fiche santé au rendez-vous et en garder une photo ou un fichier dans Santé et consentements.",
+   "Der Link zum Fragebogen kommt mit einem Termin auf deiner Buchungsseite. Für diese Person wurde keiner gefunden, oder du bist offline. Du kannst beim Termin deinen eigenen Fragebogen nutzen und ein Foto oder eine Datei davon unter Gesundheit und Einwilligungen aufbewahren.",
+   "Form bağlantısı, randevu sayfanızdaki bir randevuyla gelir. Bu müşteri için randevu bulunamadı ya da çevrimdışısınız. Randevuda kendi formunuzu kullanıp fotoğrafını veya dosyasını Sağlık ve onaylar bölümünde saklayabilirsiniz.",
+   "Tautan formulir datang bersama kunjungan di halaman pemesananmu. Tidak ada yang ditemukan untuk klien ini, atau kamu sedang offline. Kamu bisa memakai formulirmu sendiri saat kunjungan dan menyimpan foto atau filenya di Kesehatan dan persetujuan.",
+   "फ़ॉर्म का लिंक आपके बुकिंग पेज पर बुक हुई विज़िट के साथ आता है। इस क्लाइंट के लिए कोई विज़िट नहीं मिली, या आप ऑफ़लाइन हैं। आप विज़िट पर अपना फ़ॉर्म इस्तेमाल कर सकते हैं और उसकी फ़ोटो या फ़ाइल स्वास्थ्य और सहमतियाँ में रख सकते हैं।",
+   "يصل رابط الاستمارة مع موعد في صفحة الحجز. لم يُعثر على موعد لهذا العميل، أو لا يوجد اتصال بالإنترنت. يمكن استخدام الاستمارة الخاصة في الموعد وحفظ صورة أو ملف منها في الصحة والموافقات."
   ],
   [
    "appointment.sendHealthForm",
@@ -235,8 +235,8 @@
    "Gesundheitsfragebogen senden",
    "Sağlık formunu gönder",
    "Kirim formulir kesehatan",
-   "हेल्थ फ़ॉर्म भेजें",
-   "إرسال نموذج الصحة"
+   "स्वास्थ्य फ़ॉर्म भेजें",
+   "إرسال الاستمارة الصحية"
   ],
   [
    "clientRecord.menu.sendHealthForm",
@@ -251,8 +251,8 @@
    "Gesundheitsfragebogen senden",
    "Sağlık formunu gönder",
    "Kirim formulir kesehatan",
-   "हेल्थ फ़ॉर्म भेजें",
-   "إرسال نموذج الصحة"
+   "स्वास्थ्य फ़ॉर्म भेजें",
+   "إرسال الاستمارة الصحية"
   ],
   [
    "quickReplies.default.aftercare.text.v2",
@@ -273,34 +273,34 @@
   [
    "messageClient.aftercare.none",
    "Message sheet, under the preview of the Aftercare reply, for her eyes only: the visit's service has no aftercare text of hers, so the message carries no care tips (the app gives no advice of its own).",
-   "This service has no aftercare text, so the message has no care tips. You can write them in Services.",
-   "Este serviço não tem texto de cuidados, então a mensagem vai sem dicas de cuidados. Você pode escrevê-las em Serviços.",
-   "Este serviço não tem texto de cuidados, por isso a mensagem segue sem dicas de cuidados. Pode escrevê-las em Serviços.",
-   "Este servicio no tiene texto de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes escribirlos en Servicios.",
-   "Este servicio no tiene texto de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes escribirlos en Servicios.",
-   "Questo servizio non ha un testo di cura, quindi il messaggio non contiene consigli. Puoi scriverli in Servizi.",
-   "Cette prestation n'a pas de texte de soins : le message ne contient donc pas de conseils. Vous pouvez les écrire dans Prestations.",
-   "Diese Leistung hat keinen Pflegetext, deshalb enthält die Nachricht keine Pflegetipps. Du kannst sie unter Leistungen schreiben.",
-   "Bu hizmetin bakım metni yok, bu yüzden mesajda bakım önerisi yok. Bunları Hizmetler bölümünde yazabilirsin.",
-   "Layanan ini belum punya teks perawatan, jadi pesannya tanpa tips perawatan. Kamu bisa menulisnya di Layanan.",
-   "इस सेवा का कोई आफ़्टरकेयर टेक्स्ट नहीं है, इसलिए संदेश में देखभाल के सुझाव नहीं हैं। आप इन्हें सेवाएँ में लिख सकते हैं।",
-   "لا يوجد نص عناية لهذه الخدمة، لذا لا تتضمن الرسالة نصائح عناية. يمكنك كتابتها في الخدمات."
+   "This service has no aftercare template, so the message has no care tips. You can add one in Services.",
+   "Este serviço não tem modelo de cuidados, então a mensagem vai sem dicas de cuidados. Você pode criar um em Serviços.",
+   "Este serviço não tem modelo de cuidados, por isso a mensagem segue sem dicas de cuidados. Pode criar um em Serviços.",
+   "Este servicio no tiene plantilla de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes agregar una en Servicios.",
+   "Este servicio no tiene plantilla de cuidados, así que el mensaje no lleva consejos de cuidado. Puedes añadir una en Servicios.",
+   "Questo servizio non ha un modello di indicazioni, quindi il messaggio non contiene consigli. Puoi aggiungerne uno in Servizi.",
+   "Cette prestation n'a pas de modèle de conseils : le message ne contient donc pas de conseils. Vous pouvez en ajouter un dans Prestations.",
+   "Diese Leistung hat keine Nachsorge-Vorlage, deshalb enthält die Nachricht keine Pflegetipps. Du kannst eine unter Leistungen anlegen.",
+   "Bu hizmetin bakım şablonu yok, bu yüzden mesajda bakım önerisi yok. Hizmetler bölümünden şablon ekleyebilirsiniz.",
+   "Layanan ini belum punya templat perawatan, jadi pesannya tanpa tips perawatan. Kamu bisa menambahkannya di Layanan.",
+   "इस सेवा का देखभाल का टेम्पलेट नहीं है, इसलिए संदेश में देखभाल के सुझाव नहीं हैं। आप इसे सेवाएँ में जोड़ सकते हैं।",
+   "لا يوجد قالب عناية لهذه الخدمة، لذا لا تتضمن الرسالة نصائح عناية. يمكن إضافته في الخدمات."
   ],
   [
    "clients.noMatches.showArchived",
    "Clients list, under 'No results for this search.': archived clients match the search; opens the Archived chip.",
    "Look in Archived",
-   "Procurar nos arquivados",
-   "Procurar nos arquivados",
-   "Buscar en archivados",
-   "Buscar en archivados",
+   "Procurar em arquivo",
+   "Procurar em arquivo",
+   "Buscar en archivo",
+   "Buscar en archivo",
    "Cerca tra gli archiviati",
    "Chercher dans les archives",
-   "In Archiviert suchen",
+   "Im Archiv suchen",
    "Arşivdekilerde ara",
-   "Cari di Diarsipkan",
-   "आर्काइव में देखें",
-   "البحث في المؤرشفين"
+   "Cari yang diarsipkan",
+   "संग्रहित में खोजें",
+   "البحث في الأرشيف"
   ],
   [
    "clients.noMatches.clearSearch",
@@ -341,14 +341,14 @@
    "Remarcar",
    "Remarcar",
    "Reprogramar",
-   "Reprogramar",
+   "Cambiar la cita",
    "Sposta",
    "Déplacer",
    "Verschieben",
    "Ertele",
-   "Jadwal ulang",
+   "Jadwalkan ulang",
    "समय बदलें",
-   "إعادة الجدولة"
+   "إعادة جدولة"
   ],
   [
    "visitForm.locked.openDetails",
@@ -390,9 +390,9 @@
    "Ver histórico de faltas",
    "Ver historial de inasistencias",
    "Ver historial de inasistencias",
-   "Vedi lo storico delle assenze",
+   "Vedi i mancati appuntamenti",
    "Voir l'historique des absences",
-   "Verlauf: nicht erschienen",
+   "Nichterscheinen ansehen",
    "Gelmeme geçmişini gör",
    "Lihat riwayat tidak hadir",
    "न आने का इतिहास देखें",

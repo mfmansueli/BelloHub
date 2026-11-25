@@ -327,10 +327,10 @@ Friction: "Done" is the primary, so the obvious tap ends the visit before the re
 Copy issues: `visitForm.saved.lock` is clear; `visitForm.saved.bookingOpen` fine.
 
 ### Visit details (as reached from the flow)  (Records/Visit/)
-Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Note an incident, Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:188-210`); Continue record / Complete information / Use as base (`:133-154`); Change history inline (`:166-185`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles have no tap (`Records/Visit/VisitPhotosCard.swift:57-72`): no full-size view, no share to the client, no visibility change after a consent (RT-06 open, 🟡). Incident rows are not tappable (RT-07).
+Mapped fully in `clients.md`; here only what the flow needs. Menu: Set visit day, Log a reaction (was Note an incident), Link to an appointment (🔧 f9afbbf), Add correction (`Records/Visit/VisitDetailContentView.swift:188-210`); Continue record / Complete information / Use as base (`:133-154`); Change history inline (`:166-185`, the record trail; 4.7 RecordHistory stays a DEBUG route). Photo tiles have no tap (`Records/Visit/VisitPhotosCard.swift:57-72`): no full-size view, no share to the client, no visibility change after a consent (RT-06 open, 🟡). Incident rows are not tappable (RT-07).
 
 ### 4.9 Log a reaction  (Records/Incident/)
-Reached from: Visit details menu and "Note an incident"; client profile menu.
+Reached from: Visit details menu and its "Log a reaction" button; client profile menu (CLI-25: one label).
 Purpose: a neutral, dated note of what the client reported or she saw, and the follow-up.
 Next step shown: "Save to record", then "Book a check visit" / "Done" (`Records/Incident/IncidentContentView.swift:168, 195-206`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |

@@ -74,3 +74,21 @@ copywriter.
   button without a phone), CLI-24 (row swipe and context actions), CLI-25 (copy).
 - WORK-15: the "No consent" and "No patch test" lines are still text only.
 - UI tests not run here: smoke/full (coordinator).
+
+## Copy review (bellohub-copywriter, 2026-11-25)
+
+English settled first, then every localization. Changed: incident.lockNote (one place says a saved note cannot be
+edited; no edit exists, so "locks 24 hours after" was not what the app does), incident.saved.message (no repetition),
+incident.followUp.detail / .detailNoAlerts / incidentDetail.followUp.detail ("check on the client", "turn it off": no
+clash with the client check-in), CLI-25 incident labels (clientProfile.record.incident, visitDetail.incidents[.add,
+.empty], clientRecord.visit.incidents: "Log a reaction" / "Reactions"; Swift default in VisitTimelineCard), tr
+incident.title and alerts.mailbox.checkin.logReaction ("Reaksiyon kaydet"), hi "प्रतिक्रिया" everywhere,
+patch.edit.title ("Edit patch test", as DESIGN.md says), clientMessage.healthForm.noLink.message (covers offline and
+names the real next step: her own form, a photo or file of it), ar/hi health form per glossary, messageClient.aftercare.none
+(names the "Aftercare template" field), pt-BR/pt-PT aftercare reply opens "Depois de {service}:" (no "Cuidados" header
+over a message without care tips), appointmentEdit.service.onPage ("we email them": no delivery promise),
+runningLate.reschedule (es, id, ar per glossary), clients.noMatches.showArchived (named like the Archived chip),
+noShowMark.done.history (de, it like the history title), tr "siz" in the new sentences.
+Product question left open: Incident.lockedAt is set 24 hours after saving but the app has no way to edit a saved
+note; if reaction notes should be editable for 24 hours like a visit record, that is a feature, and lockNote changes
+with it.

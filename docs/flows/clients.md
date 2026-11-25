@@ -57,7 +57,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
 | Menu "Edit details" (`:169-172`) | 4.3 | yes | ✅ | |
 | Menu "New appointment" (`:173-176`) | 3.1 sheet with the client | yes | 🟡 | The most frequent action after a visit sits in the ⋯ menu; Info tab has it as "Book" |
-| Menu "Report an incident" (`:177-180`) | 4.9 sheet, no visit | yes | ✅ | |
+| Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
 | (missing) Record history 4.7 | - | - | ⛔ | `RecordRoute.history` is never built outside DEBUG (`Health/Support/HealthDebugRoute.swift`); its full-size photo viewer `PhotoDetailSheet` is reachable only there (`Records/History/RecordHistoryContentView.swift:27`). CH-05 open |
 | (missing) Session plan, No-show history, Health and consents in the menu | - | - | 💡 | Health folder is only behind Documents → bottom button |
@@ -225,7 +225,7 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Photo tile (`:57-72`) | nothing | no | ⛔ | No full-size viewer, no visibility change (share with client / portfolio) on a locked visit. CH-05 open |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
 | Incident row (`VisitLinksCard.swift:28-30`) | nothing | partly | 🟡 | |
-| "Note an incident" (`:36-40`) | 4.9 tied to this visit | yes | ✅ | |
+| "Log a reaction" (`:36-40`, was "Note an incident") | 4.9 tied to this visit | yes | ✅ | |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
 | Complete information (`:143-149`, `:237-243`) | the form (draft/open) or a logged correction (locked) | yes | ✅ | |
 | Use as base (`:150-154`) | Reuse sheet → visit form | yes | ✅ | |
@@ -237,7 +237,7 @@ States: loading ✅ · error Try again ✅ · missing "It may have been deleted 
 Copy issues: "Complete information" on a finalized record reads as "the record is incomplete"; three names for the incident action (see 4.1).
 
 ### 4.9 Incident (from the record)  (`Records/Incident/IncidentContentView.swift`, `IncidentViewModel.swift`)
-Reached from: record menu "Report an incident", Visit details "Note an incident".
+Reached from: record menu and Visit details, both "Log a reaction" (CLI-25).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | What happened, area, severity, what you did, notes | - | yes | ✅ | |
@@ -321,7 +321,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-22 | Clients | Search on "All" never finds archived clients and says nothing (`ClientListFilter.swift:33`); "no matches" has no "Clear search" | P3 | 🔧 b90544f1 | clients.md |
 | CLI-23 | Clients | Dead code: `HealthConsentRow`, `ClientHealthSummary`, `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader (CH-12) | P3 | 🔧 b90544f1, 96722e98 | clients.md |
 | CLI-24 | Clients | Row swipe / long-press actions (Call, Message, New appointment) with native `swipeActions` / `contextMenu` | P3 | open | clients.md |
-| CLI-25 | Clients | Copy for the copywriter: three labels for Edit; "New appointment" vs "Book"; "Report an incident" / "Log a reaction" / "Note an incident"; "Client knowledge"; "her/she" for the client in `clientKnowledge.allergies.footer`, `health.forms.empty`, `health.consent.empty`, `consent.signed.subtitle`, `exportRecord.audience.doctorHint`, `exportRecord.footer`; "Back to profile" from Edit; "Complete information"; `incident.saved.message` vs lock note; "Message" label under "Message Ana"; `clientForm.note.prompt`, `clientForm.error.save`; "Save consent" / "Delete consent" on health forms; `health.section.answers` (CH-16) | P3 | open | clients.md |
+| CLI-25 | Clients | Copy for the copywriter: three labels for Edit; "New appointment" vs "Book"; "Report an incident" / "Log a reaction" / "Note an incident"; "Client knowledge"; "her/she" for the client in `clientKnowledge.allergies.footer`, `health.forms.empty`, `health.consent.empty`, `consent.signed.subtitle`, `exportRecord.audience.doctorHint`, `exportRecord.footer`; "Back to profile" from Edit; "Complete information"; `incident.saved.message` vs lock note; "Message" label under "Message Ana"; `clientForm.note.prompt`, `clientForm.error.save`; "Save consent" / "Delete consent" on health forms; `health.section.answers` (CH-16) | P3 | partly done (w3-work copy review): Edit stays "Edit" where the place names what it edits (hero under the name, the Details heading) and "Edit details" in the menu, where the item stands alone; "New appointment" is the name of the sheet (menu, calendar, Home), "Book" only beside the Next heading; one action "Log a reaction" (record menu, visit menu, visit card, sheet), section "Reactions", "No reaction logged for this visit."; `incident.lockNote` alone says "Once saved, this note cannot be edited." (no edit exists) and `incident.saved.message` no longer repeats it. Still open: "Client knowledge", the her/she keys, "Back to profile", "Complete information", the "Message" label, `clientForm.*`, "Save consent" / "Delete consent", `health.section.answers` | clients.md |
 
 ## Not covered
 - Import internals (only its endings were re-checked; the audit found it complete).
