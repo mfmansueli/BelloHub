@@ -3056,7 +3056,7 @@
   [
    "cancelPolicy.cancelling",
    "Label above the cancelling choices.",
-   "Cancelling",
+   "Canceling",
    "Cancelamento",
    "Desmarcação",
    "Cancelación",
@@ -3600,7 +3600,7 @@
   [
    "noShowPolicy.counts.late.title",
    "Switch title: a late cancellation counts. %@ is the free window as a short duration such as 24 h.",
-   "Cancelled inside %@",
+   "Canceled inside %@",
    "Cancelamento em menos de %@",
    "Desmarcação com menos de %@",
    "Cancelación con menos de %@",
@@ -3935,7 +3935,7 @@
    "Le modifiche vengono salvate automaticamente. I conteggi restano su questo iPhone. Vengono contati solo i tuoi clienti: nulla viene condiviso con altri professionisti.",
    "Les modifications s'enregistrent automatiquement. Les comptages restent sur cet iPhone. Seuls vos propres clients sont comptés : rien n'est partagé avec d'autres professionnels.",
    "Änderungen werden automatisch gespeichert. Die Zähler bleiben auf diesem iPhone. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt.",
-   "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka profesyonellerle hiçbir şey paylaşılmaz.",
+   "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka uzmanlarla hiçbir şey paylaşılmaz.",
    "Perubahan tersimpan otomatis. Hitungan tetap di iPhone ini. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain.",
    "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में रहती है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।",
    "تُحفظ التغييرات تلقائيًا. تبقى الأعداد على هذا iPhone. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
@@ -4481,7 +4481,7 @@
    "Nachsorge",
    "Uygulama sonrası bakım",
    "Perawatan lanjutan",
-   "उपचार के बाद की देखभाल",
+   "ट्रीटमेंट के बाद की देखभाल",
    "العناية اللاحقة"
   ],
   [
