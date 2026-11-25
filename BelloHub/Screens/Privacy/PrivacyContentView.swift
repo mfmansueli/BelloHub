@@ -15,6 +15,10 @@ struct PrivacyContentView: View {
     private let inboxKeyID: String?
 
     @Environment(\.locale) private var locale
+    /// Optional so previews without the tab router still build; the app always provides one.
+    @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    /// "Export or delete one client's data": the client picker, then that client's Edit (PRIV-03).
+    @State private var picksClient = false
 
     init(
         lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
@@ -46,6 +50,9 @@ struct PrivacyContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("privacy.title"))
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $picksClient) {
+            ClientPickerSheet { client in navigation?.openClientEdit(client.id) }
+        }
         .sheet(isPresented: Binding(
             get: { viewModel.openedNotice != nil }, set: { if !$0 { viewModel.closeNotice() } }
         )) {
@@ -153,8 +160,13 @@ struct PrivacyContentView: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityIdentifier("privacy.exportAllRow")
-                    MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"),
-                            subtitle: Text("privacy.perClient.subtitle"))
+                    Button { picksClient = true } label: {
+                        MoreRow(icon: .user, tint: .neutral, title: Text("privacy.perClient"),
+                                subtitle: Text("privacy.perClient.subtitle"), showsChevron: true)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(navigation == nil)
+                    .accessibilityIdentifier("privacy.perClientRow")
                     MoreRow(icon: .clock, tint: .neutral, title: Text("privacy.retention"),
                             subtitle: Text("privacy.retention.subtitle"))
                 }
