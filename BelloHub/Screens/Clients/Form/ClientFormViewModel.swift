@@ -97,13 +97,15 @@ final class ClientFormViewModel {
     var phoneFailure: PhoneNormalizer.Failure? {
         shown.lazy.compactMap { if case .phone(let failure) = $0 { failure } else { nil } }.first
     }
-    var phoneMismatch: Bool { shown.contains(.phoneMismatch) }
     var emailMissing: Bool { shown.contains(.emailMissing) }
     var emailIssue: ClientFormRules.Issue? { shown.first { $0 == .emailInvalid } }
-    var emailMismatch: Bool { shown.contains(.emailMismatch) }
     var birthdayProblem: BirthdayInput.Problem? {
         shown.lazy.compactMap { if case .birthday(let problem) = $0 { problem } else { nil } }.first
     }
+
+    /// The number as it will be saved, under the field while she types (`ClientFormRules.phoneAsSaved`). Shown from
+    /// the first digit, not only after Save: it is what lets her check the number she typed once.
+    var phoneAsSaved: String? { rules.phoneAsSaved(in: draft, original: original) }
 
     /// The "this number already belongs to someone" notice, while the number is still the one that was refused.
     var duplicateNotice: UUID? {

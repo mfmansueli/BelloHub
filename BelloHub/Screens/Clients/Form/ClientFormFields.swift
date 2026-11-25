@@ -5,14 +5,17 @@
 
 import SwiftUI
 
-/// The three fields the new-client sheet and the edit screen share: name, WhatsApp number and email. A problem shows
-/// next to its field after the first tap on Save, and the number's problem is the normalizer's own (too short, not a
-/// number of this country). When another client already has the number, the form says so and offers to open her.
+/// The three fields the new-client sheet and the edit screen share: name, WhatsApp number and email, each typed once.
+/// A problem shows next to its field after the first tap on Save, and the number's problem is the normalizer's own (too
+/// short, not a number of this country). Under the number, the form shows it as it will be saved, so a wrong country
+/// or a missing digit is seen without a second "confirm" field. When another client already has the number, the form
+/// says so and offers to open her.
 struct ClientFormFields: View {
     @Bindable var viewModel: ClientFormViewModel
     /// `newClient` or `clientEdit`: the first part of every identifier.
     let idPrefix: String
     let onOpenExisting: (UUID) -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -29,13 +32,9 @@ struct ClientFormFields: View {
             )
             .keyboardType(.phonePad)
             .textContentType(.telephoneNumber)
-            BelloTextField(
-                title: "clientForm.confirmPhone", text: $viewModel.draft.confirmPhone,
-                prompt: "clientForm.confirmPhone.prompt",
-                errorMessage: confirmPhoneErrorMessage, identifier: "\(idPrefix).confirmPhoneField"
-            )
-            .keyboardType(.phonePad)
-            .textContentType(.telephoneNumber)
+            if phoneErrorMessage == nil, let saved = viewModel.phoneAsSaved {
+                phoneAsSaved(saved)
+            }
             if let existing = viewModel.duplicateNotice {
                 duplicateNotice(existing)
             }
@@ -43,16 +42,6 @@ struct ClientFormFields: View {
                 title: "clientForm.email", text: $viewModel.draft.email, prompt: "clientForm.email.prompt",
                 errorMessage: emailErrorMessage,
                 identifier: "\(idPrefix).emailField"
-            )
-            .keyboardType(.emailAddress)
-            .textContentType(.emailAddress)
-            .textInputAutocapitalization(.never)
-            .autocorrectionDisabled()
-            BelloTextField(
-                title: "clientForm.confirmEmail", text: $viewModel.draft.confirmEmail,
-                prompt: "clientForm.confirmEmail.prompt",
-                errorMessage: confirmEmailErrorMessage,
-                identifier: "\(idPrefix).confirmEmailField"
             )
             .keyboardType(.emailAddress)
             .textContentType(.emailAddress)
@@ -67,20 +56,22 @@ struct ClientFormFields: View {
         return nil
     }
 
-    private var confirmPhoneErrorMessage: LocalizedStringKey? {
-        if viewModel.phoneMismatch { return "clientForm.phone.mismatch" }
-        return nil
-    }
-
     private var emailErrorMessage: LocalizedStringKey? {
         if viewModel.emailMissing { return "clientForm.email.missing" }
         if viewModel.emailIssue != nil { return "clientForm.email.invalid" }
         return nil
     }
 
-    private var confirmEmailErrorMessage: LocalizedStringKey? {
-        if viewModel.emailMismatch { return "clientForm.email.mismatch" }
-        return nil
+    /// The number in the form it is saved and used; isolated left to right so an Arabic sentence keeps "+55" first.
+    private func phoneAsSaved(_ number: String) -> some View {
+        let shown = BidiIsolate.wrapLeftToRight(number)
+        return Text(LocalizedStringResource(
+            "clientForm.phone.savedAs", defaultValue: "Will be saved as \(shown)"
+        ).localized(in: locale))
+            .font(Typography.footnote)
+            .foregroundStyle(Palette.ink2)
+            .padding(.top, -Spacing.sm)
+            .accessibilityIdentifier("\(idPrefix).phoneAsSaved")
     }
 
     private func duplicateNotice(_ existingID: UUID) -> some View {
