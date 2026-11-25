@@ -193394,7 +193394,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Champs de la fiche de soin"
+            "value" : "Champs de la fiche"
           }
         },
         "hi" : {
@@ -193412,7 +193412,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Campi della scheda trattamento"
+            "value" : "Campi trattamento"
           }
         },
         "pt-BR" : {
