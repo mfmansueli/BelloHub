@@ -20,8 +20,12 @@ enum PublishPayloads {
 
     // MARK: - Readiness
 
-    /// What stops the page from going online at all, or nil when it can.
-    static func blocker(_ inputs: PublishInputs) -> PublishFailure? {
+    /// What stops the page from going online the first time, or nil when it can. Once the page exists on the server
+    /// (`pageExists`) nothing blocks a publish: a change that leaves nothing bookable publishes the page as not taking
+    /// bookings (`closedReason`), because holding it back would leave the old services and hours bookable
+    /// (BUSINESS-SETUP-01).
+    static func blocker(_ inputs: PublishInputs, pageExists: Bool = false) -> PublishFailure? {
+        if pageExists { return nil }
         if inputs.setup.slug == nil { return .needsAddress }
         if offeredServices(inputs.services).isEmpty { return .needsService }
         guard let location = inputs.setup.location, BusinessLocationFormat.isComplete(location) else {
@@ -32,14 +36,24 @@ enum PublishPayloads {
 
     // MARK: - Profile
 
-    static func profile(_ inputs: PublishInputs, now: Date) -> PublishProfileRequest {
+    /// The page as it should be. With no service switched on (`closedReason`) it takes no bookings and lists
+    /// `previousServices` (what the server already shows) or, when this session published nothing yet, her whole
+    /// catalog, because the server needs at least one service on a page; the web shows them as not bookable.
+    static func profile(
+        _ inputs: PublishInputs, now: Date, previousServices: [PublishProfileRequest.Service] = []
+    ) -> PublishProfileRequest {
         let profile = inputs.profile
         let business = AppLocalization(rawValue: profile.appLocaleID) ?? .en
         let locales = bookingLocales(profile)
         let page = inputs.setup.page
         let timeZone = TimeZone(identifier: profile.timeZoneID) ?? .current
         let pause = BookingPause.state(of: page, now: now, timeZone: timeZone)
-        let booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
+        var booking = bookingSwitches(page: page, pause: pause, inputs: inputs)
+        var services = offeredServices(inputs.services).map(service)
+        if services.isEmpty {
+            booking.acceptingBookings = false
+            services = previousServices.isEmpty ? catalog(inputs.services).map(service) : previousServices
+        }
 
         var rules: [String: String] = [:]
         for locale in locales {
@@ -58,7 +72,7 @@ enum PublishPayloads {
             currencyCode: profile.currencyCode,
             locales: locales.map(\.rawValue),
             credentials: credentials(inputs.credentials, business: business),
-            services: offeredServices(inputs.services).map(service),
+            services: services,
             addOns: addOns(inputs.addOns, formatters: formatters),
             booking: booking,
             policy: policy(inputs.setup.cancellation),
@@ -96,7 +110,11 @@ enum PublishPayloads {
 
     /// Active services, in her order. A service whose price she hides is still offered, only without a price.
     static func offeredServices(_ services: [Service]) -> [Service] {
-        services.filter(\.isActive).sorted { ($0.position, $0.name) < ($1.position, $1.name) }
+        catalog(services).filter(\.isActive)
+    }
+
+    private static func catalog(_ services: [Service]) -> [Service] {
+        services.sorted { ($0.position, $0.name) < ($1.position, $1.name) }
     }
 
     // MARK: - Availability

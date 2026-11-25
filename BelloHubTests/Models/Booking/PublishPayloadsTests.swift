@@ -185,4 +185,41 @@ struct PublishPayloadsTests {
     func inboxKey() {
         #expect(profile().inboxKey == makeInboxKey())
     }
+
+    // MARK: - A page that already exists
+
+    @Test("Once the page exists nothing blocks a publish")
+    func liveNeverBlocked() {
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        #expect(PublishPayloads.blocker(makePublishInputs(slug: nil, services: inactive), pageExists: true) == nil)
+        #expect(PublishPayloads.closedReason(makePublishInputs(services: inactive)) == .needsService)
+        #expect(PublishPayloads.closedReason(makePublishInputs()) == nil)
+    }
+
+    @Test("With no active service the page takes no bookings and keeps the services it showed")
+    func closedKeepsPreviousServices() {
+        let shown = profile().services
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        let closed = PublishPayloads.profile(makePublishInputs(services: inactive), now: now, previousServices: shown)
+        #expect(closed.profile.booking.acceptingBookings == false)
+        #expect(closed.profile.services == shown)
+    }
+
+    @Test("With no active service and nothing shown yet, the page lists her catalog so the server accepts it")
+    func closedFallsBackToCatalog() {
+        let inactive = [Service(name: "Old", durationMinutes: 30, isActive: false)]
+        let closed = profile(makePublishInputs(services: inactive))
+        #expect(closed.booking.acceptingBookings == false)
+        #expect(closed.services.map(\.name) == ["Old"])
+    }
+
+    @Test("Taking the page offline publishes it not taking bookings, with no return date")
+    func offline() {
+        var inputs = makePublishInputs()
+        inputs.setup.page.acceptingBookings = false
+        inputs.setup.page.pausedUntil = TestClock.date("2026-12-20 09:00")
+        let request = PublishPayloads.offlineProfile(inputs, now: now).profile
+        #expect(request.booking.acceptingBookings == false && request.booking.pausedUntil == nil)
+        #expect(request.services.count == 1)
+    }
 }

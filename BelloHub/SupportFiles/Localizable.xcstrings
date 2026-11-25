@@ -174259,6 +174259,96 @@
         }
       }
     },
+    "publish.blocked.needsService" : {
+      "comment" : "Booking page notice: the page is live but takes no bookings because every service is switched off; the button below opens Services.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "صفحتك متصلة لكنها لا تستقبل مواعيد لعدم وجود خدمة مفعّلة. عند تفعيل خدمة يُعاد فتح الحجز تلقائيًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Seite ist online, nimmt aber keine Termine an, weil keine Leistung aktiv ist. Aktiviere eine Leistung, dann öffnen sich die Buchungen von selbst wieder."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está publicada, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se vuelven a abrir solas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre page est en ligne mais ne reçoit aucun rendez-vous, car aucun service n’est activé. Activez un service et les réservations rouvrent d’elles-mêmes."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका पेज ऑनलाइन है, लेकिन कोई सेवा चालू न होने से अपॉइंटमेंट नहीं ले रहा। कोई सेवा चालू करें, बुकिंग अपने आप फिर खुल जाएगी।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halamanmu online, tapi tidak menerima janji temu karena tidak ada layanan yang aktif. Aktifkan satu layanan dan pemesanan akan terbuka lagi dengan sendirinya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La tua pagina è online ma non riceve appuntamenti, perché nessun servizio è attivo. Attiva un servizio e le prenotazioni si riaprono da sole."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço e os agendamentos abrem de novo sozinhos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A sua página está online, mas não recebe marcações porque nenhum serviço está ativo. Ative um serviço e as marcações voltam a abrir automaticamente."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sayfanız çevrimiçi ama etkin hizmet olmadığı için randevu almıyor. Bir hizmeti etkinleştirdiğinizde randevular kendiliğinden yeniden açılır."
+          }
+        }
+      }
+    },
     "publish.error.addressTaken" : {
       "comment" : "Error: someone else owns the booking address she chose.",
       "extractionState" : "manual",
@@ -175429,6 +175519,186 @@
         }
       }
     },
+    "publish.row.stopped" : {
+      "comment" : "More row and Share your link: she took her booking page offline; the link still opens a page that says she is not taking bookings.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متصلة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectada"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑफ़लाइन"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışı"
+          }
+        }
+      }
+    },
+    "publish.status.blocked" : {
+      "comment" : "Link card status: the page is online but takes no bookings because no service is switched on.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "متصلة، لكن لا يمكن الحجز: لا توجد خدمة مفعّلة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, aber niemand kann buchen: Keine Leistung ist aktiv."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online, but clients cannot book: no service is switched on."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, but clients cannot book: no service is switched on."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Publicada, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En línea, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En línea, pero nadie puede reservar: ningún servicio está activo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "En ligne, mais personne ne peut réserver : aucun service n’est activé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑनलाइन है, लेकिन कोई बुक नहीं कर सकता: कोई सेवा चालू नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, tapi belum bisa dipesan: tidak ada layanan yang aktif."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, ma nessuno può prenotare: nessun servizio è attivo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, mas ninguém consegue agendar: nenhum serviço está ativo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online, mas ninguém consegue marcar: nenhum serviço está ativo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimiçi, ancak kimse randevu alamıyor: Etkin hizmet yok."
+          }
+        }
+      }
+    },
     "publish.status.online" : {
       "comment" : "Status line on the link card when her booking page is published.",
       "extractionState" : "manual",
@@ -175785,6 +176055,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Çevrimiçi, ancak son değişiklikleriniz henüz sayfada değil."
+          }
+        }
+      }
+    },
+    "publish.status.stopped" : {
+      "comment" : "Link card status after she took her page offline.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "غير متصلة. من يفتح الرابط يرى أنه لا يتم قبول مواعيد حاليًا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Wer den Link öffnet, sieht, dass du gerade keine Termine annimmst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Offline. Clients who open the link see that you are not taking bookings."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Clients who open the link see that you are not taking bookings."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Desconectada. Quien abra el enlace verá que no estás aceptando citas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea. Quien abra el enlace verá que no estás recibiendo citas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fuera de línea. Quien abra el enlace verá que no estás recibiendo citas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hors ligne. Les personnes qui ouvrent le lien voient que vous ne prenez pas de rendez-vous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑफ़लाइन। लिंक खोलने वाले देखेंगे कि अभी अपॉइंटमेंट नहीं लिए जा रहे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Yang membuka link akan melihat kamu sedang tidak menerima janji temu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Chi apre il link vede che non stai accettando appuntamenti."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Quem abrir o link vê que você não está aceitando agendamentos."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Offline. Quem abrir o link vê que não está a aceitar marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çevrimdışı. Bağlantıyı açanlar randevu almadığınızı görür."
           }
         }
       }

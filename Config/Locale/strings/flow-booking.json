@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "publish.row.stopped",
+   "More row and Share your link: she took her booking page offline; the link still opens a page that says she is not taking bookings.",
+   "Offline",
+   "Offline",
+   "Offline",
+   "Fuera de línea",
+   "Desconectada",
+   "Offline",
+   "Hors ligne",
+   "Offline",
+   "Çevrimdışı",
+   "Offline",
+   "ऑफ़लाइन",
+   "غير متصلة"
+  ],
+  [
+   "publish.status.stopped",
+   "Link card status after she took her page offline.",
+   "Offline. Clients who open the link see that you are not taking bookings.",
+   "Offline. Quem abrir o link vê que você não está aceitando agendamentos.",
+   "Offline. Quem abrir o link vê que não está a aceitar marcações.",
+   "Fuera de línea. Quien abra el enlace verá que no estás recibiendo citas.",
+   "Desconectada. Quien abra el enlace verá que no estás aceptando citas.",
+   "Offline. Chi apre il link vede che non stai accettando appuntamenti.",
+   "Hors ligne. Les personnes qui ouvrent le lien voient que vous ne prenez pas de rendez-vous.",
+   "Offline. Wer den Link öffnet, sieht, dass du gerade keine Termine annimmst.",
+   "Çevrimdışı. Bağlantıyı açanlar randevu almadığınızı görür.",
+   "Offline. Yang membuka link akan melihat kamu sedang tidak menerima janji temu.",
+   "ऑफ़लाइन। लिंक खोलने वाले देखेंगे कि अभी अपॉइंटमेंट नहीं लिए जा रहे।",
+   "غير متصلة. من يفتح الرابط يرى أنه لا يتم قبول مواعيد حاليًا."
+  ],
+  [
+   "publish.status.blocked",
+   "Link card status: the page is online but takes no bookings because no service is switched on.",
+   "Online, but clients cannot book: no service is switched on.",
+   "Online, mas ninguém consegue agendar: nenhum serviço está ativo.",
+   "Online, mas ninguém consegue marcar: nenhum serviço está ativo.",
+   "En línea, pero nadie puede reservar: ningún servicio está activo.",
+   "Publicada, pero nadie puede reservar: ningún servicio está activo.",
+   "Online, ma nessuno può prenotare: nessun servizio è attivo.",
+   "En ligne, mais personne ne peut réserver : aucun service n’est activé.",
+   "Online, aber niemand kann buchen: Keine Leistung ist aktiv.",
+   "Çevrimiçi, ancak kimse randevu alamıyor: Etkin hizmet yok.",
+   "Online, tapi belum bisa dipesan: tidak ada layanan yang aktif.",
+   "ऑनलाइन है, लेकिन कोई बुक नहीं कर सकता: कोई सेवा चालू नहीं है।",
+   "متصلة، لكن لا يمكن الحجز: لا توجد خدمة مفعّلة."
+  ],
+  [
+   "publish.blocked.needsService",
+   "Booking page notice: the page is live but takes no bookings because every service is switched off; the button below opens Services.",
+   "Your page is online but takes no bookings, because no service is switched on. Switch a service on and bookings open again by themselves.",
+   "Sua página está online, mas não recebe agendamentos porque nenhum serviço está ativo. Ative um serviço e os agendamentos abrem de novo sozinhos.",
+   "A sua página está online, mas não recebe marcações porque nenhum serviço está ativo. Ative um serviço e as marcações voltam a abrir automaticamente.",
+   "Tu página está en línea, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se abren de nuevo solas.",
+   "Tu página está publicada, pero no recibe citas porque ningún servicio está activo. Activa un servicio y las citas se vuelven a abrir solas.",
+   "La tua pagina è online ma non riceve appuntamenti, perché nessun servizio è attivo. Attiva un servizio e le prenotazioni si riaprono da sole.",
+   "Votre page est en ligne mais ne reçoit aucun rendez-vous, car aucun service n’est activé. Activez un service et les réservations rouvrent d’elles-mêmes.",
+   "Deine Seite ist online, nimmt aber keine Termine an, weil keine Leistung aktiv ist. Aktiviere eine Leistung, dann öffnen sich die Buchungen von selbst wieder.",
+   "Sayfanız çevrimiçi ama etkin hizmet olmadığı için randevu almıyor. Bir hizmeti etkinleştirdiğinizde randevular kendiliğinden yeniden açılır.",
+   "Halamanmu online, tapi tidak menerima janji temu karena tidak ada layanan yang aktif. Aktifkan satu layanan dan pemesanan akan terbuka lagi dengan sendirinya.",
+   "आपका पेज ऑनलाइन है, लेकिन कोई सेवा चालू न होने से अपॉइंटमेंट नहीं ले रहा। कोई सेवा चालू करें, बुकिंग अपने आप फिर खुल जाएगी।",
+   "صفحتك متصلة لكنها لا تستقبل مواعيد لعدم وجود خدمة مفعّلة. عند تفعيل خدمة يُعاد فتح الحجز تلقائيًا."
+  ]
+ ]
+}

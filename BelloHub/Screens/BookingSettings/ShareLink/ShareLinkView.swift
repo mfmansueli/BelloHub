@@ -68,17 +68,35 @@ struct ShareLinkView: View {
             PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
                 .accessibilityIdentifier("shareLink.publishError")
         }
+        if case .blocked(let reason) = publishing.state {
+            PublishBlockedNotice(reason: reason)
+                .accessibilityIdentifier("shareLink.publishBlocked")
+        }
         if publishing.state.isLive {
             InlineNotice(style: .info, title: "shareLink.online.title", message: "shareLink.online.message")
                 .accessibilityIdentifier("shareLink.online")
         } else {
-            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
+            notOnlineNotice
                 .accessibilityIdentifier("shareLink.notOnline")
             Button { publishing.goOnline() } label: {
                 if case .publishing = publishing.state { ProgressView() } else { Text("publish.action.goOnline") }
             }
             .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("shareLink.goOnlineButton")
+        }
+    }
+
+    /// "Not online yet" before her first publish; "Offline" once she took the page offline, because the link still
+    /// opens a page that says she is not taking bookings.
+    @ViewBuilder
+    private var notOnlineNotice: some View {
+        if publishing.state == .stopped {
+            InlineNotice(
+                style: .info, title: Text(PublishStatusText.stoppedTitle.localized(in: locale)),
+                message: Text(PublishStatusText.linkStatus(.stopped).localized(in: locale))
+            )
+        } else {
+            InlineNotice(style: .info, title: "shareLink.notOnline.title", message: "shareLink.notOnline.message")
         }
     }
 
