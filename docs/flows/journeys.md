@@ -4,7 +4,8 @@ Whole paths across screens and systems (app, server, web, e-mail, notifications)
 where each one stops short. Each step points to the area map that owns its screen; open items are the backlog ids of
 those maps. Rulers and legend: [README.md](README.md). J1-J7 read on `flow-completeness` at `af6afb8` (after wave 2 and
 D66), their statuses refreshed and J8-J11 added at `fe2a41c6` (after wave 3, w4-journeys); docs only, nothing run.
-"She" is the professional; the person booking is "the client".
+"She" is the professional; the person booking is "the client". Paths in J8-J11: app files under `BelloHub/`
+(`Screens/`, `Models/`, `Managers/`), server files under `firebase/functions/src/`, web files written `web/src/...`.
 
 Area maps: [entry-and-account.md](entry-and-account.md), [home-and-alerts.md](home-and-alerts.md),
 [daily-work.md](daily-work.md), [clients.md](clients.md), [business-settings.md](business-settings.md),
@@ -19,6 +20,7 @@ Area maps: [entry-and-account.md](entry-and-account.md), [home-and-alerts.md](ho
 | J5 | She changes iPhone | yes with a backup or transfer; no without | ENTRY-05 (PRIV-01 🔧 5de8acde, ENTRY-02 🔧 baabac9a) |
 | J6 | She reaches the 11th client and pays | yes; the save must be tapped again | SET-07 / CLI-13 |
 | J7 | She deletes her account | yes; the export is not complete and old client links lead nowhere | PRIV-04, WEB-05 (ENTRY-03 🔧 831fdfa, ENTRY-04 🔧 21bd4ef + 08969775) |
+| J8 | A working day: the first alert to the last visit closed | visit by visit yes; the day closes only if she opens Home | JOURNEY-02, JOURNEY-03, JOURNEY-04, JOURNEY-05, HOME-07 |
 
 ## J1 First day: install to the first online booking
 | Step | Where | What happens | Taps | Status | Item |
@@ -110,11 +112,36 @@ data" opens the client picker, then that client's Edit (PRIV-03 🔧 81bfa079).
 | 5 | This iPhone | vault wiped, seed removed from the Keychain, settings cleared; the free counter stays (deleting never returns free slots, D42) | ✅ | |
 | 6 | Session ends at once → Welcome with "Your account is deleted" | | ✅ | 🔧 26d24ed |
 
+## J8 A working day: from the first alert to the last visit closed
+| Step | Where | What happens | Status | Item |
+|---|---|---|---|---|
+| 1 | Day before, her reminder hour: "Reminders ready" (`Models/Notifications/NotificationPlanner.swift:132-153`) | counts tomorrow's visits with a phone and no reminder yet; tap → 2.7 Reminders (`Models/Notifications/NotificationRoute.swift:101`). The server e-mails each client the day-before reminder (`jobs/sendReminders.ts`) | ✅ | WEB-13 🔧 c3f8385; out of date while the app is closed: JOURNEY-03 |
+| 2 | 08:00 "Your day" (`NotificationPlanner.swift:112-130`; off by default, `Models/Policy/NotificationPrefs.swift:33`) | the count is the one of the last plan; tap → Calendar tab with no day chosen (`Screens/Main/Support/NotificationDestination.swift:62-63`), so it can show the day she left it on | 🟡 | JOURNEY-03, JOURNEY-05 |
+| 3 | Home next-visit card (`Screens/Home/Cards/HomeNextVisitCard.swift`) | Before you start / Open; "Running late? Tell {name}" for any next visit, also one days away (`:29`) | 🟡 | JOURNEY-05 |
+| 4 | "Your next visit is about to start", 15 min before (`NotificationPlanner.swift:76-91`) | tap → the Appointment (`NotificationRoute.swift:98`) | ✅ | still rings for a visit canceled on the web: JOURNEY-03 |
+| 5 | 3.3 Before you start | Register visit from 60 min before; Mark completed | ✅ | 🔧 07eb910 |
+| 6 | She runs late: 2.12 (`Screens/Appointments/RunningLate/`) | one WhatsApp per client of the day; Reschedule on a row from a 30 min delay; nothing goes to the server (by rule) | ✅ | WORK-24 🔧 de45d471 |
+| 7 | A client runs late on the web: Bk-9 chips → `token/reportLate.ts:24-34` → `triggers/handleBookingWritten.ts:49` → time-sensitive push | late chip on the visit; the Alerts card offers Open only; the page tells the client "{name} knows." | 🟡 | HOME-07; copy JOURNEY-20 |
+| 8 | Visit form → 5.6 Saved (`Screens/Treatment/Steps/SavedStepView.swift:37-67`, `SavedFollowUpCards.swift`) | Send aftercare, Log a reaction, Book a check visit, Remind me tomorrow, Book return; Done stays the primary | ✅ | 🔧 ded76e96 (WORK-04's row still says open) |
+| 9 | Mark completed (Saved; Visits to close `Screens/Shared/Agenda/ToClose/VisitsToCloseContent.swift:75`) | on the iPhone only (`Models/Inbox/LinkVisitChange.swift:38-39`: "a close... the server does not keep") | ✅ app / 🟡 server | JOURNEY-04 |
+| 10 | A client who does not come: 3.7 No-show → `Managers/Inbox/BookingSyncService+LinkVisits.swift` → `owner/markNoShow.ts:40-45` | counted on the server for a visit it knows; no e-mail to the client, her page says "Missed" with no action; Done offers Book a new time and the history | ✅ / 🟡 | WORK-23 🔧 1aa77ae5; WEB-06; the rest in J9 |
+| 11 | A client cancels by WhatsApp: 3.5 Cancel, "The client is cancelling" | the server hears a plain cancel (`LinkVisitChange.swift:42`, no "who"), sets `cancelledByPro` and e-mails "{professional} canceled your {service} appointment" (`owner/cancelBookingByOwner.ts:34-50`); from Visits to close the e-mail goes after the date | ⛔ | JOURNEY-02 |
+| 12 | Visits to close (Home `Screens/Home/HomeContentView.swift:168`, Alerts `Screens/Alerts/AlertsViewModel.swift:75`) | past visits still booked, last 30 days (`Models/Agenda/VisitsToClose.swift:15`): Mark completed / No-show / Cancel | ✅ | |
+| 13 | Records to complete (Home card, Alerts) | completed visits with no record, and drafts → visit form | ✅ | |
+| 14 | 19:00 "Records to complete" (`NotificationPlanner.swift:40,157-173`) | counts completed visits without a record and drafts only (`Models/FollowUps/RecordPending.swift:52-56`): a visit still "booked" never rings; the hour is fixed | 🟡 | JOURNEY-04 |
+| 15 | End of the day | no summary and no prompt; the Alerts badge leaves out visits to close and records (`Screens/Alerts/Support/AlertsBadge.swift:13-18`); after 30 days an unclosed visit leaves Home and Alerts and stays "booked" | ⛔ | JOURNEY-04 |
+What the client receives in a day: the reminder e-mail the day before, a cancel e-mail when she cancels; nothing for a
+completion or a no-show (her page shows it). Lock-screen texts stay generic.
+
 ## Backlog items
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
 | JOURNEY-01 | Data request round trip | A client's copy or deletion request ends inside the app: after Export their data the file goes to a share sheet with no hint to send it to the client, after Delete the card closes itself, and the client is never told (the web page forgets "Request sent" on reload, WEB-19). Needs: after export or deletion from the request card, "Tell <name>" (client message with a quick reply: "Here is the copy of your data" / "Your data was deleted"), then Mark as handled | P2 | open | docs/flows/journeys.md J4 |
+| JOURNEY-02 | Cancel for the client | When she records that the client cancelled (3.5 "The client is cancelling", or Cancel on a past visit in Visits to close), a visit the booking page knows is sent as a plain cancel (`Models/Inbox/LinkVisitChange.swift:42`, no "who") to `cancelBookingByOwner`, which sets `cancelledByPro` and e-mails `bookingCancelled` "{professional} canceled your {service} appointment on {when}" (`owner/cancelBookingByOwner.ts:34-50`), after the date for a past visit. The client reads that the professional cancelled (her page: "Canceled by the professional"), and a late cancel counts in the app (`Models/Policy/NoShowEvaluator.swift:31`) but never on the server, so the server's no-show limit and No-show history disagree. The importer already knows the call loses it (`Models/Inbox/BookingImporter.swift`, `.cancelledByPro` case; `docs/agent-notes/fix-booking-status.md`). Needs: the owner cancel carries who asked; for the client: `cancelledByClient`, the late mark when the booking's policy counts it, and no "she canceled" e-mail (none at all for a past visit) | P1 | open | docs/flows/journeys.md J8 |
+| JOURNEY-03 | Phone alerts while the app is closed | Booking pushes are alerts that never wake the app (`push/PushSender.ts:82-84`: only a mailbox item wakes it), and the local plan is rebuilt only while the app is open and unlocked (`Screens/Main/MainView.swift:71-72`, `Screens/Main/RootView.swift:184`). A visit the client canceled or moved on the web still rings "Your next visit is about to start" at the old time, "Your day" counts it, the Bello Hub event stays in Apple Calendar, and a booking made in the evening for tomorrow gets no 15-minute alert, until she opens Bello Hub. Needs: `content-available` on booking `new` / `moved` / `cancelled` pushes so the app syncs and re-plans in the background (ids only in the payload, as now), with a device check of iOS background limits | P2 | open | docs/flows/journeys.md J8, J11 |
+| JOURNEY-04 | Closing the day | Nothing closes the day: the 19:00 "Records to complete" counts completed visits without a record and drafts only (`Models/FollowUps/RecordPending.swift:52-56`), so visits she never marked ring nothing; the Alerts badge leaves out Visits to close and Records to complete (`Screens/Alerts/Support/AlertsBadge.swift:13-18`); after 30 days an unclosed visit leaves Home and Alerts (`Models/Agenda/VisitsToClose.swift:15`) and stays "booked". A close never reaches the server (`Models/Inbox/LinkVisitChange.swift:38-39`), which keeps "confirmed": the client's page reads "Completed" from the clock and offers the check-in (`lib/bookingAccess.ts:63-66`) even for a visit she did not come to. The hour is fixed (`Models/Notifications/NotificationPlanner.swift:40`). Needs: an evening nudge that counts visits to close and records owed ("3 visits to close or record"), lands on Visits to close and comes after her last visit or closing hour; both in the badge | P2 | open | docs/flows/journeys.md J8 |
+| JOURNEY-05 | Small hand-offs of the day | "Your day" opens the Calendar tab without choosing today (`Models/Notifications/NotificationRoute.swift:100` → `Screens/Main/Support/NotificationDestination.swift:62-63`; `selectedDay` is set only when the screen is made, `Screens/Calendar/CalendarViewModel.swift:58`), so after a night with the app alive it shows the day she left; "Running late? Tell {name}" on the Home next-visit card shows for a visit days away (`Screens/Home/Cards/HomeNextVisitCard.swift:29`). Needs: the tap selects today; Running late only for a visit today | P3 | open | docs/flows/journeys.md J8 |
 
 ## Not mapped yet
 The README's other journeys: a working day (late client, no-show, closing the day), a client who disappears, a
