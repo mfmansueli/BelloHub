@@ -402,6 +402,13 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   page row says "Not online yet" or "Needs attention" before the page exists. Identifiers:
   `bookingSettings.{notOnline,onlineStatus,goOnlineButton,stopButton,stopConfirmButton,publishError}`,
   `shareLink.{online,notOnline,goOnlineButton,publishError}`.
+- **Booking page after go-live (flow audit 2026-11-25)**: the readiness checklist gates only the first publish and asks
+  for the link and one active service; "Store location" is marked optional (D-D). A live page with every service off is
+  published as not taking bookings and shows a blocked notice (`ErrorNotice` + `Services` `.belloSecondary`,
+  `bookingSettings.publishBlocked`, `bookingSettings.blocked.servicesButton`, `shareLink.publishBlocked`); the hero line
+  reads "Online, but clients cannot book". After "Take page offline" the hero line, Share link and the More row say
+  "Offline" (kept across relaunches) instead of "Not online yet"; More says "Needs attention" also for a live page
+  whose change was refused or that is blocked.
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)

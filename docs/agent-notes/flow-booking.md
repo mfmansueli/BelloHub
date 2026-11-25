@@ -1,0 +1,29 @@
+# Agent notes: flow/booking (flow-completeness, 2026-11-25)
+
+Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this slice: Config/Locale/strings/flow-booking.json
+(merge with scripts/merge-strings.py; the coordinator re-runs `scripts/merge-strings.py --prune` after merging slices).
+
+## Item 1: BUSINESS-SETUP-01, 02, 16 (done)
+- PublishPayloads.blocker(_:pageExists:) gates only the first publish. A live page with no active service is published
+  as not taking bookings (PublishPayloads.profile(previousServices:), closedReason, offlineProfile in
+  PublishPayloads+Offline.swift), listing the services it showed this session or, after a relaunch, the whole catalog
+  (the web shows them disabled).
+- PublishState gains .stopped (after "Take page offline", remembered per user in DefaultsKey.publishingStoppedUserID,
+  cleared on go online / sign-out / account deletion) and .blocked(PublishFailure) (live, takes no bookings).
+- PublishStatusText: More row "Offline" / "Needs attention" (blocked, or a non-retryable failure on a live page);
+  link card texts for both; PublishBlockedNotice (Booking settings + Share link) with a Services door (MoreRoute.services).
+- Tests: PublishingServiceLiveTests (new), PublishPayloadsTests, PublishStatusTextTests, stop test updated.
+- SERVER: contracts/profile.ts requires services.min(1). The client never sends 0 unless her catalog is empty (every
+  service deleted). Coordinator: relax to allow 0 services when booking.acceptingBookings is false, so "Take page
+  offline" works even then.
+
+## Item 2: D-D workplace optional (done)
+- PublishPayloads.firstPublishBlocker(slug:services:) is the one rule (publisher + checklist VM). PublishFailure.needsWorkplace
+  and its string removed. Checklist row says "Optional. Add it if clients come to you."; pending message rewritten.
+- Server: location is already optional in contracts/profile.ts (PublicProfileInputSchema location optional). No change.
+
+## Assumptions
+- ASSUMPTION-1: German strings use "du" like the rest of the app catalog; scripts/check-strings.py --final enforces
+  du for app texts (the task text said "Sie", which would fail the check).
+- ASSUMPTION-2: a live page with no active service lists its previously shown (or all catalog) services, disabled on the
+  web, rather than holding the publish back.

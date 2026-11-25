@@ -77,6 +77,22 @@
    "Halamanmu online, tapi tidak menerima janji temu karena tidak ada layanan yang aktif. Aktifkan satu layanan dan pemesanan akan terbuka lagi dengan sendirinya.",
    "आपका पेज ऑनलाइन है, लेकिन कोई सेवा चालू न होने से अपॉइंटमेंट नहीं ले रहा। कोई सेवा चालू करें, बुकिंग अपने आप फिर खुल जाएगी।",
    "صفحتك متصلة لكنها لا تستقبل مواعيد لعدم وجود خدمة مفعّلة. عند تفعيل خدمة يُعاد فتح الحجز تلقائيًا."
+  ],
+  [
+   "bookingSettings.requirements.workplaceOptional",
+   "Readiness checklist: the workplace address is not set; it is optional to go online.",
+   "Optional. Add it if clients come to you.",
+   "Opcional. Adicione se as clientes vão até você.",
+   "Opcional. Adicione-a se as clientes vierem até si.",
+   "Opcional. Agrégala si tu clientela va a tu local.",
+   "Opcional. Añádela si tu clientela va a tu centro.",
+   "Facoltativo. Aggiungilo se la clientela viene da te.",
+   "Facultatif. Ajoutez-la si votre clientèle vient chez vous.",
+   "Optional. Füge sie hinzu, wenn deine Kundschaft zu dir kommt.",
+   "İsteğe bağlı. Müşterileriniz size geliyorsa ekleyin.",
+   "Opsional. Tambahkan jika klien datang ke tempatmu.",
+   "वैकल्पिक। अगर क्लाइंट आपके पास आते हैं तो जोड़ें।",
+   "اختياري. أضفه إذا كان العملاء يأتون إلى مكانك."
   ]
  ]
 }

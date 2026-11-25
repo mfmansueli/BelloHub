@@ -63,22 +63,6 @@
    "الرسائل"
   ],
   [
-   "publish.error.needsWorkplace",
-   "Publishing error: professional must configure her store/workplace location address before publishing.",
-   "Add your store location address to put your page online.",
-   "Adicione o endereço da sua loja para colocar sua página online.",
-   "Adicione a morada do seu espaço para colocar a sua página online.",
-   "Agrega la dirección de tu negocio para publicar tu página.",
-   "Añade la dirección de tu centro para publicar tu página.",
-   "Aggiungi l'indirizzo del tuo locale per pubblicare la tua pagina online.",
-   "Ajoutez l'adresse de votre salon pour mettre votre page en ligne.",
-   "Füge die Adresse deines Geschäfts hinzu, um deine Seite online zu stellen.",
-   "Sayfanızı çevrimiçi yapmak için işletme adresinizi ekleyin.",
-   "Tambahkan alamat tokomu untuk mempublikasikan halaman.",
-   "अपना पेज ऑनलाइन करने के लिए अपनी दुकान का पता जोड़ें।",
-   "أضف عنوان متجرك لنشر صفحتك على الإنترنت."
-  ],
-  [
    "bookingSettings.requirements.title",
    "Section title: requirements needed before putting booking page online.",
    "Requirements to go online",
@@ -141,22 +125,6 @@
    "Lokasi toko",
    "दुकान का स्थान",
    "موقع المتجر"
-  ],
-  [
-   "bookingSettings.requirements.workplaceMissing",
-   "Subtitle when store location has not been configured.",
-   "Add your store location address",
-   "Adicione o endereço da sua loja",
-   "Adicione a morada da sua loja",
-   "Agrega la dirección de tu negocio",
-   "Añade la dirección de tu centro",
-   "Aggiungi l'indirizzo del tuo locale",
-   "Ajoutez l'adresse de votre salon",
-   "Füge deine Geschäftsadresse hinzu",
-   "İşletme adresinizi ekleyin",
-   "Tambahkan alamat tokomu",
-   "दुकान का पता जोड़ें",
-   "أضف عنوان متجرك"
   ],
   [
    "bookingSettings.requirements.services",
@@ -224,19 +192,19 @@
   ],
   [
    "bookingSettings.requirements.pendingMessage",
-   "Notice message explaining that requirements must be met before publishing.",
-   "All requirements above must be completed before putting your store online.",
-   "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes.",
-   "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes.",
-   "Todos los requisitos anteriores son obligatorios para publicar tu tienda online.",
-   "Todos los requisitos anteriores son obligatorios para publicar tu tienda online.",
-   "Tutti i requisiti sopra devono essere completati prima di pubblicare il tuo negozio.",
-   "Tous les éléments ci-dessus sont requis pour mettre votre salon en ligne.",
-   "Alle oben genannten Voraussetzungen müssen erfüllt sein, um online zu gehen.",
-   "Mağazanızı çevrimiçi yapmak için yukarıdaki tüm gereksinimler tamamlanmalıdır.",
-   "Semua syarat di atas harus dilengkapi sebelum tokomu online.",
-   "दुकान को ऑनलाइन करने के लिए उपरोक्त सभी आवश्यकताएं पूरी होनी चाहिए।",
-   "يجب إكمال جميع المتطلبات أعلاه قبل تفعيل حجز متجرك عبر الإنترنت."
+   "Notice message: what is still needed before the page can go online; the workplace address is optional (home-visit professionals).",
+   "Choose your link and switch on at least one service to go online. Your workplace address is optional.",
+   "Escolha seu link e ative pelo menos um serviço para ficar online. O endereço do seu espaço é opcional.",
+   "Escolha o seu link e ative pelo menos um serviço para ficar online. A morada do seu espaço é opcional.",
+   "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional.",
+   "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu centro es opcional.",
+   "Scegli il tuo link e attiva almeno un servizio per andare online. L'indirizzo del tuo locale è facoltativo.",
+   "Choisissez votre lien et activez au moins un service pour passer en ligne. L’adresse de votre salon est facultative.",
+   "Wähle deinen Link und aktiviere mindestens eine Leistung, um online zu gehen. Die Adresse deines Geschäfts ist optional.",
+   "Çevrimiçi olmak için bağlantınızı seçin ve en az bir hizmeti etkinleştirin. İşletme adresi isteğe bağlıdır.",
+   "Pilih link kamu dan aktifkan setidaknya satu layanan untuk online. Alamat tempat usahamu opsional.",
+   "ऑनलाइन जाने के लिए अपना लिंक चुनें और कम से कम एक सेवा चालू करें। कार्यस्थल का पता वैकल्पिक है।",
+   "لتفعيل الصفحة، اختر الرابط وفعّل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
   ],
   [
    "bookingSettings.requirements.readyTitle",

@@ -26,11 +26,15 @@ enum PublishPayloads {
     /// (BUSINESS-SETUP-01).
     static func blocker(_ inputs: PublishInputs, pageExists: Bool = false) -> PublishFailure? {
         if pageExists { return nil }
-        if inputs.setup.slug == nil { return .needsAddress }
-        if offeredServices(inputs.services).isEmpty { return .needsService }
-        guard let location = inputs.setup.location, BusinessLocationFormat.isComplete(location) else {
-            return .needsWorkplace
-        }
+        return firstPublishBlocker(slug: inputs.setup.slug, services: inputs.services)
+    }
+
+    /// The go-online requirements, the one rule the readiness checklist and the publisher share: an address and at
+    /// least one active service. Her workplace address is optional (D-D, 2026-11-25): a professional who visits her
+    /// clients at home has none to publish, and a page without one simply shows no place.
+    static func firstPublishBlocker(slug: String?, services: [Service]) -> PublishFailure? {
+        if (slug ?? "").isEmpty { return .needsAddress }
+        if offeredServices(services).isEmpty { return .needsService }
         return nil
     }
 

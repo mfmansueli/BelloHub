@@ -34496,91 +34496,91 @@
       }
     },
     "bookingSettings.requirements.pendingMessage" : {
-      "comment" : "Notice message explaining that requirements must be met before publishing.",
+      "comment" : "Notice message: what is still needed before the page can go online; the workplace address is optional (home-visit professionals).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يجب إكمال جميع المتطلبات أعلاه قبل تفعيل حجز متجرك عبر الإنترنت."
+            "value" : "لتفعيل الصفحة، اختر الرابط وفعّل خدمة واحدة على الأقل. عنوان مكان العمل اختياري."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle oben genannten Voraussetzungen müssen erfüllt sein, um online zu gehen."
+            "value" : "Wähle deinen Link und aktiviere mindestens eine Leistung, um online zu gehen. Die Adresse deines Geschäfts ist optional."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "All requirements above must be completed before putting your store online."
+            "value" : "Choose your link and switch on at least one service to go online. Your workplace address is optional."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "All requirements above must be completed before putting your store online."
+            "value" : "Choose your link and switch on at least one service to go online. Your workplace address is optional."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu centro es opcional."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos los requisitos anteriores son obligatorios para publicar tu tienda online."
+            "value" : "Elige tu enlace y activa al menos un servicio para publicar tu página. La dirección de tu negocio es opcional."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tous les éléments ci-dessus sont requis pour mettre votre salon en ligne."
+            "value" : "Choisissez votre lien et activez au moins un service pour passer en ligne. L’adresse de votre salon est facultative."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दुकान को ऑनलाइन करने के लिए उपरोक्त सभी आवश्यकताएं पूरी होनी चाहिए।"
+            "value" : "ऑनलाइन जाने के लिए अपना लिंक चुनें और कम से कम एक सेवा चालू करें। कार्यस्थल का पता वैकल्पिक है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Semua syarat di atas harus dilengkapi sebelum tokomu online."
+            "value" : "Pilih link kamu dan aktifkan setidaknya satu layanan untuk online. Alamat tempat usahamu opsional."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tutti i requisiti sopra devono essere completati prima di pubblicare il tuo negozio."
+            "value" : "Scegli il tuo link e attiva almeno un servizio per andare online. L'indirizzo del tuo locale è facoltativo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes."
+            "value" : "Escolha seu link e ative pelo menos um serviço para ficar online. O endereço do seu espaço é opcional."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todos os itens acima são obrigatórios para que a loja possa ir online e receber clientes."
+            "value" : "Escolha o seu link e ative pelo menos um serviço para ficar online. A morada do seu espaço é opcional."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mağazanızı çevrimiçi yapmak için yukarıdaki tüm gereksinimler tamamlanmalıdır."
+            "value" : "Çevrimiçi olmak için bağlantınızı seçin ve en az bir hizmeti etkinleştirin. İşletme adresi isteğe bağlıdır."
           }
         }
       }
@@ -35305,92 +35305,92 @@
         }
       }
     },
-    "bookingSettings.requirements.workplaceMissing" : {
-      "comment" : "Subtitle when store location has not been configured.",
+    "bookingSettings.requirements.workplaceOptional" : {
+      "comment" : "Readiness checklist: the workplace address is not set; it is optional to go online.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أضف عنوان متجرك"
+            "value" : "اختياري. أضفه إذا كان العملاء يأتون إلى مكانك."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Füge deine Geschäftsadresse hinzu"
+            "value" : "Optional. Füge sie hinzu, wenn deine Kundschaft zu dir kommt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Add your store location address"
+            "value" : "Optional. Add it if clients come to you."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Add your store location address"
+            "value" : "Optional. Add it if clients come to you."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade la dirección de tu centro"
+            "value" : "Opcional. Añádela si tu clientela va a tu centro."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio"
+            "value" : "Opcional. Agrégala si tu clientela va a tu local."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio"
+            "value" : "Opcional. Agrégala si tu clientela va a tu local."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoutez l'adresse de votre salon"
+            "value" : "Facultatif. Ajoutez-la si votre clientèle vient chez vous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "दुकान का पता जोड़ें"
+            "value" : "वैकल्पिक। अगर क्लाइंट आपके पास आते हैं तो जोड़ें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tambahkan alamat tokomu"
+            "value" : "Opsional. Tambahkan jika klien datang ke tempatmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiungi l'indirizzo del tuo locale"
+            "value" : "Facoltativo. Aggiungilo se la clientela viene da te."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione o endereço da sua loja"
+            "value" : "Opcional. Adicione se as clientes vão até você."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adicione a morada da sua loja"
+            "value" : "Opcional. Adicione-a se as clientes vierem até si."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İşletme adresinizi ekleyin"
+            "value" : "İsteğe bağlı. Müşterileriniz size geliyorsa ekleyin."
           }
         }
       }
@@ -174885,96 +174885,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Sayfanızı yayına almak için en az bir etkin hizmet ekleyin."
-          }
-        }
-      }
-    },
-    "publish.error.needsWorkplace" : {
-      "comment" : "Publishing error: professional must configure her store/workplace location address before publishing.",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "أضف عنوان متجرك لنشر صفحتك على الإنترنت."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Füge die Adresse deines Geschäfts hinzu, um deine Seite online zu stellen."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Add your store location address to put your page online."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Add your store location address to put your page online."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Añade la dirección de tu centro para publicar tu página."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio para publicar tu página."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Agrega la dirección de tu negocio para publicar tu página."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Ajoutez l'adresse de votre salon pour mettre votre page en ligne."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "अपना पेज ऑनलाइन करने के लिए अपनी दुकान का पता जोड़ें।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Tambahkan alamat tokomu untuk mempublikasikan halaman."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Aggiungi l'indirizzo del tuo locale per pubblicare la tua pagina online."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione o endereço da sua loja para colocar sua página online."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Adicione a morada do seu espaço para colocar a sua página online."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Sayfanızı çevrimiçi yapmak için işletme adresinizi ekleyin."
           }
         }
       }

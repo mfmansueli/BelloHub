@@ -20,7 +20,8 @@ enum PublishState: Equatable, Sendable {
     /// bookings, and her changes are no longer published until she goes online again.
     case stopped
     /// Published, but taking no bookings for a reason she has to fix (no service switched on): the page went out as
-    /// "not taking bookings" so nothing she switched off stays bookable, and it opens again by itself once she fixes it.
+    /// "not taking bookings" so nothing she switched off stays bookable, and it opens again by itself once she fixes
+    /// it.
     case blocked(PublishFailure)
     /// The last publish failed. `wasOnline` says whether a page already exists on the server (and so the link works,
     /// just without her latest changes).

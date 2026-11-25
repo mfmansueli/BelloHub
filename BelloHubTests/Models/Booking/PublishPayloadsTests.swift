@@ -17,7 +17,7 @@ struct PublishPayloadsTests {
 
     // MARK: - Readiness
 
-    @Test("A page needs an address, a workplace location and at least one active service")
+    @Test("A page needs an address and at least one active service; the workplace is optional")
     func blockers() {
         #expect(PublishPayloads.blocker(makePublishInputs()) == nil)
         #expect(PublishPayloads.blocker(makePublishInputs(slug: nil)) == .needsAddress)
@@ -27,11 +27,13 @@ struct PublishPayloadsTests {
 
         var noLocation = makePublishInputs()
         noLocation.setup.location = nil
-        #expect(PublishPayloads.blocker(noLocation) == .needsWorkplace)
+        #expect(PublishPayloads.blocker(noLocation) == nil)
+        #expect(PublishPayloads.profile(noLocation, now: now).profile.location == nil)
 
         var incompleteLocation = makePublishInputs()
         incompleteLocation.setup.location = BusinessLocation(street: "", city: "", countryCode: "BR")
-        #expect(PublishPayloads.blocker(incompleteLocation) == .needsWorkplace)
+        #expect(PublishPayloads.blocker(incompleteLocation) == nil)
+        #expect(PublishPayloads.firstPublishBlocker(slug: "", services: makePublishInputs().services) == .needsAddress)
     }
 
     // MARK: - Profile
