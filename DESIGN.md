@@ -692,6 +692,11 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Web Bk-4, Cl-3 rebook and Cl-9 reschedule** (`SlotChoices`): the same "Show all times" link
   (`data-testid="show-all-times"`, `link-button` style, 44 px tall) under the time list; a time already picked from
   the hidden ones keeps the list open.
+- **Web Bk-4 calendar while free times load** (w3-webcal, 2026-11-25): loading never looks like "no free time". Days
+  from today on keep full color at regular weight, are not tappable yet and carry no "unavailable" label; past days
+  stay dim; the grid is `aria-busy` and a `role=status` line under it says "Looking for free times…"
+  (`cal.loading`); the days pulse gently only without Reduce Motion. The service step fetches the month's free times
+  when she picks a service (in-memory, 60 s, used once), so the calendar usually opens lit.
 - No new tokens.
 
 ### Routine simplification, items 9 to 11 (2026-10-11, `routine-b`)
