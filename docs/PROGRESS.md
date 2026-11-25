@@ -114,6 +114,12 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 `build/v1` at `87e45ca` or later is the truth: S0 to S5 tagged; S6 (calendar, appointment) and S7 flow merged; fast 1426+, smoke and `check-warnings` zero warnings on the merged tree; installed on both iPhones. Four agents may have died with the limit: `s6-home`, `s7-record`, `s8-publish` (Sonnet) and `s10-account` (Fable). For each: `git -C .claude/worktrees/<agent dir> log --oneline` and `status`, read its `docs/agent-notes/<slice>.md`, and launch a NEW agent (sonnet or fable, effort `medium` at most) pointed at the same worktree and branch with the original brief shortened to "finish, verify, commit"; then merge each branch (conflicts are always the same: `MainView`, `RootView`, `AppDependencies`, `UITestSeeding`, `UISmoke.xctestplan`: keep both sides; regenerate the catalog with `git checkout --ours BelloHub/SupportFiles/Localizable.xcstrings && python3 scripts/merge-strings.py`), run `scripts/test.sh fast`, `smoke`, `scripts/check-warnings.sh`, tag `stage-S6` when "home" is merged. Then queue: S8 "inbox", D55 consent removal (web+backend with Fable now; iOS after S10 merges), wire the S7 Start/Records/Incident/Export rows, add the AI settings row to More, S9 integration, S10 merge, S11, S12. Deployed: backend and web at `https://bello-hub.web.app` (dev); the app does not publish yet (waits for `s8-publish`).
 
 ### RESUME HERE (living block: updated at every milestone; a cut of the session costs little if this is current)
+**2026-11-25 (late night): wave 2 done, wave 3 running.** Smoke fixed (d96b13c, 9c3da8a, 8181fd6), fast 2745/0,
+installed on Mansuelli iPhone 15 Pro; flow/marketing merged; the 14 merged worktrees removed (23 GB). Wave 3 from
+flow-completeness ca60a18, worktrees .claude/worktrees/w3-<name>, branches flow/w3-<name>: server adf0afc3362efbe5f,
+work ab102450eca1c3e5a, settings a0b75c7ae053e796c, map-c ab59b41fe0913164a (docs only), legal af7ff47ccba4479c2
+(copywriter, legal 2026-11). Each ends with a copywriter pass on its keys, then merge, fast + smoke, deploy dev, device.
+
 **2026-11-25 (night): wave 2 merged on flow-completeness (8672722).** flow/settings 4e10e08, flow/legal 87a9e17,
 flow/web ca53e44 (functions + hosting deployed to bello-hub), flow/mailbox 3a1d081, flow/work 8672722; every slice had
 its copywriter pass and the language lead's pending rows (LANG_PENDING is empty). docs/14 items 1, 2, 3, 6, 7, 11 marked
