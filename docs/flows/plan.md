@@ -13,11 +13,11 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | Wave | What | Items | State |
 |---|---|---|---|
 | 1 | Copy and safety texts, D61 free-allowance gate online, D63 lighter security, human task list | COPY-01..03, gate, lighter | merged, deployed |
-| 2 | flow/mailbox: client messages become actions (check-in, health form, data request, aftercare, records-owed route, reaction follow-up) | audit HOME-INBOX-02/16, CLIENTS-HEALTH-03/04/09, RECORDS-TREATMENT-03/10/14, CLI-01 | running |
-| 2 | flow/work: daily work | WORK-02, 03, 05, 06, CLI-03, CLI-05, then every P1/P2 of daily-work and clients with no decision | running |
-| 2 | flow/settings: business settings | SET-02, 03, 04, then every P2/P3 of business-settings with no decision | running |
-| 2 | flow/web: server and booking page, D62 1/4/6/8/10/12 | WEB-01..04, 07, 08, 13, 15, SET-01, 05, 10, WORK-08 | running |
-| 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | running |
+| 2 | flow/mailbox: client messages become actions (check-in, health form, data request, aftercare, records-owed route, reaction follow-up) | audit HOME-INBOX-02/16, CLIENTS-HEALTH-03/04/09, RECORDS-TREATMENT-03/10/14, CLI-01 | merged 3a1d081 |
+| 2 | flow/work: daily work | WORK-02, 03, 05, 06, CLI-03, CLI-05, then every P1/P2 of daily-work and clients with no decision | merged 8672722 (also D62-2 CLI-02, D62-7 WORK-07, D62-8 WORK-08) |
+| 2 | flow/settings: business settings | SET-02, 03, 04, then every P2/P3 of business-settings with no decision | merged 4e10e08 |
+| 2 | flow/web: server and booking page, D62 1/4/6/8/10/12 | WEB-01..04, 07, 08, 13, 15, SET-01, 05, 10, WORK-08 | merged ca53e44, deployed |
+| 2 | flow/legal: operator in the app's legal texts, support and reply-to address that receive mail | H17-operator | merged 87a9e17, deployed |
 | 3 | D62 decisions not yet built: e-mail optional with confirm (2), complete export (3), hide portal and "Share with clients" (5), booked visit editable until completed (7), hide AI switches that do nothing (11), hide the Team row (13) | CLI-02 and the rows each decision answers | next |
 | 3 | Legal texts, new version: the records stay on her iPhone (no iCloud copy while CloudKit is off), no SMS verification in v1 (e-mail), no online health form (D60); then the app, the web and the Appolium /bello pages render it | legal/ 2026-11 | next |
 | 3 | D65 market priority in data: regions.json `wave` (US, GB, IE, AU, NZ, ZA = 1, BR = 2, the rest = 3, SA/AE 4 kept for residency) and RegionCatalogTests; check the English fallback for an unknown region | D65 | next |
@@ -27,6 +27,7 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 3 | From flow/mailbox: server check-in link for ended/completed bookings and hand-added visits (mintManageLink, check whether flow/web 6a000bc already covers it), getFormContext returning checkIn.available for the web check-in page, docs/06 §8 wording on the service's standard aftercare text in messages (owner) | RECORDS-TREATMENT-03 | next |
 | 3 | From flow/work: open and edit saved patch-test rows (CLI-05 second half); WORK-03 Follow up toggle and opening incident rows; edit form for add-ons and guests; server: markNoShow "unmark", restoreBookingByOwner (undo cancel of a link visit), updateBookingByOwner (service change of a server-known visit); owner may tune the 15-minute undo window | CLI-05, WORK-03, WORK-06, WORK-07 | next |
 | 3 | From the flow/mailbox copy review: drop the app's general aftercare advice when a service has none (clientText.aftercareGeneral is procedure advice from the app; organizer, never clinical); for a visit with no check-in link drop the "tell me how you feel" line; pt-BR alerts.mailbox.checkin.title "Retorno…" clashes with the follow-up word ("Check-in depois do atendimento"); pt-BR "prontuário" left in incident.* and recordHistory.* (COPY_PENDING); owner to confirm every check-in now rings while "Client check-ins" is on, held by quiet hours | RECORDS-TREATMENT-03, COPY-02 | next |
+| 3 | From the flow/work copy review: a tapped undo after its 15 minutes says "This can only be undone right after the change" instead of the generic save error; prune the unused incident.needsSymptom key; the client page still says no-show after her undo until the server can restore the booking | WORK-06 | next |
 | 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
 | 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
 | 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
