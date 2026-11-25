@@ -21,9 +21,23 @@ enum NextSessionRules {
         weekChoices.contains(weeks) ? weekChoices : (weekChoices + [weeks]).sorted()
     }
 
+    /// The minutes a suggested return time is rounded to: a visit that ended at 15:07 suggests 15:00, a time she
+    /// would book, not the minute the record was written.
+    static let roundingMinutes = 15
+
     static func date(afterVisit visit: Date, weeks: Int, now: Date, calendar: Calendar) -> Date {
         let counted = calendar.date(byAdding: .weekOfYear, value: weeks, to: visit) ?? visit
-        if counted >= now { return counted }
-        return calendar.date(byAdding: .weekOfYear, value: weeks, to: now) ?? now
+        let date = counted >= now ? counted : calendar.date(byAdding: .weekOfYear, value: weeks, to: now) ?? now
+        return rounded(date, calendar: calendar)
+    }
+
+    /// The nearest quarter hour (`roundingMinutes`) in `calendar`'s zone; a half way time goes forward.
+    static func rounded(_ date: Date, calendar: Calendar) -> Date {
+        let parts = calendar.dateComponents([.minute, .second], from: date)
+        let minutes = (parts.minute ?? 0) * 60 + (parts.second ?? 0)
+        let step = roundingMinutes * 60
+        let remainder = minutes % step
+        let shift = remainder * 2 >= step ? step - remainder : -remainder
+        return date.addingTimeInterval(TimeInterval(shift))
     }
 }

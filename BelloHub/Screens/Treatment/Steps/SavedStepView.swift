@@ -55,8 +55,10 @@ struct SavedStepView: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("treatmentFlow.saved.historyButton")
                 Button {
-                    onBook(.newAppointment(clientID: viewModel.clientID,
-                                           startsAt: viewModel.suggestedDate(calendar: calendar)))
+                    onBook(.newAppointment(
+                        clientID: viewModel.clientID, startsAt: viewModel.suggestedDate(calendar: calendar),
+                        prefill: viewModel.returnVisitPrefill
+                    ))
                 } label: { Text("visitForm.saved.book") }
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("treatmentFlow.next.bookButton")

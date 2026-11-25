@@ -52,7 +52,8 @@ final class NewAppointmentViewModel {
     private var contextGeneration = 0
 
     init(
-        clientID: UUID?, startsAt: Date?, timeZoneID: String, firstWeekday: Int = 2,
+        clientID: UUID?, startsAt: Date?, prefill: NewAppointmentPrefill = NewAppointmentPrefill(),
+        timeZoneID: String, firstWeekday: Int = 2,
         appointments: AppointmentService, timeBlocks: TimeBlockService, bookingSetup: BookingSetupService,
         vault: VaultService, profileService: ProfileService? = nil, messages: MessageService? = nil,
         clientLinks: ClientLinkService? = nil,
@@ -74,6 +75,8 @@ final class NewAppointmentViewModel {
         )
         self.now = now
         self.clientID = clientID
+        serviceID = prefill.serviceID
+        visitType = prefill.visitType
         start = startsAt
         day = days.start(of: startsAt ?? now())
     }
@@ -188,15 +191,9 @@ final class NewAppointmentViewModel {
             errorMessage = Self.unavailableMessage
             return
         }
-        if serviceID == nil { serviceID = services.first?.id }
+        // A prefilled service that is gone or switched off falls back to the first one, like no service at all.
+        if !services.contains(where: { $0.id == serviceID }) { serviceID = services.first?.id }
         await refreshContext()
-    }
-
-    static var unavailableMessage: String {
-        String(interface: LocalizedStringResource(
-            "newAppointment.error.load",
-            defaultValue: "We could not read your clients and services. Check that your iPhone is unlocked."
-        ))
     }
 
     // MARK: - Booking

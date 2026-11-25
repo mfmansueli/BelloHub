@@ -54,3 +54,15 @@ Worktree: .claude/worktrees/flow-visit. Strings for this slice are authored in C
   completed after it) via `BeforeYouStartViewModel.canStartVisit`; opens the visit form on the booking.
 - Tests: AppointmentActionRulesTests rows (-1, -60, -61 min), BeforeYouStartViewModelTests.
 - ASSUMPTION-5: "before the booked time" means up to 60 minutes before, so a record is never started days ahead.
+
+## 6. RECORDS-TREATMENT-02/03 + CALENDAR-APPOINTMENTS-11 + BUSINESS-SETUP-06 (partly done)
+- Done: `NewAppointmentPrefill` (serviceID, visitType) as a defaulted associated value of
+  `AgendaSheet.newAppointment`; NewAppointmentViewModel applies it (falls back to the first active service). Saved
+  step "Book return" passes the visit's service (`returnVisitPrefill`); `NextSessionRules.date` rounds to 15 min.
+  Incident "Book a check visit" passes .reactionCheck and the linked visit's service (the check links itself to the
+  last visit through AppointmentBuilder.visitToCheck). NewAppointmentViewModel.unavailableMessage moved to
+  +Messages to stay under the 400-line file limit.
+- Tests: NewAppointmentPrefillTests, NextSessionRulesTests (rounding).
+- ASSUMPTION-6: the suggested return time rounds to the nearest quarter hour (half way goes forward).
+- Not done: "Send aftercare" on the Saved step and the {aftercare} template word (BUSINESS-SETUP-06); session plan
+  in the prefill (item 8).

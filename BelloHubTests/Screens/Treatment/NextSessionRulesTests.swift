@@ -31,6 +31,17 @@ struct NextSessionRulesTests {
         #expect(date == calendar.date(byAdding: .weekOfYear, value: 4, to: visit))
     }
 
+    @Test("The suggested time is the nearest quarter hour: 15:07 suggests 15:00, 15:08 suggests 15:15")
+    func roundsToAQuarterHour() {
+        let base = TestClock.date("2026-10-01 15:00")
+        #expect(NextSessionRules.rounded(base.addingTimeInterval(7 * 60), calendar: calendar) == base)
+        #expect(NextSessionRules.rounded(base.addingTimeInterval(8 * 60), calendar: calendar)
+            == base.addingTimeInterval(15 * 60))
+        let visit = base.addingTimeInterval(7 * 60)
+        let date = NextSessionRules.date(afterVisit: visit, weeks: 2, now: TestClock.now, calendar: calendar)
+        #expect(date == calendar.date(byAdding: .weekOfYear, value: 2, to: base))
+    }
+
     @Test("A visit long past counts from today, so the suggestion is never in the past")
     func oldVisitCountsFromToday() {
         let visit = TestClock.days(-90)

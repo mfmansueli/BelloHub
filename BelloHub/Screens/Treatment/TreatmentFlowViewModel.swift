@@ -164,11 +164,6 @@ final class TreatmentFlowViewModel {
 
     var clientID: UUID { request.clientID }
 
-    var serviceName: String {
-        let name = service?.name ?? appointment?.serviceName ?? savedRecord?.serviceName ?? ""
-        return name.isEmpty ? names.serviceFallback : name
-    }
-
     /// The day the visit happened (or is happening), as set on the form.
     var visitDate: Date { performedAt }
 

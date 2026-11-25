@@ -57,6 +57,14 @@ final class IncidentViewModel {
 
     // MARK: - Actions
 
+    /// "Book a check visit": a reaction check for the service of the visit the note is tied to. New appointment
+    /// links the check to her last visit before it by itself (`AppointmentBuilder.visitToCheck`).
+    var checkVisitPrefill: NewAppointmentPrefill {
+        NewAppointmentPrefill(
+            serviceID: visits.first { $0.id == draft.recordID }?.serviceID, visitType: .reactionCheck
+        )
+    }
+
     func load() {
         Task { await loadAsync() }
     }

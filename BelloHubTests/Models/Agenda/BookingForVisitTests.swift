@@ -16,7 +16,9 @@ struct BookingForVisitTests {
     }
 
     private func match(_ visits: [Appointment], records: [TreatmentRecord] = []) -> BookingForVisit.Match {
-        BookingForVisit.match(appointments: visits, records: records, now: TestClock.now, calendar: TestClock.calendar())
+        BookingForVisit.match(
+            appointments: visits, records: records, now: TestClock.now, calendar: TestClock.calendar()
+        )
     }
 
     @Test("The one booking of today that has started or starts within the hour is this visit")

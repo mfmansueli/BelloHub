@@ -17,6 +17,11 @@ extension TreatmentFlowViewModel {
 
     var hasServiceDefault: Bool { (service?.followUpWeeks ?? 0) > 0 }
 
+    /// "Book return" books the same service as this visit; New appointment falls back when it is gone.
+    var returnVisitPrefill: NewAppointmentPrefill {
+        NewAppointmentPrefill(serviceID: service?.id ?? appointment?.serviceID ?? savedRecord?.serviceID)
+    }
+
     func suggestedDate(calendar: Calendar) -> Date {
         NextSessionRules.date(afterVisit: visitDate, weeks: nextWeeks, now: now(), calendar: calendar)
     }

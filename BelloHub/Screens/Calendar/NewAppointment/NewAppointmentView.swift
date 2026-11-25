@@ -11,6 +11,7 @@ import SwiftUI
 struct NewAppointmentView: View {
     let clientID: UUID?
     let startsAt: Date?
+    var prefill = NewAppointmentPrefill()
 
     @Environment(AppointmentService.self) private var appointments
     @Environment(TimeBlockService.self) private var timeBlocks
@@ -25,7 +26,7 @@ struct NewAppointmentView: View {
         let settings = CalendarSettings(profile: profile.profile)
         NewAppointmentContent(
             viewModel: NewAppointmentViewModel(
-                clientID: clientID, startsAt: startsAt, timeZoneID: settings.timeZoneID,
+                clientID: clientID, startsAt: startsAt, prefill: prefill, timeZoneID: settings.timeZoneID,
                 firstWeekday: settings.firstWeekday, appointments: appointments, timeBlocks: timeBlocks,
                 bookingSetup: bookingSetup, vault: vault, profileService: profile, messages: messages,
                 clientLinks: clientLinks,
