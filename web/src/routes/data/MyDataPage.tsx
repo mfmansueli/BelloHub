@@ -8,11 +8,11 @@ import { useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
-import type { FormContext, SealedEnvelope } from '../../api/types';
+import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { SealError } from '../../crypto/envelope';
-import { sealInBrowser, sendEnvelope } from '../../crypto/submit';
+import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
 import { ErrorNotice, Notice } from '../../components/Feedback';
 import { PhoneField, TextArea, TextField } from '../../components/Field';
@@ -140,6 +140,8 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
+  // The key the request is sealed to: the page's, or her new one after a rotation (WEB-09).
+  const inboxKey = useRef<InboxKey | null>(context.inboxKey);
 
   const submit = async (): Promise<void> => {
     const next: { name?: string; phone?: string } = {};
@@ -152,25 +154,24 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
     setFailure(null);
     setSealFailed(false);
     try {
-      if (envelope.current === null) {
-        const trimmed = note.trim();
-        envelope.current = await sealInBrowser({
-          kind: 'datarequest',
-          payload: { schema: 1 as const, request: kind, name: name.trim(), phone: normalized.e164, ...(trimmed === '' ? {} : { note: trimmed }), submittedAt: new Date().toISOString() },
-          inboxKey: context.inboxKey,
-        });
-      }
-      await sendEnvelope(token, envelope.current);
-      envelope.current = null;
+      const trimmed = note.trim();
+      await sealAndSend({
+        token,
+        kind: 'datarequest',
+        payload: () => ({ schema: 1 as const, request: kind, name: name.trim(), phone: normalized.e164, ...(trimmed === '' ? {} : { note: trimmed }), submittedAt: new Date().toISOString() }),
+        inboxKey: inboxKey.current,
+        sealed: envelope.current,
+        freshKey: () => currentInboxKey(pro.slug),
+        keep: (sealed, key) => {
+          envelope.current = sealed;
+          inboxKey.current = key;
+        },
+      });
       onSent();
     } catch (error) {
-      if (error instanceof SealError) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'keyMismatch') {
-        // Her key was rotated since this page loaded (see IntakePage): drop the envelope and the cached page.
-        envelope.current = null;
-        api.forgetPublicPage(pro.slug);
-        setSealFailed(true);
-      } else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
+      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
+      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
     } finally {
       setBusy(false);
     }

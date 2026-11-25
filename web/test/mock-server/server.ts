@@ -148,6 +148,8 @@ export async function startMock(port: number, distDirectory: string | null): Pro
         return send(response, 200, api.seedDevice(String(body['slug']), String(body['email'])));
       case '/__test/code-holds':
         return send(response, 200, { items: api.codeHolds });
+      case '/__test/rotate-key':
+        return send(response, 200, { keyId: await api.rotateKey(String(body['slug'])) });
       case '/__test/seed-expired':
         return send(response, 200, { token: api.seedExpired(String(body['slug'])) });
       case '/__test/config':

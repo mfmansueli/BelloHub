@@ -17,8 +17,8 @@ import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { api } from '../../api/client';
 import { SealError } from '../../crypto/envelope';
-import { sealInBrowser, sendEnvelope } from '../../crypto/submit';
-import type { SealedEnvelope } from '../../api/types';
+import { currentInboxKey, sealAndSend } from '../../crypto/submit';
+import type { InboxKey, SealedEnvelope } from '../../api/types';
 import { Button, LinkButton } from '../../components/Button';
 import { Segmented } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
@@ -60,6 +60,8 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
   const [sealFailed, setSealFailed] = useState(false);
   const [done, setDone] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
+  // The key the answers are sealed to: the page's, or her new one after a rotation (WEB-09).
+  const [inboxKey, setInboxKey] = useState<InboxKey | null>(context.inboxKey);
   useDocumentTitle(done ? t('cl4.thanks') : t('cl4.title'));
 
   const questions = context.intake.questions;
@@ -119,24 +121,25 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
     setFailure(null);
     setSealFailed(false);
     try {
-      if (envelope.current === null) {
-        const payload = buildIntakePayload(state, { context, localeId: locale, now: new Date() });
-        envelope.current = await sealInBrowser({ kind: 'intake', payload, inboxKey: context.inboxKey });
-      }
-      await sendEnvelope(token, envelope.current);
+      await sealAndSend({
+        token,
+        kind: 'intake',
+        payload: () => buildIntakePayload(state, { context, localeId: locale, now: new Date() }),
+        inboxKey,
+        sealed: envelope.current,
+        freshKey: () => currentInboxKey(pro.slug),
+        keep: (sealed, key) => {
+          envelope.current = sealed;
+          setInboxKey(key);
+        },
+      });
       // Done: nothing she typed stays in memory.
-      envelope.current = null;
       setState(EMPTY_INTAKE);
       setDone(true);
     } catch (error) {
-      if (error instanceof SealError) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'keyMismatch') {
-        // Her key was rotated since this page loaded: the sealed bytes are for the old key. Forget them and her
-        // cached page, so a retry seals to the key a reload brings.
-        envelope.current = null;
-        api.forgetPublicPage(pro.slug);
-        setSealFailed(true);
-      } else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
+      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
+      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
     } finally {
       setBusy(false);
     }
@@ -195,7 +198,7 @@ function Intake({ token, context }: { token: string; context: FormContext }): JS
       <p class="well well-icon">
         <Icon name="lock" />
         <span>
-          {t('cl4.keyHelp', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr(context.inboxKey.keyId) })}</span>
+          {t('cl4.keyHelp', { name: pro.firstName })} <span data-testid="key-id">{t('cl4.keyId', { keyId: ltr((inboxKey ?? context.inboxKey).keyId) })}</span>
         </span>
       </p>
     </Screen>

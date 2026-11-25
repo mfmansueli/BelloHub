@@ -226,6 +226,8 @@ export class MockApi {
   resendAfterSeconds = 30;
   private inboxSeed = new Uint8Array(sha(SEED_INBOX_LABEL));
   private inboxKey: InboxKey | null = null;
+  /** WEB-09: professionals (by slug) whose inbox key was replaced after a page loaded; the others keep the shared one. */
+  private readonly rotatedKeys = new Map<string, { seed: Uint8Array; key: InboxKey }>();
 
   constructor() {
     for (const scenario of scenarios()) this.scenarioBySlug.set(scenario.slug, scenario);
@@ -251,6 +253,21 @@ export class MockApi {
     this.rescheduleRequests.length = 0;
     this.failures.clear();
     this.resendAfterSeconds = 30;
+    this.rotatedKeys.clear();
+  }
+
+  /** She replaces her inbox key (a new iPhone, a reset vault): envelopes sealed to the old one are refused from now on. */
+  async rotateKey(slug: string): Promise<string> {
+    this.scenario(slug);
+    const seed = new Uint8Array(randomBytes(32));
+    const key = (await inboxKeyFromSeed(seed)).publicKey;
+    this.rotatedKeys.set(slug, { seed, key });
+    return key.keyId;
+  }
+
+  private keyOf(slug: string): { seed: Uint8Array; key: InboxKey } {
+    if (this.inboxKey === null) throw new Error('mock not initialised');
+    return this.rotatedKeys.get(slug) ?? { seed: this.inboxSeed, key: this.inboxKey };
   }
 
   failNext(name: string, code: string, status: number, times = 1): void {
@@ -282,8 +299,7 @@ export class MockApi {
   }
 
   private profile(slug: string): WireProfile {
-    if (this.inboxKey === null) throw new Error('mock not initialised');
-    return { ...this.scenario(slug).profile(this.inboxKey), slug };
+    return { ...this.scenario(slug).profile(this.keyOf(slug).key), slug };
   }
 
   private header(profile: WireProfile): WireBooking['professional'] {
@@ -890,7 +906,7 @@ export class MockApi {
       professional: { displayName: profile.displayName },
       formVersion: 1,
       template: TEMPLATE,
-      inboxKey: this.inboxKey,
+      inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
       checkIn: { available: booking.status === 'confirmed' && now >= booking.endsAt },
     };
@@ -904,7 +920,8 @@ export class MockApi {
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    if (envelope.keyId !== this.inboxKey.keyId) throw new MockError('KEY_MISMATCH');
+    const inbox = this.keyOf(booking.slug);
+    if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
     const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
     const ctBytes = decodeBase64Url(envelope.ct).length;
     if (ctBytes > maxBytes) throw new MockError('PAYLOAD_TOO_LARGE', { maxBytes });
@@ -917,7 +934,7 @@ export class MockApi {
     // The server never sees the answers. This stand-in opens the envelope only so a test can compare it to what was typed.
     let text: string;
     try {
-      text = await openEnvelope(envelope as SealedEnvelope, this.inboxSeed);
+      text = await openEnvelope(envelope as SealedEnvelope, inbox.seed);
     } catch {
       throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
     }

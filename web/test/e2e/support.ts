@@ -103,6 +103,11 @@ export class Mock {
     return (await this.get<{ items: string[] }>('/__test/code-holds')).items;
   }
 
+  /** WEB-09: she replaces her inbox key; envelopes sealed to the old one are refused from now on. Returns the new key id. */
+  async rotateKey(slug: string): Promise<string> {
+    return (await this.post<{ keyId: string }>('/__test/rotate-key', { slug })).keyId;
+  }
+
   async seedExpired(slug: string): Promise<string> {
     return (await this.post<{ token: string }>('/__test/seed-expired', { slug })).token;
   }
