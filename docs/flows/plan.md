@@ -23,3 +23,6 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
 | 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
 | 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
+| 5 | Launch readiness, code side: records synced to her private iCloud (D2; CloudKit is off today, so the records live only on the iPhone and in her iPhone backup) after H2 schema and H3 two-iPhone checks; the production Firebase project wired once it exists (H-list item 10); Sign in with Apple live once its key exists (item 6); StoreKit products checked against App Store Connect (items 1-2); final `full` + `check-warnings.sh` | D2, docs/14 | after 4 |
+
+What only the owner can do (docs/14-HUMAN-TASKS.md, "What is left for you") runs in parallel and gates the launch, not the waves.
