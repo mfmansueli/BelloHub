@@ -39,3 +39,13 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
 - ASSUMPTION-5: no device-owner Face ID before the erase: deleting the app erases the same vault anyway, so a Face ID
   check would add friction without protection; the confirmation dialog is the gate.
 - Not done: no UI test for this screen yet (UITestSeeding has no launch option to pre-seed another owner).
+
+## ENTRY-ACCOUNT-08 · a way out of Locked
+- LockedView takes `onSignOut`; a tertiary "Can't open it?" opens a confirmation dialog: Write to support (mailto,
+  the address is in the dialog message so it can be read without Mail), Sign out (RootViewModel.signOut: vault, seed
+  and owner kept), Cancel. With `.keyMissing`, a footer explains that without the 12 words nobody can open them.
+- `SupportContact` (Models/Common) now owns the support address and mailto link (Help and Locked use it; moved out of
+  HelpTopics).
+- Tests: RootViewModelTests.signOutFromLockedKeepsData. No UI test (the dialog is native; covered by the VM path).
+- ASSUMPTION-6: no "start a new workspace" from Locked (destructive, owner question in the audit); the way out keeps
+  data. After sign-out, another Apple ID meets the D-B screen, which can erase.

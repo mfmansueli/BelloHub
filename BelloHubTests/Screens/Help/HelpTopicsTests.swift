@@ -31,7 +31,7 @@ struct HelpTopicsTests {
 
     @Test("The support mail link carries the subject and never a body")
     func mailURL() throws {
-        let url = try #require(HelpTopics.mailURL(subject: "Bello Hub support"))
+        let url = try #require(SupportContact.mailURL(subject: "Bello Hub support"))
         #expect(url.scheme == "mailto")
         #expect(url.absoluteString.hasPrefix("mailto:support@bellohub.app?subject="))
         #expect(url.absoluteString.contains("Bello%20Hub%20support"))

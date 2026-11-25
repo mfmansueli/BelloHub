@@ -44,8 +44,8 @@ enum DefaultsKey {
     /// Everything that belongs to the account and goes with it when the account is deleted. Device-wide settings
     /// (the lock) stay.
     static let clearedOnAccountDeletion = [
-        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, notificationPrefs, hideNamesOnLockScreen,
-        appleCalendarEnabled, aiPreferences, publishingOnlineUserID, accountDeletionConfirmed
+        setupCompletedUserID, workspaceOwnerUserID, localDevUser, recoveryKeySavedAt, notificationPrefs,
+        hideNamesOnLockScreen, appleCalendarEnabled, aiPreferences, publishingOnlineUserID, accountDeletionConfirmed
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

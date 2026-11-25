@@ -86,6 +86,27 @@ struct RootViewModelTests {
         #expect(try rig.store.loadSeed() == nil)
     }
 
+    // MARK: - Way out of Locked (ENTRY-ACCOUNT-08)
+
+    @Test("Signing out from Locked keeps the records and the key, and the same Apple ID gets back in")
+    func signOutFromLockedKeepsData() async throws {
+        let rig = makeRig(userID: "fake-apple-user")
+        defer { rig.cleanUp() }
+        rig.defaults.set("fake-apple-user", forKey: DefaultsKey.setupCompletedUserID)
+        _ = await rig.repository.save(makeClient())
+        await rig.model.start()
+        #expect(rig.model.stage == .locked)
+
+        await rig.model.signOut()
+
+        #expect(rig.model.stage == .welcome)
+        #expect(try await rig.repository.allClients().count == 1)
+        #expect(try rig.store.loadSeed() == Self.seed)
+        try await rig.session.signInWithApple(AppleCredential.devStub)
+        await rig.model.didSignIn()
+        #expect(rig.model.stage == .app)
+    }
+
     // MARK: - Another Apple ID (ENTRY-ACCOUNT-03, D-B)
 
     @Test("Another Apple ID on a phone that holds a workspace is stopped, with no key read and the owner kept")

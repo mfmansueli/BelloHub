@@ -81,7 +81,7 @@ struct HelpView: View {
                     "help.mail.supportSubject"
                 ))) } label: {
                     MoreRow(icon: .mail, tint: .rose, title: Text("help.contact"),
-                            subtitle: Text(verbatim: HelpTopics.supportEmail), showsChevron: true)
+                            subtitle: Text(verbatim: SupportContact.email), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.contactButton")
                 Button { mail(subject: String(interface: LocalizedStringResource(
@@ -96,7 +96,7 @@ struct HelpView: View {
     }
 
     private func mail(subject: String) {
-        guard let url = HelpTopics.mailURL(subject: subject) else { return }
+        guard let url = SupportContact.mailURL(subject: subject) else { return }
         openURL(url)
     }
 }

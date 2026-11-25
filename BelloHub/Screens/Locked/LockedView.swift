@@ -7,12 +7,18 @@ import SwiftUI
 
 /// 1.11 Locked. Shown when the app opens cold or after the grace period: no client information is on screen. It
 /// asks for Face ID by itself once, and again from the button. The passcode is the system's own fallback.
+/// "Can't open it?" is the way out when nothing works (ENTRY-ACCOUNT-08): write to support, or sign out. Signing out
+/// keeps every record on this iPhone, still sealed; nothing here erases anything.
 struct LockedView: View {
+    let onSignOut: () -> Void
+
     @Environment(AppLockService.self) private var lock
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.openURL) private var openURL
     @State private var didAutoPrompt = false
     @State private var showsRestore = false
+    @State private var showsWayOut = false
 
     var body: some View {
         // A scroll view with a minimum height of the screen: the spacers still push the button to the bottom, and
@@ -31,6 +37,21 @@ struct LockedView: View {
                     Task { await lock.unlock() }
                 }
             }
+        }
+        .confirmationDialog(Text("locked.help.title"), isPresented: $showsWayOut, titleVisibility: .visible) {
+            Button(action: writeToSupport) { Text("help.contact") }
+                .accessibilityIdentifier("locked.help.contactButton")
+            Button(action: onSignOut) { Text("more.signOut") }
+                .accessibilityIdentifier("locked.help.signOutButton")
+            Button(role: .cancel) {} label: { Text("common.cancel") }
+        } message: {
+            Text(LocalizedStringResource(
+                "locked.help.message",
+                defaultValue: """
+                    Signing out keeps your records on this iPhone, still protected. \
+                    Support can help at \(SupportContact.email).
+                    """
+            ))
         }
         .task(id: scenePhase) {
             // One automatic prompt per appearance, only while the app is in front: the system sheet cannot show
@@ -60,6 +81,8 @@ struct LockedView: View {
                 Button { showsRestore = true } label: { Text("locked.restoreKey") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("locked.restoreKeyButton")
+                FooterNote(text: "locked.noWords", icon: .lock)
+                    .accessibilityIdentifier("locked.noWords")
             }
             Spacer(minLength: Spacing.xl)
             actions
@@ -107,6 +130,10 @@ struct LockedView: View {
                     .buttonStyle(.belloTertiary)
                     .accessibilityIdentifier("locked.passcodeButton")
             }
+            Button { showsWayOut = true } label: { Text("locked.help.button") }
+                .buttonStyle(.belloTertiary)
+                .disabled(lock.isAuthenticating)
+                .accessibilityIdentifier("locked.helpButton")
         }
         .padding(.bottom, Spacing.md)
     }
@@ -118,6 +145,12 @@ struct LockedView: View {
         case .opticID: "locked.unlock.opticID"
         case .passcodeOnly: "locked.unlock.passcode"
         }
+    }
+
+    private func writeToSupport() {
+        let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
+        guard let url = SupportContact.mailURL(subject: subject) else { return }
+        openURL(url)
     }
 
     private func failureNotice(_ failure: UnlockFailure) -> some View {
@@ -132,7 +165,7 @@ struct LockedView: View {
 
 #Preview {
     let keys = KeyManager()
-    LockedView()
+    LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
         .environment(RecoveryKeyService(keyManager: keys))
 }

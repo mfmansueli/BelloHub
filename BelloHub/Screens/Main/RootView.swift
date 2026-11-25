@@ -253,7 +253,7 @@ extension RootView {
                     onExit: { Task { await model.signOut() } }
                 )
             case .locked:
-                LockedView()
+                LockedView(onSignOut: { Task { await model.signOut() } })
             case .otherWorkspace:
                 OtherWorkspaceView(
                     account: account, onUseAnotherAppleID: { Task { await model.signOut() } },

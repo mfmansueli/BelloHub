@@ -124237,6 +124237,366 @@
         }
       }
     },
+    "locked.help.button" : {
+      "comment" : "Locked screen: small button that opens the way out (write to support, sign out).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن الفتح؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lässt sich nicht öffnen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't open it?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Can't open it?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrirla?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d'ouvrir ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नहीं खुल रहा?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak bisa membuka?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non riesci ad aprirla?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Açamıyor musunuz?"
+          }
+        }
+      }
+    },
+    "locked.help.message" : {
+      "comment" : "Locked screen: way-out dialog message. %@ is the support e-mail address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يُبقي تسجيل الخروج سجلاتك على هذا iPhone محمية. يمكن للدعم المساعدة على %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Beim Abmelden bleiben deine Daten geschützt auf diesem iPhone. Der Support hilft dir unter %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Signing out keeps your records on this iPhone, still protected. Support can help at %@."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Signing out keeps your records on this iPhone, still protected. Support can help at %@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus fichas en este iPhone, protegidas. Soporte puede ayudarte en %@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cerrar sesión mantiene tus registros en este iPhone, protegidos. Soporte puede ayudarte en %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous déconnecter garde vos données sur cet iPhone, toujours protégées. Le support peut vous aider à %@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "साइन आउट करने पर आपके रिकॉर्ड इस iPhone पर सुरक्षित रहते हैं। सपोर्ट %@ पर मदद कर सकता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keluar tetap menyimpan catatanmu di iPhone ini dengan aman. Dukungan bisa membantu di %@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Uscendo, i tuoi dati restano su questo iPhone, sempre protetti. L'assistenza può aiutarti a %@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sair mantém seus registros neste iPhone, ainda protegidos. O suporte pode ajudar em %@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Terminar sessão mantém os seus registos neste iPhone, sempre protegidos. O apoio pode ajudar em %@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Çıkış yapmak kayıtlarınızı bu iPhone'da korumalı olarak tutar. Destek ekibine %@ adresinden ulaşabilirsiniz."
+          }
+        }
+      }
+    },
+    "locked.help.title" : {
+      "comment" : "Locked screen: title of the way-out dialog.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن فتح Bello Hub؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub lässt sich nicht öffnen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can't open Bello Hub?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Can't open Bello Hub?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿No puedes abrir Bello Hub?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible d'ouvrir Bello Hub ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub नहीं खुल रहा?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak bisa membuka Bello Hub?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non riesci ad aprire Bello Hub?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir o Bello Hub?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não consegue abrir o Bello Hub?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub'ı açamıyor musunuz?"
+          }
+        }
+      }
+    },
+    "locked.noWords" : {
+      "comment" : "Locked screen, when this iPhone has no key: what happens without the 12 words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس لديك مفتاح الاسترداد؟ تبقى السجلات على هذا iPhone مختومة: لا يمكن لأحد فتحها من دونه، ولا حتى Bello Hub."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kein Wiederherstellungsschlüssel? Die Daten auf diesem iPhone bleiben versiegelt: Ohne ihn kann niemand sie öffnen, auch Bello Hub nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No recovery key? The records on this iPhone stay sealed: nobody, not even Bello Hub, can open them without it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Las fichas de este iPhone quedan selladas: nadie, ni siquiera Bello Hub, puede abrirlas sin ella."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Sin clave de recuperación? Los registros de este iPhone quedan sellados: nadie, ni siquiera Bello Hub, puede abrirlos sin ella."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas de clé de récupération ? Les données de cet iPhone restent scellées : personne, pas même Bello Hub, ne peut les ouvrir sans elle."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिकवरी की नहीं है? इस iPhone के रिकॉर्ड सील रहते हैं: उसके बिना कोई भी, Bello Hub भी, उन्हें नहीं खोल सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak punya kunci pemulihan? Catatan di iPhone ini tetap tersegel: tanpa kunci itu, tidak ada yang bisa membukanya, termasuk Bello Hub."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Niente chiave di recupero? I dati su questo iPhone restano sigillati: nessuno, nemmeno Bello Hub, può aprirli senza."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem a chave de recuperação? Os registros deste iPhone ficam lacrados: ninguém, nem o Bello Hub, consegue abri-los sem ela."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem a chave de recuperação? Os registos deste iPhone ficam selados: ninguém, nem o Bello Hub, os consegue abrir sem ela."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kurtarma anahtarınız yok mu? Bu iPhone'daki kayıtlar mühürlü kalır: onsuz kimse, Bello Hub bile, onları açamaz."
+          }
+        }
+      }
+    },
     "locked.reason" : {
       "comment" : "The sentence the system shows with the Face ID prompt.",
       "extractionState" : "manual",

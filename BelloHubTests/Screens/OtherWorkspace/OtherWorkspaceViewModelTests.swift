@@ -21,7 +21,7 @@ struct OtherWorkspaceViewModelTests {
 
     @MainActor
     final class ErasedFlag {
-        var count = 0
+        var calls = 0
     }
 
     private func makeRig(vaultAvailable: Bool = true) async -> Rig {
@@ -38,7 +38,7 @@ struct OtherWorkspaceViewModelTests {
             defaults: defaults
         )
         let erased = ErasedFlag()
-        let model = OtherWorkspaceViewModel(account: account) { erased.count += 1 }
+        let model = OtherWorkspaceViewModel(account: account) { erased.calls += 1 }
         return Rig(
             model: model, repository: repository, keyStore: keyStore, defaults: defaults, suite: suite, erased: erased
         )
@@ -57,7 +57,7 @@ struct OtherWorkspaceViewModelTests {
         #expect(rig.defaults.string(forKey: DefaultsKey.workspaceOwnerUserID) == nil)
         #expect(rig.defaults.string(forKey: DefaultsKey.setupCompletedUserID) == nil)
         #expect(try rig.keyStore.loadSeed() != nil)
-        #expect(rig.erased.count == 1)
+        #expect(rig.erased.calls == 1)
         #expect(rig.model.errorMessage == nil)
     }
 
@@ -69,6 +69,6 @@ struct OtherWorkspaceViewModelTests {
         await rig.model.eraseAsync()
 
         #expect(rig.model.errorMessage != nil)
-        #expect(rig.erased.count == 0)
+        #expect(rig.erased.calls == 0)
     }
 }
