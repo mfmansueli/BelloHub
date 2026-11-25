@@ -11090,7 +11090,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kundin auswählen"
+            "value" : "Person auswählen"
           }
         },
         "en" : {
@@ -11540,7 +11540,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er wird endgültig gelöscht und kann später nicht mehr hinzugefügt werden. Die Kundin müsste ihn erneut senden."
+            "value" : "Er wird endgültig gelöscht und kann später nicht mehr hinzugefügt werden. Die Person müsste ihn erneut senden."
           }
         },
         "en" : {
@@ -12350,7 +12350,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ihre Daten exportieren"
+            "value" : "Daten exportieren"
           }
         },
         "en" : {
@@ -12530,7 +12530,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von %1$@, %2$@. Keine Kundin auf diesem iPhone hat diese Nummer: Wähle sie aus, um zu antworten."
+            "value" : "Von %1$@, %2$@. Niemand aus deiner Kundschaft auf diesem iPhone hat diese Nummer: Wähle die Person aus, um zu antworten."
           }
         },
         "en" : {
@@ -12620,7 +12620,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Er kommt in den Eintrag, sobald die Buchung auf diesem iPhone ankommt, oder sofort, wenn du die Kundin auswählst."
+            "value" : "Er kommt in den Eintrag, sobald die Buchung auf diesem iPhone ankommt, oder sofort, wenn du die Person auswählst."
           }
         },
         "en" : {
@@ -13070,7 +13070,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Noch keiner Kundin zugeordnet."
+            "value" : "Noch keiner Person zugeordnet."
           }
         },
         "en" : {
@@ -88208,7 +88208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Von der Kundin über ihren Link gesendet."
+            "value" : "Über den eigenen Link gesendet."
           }
         },
         "en" : {
@@ -88748,7 +88748,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Was sie mag"
+            "value" : "Vorlieben"
           }
         },
         "en" : {
@@ -182468,7 +182468,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Kundin meldet eine leichte Reizung nach ihrem Termin."
+            "value" : "Jemand aus deiner Kundschaft meldet eine leichte Reizung nach dem Termin."
           }
         },
         "en" : {
@@ -182558,7 +182558,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Kundin meldet eine Reaktion nach ihrem Termin."
+            "value" : "Jemand aus deiner Kundschaft meldet eine Reaktion nach dem Termin."
           }
         },
         "en" : {
