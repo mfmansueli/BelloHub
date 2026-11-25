@@ -332,11 +332,13 @@ extension InMemoryClientRecordRepository {
 
 extension InMemoryClientRecordRepository {
     @discardableResult
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) throws -> Client {
+    func mergeClient(
+        keeping keptID: UUID, merging mergedID: UUID, takingFromMerged: Set<ClientMergeField>
+    ) throws -> Client {
         guard keptID != mergedID, let kept = clientsByID[keptID], let merged = clientsByID[mergedID] else {
             throw VaultRepositoryError.notFound
         }
-        var combined = ClientMerger.merged(keeping: kept, merging: merged)
+        var combined = ClientMerger.merged(keeping: kept, merging: merged, takingFromMerged: takingFromMerged)
         combined.updatedAt = clock()
         appointmentsByID = reassigned(appointmentsByID, from: mergedID, to: keptID, owner: \.clientID)
         recordsByID = reassigned(recordsByID, from: mergedID, to: keptID, owner: \.clientID)

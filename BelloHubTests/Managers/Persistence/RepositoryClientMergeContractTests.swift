@@ -156,6 +156,17 @@ struct RepositoryClientMergeContractTests {
         #expect(stored.createdAt == TestClock.days(-90))
     }
 
+    @Test("A field she chose from the merged profile is the one stored", arguments: RepositoryFlavor.allCases)
+    func chosenFieldWins(flavor: RepositoryFlavor) async throws {
+        let seed = try await seeded(flavor)
+        let (repository, kept, merged) = (seed.repository, seed.kept, seed.merged)
+
+        let result = try await repository.mergeClient(keeping: kept.id, merging: merged.id, takingFromMerged: [.name])
+
+        #expect(result.name == ClientMerger.merged(keeping: kept, merging: merged, takingFromMerged: [.name]).name)
+        #expect(try await repository.client(id: kept.id)?.name == result.name)
+    }
+
     // MARK: - The ledger (D42)
 
     @Test("The ledger keeps both entries: a merge never registers a client and never frees a slot",

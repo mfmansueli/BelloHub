@@ -8,7 +8,9 @@ import SwiftData
 
 extension SwiftDataClientRecordRepository {
     @discardableResult
-    func mergeClient(keeping keptID: UUID, merging mergedID: UUID) throws -> Client {
+    func mergeClient(
+        keeping keptID: UUID, merging mergedID: UUID, takingFromMerged: Set<ClientMergeField>
+    ) throws -> Client {
         guard keptID != mergedID, let keptItem = try item(kind: .client, id: keptID),
               let mergedItem = try item(kind: .client, id: mergedID) else {
             throw VaultRepositoryError.notFound
@@ -16,7 +18,8 @@ extension SwiftDataClientRecordRepository {
         // Everything is read first, and read strictly: an unreadable record must stop the merge, never be left behind
         // on a profile that is about to disappear. Nothing has been changed until all of it decoded.
         var combined = ClientMerger.merged(
-            keeping: try value(Client.self, from: keptItem), merging: try value(Client.self, from: mergedItem)
+            keeping: try value(Client.self, from: keptItem), merging: try value(Client.self, from: mergedItem),
+            takingFromMerged: takingFromMerged
         )
         combined.updatedAt = clock()
         let appointments = try strictValues(Appointment.self, owner: mergedID)

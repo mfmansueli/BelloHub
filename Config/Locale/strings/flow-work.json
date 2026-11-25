@@ -125,6 +125,54 @@
    "Tidak dicatat",
    "दर्ज नहीं",
    "غير مسجّل"
+  ],
+  [
+   "clientMerge.conflicts.title",
+   "Merge two client profiles: title of the step where the two profiles have different values for the same field (name, phone, e-mail, birthday).",
+   "Choose what to keep",
+   "Escolha o que manter",
+   "Escolha o que manter",
+   "Elige qué conservar",
+   "Elige qué conservar",
+   "Scegli cosa tenere",
+   "Choisissez quoi garder",
+   "Wähle, was bleibt",
+   "Neyin kalacağını seç",
+   "Pilih yang disimpan",
+   "चुनें कि क्या रखना है",
+   "اختيار ما يُحتفظ به"
+  ],
+  [
+   "clientMerge.conflicts.intro",
+   "Merge two client profiles: text above the choices. Only the fields that differ are asked.",
+   "The two profiles differ here. Choose the one to keep; everything else from both profiles is kept.",
+   "Os dois perfis diferem aqui. Escolha o que manter; todo o resto dos dois perfis fica.",
+   "Os dois perfis diferem aqui. Escolha o que manter; tudo o resto dos dois perfis fica.",
+   "Los dos perfiles difieren aquí. Elige cuál conservar; todo lo demás de ambos perfiles se conserva.",
+   "Los dos perfiles difieren aquí. Elige cuál conservar; todo lo demás de ambos perfiles se conserva.",
+   "I due profili qui sono diversi. Scegli cosa tenere; tutto il resto di entrambi i profili resta.",
+   "Les deux profils diffèrent ici. Choisissez quoi garder ; tout le reste des deux profils est conservé.",
+   "Die beiden Profile unterscheiden sich hier. Wähle, was bleibt; alles andere aus beiden Profilen bleibt erhalten.",
+   "İki profil burada farklı. Kalacak olanı seç; iki profilin geri kalan her şeyi korunur.",
+   "Kedua profil berbeda di sini. Pilih yang disimpan; semua yang lain dari kedua profil tetap ada.",
+   "यहाँ दोनों प्रोफ़ाइल अलग हैं। रखने वाला चुनें; दोनों प्रोफ़ाइल की बाकी सब चीज़ें रहती हैं।",
+   "يختلف الملفان هنا. يُرجى اختيار ما يُحتفظ به؛ ويبقى كل ما عدا ذلك من الملفين."
+  ],
+  [
+   "clientMerge.conflicts.footer",
+   "Merge two client profiles: under the Merge button on the choices step.",
+   "Visits, records, photos and notes of both profiles end up in one. This cannot be undone.",
+   "Atendimentos, registros, fotos e notas dos dois perfis ficam em um só. Não é possível desfazer.",
+   "Visitas, registos, fotos e notas dos dois perfis ficam num só. Não é possível anular.",
+   "Las visitas, registros, fotos y notas de ambos perfiles quedan en uno. No se puede deshacer.",
+   "Las visitas, registros, fotos y notas de ambos perfiles quedan en uno. No se puede deshacer.",
+   "Visite, registrazioni, foto e note di entrambi i profili finiscono in uno. Non si può annullare.",
+   "Les visites, fiches de séance, photos et notes des deux profils sont réunies en un seul. Impossible d'annuler.",
+   "Besuche, Einträge, Fotos und Notizen beider Profile landen in einem. Das lässt sich nicht rückgängig machen.",
+   "İki profilin ziyaretleri, kayıtları, fotoğrafları ve notları tek profilde birleşir. Geri alınamaz.",
+   "Kunjungan, catatan, foto, dan catatan pribadi kedua profil menjadi satu. Tidak bisa dibatalkan.",
+   "दोनों प्रोफ़ाइल की विज़िट, रिकॉर्ड, फ़ोटो और नोट्स एक में आ जाते हैं। इसे वापस नहीं लिया जा सकता।",
+   "تُجمع زيارات الملفين وسجلاتهما وصورهما وملاحظاتهما في ملف واحد. لا يمكن التراجع عن ذلك."
   ]
  ]
 }

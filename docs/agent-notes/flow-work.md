@@ -57,3 +57,16 @@ Branch flow/work, worktree .claude/worktrees/flow-work. Items from docs/flows/da
 - Tests: PatchTestRulesTests, PatchTestViewModelTests, IncidentRulesTests, IncidentViewModelTests,
   TreatmentRecordBuilderTests; UI: HealthUITests (Save waits for the result), RecordUITests incident (Save waits),
   HealthAudit/RecordAudit adapted. All unit tests + HealthUITests, RecordUITests incident and TreatmentFlowUITests pass.
+
+## 5. CLI-03 merge keeps every field (done)
+- `ClientMergeField` (name, phone, email, birthday) and `ClientMerger.conflicts(keeping:merging:)`: only fields where
+  both profiles have a different value (name compared without case/accents; e-mail without case; the same birthday
+  with a year on one side only is one birthday, the one with the year wins). `merged(..., takingFromMerged:)`.
+- `ClientRepository.mergeClient(keeping:merging:takingFromMerged:)` (+ extension for the two-argument form); both
+  repositories and FlakyHealthRepository updated.
+- UI: in the merge sheet, a profile with conflicts pushes "Choose what to keep" (`ClientMergeConflictsView`, native
+  inline pickers, the kept profile's value chosen at first, Merge button + "cannot be undone" footer); without
+  conflicts the old confirmation dialog stays.
+- Tests: ClientMergerConflictsTests (new), ClientMergeViewModelTests, RepositoryClientMergeContractTests,
+  ClientsUITests.testMergingProfilesWithTwoPhonesAsksWhichToKeep.
+- ASSUMPTION: the value she does not choose is dropped (her choice); it is not copied into the private note.

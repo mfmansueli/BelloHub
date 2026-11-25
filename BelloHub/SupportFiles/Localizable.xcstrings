@@ -59815,6 +59815,276 @@
         }
       }
     },
+    "clientMerge.conflicts.footer" : {
+      "comment" : "Merge two client profiles: under the Merge button on the choices step.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تُجمع زيارات الملفين وسجلاتهما وصورهما وملاحظاتهما في ملف واحد. لا يمكن التراجع عن ذلك."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Besuche, Einträge, Fotos und Notizen beider Profile landen in einem. Das lässt sich nicht rückgängig machen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visits, records, photos and notes of both profiles end up in one. This cannot be undone."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visits, records, photos and notes of both profiles end up in one. This cannot be undone."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las visitas, registros, fotos y notas de ambos perfiles quedan en uno. No se puede deshacer."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las visitas, registros, fotos y notas de ambos perfiles quedan en uno. No se puede deshacer."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las visitas, registros, fotos y notas de ambos perfiles quedan en uno. No se puede deshacer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les visites, fiches de séance, photos et notes des deux profils sont réunies en un seul. Impossible d'annuler."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों प्रोफ़ाइल की विज़िट, रिकॉर्ड, फ़ोटो और नोट्स एक में आ जाते हैं। इसे वापस नहीं लिया जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunjungan, catatan, foto, dan catatan pribadi kedua profil menjadi satu. Tidak bisa dibatalkan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visite, registrazioni, foto e note di entrambi i profili finiscono in uno. Non si può annullare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Atendimentos, registros, fotos e notas dos dois perfis ficam em um só. Não é possível desfazer."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Visitas, registos, fotos e notas dos dois perfis ficam num só. Não é possível anular."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İki profilin ziyaretleri, kayıtları, fotoğrafları ve notları tek profilde birleşir. Geri alınamaz."
+          }
+        }
+      }
+    },
+    "clientMerge.conflicts.intro" : {
+      "comment" : "Merge two client profiles: text above the choices. Only the fields that differ are asked.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يختلف الملفان هنا. يُرجى اختيار ما يُحتفظ به؛ ويبقى كل ما عدا ذلك من الملفين."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die beiden Profile unterscheiden sich hier. Wähle, was bleibt; alles andere aus beiden Profilen bleibt erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The two profiles differ here. Choose the one to keep; everything else from both profiles is kept."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The two profiles differ here. Choose the one to keep; everything else from both profiles is kept."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos perfiles difieren aquí. Elige cuál conservar; todo lo demás de ambos perfiles se conserva."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos perfiles difieren aquí. Elige cuál conservar; todo lo demás de ambos perfiles se conserva."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los dos perfiles difieren aquí. Elige cuál conservar; todo lo demás de ambos perfiles se conserva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les deux profils diffèrent ici. Choisissez quoi garder ; tout le reste des deux profils est conservé."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यहाँ दोनों प्रोफ़ाइल अलग हैं। रखने वाला चुनें; दोनों प्रोफ़ाइल की बाकी सब चीज़ें रहती हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kedua profil berbeda di sini. Pilih yang disimpan; semua yang lain dari kedua profil tetap ada."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I due profili qui sono diversi. Scegli cosa tenere; tutto il resto di entrambi i profili resta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os dois perfis diferem aqui. Escolha o que manter; todo o resto dos dois perfis fica."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os dois perfis diferem aqui. Escolha o que manter; tudo o resto dos dois perfis fica."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İki profil burada farklı. Kalacak olanı seç; iki profilin geri kalan her şeyi korunur."
+          }
+        }
+      }
+    },
+    "clientMerge.conflicts.title" : {
+      "comment" : "Merge two client profiles: title of the step where the two profiles have different values for the same field (name, phone, e-mail, birthday).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختيار ما يُحتفظ به"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Wähle, was bleibt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose what to keep"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choose what to keep"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige qué conservar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige qué conservar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elige qué conservar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisissez quoi garder"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चुनें कि क्या रखना है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih yang disimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli cosa tenere"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha o que manter"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolha o que manter"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neyin kalacağını seç"
+          }
+        }
+      }
+    },
     "clientMerge.empty.message" : {
       "comment" : "Merge sheet: message when there is no other profile.",
       "extractionState" : "manual",
