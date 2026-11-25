@@ -14,6 +14,8 @@ export type EmailTemplateId =
   | 'bookingApproved'
   | 'bookingDeclined'
   | 'bookingCancelled'
+  /** ENTRY-04: she deleted her account; the page and the links are gone, so the e-mail carries no link. */
+  | 'bookingCancelledClosed'
   | 'bookingMoved'
   | 'bookingReminder'
   | 'rescheduleDeclined'
@@ -26,6 +28,7 @@ export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
   'bookingApproved',
   'bookingDeclined',
   'bookingCancelled',
+  'bookingCancelledClosed',
   'bookingMoved',
   'bookingReminder',
   'rescheduleDeclined',
@@ -70,6 +73,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Seu horário com {professional} foi cancelado',
       body: '{professional} cancelou o seu horário de {service} em {when}. Você pode escolher outro horário aqui:\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: 'Seu horário com {professional} foi cancelado',
+      body: '{professional} cancelou o seu horário de {service} em {when} e não recebe mais agendamentos por esta página. Para marcar de novo, fale com {professional} como você costuma falar.'
+    },
     bookingMoved: {
       subject: 'Seu horário com {professional} mudou',
       body: '{professional} mudou o seu horário de {service} para {when}.\n\nSe esse horário não funcionar, use seu link pessoal para remarcar ou cancelar:\n{link}'
@@ -111,6 +118,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'A sua marcação com {professional} foi cancelada',
       body: '{professional} cancelou a sua marcação de {service} em {when}. Pode escolher outra hora aqui:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'A sua marcação com {professional} foi cancelada',
+      body: '{professional} cancelou a sua marcação de {service} em {when} e deixou de receber marcações por esta página. Para marcar de novo, fale com {professional} como costuma fazer.'
     },
     bookingMoved: {
       subject: 'A sua marcação com {professional} mudou',
@@ -154,6 +165,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Tu cita con {professional} fue cancelada',
       body: '{professional} canceló tu cita de {service} programada para {when}. Puedes elegir otro horario aquí:\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: 'Tu cita con {professional} fue cancelada',
+      body: '{professional} canceló tu cita de {service} programada para {when} y ya no recibe reservas por esta página. Para reservar de nuevo, contacta a {professional} como sueles hacerlo.'
+    },
     bookingMoved: {
       subject: 'Tu cita con {professional} cambió',
       body: '{professional} cambió tu cita de {service} a {when}.\n\nSi ese horario no te funciona, usa tu enlace personal para cambiarla o cancelarla:\n{link}'
@@ -195,6 +210,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'Tu cita con {professional} se ha cancelado',
       body: '{professional} ha cancelado tu cita de {service} prevista para {when}. Puedes elegir otra hora aquí:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'Tu cita con {professional} se ha cancelado',
+      body: '{professional} ha cancelado tu cita de {service} prevista para {when} y ya no acepta reservas por esta página. Para reservar de nuevo, contacta con {professional} como sueles hacerlo.'
     },
     bookingMoved: {
       subject: 'Tu cita con {professional} ha cambiado',
@@ -238,6 +257,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Your appointment with {professional} was cancelled',
       body: '{professional} cancelled your {service} appointment on {when}. You can choose another time here:\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: 'Your appointment with {professional} was cancelled',
+      body: '{professional} cancelled your {service} appointment on {when} and no longer takes bookings through this page. To book again, contact {professional} the way you usually do.'
+    },
     bookingMoved: {
       subject: 'Your appointment with {professional} was moved',
       body: '{professional} moved your {service} appointment to {when}.\n\nIf that time does not work, use your personal link to change or cancel:\n{link}'
@@ -279,6 +302,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'Il tuo appuntamento con {professional} è stato annullato',
       body: '{professional} ha annullato il tuo appuntamento di {service} previsto per {when}. Puoi scegliere un altro orario qui:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'Il tuo appuntamento con {professional} è stato annullato',
+      body: '{professional} ha annullato il tuo appuntamento di {service} previsto per {when} e non accetta più prenotazioni da questa pagina. Per prenotare di nuovo, contatta {professional} come fai di solito.'
     },
     bookingMoved: {
       subject: 'Il tuo appuntamento con {professional} è stato spostato',
@@ -322,6 +349,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: 'Votre rendez-vous avec {professional} a été annulé',
       body: '{professional} a annulé votre rendez-vous de {service} prévu pour {when}. Vous pouvez choisir un autre horaire ici :\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: 'Votre rendez-vous avec {professional} a été annulé',
+      body: '{professional} a annulé votre rendez-vous de {service} prévu pour {when} et ne prend plus de réservations par cette page. Pour reprendre rendez-vous, contactez {professional} comme d’habitude.'
+    },
     bookingMoved: {
       subject: 'Votre rendez-vous avec {professional} a été déplacé',
       body: "{professional} a déplacé votre rendez-vous de {service} à {when}.\n\nSi cet horaire ne vous convient pas, utilisez votre lien personnel pour le modifier ou l'annuler :\n{link}"
@@ -363,6 +394,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'Ihr Termin bei {professional} wurde abgesagt',
       body: '{professional} hat Ihren Termin für {service} am {when} abgesagt. Hier können Sie eine andere Zeit wählen:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'Ihr Termin bei {professional} wurde abgesagt',
+      body: '{professional} hat Ihren Termin für {service} am {when} abgesagt und nimmt über diese Seite keine Buchungen mehr an. Für einen neuen Termin wenden Sie sich wie gewohnt an {professional}.'
     },
     bookingMoved: {
       subject: 'Ihr Termin bei {professional} wurde verschoben',
@@ -406,6 +441,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: '{professional} ile randevunuz iptal edildi',
       body: '{professional}, {when} tarihli {service} randevunuzu iptal etti. Başka bir zamanı buradan seçebilirsiniz:\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: '{professional} ile randevunuz iptal edildi',
+      body: '{professional}, {when} tarihli {service} randevunuzu iptal etti ve artık bu sayfadan randevu almıyor. Yeniden randevu için {professional} ile her zamanki gibi iletişime geçin.'
+    },
     bookingMoved: {
       subject: '{professional} ile randevunuz değişti',
       body: '{professional}, {service} randevunuzu {when} olarak değiştirdi.\n\nBu zaman uygun değilse kişisel bağlantınızla değiştirebilir veya iptal edebilirsiniz:\n{link}'
@@ -447,6 +486,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'Janji temu Anda dengan {professional} dibatalkan',
       body: '{professional} membatalkan janji temu {service} Anda pada {when}. Anda dapat memilih waktu lain di sini:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'Janji temu Anda dengan {professional} dibatalkan',
+      body: '{professional} membatalkan janji temu {service} Anda pada {when} dan tidak lagi menerima booking lewat halaman ini. Untuk membuat janji lagi, hubungi {professional} seperti biasa.'
     },
     bookingMoved: {
       subject: 'Janji temu Anda dengan {professional} diubah',
@@ -490,6 +533,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
       subject: '{professional} के साथ आपकी अपॉइंटमेंट रद्द हो गई',
       body: '{professional} ने {when} की आपकी {service} अपॉइंटमेंट रद्द कर दी है। आप यहाँ दूसरा समय चुन सकते हैं:\n{link}'
     },
+    bookingCancelledClosed: {
+      subject: '{professional} के साथ आपकी अपॉइंटमेंट रद्द हो गई',
+      body: '{professional} ने {when} की आपकी {service} अपॉइंटमेंट रद्द कर दी है और अब इस पेज से बुकिंग नहीं लेते। फिर से बुक करने के लिए {professional} से वैसे ही संपर्क करें जैसे आप आमतौर पर करते हैं।'
+    },
     bookingMoved: {
       subject: '{professional} के साथ आपकी अपॉइंटमेंट बदल गई',
       body: '{professional} ने आपकी {service} अपॉइंटमेंट {when} पर कर दी है।\n\nअगर यह समय ठीक न हो, तो अपने निजी लिंक से इसे बदलें या रद्द करें:\n{link}'
@@ -531,6 +578,10 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     bookingCancelled: {
       subject: 'تم إلغاء موعدك مع {professional}',
       body: 'ألغى {professional} موعد {service} الخاص بك في {when}. يمكنك اختيار وقت آخر هنا:\n{link}'
+    },
+    bookingCancelledClosed: {
+      subject: 'تم إلغاء موعدك مع {professional}',
+      body: 'ألغى {professional} موعد {service} الخاص بك في {when} ولم يعد يستقبل الحجوزات عبر هذه الصفحة. لحجز موعد جديد، تواصل مع {professional} بالطريقة المعتادة.'
     },
     bookingMoved: {
       subject: 'تم تغيير موعدك مع {professional}',

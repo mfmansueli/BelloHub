@@ -517,11 +517,17 @@
             "failed",
             "skipped"
           ]
+        },
+        "cancelledBookings": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
         }
       },
       "required": [
         "ok",
-        "appleRevocation"
+        "appleRevocation",
+        "cancelledBookings"
       ],
       "additionalProperties": false
     }
@@ -2835,6 +2841,30 @@
           "additionalProperties": false
         }
       ]
+    }
+  },
+  "previewAccountDeletion": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {},
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "upcomingBookings": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "upcomingBookings"
+      ],
+      "additionalProperties": false
     }
   },
   "publishAvailability": {

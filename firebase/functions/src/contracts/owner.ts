@@ -352,5 +352,16 @@ export const deleteAccount = {
     /** A fresh Sign in with Apple authorization code (D44): the server revokes her Apple grant with it. */
     appleAuthorizationCode: z.string().min(10).max(2048).optional()
   }),
-  output: z.strictObject({ ok: z.literal(true), appleRevocation: z.enum(['revoked', 'failed', 'skipped']) })
+  output: z.strictObject({
+    ok: z.literal(true),
+    appleRevocation: z.enum(['revoked', 'failed', 'skipped']),
+    /** ENTRY-04: confirmed visits still to come that were cancelled, each client e-mailed. */
+    cancelledBookings: z.number().int()
+  })
+};
+
+/** ENTRY-04: for the delete offer step, the confirmed visits still to come that deleting would cancel. */
+export const previewAccountDeletion = {
+  input: z.strictObject({}),
+  output: z.strictObject({ upcomingBookings: z.number().int() })
 };

@@ -786,8 +786,14 @@ Owner-written on purpose: it only decides what reaches her own phone. Limit: the
 
 ```ts
 deleteClientServerData: req { phone?: E164; bookingIds?: string[]; portalClientRef?: Uuid }   res { deleted: { bookings: number; mailboxItems: number; requests: number; waitlist: number; portals: number; contacts: number } }
-deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped" }
+deleteAccount:          req { confirm: true; appleAuthorizationCode?: string }   res { ok: true; appleRevocation: "revoked" | "failed" | "skipped"; cancelledBookings: number }
+previewAccountDeletion: req {}   res { upcomingBookings: number }
 ```
+`previewAccountDeletion` (ENTRY-04): for the delete offer step, how many **confirmed** visits still to come deleting
+would cancel (counts only). `deleteAccount` first cancels each of them (`cancelledByPro`, so a second run never
+e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when there is an address (no link: the page and
+the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
+`cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
 `deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
 entries, portal and the stored contact row for the phone (her no-show marks, last form date, "stopped" flag).
 **It does not touch the registration counter or ledger** (deleting never returns a free slot).
@@ -888,6 +894,6 @@ Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
 `cancelBookingByOwner` `moveBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
-`setNotificationPrefs` `deleteClientServerData` `deleteAccount`
+`setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 
 Triggers, jobs, webhooks: `onBookingWritten` `onInboxItemCreated` `cleanupJob` `sendReminders` `appStoreNotifications`

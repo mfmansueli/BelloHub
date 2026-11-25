@@ -84,6 +84,7 @@ export const registerDevice = defineCallable(useCase('registerDevice'));
 export const unregisterDevice = defineCallable(useCase('unregisterDevice'));
 export const setNotificationPrefs = defineCallable(useCase('setNotificationPrefs'));
 export const deleteClientServerData = defineCallable(useCase('deleteClientServerData'), { timeoutSeconds: 300 });
+export const previewAccountDeletion = defineCallable(useCase('previewAccountDeletion'));
 export const deleteAccount = defineCallable(useCase('deleteAccount'), { timeoutSeconds: 540 });
 
 // MARK: - Plain HTTPS

@@ -8,6 +8,7 @@ import { runCleanup } from '../../src/jobs/cleanup.js';
 import { phoneHashOf } from '../../src/lib/emailProof.js';
 import { refs, ts } from '../../src/lib/store.js';
 import { deleteAccount } from '../../src/owner/deleteAccount.js';
+import { previewAccountDeletion } from '../../src/owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../../src/owner/deleteClientServerData.js';
 import { publishPortal } from '../../src/owner/publishPortal.js';
 import { registerDevice } from '../../src/owner/registerDevice.js';
@@ -98,7 +99,7 @@ describe('deleteAccount (D30)', () => {
     }
     expect(await envelopeBlobs(env, pro.uid, footprint.large)).toHaveLength(1);
 
-    expect(await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))).toEqual({ ok: true, appleRevocation: 'skipped' });
+    expect(await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))).toEqual({ ok: true, appleRevocation: 'skipped', cancelledBookings: 2 });
 
     const after = await everything(env.deps.db);
     const stillHers = after.filter(
@@ -112,6 +113,24 @@ describe('deleteAccount (D30)', () => {
     // What may remain is anonymous (rate counters and audit events keyed by hashes) or another professional's.
     const hers = after.filter((found) => !found.path.startsWith('rate/') && !found.path.startsWith('audit/'));
     expect(hers.every((found) => found.path.includes(other.uid) || found.text.includes(other.uid) || found.path.includes('other-pro'))).toBe(true);
+  });
+
+  it('first cancels every confirmed visit still to come and e-mails its client, with no link (ENTRY-04)', async () => {
+    await publishProfileWithIntake(env, pro);
+    const withEmail = asBooked(await book(env, pro, { startsAt: START, client: { ...ANA, email: 'ana@example.com' } }));
+    asBooked(await book(env, pro, { client: BIA, startsAt: LATER }));
+    const past = asBooked(await book(env, pro, { client: { ...BIA, phone: '+5511933330000', email: 'old@example.com' }, startsAt: '2026-10-02T13:00:00.000Z' }));
+    env.clock.set(Date.parse(past.endsAt) + HOUR);
+    expect(await env.call(previewAccountDeletion, {}, ownerContext(pro.uid))).toEqual({ upcomingBookings: 2 });
+    env.mail.sent.length = 0;
+
+    const outcome = (await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))) as { cancelledBookings: number };
+
+    expect(outcome.cancelledBookings).toBe(2);
+    expect(env.mail.sent.map((mail) => mail.to)).toEqual(['ana@example.com']);
+    expect(JSON.stringify(env.mail.sent[0])).not.toContain('/m/');
+    expect(JSON.stringify(env.mail.sent[0])).not.toContain(`/${pro.slug}`);
+    expect(await bookingDoc(env, withEmail.bookingId)).toBeUndefined();
   });
 
   it('never touches another professional\'s data', async () => {
@@ -131,8 +150,8 @@ describe('deleteAccount (D30)', () => {
     await fillAccount();
     await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid));
 
-    expect(await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))).toEqual({ ok: true, appleRevocation: 'skipped' });
-    expect(await env.call(deleteAccount, { confirm: true }, ownerContext('never-existed'))).toEqual({ ok: true, appleRevocation: 'skipped' });
+    expect(await env.call(deleteAccount, { confirm: true }, ownerContext(pro.uid))).toEqual({ ok: true, appleRevocation: 'skipped', cancelledBookings: 0 });
+    expect(await env.call(deleteAccount, { confirm: true }, ownerContext('never-existed'))).toEqual({ ok: true, appleRevocation: 'skipped', cancelledBookings: 0 });
   });
 
   it('requires an explicit confirmation and a signed-in professional', async () => {

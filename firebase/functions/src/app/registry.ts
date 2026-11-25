@@ -5,6 +5,7 @@ import { acknowledgeMailboxItem } from '../owner/acknowledgeMailboxItem.js';
 import { cancelBookingByOwner } from '../owner/cancelBookingByOwner.js';
 import { claimSlug } from '../owner/claimSlug.js';
 import { deleteAccount } from '../owner/deleteAccount.js';
+import { previewAccountDeletion } from '../owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../owner/deleteClientServerData.js';
 import { ensureAccount } from '../owner/ensureAccount.js';
 import { getMailboxItem } from '../owner/getMailboxItem.js';
@@ -64,7 +65,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   moveBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
-  deleteAccount
+  previewAccountDeletion, deleteAccount
 ];
 
 export const USE_CASE_NAMES: readonly string[] = USE_CASES.map((useCase) => useCase.name);
