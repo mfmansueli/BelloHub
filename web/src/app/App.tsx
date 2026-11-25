@@ -107,10 +107,10 @@ function NotFound(): JSX.Element {
 function ManageView({ token, step }: { token: string; step: 'manage' | 'reschedule' | 'cancel' }): JSX.Element {
   return (
     <TokenLayout load={() => api.getBooking(token)} deps={[token, step]} professionalOf={(booking) => booking.professional}>
-      {(booking) => {
+      {(booking, _update, reload) => {
         switch (step) {
           case 'manage':
-            return <ManagePage token={token} booking={booking} />;
+            return <ManagePage token={token} booking={booking} reload={reload} />;
           case 'reschedule':
             return <ReschedulePage token={token} booking={booking} />;
           case 'cancel':

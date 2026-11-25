@@ -10,6 +10,7 @@ import { api } from '../../api/client';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
+import { isStale, markChanged } from '../../app/staleBooking';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Chip } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
@@ -59,6 +60,12 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
       const response = await api.cancelBooking({ token, ...(reason === null ? {} : { reason }), ...(mode === 'allowLate' ? { acceptLateWarning: true } : {}) });
       setDone({ late: response.isLateCancellation });
     } catch (error) {
+      // WEB-18: the booking changed since this page read it: Bk-9 reads it again and says so.
+      if (isStale(error)) {
+        markChanged(token);
+        navigate(manageRoute(token), true);
+        return;
+      }
       setFailure(error);
     } finally {
       setBusy(false);

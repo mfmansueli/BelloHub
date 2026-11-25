@@ -10,6 +10,7 @@ import { ApiError } from '../../api/errors';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
+import { isStale, markChanged } from '../../app/staleBooking';
 import { groupByDay } from '../../app/booking/slotDays';
 import { Button, LinkButton } from '../../components/Button';
 import { FreeDaysCalendar } from '../../components/FreeDaysCalendar';
@@ -95,6 +96,12 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
       else await api.requestReschedule({ token, startsAt: pick, ...(note.trim() === '' ? {} : { note: note.trim() }) });
       setDone({ kind: mode === 'direct' ? 'moved' : 'asked', at: pick });
     } catch (error) {
+      // WEB-18: the booking changed since this page read it: Bk-9 reads it again and says so.
+      if (isStale(error)) {
+        markChanged(token);
+        navigate(manageRoute(token), true);
+        return;
+      }
       if (error instanceof ApiError && error.code === 'slotTaken') {
         setPick(null);
         setAttempt((value) => value + 1);

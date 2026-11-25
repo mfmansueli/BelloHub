@@ -175,6 +175,8 @@
   "bk9.next.text": "Ihre Daten sind schon gespeichert. Sie wählen nur noch eine Zeit.",
   "bk9.missedTitle": "Dieser Termin wurde als nicht wahrgenommen vermerkt.",
   "bk9.missedText": "Sie können jederzeit eine andere Zeit buchen.",
+  "bk9.changed.title": "Dieser Termin hat sich geändert, während die Seite offen war.",
+  "bk9.changed.text": "So sieht er jetzt aus.",
   "bk9.changeOrCancel": "Verschieben oder absagen",
   "bk9.checkin.text": "Erzählen Sie {name}, wie es Ihnen nach dem Besuch geht. Ein Fingertipp genügt.",
   "bk9.checkin.title": "Wie ist es gelaufen?",

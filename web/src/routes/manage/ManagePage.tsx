@@ -12,6 +12,7 @@ import { useState } from 'preact/hooks';
 import { api } from '../../api/client';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
+import { isStale, markChanged, wasChanged } from '../../app/staleBooking';
 import { manageRoute, slugRoute, type Route } from '../../app/router';
 import { Button, ExternalLink, Link } from '../../components/Button';
 import { CalendarSheet } from '../../components/CalendarSheet';
@@ -75,9 +76,11 @@ function statusOf(booking: BookingView, attending: boolean): { kind: StatusKind;
 interface Props {
   readonly token: string;
   readonly booking: BookingView;
+  /** Reads the booking again (WEB-18: after an action found it changed). */
+  readonly reload?: () => void;
 }
 
-export function ManagePage({ token, booking }: Props): JSX.Element {
+export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   const { t } = useI18n();
   const format = useFormatter();
   const pro = booking.professional;
@@ -103,6 +106,16 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
   const [late, setLate] = useState<number | null>(booking.lateByMinutes ?? null);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<unknown>(null);
+  // WEB-18: an action here or on Cl-6 / Cl-9 found the booking changed; the page shows it as it is now.
+  const [changed, setChanged] = useState(() => wasChanged(token));
+  const stale = (error: unknown): boolean => {
+    if (!isStale(error)) return false;
+    markChanged(token);
+    setChanged(true);
+    setFailure(null);
+    reload?.();
+    return true;
+  };
   useDocumentTitle(t('bk9.title'));
 
   const status = statusOf(booking, attend === 'yes');
@@ -175,7 +188,7 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
       await api.confirmPresence(token, Object.keys(clientPayload).length > 0 ? clientPayload : undefined);
       setAttend('yes');
     } catch (error) {
-      setFailure(error);
+      if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
     }
@@ -188,7 +201,7 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
       const response = await api.reportLate(token, minutes);
       setLate(response.lateByMinutes);
     } catch (error) {
-      setFailure(error);
+      if (!stale(error)) setFailure(error);
     } finally {
       setBusy(false);
     }
@@ -247,6 +260,12 @@ export function ManagePage({ token, booking }: Props): JSX.Element {
           </StatusChip>
         </div>
       </div>
+
+      {changed ? (
+        <Notice kind="info" icon="info" live="polite" title={t('bk9.changed.title')} testId="changed">
+          {t('bk9.changed.text')}
+        </Notice>
+      ) : null}
 
       {((request) =>
         request === undefined ? null : (

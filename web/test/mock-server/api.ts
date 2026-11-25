@@ -1016,6 +1016,12 @@ export class MockApi {
       }));
   }
 
+  /** WEB-18: the professional changes a booking while the client's page is open. */
+  setStatus(bookingId: string, status: BookingStatus): void {
+    const booking = this.bookings.get(bookingId);
+    if (booking !== undefined) booking.status = status;
+  }
+
   seedExpired(slug: string): string {
     this.scenario(slug);
     const value = token();

@@ -316,6 +316,32 @@ test.describe('cancelling (Cl-6)', () => {
   });
 });
 
+test.describe('the booking changed while the page was open (WEB-18)', () => {
+  test('cancelling a visit she already canceled goes back to Bk-9, which shows it as it is now', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token, bookingId } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/cancel`);
+    await expect(page.getByTestId('confirm-cancel')).toBeVisible();
+    await mock.setStatus(bookingId, 'cancelledByPro');
+    await page.getByTestId('confirm-cancel').click();
+    await expect(page).toHaveURL(new RegExp(`/m/${token}$`));
+    await expect(page.getByTestId('changed')).toContainText('This appointment changed while the page was open.');
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('error')).toHaveCount(0);
+  });
+
+  test('"Yes, I will be there" on a visit she canceled reloads Bk-9 in place', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token, bookingId } = await mock.seed({ slug, startsInMinutes: 20 * HOUR });
+    await open(page, `/m/${token}`);
+    await mock.setStatus(bookingId, 'cancelledByPro');
+    await page.getByTestId('attend-yes').click();
+    await expect(page.getByTestId('changed')).toBeVisible();
+    await expect(page.getByTestId('cancelled')).toBeVisible();
+    await expect(page.getByTestId('attend')).toHaveCount(0);
+  });
+});
+
 test.describe('a late cancellation that counts (JOURNEY-15)', () => {
   test('the booking that carries the rule warns before, on Bk-9 and on the done screen', async ({ page, mock, slugFor }) => {
     const slug = slugFor('maria');

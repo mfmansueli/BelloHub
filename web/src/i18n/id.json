@@ -171,6 +171,8 @@
   "bk9.next.text": "Data Anda sudah tersimpan. Tinggal pilih satu jam.",
   "bk9.missedTitle": "Janji ini dicatat sebagai tidak hadir.",
   "bk9.missedText": "Anda bisa membuat janji di jam lain kapan saja.",
+  "bk9.changed.title": "Janji ini berubah saat halaman sedang terbuka.",
+  "bk9.changed.text": "Berikut keadaannya sekarang.",
   "bk9.changeOrCancel": "Jadwalkan ulang atau batalkan",
   "bk9.checkin.text": "Ceritakan ke {name} bagaimana perasaan Anda setelah kunjungan. Cukup satu ketukan.",
   "bk9.checkin.title": "Bagaimana kunjungannya?",

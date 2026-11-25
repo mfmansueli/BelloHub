@@ -175,6 +175,8 @@
   "bk9.next.text": "I tuoi dati sono già salvati. Devi solo scegliere un orario.",
   "bk9.missedTitle": "Questo appuntamento risulta mancato.",
   "bk9.missedText": "Puoi prenotare un altro orario quando vuoi.",
+  "bk9.changed.title": "Questo appuntamento è cambiato mentre la pagina era aperta.",
+  "bk9.changed.text": "Ecco com'è adesso.",
   "bk9.changeOrCancel": "Spostare o annullare",
   "bk9.checkin.text": "Racconta a {name} come ti senti dopo la visita. Basta un tocco.",
   "bk9.checkin.title": "Com'è andata?",

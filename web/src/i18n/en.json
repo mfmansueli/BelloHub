@@ -175,6 +175,8 @@
   "bk9.next.text": "Your details are saved, so you only choose a time.",
   "bk9.missedTitle": "This appointment was marked as missed.",
   "bk9.missedText": "You can book another time whenever you like.",
+  "bk9.changed.title": "This appointment changed while the page was open.",
+  "bk9.changed.text": "Here it is as it is now.",
   "bk9.changeOrCancel": "Change or cancel",
   "bk9.checkin.text": "Tell {name} how you feel after your visit. One tap is enough.",
   "bk9.checkin.title": "How did it go?",

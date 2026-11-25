@@ -175,6 +175,8 @@
   "bk9.next.text": "Tus datos ya están guardados. Solo elige un horario.",
   "bk9.missedTitle": "Esta cita quedó registrada como inasistencia.",
   "bk9.missedText": "Puedes reservar otro horario cuando quieras.",
+  "bk9.changed.title": "Esta cita cambió mientras la página estaba abierta.",
+  "bk9.changed.text": "Así está ahora.",
   "bk9.changeOrCancel": "Cambiar o cancelar",
   "bk9.checkin.text": "Cuéntale a {name} cómo te sientes después de tu visita. Basta un toque.",
   "bk9.checkin.title": "¿Cómo te fue?",

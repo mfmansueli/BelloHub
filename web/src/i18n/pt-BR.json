@@ -175,6 +175,8 @@
   "bk9.next.text": "Seus dados já estão salvos. É só escolher um horário.",
   "bk9.missedTitle": "Este agendamento foi registrado como falta.",
   "bk9.missedText": "Você pode agendar outro horário quando quiser.",
+  "bk9.changed.title": "Este agendamento mudou enquanto a página estava aberta.",
+  "bk9.changed.text": "Veja como ele está agora.",
   "bk9.changeOrCancel": "Remarcar ou cancelar",
   "bk9.checkin.text": "Conte a {name} como você está depois do atendimento. Um toque basta.",
   "bk9.checkin.title": "Como foi?",

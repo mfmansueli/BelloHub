@@ -175,6 +175,8 @@
   "bk9.next.text": "Vos informations sont déjà enregistrées. Il ne reste qu'à choisir un créneau.",
   "bk9.missedTitle": "Ce rendez-vous a été noté comme manqué.",
   "bk9.missedText": "Vous pouvez réserver un autre créneau quand vous voulez.",
+  "bk9.changed.title": "Ce rendez-vous a changé pendant que la page était ouverte.",
+  "bk9.changed.text": "Le voici tel qu'il est maintenant.",
   "bk9.changeOrCancel": "Déplacer ou annuler",
   "bk9.checkin.text": "Dites à {name} comment vous vous sentez après la visite. Un seul geste suffit.",
   "bk9.checkin.title": "Comment ça s'est passé ?",

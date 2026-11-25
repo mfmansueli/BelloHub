@@ -175,6 +175,8 @@
   "bk9.next.text": "Os seus dados já estão guardados. Basta escolher um horário.",
   "bk9.missedTitle": "Esta marcação foi registada como falta.",
   "bk9.missedText": "Pode marcar outro horário quando quiser.",
+  "bk9.changed.title": "Esta marcação mudou enquanto a página estava aberta.",
+  "bk9.changed.text": "Veja como está agora.",
   "bk9.changeOrCancel": "Alterar ou desmarcar",
   "bk9.checkin.text": "Diga a {name} como se sente depois da visita. Basta um toque.",
   "bk9.checkin.title": "Como correu?",
