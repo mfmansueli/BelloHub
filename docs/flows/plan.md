@@ -31,6 +31,8 @@ P0 1, P1 17, P2 53, P3 30. The 13 "decision" rows were all answered by the owner
 | 3 | From the flow/work copy review: a tapped undo after its 15 minutes says "This can only be undone right after the change" instead of the generic save error; prune the unused incident.needsSymptom key; the client page still says no-show after her undo until the server can restore the booking | WORK-06 | next |
 | 3 | What wave 2 leaves: P3 rows of clients, daily-work and client-web, and every "left" line in the wave-2 notes | | next |
 | 3 | Map C: entry and account, Home, Alerts, Privacy, journeys.md; its items enter this plan | | next |
+| 3 | From map C (docs/flows/entry-and-account.md, home-and-alerts.md, journeys.md): w3-entry (new slice) HOME-01, HOME-02 app side, HOME-03, HOME-04, ENTRY-02, ENTRY-06, ENTRY-08, PRIV-01, PRIV-02, PRIV-03, PRIV-05, ENTRY-09; w3-settings ENTRY-01, ENTRY-03, ENTRY-07; w3-server HOME-02 (D67) and ENTRY-04; w3-legal PRIV-01 facts | map C | running |
+| 4 | From map C: HOME-05..09, PRIV-04 (complete Export all), ENTRY-05 (reinstall or new iPhone without a backup, two-iPhone check), JOURNEY-01 (data request round trip), the four unmapped journeys (a working day, a client who disappears, a reaction after a procedure, online reschedule and cancel), StoreKit edge states | map C | after 3 |
 | 4 | Treatment plans (D62-9): create a plan on the client, visits linked to it, progress and the rebook reminder | WORK-01 | after 3 |
 | 5 | Launch readiness, code side: records synced to her private iCloud (D2; CloudKit is off today, so the records live only on the iPhone and in her iPhone backup) after H2 schema and H3 two-iPhone checks; the production Firebase project wired once it exists (H-list item 10); Sign in with Apple live once its key exists (item 6); StoreKit products checked against App Store Connect (items 1-2); final `full` + `check-warnings.sh` | D2, docs/14 | after 4 |
 
@@ -47,4 +49,5 @@ Wave 3 slices (2026-11-25), one worktree each under .claude/worktrees/, branch f
 - w3-settings: settings, setup and account (sign-in phone row, WhatsApp in Business setup, SET-05 warning, SET-12, 18,
   19, 21, 25, D65 regions.json wave values, ar leftover, P3 rows of business-settings).
 - w3-legal: legal texts version 2026-11 written by the copywriter, facts checked against the code.
-- w3-map-c: audit of entry and account, Home, Alerts, Privacy and journeys.md (docs only); its items join wave 3 or 4.
+- w3-map-c: audit of entry and account, Home, Alerts, Privacy and journeys.md (docs only); merged, 24 rows.
+- w3-entry: Home, Alerts badge, booking request answers, notification permission, Locked, Storage unavailable, Privacy (map C rows).

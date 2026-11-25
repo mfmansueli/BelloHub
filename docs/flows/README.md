@@ -21,10 +21,11 @@ and what is still a dead end. Started 2026-11-25 after the flow audit (`docs/rev
 ## Files
 | File | Area |
 |---|---|
-| `entry-and-account.md` | Welcome, sign-in, setup, Locked, session, account, plan and paywall |
-| `daily-work.md` | Home, Calendar, Appointment, New appointment, visit record, follow-ups, Alerts and inbox, notifications |
+| `entry-and-account.md` | Welcome, sign-in, setup, Locked, session, account deletion, plan and paywall as a flow, Privacy and security, backup key, Export all |
+| `daily-work.md` | Calendar, Appointment, New appointment, visit record, follow-ups |
+| `home-and-alerts.md` | Home, Alerts, the inbox (requests, reschedules, waitlist), every notification and where its tap lands |
 | `clients.md` | Clients list, profile, knowledge, records and history, health forms, messages, export |
-| `business-settings.md` | More: profile, services, booking page and link, hours, notifications, privacy, language, tags, record fields, personalization, help |
+| `business-settings.md` | More: profile, services, booking page and link, hours, notifications, language, tags, record fields, personalization, help |
 | `client-web.md` | Client web app: booking, manage, rebook, portal, forms, e-mails |
 | `journeys.md` | End-to-end journeys across screens and systems (below) |
 | `backlog.md` | Every open item, prioritized, with its status and owner decision if any |
@@ -43,10 +44,11 @@ Copy issues: <for the copywriter>
 ```
 
 ## Journeys (journeys.md)
-1. A new client books through the link, gets approved, comes, is recorded, receives her care tips, rebooks.
-2. A working day: morning summary, visits in order, late client, no-show, closing the day.
-3. A client who disappears: follow-up reminder, message, return.
-4. A reaction after a procedure: client reports it, the professional records and follows up.
-5. A client reschedules or cancels online, inside and outside the window.
-6. From the first client to the 11th: free registrations, the Pro offer, after the purchase.
-7. A new iPhone or a reinstall: sign-in, the records come back.
+Mapped (J1-J7): first day to the first online booking; a web booking to the visit closed and the check-in (covers
+"a new client books, gets approved, comes, is recorded, receives her care tips"); a regular client comes back; a
+client asks for her data; she changes iPhone (covers "a new iPhone or a reinstall"); the 11th client and the plan;
+she deletes her account. Still to map:
+1. A working day: morning summary, visits in order, late client, no-show, closing the day.
+2. A client who disappears: follow-up reminder, message, return.
+3. A reaction after a procedure: client reports it, the professional records and follows up (J2 covers the start).
+4. A client reschedules or cancels online, inside and outside the window.
