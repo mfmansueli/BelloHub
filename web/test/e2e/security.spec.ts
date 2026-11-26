@@ -5,6 +5,8 @@
 
 import { createHash } from 'node:crypto';
 
+import { test as bare } from '@playwright/test';
+
 import { bookEverything } from './flows';
 import { expect, open, tap, test } from './support';
 
@@ -16,7 +18,7 @@ test.describe('response headers', () => {
     expect(page.status()).toBe(200);
 
     const csp = headers['content-security-policy'] ?? '';
-    for (const directive of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'"]) {
+    for (const directive of ["default-src 'none'", "script-src 'self'", "style-src 'self'", "connect-src 'self'", "frame-ancestors 'none'", "base-uri 'none'", "object-src 'none'", "require-trusted-types-for 'script'", "trusted-types 'none'"]) {
       expect(csp, directive).toContain(directive);
     }
     // No way back in: no inline code, no eval, no wildcard, no remote host anywhere in the policy.
@@ -27,6 +29,7 @@ test.describe('response headers', () => {
     expect(headers['strict-transport-security']).toMatch(/max-age=\d{8,}/);
     expect(headers['permissions-policy']).toMatch(/camera=\(\)/);
     expect(headers['permissions-policy']).toMatch(/geolocation=\(\)/);
+    expect(headers['permissions-policy']).toMatch(/browsing-topics=\(\)/);
     expect(headers['cross-origin-opener-policy']).toBe('same-origin');
     expect(headers['set-cookie']).toBeUndefined();
 
@@ -99,6 +102,31 @@ test.describe('the document', () => {
       expect(createHash('sha256').update(body).digest('hex'), path).toBe(hash);
     }
     expect(list).toMatch(/bundle {2}sha256:[0-9a-f]{64}/);
+  });
+});
+
+// Trusted Types (SEC-25): the page has no HTML sink, so the policy allows no sink at all and no policy may be created.
+// The guarded `test` fails on any CSP violation, and this test makes one on purpose, so it uses Playwright's own.
+bare.describe('Trusted Types', () => {
+  bare('the browser refuses a string written as HTML and refuses to create a policy', async ({ page, browserName }) => {
+    bare.skip(browserName !== 'chromium', 'Playwright WebKit enforces Trusted Types only in newer builds; Chromium proves the header works');
+    await page.goto('/');
+    const outcome = await page.evaluate(() => {
+      const result = { html: 'allowed', policy: 'allowed' };
+      try {
+        // A string-to-HTML sink, as innerHTML is (which the lint forbids even here).
+        document.createRange().createContextualFragment('<b>x</b>');
+      } catch (error) {
+        result.html = (error as Error).name;
+      }
+      try {
+        (window as unknown as { trustedTypes: { createPolicy(name: string, rules: object): unknown } }).trustedTypes.createPolicy('any', {});
+      } catch (error) {
+        result.policy = (error as Error).name;
+      }
+      return result;
+    });
+    expect(outcome).toEqual({ html: 'TypeError', policy: 'TypeError' });
   });
 });
 
