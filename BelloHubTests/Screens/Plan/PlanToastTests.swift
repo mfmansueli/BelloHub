@@ -63,7 +63,7 @@ struct PlanToastTests {
         await viewModel.manageAsync()
 
         #expect(probe.kind == .problem)
-        #expect(probe.message == PlanViewModel.manageFailedText)
+        #expect(probe.message == SettingsToastText.manageSubscriptionsFailed)
         #expect(probe.actionTitle == nil)
     }
 }

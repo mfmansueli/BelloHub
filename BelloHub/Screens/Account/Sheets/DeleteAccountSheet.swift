@@ -17,6 +17,7 @@ struct DeleteAccountSheet: View {
     @Environment(\.locale) private var locale
     /// Optional so previews without a store still build; the app always provides one.
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
+    @Environment(ToastService.self) private var toasts
     @State private var showsExport = false
 
     var body: some View {
@@ -47,8 +48,16 @@ struct DeleteAccountSheet: View {
                 content: { NavigationStack { ExportAllView() } }
             )
         }
+        // Manage subscriptions can fail while the sheet stays open: its problem toast is drawn here (S03).
+        .toastHost(inPresentation: true)
         .presentationBackground(Palette.bg)
         .interactiveDismissDisabled(viewModel.isDeleting || isDone)
+    }
+
+    /// S03: the App Store sheet that does not open used to do nothing; she is told, and the button is still there.
+    private func manageSubscription() async {
+        guard let subscription, !(await subscription.manageSubscription()) else { return }
+        toasts.show(SettingsToastText.manageSubscriptionsFailed, kind: .problem)
     }
 
     private var isDone: Bool {
@@ -99,7 +108,7 @@ struct DeleteAccountSheet: View {
                 style: .info, title: "account.delete.subscription.title", message: "account.delete.subscription.message"
             )
             .accessibilityIdentifier("deleteAccount.subscriptionNotice")
-            Button { Task { await subscription?.manageSubscription() } } label: {
+            Button { Task { await manageSubscription() } } label: {
                 Text("plan.manage")
             }
             .buttonStyle(.belloSecondary)

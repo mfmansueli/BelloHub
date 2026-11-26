@@ -26,6 +26,13 @@ enum SettingsToastText {
         String(interface: LocalizedStringResource("toast.settings.linkCopied", defaultValue: "Link copied"))
     }
 
+    /// The App Store's subscriptions sheet could not open (Plan, and the Delete account step).
+    static var manageSubscriptionsFailed: String {
+        String(interface: LocalizedStringResource(
+            "toast.plan.manageFailed", defaultValue: "Couldn't open your subscriptions"
+        ))
+    }
+
     /// A text other than the link is on the clipboard.
     static var copied: String {
         String(interface: LocalizedStringResource("toast.settings.copied", defaultValue: "Copied"))

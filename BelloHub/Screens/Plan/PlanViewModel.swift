@@ -127,7 +127,7 @@ final class PlanViewModel {
     /// The App Store's sheet is the result; when it cannot open, nothing on screen would say so (toasts.md S44).
     func manageAsync() async {
         guard !(await subscription.manageSubscription()) else { return }
-        toasts?.show(Self.manageFailedText, kind: .problem)
+        toasts?.show(SettingsToastText.manageSubscriptionsFailed, kind: .problem)
     }
 
     func dismissNotice() {
@@ -185,11 +185,5 @@ final class PlanViewModel {
 
     static var restoredText: String {
         String(interface: LocalizedStringResource("toast.plan.restored", defaultValue: "Purchases restored"))
-    }
-
-    static var manageFailedText: String {
-        String(interface: LocalizedStringResource(
-            "toast.plan.manageFailed", defaultValue: "Couldn't open your subscriptions"
-        ))
     }
 }
