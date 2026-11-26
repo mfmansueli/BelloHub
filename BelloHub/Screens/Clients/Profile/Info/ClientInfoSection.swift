@@ -141,6 +141,8 @@ struct ClientInfoSection: View {
             Text(verbatim: value).font(Typography.body).foregroundStyle(Palette.ink)
                 .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
                 .textSelection(.enabled)
+                // Selectable text stays its own accessibility element; the identifier names it for the audit.
+                .accessibilityIdentifier("clientRecord.info.value")
         }
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         .padding(.horizontal, Spacing.md)

@@ -155,8 +155,7 @@ final class ClientsAuditUITests: XCTestCase {
         if oneLineFields.contains(where: { element.identifier.lowercased().contains($0) }) { return true }
         // The record's Details values (phone, e-mail, dates) wrap at the default size and stack under their label at
         // accessibility sizes (`ClientInfoSection.row`), so nothing is cut.
-        let details = app.element("clientRecord.info.detailsCard").frame
-        if element.identifier.isEmpty, !details.isEmpty, details.contains(center) { return true }
+        if element.identifier == "clientRecord.info.value" { return true }
         let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
         return element.label.unicodeScalars.contains { scalar in
             fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
