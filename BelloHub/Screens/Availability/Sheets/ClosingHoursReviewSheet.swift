@@ -55,6 +55,8 @@ struct ClosingHoursReviewSheet: View {
             }
             .safeAreaInset(edge: .bottom) { saveButton }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .agendaSheet(item: $agendaSheet)
@@ -98,9 +100,10 @@ struct ClosingHoursReviewSheet: View {
         Button {
             isSaving = true
             Task {
-                await viewModel.confirmPendingChange()
+                // Closes only when the hours were saved; a failure stays here with its problem toast (S13).
+                let saved = await viewModel.confirmPendingChange()
                 isSaving = false
-                dismiss()
+                if saved { dismiss() }
             }
         } label: {
             if isSaving { ProgressView() } else { Text("availability.review.save") }

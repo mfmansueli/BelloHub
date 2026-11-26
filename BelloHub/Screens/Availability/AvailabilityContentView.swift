@@ -22,10 +22,10 @@ struct AvailabilityContentView: View {
 
     init(
         service: BookingSetupService, timeZoneID: String, firstWeekday: Int?,
-        appointments: AppointmentService? = nil, vault: VaultService? = nil
+        appointments: AppointmentService? = nil, vault: VaultService? = nil, toasts: ToastService? = nil
     ) {
         _viewModel = State(initialValue: AvailabilityViewModel(
-            service: service, timeZoneID: timeZoneID, appointments: appointments, vault: vault
+            service: service, timeZoneID: timeZoneID, appointments: appointments, vault: vault, toasts: toasts
         ))
         weekStart = firstWeekday
     }
@@ -312,4 +312,5 @@ extension AvailabilityContentView {
             timeZoneID: "America/Sao_Paulo", firstWeekday: 1
         )
     }
+    .environment(ToastService())
 }
