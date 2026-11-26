@@ -57,7 +57,7 @@ BelloHub/
 │   └── SupportFiles/      BelloHubApp, AppDelegate (UIApplicationDelegateAdaptor for push), LaunchOptions, BelloHub.entitlements, PrivacyInfo.xcprivacy, Localizable.xcstrings, InfoPlist.xcstrings, Assets.xcassets
 ├── BelloHubTests/         Fakes/ (Fake*, InMemory*), mirrors the app folders, Vectors/ (crypto test vectors)
 ├── BelloHubUITests/       one file per user flow
-├── Config/                *.xcconfig (+ Config/Firebase/{Dev,Staging,Prod}/GoogleService-Info.plist), TestPlans/
+├── Config/                *.xcconfig (backend per configuration, D78), TestPlans/
 ├── firebase/              firebase.json, firestore.rules, firestore.indexes.json, storage.rules, functions/ (TS), emulator tests
 ├── web/                   the Preact client app (src/, test/, vectors/, vite.config.ts)
 ├── scripts/               existing wrappers + e2e-local.sh, check-strings.sh, fetch-fonts.sh, fetch-wordlist.sh
@@ -152,8 +152,8 @@ All `UserDefaults` keys in `enum DefaultsKey`. Secrets, key material and tokens 
 
 ## 7. Configuration, environments, flags
 
-- `Config/*.xcconfig` only (never `project.pbxproj`). Add `Config/Dev.xcconfig`, `Staging.xcconfig`, `Prod.xcconfig` layered over `Project.xcconfig`, exposing via `Info.plist` keys: `BELLO_ENV`, `BELLO_WEB_BASE_URL`, `BELLO_FIREBASE_PLIST`. `AppConfig` reads them.
-- Firebase config files per environment under `Config/Firebase/<Env>/GoogleService-Info.plist`; a build phase script (or a single `FirebaseApp.configure(options:)` call that loads the plist chosen by `AppConfig`) selects the right one. Do not commit service-account keys (client plists are not secrets).
+- `Config/*.xcconfig` only (never `project.pbxproj`). The backend is chosen per build configuration in `Config/App.xcconfig` (`BELLO_FIREBASE_PROJECT_ID`, `BELLO_FIREBASE_OPTIONS_FILE`, `BELLO_FUNCTIONS_BASE_URL` with `[config=Release]` lines; `BELLO_WEB_BASE_URL`), exposed through `Config/App-Info.plist` and read by `ServerConfig` (`Models/Booking`). D78: Debug and Release both use the dev project `bello-hub` until the production project exists; `BELLO_PROD_FIREBASE_PROJECT_ID` holds the placeholder `PRODUCTION_PROJECT_NOT_SET`, which `scripts/check-backend-config.sh` and `ServerConfigTests` refuse.
+- Firebase client options per project in `BelloHub/SupportFiles/GoogleService-Info-<Env>.plist` (today only `-Dev`); `FirebaseBootstrap` calls `FirebaseApp.configure(options:)` with the file the configuration names, and no default `GoogleService-Info.plist` is bundled (`GoogleServiceInfoTests`). Do not commit service-account keys (client plists are not secrets).
 - Feature flags (`FeatureFlags`): `cloudAssist` (always false in v1, D23), `whatsAppAutomation` (D31, from Remote Config), `googleCalendar` (false), `teamPlan` (false). Defaults compiled in; Remote Config may override; the app works offline with the defaults.
 - Launch arguments (DEBUG only, parsed once in `SupportFiles/LaunchOptions.swift`): `-uiTesting`, `-uiSeed <fixture>`, `-uiLocale <id>`, `-uiOffline`, `-uiICloudFull`, `-uiNoAI`, `-uiLocked`, `-uiTimeTravel <ISO8601>`, `-designCatalog`. Fixtures come from the prototype's demo data (`design/PROTOTYPE-NOTES.md`).
 
