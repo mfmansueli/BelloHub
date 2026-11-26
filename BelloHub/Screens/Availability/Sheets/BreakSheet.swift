@@ -21,6 +21,7 @@ struct BreakSheet: View {
     @State private var issue: AvailabilityIssue?
     @State private var isSaving = false
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
 
     init(index: Int?, rule: BreakRule?, viewModel: AvailabilityViewModel, formatters: Formatters, weekdays: [Int]) {
         self.index = index
@@ -136,8 +137,9 @@ struct BreakSheet: View {
         guard !isSaving else { return }
         isSaving = true
         let rule = BreakRule(weekday: weekday, startMinutes: startMinutes, endMinutes: endMinutes, label: label)
+        let fallback = LocalizedStringResource("availability.break.defaultLabel", defaultValue: "Break")
+            .resolved(in: locale)
         Task {
-            let fallback = String(localized: "availability.break.defaultLabel", defaultValue: "Break")
             issue = await viewModel.saveBreak(rule, at: index, fallbackLabel: fallback)
             isSaving = false
             if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }

@@ -44,10 +44,10 @@ final class BookingSetupEditor {
             return true
         } catch {
             adoptStored()
-            saveErrorMessage = String(
-                localized: "bookingSetup.error.save",
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "bookingSetup.error.save",
                 defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-            )
+            ))
             return false
         }
     }

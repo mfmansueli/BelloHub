@@ -23,7 +23,7 @@ struct VisitBookingLinkCard: View {
     private func linked(_ booking: Appointment) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Text(LocalizedStringResource(
-                "treatmentFlow.booking.linked", defaultValue: "Linked to the booking at \(label(booking))."
+                "treatmentFlow.booking.linked", defaultValue: "Linked to the appointment at \(label(booking))."
             ).localized(in: locale))
                 .font(Typography.body).foregroundStyle(Palette.ink)
             if viewModel.canChangeBooking {

@@ -211,12 +211,12 @@ final class BookingSettingsViewModel {
                 hasReadServices = true
             }
         } catch {
-            errorMessage = String(
-                localized: "bookingSetup.error.load",
+            errorMessage = String(interface: LocalizedStringResource(
+                "bookingSetup.error.load",
                 defaultValue: """
                 We could not read your booking settings. Check that your iPhone is unlocked and try again.
                 """
-            )
+            ))
         }
     }
 
@@ -319,10 +319,10 @@ final class BookingSettingsViewModel {
             try await service.saveAvailability(updated)
         } catch {
             availability = service.availability
-            availabilityErrorMessage = String(
-                localized: "bookingSetup.error.save",
+            availabilityErrorMessage = String(interface: LocalizedStringResource(
+                "bookingSetup.error.save",
                 defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-            )
+            ))
         }
     }
 }

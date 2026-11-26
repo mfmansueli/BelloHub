@@ -43,8 +43,8 @@ enum PublishStatusText {
             LocalizedStringResource(
                 "publish.blocked.needsService",
                 defaultValue: """
-                Your page is online but takes no bookings, because no service is switched on. Switch a service on \
-                and bookings open again by themselves.
+                Your page is online but takes no bookings, because no service is switched on. Switch on a service \
+                and clients can book again.
                 """
             )
         default:

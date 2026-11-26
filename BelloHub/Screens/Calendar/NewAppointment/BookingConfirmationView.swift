@@ -34,7 +34,7 @@ struct BookingConfirmationView: View {
         ScrollView {
             VStack(spacing: Spacing.md) {
                 SuccessSeal(size: 72).padding(.top, Spacing.lg)
-                Text(LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked!"))
+                Text(LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked."))
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("newAppointment.booked.title")

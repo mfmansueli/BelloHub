@@ -161,16 +161,16 @@ final class AddOnsViewModel {
     // MARK: - Messages
 
     private static var loadFailure: String {
-        String(
-            localized: "addOns.error.load",
+        String(interface: LocalizedStringResource(
+            "addOns.error.load",
             defaultValue: "We could not read your add-ons. Check that your iPhone is unlocked and try again."
-        )
+        ))
     }
 
     private static var saveFailure: String {
-        String(
-            localized: "addOns.error.save",
+        String(interface: LocalizedStringResource(
+            "addOns.error.save",
             defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-        )
+        ))
     }
 }
