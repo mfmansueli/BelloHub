@@ -21,7 +21,7 @@ import { FreeDaysCalendar } from '../../components/FreeDaysCalendar';
 import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { Avatar, Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
-import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
+import { MessageButton, MessagePro, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -246,7 +246,11 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           <Button variant="secondary" inline onClick={() => { setAttempt((value) => value + 1); }}>{t('common.retry')}</Button>
         </div>
       ) : load.status === 'ready' && freeDays.size === 0 ? (
-        <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+        // WEB-20: "message {name}" comes with the button (or the calm line), as on Cl-9.
+        <div class="stack-sm">
+          <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+          <MessagePro url={message} name={pro.firstName} variant="secondary" />
+        </div>
       ) : (
         <>
           <FreeDaysCalendar
