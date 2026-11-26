@@ -5,7 +5,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
 
-import { expect, open, test } from './support';
+import { expect, noHorizontalScroll, open, test } from './support';
 
 async function scan(page: Page, label: string): Promise<void> {
   const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
@@ -27,6 +27,14 @@ for (const locale of ['en-US', 'ar'] as const) {
         if (browserName === 'chromium') await scan(page, path);
       }
       await expect(page.locator('html')).toHaveAttribute('dir', locale === 'ar' ? 'rtl' : 'ltr');
+    });
+
+    test('they fit a 320 px wide screen without horizontal scrolling (WCAG 1.4.10)', async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 640 });
+      for (const path of ['/help', '/terms', '/accessibility']) {
+        await open(page, path);
+        await noHorizontalScroll(page);
+      }
     });
   });
 }
