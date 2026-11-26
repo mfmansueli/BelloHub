@@ -8,59 +8,56 @@ import Foundation
 import Testing
 
 /// A toast never names a client or shows anything from a record (D76, docs/plans/toasts.md section 1.10): the only
-/// arguments a `toast.*` key may take are counts. Read from the committed String Catalog, so a new key is checked the
-/// moment it is merged.
+/// arguments a `toast.*` key may take are counts. Read from the compiled catalog in the app bundle (the unit tests run
+/// inside the app), because the simulator may not read the checkout's own folder.
 @Suite("Toast strings")
 struct ToastStringsTests {
     private static let localizations = [
         "en", "en-GB", "pt-BR", "pt-PT", "es-MX", "es-419", "es", "it", "fr", "de", "tr", "id", "hi", "ar"
     ]
 
-    private static func catalog() throws -> [String: Any] {
-        let url = URL(filePath: #filePath)
-            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-            .deletingLastPathComponent()
-            .appending(path: "BelloHub/SupportFiles/Localizable.xcstrings")
-        let data = try Data(contentsOf: url)
-        let root = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
-        return try #require(root["strings"] as? [String: Any])
+    /// One compiled table of a localization: `strings` for plain texts, `stringsdict` for plurals.
+    private static func table(_ type: String, localization: String) -> [String: Any] {
+        guard
+            let path = Bundle.main.path(
+                forResource: "Localizable", ofType: type, inDirectory: nil, forLocalization: localization
+            ),
+            let dictionary = NSDictionary(contentsOfFile: path) as? [String: Any]
+        else { return [:] }
+        return dictionary
     }
 
-    /// Every text of an entry: plain values and every plural or device variation.
-    private static func values(of node: Any) -> [String] {
-        guard let dictionary = node as? [String: Any] else { return [] }
-        var found: [String] = []
-        if let unit = dictionary["stringUnit"] as? [String: Any], let value = unit["value"] as? String {
-            found.append(value)
-        }
-        for (key, child) in dictionary where key != "stringUnit" {
-            found += values(of: child)
-        }
-        return found
+    /// Every text inside a value: a plain string, or each plural form of a stringsdict entry.
+    private static func texts(in value: Any) -> [String] {
+        if let text = value as? String { return [text] }
+        guard let dictionary = value as? [String: Any] else { return [] }
+        return dictionary.values.flatMap { texts(in: $0) }
     }
 
     @Test("No toast.* text in any localization carries a text argument, only counts")
-    func toastKeysTakeOnlyCounts() throws {
-        let strings = try Self.catalog()
-        let keys = strings.keys.filter { $0.hasPrefix("toast.") }
-        #expect(!keys.isEmpty)
+    func toastKeysTakeOnlyCounts() {
         let textArgument = /%(\d+\$)?@/
-        for key in keys {
-            for value in Self.values(of: strings[key] as Any) {
-                #expect(value.firstMatch(of: textArgument) == nil, "\(key) has a text argument: \(value)")
+        var checked = 0
+        for localization in Self.localizations {
+            let entries = Self.table("strings", localization: localization)
+                .merging(Self.table("stringsdict", localization: localization)) { plain, _ in plain }
+            for (key, value) in entries where key.hasPrefix("toast.") {
+                checked += 1
+                for text in Self.texts(in: value) {
+                    #expect(text.firstMatch(of: textArgument) == nil, "\(key) (\(localization)) has a text argument")
+                }
             }
         }
+        #expect(checked > 0, "no toast.* key was found in the bundle")
     }
 
     @Test("Every button title exists in all fourteen localizations")
-    func buttonTitlesAreLocalized() throws {
-        let strings = try Self.catalog()
-        for title in ToastAction.Title.allCases {
-            let key = "toast.action.\(title.rawValue)"
-            let entry = try #require(strings[key] as? [String: Any], "\(key) is missing")
-            let localized = try #require(entry["localizations"] as? [String: Any])
-            for localization in Self.localizations {
-                #expect(localized[localization] != nil, "\(key) has no \(localization)")
+    func buttonTitlesAreLocalized() {
+        for localization in Self.localizations {
+            let entries = Self.table("strings", localization: localization)
+            for title in ToastAction.Title.allCases {
+                let key = "toast.action.\(title.rawValue)"
+                #expect(entries[key] != nil, "\(key) has no \(localization)")
             }
         }
     }
