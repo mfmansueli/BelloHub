@@ -694,6 +694,20 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
   gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
   nothing when there are none or the server cannot say).
+- **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
+  appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
+  title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
+  them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
+  booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
+  field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Quick answers
+  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
+  again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
+  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
+  row read "x of 10 free registrations used" (`plan.registrations`); a plan bought in the paywall closes it. A
+  message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
+  `quickReplyEditor.noLinkNote`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.

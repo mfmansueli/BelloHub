@@ -11,9 +11,11 @@ struct PlanView: View {
     let mode: PlanViewModel.Mode
 
     @Environment(SubscriptionService.self) private var subscription
+    @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
 
     var body: some View {
-        PlanContentView(subscription: subscription, mode: mode)
+        PlanContentView(subscription: subscription, mode: mode, registrations: registration?.usage)
+            .task { await registration?.refreshUsage() }
     }
 }
 

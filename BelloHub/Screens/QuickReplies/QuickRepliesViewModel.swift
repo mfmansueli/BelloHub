@@ -65,9 +65,16 @@ final class QuickRepliesViewModel {
     /// `text` as it would read for an example client, in the business language: what the preview shows.
     func preview(of text: String) -> String {
         let formatters = Formatters(locale: localization.locale, timeZone: timeZone, currencyCode: "EUR")
+        let values = sampleValues
         return QuickReplyRenderer.render(
-            text, values: sampleValues, formatters: formatters, isolates: localization.isRightToLeft
+            values.link == nil ? QuickReplyRenderer.withoutLink(text) : text, values: values, formatters: formatters,
+            isolates: localization.isRightToLeft
         )
+    }
+
+    /// The text has `{link}` but her page is not online, so the preview (and her messages) go without it (SET-08).
+    func dropsLink(in text: String) -> Bool {
+        text.contains(QuickReplyVariable.link.token) && service.messageLink == nil
     }
 
     // MARK: - Loading
@@ -157,7 +164,8 @@ final class QuickRepliesViewModel {
         calendar.timeZone = timeZone
         let day = calendar.date(byAdding: .day, value: 2, to: calendar.startOfDay(for: now())) ?? now()
         let visit = calendar.date(bySettingHour: 15, minute: 0, second: 0, of: day) ?? day
-        let link = BookingLink(slug: service.setup.slug ?? "maria").messageText
+        // Never a made-up address: without a page online the preview reads as the message will, without the link.
+        let link = service.messageLink?.messageText
         return QuickReplyValues(
             name: string("quickReplies.sample.name", default: "Ana"),
             service: string("quickReplies.sample.service", default: "Glow Facial"),

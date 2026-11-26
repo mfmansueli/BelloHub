@@ -32,8 +32,19 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
     var isRequired: Bool
     /// The services this field is asked for; empty means every service.
     var serviceIDs: [UUID]
+    /// A text field's `options` are her own quick answers even when empty: she removed the profession's ones she does
+    /// not use (SET-23). False, and empty `options`, offer the profession's answers from the catalog.
+    var replacesCatalogAnswers: Bool
 
     var id: String { "\(profession.rawValue)|\(key)" }
+
+    /// The quick answers a written field offers: hers once she has added or removed one, the profession's
+    /// (`catalogTags`) until then. A choice field's options are its choices and a number is typed, so neither has any.
+    /// The one owner of this rule: the visit form and Record fields both read it.
+    func quickAnswers(catalogTags: [String]) -> [String] {
+        guard kind == .text else { return [] }
+        return options.isEmpty && !replacesCatalogAnswers ? catalogTags : options
+    }
 
     /// Whether she created this field (the catalog's fields never carry a custom name).
     var isCustom: Bool { customName != nil }
@@ -57,7 +68,8 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         options: [String] = [],
         unit: String? = nil,
         isRequired: Bool = false,
-        serviceIDs: [UUID] = []
+        serviceIDs: [UUID] = [],
+        replacesCatalogAnswers: Bool = false
     ) {
         self.profession = profession
         self.key = key
@@ -68,10 +80,11 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         self.unit = unit
         self.isRequired = isRequired
         self.serviceIDs = serviceIDs
+        self.replacesCatalogAnswers = replacesCatalogAnswers
     }
 
     private enum CodingKeys: String, CodingKey {
-        case profession, key, customName, isOn, kind, options, unit, isRequired, serviceIDs
+        case profession, key, customName, isOn, kind, options, unit, isRequired, serviceIDs, replacesCatalogAnswers
     }
 
     init(from decoder: any Decoder) throws {
@@ -85,5 +98,6 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
         unit = try container.decodeIfPresent(String.self, forKey: .unit)
         isRequired = try container.decodeIfPresent(Bool.self, forKey: .isRequired) ?? false
         serviceIDs = try container.decodeIfPresent([UUID].self, forKey: .serviceIDs) ?? []
+        replacesCatalogAnswers = try container.decodeIfPresent(Bool.self, forKey: .replacesCatalogAnswers) ?? false
     }
 }

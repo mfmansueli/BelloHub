@@ -47,13 +47,15 @@ enum ClientMessageComposer {
         )
     }
 
-    /// The finished text for one client.
+    /// The finished text for one client. With no link (her page is not online, SET-08) `{link}` and the words
+    /// leading to it go (`QuickReplyRenderer.withoutLink`).
     static func text(
         for kind: ClientMessageRequest.Kind, comeBack: QuickReply?, values: QuickReplyValues,
         localization: AppLocalization, formatters: Formatters
     ) -> String {
-        QuickReplyRenderer.render(
-            template(for: kind, comeBack: comeBack, localization: localization), values: values,
+        let wording = template(for: kind, comeBack: comeBack, localization: localization)
+        return QuickReplyRenderer.render(
+            values.link == nil ? QuickReplyRenderer.withoutLink(wording) : wording, values: values,
             formatters: formatters, isolates: localization.isRightToLeft
         )
     }
