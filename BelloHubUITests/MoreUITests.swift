@@ -90,6 +90,44 @@ final class MoreUITests: XCTestCase {
         )
     }
 
+    /// SET-23 and SET-14: a catalog field's quick answers can be trimmed, and an editor with changes asks before Cancel
+    /// drops them.
+    func testTrimmingQuickAnswersAndCancellingAnEditorWithChanges() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.tab(4).tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.recordFieldsRow"]))
+        app.tapButton("more.recordFieldsRow")
+
+        let field = app.switches["recordTemplate.field.esthetician.skinCondition"]
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.swipeLeft()
+        app.tapButton("recordTemplate.answers.action.esthetician.skinCondition")
+        let oily = app.element("recordTemplate.answers.row.Oily")
+        XCTAssertTrue(oily.waitForExistence(timeout: 5), "the profession's answers")
+        oily.swipeLeft()
+        app.buttons.matching(NSPredicate(format: "label == 'Delete'")).firstMatch.tap()
+        XCTAssertTrue(waitForNonExistence(oily))
+        app.tapButton("recordTemplate.answers.save")
+
+        // Opened again, the removed answer stays removed and the suggested ones can come back.
+        field.swipeLeft()
+        app.tapButton("recordTemplate.answers.action.esthetician.skinCondition")
+        XCTAssertTrue(app.element("recordTemplate.answers.row.Dry").waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("recordTemplate.answers.row.Oily").exists)
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "below the answers")
+        app.tapButton("recordTemplate.answers.restore")
+
+        // A new field with a name typed asks before Cancel drops it; Keep editing keeps the words.
+        app.tapButton("recordTemplate.addFieldButton")
+        app.type("Mood", intoField: "fieldEditor.nameField")
+        app.tapButton("fieldEditor.cancelButton")
+        XCTAssertTrue(app.buttons["fieldEditor.discardButton"].waitForExistence(timeout: 5), "asks before dropping")
+        app.tapButton("fieldEditor.discardButton")
+        XCTAssertTrue(waitForNonExistence(app.textFields["fieldEditor.nameField"]))
+        XCTAssertFalse(customField(named: "Mood", in: app).exists, "nothing was saved")
+    }
+
     // MARK: - Helpers
 
     /// The row of a tag by the name it reads. The identifier carries the tag's id, so the test finds the family of

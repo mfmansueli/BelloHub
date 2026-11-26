@@ -47,6 +47,22 @@ final class AccountUITests: XCTestCase {
         XCTAssertEqual(app.switches["languageRegion.pageLanguage.pt-BR"].value as? String, "0")
     }
 
+    /// ENTRY-04: the delete offer step says how many online visits deleting would cancel (their clients are e-mailed),
+    /// and Keep my account leaves everything as it was.
+    func testDeletingSaysHowManyOnlineVisitsWillBeCancelled() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
+        openMore(app)
+        app.tapButton("more.accountRow")
+        XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        app.bringIntoView(app.buttons["account.deleteButton"])
+        app.tapButton("account.deleteButton")
+        let notice = app.element("deleteAccount.upcomingNotice")
+        XCTAssertTrue(notice.waitForExistence(timeout: 5), "the count is missing")
+        XCTAssertTrue(notice.label.contains("2"), notice.label)
+        app.tapButton("deleteAccount.keepButton")
+        XCTAssertTrue(app.waitUntilGone(notice), "Keep my account did not close the sheet")
+    }
+
     /// SET-12 and SET-22: the business time zone is shown; with a change not saved, Cancel replaces Back and asks.
     func testLanguageAndRegionShowsTheTimeZoneAndAsksBeforeDroppingChanges() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
@@ -62,6 +78,26 @@ final class AccountUITests: XCTestCase {
         app.tapButton("languageRegion.discardButton")
         XCTAssertTrue(app.buttons["account.languageRegionRow"].waitForExistence(timeout: 5), "back on Account")
         XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
+    }
+
+    /// PRIV-03: "Export or delete one client's data" opens the client picker, then that client's Edit, where Export
+    /// data and Delete data are.
+    func testPrivacyOpensOneClientsDataActions() {
+        // The Home seed has clients to choose from; the plain onboarded seed has none.
+        let app = XCUIApplication.launchedOnHome()
+        openMore(app)
+        app.tapButton("more.privacyRow")
+        let row = app.buttons["privacy.perClientRow"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        app.bringIntoView(row)
+        row.tap()
+        XCTAssertTrue(app.element("clientPicker.list").waitForExistence(timeout: 5), "no client picker")
+        let client = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "clientPicker.client."))
+            .firstMatch
+        XCTAssertTrue(client.waitForExistence(timeout: 5), "no client to choose")
+        client.tap()
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.exportDataRow"]), "Edit did not open")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
     }
 
     /// D63: the 12 words are an optional item inside Privacy, with no status, no warning and no "I saved it" step.
@@ -105,6 +141,7 @@ final class AccountUITests: XCTestCase {
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("deleteAccount.upcomingNotice").exists, "no online visits, no count")
         app.tapButton("deleteAccount.continueButton")
 
         XCTAssertTrue(app.element("deleteAccount.appleMessage").waitForExistence(timeout: 5))
@@ -149,6 +186,20 @@ final class AccountUITests: XCTestCase {
         copy.tap()
         XCTAssertTrue(app.waitUntilGone(copy))
         XCTAssertTrue(app.buttons["help.contactButton"].exists)
+    }
+
+    /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
+    func testHelpAnswersOpenTheirScreens() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        app.tapButton("help.topic.freeRegistrations")
+        app.tapButton("help.link.freeRegistrations")
+        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tapButton("help.topic.deleteClient")
+        app.tapButton("help.link.deleteClient")
+        // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
+        XCTAssertTrue(waitUntil { app.tab(1).isSelected })
     }
 
     func testMoreOpensTheAIAssistant() {
@@ -202,15 +253,17 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("legalNotice.body").waitForExistence(timeout: 5), "the Terms open")
         app.tapButton("legalNotice.closeButton")
         XCTAssertTrue(waitUntil { !app.element("legalNotice.body").exists })
-        app.tapButton("paywall.closeButton")
-        XCTAssertTrue(waitUntil { !app.staticTexts["paywall.title"].exists })
-        app.tapButton("newClient.cancelButton")
-        app.tapButton("newClient.discardButton")
+        // SET-07: buying here closes the paywall by itself, so the save she was making goes on.
+        app.bringIntoView(app.buttons["plan.buyButton"])
+        app.tapButton("plan.buyButton")
+        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["paywall.title"].exists }, "the paywall closes")
 
-        // From More, the Plan screen buys through the test store and the status changes. A fresh launch (the same
-        // seed): after a sheet on the Clients tab the tab bar does not take the next tap reliably on iOS 26.
+        // From More, the Plan screen buys through the test store and the status changes. A fresh launch (no plan, 4
+        // free registrations used): after a sheet on the Clients tab the tab bar does not take the next tap reliably.
         app.terminate()
-        let again = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
+        let again = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "4"]
+        )
         openMore(again)
         checkPlanScreen(again)
     }
@@ -218,9 +271,11 @@ final class AccountUITests: XCTestCase {
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
         XCTAssertTrue(planRow.waitForExistence(timeout: 5))
-        XCTAssertTrue(planRow.label.contains("No plan yet"), planRow.label)
+        // SET-07: without a plan the row and the Plan screen say how many free registrations are used.
+        XCTAssertTrue(waitUntil { planRow.label.contains("4 of 10 free registrations used") }, planRow.label)
         planRow.tap()
         XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("plan.status").label.contains("4 of 10 free registrations used"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")

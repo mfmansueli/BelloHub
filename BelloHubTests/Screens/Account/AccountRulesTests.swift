@@ -48,4 +48,11 @@ struct AccountRulesTests {
         #expect(AccountRules.hasChanges(displayName: "Maria Silva", businessName: "", profile: profile))
         #expect(!AccountRules.hasChanges(displayName: "Maria", businessName: "", profile: nil), "nothing to compare")
     }
+
+    @Test("The delete offer says a count only when there are visits to cancel and the server could say (ENTRY-04)")
+    func visitsToCancel() {
+        #expect(AccountRules.visitsToCancel(2) == 2)
+        #expect(AccountRules.visitsToCancel(0) == nil)
+        #expect(AccountRules.visitsToCancel(nil) == nil)
+    }
 }

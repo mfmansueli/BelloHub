@@ -29,7 +29,8 @@ enum NotificationRoute: Equatable, Sendable {
     case calendarToday
     /// The records she still owes ("records to write"), listed on Alerts.
     case recordsOwed
-    /// One check-in a client sent through her link ("Check-in received"), by its mailbox item id: its card in Alerts.
+    /// One item a client sent through her link ("Check-in received", or the server's "Something new from a client"), by
+    /// its mailbox item id: its card in Alerts.
     case mailboxItem(id: String)
 
     static let serverKindKey = "kind"
@@ -40,6 +41,8 @@ enum NotificationRoute: Equatable, Sendable {
     static let healthFormKind = "healthForm"
     /// The local alert of a client's check-in that arrived through the mailbox: a tap opens its card on Alerts.
     static let checkInKind = "checkIn"
+    /// The local alert of a client's data request (copy or deletion): a tap opens its card on Alerts.
+    static let dataRequestKind = "dataRequest"
 
     /// The route of a tapped notification; nil when the payload is not one of ours.
     init?(userInfo: [AnyHashable: Any]) {
@@ -79,7 +82,8 @@ enum NotificationRoute: Equatable, Sendable {
         case .waitlist:
             return .waitlist
         case .mailbox:
-            return .alerts
+            // D67: the generic alert of a new sealed item opens its card on Alerts once the phone has opened it.
+            return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
     }
 
@@ -87,7 +91,7 @@ enum NotificationRoute: Equatable, Sendable {
         if kind == healthFormKind {
             return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
         }
-        if kind == checkInKind {
+        if kind == checkInKind || kind == dataRequestKind {
             return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
         switch LocalNotificationKind(rawValue: kind) {

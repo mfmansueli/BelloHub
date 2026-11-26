@@ -792,7 +792,7 @@ setNotificationPrefs: req { newBookings: boolean; cancellations: boolean; client
 `accounts/{uid}.notificationPrefs` (replaced as a whole; absent means every alert and no quiet hours). The pushes of
 section 7 follow them: "New bookings" off skips `booking`/`new`, "Cancellations" off skips `booking`/`cancelled`; a
 request, a move, a confirmation, a reschedule request and the waitlist always come; "Client check-ins" off turns the
-alert of a new check-in into a plain wake-up (D67). Inside her quiet hours (in
+alert of a new check-in into a plain wake-up (D67); a data request rings whatever that switch says (D71). Inside her quiet hours (in
 `timeZoneID`, a window with `fromMinutes` after `untilMinutes` crosses midnight) an alert is sent **passive** (no sound,
 `interruption-level: passive`). Never skipped or quieted: anything about a visit **today** (a booking, request, move or
 cancellation whose visit starts today, before or after a move) and a client running late.

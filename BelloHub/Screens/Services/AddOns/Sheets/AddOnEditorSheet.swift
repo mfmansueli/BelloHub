@@ -13,6 +13,9 @@ struct AddOnEditorSheet: View {
     let formatters: Formatters
 
     @State private var draft: AddOnDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: AddOnDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: AddOn?
     @Environment(\.dismiss) private var dismiss
@@ -23,7 +26,9 @@ struct AddOnEditorSheet: View {
         self.mode = mode
         self.viewModel = viewModel
         self.formatters = formatters
-        _draft = State(initialValue: viewModel.draft(for: mode.addOn))
+        let start = viewModel.draft(for: mode.addOn)
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -46,7 +51,7 @@ struct AddOnEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("addOnEditor.cancelButton")
                 }
             }
@@ -57,6 +62,10 @@ struct AddOnEditorSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "addOnEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { addOn in
@@ -158,6 +167,10 @@ struct AddOnEditorSheet: View {
     }
 
     // MARK: - Actions
+
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
 
     private func save() {
         guard canSave, !isSaving else { return }

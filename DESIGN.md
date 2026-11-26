@@ -236,6 +236,13 @@ simulator's appearance switch does not reach apps.
 Home's two starts, "New booking" and "Register visit", sit side by side under the greeting as `belloSecondary` buttons
 (stacked at the accessibility sizes); the next visit card keeps the screen's one primary action.
 
+While her booking page is not online yet (never published, or a first publish running or failed; rule
+`HomePageOffer`), Home leads its sections with `HomePageOfflineCard` (HOME-01): a `belloCard()` with a rose globe tile,
+"Your booking page is not online yet", one line on what going online gives her, and "Put my page online"
+(`belloPrimary`, the screen's one primary action while it shows), which opens More > Booking page, where Go online and
+the readiness checklist are. It goes away once the link works for clients; a page she took offline herself shows no
+card. Identifiers `home.pageOffline`, `home.pageOffline.button`.
+
 ## Screen inventory
 
 | Screen | Folder | ViewModel | Identifiers |
@@ -252,9 +259,9 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 1.6 Terminology | removed from the setup (routine-a): the word for clients is in 7.2 | | `languageRegion.clientTermMenu` |
 | 1.7 Tags | removed from the setup (routine-a): defaults stored, edited in More, Tags | | |
 | 1.8 Record | removed from the setup (routine-a): defaults stored, edited in More, Record fields | | |
-| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming | | `home.today.notificationsButton` |
+| 1.9 Permissions | removed (routine-a): each permission is asked when its feature is used; notifications from Home once a visit is coming or her page is online, and on the booking page settings and Share your link once the page is online (ENTRY-02, rule `NotificationOffer`, card `Screens/Shared/NotificationOffer/`) | | `home.today.notificationsButton`, `bookingSettings.notificationOffer[.button]`, `shareLink.notificationOffer[.button]` |
 | 1.10 Ready | `Steps/ReadyStepView` | shared | `onboarding.ready.title`, `onboarding.ready.continueButton`, `onboarding.ready.error` |
-| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton`, `locked.passcodeButton`, `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
+| 1.11 Locked | `Screens/Locked/LockedView` | none (reads `AppLockService`) | `locked.title`, `locked.unlockButton` (the only unlock button: the system sheet offers the passcode, ENTRY-06), `locked.error`, `locked.noWords`, `locked.helpButton` ("Can't open it?" dialog: `locked.help.contactButton` mails support, `locked.help.signOutButton` signs out and keeps every record) |
 | Account deleted (over Welcome) | `Screens/Account/Sheets/AccountDeletedSheet` | none (reads `AccountService.completedDeletion`) | `deleteAccount.doneTitle`, `deleteAccount.doneButton` (the session already ended when it shows; a swipe also closes it) |
 | 7.11 Session expired (sheet over the app) | `Screens/Main/Support/SessionExpiredSheet` | `AppleSignInViewModel` (reads `SessionService.showsExpiryPrompt`) | `sessionExpired.title`, `sessionExpired.appleButton`, `sessionExpired.notNowButton` (a 401 or a token that cannot be refreshed; "Not now" pauses it for 15 minutes) |
 | Other workspace (D-B) | `Screens/OtherWorkspace/OtherWorkspaceView` | `OtherWorkspaceViewModel` (`AccountService.eraseWorkspaceOnThisIPhone`) | `otherWorkspace.title`, `otherWorkspace.signOutButton`, `otherWorkspace.eraseButton`, `otherWorkspace.eraseConfirmButton`, `otherWorkspace.error` |
@@ -289,7 +296,7 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 2.3 Calendar (day timeline + list, week grid + agenda), 2.6 WeekGlance, 3.1 NewAppointment, 3.4 Reschedule, 6.6 BlockTime | `Screens/Calendar/` (rules in `Calendar/Support/`) | one view model per screen; `TimeBlockService` | `calendar.*`, `newAppointment.*`, `reschedule.*`, `blockTime.*` |
 | 3.2 Appointment (pushed, `AgendaRoute.appointment`; the client's name opens her record, `AgendaRoute.clientRecord`; previous visit card; Register visit / Continue record / Open record), 3.3 BeforeYouStart (last visit with photos, "Remember today", what was written; complete then "Register now" or "Later"), 3.5 Cancel, 3.6 MessageClient, 3.7 NoShowMark, 2.12 RunningLate, Edit appointment (toolbar "Edit" while the visit holds its time, D62-7; the service changes on a link visit too, with a footer that the booking page and the client hear of it, WORK-07; "Undo cancellation" also for her own cancel of a link visit, WORK-06) (sheets), 4.8 SessionPlan, 4.11 NoShowHistory (pushed) | `Screens/Appointments/` | one view model per screen; `MessageService` behind `MessageSending` | `appointment.*` and one prefix per sheet |
 | 2.4 Alerts | `Screens/Alerts/` (`AlertsContentView`, `AlertCard`, `RecordPendingAlertCards`, `NotificationPermissionNotice`) | `AlertsViewModel` (`AlertsList`, `InboxAlerts` and `RecordPending` are pure) | `alerts.*`, `alerts.request.<bookingId>[.action]`, `alerts.reschedule.<requestId>[.action]`, `alerts.waitlist[.action]`, `alerts.records.<kind>:<id>[.action]` |
-| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.outcome`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
+| 2.10 BookingRequest, 2.11 RescheduleRequest, 2.9 Waitlist (pushed, `AgendaRoute.bookingRequest` / `.rescheduleRequest` / `.waitlist`) | `Screens/Inbox/` (`RequestSummaryCard`, `RequestAnswerBar`, `RequestOutcomeNotice`, `WaitlistPersonRow`) | one per screen over `BookingSyncService` (`InboxRequestPhase`, `RescheduleTiming` pure; `WaitlistBoard` in `Models/Inbox`) | `bookingRequest.*`, `rescheduleRequest.*` (`.client`, `.note`, `.time` / `.current` / `.requested`, `.reason`, `.unverified`, `.resetCountToggle`, `.acceptButton`, `.declineButton`, `.declineConfirmButton`, `.declineSuggestButton`, `.outcome`, `.next.openVisit`, `.next.message`, `.reason.planNeeded`, `.historyButton`, `.timing`, `.slotTaken`, `.missing`), `waitlist.*` (`.openTime`, `.person.<id>`, `.offer.<id>`, `.offerAllButton`, `.slotTaken`, `.empty`, `.error`) |
 | 5.1 to 5.9 Visit form (`fullScreenCover`, own stack: the one-screen form with drafts at the root; Listening, Organizing, Review, Camera, Saved and the record pushed on it) | `Screens/Treatment/` (`Steps/VisitFormStepView`, `Form/VisitDetailsCard`, `Form/VisitPhotosSection`, `Form/VisitAutosaveStatus`, `Form/VisitNextSessionPicker`, `Steps/SavedStepView`) | `TreatmentFlowViewModel` (+ draft, photos, options, review, voice; `TreatmentRecordBuilder`, `TreatmentDraftLoader`, `VisitFormSections` pure); voice and AI behind `VoiceCapturing` / `RecordStructuring` (unavailable stubs in v1, D53) | `treatmentFlow.*`, `visitForm.*` |
 | 4.7 RecordHistory (pushed, `RecordRoute.history`), 4.9 Incident and 4.10 ExportRecord (sheets, `RecordSheet`) | `Screens/Records/` | history, incident and export view models | `recordHistory.*`, `incident.*`, `exportRecord.*` |
 | 7.5 AISettings | `Screens/AISettings/` | one screen | `aiSettings.*` (More → Preferences) |
@@ -298,12 +305,12 @@ Home's two starts, "New booking" and "Register visit", sit side by side under th
 | 7.3 Plan, and the paywall (same screen in `PaywallSheet`, D42) | `Screens/Plan/` (`PlanLegalSection`; the Legal notice sheet is `Screens/Shared/Legal/LegalNoticeSheet`) | `PlanViewModel` (`PlanPresentation`) over `SubscriptionService` (plan verified on the iPhone, D59) | `plan.*` (`plan.legal.renewal`, `plan.legal.termsButton`, `plan.legal.privacyButton`, `plan.restoreButton`), `paywall.*` |
 | 7.4 NotificationSettings | `Screens/NotificationSettings/` | `NotificationSettingsViewModel` | `notificationSettings.*` |
 | 7.6 Integrations | `Screens/Integrations/` | `IntegrationsViewModel` over `CalendarIntegrationService` | `integrations.*` |
-| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*` |
+| 7.7 Privacy (+ Legal notice sheet) | `Screens/Privacy/` | `PrivacyViewModel` (`LegalNoticeLibrary`) | `privacy.*`, `legalNotice.*`; `privacy.perClientRow` opens `ClientPickerSheet`, then that client's Edit on the Clients tab, over her profile (PRIV-03, `MainNavigation.openClientEdit`). Where your data lives says the iPhone backup carries the sealed records (PRIV-01); the names switch reads "Hide names in Apple Calendar", its only reader (PRIV-02) |
 | 7.8 ExportAll | `Screens/ExportAll/` | `ExportAllViewModel` over `DataExportService` | `exportAll.*` |
 | 7.9 Backup key, optional (+ Restore key sheet from Locked) | `Screens/RecoveryKey/` | `RecoveryKeyViewModel`, `RestoreKeyViewModel` over `RecoveryKeyService` | `recoveryKey.*`, `restoreKey.*`, `locked.restoreKeyButton` (D63: opened only from Privacy > Advanced; no status, no reminder) |
 | 7.10 Help | `Screens/Help/` | none (`HelpTopics`) | `help.*` |
 | 2.5 More | `Screens/More/MoreTab` (stack, `MoreRoute`) + `MoreView` | none (`MoreSummary` is pure) | `more.profileCard`, `more.<row>Row` (services, products, bookingPage, availability, credentials, recordFields, forms, tags, quickReplies, plan, notifications, integrations, privacy, aiSettings, help, account), `more.lockNowButton` (sign out moved to Account in S10) |
-| Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` | none | `storage.unavailable` |
+| Privacy cover, storage unavailable | `Screens/Main/PrivacyCover`, `StorageUnavailableView` (Try again reopens the vault, `VaultService.reopen`; Write to support with the address shown, ENTRY-08) | none | `storage.unavailable`, `storage.retryButton`, `storage.supportButton` |
 | Design Catalog (DEBUG) | `DesignSystem/Catalog/` | none | `catalog.*` |
 
 The 97 screens and their stages are in `docs/PROGRESS.md` (traceability table).
@@ -437,7 +444,8 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`BookingActivityCards`) lists what clients did through the link in the last week (booked, cancelled, moved,
   confirmed, running late; up to 8 and "And N more"), each Open (or Got it) marks it seen, "Mark all as seen" clears it
   (`alerts.activity.allSeen`); her own changes never show. The Alerts tab shows a system `.badge` with requests,
-  reschedule requests, refused moves, overlaps and new activity (`AlertsBadge`).
+  reschedule requests, refused moves, overlaps and new activity, and the client messages still to handle (check-ins,
+  data requests, items to open or match, HOME-03) (`AlertsBadge`).
 - New tokens: none in S6, S7 or S8.
 
 ### Changes from the prototype (S10, account and settings)
@@ -565,6 +573,12 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   the client", and "Dismiss" asks first ("Delete this health form?"). Ids `alerts.mailbox.<itemId>.logReaction|bookCheck|message|openRecord|
   chooseClient|export|deleteData|dismissConfirm`. Every check-in rings once while "Client check-ins" is on ("Check-in received", no name, no answer;
   quiet hours hold it) and its tap scrolls Alerts to the card; the records-to-write notification scrolls to the visits to close.
+- **2.10 BookingRequest, answering (HOME-04)**: Decline asks first in a system confirmation dialog ("Decline Ana's
+  request?", "Nothing is booked. If Ana gave an e-mail, we send them a link to choose another time.") with Decline (destructive), "Suggest another time instead"
+  (opens `SuggestTimeSheet`) and Cancel. Under the outcome notice `RequestNextStepsRow` (rule `RequestNextSteps`)
+  offers `belloSecondary` buttons: after an approval Open visit (once the visit is on her calendar) and Message <name>
+  (3.6 about the visit); after a decline Message <name> only (her client's message sheet, or a WhatsApp chat with the
+  number of a person who is not her client).
 - **2.10 BookingRequest, "Suggest another time"**: a tertiary button under the reason opens `SuggestTimeSheet` (graphical
   date and time picker in the business time zone, primary "Keep this time"); after the server held the time, an info
   notice and a primary `ShareLink` "Send the link" with a ready message. Identifiers `bookingRequest.suggestButton`,
@@ -676,7 +690,24 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   "Import contacts" (`more.importRow`); Integrations' Instagram row opens Share your link. Language and region has a
   "Time zone" section (native menu, `languageRegion.timeZoneMenu`) and, with unsaved changes, Cancel with a
   discard dialog in place of Back. With a plan, the delete-account sheet says Apple bills Bello Hub Pro and offers
-  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`).
+  Manage subscription (`deleteAccount.subscriptionNotice`, `deleteAccount.manageSubscriptionButton`). When
+  confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
+  gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
+  nothing when there are none or the server cannot say).
+- **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
+  appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
+  title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
+  them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
+  booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
+  field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Quick answers
+  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
+  again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
+  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
+  row read "x of 10 free registrations used" (`plan.registrations`); a plan bought in the paywall closes it. A
+  message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
+  `quickReplyEditor.noLinkNote`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
@@ -794,7 +825,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Home (item 4).** "New appointment" is a toolbar button (title and icon) in the navigation bar, one tap away on
   every day. Order: greeting; next visit hero or the clear-day `EmptyState` (no button of its own now); **Today**
   (`HomeTodayCard`: booking requests to answer, which switch to Alerts; reminders ready to send; visits to finish
-  closing; the notification offer, only while the system was never asked and a visit is coming); the rest of today;
+  closing; the notification offer, only while the system was never asked and a visit is coming or her page is online,
+  `NotificationOfferCard`, the same words on the booking page screens); the rest of today;
   **To reach out** (`HomeReachOutCard`: the first two clients with their reason, and "See everyone" with the count);
   the week row (`HomeCountRow`, open slots). Removed: the three tiles, the follow-ups card, the win-back link, the
   "Reminders ready" list and the quick actions section (every destination is still reachable).

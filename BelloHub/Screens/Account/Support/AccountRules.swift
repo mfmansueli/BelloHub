@@ -50,4 +50,11 @@ enum AccountRules {
         guard let profile else { return false }
         return cleaned(displayName) != profile.displayName || cleaned(businessName) != profile.businessName
     }
+
+    /// The count the delete offer step says (ENTRY-04): only a known number above zero; none to cancel, or the server
+    /// could not say, shows nothing.
+    static func visitsToCancel(_ upcoming: Int?) -> Int? {
+        guard let upcoming, upcoming > 0 else { return nil }
+        return upcoming
+    }
 }

@@ -14,6 +14,8 @@ struct RecordTemplateView: View {
     @State private var editor: FieldEditorMode?
     @State private var pendingDeletion: RecordFieldSetting?
     @State private var choosingServices: RecordFieldSetting?
+    /// A catalog field whose quick answers she is trimming (SET-23).
+    @State private var editingAnswers: RecordFieldSetting?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -46,6 +48,13 @@ struct RecordTemplateView: View {
                     fieldName: viewModel.name(of: field), services: viewModel.services, selected: field.serviceIDs
                 ) { ids in viewModel.setServices(field.key, ids) }
             }
+            .sheet(item: $editingAnswers) { field in
+                FieldAnswersSheet(
+                    fieldName: viewModel.name(of: field), answers: viewModel.quickAnswers(of: field),
+                    suggested: viewModel.catalogTags(of: field), isOwn: viewModel.hasOwnAnswers(field),
+                    onSave: { viewModel.setAnswers(field.key, $0) }, onRestore: { viewModel.restoreAnswers(field.key) }
+                )
+            }
             .fieldDeletionDialog(
                 $pendingDeletion, name: viewModel.name(of:),
                 onConfirm: { field in Task { await viewModel.deleteField(field.key) } }
@@ -57,7 +66,11 @@ struct RecordTemplateView: View {
         if let profession = viewModel.selectedProfession {
             list(for: profession)
         } else {
-            EmptyState(icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message")
+            // Only while her workspace is not read yet (no profession): reading again is the one thing to do here.
+            EmptyState(
+                icon: .sliders, title: "recordTemplate.empty.title", message: "recordTemplate.empty.message",
+                actionTitle: "bookingSetup.retry", action: viewModel.load
+            )
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("recordTemplate.empty")
         }
@@ -142,7 +155,10 @@ struct RecordTemplateView: View {
                 )
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets())
-                .swipeActions(edge: .trailing) { servicesAction(field) }
+                .swipeActions(edge: .trailing) {
+                    servicesAction(field)
+                    answersAction(field)
+                }
             }
         } header: {
             // The count goes under the title at the accessibility text sizes, where beside it the title would break
@@ -220,6 +236,19 @@ struct RecordTemplateView: View {
         viewModel.servicesSummary(of: field).map { names in
             LocalizedStringResource("recordTemplate.services.only", defaultValue: "Only for \(names)")
                 .resolved(in: locale)
+        }
+    }
+
+    /// The swipe action that opens a written catalog field's quick answers, to remove the ones she does not use
+    /// (SET-23). Hidden for a field that has none to offer and never had.
+    @ViewBuilder
+    private func answersAction(_ field: RecordFieldSetting) -> some View {
+        if field.kind == .text, !viewModel.catalogTags(of: field).isEmpty || viewModel.hasOwnAnswers(field) {
+            Button { editingAnswers = field } label: {
+                Label { Text("recordTemplate.answers.action") } icon: { Image(icon: .tag) }
+            }
+            .tint(Palette.ink2)
+            .accessibilityIdentifier("recordTemplate.answers.action.\(field.key)")
         }
     }
 

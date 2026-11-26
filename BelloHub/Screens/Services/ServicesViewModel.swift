@@ -22,22 +22,32 @@ final class ServicesViewModel {
     private(set) var saveErrorMessage: String?
     /// What the contraindication picker offers, in her language. Empty until `loadContraindicationOptions()` ran.
     private(set) var contraindicationGroups: [ContraindicationGroup] = []
+    /// How many visits still to come use each service, read with the list, so deleting one says it (SET-14).
+    private(set) var upcomingVisits: [UUID: Int] = [:]
 
     private let repository: (any ServicesRepository)?
     private let catalogProvider: any HealthFormCatalogProviding
     private let locale: Locale
     private let makeID: @Sendable () -> UUID
+    private let now: @Sendable () -> Date
 
     init(
         repository: (any ServicesRepository)?,
         locale: Locale = .current,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        makeID: @escaping @Sendable () -> UUID = { UUID() },
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
         self.locale = locale
         self.catalogProvider = catalogProvider
         self.makeID = makeID
+        self.now = now
+    }
+
+    /// The visits still to come that use `service`: they stay booked, with its name, if she deletes it.
+    func upcomingVisitCount(for service: Service) -> Int {
+        upcomingVisits[service.id] ?? 0
     }
 
     // MARK: - Reading
@@ -89,6 +99,10 @@ final class ServicesViewModel {
         }
         do {
             services = ServiceRules.ordered(try await repository.services())
+            // Best effort: without the count the delete dialog still says what stays.
+            let moment = now()
+            let ahead = (try? await repository.loadAppointments(in: DateInterval(start: moment, end: .distantFuture)))
+            upcomingVisits = ServiceRules.upcomingVisits(in: ahead ?? [], now: moment)
         } catch {
             errorMessage = Self.loadFailure
         }

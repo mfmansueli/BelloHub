@@ -114,7 +114,7 @@ final class MessageClientViewModel {
     }
 
     private var bookingPage: BookingLink? {
-        setup.setup.slug.map { BookingLink(slug: $0) }
+        setup.messageLink
     }
 
     // MARK: - Actions

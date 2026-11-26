@@ -188,4 +188,23 @@ struct ServiceRulesTests {
         let off = ServiceRules.setting(list[0], active: false)
         #expect(!off.isActive && off.name == list[0].name && off.position == list[0].position)
     }
+
+    // MARK: - Deleting
+
+    @Test("Deleting a service counts only its visits still to come: booked, not started, not cancelled (SET-14)")
+    func upcomingVisits() {
+        let facial = UUID()
+        let peel = UUID()
+        let client = UUID()
+        let visits = [
+            makeAppointment(clientID: client, daysFromNow: 2, status: .booked, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 9, status: .booked, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 3, status: .cancelled, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: -2, status: .completed, serviceID: facial),
+            makeAppointment(clientID: client, daysFromNow: 4, status: .booked, serviceID: peel),
+            makeAppointment(clientID: client, daysFromNow: 5, status: .booked, serviceID: nil)
+        ]
+        let counts = ServiceRules.upcomingVisits(in: visits, now: TestClock.now)
+        #expect(counts == [facial: 2, peel: 1])
+    }
 }

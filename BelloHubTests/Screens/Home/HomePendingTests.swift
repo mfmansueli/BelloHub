@@ -44,6 +44,15 @@ struct HomePendingTests {
         #expect(quiet.isEmpty)
     }
 
+    @Test("With her page online, notifications are offered on a day with no visit coming (ENTRY-02)")
+    func notificationsOnceThePageIsOnline() {
+        let pending = HomePending.make(
+            queue: queue([]), requestCount: 0, notificationsUndecided: true, hasUpcomingVisit: false, isPageLive: true
+        )
+
+        #expect(pending.items == [.notifications])
+    }
+
     @Test("The reach-out card counts check-ins, returns, not back and birthdays, never reminders twice")
     func reachOut() {
         let ana = makeClient(name: "Ana Costa")

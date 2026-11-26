@@ -15,10 +15,7 @@ struct RegistrationLimitNote: View {
         if !usage.isUnlimited {
             VStack(alignment: .leading, spacing: Spacing.xs) {
                 Text("registration.limit.explainer").font(Typography.footnote).foregroundStyle(Palette.ink2)
-                Text(LocalizedStringResource(
-                    "registration.limit.counter",
-                    defaultValue: "\(usage.used) of \(usage.limit) free registrations used"
-                ).localized(in: locale))
+                Text(Self.counter(usage).localized(in: locale))
                     .font(Typography.footnoteStrong).foregroundStyle(Palette.ink)
                     .motionNumber(usage.used)
             }
@@ -26,6 +23,14 @@ struct RegistrationLimitNote: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("registration.limitNote")
         }
+    }
+
+    /// "4 of 10 free registrations used": the one wording of the counter, here, on the Plan screen and under More's
+    /// plan row (SET-07).
+    static func counter(_ usage: RegistrationUsage) -> LocalizedStringResource {
+        LocalizedStringResource(
+            "registration.limit.counter", defaultValue: "\(usage.used) of \(usage.limit) free registrations used"
+        )
     }
 }
 

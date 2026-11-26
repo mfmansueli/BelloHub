@@ -141,7 +141,13 @@ struct MessageClientContentView: View {
             .font(Typography.meta).foregroundStyle(Palette.ink2)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("messageClient.linkNote.preparing")
-        } else if let choice = viewModel.linkChoice, choice.link != nil {
+        } else if let choice = viewModel.linkChoice, choice.link == nil {
+            // SET-08: no client link and her page is not online, so the message goes without one.
+            Label { Text("messageClient.link.none") } icon: { Image(icon: .info) }
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("messageClient.linkNote.none")
+        } else if let choice = viewModel.linkChoice {
             Label { Text(linkNoteText(choice)) } icon: { Image(icon: choice.source == .manageLink ? .check : .link) }
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityElement(children: .combine)

@@ -153,7 +153,8 @@ struct PolicyViewModelTests {
         #expect(model.ruleLine == "Maria keeps track of appointments that are missed without a message.")
         await editor.apply { $0.noShow.action = .pauseOnline; $0.noShow.limit = 2 }
         #expect(model.ruleLine
-            == "After 2 missed appointments without a message, online booking pauses and Maria contacts you.")
+            == "After 2 missed appointments without a message, online booking pauses and "
+            + "you can book by writing to Maria.")
         await editor.apply { $0.noShow.isOn = false }
         #expect(model.ruleLine == nil)
     }

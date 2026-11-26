@@ -11,6 +11,7 @@ import SwiftUI
 /// A request made without the e-mail code ("Confirm on WhatsApp") shows the "Not verified" badge with its reference.
 struct BookingRequestContentView: View {
     @State private var viewModel: BookingRequestViewModel
+    @State private var agendaSheet: AgendaSheet?
     let settings: CalendarSettings
     @Environment(\.locale) private var locale
 
@@ -31,6 +32,18 @@ struct BookingRequestContentView: View {
             .task { await viewModel.loadAsync() }
             .sheet(isPresented: $viewModel.isPaywallPresented, onDismiss: viewModel.paywallClosed) { PaywallSheet() }
             .onChange(of: viewModel.hasActivePlan) { viewModel.planChanged() }
+            .agendaSheet(item: $agendaSheet)
+            .confirmationDialog(
+                Text(declineTitle), isPresented: $viewModel.confirmsDecline, titleVisibility: .visible
+            ) {
+                Button(role: .destructive, action: viewModel.decline) { Text("inbox.decline") }
+                    .accessibilityIdentifier("bookingRequest.declineConfirmButton")
+                Button(action: viewModel.suggestInsteadOfDeclining) { Text("bookingRequest.decline.suggestInstead") }
+                    .accessibilityIdentifier("bookingRequest.declineSuggestButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text(declineMessage)
+            }
             .sheet(isPresented: $viewModel.isSuggestSheetPresented) {
                 SuggestTimeSheet(
                     viewModel: viewModel, clientName: viewModel.booking?.client.name ?? "",
@@ -91,6 +104,10 @@ struct BookingRequestContentView: View {
                     declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
                     identifier: "bookingRequest.outcome"
                 )
+                // HOME-04: the screen never ends on a sentence.
+                RequestNextStepsRow(
+                    steps: viewModel.nextSteps, firstName: viewModel.clientFirstName, agendaSheet: $agendaSheet
+                )
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
@@ -99,10 +116,27 @@ struct BookingRequestContentView: View {
             if viewModel.phase.canAnswer {
                 RequestAnswerBar(
                     primaryTitle: Text("bookingRequest.approve"), identifierPrefix: "bookingRequest",
-                    onDecline: viewModel.decline, onAccept: viewModel.approve
+                    onDecline: viewModel.askToDecline, onAccept: viewModel.approve
                 )
             }
         }
+    }
+
+    // MARK: - Decline confirmation
+
+    private var declineTitle: LocalizedStringResource {
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        return LocalizedStringResource(
+            "bookingRequest.decline.confirmTitle", defaultValue: "Decline \(name)'s request?"
+        ).localized(in: locale)
+    }
+
+    private var declineMessage: LocalizedStringResource {
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        return LocalizedStringResource(
+            "bookingRequest.decline.confirmMessage",
+            defaultValue: "Nothing is booked. If \(name) gave an email, we send them a link to choose another time."
+        ).localized(in: locale)
     }
 
     private func timeLine(_ booking: IncomingBooking) -> some View {
