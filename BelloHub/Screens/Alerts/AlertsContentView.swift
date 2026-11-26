@@ -104,8 +104,9 @@ struct AlertsContentView: View {
             if !inbox.isEmpty { inboxSection(inbox) }
             if !activity.isEmpty {
                 BookingActivityCards(
-                    activity: activity, formatters: formatters, onSeen: viewModel.markSeen,
-                    onAllSeen: viewModel.markAllActivitySeen
+                    activity: activity, formatters: formatters, hasWaitlist: inbox.hasOpenTime,
+                    onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
+                    onMessage: { agendaSheet = .message(appointmentID: $0) }
                 )
             }
             if !mailbox.isEmpty {

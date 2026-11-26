@@ -333,6 +333,54 @@
    "Janji dibatalkan atau dipindah setelah %@ meminta, jadi tidak ada yang perlu dijawab.",
    "%@ के अनुरोध के बाद विज़िट रद्द हो गई या उसका समय बदल गया, इसलिए जवाब देने को कुछ नहीं है।",
    "أُلغي الموعد أو نُقل بعد طلب %@، فلا يوجد ما يُرَدّ عليه."
+  ],
+  [
+   "alerts.activity.reply",
+   "Alerts, Booking activity card \"<name> is running late\": button that opens a message to the client about the visit (HOME-07).",
+   "Reply",
+   "Responder",
+   "Responder",
+   "Responder",
+   "Responder",
+   "Rispondi",
+   "Répondre",
+   "Antworten",
+   "Yanıtla",
+   "Balas",
+   "जवाब दें",
+   "الرد"
+  ],
+  [
+   "alerts.activity.message",
+   "Alerts, Booking activity card \"<name> canceled\": button that opens a message to the client about the canceled visit, e.g. to book again (HOME-07).",
+   "Message",
+   "Mensagem",
+   "Mensagem",
+   "Mensaje",
+   "Mensaje",
+   "Messaggio",
+   "Message",
+   "Nachricht",
+   "Mesaj",
+   "Pesan",
+   "संदेश",
+   "رسالة"
+  ],
+  [
+   "alerts.activity.offerTime",
+   "Alerts, Booking activity card \"<name> canceled\", when people wait on the waitlist: button that opens the waitlist, where the freed time can be offered (HOME-07).",
+   "Offer the time",
+   "Oferecer o horário",
+   "Oferecer o horário",
+   "Ofrecer el horario",
+   "Ofrecer la hora",
+   "Offri l'orario",
+   "Proposer le créneau",
+   "Zeit anbieten",
+   "Saati teklif et",
+   "Tawarkan waktunya",
+   "समय की पेशकश करें",
+   "عرض الوقت"
   ]
  ]
 }
