@@ -57,7 +57,8 @@ extension TreatmentFlowViewModel {
         } catch {
             // W47: the record is saved; only its booking does not count for the plan yet. It used to fail silently.
             toasts.show(TreatmentToast.planLinkFailed, kind: .problem, action: ToastAction(.tryAgain) { [weak self] in
-                Task { await self?.linkBookingToPlan() }
+                guard let self else { return }
+                Task { await self.linkBookingToPlan() }
             })
         }
     }

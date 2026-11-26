@@ -90,7 +90,8 @@ extension TreatmentFlowViewModel {
             photos.removeAll { $0.id == id }
             await removeIfEmpty()
             toasts.show(TreatmentToast.photoDeleted, action: ToastAction(.undo) { [weak self] in
-                Task { await self?.restorePhoto(removed) }
+                guard let self else { return }
+                Task { await self.restorePhoto(removed) }
             })
         } catch {
             failure = .photo
