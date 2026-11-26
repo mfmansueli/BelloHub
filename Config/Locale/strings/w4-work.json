@@ -339,7 +339,7 @@
   [
    "blockList.empty.message",
    "Empty state message of the blocked time list; the button below is 'Block time'.",
-   "Time you block for a holiday, a course or a day off shows here.",
+   "Time you block for a vacation, a course or a day off shows here.",
    "O horário que você bloquear para férias, um curso ou uma folga aparece aqui.",
    "O horário que bloquear para férias, um curso ou uma folga aparece aqui.",
    "El horario que bloquees por vacaciones, un curso o un día libre aparece aquí.",
@@ -348,9 +348,9 @@
    "Les créneaux que vous bloquez pour des vacances, une formation ou un jour de repos s'affichent ici.",
    "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag sperrst.",
    "Tatil, kurs veya izin günü için kapattığınız saatler burada görünür.",
-   "Waktu yang kamu blokir untuk libur, kursus, atau hari istirahat muncul di sini.",
-   "छुट्टी, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
-   "يظهر هنا الوقت المحظور لعطلة أو دورة أو يوم راحة."
+   "Waktu yang kamu blokir untuk cuti, kursus, atau hari istirahat muncul di sini.",
+   "अवकाश, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
+   "يظهر هنا الوقت المحظور لإجازة أو دورة أو يوم راحة."
   ],
   [
    "blockList.allDay",
@@ -528,22 +528,6 @@
    {
     "*": "زيارات للإغلاق أو التسجيل: %lld"
    }
-  ],
-  [
-   "quickReplies.default.comeBack.text.v1",
-   "Previous wording of the Come back reply, kept so a reply she never edited upgrades; never shown",
-   "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}",
-   "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Tenho alguns horários livres neste mês. Quer que eu reserve um para você? {link}",
-   "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Tenho algumas vagas este mês. Quer que lhe guarde uma hora? {link}",
-   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}",
-   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos huecos libres este mes. ¿Quieres que te reserve uno? {link}",
-   "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Ho qualche posto libero questo mese. Vuoi che ti tenga da parte un orario? {link}",
-   "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. J'ai quelques créneaux libres ce mois-ci. Souhaitez-vous que je vous en réserve un ? {link}",
-   "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Ich habe diesen Monat noch ein paar freie Termine. Soll ich Ihnen einen reservieren? {link}",
-   "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Bu ay birkaç boş saatim var. Sizin için bir saat ayırmamı ister misiniz? {link}",
-   "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Bulan ini saya punya beberapa slot kosong. Mau saya simpankan satu waktu? {link}",
-   "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। इस महीने मेरे पास कुछ समय खाली हैं। क्या मैं आपके लिए एक समय रोक दूँ? {link}",
-   "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. لدي بعض المواعيد المتاحة هذا الشهر. هل أحجز لك موعدًا؟ {link}"
   ]
  ]
 }
