@@ -19,7 +19,8 @@ import UIKit
 /// the foreground, as the client did on her manage page while the owner was away (fix-booking-status).
 /// `-uiInbox refusesMove` serves Bianca's booking and refuses every move of it as a time already taken
 /// (CALENDAR-APPOINTMENTS-07). `-uiInbox mailbox` adds a check-in, a deletion request and an unmatched form
-/// (flow-mailbox).
+/// (flow-mailbox); `-uiInbox mailboxRefusesDeletion` is the same, and refuses the first client-data deletion for good
+/// (D74: the card offers Try again, and the second one goes through).
 ///
 /// An actor, not a @MainActor class: `InboxRepository` is Sendable and the services call it from nonisolated tasks.
 actor UITestInboxRepository: InboxRepository {
@@ -33,9 +34,13 @@ actor UITestInboxRepository: InboxRepository {
         /// `fixtures` plus what clients sent (flow-mailbox): Helena's check-in reporting a reaction, Camila's request
         /// to delete her data and a health form no booking on the phone matches.
         case mailbox
+        /// `mailbox`, with the first `deleteClientServerData` refused for good (D74).
+        case mailboxRefusesDeletion
 
         /// Only Bianca's booking: Home's next visit is hers, nothing else arrives.
         var isLinkVisitOnly: Bool { [.linkVisit, .clientOnTheWeb, .refusesMove].contains(self) }
+        /// What clients sent (flow-mailbox) is served.
+        var servesMailbox: Bool { [.mailbox, .mailboxRefusesDeletion].contains(self) }
     }
 
     private let scenario: Scenario
@@ -46,6 +51,8 @@ actor UITestInboxRepository: InboxRepository {
     private var waitlist: [WaitlistRequest]
     private var items: [MailboxItem] = []
     private var sealed = false
+    /// `mailboxRefusesDeletion`: the first deletion was refused, so the next ones go through.
+    private var refusedDeletion = false
     private(set) var acknowledged: [String] = []
     private(set) var devices: [String] = []
     /// What the app last sent with `setHoldNewClients` (D61).
@@ -113,7 +120,7 @@ actor UITestInboxRepository: InboxRepository {
                     minutesAgo: 10, plaintext: UITestInboxFixtures.intakePlaintext(now: now)
                 )
                 seal(form, to: key)
-                if scenario == .mailbox {
+                if scenario.servesMailbox {
                     for item in UITestInboxFixtures.mailboxItems(now: now) { seal(item, to: key) }
                 }
             }
@@ -279,6 +286,10 @@ actor UITestInboxRepository: InboxRepository {
     }
 
     func deleteClientServerData(phone: String?, bookingIds: [String]) async throws {
+        if scenario == .mailboxRefusesDeletion, !refusedDeletion {
+            refusedDeletion = true
+            throw BookingRepositoryError.rejected
+        }
         bookings.removeAll { booking in bookingIds.contains(booking.id) || booking.client.phone == phone }
     }
 

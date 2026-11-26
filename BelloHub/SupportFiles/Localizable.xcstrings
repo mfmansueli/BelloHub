@@ -13244,7 +13244,7 @@
       }
     },
     "alerts.mailbox.request.deadline" : {
-      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by (15 days in Brazil, one month elsewhere, D71). A reminder for her.",
+      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by. Shown only where the deadline is verified: 15 days in Brazil, one month in the EU/EEA and the UK (D71, D73); elsewhere alerts.mailbox.request.received shows. A reminder of the date for her, never legal advice: no legal wording in the line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13419,6 +13419,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Veriler %@ tarihinde silindi"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.deletionFailed" : {
+      "comment" : "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the booking server refused to delete its copy for good (it will not retry by itself) (D74). A \"Try again\" button (alerts.mailbox.request.retryDeletion) shows under it, and \"Tell {name}\" stays hidden. Must not say the data is deleted everywhere, and must not blame her connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حُذفت البيانات من هذا iPhone · تعذّر على خادم الحجز حذفها"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Daten von diesem iPhone gelöscht · der Buchungsserver konnte sie nicht löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data deleted from this iPhone · the booking server could not delete it"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data deleted from this iPhone · the booking server could not delete it"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no ha podido eliminarlos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no pudo eliminarlos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no pudo eliminarlos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Données supprimées de cet iPhone · le serveur de réservation n'a pas pu les supprimer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone से डेटा हटा दिया गया · बुकिंग सर्वर इसे नहीं हटा सका"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data dihapus dari iPhone ini · server pemesanan tidak bisa menghapusnya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dati cancellati da questo iPhone · il server delle prenotazioni non è riuscito a cancellarli"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados excluídos deste iPhone · o servidor de agendamento não conseguiu excluí-los"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados eliminados deste iPhone · o servidor de marcações não conseguiu eliminá-los"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veriler bu iPhone’dan silindi · randevu sunucusu bunları silemedi"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.deletionWaits" : {
+      "comment" : "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the server deletion still waits in the outbound queue (offline, or the server away; it retries by itself) (D74). Until it is done, \"Tell {name}\" is hidden. \"Back online\" is the internet connection, as in syncNotice.offline, never \"Go online\" (putting the booking page live).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حُذفت البيانات من هذا iPhone · يكتمل الحذف عند عودة الاتصال"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Daten von diesem iPhone gelöscht · das Löschen wird abgeschlossen, sobald du wieder online bist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data deleted from this iPhone · deletion finishes when you're back online"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data deleted from this iPhone · deletion finishes when you're back online"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener conexión"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener internet"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener internet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Données supprimées de cet iPhone · la suppression se termine dès le retour de la connexion"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone से डेटा हटा दिया गया · कनेक्शन लौटते ही हटाना पूरा होगा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data dihapus dari iPhone ini · penghapusan selesai saat kamu online lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dati cancellati da questo iPhone · la cancellazione si completa quando torni online"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados excluídos deste iPhone · a exclusão termina quando a conexão voltar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados eliminados deste iPhone · a eliminação termina quando a ligação voltar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veriler bu iPhone’dan silindi · silme işlemi bağlantı gelince tamamlanır"
           }
         }
       }
@@ -13693,8 +13873,188 @@
         }
       }
     },
+    "alerts.mailbox.request.received" : {
+      "comment" : "Data request card where the deadline is not verified for her business's country (D73: outside Brazil, the EU/EEA and the UK): %@ is the day the client sent it. Those countries have deadlines of their own, some shorter than 15 days, so the line keeps the urgency of \"as soon as possible\" and never suggests there is no deadline or that she can wait. No date, no legal wording: a reminder for her, not legal advice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وصل في %@ · يُرجى الرد في أقرب وقت ممكن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eingegangen am %@ · antworte so bald wie möglich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Received %@ · answer as soon as you can"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Received %@ · answer as soon as you can"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde cuanto antes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde cuanto antes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde cuanto antes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reçue le %@ · répondez dès que possible"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को मिला · जितनी जल्दी हो सके जवाब दें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diterima %@ · jawab secepatnya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricevuta il %@ · rispondi al più presto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recebido em %@ · responda o quanto antes"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recebido a %@ · responda o quanto antes"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tarihinde geldi · en kısa sürede yanıtlayın"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.retryDeletion" : {
+      "comment" : "Data request card, button under \"the booking server could not delete it\" (alerts.mailbox.request.deletionFailed): sends the deletion to the booking server again (D74). Short, a verb.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة المحاولة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentarlo de nuevo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentar de nuevo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réessayer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर कोशिश करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coba lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riprova"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tentar de novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tentar novamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekrar dene"
+          }
+        }
+      }
+    },
     "alerts.mailbox.request.tell" : {
-      "comment" : "Data request card, after the export or the deletion: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready.",
+      "comment" : "Data request card: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready. Shows for a copy once the export was opened; for a deletion only once the server confirmed it (D74), since the message says the data has been deleted.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

@@ -40,6 +40,31 @@ length after the merge).
 | JOURNEY-20 Home/Alerts items | none | none of its keys is in Home/Alerts: `appointment.message.noShow` is the No-show sheet (daily work), `bk10.*` and `cl*` are web, quick replies are settings |
 | Rows and DESIGN.md | 1eb12bb2 | docs/flows backlog, home-and-alerts, entry-and-account, journeys; DESIGN.md "Home and Alerts, wave 4" |
 
+## D73 / D74 (2026-11-26, third session)
+
+| Item | Commit | Tests |
+|---|---|---|
+| D73: the answer-by date only where the deadline is verified (BR 15 days; EU/EEA and UK one month); elsewhere "Received … · answer as soon as you can" | cb97d9ac | `DataRequestDeadlineTests` (BR, EU countries, NO/IS/LI/GB, TR/ID/US/MX/SA/IN, nil/unknown), MailboxFlowUITests (BR seed reads "answer by") |
+| D74: Tell {name} after a deletion only once the server confirmed it; while queued, "Data deleted from this iPhone · deletion finishes when you're back online" | cb97d9ac | `DataRequestProgressTests` (new), `MailboxDataRequestTests.tellWaitsForTheServerDeletion` (fake inbox server unreachable, then back), `MailboxFlowUITests.testADeletionRequestLeadsToTheExport` (no Tell after the export alone; Tell after the deletion) |
+
+How it works: the business country is `ProfessionalProfile.regionCode` (onboarding / Language and Region; the
+workplace address country defaults to it). `DataRequestDeadline.due` returns nil outside BR and
+`oneMonthRegions` (EU 27, IS, LI, NO, GB). `ClientDataDeletionService.deleteClientData` now returns the ids of the
+queued `deleteClientServerData` actions; the card's deletion row passes them to `MailboxService.noteDeletion`, kept in
+`DataRequestProgress.serverDeletionIDs` (optional: an older progress still reads, with nothing to wait for).
+`deletionWaits` / `canTell(isDeletion:pending:)` compare them with `OutboundQueue.pending` (observed, so the card
+updates when the queue empties, also after a relaunch). A copy request is told after the export; a deletion request
+no longer after the export alone (its text says the data was deleted). The Privacy list (answered requests) never
+showed a due date, so it needed no change.
+
+Runs: `check-strings --final` passed (2979 keys); `fast` 2989 passed; `only BelloHubUITests/MailboxFlowUITests` 5
+passed. SwiftLint clean on the touched folders (the data request tests moved to `MailboxDataRequestTests` to keep
+`MailboxServiceTests` under the type body length).
+
+Small decisions: the deletion line replaces "Data deleted {day}" while it waits (one line, not two); a server
+deletion the server refuses for good is dropped by the queue like any other write (D30), so the card then treats it
+as finished (only an invalid request can be refused: a bad phone or ids); "UK" is not an ISO code and gets no date.
+
 ### Test runs (2026-11-26)
 
 | Run | Result | Fixed after |
@@ -131,6 +156,50 @@ words), `export.subtitle` (s10-account.json: says what Export all holds); en-GB 
 `clientText.dataRequest.deleted`. For the translator: `plan.status.grace.subtitle` [ar] (s10-account, not mine) uses
 the feminine imperative "حدّثي"; the rule is no gendered command in Arabic. Copywriter pass done 2026-11-26 (90fbd18d: check-in "Skin", welcome back without "other iPhone", the data copy message says the file follows, Export all wording, glossary terms, the Arabic grace subtitle); check-strings --final and fast (2923) passed.
 
+## Keys for the copywriter (D73/D74)
+
+New in w4-home.json (English plus the 12 hand-written localizations; merged, check-strings --final passed):
+`alerts.mailbox.request.received` ("Received %@ · answer as soon as you can"), `alerts.mailbox.request.deletionWaits`
+("Deletion finishes once you go online"). Comments changed only (values unchanged): `alerts.mailbox.request.deadline`
+(where the date shows, D73), `alerts.mailbox.request.tell` (after a confirmed deletion, D74).
+
+Copywriter pass (2026-11-26): `deletionWaits` is now "Data deleted from this iPhone · deletion finishes when you're back online" in every
+localization: "go online" is the app's words for putting the booking page live ("Go online", "Entrar no ar"), so the
+line now names the connection, as `syncNotice.offline` does, and first says what is already done. `received` keeps
+the English; pt, es and it now say "o quanto antes" / "cuanto antes" / "al più presto" (the earlier "assim que puder"
+read as "whenever you get a chance", which suggests no deadline). The four comments say when each line shows and
+what it must not say. The open D74 gap (a deletion refused for good read as done) is closed: see "D74 failure" below.
+
+## D74 failure: a deletion the server refused for good (2026-11-26, fourth session)
+
+Merged `flow-completeness` (w4-web, w4-clients) at 21de4005: conflict in `ClientDataDeletionService` (kept w4-clients'
+`appointments(of:)` for CLI-12 and my `deleteClientData` returning the queued ids).
+
+| Item | Commit | Tests |
+|---|---|---|
+| A refused server deletion stays tracked: "Data deleted from this iPhone · the booking server could not delete it" + Try again; Tell only once every deletion is confirmed | see git log (D74 failure) | `DataRequestProgressTests` (failedRetriedConfirmed, refusalOutweighsWait, progressWithoutFailuresReads), `MailboxDataRequestTests` (refusedDeletionIsTriedAgain: fake server refuses, relaunch, retry, confirmed; handledLetsTheRefusedDeletionGo), `MailboxFlowUITests.testARefusedDeletionCanBeTriedAgain` (`-uiInbox mailboxRefusesDeletion`) |
+
+How it works: `MailboxService` observes the queue's outcomes while listening (started right after
+`BookingSyncService` starts the queue, so no outcome is missed). A `.failed` `deleteClientServerData` whose id is in a
+request's `serverDeletionIDs` is noted in `DataRequestProgress.failedDeletionIDs` (optional: a progress saved before
+still reads, none refused) and handed back to `OutboundQueue.keepRefused`, which keeps the action (with its phone and
+booking ids, as the pending ones are kept) under `outboundQueue.refused.<uid>`, cleared at sign-out. The mailbox store
+keeps ids only, as before. `DataRequestProgress.deletion(pending:)` is `.notDeleted / .waiting / .failed /
+.confirmed` (a refusal outweighs a wait); `canTell` needs `.confirmed`. Try again calls
+`MailboxService.retryDeletion` → `OutboundQueue.retryRefused` (same ids back in the queue, attempts reset), so the
+card waits for the server again. Mark as handled lets a kept refusal go (`discardRefused`). A deletion from the edit
+screen (no request) is not kept: nothing would show it.
+
+## Keys for the copywriter (D74 failure)
+
+New in w4-home.json (English plus the 12 hand-written localizations; merged, check-strings --final passed):
+`alerts.mailbox.request.deletionFailed` ("Data deleted from this iPhone · the booking server could not delete it", in place of
+"Data deleted {day}" once the server refused for good; must not blame her connection), `alerts.mailbox.request.retryDeletion`
+("Try again", the button under it).
+
+Runs: `check-strings --final` passed (3013 keys); `fast` 3022 passed, no warnings; `only
+BelloHubUITests/MailboxFlowUITests` 6 passed.
+
 ## Shared files touched
 
 `Models/Inbox/InboxSnapshot.swift` (new `offers` field, decoder), `Models/Inbox/WaitlistBoard.swift`,
@@ -140,7 +209,8 @@ after TestClock.now), `Models/Inbox/RescheduleRequest.swift` (`isOutlived`), `In
 (`pendingReschedules`), `Models/Export/*` and `Managers/Export/DataExportService.swift` (PRIV-04),
 `HealthAnswerSummary` moved from Screens/Health/Support to Models/Health, `NavigationTitleFitTests`
 (`waitlist.chooseTime.title`), `TimeZoneNoticeContent`, `Managers/Mailbox/MailboxService.swift` (+Store,
-+DataRequests), `Managers/Booking/PublishingService.swift` (`setupAccount`), `UITestBookingRepository`
++DataRequests, `pendingWriteIDs`), `Managers/Clients/ClientDataDeletionService.swift` (returns the queued ids),
+`Screens/Clients/Form/ClientDeleteDataRow.swift` (`onDeleted` takes them; `ClientEditView` ignores them), `Managers/Inbox/OutboundQueue.swift` (`refused`, `keepRefused` / `retryRefused` / `discardRefused`, D74), `UITestInboxRepository` (`mailboxRefusesDeletion`), `Managers/Booking/PublishingService.swift` (`setupAccount`), `UITestBookingRepository`
 (`init(slug:)`), `AppDependencies` (`-uiOnline returning`, `-uiPlan` scenarios, subscription defaults),
 `LaunchOptions` docs, `DefaultsKey` (`planPendingPurchaseAt`), `Models/Plan/*`, `Managers/Subscription/*`,
 `Screens/Plan/*`, `SettingsSubtitles`, `FakeSubscriptionProvider`, `Models/Notifications/PlannedNotification` /

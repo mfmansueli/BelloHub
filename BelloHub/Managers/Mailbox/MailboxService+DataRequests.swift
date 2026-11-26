@@ -16,6 +16,50 @@ extension MailboxService {
         persist()
     }
 
+    /// She deleted the client from the request's card; `serverActions` are the queued server deletions (D74).
+    func noteDeletion(itemID: String, serverActions: [UUID]) {
+        var progress = dataRequests[itemID] ?? DataRequestProgress()
+        progress.noteDeletion(at: currentDate(), serverActions: serverActions)
+        dataRequests[itemID] = progress
+        persist()
+    }
+
+    /// D74: deleted on this iPhone, the server deletion still waiting in the outbound queue.
+    func deletionWaits(itemID: String) -> Bool {
+        dataRequests[itemID]?.deletionWaits(pending: pendingWriteIDs) ?? false
+    }
+
+    /// D74: where the deletion of a request is (not deleted, waiting, refused by the server, confirmed).
+    func deletion(itemID: String) -> DataRequestProgress.Deletion {
+        dataRequests[itemID]?.deletion(pending: pendingWriteIDs) ?? .notDeleted
+    }
+
+    /// D74: she tries again after the server refused the deletion: the refused actions go back in the queue (same
+    /// ids), and the card waits for the server again.
+    func retryDeletion(itemID: String) {
+        guard var progress = dataRequests[itemID], let failed = progress.failedDeletionIDs else { return }
+        progress.noteRetried(queue.retryRefused(ids: Set(failed)))
+        dataRequests[itemID] = progress
+        persist()
+    }
+
+    /// The queue dropped an action. A server deletion of a data request the server refused for good is kept, and its
+    /// request learns it failed (D74), so the card never reads "Data deleted" while the server still has her.
+    func didFinish(_ action: OutboundAction, _ outcome: OutboundOutcome) {
+        guard case .failed = outcome, case .deleteClientServerData = action.kind,
+              let itemID = dataRequests.first(where: { $0.value.serverDeletionIDs?.contains(action.id) == true })?.key,
+              var progress = dataRequests[itemID] else { return }
+        progress.noteDeletionFailed(action.id)
+        dataRequests[itemID] = progress
+        queue.keepRefused(action)
+        persist()
+    }
+
+    /// "Tell {name}" is offered: after the export of a copy, or once the server confirmed a deletion (D74).
+    func canTell(itemID: String, isDeletion: Bool) -> Bool {
+        dataRequests[itemID]?.canTell(isDeletion: isDeletion, pending: pendingWriteIDs) ?? false
+    }
+
     /// When the client sent it (her page's time when known, else when the server got it): the deadline counts from it.
     func receivedAt(itemID: String) -> Date? {
         messages.first { $0.id == itemID }.map { $0.submittedAt ?? $0.receivedAt }
@@ -29,6 +73,8 @@ extension MailboxService {
             id: messageID, isDeletion: request == "delete", receivedAt: message.submittedAt ?? message.receivedAt,
             answeredAt: currentDate()
         ))
+        // A refused deletion she let go with the request is not kept for a retry any more.
+        if let ids = dataRequests[messageID]?.serverDeletionIDs { queue.discardRefused(ids: Set(ids)) }
         dataRequests[messageID] = nil
         persist()
     }

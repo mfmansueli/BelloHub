@@ -19,6 +19,10 @@ final class OutboundQueue {
     private(set) var isFlushing = false
     /// The last transient failure, while actions wait for the retry.
     private(set) var waitingOn: BookingRepositoryError?
+    /// D74: actions the server refused for good that an observer chose to keep (`keepRefused`), so she can send them
+    /// again: a client-data deletion of a data request, which must not end silently while the server keeps her data.
+    /// Kept per user next to the pending ones, cleared at sign-out.
+    private(set) var refused: [OutboundAction] = []
 
     @ObservationIgnored private var observers: [UUID: @MainActor (OutboundAction, OutboundOutcome) -> Void] = [:]
 
@@ -57,6 +61,7 @@ final class OutboundQueue {
         stop()
         self.userID = userID
         pending = Self.load(defaults, key: Self.key(userID))
+        refused = Self.load(defaults, key: Self.refusedKey(userID))
         flush()
     }
 
@@ -68,6 +73,7 @@ final class OutboundQueue {
         retryTask = nil
         userID = nil
         pending = []
+        refused = []
         isFlushing = false
         waitingOn = nil
         attempt = 0
@@ -76,6 +82,7 @@ final class OutboundQueue {
     /// Sign-out: nothing of hers stays queued for the next person on this phone.
     func clearForSignOut(userID: String) {
         defaults.removeObject(forKey: Self.key(userID))
+        defaults.removeObject(forKey: Self.refusedKey(userID))
         stop()
     }
 
@@ -286,4 +293,48 @@ final class OutboundQueue {
     }
 
     private static func key(_ userID: String) -> String { DefaultsKey.outboundQueue + "." + userID }
+}
+
+// MARK: - Refused, kept for a retry (D74)
+
+extension OutboundQueue {
+    /// Keeps an action the server refused for good (from an observer, on `.failed`), so `retryRefused` can send it
+    /// again with the same id.
+    func keepRefused(_ action: OutboundAction) {
+        guard userID != nil, !refused.contains(where: { $0.id == action.id }) else { return }
+        refused.append(action)
+        persistRefused()
+    }
+
+    /// Puts the kept actions among `ids` back in the queue, with the same ids, and sends them. Returns the ids put
+    /// back: one that was never kept (or was let go) is not.
+    @discardableResult
+    func retryRefused(ids: Set<UUID>) -> [UUID] {
+        let again = refused.filter { ids.contains($0.id) }
+        guard !again.isEmpty else { return [] }
+        refused.removeAll { ids.contains($0.id) }
+        persistRefused()
+        pending.append(contentsOf: again.map { action in
+            var fresh = action
+            fresh.attempts = 0
+            return fresh
+        })
+        persist()
+        flush()
+        return again.map(\.id)
+    }
+
+    /// Lets the kept actions among `ids` go (the request they belonged to was handled).
+    func discardRefused(ids: Set<UUID>) {
+        guard refused.contains(where: { ids.contains($0.id) }) else { return }
+        refused.removeAll { ids.contains($0.id) }
+        persistRefused()
+    }
+
+    private func persistRefused() {
+        guard let userID else { return }
+        defaults.set(try? JSONEncoder().encode(refused), forKey: Self.refusedKey(userID))
+    }
+
+    private static func refusedKey(_ userID: String) -> String { DefaultsKey.outboundQueue + ".refused." + userID }
 }

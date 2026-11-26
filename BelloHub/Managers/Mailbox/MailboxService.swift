@@ -46,7 +46,8 @@ final class MailboxService {
     @ObservationIgnored private let repository: any InboxRepository
     @ObservationIgnored private let opener: MailboxItemOpener
     @ObservationIgnored private let vault: VaultService
-    @ObservationIgnored private let queue: OutboundQueue
+    /// Internal for +DataRequests, which keeps and resends a refused server deletion (D74).
+    @ObservationIgnored let queue: OutboundQueue
     @ObservationIgnored private let bookings: BookingSyncService
     @ObservationIgnored private let resolver: MailboxClientResolver
     @ObservationIgnored private let notifier: any ImmediateNotifying
@@ -56,6 +57,8 @@ final class MailboxService {
     @ObservationIgnored private let now: @Sendable () -> Date
     @ObservationIgnored private var userID: String?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
+    /// The queue's outcomes, observed while listening, so a refused server deletion reaches its data request (D74).
+    @ObservationIgnored private var queueToken: UUID?
 
     init(
         repository: any InboxRepository,
@@ -96,6 +99,7 @@ final class MailboxService {
         serverAlerts = stored.serverAlerts ?? false
         dataRequests = stored.dataRequests ?? [:]
         answeredRequests = stored.answeredRequests ?? []
+        queueToken = queue.observe { [weak self] action, outcome in self?.didFinish(action, outcome) }
         syncNow()
     }
 
@@ -103,6 +107,8 @@ final class MailboxService {
     func stopListening() {
         syncTask?.cancel()
         syncTask = nil
+        queue.stopObserving(queueToken)
+        queueToken = nil
         userID = nil
         messages = []
         undecryptable = []
@@ -310,6 +316,9 @@ final class MailboxService {
 
     /// The service's clock, for +DataRequests.
     func currentDate() -> Date { now() }
+
+    /// The server writes still waiting in the queue (observed), for +DataRequests (D74).
+    var pendingWriteIDs: Set<UUID> { Set(queue.pending.map(\.id)) }
 
     /// Kept per user at once; internal so +DataRequests saves its steps the same way.
     func persist() {

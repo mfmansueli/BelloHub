@@ -183,7 +183,7 @@ struct ClientEditView: View {
                 tone: .peach, identifier: "clientEdit.exportDataRow",
                 action: { recordSheet = .exportRecord(clientID: clientID) }
             )
-            ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName, onDeleted: onDeleted)
+            ClientDeleteDataRow(clientID: clientID, firstName: viewModel.firstName) { _ in onDeleted() }
         }
     }
 
