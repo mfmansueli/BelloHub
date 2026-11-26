@@ -32,6 +32,16 @@ struct InboxAlerts: Equatable, Sendable {
         bookingRequests.isEmpty && reschedules.isEmpty && suggestions.isEmpty && waitingCount == 0
     }
 
+    /// HOME-09: with exactly one request waiting, the screen that answers it, so "Booking requests" opens it instead
+    /// of the Alerts list.
+    var singleRequestRoute: AgendaRoute? {
+        switch (bookingRequests.count, reschedules.count) {
+        case (1, 0): .bookingRequest(id: bookingRequests[0].id)
+        case (0, 1): .rescheduleRequest(id: reschedules[0].id)
+        default: nil
+        }
+    }
+
     static let empty = InboxAlerts(bookingRequests: [], reschedules: [], waitingCount: 0, hasOpenTime: false)
 
     static func make(snapshot: InboxSnapshot, answering: Set<String>, timeZone: TimeZone, now: Date) -> InboxAlerts {

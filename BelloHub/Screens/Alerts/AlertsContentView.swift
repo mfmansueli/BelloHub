@@ -188,29 +188,14 @@ struct AlertsContentView: View {
     @ViewBuilder
     private func inboxSection(_ inbox: InboxAlerts) -> some View {
         SectionHeader(title: "alerts.section.requests").motionRow()
-        ForEach(inbox.bookingRequests) { booking in requestCard(booking).motionRow() }
+        ForEach(inbox.bookingRequests) { booking in
+            BookingRequestAlertCard(booking: booking, formatters: formatters).motionRow()
+        }
         ForEach(inbox.reschedules) { request in rescheduleCard(request).motionRow() }
         ForEach(inbox.suggestions) { suggestion in
             SuggestionAlertCard(suggestion: suggestion, formatters: formatters).motionRow()
         }
         if inbox.waitingCount > 0 { waitlistCard(inbox).motionRow() }
-    }
-
-    private func requestCard(_ booking: IncomingBooking) -> some View {
-        let who = BidiIsolate.wrap(booking.client.name)
-        let when = whenText(booking.startsAt)
-        return AlertCard(
-            icon: .calendar, tone: booking.pendingReason == .noShowLimit ? .rose : .sage,
-            title: Text("alerts.request.title"),
-            message: Text(LocalizedStringResource(
-                "alerts.request.message", defaultValue: "\(who) asks for \(when)."
-            ).localized(in: locale)),
-            identifier: "alerts.request.\(booking.id)"
-        ) {
-            NavigationLink(value: AgendaRoute.bookingRequest(id: booking.id)) { Text("alerts.request.action") }
-                .buttonStyle(.belloSecondary)
-                .accessibilityIdentifier("alerts.request.\(booking.id).action")
-        }
     }
 
     private func rescheduleCard(_ request: RescheduleRequest) -> some View {

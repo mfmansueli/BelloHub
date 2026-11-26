@@ -381,6 +381,38 @@
    "Tawarkan waktunya",
    "समय की पेशकश करें",
    "عرض الوقت"
+  ],
+  [
+   "alerts.request.unverified",
+   "Alerts, booking request card, after \"<name> asks for <day, time>.\": the client made the request without the e-mail code (Confirm on WhatsApp), so she should check the WhatsApp message first. Same meaning as the \"Not verified\" badge of the request screen.",
+   "Not verified.",
+   "Não verificado.",
+   "Não verificado.",
+   "Sin verificar.",
+   "Sin verificar.",
+   "Non verificata.",
+   "Non vérifiée.",
+   "Nicht bestätigt.",
+   "Doğrulanmadı.",
+   "Belum diverifikasi.",
+   "सत्यापित नहीं।",
+   "غير موثَّق."
+  ],
+  [
+   "alerts.request.expires",
+   "Alerts, booking request card: %@ is the day and time the request ends if she does not answer (then the time opens up again), e.g. \"Oct 15, 18:00\".",
+   "Answer by %@.",
+   "Responda até %@.",
+   "Responda até %@.",
+   "Responde antes del %@.",
+   "Responde antes del %@.",
+   "Rispondi entro il %@.",
+   "Répondez avant le %@.",
+   "Antworte bis %@.",
+   "%@ tarihine kadar yanıtlayın.",
+   "Jawab sebelum %@.",
+   "%@ तक जवाब दें।",
+   "يُرجى الرد قبل %@."
   ]
  ]
 }
