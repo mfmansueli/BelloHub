@@ -113,10 +113,10 @@ final class ContactsImportUITests: XCTestCase {
         note("contacts ticked: \(count)")
     }
 
-    /// The picker's own navigation bar is the top one; Done is its last button, Cancel its first. Found by position,
-    /// so the phone's language does not matter.
+    /// The picker's own navigation bar: the one whose leading button is the system `BackButton` (its Cancel). Its
+    /// title changes with the list shown and the language, so it is found by that button. Done is its last button.
     private func pickerBar(_ app: XCUIApplication) -> XCUIElement {
-        app.navigationBars.allElementsBoundByIndex.last ?? app.navigationBars.firstMatch
+        app.navigationBars.containing(.button, identifier: "BackButton").firstMatch
     }
 
     private func tapDone(_ app: XCUIApplication) {
@@ -126,7 +126,7 @@ final class ContactsImportUITests: XCTestCase {
     }
 
     private func cancelPicker(_ app: XCUIApplication) {
-        let cancel = pickerBar(app).buttons.firstMatch
+        let cancel = pickerBar(app).buttons["BackButton"]
         XCTAssertTrue(cancel.exists, "no Cancel in the picker")
         cancel.tap()
         _ = app.otherElements["ContactsListView"].waitForNonExistence(timeout: 5)

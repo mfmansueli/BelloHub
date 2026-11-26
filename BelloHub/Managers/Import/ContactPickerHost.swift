@@ -47,7 +47,7 @@ struct ContactPickerHost: UIViewControllerRepresentable {
     /// The picker's delegate. Every way the picker can close (Done, Cancel, swiped away) answers exactly once.
     @MainActor
     final class Coordinator: NSObject, @preconcurrency CNContactPickerDelegate,
-        @preconcurrency UIAdaptivePresentationControllerDelegate {
+        UIAdaptivePresentationControllerDelegate {
         fileprivate var onFinish: ([ImportCandidate]?) -> Void
         fileprivate private(set) var picker: CNContactPickerViewController?
         private let logger = Logger(subsystem: "app.bellohub", category: "import")
