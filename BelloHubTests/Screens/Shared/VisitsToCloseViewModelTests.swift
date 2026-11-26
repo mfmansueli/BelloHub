@@ -25,11 +25,11 @@ struct VisitsToCloseViewModelTests {
 
     @Test("Mark completed raises Visit completed with Undo, and Undo reopens the visit (W33)")
     func completeOffersUndo() async throws {
-        let service = AppointmentService(repository: InMemoryClientRecordRepository())
+        // The vault stamps changes with the test clock, so the 15-minute undo window is measured from the same time.
+        let service = AppointmentService(repository: InMemoryClientRecordRepository(clock: { TestClock.now }))
         let visit = makeAppointment(clientID: UUID(), daysFromNow: -1, status: .booked)
         try await service.book(visit)
         let toasts = ToastProbe()
-        // Within the undo window: the visit was closed a minute ago.
         let model = VisitsToCloseViewModel(appointments: service, toasts: toasts.service, now: { TestClock.now })
 
         await model.completeAsync(visit.id)
