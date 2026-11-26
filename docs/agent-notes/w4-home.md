@@ -172,7 +172,7 @@ what it must not say. The open D74 gap (a deletion refused for good read as done
 
 ## D74 failure: a deletion the server refused for good (2026-11-26, fourth session)
 
-Merged `flow-completeness` (w4-web, w4-clients) at e91d1fb5: conflict in `ClientDataDeletionService` (kept w4-clients'
+Merged `flow-completeness` (w4-web, w4-clients) at 21de4005: conflict in `ClientDataDeletionService` (kept w4-clients'
 `appointments(of:)` for CLI-12 and my `deleteClientData` returning the queued ids).
 
 | Item | Commit | Tests |
