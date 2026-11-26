@@ -11,6 +11,7 @@ struct OfflineInboxRepository: InboxRepository {
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking] { [] }
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { [] }
     func waitlist(uid: String) async throws -> [WaitlistRequest] { [] }
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { [] }
     func booking(uid: String, id: String) async throws -> IncomingBooking? { nil }
     func cancelBookingByOwner(id: String, byClient: Bool) async throws {
         throw BookingRepositoryError.notPublishedYet

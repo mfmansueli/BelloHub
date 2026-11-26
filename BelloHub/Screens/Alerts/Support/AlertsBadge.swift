@@ -15,7 +15,7 @@ enum AlertsBadge {
     ) -> Int {
         let activity = BookingActivity.make(changes: snapshot.unseenChanges, visitIDs: [:], now: now)
         return snapshot.pendingRequests.count + snapshot.pendingReschedules.count + refusedMoves + conflicts
-            + activity.count + mailboxItems + dayItems
+            + activity.count + snapshot.unseenAttempts.count + mailboxItems + dayItems
     }
 
     /// The visits to close and the records still owed, as Alerts lists them (`VisitsToClose`, `RecordPending`).

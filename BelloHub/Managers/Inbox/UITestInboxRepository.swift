@@ -106,6 +106,8 @@ actor UITestInboxRepository: InboxRepository {
 
     func waitlist(uid: String) async throws -> [WaitlistRequest] { waitlist }
 
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { [] }
+
     func booking(uid: String, id: String) async throws -> IncomingBooking? {
         bookings.first { $0.id == id }
     }

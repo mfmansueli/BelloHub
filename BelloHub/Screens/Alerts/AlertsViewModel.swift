@@ -103,7 +103,28 @@ final class AlertsViewModel {
     /// What her clients did through the link since she last looked; empty when there is no inbox.
     func activity(now: Date) -> BookingActivity {
         guard let inbox else { return .empty }
-        return BookingActivity.make(changes: inbox.snapshot.unseenChanges, visitIDs: inbox.visitIDs, now: now)
+        return BookingActivity.make(
+            changes: inbox.snapshot.unseenChanges, visitIDs: inbox.visitIDs, movedFrom: inbox.snapshot.movedFrom,
+            clientIDs: clientIDsByPhone, now: now
+        )
+    }
+
+    /// JOURNEY-07: clients she paused who tried to book, each with her client when the phone matches.
+    var attempts: [BookingAttemptAlert] {
+        guard let inbox else { return [] }
+        return BookingAttemptAlert.make(inbox.snapshot.unseenAttempts, clientIDs: clientIDsByPhone)
+    }
+
+    func markAttemptSeen(_ id: String) {
+        inbox?.markAttemptSeen(id: id)
+    }
+
+    /// Her clients by phone, to match what the server knows only by phone.
+    private var clientIDsByPhone: [String: UUID] {
+        Dictionary(
+            source.service.clients.compactMap { client in client.phoneE164.map { ($0, client.id) } },
+            uniquingKeysWith: { first, _ in first }
+        )
     }
 
     /// What her clients sent through the sealed mailbox, each message with its client when known; empty when there
@@ -130,7 +151,7 @@ final class AlertsViewModel {
         source.phase(
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
                 && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
-                && attentionAlerts.isEmpty && activity(now: now).isEmpty
+                && attentionAlerts.isEmpty && activity(now: now).isEmpty && attempts.isEmpty
         )
     }
 

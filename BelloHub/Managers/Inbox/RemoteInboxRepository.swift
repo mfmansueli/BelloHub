@@ -77,6 +77,14 @@ struct RemoteInboxRepository: InboxRepository {
         }
     }
 
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] {
+        try await read {
+            try await firestore.query(
+                collection: "bookingAttempts", ownerField: "ownerUid", uid: uid, since: nil, limit: Self.pageLimit
+            )
+        }
+    }
+
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         try await read { try await firestore.list(path: "inbox/\(uid)/items", limit: Self.pageLimit) }
     }

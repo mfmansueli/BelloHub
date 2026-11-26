@@ -64,6 +64,8 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
     var reference: String?
     /// When the server releases the unverified request if she has not answered.
     var pendingExpiresAt: Date?
+    /// JOURNEY-07: the client had reached her no-show limit when this booking was made (set once by the server).
+    var noShowLimitReached: Bool
     var createdAt: Date
     var updatedAt: Date
 
@@ -99,6 +101,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         verification: String? = nil,
         reference: String? = nil,
         pendingExpiresAt: Date? = nil,
+        noShowLimitReached: Bool = false,
         createdAt: Date,
         updatedAt: Date? = nil
     ) {
@@ -133,6 +136,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         self.verification = verification
         self.reference = reference
         self.pendingExpiresAt = pendingExpiresAt
+        self.noShowLimitReached = noShowLimitReached
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
     }
@@ -196,6 +200,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         verification = try container.decodeIfPresent(String.self, forKey: .verification)
         reference = try container.decodeIfPresent(String.self, forKey: .reference)
         pendingExpiresAt = try container.decodeIfPresent(Date.self, forKey: .pendingExpiresAt)
+        noShowLimitReached = try container.decodeIfPresent(Bool.self, forKey: .noShowLimitReached) ?? false
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? startsAt
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? createdAt
     }

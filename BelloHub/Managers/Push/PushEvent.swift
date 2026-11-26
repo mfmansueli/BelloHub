@@ -17,6 +17,8 @@ struct PushEvent: Equatable, Sendable {
         /// A new sealed item: the app syncs the mailbox. Since D67 the server's push also shows a generic alert
         /// (`alerted`); without one the app raises its own.
         case mailbox
+        /// JOURNEY-07: a client she paused tried to book; the app syncs the inbox, which reads the tries.
+        case bookingAttempt
     }
 
     /// What happened to a booking (`data.event`, a word from the server's closed list); nil for other kinds and for

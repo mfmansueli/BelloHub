@@ -7,7 +7,8 @@ import SwiftUI
 
 /// The "Booking activity" section of Alerts: what her clients did through the link since she last looked. Opening one
 /// marks it seen; "Mark all as seen" clears the section (HOME-INBOX-10). "Running late" has Reply, a cancellation
-/// Offer the time (when somebody waits) or Message (HOME-07).
+/// Offer the time (when somebody waits) or Message (HOME-07); a booking at her no-show limit Start the count again
+/// (JOURNEY-07).
 struct BookingActivityCards: View {
     let activity: BookingActivity
     let formatters: Formatters
@@ -43,9 +44,10 @@ struct BookingActivityCards: View {
 
     private func card(_ item: BookingActivity.Item) -> some View {
         AlertCard(
-            icon: icon(item.kind), tone: item.kind == .cancelled || item.kind == .late ? .peach : .sage,
+            icon: icon(item.kind),
+            tone: item.kind == .cancelled || item.kind == .late || item.atNoShowLimit ? .peach : .sage,
             title: Text(message(item).localized(in: locale)),
-            message: Text(verbatim: "\(formatters.weekdayDayMonth(item.startsAt)), \(formatters.time(item.startsAt))"),
+            message: Text(verbatim: when(item)),
             identifier: "alerts.activity.\(item.id)"
         ) {
             if let followUp = BookingActivity.followUp(for: item, hasWaitlist: hasWaitlist) {
@@ -58,6 +60,16 @@ struct BookingActivityCards: View {
                 openOrDone(item)
             }
         }
+    }
+
+    /// The visit's time; a move says where it came from when this iPhone knew it (JOURNEY-19).
+    private func when(_ item: BookingActivity.Item) -> String {
+        let new = "\(formatters.weekdayDayMonth(item.startsAt)), \(formatters.time(item.startsAt))"
+        guard let old = item.movedFrom else { return new }
+        let from = "\(formatters.weekdayDayMonth(old)), \(formatters.time(old))"
+        return String(localized: LocalizedStringResource(
+            "alerts.activity.movedFromTo", defaultValue: "\(from) → \(new)"
+        ).localized(in: locale))
     }
 
     @ViewBuilder
@@ -92,6 +104,14 @@ struct BookingActivityCards: View {
                 .buttonStyle(.belloSecondary)
                 .simultaneousGesture(TapGesture().onEnded { onSeen(item.id) })
                 .accessibilityIdentifier("alerts.activity.\(item.id).followUp")
+        case .noShowLimit(let clientID):
+            // Start the count again lives in No-show history, with its confirmation (one owner of the reset).
+            NavigationLink(value: AgendaRoute.noShowHistory(clientID: clientID)) {
+                Text("noShowHistory.reset.button")
+            }
+            .buttonStyle(.belloSecondary)
+            .simultaneousGesture(TapGesture().onEnded { onSeen(item.id) })
+            .accessibilityIdentifier("alerts.activity.\(item.id).followUp")
         }
     }
 
@@ -107,6 +127,10 @@ struct BookingActivityCards: View {
     private func message(_ item: BookingActivity.Item) -> LocalizedStringResource {
         let who = BidiIsolate.wrap(item.clientName)
         switch item.kind {
+        case .booked where item.atNoShowLimit:
+            return LocalizedStringResource(
+                "alerts.activity.bookedAtLimit", defaultValue: "\(who) booked online at your no-show limit"
+            )
         case .booked: return LocalizedStringResource("alerts.activity.booked", defaultValue: "\(who) booked online")
         case .cancelled:
             return LocalizedStringResource("alerts.activity.cancelled", defaultValue: "\(who) canceled")
