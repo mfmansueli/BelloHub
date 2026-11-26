@@ -301,7 +301,7 @@ struct BookingSyncServiceTests {
         #expect(statuses == [.noShow])
     }
 
-    @Test("A link visit she closed stays completed after a sync (the server keeps it confirmed)")
+    @Test("A link visit she closed stays completed after a sync")
     func completedStaysCompleted() async throws {
         let rig = await start(with: [makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: -1)])
         defer { rig.cleanUp() }
