@@ -15,7 +15,7 @@ flow-completeness merged in twice (wave 3, language passes, journeys audit; then
 | CLI-12 Delete data names the appointments to come and what happens to them | 700eb84f | ClientDeletionNoticeTests |
 | CLI-09 + WORK-11 photo viewer (record Photos, Visit details) | cf18835d | PhotoViewerTests, TreatmentFlowUITests.testAVisitPhotoOpensInTheViewer |
 | CLI-15 Scan paper (VisionKit), Close asks first | 9eb4d628 | ConsentRecordViewModelTests, HealthUITests.testScanThePaperAndCloseAsksFirst |
-| D70 reaction note editable 24 h + JOURNEY-14 Follow up moves the reminder | 782b9ed8 | IncidentEditTests, RecordUITests.testIncidentFromTheProfileIsSaved (extended) |
+| D70 reaction note editable 24 h + JOURNEY-14 Follow up moves the reminder | 782b9ed8, cf7d41d4 (crash fix) | IncidentEditTests, RecordUITests.testIncidentFromTheProfileIsSaved (extended) |
 | CLI-17 knowledge entries editable | 8529f6f1 | ClientKnowledgeViewModelTests, KnowledgeListRulesTests |
 | CLI-21 quick replies on the general message, Message without a phone (its come-back wording gave way to the reviewed w4-settings one at the merge) | 52be3f6b | ClientMessageComposerTests, ClientMessageViewModelTests, BuiltInQuickReplyTests |
 | CLI-19 New client in the client picker | e81613b9 | build + fast (UI covered by hand only, see Left) |
@@ -26,9 +26,17 @@ flow-completeness merged in twice (wave 3, language passes, journeys audit; then
 | CLI-06 | stale: done in b509ce8f (D62-3) | — |
 | Docs: rows, DESIGN.md, these notes | see git log | — |
 
-Test runs: fast green on the WIP (2827 passed) and after the merge (see the last line of this file); UI only
-ClientsUITests, ClientRecordUITests, HealthUITests, RecordUITests, TreatmentFlowUITests, ClientDataDeletionUITests,
-ClientsAuditUITests (see below).
+Test runs (after the second flow-completeness merge): fast green (2905 passed). UI only: ClientsUITests,
+HealthUITests, RecordUITests, ClientRecordUITests, ClientDataDeletionUITests,
+TreatmentFlowUITests/testAVisitPhotoOpensInTheViewer: all green; ClientsAuditUITests default and largest size green after
+the fixes below.
+
+Fixed while testing: a crash on Save / Cancel of a reaction-note edit (`Binding($viewModel.editDraft)` force-unwrap,
+cf7d41d4); the History test scrolls to its row under the next-step buttons; the scan button is brought into view; the
+audit's one-line exemption now matches the confirmation fields (D62-2, case-insensitive) and the record Details
+values (identifier `clientRecord.info.value`); the History fill-in chip keeps its width and stacks at accessibility
+sizes. `scripts/import-strings.sh --self-test` prints "unknown key blockTime.done.message / reschedule.*" warnings
+that came with the w4-work merge; not from this slice.
 
 ## Decisions (small, reversible, taken by reason)
 
