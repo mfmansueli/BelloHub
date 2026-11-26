@@ -29,11 +29,12 @@ struct NewClientView: View {
 
     init(
         vault: VaultService, profile: ProfileService, registrar: any ClientRegistering, regions: RegionCatalog,
+        toasts: ToastService? = nil,
         onFinish: @escaping (ClientFormViewModel.Finish) -> Void, onOpenExisting: @escaping (UUID) -> Void,
         onViewClients: @escaping () -> Void, onSaveAndBook: ((UUID) -> Void)? = nil
     ) {
         _viewModel = State(initialValue: ClientFormViewModel(
-            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions
+            mode: .new, registrar: registrar, vault: vault, profile: profile, regions: regions, toasts: toasts
         ))
         self.onFinish = onFinish
         self.onOpenExisting = onOpenExisting
@@ -73,6 +74,12 @@ struct NewClientView: View {
                 }
             }
             .safeAreaInset(edge: .bottom) { saveBar }
+        }
+        // A tag that could not be added, or a plan still missing after the paywall, is said here while it stays open.
+        .toastHost(inPresentation: true)
+        // Saved: the new profile that opens is the result (C04); the haptic says it as the sheet closes.
+        .sensoryFeedback(.success, trigger: viewModel.finish) { _, new in
+            if case .registered = new { true } else { false }
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
@@ -125,11 +132,7 @@ struct NewClientView: View {
                 booksAfterSave = false
                 viewModel.save()
             } label: {
-                HStack(spacing: Spacing.sm) {
-                    // The check draws beside the label as the sheet closes: saved, with a success haptic.
-                    if case .registered = viewModel.finish, !booksAfterSave { InlineCheck(color: Palette.onAction) }
-                    Text("clientForm.save")
-                }
+                Text("clientForm.save")
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)

@@ -136,4 +136,25 @@ struct ClientMergeViewModelTests {
 
         #expect(model.errorMessage != nil && !model.isLoading && !model.hasNoCandidates)
     }
+
+    // MARK: - Toasts (toasts.md 2.4, C14)
+
+    @Test("A merge says Profiles merged, with no Undo; a vault that is not open is a problem toast")
+    func mergeToasts() async throws {
+        let kept = makeListedClient(name: "Ana Costa")
+        let other = makeListedClient(name: "Ana C.")
+        let world = try await makeWorld(with: [kept, other])
+        let toasts = ToastRig()
+        let model = ClientMergeViewModel(keptID: kept.id, vault: world.vault, profile: world.profile, toasts: toasts.service)
+        await model.load()
+
+        await model.mergeAsync(other)
+
+        #expect(model.didMerge && toasts.message == "Profiles merged" && toasts.action == nil)
+
+        let (vault, profile) = ClientsWorld.unavailable()
+        let failing = ClientMergeViewModel(keptID: kept.id, vault: vault, profile: profile, toasts: toasts.service)
+        await failing.mergeAsync(other)
+        #expect(!failing.didMerge && toasts.message == "Couldn't merge them" && toasts.kind == .problem)
+    }
 }

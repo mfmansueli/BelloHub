@@ -23,9 +23,12 @@ struct ClientKnowledgeView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, vault: VaultService, registrar: any ClientRegistering, onFinish: @escaping () -> Void) {
+    init(
+        clientID: UUID, vault: VaultService, registrar: any ClientRegistering, toasts: ToastService? = nil,
+        onFinish: @escaping () -> Void
+    ) {
         _viewModel = State(initialValue: ClientKnowledgeViewModel(
-            clientID: clientID, registrar: registrar, vault: vault
+            clientID: clientID, registrar: registrar, vault: vault, toasts: toasts
         ))
         self.onFinish = onFinish
     }
@@ -55,7 +58,7 @@ struct ClientKnowledgeView: View {
                 OptionAddSheet(title: Text(section.title), existing: options?.names(in: section.optionContext) ?? [],
                                canSave: options != nil) { name, save in
                     viewModel.add(name, to: section)
-                    if save { Task { _ = try? await options?.add(name, to: section.optionContext) } }
+                    if save, let options { viewModel.saveOption(name, to: section.optionContext, in: options) }
                 }
             }
             .confirmationDialog(

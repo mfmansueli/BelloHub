@@ -11,9 +11,9 @@ struct FormTemplatesContentView: View {
     @State private var viewModel: FormTemplatesViewModel
     @Environment(\.locale) private var locale
 
-    init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale) {
+    init(repository: (any HealthRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
         _viewModel = State(initialValue: FormTemplatesViewModel(
-            repository: repository, profile: profile, locale: locale
+            repository: repository, profile: profile, locale: locale, toasts: toasts
         ))
     }
 

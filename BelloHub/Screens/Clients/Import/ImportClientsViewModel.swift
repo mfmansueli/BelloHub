@@ -286,6 +286,9 @@ final class ImportClientsViewModel {
         if canImportRest { await importRest() }
     }
 
+    /// How many "Import the rest" just added, for VoiceOver: the counts change in place with no seal (C26).
+    private(set) var restImported: Int?
+
     /// The rows the free registrations left out (never saved), now that a plan lets them through.
     var canImportRest: Bool { (result?.blocked ?? 0) > 0 && usage.isUnlimited && !isWorking }
 
@@ -306,6 +309,7 @@ final class ImportClientsViewModel {
             merged.registered += second.registered
             merged.blocked = second.blocked
             result = merged
+            restImported = second.registered
         } catch {
             problem = .importFailed
         }

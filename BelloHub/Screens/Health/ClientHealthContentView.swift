@@ -15,12 +15,12 @@ struct ClientHealthContentView: View {
     init(
         clientID: UUID, formID: UUID? = nil, repository: (any HealthRepository)?,
         records: (any TreatmentRepository)?, profile: ProfileService, photos: any PhotoProcessing, locale: Locale,
-        start: ClientHealthStart? = nil
+        start: ClientHealthStart? = nil, toasts: ToastService? = nil
     ) {
         _pendingStart = State(initialValue: start)
         _viewModel = State(initialValue: ClientHealthViewModel(
             clientID: clientID, formID: formID, repository: repository, records: records, profile: profile,
-            photos: photos, locale: locale
+            photos: photos, locale: locale, toasts: toasts
         ))
     }
 

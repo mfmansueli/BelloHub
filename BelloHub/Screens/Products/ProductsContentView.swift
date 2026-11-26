@@ -13,8 +13,8 @@ struct ProductsContentView: View {
     @State private var pendingDeletion: Product?
     @Environment(\.locale) private var locale
 
-    init(repository: (any CatalogRepository)?) {
-        _viewModel = State(initialValue: ProductsViewModel(repository: repository))
+    init(repository: (any CatalogRepository)?, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: ProductsViewModel(repository: repository, toasts: toasts))
     }
 
     var body: some View {

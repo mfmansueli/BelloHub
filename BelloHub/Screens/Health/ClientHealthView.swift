@@ -17,6 +17,7 @@ struct ClientHealthView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(\.photoProcessing) private var photoProcessing
+    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.locale) private var locale
 
     init(clientID: UUID, formID: UUID? = nil, start: ClientHealthStart? = nil) {
@@ -28,7 +29,7 @@ struct ClientHealthView: View {
     var body: some View {
         ClientHealthContentView(
             clientID: clientID, formID: formID, repository: vault.repository, records: vault.repository,
-            profile: profile, photos: photoProcessing, locale: locale, start: start
+            profile: profile, photos: photoProcessing, locale: locale, start: start, toasts: toasts
         )
     }
 }

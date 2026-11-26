@@ -33,6 +33,7 @@ final class FormTemplatesViewModel {
     private let profile: ProfileService
     private let catalogProvider: any HealthFormCatalogProviding
     private let localization: AppLocalization
+    private let toasts: ToastService?
     private let now: @Sendable () -> Date
 
     init(
@@ -40,12 +41,14 @@ final class FormTemplatesViewModel {
         profile: ProfileService,
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         locale: Locale = .current,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.repository = repository
         self.profile = profile
         self.catalogProvider = catalogProvider
         self.localization = AppLocalization(locale: locale)
+        self.toasts = toasts
         self.now = now
     }
 
@@ -139,6 +142,8 @@ final class FormTemplatesViewModel {
             enabledKeys = Set(edited.questionKeys)
             reviewMonths = edited.reviewEveryMonths
             didSave = true
+            // The button turns into "Saved" in place; VoiceOver hears it too (C41).
+            toasts?.announce(HealthToast.questionsSaved.text, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("health.error.save"))
         }

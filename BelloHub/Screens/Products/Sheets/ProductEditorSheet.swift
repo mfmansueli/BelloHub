@@ -69,6 +69,8 @@ struct ProductEditorSheet: View {
             .onAppear { isFocused = mode.product == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Saved and Deleted wait for the sheet to close (`showOnReturn`), so they land on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .discardChangesDialog(
@@ -168,7 +170,7 @@ struct ProductEditorSheet: View {
 
     private func delete(_ product: Product) {
         Task {
-            if await viewModel.delete(product) { dismiss() }
+            if await viewModel.delete(product, closingEditor: true) { dismiss() }
         }
     }
 }

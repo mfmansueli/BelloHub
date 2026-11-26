@@ -112,4 +112,29 @@ struct IncidentEditTests {
         await secondModel.setFollowUpAsync(true)
         #expect(reminders.set == [client.id])
     }
+
+    // MARK: - Toasts (toasts.md 2.1, W59 and W60)
+
+    @Test("A changed note says Note saved; the follow-up switch is said to VoiceOver")
+    func toasts() async throws {
+        let world = try await ClientsWorld.make()
+        let client = makeClient(name: "Ana Costa")
+        _ = try await world.repository.save(client)
+        let incident = makeIncident(clientID: client.id)
+        try await world.repository.save(incident)
+        let toasts = ToastRig()
+        let model = IncidentDetailViewModel(
+            clientID: client.id, incidentID: incident.id, vault: world.vault, toasts: toasts.service,
+            now: { TestClock.now }
+        )
+        await model.loadAsync()
+
+        model.startEditing()
+        model.editDraft?.what = "Redness and itching"
+        await model.saveEditAsync()
+        #expect(toasts.message == "Note saved")
+
+        await model.setFollowUpAsync(false)
+        #expect(toasts.announcer.lines.last == "Follow-up off")
+    }
 }

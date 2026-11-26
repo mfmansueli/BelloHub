@@ -16,6 +16,8 @@ struct ClientRecordScreen: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(ClientRegistrationService.self) private var registration
+    @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(\.dismiss) private var dismiss
     @State private var clientRoute: ClientsRoute?
     @State private var recordRoute: RecordRoute?
@@ -45,11 +47,13 @@ struct ClientRecordScreen: View {
         case .edit(let id):
             ClientEditView(
                 clientID: id, vault: vault, profile: profile, registrar: registration, regions: regions,
-                onFinish: didFinishEditing, onOpenExisting: { clientRoute = .profile(clientID: $0) },
+                toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing, onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }
             )
         case .knowledge(let id):
-            ClientKnowledgeView(clientID: id, vault: vault, registrar: registration, onFinish: { clientRoute = nil })
+            ClientKnowledgeView(
+                clientID: id, vault: vault, registrar: registration, toasts: toasts, onFinish: { clientRoute = nil }
+            )
         case .health(let id, let formID):
             ClientHealthView(clientID: id, formID: formID)
         case .sessionPlan(let id, let planID):

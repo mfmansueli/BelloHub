@@ -138,7 +138,7 @@ struct ClientsView: View {
     private var list: some View {
         List {
             Section {
-                if viewModel.errorMessage != nil {
+                if viewModel.errorMessage != nil || viewModel.detailsFailed {
                     InlineNotice(style: .warning, title: "clients.error.refresh")
                         .listRowInsets(EdgeInsets(top: 0, leading: Spacing.gutter, bottom: 0, trailing: Spacing.gutter))
                         .listRowBackground(Color.clear)
