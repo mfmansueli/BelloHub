@@ -329,4 +329,4 @@ Recommended first.
 - Firebase: everything stays on dev `bello-hub` until the owner sends the production project; then one switch in code (D78). R5's production item waits for it and blocks nothing else.
 - Support inbox: the Appolium Labs Gmail (D79).
 - appolium.com /bello pages: only after App Review approval (D80).
-- UK representative: explained to the owner, decision pending.
+- UK: opens at launch with the booking page, no representative for now; the owner accepts the risk (D81). The legal pass must not name or imply a UK representative.

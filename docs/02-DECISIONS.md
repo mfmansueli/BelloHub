@@ -84,6 +84,7 @@ When this file disagrees with the prototype or with another document, **this fil
 | D78 | **Everything stays on the dev Firebase project `bello-hub` until the owner sends the production project (owner, 2026-11-26).** Agents keep wiring, testing and deploying to dev; the production switch is one change (Release config, aliases, deploy script) done when the owner provides the project. Not a blocker for the rest of wave 5. | Owner sends the project when he has time. |
 | D79 | **The support inbox stays the Appolium Labs Gmail (owner, 2026-11-26).** Store support e-mail, Help "Write to support" and the legal contact point to it until a company address exists. | Reversible. |
 | D80 | **The Bello Hub pages on appolium.com (/bello) go live only once the app is approved by App Review (owner, 2026-11-26).** | Owner's yes after approval. |
+| D81 | **The UK opens at launch with the booking page, without a UK GDPR Art. 27 representative; the owner accepts the risk and appoints one if the app grows there (owner, 2026-11-26).** Explained first: the trigger is continuing processing of UK people's ordinary booking data (name, phone, optional e-mail, service, time), not sensitive data, which stays sealed; a representative costs about £100-300 a year. The legal texts must not name or imply a UK representative; the wave-5 legal pass keeps the privacy policy's contact on the Appolium Labs inbox (D79). | Owner: appoint a representative when UK use grows or on any complaint. |
 
 ## Still open (a human decides; you proceed with the default)
 
