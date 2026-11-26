@@ -7844,7 +7844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري ما يملؤه المساعد"
+            "value" : "اختيار ما يملؤه المساعد"
           }
         },
         "de" : {
@@ -8654,7 +8654,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجعي المسودة دائمًا أولًا"
+            "value" : "مراجعة المسودة دائمًا أولًا"
           }
         },
         "de" : {
@@ -14600,7 +14600,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب من العميل إرسالها مرة أخرى من رابط المواعيد."
+            "value" : "يُرجى الطلب من العميل إرسالها مرة أخرى من رابط المواعيد."
           }
         },
         "de" : {
@@ -100478,7 +100478,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For a health professional she authorises. Choose carefully what to include."
+            "value" : "For a health professional the client authorises. Choose carefully what to include."
           }
         },
         "es" : {
@@ -103448,7 +103448,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Share only with the client or a health professional she authorises."
+            "value" : "Share only with the client or a health professional they authorise."
           }
         },
         "es" : {

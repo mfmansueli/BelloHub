@@ -39,11 +39,7 @@ CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\
                            r"waitlist\.offerMessage$|clientText\.)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.
-COPY_PENDING = {
-    "aiSettings.fields.detail", "aiSettings.review.detail", "alerts.mailbox.unopened.message", "bk11.keepLink",
-    "bk6.help.spam", "cl3.guestsUnavailable", "cl3.offerUnavailable", "help.topic.bookingLink.answer",
-    "help.topic.deleteClient.answer", "ics.page",
-}
+COPY_PENDING: set[str] = set()
 # LANG values waiting for the language pass because another slice was editing their file (the agent note of that pass
 # lists the exact before/after). Empty it as they are rewritten; never add new keys.
 LANG_PENDING: set[str] = set()
@@ -120,6 +116,8 @@ STYLE_RULES = [
      "LANG-01 hi: आप and the client take the masculine plural (सकते हैं), the app never says रही हूँ"),
     ("ar", "all", r"عميلة|عميلات|العميلة|العميلات", "LANG-01 ar: the client is العميل / العملاء"),
     ("en", "all", r"\b([Ss]he|her|hers|herself)\b", "LANG-01 en: they / the client, never she"),
+    # en-GB is derived from en, but an override (Config/Locale/overrides/en-GB.json) is written by hand.
+    ("en-GB", "all", r"\b([Ss]he|her|hers|herself)\b", "LANG-01 en-GB: they / the client, never she"),
     # LANG-02 (docs/07 §4.4, glossary "client record" / "treatment record"): one word for the client's whole record and
     # another for one visit's record, in every language.
     ("es", "all", r"(?i)\bexpedientes?\b|\bCampos de la ficha\b|\bficha de reserva\b", "LANG-02 es: ficha (client) / registro (visit), never expediente"),
