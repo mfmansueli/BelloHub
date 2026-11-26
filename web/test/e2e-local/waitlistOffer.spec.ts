@@ -57,6 +57,8 @@ test('a client on the waiting list books the time Maria offers her, from the lin
   await page.getByTestId('email').fill(CLIENT.email);
   if (await page.getByTestId('confirm-email').isVisible()) await page.getByTestId('confirm-email').fill(CLIENT.email);
   await page.getByTestId('send-code').click();
+  // The countdown starts when the server answered: only then does the code exist (a person cannot be faster).
+  await expect(page.getByTestId('resend-timer')).toBeVisible();
   await page.getByTestId('code').fill(EMAIL_CODE);
   await page.getByTestId('verify').click();
   await page.getByTestId('confirm').click();
