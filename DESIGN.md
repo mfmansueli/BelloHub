@@ -392,7 +392,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Health and consent (4.5)**: "Send form again" waits for the server (S8); review status chip and date; new sheets
   for the health form and patch test. Questions are never pre-answered. (S4's consent texts, signatures and signed
   text sheet were removed by D55; see below.)
-- **Client forms (6.14)**: "Ask again every" offers 3, 6, 12 and 24 months; "Preview as client" waits for S9. No
+- **Forms (6.14)**: "Ask again every" offers 3, 6, 12 and 24 months; "Preview as client" waits for S9. No
   "draft" wording in the app (`legal/STATUS.md`). (S4's consent text rows and preview were removed by D55.)
 - **Import (4.6)**: a column-mapping screen, a "can't be imported" list, a partial-import notice and an "n more need a
   plan" card (D42); contacts come from the system picker (no permission flow); CSV only (the row says so; Excel and
@@ -480,13 +480,14 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - Feature-local components (not Design System): `RegionPresetRow`, `WeekClockCard`, the 12-word grid, the preview
   bubbles. No new tokens, colors or fonts.
 
-### Visit form: specialized by niche, with quick answers
+### Visit form: specialized by niche, with suggested answers
 
-- Each profession's fields come with its own quick answers (the profession catalog's `tags`): chips under a note field,
+- Each profession's fields come with its own suggested answers (the profession catalog's `tags`; never called quick
+  replies, which are the ready-made messages, LANG-08): chips under a note field,
   one tap writes the answer on its own line, a second tap takes it out, and she can still type anything. "+ Add" sits
   at the end of the chips; "Save to reuse" keeps her answer for next time. Reaction and aftercare show her professions'
   answers ("Watery eyes" for lashes, "Razor bumps" for barbers). Products and actives offer her product list and then
-  the profession's names. Fields with quick answers never fold under "More fields". A field she made with no answers
+  the profession's names. Fields with suggested answers never fold under "More fields". A field she made with no answers
   stays one line. Research and sources: `docs/agent-notes/record-fields-by-niche.md`.
 
 ### Quick access (Home avatar)
@@ -719,7 +720,7 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
   field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
   `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
-  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Quick answers
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Suggested answers
   (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
   again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
   Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
@@ -1111,7 +1112,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   tab wider than the screen.
 - **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
   always offers "Message {name}" first, then Done.
-- **This week**: day rows and "Left today" open that day in Calendar, "Open slots" scrolls to the free times, a
+- **This week**: day rows and "Visits left today" open that day in Calendar (tile labels are sentence-case labels of their own, never fragments read with the number), "Open slots" scrolls to the free times, a
   waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
 - **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
   this change, Keep writing). A failed save for next time shows in the notice.
@@ -1163,7 +1164,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   visit is in one (an ended plan stays offered while the visit is in it). Choosing a plan does not change the booked
   service; the link stays on the iPhone and the booking page never hears of it.
 - **Calendar, day**: a day with visits that is open and not over shows "Tap a free hour to book it." (meta, `ink2`)
-  above the timeline; an empty day keeps its own line and Add button. Not shown in the accessibility-size list, which
+  above the timeline; an empty day says "Nothing booked this day." over its Add button (no tap hint there: the list at large sizes has no hours). Not shown in the accessibility-size list, which
   has its own Add button.
 - **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
   the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again

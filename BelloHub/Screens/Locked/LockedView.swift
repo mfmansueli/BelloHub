@@ -49,7 +49,7 @@ struct LockedView: View {
                 "locked.help.message",
                 defaultValue: """
                     Signing out keeps your records on this iPhone, still protected. \
-                    Support can help at \(SupportContact.email).
+                    For help, write to \(SupportContact.email).
                     """
             ))
         }

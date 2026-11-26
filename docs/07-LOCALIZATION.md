@@ -232,13 +232,15 @@ Apple Maps is another word and is not matched.
 
 **LANG-08 (decided 2026-11-26): one name for the quick replies, and only they carry it.** The ready-made messages are
 called what WhatsApp Business calls them: tr *Hızlı yanıtlar* (not *Hazır yanıtlar*), hi *त्वरित जवाब* (*जवाब* as in
-WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "quick answers",
-recordTemplate.answers.*) must not read as the same feature: where "quick" would give the quick replies' words (pt, es,
-it, fr, de, tr, hi) they are *suggested answers* (*Respostas sugeridas, Respuestas sugeridas, Risposte suggerite,
-Réponses suggérées, Antwortvorschläge, Önerilen yanıtlar, सुझाए गए जवाब*), the words the Restore button already used;
-id *Jawaban cepat* and ar *إجابات سريعة* were already distinct. Help's subtitle (help.subtitle, en "Quick answers")
-says *answers to common questions* in the same languages (*Respostas às dúvidas mais comuns*, *Sık sorulan soruların
-yanıtları*, *आम सवालों के जवाब* ...). The English master stays as it is. `LANG-08` rules fail on tr *Hazır yanıt* and
+WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "suggested answers",
+recordTemplate.answers.*) must not read as the same feature, so every localization calls them *suggested answers*
+(*Suggested answers, Respostas sugeridas, Respuestas sugeridas, Risposte suggerite, Réponses suggérées,
+Antwortvorschläge, Önerilen yanıtlar, Jawaban yang disarankan, सुझाए गए जवाब, الإجابات المقترحة*), the words the Restore
+button already used. Help's subtitle (help.subtitle) says *answers to common questions, or write to us* (*Respostas às
+dúvidas mais comuns*, *Sık sorulan soruların yanıtları*, *आम सवालों के जवाब* ...): support is an inbox (D79), so
+"write", not "talk". **The English master follows (copywriter, 2026-11-26):** en had "Quick answers" for both the chips
+and Help, one word from "Quick replies"; it now says *Suggested answers* and *Answers to common questions*, and id and ar
+align (they had *Jawaban cepat* / *إجابات سريعة* in both places). `LANG-08` rules fail on tr *Hazır yanıt* and
 hi *त्वरित उत्तर* / *झटपट जवाब*.
 
 **LANG-09 (decided 2026-11-26): hi save is *सहेजें*** (*सहेजा गया, सहेज लिया गया, अपने आप सहेज लिए जाते हैं*), the

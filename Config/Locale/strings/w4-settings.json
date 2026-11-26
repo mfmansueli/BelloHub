@@ -144,7 +144,7 @@
   ],
   [
    "recordTemplate.answers.action",
-   "Record fields: swipe action on one of the profession's written fields; opens its quick answers to remove the ones she does not use (SET-23). Short.",
+   "Record fields: swipe action on one of the profession's written fields; opens its suggested answers to remove the ones she does not use (SET-23). Short.",
    "Answers",
    "Respostas",
    "Respostas",
@@ -160,8 +160,8 @@
   ],
   [
    "recordTemplate.answers.title",
-   "Record fields: title of the sheet with one field's quick answers (the chips the visit form offers for it, SET-23).",
-   "Quick answers",
+   "Record fields: title of the sheet with one field's suggested answers (the chips the visit form offers for it, SET-23; glossary \"suggested answers\", LANG-08). Never the quick replies' name.",
+   "Suggested answers",
    "Respostas sugeridas",
    "Respostas sugeridas",
    "Respuestas sugeridas",
@@ -170,13 +170,13 @@
    "Réponses suggérées",
    "Antwortvorschläge",
    "Önerilen yanıtlar",
-   "Jawaban cepat",
+   "Jawaban yang disarankan",
    "सुझाए गए जवाब",
-   "إجابات سريعة"
+   "الإجابات المقترحة"
   ],
   [
    "recordTemplate.answers.footer",
-   "Quick answers sheet: footnote. Removing an answer changes only the chips of the next visits; saved records keep what they say.",
+   "Suggested answers sheet: footnote. Removing an answer changes only the chips of the next visits; saved records keep what they say.",
    "Swipe away the answers you never use. Records you already saved keep what they say, and on the visit form you can still type anything.",
    "Deslize para remover as respostas que você não usa. Os registros já salvos continuam como estão, e no atendimento você ainda pode escrever o que quiser.",
    "Deslize para remover as respostas que não usa. Os registos já guardados ficam como estão e, na visita, continua a poder escrever o que quiser.",
@@ -192,8 +192,8 @@
   ],
   [
    "recordTemplate.answers.empty",
-   "Quick answers sheet: shown when she removed every answer of the field.",
-   "No quick answers for this field.",
+   "Suggested answers sheet: shown when she removed every answer of the field.",
+   "No suggested answers for this field.",
    "Nenhuma resposta sugerida neste campo.",
    "Nenhuma resposta sugerida neste campo.",
    "Este campo no tiene respuestas sugeridas.",
@@ -202,13 +202,13 @@
    "Aucune réponse suggérée pour ce champ.",
    "Keine Antwortvorschläge für dieses Feld.",
    "Bu alan için önerilen yanıt yok.",
-   "Tidak ada jawaban cepat untuk kolom ini.",
+   "Tidak ada jawaban yang disarankan untuk kolom ini.",
    "इस फ़ील्ड के लिए कोई सुझाया गया जवाब नहीं।",
-   "لا توجد إجابات سريعة لهذا الحقل."
+   "لا توجد إجابات مقترحة لهذا الحقل."
   ],
   [
    "recordTemplate.answers.restore",
-   "Quick answers sheet: button that brings back the answers the profession suggests for this field.",
+   "Suggested answers sheet: button that brings back the answers the profession suggests for this field.",
    "Put back the suggested answers",
    "Restaurar as respostas sugeridas",
    "Repor as respostas sugeridas",
