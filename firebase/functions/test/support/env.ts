@@ -66,6 +66,7 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
       emulator: true,
       validateOutputs: true,
       trustedProxyHops: 1,
+      emailDailyBudget: 100,
       planProductIds: ['com.bellohub.pro.monthly', 'com.bellohub.pro.yearly']
     },
     messenger: new ProviderClientMessenger(mail, whatsapp, true),

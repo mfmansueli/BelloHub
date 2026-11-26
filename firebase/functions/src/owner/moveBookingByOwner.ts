@@ -12,7 +12,7 @@ import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
-import { ts, txReader } from '../lib/store.js';
+import { ms, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import { FieldValue } from 'firebase-admin/firestore';
 
@@ -38,10 +38,12 @@ export const moveBookingByOwner = defineUseCase({
       if (!ACTIVE_BOOKING_STATUSES.includes(booking.data.status)) {
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
+      const endsAt = startsAt + booking.data.durationMinutes * 60_000;
+      // SEC-01: a move to the time it already has changes nothing and sends nothing.
+      if (startsAt === ms(booking.data.startsAt) && endsAt === ms(booking.data.endsAt)) return { unchanged: true as const, endsAt };
       const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
 
-      const endsAt = startsAt + booking.data.durationMinutes * 60_000;
       const calendar = await loadCalendar(reader, deps.db, booking.data.slug);
       if (calendar?.ownerUid !== uid) throw new AppError('NOT_FOUND');
       const occupied = await loadOccupied(reader, deps.db, calendar,
@@ -72,6 +74,7 @@ export const moveBookingByOwner = defineUseCase({
       };
     });
 
+    if ('unchanged' in result) return { startsAt: iso(startsAt), endsAt: iso(result.endsAt) };
     await sendBookingEmail(deps, {
       template: 'bookingMoved',
       booking: result.booking,

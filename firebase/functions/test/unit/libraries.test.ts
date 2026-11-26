@@ -7,6 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import { cleanText } from '../../src/lib/sanitize.js';
 import { clientIpFrom, rateKeyOfIp } from '../../src/lib/clientIp.js';
+import { CODE_RESERVE_SHARE, projectRates } from '../../src/lib/emailBudget.js';
+import { plainText } from '../../src/lib/emailText.js';
 import { ALLOWED_ORIGINS } from '../../src/http/callable.js';
 import { base64url, base64urlByteLength, fromBase64url, inboxKeyId, keyedHash, safeEqualHex, sha256Hex } from '../../src/lib/crypto.js';
 import type { InboxKeyringEntry, WaitlistDoc } from '../../src/lib/docs.js';
@@ -344,5 +346,26 @@ describe('source hygiene (docs/11 section 9, docs/13 section 4)', () => {
       if (path === 'index.ts') continue;
       expect(text, path).not.toMatch(/log\.(info|warn|error|debug)\([^)]*request\.data/);
     }
+  });
+});
+
+describe('plainText (SEC-01)', () => {
+  const LEADER = String.fromCharCode(0x2024);
+  const AT = String.fromCharCode(0xff20);
+
+  it('makes web and mail addresses in her text inert, and keeps everything else as it reads', () => {
+    expect(plainText('Pay at evil.example/pay')).toBe(`Pay at evil${LEADER}example/pay`);
+    expect(plainText('https://evil.example')).toBe(`https: evil${LEADER}example`);
+    expect(plainText('a@b.co')).toBe(`a${AT}b${LEADER}co`);
+    expect(plainText('Dra. Ana · Facial 2.0')).toBe(`Dra. Ana · Facial 2${LEADER}0`);
+    expect(plainText('Studio Bela')).toBe('Studio Bela');
+    expect(plainText('ستوديو.جمال')).toBe(`ستوديو${LEADER}جمال`);
+  });
+});
+
+describe('projectRates (SEC-01)', () => {
+  it('keeps a share of the day for e-mail codes', () => {
+    expect(projectRates(100)).toEqual({ total: { limit: 100, windowSeconds: 86_400 }, booking: { limit: 70, windowSeconds: 86_400 } });
+    expect(CODE_RESERVE_SHARE).toBe(0.3);
   });
 });

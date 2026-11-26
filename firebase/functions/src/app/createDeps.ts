@@ -25,6 +25,7 @@ import {
   PHONE_HASH_PEPPER,
   PLAN_PRODUCT_IDS,
   TRUSTED_PROXY_HOPS,
+  EMAIL_DAILY_BUDGET,
   WEB_BASE_URL,
   WHATSAPP_AUTOMATION
 } from '../config/params.js';
@@ -85,6 +86,7 @@ export function createDeps(): Deps {
       emulator,
       validateOutputs: emulator,
       trustedProxyHops: Math.max(1, TRUSTED_PROXY_HOPS.value()),
+      emailDailyBudget: Math.max(10, EMAIL_DAILY_BUDGET.value()),
       planProductIds: PLAN_PRODUCT_IDS.value()
         .split(',')
         .map((id) => id.trim())

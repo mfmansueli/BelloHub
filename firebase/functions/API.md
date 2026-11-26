@@ -102,6 +102,16 @@ the projects the web page calls, or the public/token functions must be exempted 
 its /64, an IPv4-mapped one as its IPv4; `lib/clientIp.ts`), per token, per phone or email and
 per professional, listed on each function. The numbers are in `functions/src/config/limits.ts`.
 
+**E-mail budget** (SEC-01, D77: Resend's free plan sends 100 a day for the whole project). Every e-mail the server
+sends passes `lib/emailBudget.ts`: one project-wide daily count (`EMAIL_DAILY_BUDGET`, default 100) of which booking
+e-mails may use 70%, so the rest is kept for e-mail codes; 12 a day to one address (any kind); per professional 40
+codes and 30 booking e-mails a day. A code over a limit is `RATE_LIMITED`; a booking e-mail over a limit is skipped
+(the booking still succeeds, D31). Logs: `email.sent {template}` for each e-mail, `email.capped` (her or the address's
+cap), `email.budgetReached {kind}` (the project's day): the alert to watch is `email.budgetReached`, and the daily count
+of `email.sent` against the plan. Her own words (display name, service names) are made inert in every e-mail
+(`lib/emailText.ts`: no web or mail address in them can become a link), and an owner move or edit that changes nothing
+sends nothing.
+
 ## 3. Error codes (`error.message`)
 
 | Code | HTTP | When | `details` |
@@ -300,7 +310,8 @@ res: { resendAfterSeconds: 30; expiresInSeconds: 1800 }
 With `purpose: "booking"` and the browser's `holdKey`, a live soft hold under that key is extended to
 10 minutes (the code itself lasts 30; never shortened, never revived once expired, offer holds untouched), so waiting for the e-mail does not
 lose the time.
-Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; a daily cap per professional),
+Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; 40/day per professional; the e-mail
+budget of section 2, SEC-01),
 `NOT_CONFIGURED` (no email provider in this environment: show SMS only). The response is identical whether or not the
 email is known. In the emulator the code is the fixed `123456`.
 

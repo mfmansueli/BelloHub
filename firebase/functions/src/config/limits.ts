@@ -16,7 +16,8 @@ export const RATE = {
   holdIp: perHour(20),
   emailCodeEmail: perHour(5),
   emailCodeIp: perHour(10),
-  emailCodeOwnerDay: perDay(300),
+  /** SEC-01: under the project's daily e-mail budget (D77), so one page cannot spend every professional's codes. */
+  emailCodeOwnerDay: perDay(40),
   emailCodeVerifyEmail: perHour(10),
   createBookingIp: perHour(10),
   createBookingPhone: perHour(5),
@@ -32,7 +33,9 @@ export const RATE = {
   /** JOURNEY-08: the per-client pause check a returning browser makes before the e-mail code. */
   bookingGateIp: perHour(60),
   /** Emails about bookings (confirmation, approval, change) per professional, to protect cost and sender reputation. */
-  bookingEmailOwnerDay: perDay(500),
+  bookingEmailOwnerDay: perDay(30),
+  /** SEC-01: e-mails of any kind one address receives in a day, so nobody can aim the sender at one inbox. */
+  emailRecipientDay: perDay(12),
   findBookingsIp: perHour(10),
   findBookingsPhone: perHour(5),
   waitlistIp: perHour(5),

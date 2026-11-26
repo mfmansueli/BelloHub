@@ -30,6 +30,11 @@ export const PLAN_PRODUCT_IDS = defineString('PLAN_PRODUCT_IDS', {
  * too high lets a client dodge them with a forged entry, so the default stays 1 until a human checks.
  */
 export const TRUSTED_PROXY_HOPS = defineInt('TRUSTED_PROXY_HOPS', { default: 1 });
+/**
+ * SEC-01: e-mails the whole project may send in a day (Resend free plan: 100, D77). A share is kept for e-mail codes
+ * (lib/emailBudget.ts), so booking e-mails can never use up the codes clients need to book. Raise it with the plan.
+ */
+export const EMAIL_DAILY_BUDGET = defineInt('EMAIL_DAILY_BUDGET', { default: 100 });
 
 /** HMAC key for phone, email and IP hashes. Rotating it detaches every stored contact, so treat it as permanent. */
 export const PHONE_HASH_PEPPER = defineSecret('PHONE_HASH_PEPPER');
