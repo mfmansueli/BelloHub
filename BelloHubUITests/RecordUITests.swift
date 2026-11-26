@@ -74,10 +74,11 @@ final class RecordUITests: XCTestCase {
         app.tapButton("incidentDetail.edit.saveButton")
         XCTAssertTrue(app.element("incidentDetail.what").waitForExistence(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "the keyboard stays after Save")
         let toggle = app.switches["incidentDetail.followUpToggle"]
         XCTAssertEqual(toggle.value as? String, "1")
         app.flipSwitch("incidentDetail.followUpToggle")
-        XCTAssertEqual(toggle.value as? String, "0")
+        XCTAssertEqual(toggle.value as? String, "0", app.debugDescription)
         app.tapButton("incidentDetail.closeButton")
         XCTAssertTrue(app.element("incidentDetail.form").waitForNonExistence(timeout: 5))
         let followedUp = app.buttons.matching(NSPredicate(

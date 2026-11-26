@@ -133,7 +133,7 @@ final class ClientsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10))
     }
 
-    /// CLI-19: a first-time walk-in is added inside Register visit's client picker, and saving her opens her visit form.
+    /// CLI-19: a first-time walk-in is added inside Register visit's client picker; saving her opens her visit form.
     func testNewClientFromTheRegisterVisitPickerOpensHerVisitForm() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
