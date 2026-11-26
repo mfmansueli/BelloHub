@@ -1350,3 +1350,34 @@ states, Personalization has an empty line per list and an error alert for a dupl
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
   is an alert. Not counted in the badge.
 - No new tokens or components.
+
+### Toasts in Clients, follow-ups, health and products, wave 5 (w5-ts3, 2026-11-26, `docs/agent-notes/w5-ts3.md`)
+
+- **Follow-ups (2.7)**: the seal is gone. Later "Set aside", Dismiss "Removed from the list" and "I sent it" (a message
+  the queue keeps) toast with **Undo** (6 s, 12 s with VoiceOver; Bring back in Set aside stays); Undo is announced
+  "Back in the list". A reminder's "I sent it" toasts only after the mark is saved, and a failure is a problem toast
+  with Try again. Mark as done says "Marked as done" or a problem. Chats or notes that could not be read show an
+  `ErrorNotice` with Try again (`followUps.refreshError`). The menu items have ids `followUps.later|dismiss|finish.<occurrence>`.
+- **Client form (4.2, 4.3)**: the words are `ClientFormFeedback`. Edit Save: "Saved"; with an online-booking change
+  "Saved · your booking page follows" (sent) or, while the outbound queue waits for the network, "Saved · it goes out
+  when you're online" (waiting). Archive: "Archived" with Undo (Restore in Archived stays). Restore: "Restored". A field
+  with a problem (maybe scrolled away) on Save, Archive or Restore: "Check the fields marked in red". New client: no
+  check on the Save button (the profile that opens is the result; the success haptic stays); the paywall closed without
+  a plan: "Not added · choose a plan to add more"; a tag that cannot be added: a problem toast (no alert). Try again on
+  the online-booking note with no phone: "Add a phone number first".
+- **Delete data**: "Deleted from this iPhone" (or "Deleted here · the booking server finishes when you're online"),
+  never Undo; the confirmation says when the booked appointments could not be checked; the failure alert has a message.
+- **Merge**: "Profiles merged" once the sheet and the edit screen close (no Undo); a failure is a problem toast over
+  the sheet. **What you know**: Done says "Saved"; "save it for next time" that fails is a problem toast. **Client
+  picker**: a new client saved but not picked says "Added · pick from the list". **Message sheet**: the "WhatsApp is
+  open" line is announced with the success haptic. **Import**: "Import the rest" is announced ("3 more imported").
+- **Clients list**: badges whose services, marks or plans could not be read show the "Couldn't refresh" notice.
+- **Health and consents (4.5)**: Saved and Deleted after the sheet closes; a photo or file the picker or importer could
+  not give: "Couldn't add this file" over the sheet. The patch test sheet's Close asks before dropping typed text
+  (`patch.discardButton`). **Client forms (6.14)**: Save is announced "Questions saved".
+- **Products (6.4)**: "Product saved" / "Product deleted" when the editor closes; a swipe delete is announced; a closed
+  vault is a problem toast.
+- **Reaction notes**: a changed note says "Note saved" in its sheet; the Follow up switch is announced; Save with a
+  closed vault shows the inline error.
+- Sheets that raise a toast while open carry `.toastHost(inPresentation: true)`: New client, Merge, Client picker,
+  Consent, Patch test, Product editor, Reaction note details.

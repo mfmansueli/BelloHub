@@ -364,11 +364,11 @@ Taps from Home / appointment / client: 1 / - / -
 | Return due / Not back: Message | client message sheet, follow-up or win-back (`:24-30`) | yes | ✅ | |
 | Return due / Not back: Book | 3.1 with the client only (`FollowUpsContentView.swift:128`) | partly | 🔧 c3720f4b | the service that is due is known (`item.serviceName`) but not passed; she picks it again (w4-work: the service of the last visit is chosen) |
 | Birthday: Send wishes | client message sheet (`:31-32`) | yes | ✅ | |
-| I sent it | marks delivery, seal (`FollowUps/Rows/FollowUpRowCard.swift:78`) | yes | ✅ | |
-| ... menu: Mark as done / Later (one week) / Dismiss | (`FollowUpRowCard.swift:94-99`) | yes | ✅ | |
+| I sent it | marks delivery, then a toast (`FollowUps/Rows/FollowUpRowCard.swift:78`) | yes | 🔧 w5-ts3 | the seal is gone: "Marked as sent" only after the mark is kept, with Undo for the queue's own messages; a reminder that cannot be marked is a problem toast with Try again (C27, C28) |
+| ... menu: Mark as done / Later (one week) / Dismiss | (`FollowUpRowCard.swift:94-99`) | yes | 🔧 w5-ts3 | "Set aside" and "Removed from the list" toasts with Undo; "Marked as done" or a problem toast (C29, C30, C32) |
 | Set aside: Bring back | restores (`FollowUpRowCard.swift:61`) | yes | ✅ | |
 | Pull to refresh | (`:54`) | yes | ✅ | |
-States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - inline (`:71`).
+States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - a problem toast (w5-ts3); chats or notes not read - an `ErrorNotice` with Try again (C33).
 Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02, 🔧 15bdb651: a plan's session due is a return); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.
 Copy issues: `followUps.empty.message` speaks only of return dates although the queue also holds reminders and birthdays; `followUpQueue.reason.unfinished` "you chose Finish later" (no such button); "To reach out" (title) vs "follow-ups" (empty state). Status 2026-11-26 (w5-c0): reason.unfinished fixed ("the record is unfinished", 3df5d844); the empty state is drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
