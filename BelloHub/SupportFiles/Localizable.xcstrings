@@ -11264,181 +11264,181 @@
       }
     },
     "alerts.mailbox.checkin.good" : {
-      "comment" : "Check-in card: the client feels good after the visit.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.good: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تشعر بحال جيدة."
+            "value" : "الحالة: «ممتازة»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fühlt sich gut."
+            "value" : "Befinden: „Sehr gut“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling good."
+            "value" : "Feeling: “Great”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling good."
+            "value" : "Feeling: “Great”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se encuentra bien."
+            "value" : "Cómo se siente: “Muy bien”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se siente bien."
+            "value" : "Cómo se siente: “Muy bien”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se siente bien."
+            "value" : "Cómo se siente: “Muy bien”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se sent bien."
+            "value" : "Ressenti : « Très bien »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अच्छा महसूस हो रहा है।"
+            "value" : "हाल: “बहुत अच्छी”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merasa baik."
+            "value" : "Kondisi: “Sangat baik”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si sente bene."
+            "value" : "Come si sente: “Ottima”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está se sentindo bem."
+            "value" : "Como se sente: “Ótima”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sente-se bem."
+            "value" : "Como se sente: “Ótima”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İyi hissediyor."
+            "value" : "Durumu: “Çok iyi”"
           }
         }
       }
     },
     "alerts.mailbox.checkin.irritated" : {
-      "comment" : "Check-in card: the client reports some irritation (skin) after the visit.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.irritated: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بعض التهيّج."
+            "value" : "الحالة: «متهيجة قليلًا»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Etwas gereizt."
+            "value" : "Befinden: „Etwas gereizt“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some irritation."
+            "value" : "Feeling: “A bit irritated”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Some irritation."
+            "value" : "Feeling: “A bit irritated”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo de irritación."
+            "value" : "Cómo se siente: “Algo irritada”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo de irritación."
+            "value" : "Cómo se siente: “Un poco irritada”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algo de irritación."
+            "value" : "Cómo se siente: “Un poco irritada”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un peu d'irritation."
+            "value" : "Ressenti : « Un peu irritée »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "थोड़ी जलन है।"
+            "value" : "हाल: “थोड़ी जलन”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ada sedikit iritasi."
+            "value" : "Kondisi: “Sedikit iritasi”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un po' di irritazione."
+            "value" : "Come si sente: “Un po' irritata”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um pouco de irritação."
+            "value" : "Como se sente: “Um pouco irritada”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alguma irritação."
+            "value" : "Como se sente: “Um pouco irritada”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Biraz tahriş var."
+            "value" : "Durumu: “Biraz tahriş”"
           }
         }
       }
@@ -11534,91 +11534,91 @@
       }
     },
     "alerts.mailbox.checkin.okay" : {
-      "comment" : "Check-in card: the client feels okay after the visit.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.okay: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تشعر بحال مقبولة."
+            "value" : "الحالة: «كل شيء طبيعي»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fühlt sich in Ordnung."
+            "value" : "Befinden: „Alles normal“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling okay."
+            "value" : "Feeling: “All normal”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling okay."
+            "value" : "Feeling: “All normal”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se encuentra normal."
+            "value" : "Cómo se siente: “Todo normal”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se siente regular."
+            "value" : "Cómo se siente: “Todo normal”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se siente regular."
+            "value" : "Cómo se siente: “Todo normal”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se sent correctement."
+            "value" : "Ressenti : « Tout est normal »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ठीक-ठाक महसूस हो रहा है।"
+            "value" : "हाल: “सब सामान्य”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merasa biasa saja."
+            "value" : "Kondisi: “Semua normal”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Si sente così così."
+            "value" : "Come si sente: “Tutto normale”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Está se sentindo normal."
+            "value" : "Como se sente: “Tudo normal”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sente-se razoavelmente."
+            "value" : "Como se sente: “Tudo normal”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İdare ediyor."
+            "value" : "Durumu: “Her şey normal”"
           }
         }
       }
@@ -11714,91 +11714,91 @@
       }
     },
     "alerts.mailbox.checkin.reaction" : {
-      "comment" : "Check-in card: the client reports a reaction after the visit.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.reaction: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُبلغ عن ردّ فعل."
+            "value" : "الحالة: «متهيجة»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meldet eine Reaktion."
+            "value" : "Befinden: „Gereizt“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Reports a reaction."
+            "value" : "Feeling: “Irritated”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reports a reaction."
+            "value" : "Feeling: “Irritated”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Indica una reacción."
+            "value" : "Cómo se siente: “Irritada”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reporta una reacción."
+            "value" : "Cómo se siente: “Irritada”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reporta una reacción."
+            "value" : "Cómo se siente: “Irritada”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Signale une réaction."
+            "value" : "Ressenti : « Irritée »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिएक्शन की जानकारी दी है।"
+            "value" : "हाल: “जलन”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Melaporkan reaksi."
+            "value" : "Kondisi: “Iritasi”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Segnala una reazione."
+            "value" : "Come si sente: “Irritata”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Relata uma reação."
+            "value" : "Como se sente: “Irritada”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Relata uma reação."
+            "value" : "Como se sente: “Irritada”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir reaksiyon bildiriyor."
+            "value" : "Durumu: “Tahriş”"
           }
         }
       }
