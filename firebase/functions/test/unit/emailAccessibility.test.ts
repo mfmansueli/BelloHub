@@ -125,4 +125,15 @@ describe('e-mail HTML beyond AA', () => {
     expect(preview.startsWith('Maria could not confirm your request for Facial on')).toBe(true);
     expect(preview).not.toContain('https://');
   });
+
+  it('ends the preview with a full stop where the text led into its link with a colon (w5-copy3)', async () => {
+    const previewOf = async (locale: LocaleId): Promise<string> => {
+      const { html } = await render('bookingDeclined', locale, false);
+      const { document } = new JSDOM(html).window;
+      return (document.body.firstElementChild?.textContent ?? '').replace(/[\s\u034f\u200c]+/g, ' ').trim();
+    };
+    expect(await previewOf('en')).toMatch(/choose another time here\.$/);
+    expect(await previewOf('fr')).not.toMatch(/:$/);
+    expect(await previewOf('hi')).toMatch(/।$/);
+  });
 });
