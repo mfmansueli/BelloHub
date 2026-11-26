@@ -118567,6 +118567,276 @@
         }
       }
     },
+    "help.diagnostics" : {
+      "comment" : "Help > Talk to a person: row that shares the crash and freeze reports this iPhone kept (MetricKit) through the share sheet. Shown only when there are reports. Verb first, like the other rows.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إرسال تقارير المشكلات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Problemberichte senden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send problem reports"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Send problem reports"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar informes de problemas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar reportes de problemas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar reportes de problemas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Envoyer les rapports de problèmes"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "समस्या रिपोर्ट भेजें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kirim laporan masalah"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Invia segnalazioni di problemi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar relatórios de problemas"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Enviar relatórios de problemas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sorun raporlarını gönder"
+          }
+        }
+      }
+    },
+    "help.diagnostics.preview" : {
+      "comment" : "Title of the problem reports file in the share sheet preview.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقارير مشكلات Bello Hub"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub-Problemberichte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bello Hub problem reports"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub problem reports"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Informes de problemas de Bello Hub"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reportes de problemas de Bello Hub"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reportes de problemas de Bello Hub"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rapports de problèmes de Bello Hub"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub की समस्या रिपोर्ट"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laporan masalah Bello Hub"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnalazioni di problemi di Bello Hub"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Relatórios de problemas do Bello Hub"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Relatórios de problemas do Bello Hub"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bello Hub sorun raporları"
+          }
+        }
+      }
+    },
+    "help.diagnostics.subtitle" : {
+      "comment" : "Subtitle of Send problem reports: what is in them (crashes and freezes of the app, nothing she wrote) and that she decides where they go. Calm, factual.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تقارير التعطل والتجمد من هذا iPhone، دون أسماء أو ملاحظات أو صور. يمكن اختيار الجهة التي تُرسل إليها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Absturz- und Hängerberichte dieses iPhones, ohne Namen, Notizen oder Fotos. Du entscheidest, wohin sie gehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Crash and freeze reports from this iPhone, with no names, notes or photos. You choose where they go."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Crash and freeze reports from this iPhone, with no names, notes or photos. You choose where they go."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Informes de fallos y bloqueos de este iPhone, sin nombres, notas ni fotos. Tú eliges a dónde van."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reportes de fallas y bloqueos de este iPhone, sin nombres, notas ni fotos. Tú eliges a dónde van."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reportes de fallas y bloqueos de este iPhone, sin nombres, notas ni fotos. Tú eliges a dónde van."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rapports de plantages et de blocages de cet iPhone, sans noms, notes ni photos. Vous choisissez où ils vont."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone की क्रैश और अटकने की रिपोर्ट, बिना नाम, नोट या फ़ोटो के। आप चुनते हैं कि ये कहाँ जाएँ।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Laporan aplikasi berhenti dan macet dari iPhone ini, tanpa nama, catatan, atau foto. Kamu yang memilih tujuannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnalazioni di arresti e blocchi di questo iPhone, senza nomi, note o foto. Scegli tu dove inviarle."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Relatórios de travamentos e falhas deste iPhone, sem nomes, anotações ou fotos. Você escolhe para onde vão."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Relatórios de bloqueios e falhas deste iPhone, sem nomes, notas ou fotografias. Escolha para onde vão."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone'daki çökme ve donma raporları; ad, not veya fotoğraf içermez. Nereye gideceklerini siz seçersiniz."
+          }
+        }
+      }
+    },
     "help.feedback" : {
       "comment" : "Help: row that opens Mail with the feedback subject.",
       "extractionState" : "manual",

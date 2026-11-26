@@ -12,7 +12,9 @@ struct GoogleServiceInfoTests {
     /// The options file this configuration names (`BELLO_FIREBASE_OPTIONS_FILE`), as `FirebaseBootstrap` reads it.
     private func options() throws -> [String: Any] {
         let name = ServerConfig.current.firebaseOptionsFile
-        let url = try #require(Bundle.main.url(forResource: name, withExtension: "plist"), "\(name).plist is not bundled")
+        let url = try #require(
+            Bundle.main.url(forResource: name, withExtension: "plist"), "\(name).plist is not bundled"
+        )
         let data = try Data(contentsOf: url)
         return try #require(PropertyListSerialization.propertyList(from: data, format: nil) as? [String: Any])
     }

@@ -459,6 +459,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`roseText`, 44 pt, side by side or stacked by `ViewThatFits`) that open the bundled texts in the Legal notice sheet
   (App Review 3.1.2); Restore purchases stays on both screens.
 - **7.6 Integrations**: Apple Calendar is a switch, one way. Google Calendar has no row until it is built (H9, D83).
+- **7.10 Help, Send problem reports** (LP-04): under Write to support and Send feedback, a `MoreRow` (`.share`,
+  neutral tint) that is a `ShareLink` for the JSON file of the problem reports MetricKit left on this iPhone
+  (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
+  never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
+  UI tests seed a report with `-uiDiagnostics`.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
   (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
   `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
@@ -1169,7 +1174,7 @@ is a normal state: `OfflineBanner` informs and never blocks. S10: Plan (checking
 grace; offers skeleton; store error with retry; purchased, restored, nothing to restore, pending, failed notices),
 Export (idle, preparing, ready, error), Backup key (masked, revealed, not recognized, no key), Delete account
 (offer, confirm, deleting, done per outcome, error), Notifications (ask, denied, granted), Integrations (available,
-connected, denied in Settings, coming soon). D55: the consent list has an empty text inside its card; a document
+connected, denied in Settings; no "coming soon" row since D83). D55: the consent list has an empty text inside its card; a document
 that cannot be read or is above 10 MB shows an error in the sheet. Client records (2026-10-12): the record has empty
 lines per section (no visits, no photos, no documents), Visit details have loading, missing and error states, the
 visit form says when a draft is not saved and offers a retry, Organize photos and the client picker have empty

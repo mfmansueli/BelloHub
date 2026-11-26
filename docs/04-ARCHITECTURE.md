@@ -159,7 +159,7 @@ All `UserDefaults` keys in `enum DefaultsKey`. Secrets, key material and tokens 
 
 ## 8. Dependencies
 
-Allowed third-party: **`firebase-ios-sdk`** (Auth, Firestore, Functions, Messaging, AppCheck, Storage; nothing else, **no Analytics, no Crashlytics in v1** so that no client text can leak; use MetricKit and `os.Logger` instead). Everything else is Apple frameworks: `SwiftData`, `CloudKit`, `CryptoKit` (HPKE), `Security`, `LocalAuthentication`, `Speech`, `FoundationModels`, `AVFoundation`, `PhotosUI`, `Contacts`, `EventKit`, `StoreKit`, `PDFKit`, `CoreImage`, `UserNotifications`, `MetricKit`.
+Allowed third-party: **`firebase-ios-sdk`** (Auth, Firestore, Functions, Messaging, AppCheck, Storage; nothing else, **no Analytics, no Crashlytics in v1** so that no client text can leak; use MetricKit and `os.Logger` instead: `Managers/Diagnostics` keeps MetricKit's crash and hang payloads on the iPhone, sanitized, and Help > Send problem reports shares them through the share sheet, LP-04). Everything else is Apple frameworks: `SwiftData`, `CloudKit`, `CryptoKit` (HPKE), `Security`, `LocalAuthentication`, `Speech`, `FoundationModels`, `AVFoundation`, `PhotosUI`, `Contacts`, `EventKit`, `StoreKit`, `PDFKit`, `CoreImage`, `UserNotifications`, `MetricKit`.
 
 Add the SDK through Swift Package Manager (this changes `project.pbxproj` package references only; build settings stay in xcconfig). Pin exact versions and record them in `PROGRESS.md`.
 

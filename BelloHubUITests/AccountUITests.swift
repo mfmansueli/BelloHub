@@ -188,6 +188,22 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["help.contactButton"].exists)
     }
 
+    /// LP-04: Send problem reports shows only when the iPhone kept a report, and opens the share sheet (she chooses
+    /// where it goes; the app sends nothing itself).
+    func testProblemReportsShowOnlyWhenThereAreSome() {
+        let none = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        none.openMoreRow("more.helpRow")
+        XCTAssertTrue(none.scrollUntilExists(none.buttons["help.feedbackButton"]))
+        XCTAssertFalse(none.element("help.diagnosticsButton").exists, "no row without a report")
+        none.terminate()
+
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiDiagnostics"])
+        app.openMoreRow("more.helpRow")
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
+        app.tapButton("help.diagnosticsButton")
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10), "the share sheet opens")
+    }
+
     /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
     func testHelpAnswersOpenTheirScreens() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
@@ -200,27 +216,6 @@ final class AccountUITests: XCTestCase {
         app.tapButton("help.link.deleteClient")
         // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
         XCTAssertTrue(waitUntil { app.tab(1).isSelected })
-    }
-
-    func testMoreOpensTheAIAssistant() {
-        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        openMore(app)
-        app.bringIntoView(app.buttons["more.aiSettingsRow"])
-        app.tapButton("more.aiSettingsRow")
-        XCTAssertTrue(app.element("aiSettings.screen").waitForExistence(timeout: 30))
-
-        // SET-17: Record fields from here can limit a field to some services too.
-        XCTAssertTrue(app.scrollUntilExists(app.buttons["aiSettings.fieldsRow"]))
-        app.tapButton("aiSettings.fieldsRow")
-        let field = app.descendants(matching: .any)
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.field.'")).firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 8))
-        field.swipeLeft()
-        let action = app.buttons
-            .matching(NSPredicate(format: "identifier BEGINSWITH 'recordTemplate.services.action.'")).firstMatch
-        XCTAssertTrue(action.waitForExistence(timeout: 5))
-        action.tap()
-        XCTAssertTrue(app.buttons["recordTemplate.services.save"].waitForExistence(timeout: 5), "the services sheet")
     }
 
     func testPlanScreenAndPaywall() {

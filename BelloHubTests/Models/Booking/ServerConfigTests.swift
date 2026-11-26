@@ -57,7 +57,10 @@ struct ServerConfigTests {
     @Test("This build is configured with the dev project bello-hub (D54, D78), not a hard-coded domain")
     func buildSettings() {
         let info = Bundle.main.infoDictionary ?? [:]
-        for key in [ServerConfig.functionsKey, ServerConfig.webKey, ServerConfig.projectKey, ServerConfig.optionsFileKey] {
+        let keys = [
+            ServerConfig.functionsKey, ServerConfig.webKey, ServerConfig.projectKey, ServerConfig.optionsFileKey
+        ]
+        for key in keys {
             let value = info[key] as? String ?? ""
             #expect(!value.isEmpty, "\(key) is missing from the built Info.plist")
             #expect(!value.contains(ServerConfig.unsetProductionProject), "\(key) uses the production placeholder")
