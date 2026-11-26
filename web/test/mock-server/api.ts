@@ -641,7 +641,9 @@ export class MockApi {
     if (verification === 'whatsapp' && profile.whatsappE164 === undefined) throw new MockError('NOT_ALLOWED');
 
     let result: BookingOutcome;
-    const noShow = scenario.noShow[phone];
+    // D82: a WhatsApp request proves no phone, so the page answers as for anyone (the server keeps the match for her).
+    const proven = verification !== 'whatsapp';
+    const noShow = proven ? scenario.noShow[phone] : undefined;
     if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
     } else if (noShow === 'pauseOnline') {
@@ -658,7 +660,7 @@ export class MockApi {
       if (!isFree(start, minutes, this.rules(profile), this.busy(slug, now), now, holdKey === undefined ? {} : { holdKey })) {
         result = { status: 'slotTaken', alternatives: this.alternatives(slug, start, minutes, now) };
       } else {
-        const isKnown = scenario.knownClients.includes(phone) || [...this.bookings.values()].some((b) => b.slug === slug && b.client.phone === phone);
+        const isKnown = proven && (scenario.knownClients.includes(phone) || [...this.bookings.values()].some((b) => b.slug === slug && b.client.phone === phone));
         const needsApproval = (profile.booking.requiresApproval && !isKnown) || noShow === 'approveNewBookings';
         // A trusted device never skips a look by the professional: the page goes back to the code.
         if (verification === 'device' && needsApproval) throw new MockError('VERIFICATION_REQUIRED');
