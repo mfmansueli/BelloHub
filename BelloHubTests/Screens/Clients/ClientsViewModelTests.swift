@@ -231,6 +231,26 @@ struct ClientsViewModelTests {
         #expect(model.isLoading && model.visible.isEmpty && model.isEmpty)
     }
 
+    @Test("A row's Call dials the client's number, and a phone that cannot call says so (CLI-24)")
+    func rowCall() async throws {
+        let world = try await ClientsWorld.make()
+        let phone = FakePhoneLauncher()
+        let model = ClientsViewModel(vault: world.vault, profile: world.profile, phone: phone, now: { TestClock.now })
+        try await world.repository.save(makeListedClient(name: "Ana", phone: "+5511981234410"))
+        try await world.repository.save(makeListedClient(name: "Bia"))
+        await model.refreshAsync()
+        let ana = try #require(model.visible.first { $0.client.name == "Ana" })
+        let bia = try #require(model.visible.first { $0.client.name == "Bia" })
+
+        #expect(model.canCall(ana) && !model.canCall(bia))
+        await model.callAsync(ana)
+        #expect(phone.dialed == ["+5511981234410"] && !model.callFailed)
+
+        phone.canPlaceCalls = false
+        await model.callAsync(ana)
+        #expect(model.callFailed)
+    }
+
     @Test("Try again starts the watch again: a client saved afterwards still shows (CLI-16)")
     func retryRestartsTheWatch() async throws {
         let world = try await ClientsWorld.make()

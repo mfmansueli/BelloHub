@@ -23,9 +23,12 @@ final class ClientsViewModel {
     /// Archived clients the search would find; a search on another chip never shows them, so the empty result says
     /// how many there are and offers the Archived chip.
     private(set) var archivedMatchCount = 0
+    /// A row's Call could not place the call (no SIM, the simulator): the screen says so.
+    private(set) var callFailed = false
 
     private let vault: VaultService
     private let profile: ProfileService
+    private let phone: any PhoneLaunching
     private let now: @Sendable () -> Date
     private var clients: [Client] = []
     private var appointments: [Appointment] = []
@@ -38,9 +41,13 @@ final class ClientsViewModel {
     /// Counts the builds started, so a slow one that finishes late never overwrites a newer one.
     private var buildGeneration = 0
 
-    init(vault: VaultService, profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() }) {
+    init(
+        vault: VaultService, profile: ProfileService, phone: any PhoneLaunching = PhoneLauncher(),
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.vault = vault
         self.profile = profile
+        self.phone = phone
         self.now = now
     }
 
@@ -99,6 +106,27 @@ final class ClientsViewModel {
     func tagsChanged() {
         if !chips.contains(filter) { filter = .all }
         applyQuery()
+    }
+
+    // MARK: - Row actions
+
+    /// The row offers Call only when the number can be dialed.
+    func canCall(_ entry: ClientListEntry) -> Bool {
+        entry.client.phoneE164.flatMap(PhoneLauncher.telURL(forE164:)) != nil
+    }
+
+    /// Fire-and-forget entry point for a row's Call (CLI-24).
+    func call(_ entry: ClientListEntry) {
+        Task { await callAsync(entry) }
+    }
+
+    func callAsync(_ entry: ClientListEntry) async {
+        guard let number = entry.client.phoneE164 else { return }
+        callFailed = !(await phone.call(number))
+    }
+
+    func dismissCallFailure() {
+        callFailed = false
     }
 
     // MARK: - Listening
