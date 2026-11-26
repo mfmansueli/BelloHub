@@ -6,7 +6,8 @@
 import Foundation
 
 /// Turns a vault snapshot into the files of the export: `clients.csv`, `appointments.csv`, `records.csv`, the
-/// summary the PDF is rendered from, and the photos when asked. Column names are localized through the catalog;
+/// summary the PDF is rendered from, the rest of her account (+Account, PRIV-04), and the photos when asked.
+/// Column names are localized through the catalog;
 /// values use `Formatters` for dates and money, so her spreadsheet reads in her language. Pure: no IO, fixed `now`.
 struct ExportBundleBuilder: Sendable {
     let formatters: Formatters
@@ -124,7 +125,7 @@ struct ExportBundleBuilder: Sendable {
             ExportEntry(name: "appointments.csv", data: appointmentsTable(snapshot).data),
             ExportEntry(name: "records.csv", data: recordsTable(snapshot).data),
             ExportEntry(name: "summary.pdf", data: pdf)
-        ]
+        ] + accountEntries(snapshot)
         if contents.includesPhotos {
             let names = clientNames(snapshot)
             for (photo, data) in snapshot.photos {
