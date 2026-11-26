@@ -37,6 +37,9 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case registerManualBooking(appointmentID: UUID, timeZoneID: String, locale: String?)
         /// She cancelled a link visit in the app (`cancelBookingByOwner`).
         case cancelBookingByOwner(bookingId: String)
+        /// JOURNEY-02: she recorded that the client asked to cancel (`cancelBookingByOwner` `by: "client"`). A case of
+        /// its own, so a queue saved by an older version still reads.
+        case cancelBookingForClient(bookingId: String)
         /// She moved a link visit in the app (`moveBookingByOwner`).
         case moveBookingByOwner(bookingId: String, startsAt: Date)
         /// She marked a link visit as a no-show (`markNoShow` `mark` with the booking: its status becomes `noShow`).
@@ -56,9 +59,9 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         /// put the server's older state back over her change (`BookingImporter`).
         var changedBookingID: String? {
             switch self {
-            case .cancelBookingByOwner(let id), .moveBookingByOwner(let id, _), .markNoShow(let id, _, _, _),
-                 .forgiveNoShow(let id, _, _), .markClientConfirmed(let id), .unmarkNoShow(let id, _, _),
-                 .restoreBookingByOwner(let id):
+            case .cancelBookingByOwner(let id), .cancelBookingForClient(let id), .moveBookingByOwner(let id, _),
+                 .markNoShow(let id, _, _, _), .forgiveNoShow(let id, _, _), .markClientConfirmed(let id),
+                 .unmarkNoShow(let id, _, _), .restoreBookingByOwner(let id):
                 id
             case .updateBookingByOwner(let change):
                 change.bookingId
@@ -84,6 +87,7 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
     var aggregate: String {
         switch kind {
         case .respondBookingRequest(let bookingId, _), .cancelBookingByOwner(let bookingId),
+             .cancelBookingForClient(let bookingId),
              .moveBookingByOwner(let bookingId, _), .markNoShow(let bookingId, _, _, _),
              .forgiveNoShow(let bookingId, _, _), .markClientConfirmed(let bookingId),
              .unmarkNoShow(let bookingId, _, _), .restoreBookingByOwner(let bookingId):

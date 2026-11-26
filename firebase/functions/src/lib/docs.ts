@@ -252,6 +252,8 @@ export interface BookingDoc extends TimingFields {
   cancelledBy?: 'client' | 'professional';
   isLateCancellation?: boolean;
   cancelReason?: string;
+  /** JOURNEY-02: a `cancelledByClient` she recorded in the app for the client (`cancelBookingByOwner` `by: "client"`). */
+  recordedByOwner?: boolean;
   intakeSubmittedAt?: Timestamp;
   reminderSentAt?: Timestamp;
   /**

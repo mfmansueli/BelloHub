@@ -34,7 +34,9 @@ struct LinkVisitChangeTests {
         noted.privateNote = "Bring the patch test"
         let manual = makeVisit(bookingID: nil)
 
-        #expect(LinkVisitChange.change(from: visit, to: cancelled) == .cancelled(bookingID: "bk-1"))
+        #expect(LinkVisitChange.change(from: visit, to: cancelled) == .cancelled(bookingID: "bk-1", by: .professional))
+        let clientAsked = AppointmentTransitions.cancelled(visit, by: .client, policy: .standard, now: TestClock.now)
+        #expect(LinkVisitChange.change(from: visit, to: clientAsked) == .cancelled(bookingID: "bk-1", by: .client))
         #expect(LinkVisitChange.change(from: visit, to: moved) == .moved(bookingID: "bk-1", startsAt: later))
         #expect(LinkVisitChange.change(from: visit, to: missed) == .noShow(
             bookingID: "bk-1", clientID: visit.clientID, markID: visit.id, markedAt: TestClock.now, forgiven: false

@@ -183,6 +183,46 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     await expect(env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, owner())).rejects.toMatchObject({ code: 'BOOKING_NOT_ACTIVE' });
   });
 
+  it('JOURNEY-02: records a client\'s cancel as the client\'s, late by the booking\'s policy, with no e-mail', async () => {
+    const booked = asBooked(await book(env, pro, { client: { ...ANA, email: 'ana@example.com' }, startsAt: START }));
+    env.mail.sent.length = 0;
+    env.clock.set(Date.parse(START) - 2 * HOUR);
+
+    const result = await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());
+
+    expect(result).toEqual({ status: 'cancelled' });
+    const stored = await bookingDoc(env, booked.bookingId);
+    expect(stored).toMatchObject({ status: 'cancelledByClient', cancelledBy: 'client', isLateCancellation: true, recordedByOwner: true });
+    expect(stored.lastClientAction).toBeUndefined();
+    const contact = (await refs(env.deps.db).contact(pro.uid, stored.phoneHash).get()).data() as ContactDoc;
+    expect(contact.marks?.map((mark) => mark.kind)).toEqual(['lateCancel']);
+    expect(env.mail.sent).toHaveLength(0);
+    expect(env.push.calls).toHaveLength(0);
+    expect(await env.call(getBooking, { token: booked.manageToken })).toMatchObject({ status: 'cancelledByClient' });
+  });
+
+  it('JOURNEY-02: a client\'s cancel well ahead is not late and leaves no mark', async () => {
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());
+
+    const stored = await bookingDoc(env, booked.bookingId);
+    expect(stored).toMatchObject({ status: 'cancelledByClient', isLateCancellation: false });
+    const contact = (await refs(env.deps.db).contact(pro.uid, stored.phoneHash).get()).data() as ContactDoc | undefined;
+    expect(contact?.marks ?? []).toEqual([]);
+  });
+
+  it('JOURNEY-02: closing a past visit as cancelled sends no e-mail after the date', async () => {
+    const booked = asBooked(await book(env, pro, { client: { ...ANA, email: 'ana@example.com' }, startsAt: START }));
+    env.mail.sent.length = 0;
+    env.clock.set(Date.parse(START) + 26 * HOUR);
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, owner());
+
+    expect((await bookingDoc(env, booked.bookingId)).status).toBe('cancelledByPro');
+    expect(env.mail.sent).toHaveLength(0);
+  });
+
   it('moves a booking to a new time without checking her own hours, and updates the retention date', async () => {
     const booked = asBooked(await book(env, pro, { startsAt: START }));
 

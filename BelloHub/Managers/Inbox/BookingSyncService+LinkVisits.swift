@@ -15,8 +15,10 @@ extension BookingSyncService {
     func linkVisitChanged(_ change: LinkVisitChange) {
         ledger.noteChange(of: change.bookingID)
         switch change {
-        case .cancelled(let bookingID):
-            queue.enqueue(.cancelBookingByOwner(bookingId: bookingID))
+        case .cancelled(let bookingID, let by):
+            queue.enqueue(
+                by == .client ? .cancelBookingForClient(bookingId: bookingID) : .cancelBookingByOwner(bookingId: bookingID)
+            )
         case .moved(let bookingID, let startsAt):
             queue.enqueue(.moveBookingByOwner(bookingId: bookingID, startsAt: startsAt))
         case .noShow(let bookingID, let clientID, let markID, let markedAt, let forgiven):

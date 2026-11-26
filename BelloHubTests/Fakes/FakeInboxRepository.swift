@@ -199,11 +199,11 @@ actor FakeInboxRepository: InboxRepository {
         }
     }
 
-    func cancelBookingByOwner(id: String) async throws {
-        try write("cancelBookingByOwner:\(id)")
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        try write(byClient ? "cancelBookingForClient:\(id)" : "cancelBookingByOwner:\(id)")
         try changeActive(id) {
-            $0.status = .cancelledByPro
-            $0.cancelledBy = "professional"
+            $0.status = byClient ? .cancelledByClient : .cancelledByPro
+            $0.cancelledBy = byClient ? "client" : "professional"
             $0.cancelledAt = TestClock.now
             $0.isLateCancellation = false
         }

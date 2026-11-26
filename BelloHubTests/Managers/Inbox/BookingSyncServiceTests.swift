@@ -201,7 +201,8 @@ struct BookingSyncServiceTests {
         await rig.sync.syncAsync()
 
         let serverStatus = await rig.repository.bookings.first?.status
-        #expect(serverStatus == .cancelledByPro)
+        #expect(serverStatus == .cancelledByClient, "JOURNEY-02: the server hears that the client asked")
+        #expect(await rig.repository.writes.contains("cancelBookingForClient:bk-1"))
         let settled = try #require(await rig.visits(bookingID: "bk-1").first)
         #expect(settled.status == .cancelled)
         #expect(settled.cancelledBy == .client, "what she recorded (the client called) stays")
