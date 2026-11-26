@@ -52,6 +52,19 @@ struct AvailabilityConflictsTests {
         #expect(AvailabilityConflicts.leftOut([tuesday], old: week, new: withOff, now: TestClock.now) == [tuesday])
     }
 
+    @Test("A new break over a visit leaves it out; one beside it does not (FT-09)")
+    func breakOverAVisit() {
+        let tuesday = visit()
+        var over = week
+        over.breaks.append(BreakRule(weekday: 3, startMinutes: 690, endMinutes: 720, label: "Errand"))
+        #expect(AvailabilityConflicts.leftOut([tuesday], old: week, new: over, now: TestClock.now) == [tuesday])
+
+        var beside = week
+        beside.breaks.append(BreakRule(weekday: 3, startMinutes: 720, endMinutes: 750, label: "Errand"))
+        #expect(AvailabilityConflicts.leftOut([tuesday], old: week, new: beside, now: TestClock.now).isEmpty,
+                "the visit ends at 12:00, the break starts then")
+    }
+
     @Test("Visits already outside her hours, cancelled, done or past are never brought up")
     func onlyVisitsThatFitted() {
         var closed = week

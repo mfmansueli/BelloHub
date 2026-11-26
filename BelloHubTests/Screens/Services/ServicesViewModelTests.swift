@@ -285,4 +285,21 @@ struct ServicesViewModelTests {
         model.loadContraindicationOptions()
         #expect(model.contraindicationGroups.flatMap(\.options).map(\.token) == [ContraindicationMatcher.minorToken])
     }
+
+    @Test("The delete dialog's waitlist count comes with the list (SET-14)")
+    func waitingCount() async {
+        let repository = FakeCatalogRepository()
+        let list = services("Facial")
+        await repository.seed(services: list)
+        let waiting = WaitlistRequest(
+            id: "w1", name: "Ana", phone: "+5511955550001", serviceId: list[0].id.uuidString.lowercased(),
+            dayFrom: "2026-10-01", dayTo: "2026-10-09", createdAt: TestClock.now
+        )
+        let model = ServicesViewModel(
+            repository: repository, locale: english, waitlist: { [waiting] },
+            catalogProvider: FakeHealthFormCatalogProvider()
+        )
+        await model.loadAsync()
+        #expect(model.waitingCount(for: list[0]) == 1)
+    }
 }

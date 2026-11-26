@@ -18,6 +18,15 @@ enum ServiceRules {
             }
     }
 
+    /// How many people on her waitlist asked for each service (SET-14), waiting or offered a time; the server names a
+    /// service by its lowercased id, read here whatever its case. People who booked are no longer waiting.
+    static func waitingPeople(in waitlist: [WaitlistRequest]) -> [UUID: Int] {
+        waitlist.filter { $0.status != .booked }
+            .reduce(into: [:]) { counts, entry in
+                if let id = entry.serviceId.flatMap(UUID.init(uuidString:)) { counts[id, default: 0] += 1 }
+            }
+    }
+
     /// How long before the first visit a patch test can be asked for, in hours.
     static let patchTestHourOptions = [24, 48, 72]
 
