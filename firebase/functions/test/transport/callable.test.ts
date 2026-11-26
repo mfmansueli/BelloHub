@@ -156,8 +156,9 @@ describe('the professional signs in with Apple or by phone (D44)', () => {
     await callOk('claimSlug', { slug: `joana-${randomBytes(3).toString('hex')}` }, { idToken });
     await callOk('registerDevice', { fcmToken: `fcm-${'j'.repeat(60)}`, platform: 'ios' }, { idToken });
 
-    const deleted = await callOk<{ ok: true; appleRevocation: string }>('deleteAccount', { confirm: true, appleAuthorizationCode: 'c1a2b3.0.rrrr.authorization-code' }, { idToken });
-    expect(deleted).toEqual({ ok: true, appleRevocation: 'skipped' });
+    const deleted = await callOk<{ ok: true; appleRevocation: string; cancelledBookings: number }>('deleteAccount', { confirm: true, appleAuthorizationCode: 'c1a2b3.0.rrrr.authorization-code' }, { idToken });
+    // ENTRY-04 (21bd4ef2): the answer also counts the clients' visits it cancelled (none here).
+    expect(deleted).toEqual({ ok: true, appleRevocation: 'skipped', cancelledBookings: 0 });
     expect((await db.collection(C.accounts).doc(uid).get()).exists).toBe(false);
     await expect(getAuth(adminApp()).getUser(uid)).rejects.toMatchObject({ code: 'auth/user-not-found' });
   }, 120_000);
