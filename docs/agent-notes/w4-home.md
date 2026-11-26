@@ -129,7 +129,7 @@ Changed in their owner batches: `rescheduleRequest.slotTaken.message` (s8-inbox.
 words), `export.subtitle` (s10-account.json: says what Export all holds); en-GB override `home.today.waitlist`
 ("waiting list"). Removed: none. Client-facing (polite address, CLIENT_FACING): `clientText.dataRequest.copy`,
 `clientText.dataRequest.deleted`. For the translator: `plan.status.grace.subtitle` [ar] (s10-account, not mine) uses
-the feminine imperative "حدّثي"; the rule is no gendered command in Arabic. Nothing reviewed by the copywriter yet.
+the feminine imperative "حدّثي"; the rule is no gendered command in Arabic. Copywriter pass done 2026-11-26 (90fbd18d: check-in "Skin", welcome back without "other iPhone", the data copy message says the file follows, Export all wording, glossary terms, the Arabic grace subtitle); check-strings --final and fast (2923) passed.
 
 ## Shared files touched
 
