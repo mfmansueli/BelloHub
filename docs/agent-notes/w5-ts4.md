@@ -44,7 +44,14 @@ Rows with no toast by the plan (I02, I06, I10, I16, I17, I20, I24, I25, I29, I30
   scheduler).
 - UI: `InboxUITests.testBookingActivityIsShownAndCanBeMarkedSeen` now checks the toast and its Undo
   (`-uiToastHold`).
-- Runs: see the table in the final report section below.
+- Run (one xcodebuild, merged head 33c322b3 with flow-completeness f0c040e8, docs-only upstream): `scripts/test.sh only
+  BelloHubTests BelloHubUITests/InboxUITests BelloHubUITests/HomeUITests BelloHubUITests/MailboxAlertsUITests`: 3274
+  passed, 0 failed (unit, plus Home 8, Inbox 7, MailboxAlerts 1 UI); no compiler warning; result bundle
+  build/results/test-Full-20261127-002743.xcresult. `check-strings --final` green, SwiftLint clean on every touched
+  folder.
+- After the run: three SwiftLint line-length warnings in Screens/Help (AX-S's files, seen in the run) fixed by re-wrapping
+  two doc comments and moving one interpolation into a local (same key text); not rebuilt (speed rule), the
+  coordinator's wave-end run covers it.
 
 ## Decisions (small, reversible)
 
@@ -85,13 +92,14 @@ Rows with no toast by the plan (I02, I06, I10, I16, I17, I20, I24, I25, I29, I30
 - Screens/Shared/TimeZoneNotice, Screens/Shared/NotificationOffer, Screens/Shared/Registration/PaywallSheet: the plan's
   T4 rows I31, I32, I38.
 - Config/Locale/overrides/en-GB.json: "waiting list" for the two waitlist toasts.
+- Screens/Help/Rows/AccessibilityFeedbackRow.swift, Screens/Help/Support/AccessibilityFeedbackMail.swift: SwiftLint
+  line length only (zero-warnings rule).
 - DESIGN.md: section "Toasts on Inbox, Home, Alerts and Quick access".
 
 ## Left
 
 - Copywriter and translator passes on the keys below (T7).
 - HOME-04 decline question on 2.11 (backlog).
-- Lint warnings in Screens/Help (AX-S's files, line length) seen while linting: not mine, left for their owner.
 
 ## Keys for the copywriter
 
