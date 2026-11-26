@@ -159,7 +159,7 @@ struct MailboxRequestCard: View {
         ).resolved(in: locale)
     }
 
-    /// `waits`: the server deletion is still queued (D74), so the deletion line says it finishes once she is online.
+    /// `waits`: the server deletion is still queued (D74), so the deletion line says it finishes when she is back online.
     private func progressLines(_ progress: DataRequestProgress, waits: Bool) -> [String?] {
         [
             progress.exportedAt.map { date in
@@ -170,7 +170,7 @@ struct MailboxRequestCard: View {
             progress.deletedAt.map { date in
                 if waits {
                     return LocalizedStringResource(
-                        "alerts.mailbox.request.deletionWaits", defaultValue: "Deletion finishes once you go online"
+                        "alerts.mailbox.request.deletionWaits", defaultValue: "Data deleted from this iPhone · deletion finishes when you're back online"
                     ).resolved(in: locale)
                 }
                 let day = formatters.shortDate(date)

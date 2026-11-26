@@ -45,7 +45,7 @@ length after the merge).
 | Item | Commit | Tests |
 |---|---|---|
 | D73: the answer-by date only where the deadline is verified (BR 15 days; EU/EEA and UK one month); elsewhere "Received … · answer as soon as you can" | cb97d9ac | `DataRequestDeadlineTests` (BR, EU countries, NO/IS/LI/GB, TR/ID/US/MX/SA/IN, nil/unknown), MailboxFlowUITests (BR seed reads "answer by") |
-| D74: Tell {name} after a deletion only once the server confirmed it; while queued, "Deletion finishes once you go online" | cb97d9ac | `DataRequestProgressTests` (new), `MailboxDataRequestTests.tellWaitsForTheServerDeletion` (fake inbox server unreachable, then back), `MailboxFlowUITests.testADeletionRequestLeadsToTheExport` (no Tell after the export alone; Tell after the deletion) |
+| D74: Tell {name} after a deletion only once the server confirmed it; while queued, "Data deleted from this iPhone · deletion finishes when you're back online" | cb97d9ac | `DataRequestProgressTests` (new), `MailboxDataRequestTests.tellWaitsForTheServerDeletion` (fake inbox server unreachable, then back), `MailboxFlowUITests.testADeletionRequestLeadsToTheExport` (no Tell after the export alone; Tell after the deletion) |
 
 How it works: the business country is `ProfessionalProfile.regionCode` (onboarding / Language and Region; the
 workplace address country defaults to it). `DataRequestDeadline.due` returns nil outside BR and
@@ -161,8 +161,15 @@ the feminine imperative "حدّثي"; the rule is no gendered command in Arabic.
 New in w4-home.json (English plus the 12 hand-written localizations; merged, check-strings --final passed):
 `alerts.mailbox.request.received` ("Received %@ · answer as soon as you can"), `alerts.mailbox.request.deletionWaits`
 ("Deletion finishes once you go online"). Comments changed only (values unchanged): `alerts.mailbox.request.deadline`
-(where the date shows, D73), `alerts.mailbox.request.tell` (after a confirmed deletion, D74). Not reviewed by the
-copywriter yet.
+(where the date shows, D73), `alerts.mailbox.request.tell` (after a confirmed deletion, D74).
+
+Copywriter pass (2026-11-26): `deletionWaits` is now "Data deleted from this iPhone · deletion finishes when you're back online" in every
+localization: "go online" is the app's words for putting the booking page live ("Go online", "Entrar no ar"), so the
+line now names the connection, as `syncNotice.offline` does, and first says what is already done. `received` keeps
+the English; pt, es and it now say "o quanto antes" / "cuanto antes" / "al più presto" (the earlier "assim que puder"
+read as "whenever you get a chance", which suggests no deadline). The four comments say when each line shows and
+what it must not say. Open for the developer: a server deletion refused for good leaves the queue as `.failed`, so
+`deletionWaits` turns false and the card shows "Data deleted" and Tell although the server kept the data (D74 hole).
 
 ## Shared files touched
 

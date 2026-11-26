@@ -13244,7 +13244,7 @@
       }
     },
     "alerts.mailbox.request.deadline" : {
-      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by. Shown only where the deadline is verified: 15 days in Brazil, one month in the EU/EEA and the UK (D71, D73). A reminder for her.",
+      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by. Shown only where the deadline is verified: 15 days in Brazil, one month in the EU/EEA and the UK (D71, D73); elsewhere alerts.mailbox.request.received shows. A reminder of the date for her, never legal advice: no legal wording in the line.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13424,91 +13424,91 @@
       }
     },
     "alerts.mailbox.request.deletionWaits" : {
-      "comment" : "Data request card, one short line in place of \"Data deleted\": the client was deleted on this iPhone, but the request to the server waits until she is online (D74). Until then she cannot tell the client.",
+      "comment" : "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the server deletion still waits in the outbound queue (offline, or the server away; it retries by itself) (D74). Until it is done, \"Tell {name}\" is hidden. \"Back online\" is the internet connection, as in syncNotice.offline, never \"Go online\" (putting the booking page live).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يكتمل الحذف عند اتصالك بالإنترنت"
+            "value" : "حُذفت البيانات من هذا iPhone · يكتمل الحذف عند عودة الاتصال"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das Löschen wird abgeschlossen, sobald du online bist"
+            "value" : "Daten von diesem iPhone gelöscht · das Löschen wird abgeschlossen, sobald du wieder online bist"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Deletion finishes once you go online"
+            "value" : "Data deleted from this iPhone · deletion finishes when you're back online"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deletion finishes once you go online"
+            "value" : "Data deleted from this iPhone · deletion finishes when you're back online"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La eliminación termina cuando te conectes"
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener conexión"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La eliminación termina cuando te conectes"
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener internet"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La eliminación termina cuando te conectes"
+            "value" : "Datos eliminados de este iPhone · la eliminación termina cuando vuelvas a tener internet"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La suppression se termine dès que vous êtes en ligne"
+            "value" : "Données supprimées de cet iPhone · la suppression se termine dès le retour de la connexion"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऑनलाइन होते ही डेटा हटाना पूरा होगा"
+            "value" : "इस iPhone से डेटा हटा दिया गया · कनेक्शन लौटते ही हटाना पूरा होगा"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Penghapusan selesai setelah kamu online"
+            "value" : "Data dihapus dari iPhone ini · penghapusan selesai saat kamu online lagi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La cancellazione si completa quando sei online"
+            "value" : "Dati cancellati da questo iPhone · la cancellazione si completa quando torni online"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A exclusão termina quando você ficar online"
+            "value" : "Dados excluídos deste iPhone · a exclusão termina quando a conexão voltar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A eliminação termina quando estiver online"
+            "value" : "Dados eliminados deste iPhone · a eliminação termina quando a ligação voltar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Silme işlemi, çevrimiçi olduğunuzda tamamlanır"
+            "value" : "Veriler bu iPhone’dan silindi · silme işlemi bağlantı gelince tamamlanır"
           }
         }
       }
@@ -13784,7 +13784,7 @@
       }
     },
     "alerts.mailbox.request.received" : {
-      "comment" : "Data request card where the legal deadline is not verified for her business's country (D73: outside Brazil, the EU/EEA and the UK): %@ is the day the client sent it. No date to answer by. A reminder for her, not legal advice.",
+      "comment" : "Data request card where the deadline is not verified for her business's country (D73: outside Brazil, the EU/EEA and the UK): %@ is the day the client sent it. Those countries have deadlines of their own, some shorter than 15 days, so the line keeps the urgency of \"as soon as possible\" and never suggests there is no deadline or that she can wait. No date, no legal wording: a reminder for her, not legal advice.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13814,19 +13814,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibida el %@ · responde en cuanto puedas"
+            "value" : "Recibida el %@ · responde cuanto antes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibida el %@ · responde en cuanto puedas"
+            "value" : "Recibida el %@ · responde cuanto antes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recibida el %@ · responde en cuanto puedas"
+            "value" : "Recibida el %@ · responde cuanto antes"
           }
         },
         "fr" : {
@@ -13850,19 +13850,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ricevuta il %@ · rispondi appena puoi"
+            "value" : "Ricevuta il %@ · rispondi al più presto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recebido em %@ · responda assim que puder"
+            "value" : "Recebido em %@ · responda o quanto antes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recebido a %@ · responda assim que puder"
+            "value" : "Recebido a %@ · responda o quanto antes"
           }
         },
         "tr" : {
@@ -13874,7 +13874,7 @@
       }
     },
     "alerts.mailbox.request.tell" : {
-      "comment" : "Data request card: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready. For a copy after the export; for a deletion only once the server confirmed it (D74).",
+      "comment" : "Data request card: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready. Shows for a copy once the export was opened; for a deletion only once the server confirmed it (D74), since the message says the data has been deleted.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
