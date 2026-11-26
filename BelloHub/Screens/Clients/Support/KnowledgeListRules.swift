@@ -5,7 +5,8 @@
 
 import Foundation
 
-/// How an entry is added to one of the knowledge lists (sensitivities, preferences, recurring requests). Pure.
+/// How an entry is added to, fixed in or removed from one of the knowledge lists (allergies, sensitivities,
+/// preferences, recurring requests). Pure.
 enum KnowledgeListRules {
     enum Addition: Equatable, Sendable {
         case added([String])
@@ -22,6 +23,17 @@ enum KnowledgeListRules {
         let key = ClientMerger.comparisonKey(trimmed)
         guard !list.contains(where: { ClientMerger.comparisonKey($0) == key }) else { return .duplicate }
         return .added(list + [trimmed])
+    }
+
+    /// The list as it is saved after entries were fixed in place (CLI-17): each entry trimmed, the emptied ones
+    /// dropped, and a second entry that now says the same as an earlier one (ignoring case and accents) dropped too.
+    static func normalized(_ list: [String]) -> [String] {
+        var seen = Set<String>()
+        return list.compactMap { entry in
+            let trimmed = entry.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !trimmed.isEmpty, seen.insert(ClientMerger.comparisonKey(trimmed)).inserted else { return nil }
+            return trimmed
+        }
     }
 
     /// `list` without the entries at `offsets` (what a swipe or the delete handle asks for).

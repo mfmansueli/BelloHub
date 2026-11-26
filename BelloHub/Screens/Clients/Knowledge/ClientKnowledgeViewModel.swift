@@ -46,11 +46,13 @@ final class ClientKnowledgeViewModel {
         original?.name.split(separator: " ").first.map(String.init) ?? ""
     }
 
-    /// Something changed, including a half-typed entry: the "discard changes?" question.
+    /// Something changed, including a half-typed entry or a fixed one: the "discard changes?" question.
     var isDirty: Bool {
         guard let original else { return false }
         return !pendingEntries.isEmpty || noteValue != original.importantNote
-            || KnowledgeSection.allCases.contains { entries(in: $0) != $0.entries(of: original) }
+            || KnowledgeSection.allCases.contains {
+                KnowledgeListRules.normalized(entries(in: $0)) != $0.entries(of: original)
+            }
     }
 
     // MARK: - Loading
@@ -110,6 +112,15 @@ final class ClientKnowledgeViewModel {
         }
     }
 
+    /// She fixed an entry in place (CLI-17). Kept as typed while she edits; Done trims it and drops it if emptied or
+    /// now saying the same as another entry.
+    func edit(_ text: String, at index: Int, in section: KnowledgeSection) {
+        var list = entries(in: section)
+        guard list.indices.contains(index) else { return }
+        list[index] = text
+        lists[section] = list
+    }
+
     func remove(at offsets: IndexSet, from section: KnowledgeSection) {
         lists[section] = KnowledgeListRules.removing(offsets, from: entries(in: section))
     }
@@ -128,7 +139,10 @@ final class ClientKnowledgeViewModel {
     func doneAsync() async {
         guard !isSaving, var client = original else { return }
         for section in KnowledgeSection.allCases where !(pending[section] ?? "").isEmpty { add(to: section) }
-        for section in KnowledgeSection.allCases { section.setEntries(entries(in: section), on: &client) }
+        for section in KnowledgeSection.allCases {
+            lists[section] = KnowledgeListRules.normalized(entries(in: section))
+            section.setEntries(entries(in: section), on: &client)
+        }
         client.importantNote = noteValue
         isSaving = true
         errorMessage = nil
