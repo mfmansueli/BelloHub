@@ -67,7 +67,7 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("Swelling"))
         XCTAssertTrue(app.buttons["incidentDetail.messageButton"].exists)
         // D70: the same day the note can still be changed.
-        XCTAssertTrue(app.element("incidentDetail.lockLine").exists)
+        XCTAssertTrue(app.element("incidentDetail.lockLine").waitForExistence(timeout: 5))
         app.tapButton("incidentDetail.editButton")
         XCTAssertTrue(app.element("incidentDetail.editForm").waitForExistence(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")

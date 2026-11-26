@@ -152,30 +152,39 @@ struct IncidentDetailContentView: View {
     /// D70: the fields of the note while she changes it; the visit and the follow-up are not part of the edit.
     @ViewBuilder
     private var editForm: some View {
-        if let draft = Binding($viewModel.editDraft) {
+        if let draft = viewModel.editDraft {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 ChoiceChips(
                     title: "incident.severity", options: IncidentSeverity.allCases,
-                    isSelected: { draft.wrappedValue.severity == $0 }, label: { $0.title.resolved(in: locale) },
+                    isSelected: { draft.severity == $0 }, label: { $0.title.resolved(in: locale) },
                     identifier: { "incidentDetail.edit.severity.\($0.rawValue)" },
-                    onSelect: { draft.wrappedValue.severity = $0 }
+                    onSelect: { viewModel.editDraft?.severity = $0 }
                 )
                 BelloNoteField(
-                    title: Text("incident.what"), text: draft.what, isSensitive: true,
+                    title: Text("incident.what"), text: draftText(\.what), isSensitive: true,
                     identifier: "incidentDetail.edit.whatField"
                 )
                 BelloTextField(
-                    title: "incident.area", text: draft.area, isSensitive: true,
+                    title: "incident.area", text: draftText(\.area), isSensitive: true,
                     identifier: "incidentDetail.edit.areaField"
                 )
                 BelloNoteField(
-                    title: Text("incident.did"), text: draft.did, isSensitive: true,
+                    title: Text("incident.did"), text: draftText(\.did), isSensitive: true,
                     identifier: "incidentDetail.edit.didField"
                 )
             }
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("incidentDetail.editForm")
         }
+    }
+
+    /// A field of the edit form. Not `Binding($viewModel.editDraft)`: that binding force-unwraps, and the fields still
+    /// read it for a moment after Save or Cancel sets the draft to nil, which crashed the app.
+    private func draftText(_ field: WritableKeyPath<IncidentEditRules.Draft, String>) -> Binding<String> {
+        Binding(
+            get: { viewModel.editDraft?[keyPath: field] ?? "" },
+            set: { viewModel.editDraft?[keyPath: field] = $0 }
+        )
     }
 
     /// Until when the note can change, or that it is kept as written (D70).
