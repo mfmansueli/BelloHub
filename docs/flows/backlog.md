@@ -115,3 +115,15 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | open (AX-F1, R4) | docs/plans/accessibility-findings.md |
 | A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | open (AX-F2, R4) | docs/plans/accessibility-findings.md |
 | A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
+
+## Wave 5 R2 leftovers (2026-11-26)
+
+| Id | Item | Where | When |
+|---|---|---|---|
+| R2-01 | Flaky e2e: `display-settings.spec.ts` forced-colours axe flags `target-size` on time slots hidden under the sticky Continue bar; depends on the time of day the test runs (fails on the pre-R2 tree too) | web/test/e2e/display-settings.spec.ts:54 | R4 (AX-F2) |
+| R2-02 | Notification-settings defaults leak between UI-test launches like the FT-12 dismissals did (HomeViewModel, AlertsViewModel, FollowUpsViewModel, AgendaDigestSource read `UserDefaults.standard`) | Screens/Home, Alerts, FollowUps | R4 |
+| R2-03 | SEC-25 CSP report endpoint (optional) | firebase/functions, web/hosting.json | R5 |
+| R2-04 | "Show Borders" (iOS 26 name) still written "Button Shapes" in DESIGN.md, the accessibility plan and code comments | DESIGN.md, docs/plans/accessibility-excellence.md | R4 |
+| R2-05 | The iOS 27.2 simulator names the Settings app "System Settings" in most languages; if iOS 27 ships that, the Settings toast button and every "open Settings" line need a copy pass | toast.action.settings and friends | R6 |
+| R2-06 | Audit suites not yet run on the merged R2 head: Home audit, LargerTextUITests, the rest of the Clients and Calendar audits (the touched run passed 48/48 before the 2-hour stop) | BelloHubUITests | wave-end full |
+| R2-07 | The statement promises VoiceOver, Voice Control and Switch Control checks before each release: keep that step in the release checklist (docs/14) | legal/accessibility-statement | R5 |
