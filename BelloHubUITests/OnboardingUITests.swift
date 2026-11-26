@@ -135,7 +135,8 @@ final class OnboardingUITests: XCTestCase {
 
         let notice = app.element("onboarding.welcomeBack")
         XCTAssertTrue(notice.waitForExistence(timeout: 10), "no welcome back for a known account")
-        XCTAssertTrue(app.links["onboarding.welcomeBack.restoreLink"].exists, "no way to read how to restore")
+        // A SwiftUI Link reads as a button or a link depending on the system: found by its identifier alone.
+        XCTAssertTrue(app.element("onboarding.welcomeBack.restoreLink").exists, "no way to read how to restore")
 
         let first = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "fake"])
         first.createAccount()
