@@ -42,7 +42,7 @@ final class ImportAuditUITests: XCTestCase {
             XCTAssertTrue(ready.waitForExistence(timeout: 10), "\(tag) ready")
             try audit(app, "\(tag) ready")
 
-            app.tapButton("onboarding.ready.importButton")
+            tapImportOnReady(app)
             XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "\(tag) sources")
             try audit(app, "\(tag) sources")
 
@@ -63,7 +63,7 @@ final class ImportAuditUITests: XCTestCase {
 
         app.tapButton("importClients.result.viewClientsButton")
         XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5), "\(tag) back to ready")
-        app.tapButton("onboarding.ready.importButton")
+        tapImportOnReady(app)
         XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5))
     }
 
@@ -79,6 +79,15 @@ final class ImportAuditUITests: XCTestCase {
         app.tapButton("importClients.importButton")
         XCTAssertTrue(app.staticTexts["importClients.result.title"].waitForExistence(timeout: 5), "\(tag) result 2")
         try audit(app, "\(tag) result of the spreadsheet")
+    }
+
+    /// The Ready screen's import shortcut, scrolled into view first: back from an import the screen can open with the
+    /// shortcut below the fold, where tapping it fails ("Activation point invalid", run 4 of AX-A, default size).
+    private func tapImportOnReady(_ app: XCUIApplication) {
+        let button = app.buttons["onboarding.ready.importButton"]
+        XCTAssertTrue(button.waitForExistence(timeout: 5), "no import shortcut on Ready")
+        app.bringIntoView(button)
+        app.tapButton("onboarding.ready.importButton")
     }
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
