@@ -3,9 +3,10 @@ import { RATE } from '../config/limits.js';
 import * as contract from '../contracts/owner.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { withMark, writeContact } from '../lib/contacts.js';
-import type { BookingDoc, ContactDoc, PublicProfileDoc } from '../lib/docs.js';
+import type { BookingDoc, ContactDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
@@ -49,7 +50,7 @@ export const cancelBookingByOwner = defineUseCase({
       if (!ACTIVE_BOOKING_STATUSES.includes(booking.data.status)) {
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)));
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       // Every read comes before the first write (Firestore transactions).
       const openRequest = await readOpenRequest(reader, deps.db, booking.id);
       if (by === 'client') {

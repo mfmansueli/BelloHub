@@ -4,10 +4,11 @@ import { LocaleSchema } from '../contracts/common.js';
 import type { LocaleId } from '../contracts/common.js';
 import { findBookingByToken } from '../lib/bookingAccess.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
-import type { BusinessLocationDoc, PublicProfileDoc } from '../lib/docs.js';
+import type { BusinessLocationDoc } from '../lib/docs.js';
 import { isAppError } from '../lib/errors.js';
 import { buildIcs } from '../lib/ics.js';
 import { oneLine, shownLocation } from '../lib/location.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, ms, plainReader, refs } from '../lib/store.js';
 
@@ -42,7 +43,7 @@ export async function handleIcs(
     const booking = await findBookingByToken(plainReader, deps.db, token, now);
     if (!ACTIVE_BOOKING_STATUSES.includes(booking.data.status)) return failure(410);
     const r = refs(deps.db);
-    const profile = dataOf<PublicProfileDoc>(await r.profile(booking.data.slug).get());
+    const profile = await profileFor(plainReader, deps.db, booking.data.slug);
     const place = shownLocation(dataOf<BusinessLocationDoc>(await r.businessLocation(booking.data.ownerUid).get()), booking.data.status);
     const parsed = LocaleSchema.safeParse(query.locale);
     const locale: LocaleId = parsed.success ? parsed.data : booking.data.client.locale;

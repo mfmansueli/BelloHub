@@ -80,6 +80,12 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // JOURNEY-07 (SV-03): a client she paused tried to book. Written by functions only; she reads her own.
+    match /bookingAttempts/{attemptId} {
+      allow get, list: if ownsDocument();
+      allow write: if false;
+    }
+
     // Push tokens: the app registers and removes her own devices; the shape is fixed.
     match /devices/{uid}/tokens/{tokenId} {
       allow get, list, delete: if isOwner(uid);

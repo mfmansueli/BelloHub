@@ -239,7 +239,8 @@ test.describe('after the visit: book again (WEB-06)', () => {
     await slots.first().click();
     await page.getByTestId('rebook').click();
     await expect(page.getByTestId('done-text')).toBeVisible();
-    expect((await mock.bookings(slug)).filter((booking) => booking.status === 'confirmed')).toHaveLength(2);
+    // The visit she closed stays completed (JOURNEY-04); the new one is confirmed.
+    expect((await mock.bookings(slug)).map((booking) => booking.status).sort()).toEqual(['completed', 'confirmed']);
   });
 
   test('a missed visit says so plainly and offers another time instead of nothing', async ({ page, mock, slugFor }) => {

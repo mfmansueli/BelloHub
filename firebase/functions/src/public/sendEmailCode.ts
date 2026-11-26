@@ -1,12 +1,13 @@
 import { defineUseCase } from '../app/UseCase.js';
-import { EMAIL_CODE_HOLD_SECONDS, EMAIL_CODE_TTL_SECONDS, EMAIL_RESEND_SECONDS, RATE } from '../config/limits.js';
+import { EMAIL_CODE_HOLD_SECONDS, EMAIL_CODE_TTL_SECONDS, EMAIL_RESEND_SECONDS } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { keyedHash } from '../lib/crypto.js';
 import type { EmailCodeDoc, HoldDoc, PublicProfileDoc, SlugDoc } from '../lib/docs.js';
 import { emailHashOf } from '../lib/emailProof.js';
 import { AppError } from '../lib/errors.js';
 import { findHoldsByKey } from '../lib/holds.js';
-import { consumeRates } from '../lib/rateLimit.js';
+import { spendCodeEmail } from '../lib/emailBudget.js';
+import { plainText } from '../lib/emailText.js';
 import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -33,11 +34,8 @@ export const sendEmailCode = defineUseCase({
     if (!deps.messenger.emailAvailable) throw new AppError('NOT_CONFIGURED');
 
     const emailHash = emailHashOf(deps.pepper, input.email);
-    await consumeRates(deps, [
-      { scope: 'emailCodeIp', subject: ctx.ipHash, rate: RATE.emailCodeIp },
-      { scope: 'emailCodeEmail', subject: emailHash, rate: RATE.emailCodeEmail },
-      { scope: 'emailCodeOwner', subject: claim.ownerUid, rate: RATE.emailCodeOwnerDay }
-    ]);
+    // SEC-01: the caller's limits, then the address's, the professional's and the project's day (lib/emailBudget.ts).
+    await spendCodeEmail(deps, { ownerUid: claim.ownerUid, emailHash, ipHash: ctx.ipHash });
 
     const now = deps.now();
     const code = deps.settings.fixedEmailCode ?? deps.random.code6();
@@ -67,13 +65,14 @@ export const sendEmailCode = defineUseCase({
         template: 'verificationCode',
         to: input.email,
         locale: input.locale,
-        vars: { code, professional: profile?.displayName ?? '' }
+        vars: { code, professional: plainText(profile?.displayName ?? '') }
       });
     } catch (error) {
       await ref.delete();
       throw error;
     }
     deps.log.info('emailCode.sent', { kind: input.purpose });
+    deps.log.info('email.sent', { template: 'verificationCode' });
     return { resendAfterSeconds: 30 as const, expiresInSeconds: 1800 as const };
   }
 });

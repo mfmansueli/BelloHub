@@ -13,11 +13,14 @@ export interface TemporaryCounts {
   movedSlugs: number;
   /** WEB-05: personal links of purged bookings, once they stop leading to her page. */
   lapsedLinks: number;
+  /** JOURNEY-07 (SV-03): notes of a paused client's try, 30 days after the last one. */
+  attempts: number;
 }
 
 /**
  * Everything with a short life: soft holds (5 minutes), email codes (30 minutes) and proofs, trusted devices (90 days), rate counters, idempotency keys, audit
- * events past 400 days, waitlist entries 7 days after their last day, portals revoked or idle for 180 days.
+ * events past 400 days, waitlist entries 7 days after their last day, portals revoked or idle for 180 days, a paused
+ * client's try 30 days after the last one.
  * Each has a Firestore TTL policy too; this is the guarantee that does not depend on it.
  */
 export async function expireTemporary(deps: Deps, now: number): Promise<TemporaryCounts> {
@@ -37,6 +40,7 @@ export async function expireTemporary(deps: Deps, now: number): Promise<Temporar
     // A revoked portal is removed at once, not left until its 180 days are over.
     portals: (await sweep(deps, expired(C.portal))) + (await sweep(deps, expired(C.portal, 'revokedAt'))),
     movedSlugs: await sweep(deps, expired(C.slugs)),
-    lapsedLinks: await sweep(deps, expired(C.lapsedLinks))
+    lapsedLinks: await sweep(deps, expired(C.lapsedLinks)),
+    attempts: await sweep(deps, expired(C.bookingAttempts))
   };
 }

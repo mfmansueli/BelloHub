@@ -6,6 +6,7 @@ import { invokeUseCase } from '../../src/http/invoke.js';
 import { GcsBlobStore } from '../../src/lib/blobs.js';
 import { createLogger, MemoryLogSink } from '../../src/lib/log.js';
 import { systemRandom } from '../../src/lib/random.js';
+import { rateKeyOfIp } from '../../src/lib/clientIp.js';
 import { keyedHash } from '../../src/lib/crypto.js';
 import { ProviderClientMessenger } from '../../src/messaging/ProviderClientMessenger.js';
 import { adminApp, clearAuth, clearFirestore, STORAGE_BUCKET, testFirestore } from './emulator.js';
@@ -65,6 +66,7 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
       emulator: true,
       validateOutputs: true,
       trustedProxyHops: 1,
+      emailDailyBudget: 100,
       planProductIds: ['com.bellohub.pro.monthly', 'com.bellohub.pro.yearly']
     },
     messenger: new ProviderClientMessenger(mail, whatsapp, true),
@@ -91,7 +93,8 @@ export function createTestEnv(overrides: { whatsAppAutomation?: boolean; enforce
         uid: who.uid,
         authPhone: who.authPhone,
         appCheck: who.appCheck ?? true,
-        ipHash: keyedHash(PEPPER, 'ip', who.ip ?? '203.0.113.7')
+        // As production keys it (lib/clientIp.ts, SEC-02): an IPv6 address by its /64.
+        ipHash: keyedHash(PEPPER, 'ip', rateKeyOfIp(who.ip ?? '203.0.113.7'))
       }),
     phoneToken: (phoneE164) => phone.verified(phoneE164, clock.now())
   };

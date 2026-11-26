@@ -1,11 +1,13 @@
 import type { Deps } from '../app/Deps.js';
-import { RATE } from '../config/limits.js';
-import type { BookingDoc, PublicProfileDoc } from './docs.js';
+import type { BookingDoc } from './docs.js';
+import { spendBookingEmail } from './emailBudget.js';
+import { emailHashOf } from './emailProof.js';
+import { plainText } from './emailText.js';
 import type { EmailTemplateId } from '../messaging/emailTemplates.js';
 import { formatWhen } from '../messaging/render.js';
 import { loadLocation, shownLocation } from './location.js';
-import { consumeRate } from './rateLimit.js';
-import { dataOf, ms, refs } from './store.js';
+import { profileFor } from './movedSlug.js';
+import { ms, plainReader } from './store.js';
 
 /** The e-mails about a visit that is (or may become) hers, which say where she works when the client may see it. */
 const PLACE_TEMPLATES: ReadonlySet<EmailTemplateId> = new Set([
@@ -39,12 +41,7 @@ export async function sendBookingEmail(deps: Deps, input: BookingEmailInput): Pr
   const { booking } = input;
   const to = booking.client.email;
   if (!to || !deps.messenger.emailAvailable) return false;
-  try {
-    await consumeRate(deps, 'bookingEmailOwner', booking.ownerUid, RATE.bookingEmailOwnerDay);
-  } catch {
-    deps.log.warn('email.capped', { ownerUid: booking.ownerUid });
-    return false;
-  }
+  if (!(await spendBookingEmail(deps, { ownerUid: booking.ownerUid, emailHash: booking.emailHash ?? emailHashOf(deps.pepper, to) }))) return false;
   const base = deps.settings.webBaseUrl;
   const hasToken = !input.linkToPage && input.manageToken !== undefined;
   const toManage = hasToken && !input.linkToRebook;
@@ -62,14 +59,16 @@ export async function sendBookingEmail(deps: Deps, input: BookingEmailInput): Pr
       to,
       locale: booking.client.locale,
       vars: {
-        professional: input.professionalName,
-        service: booking.serviceName,
+        // SEC-01: her free text never becomes a link in a mail from our domain.
+        professional: plainText(input.professionalName),
+        service: plainText(booking.serviceName),
         when: formatWhen(ms(booking.startsAt), booking.timeZoneID, booking.client.locale),
         link
       },
       place,
       manageLink: toManage ? link : undefined
     });
+    deps.log.info('email.sent', { template: input.template });
     return true;
   } catch {
     deps.log.warn('email.failed', { template: input.template });
@@ -89,7 +88,7 @@ export async function sendClientChangeEmail(
 ): Promise<boolean> {
   let professionalName: string;
   try {
-    professionalName = dataOf<PublicProfileDoc>(await refs(deps.db).profile(booking.slug).get())?.displayName ?? '';
+    professionalName = (await profileFor(plainReader, deps.db, booking.slug))?.displayName ?? '';
   } catch {
     return false;
   }

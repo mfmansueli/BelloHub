@@ -64,19 +64,19 @@
   ],
   [
    "clients.badge.new",
-   "Client row: the word for someone with no completed visit yet. Written without gender in the languages that would need it (first visit).",
+   "Client row: the word for someone with no completed visit yet. Written without gender where the badge would have to agree with the person (LANG-10): pt and es Primeira / Primera visita, fr Première visite, hi पहली विज़िट, ar أول زيارة, it Prima volta (prima visita is the medical first consultation).",
    "New",
    "Primeira visita",
    "Primeira visita",
    "Primera visita",
    "Primera visita",
-   "Prima visita",
+   "Prima volta",
    "Première visite",
    "Neu",
    "Yeni",
    "Baru",
    "पहली विज़िट",
-   "زيارة أولى"
+   "أول زيارة"
   ],
   [
    "clients.filter.all",
@@ -134,13 +134,13 @@
    "Primeira visita",
    "Primera visita",
    "Primera visita",
-   "Prima visita",
+   "Prima volta",
    "Première visite",
    "Neu",
    "Yeni",
    "Baru",
    "पहली विज़िट",
-   "زيارة أولى"
+   "أول زيارة"
   ],
   [
    "clients.filter.archived",

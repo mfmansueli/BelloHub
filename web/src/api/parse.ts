@@ -6,6 +6,7 @@
 import { ApiError } from './errors';
 import type {
   BookedResult,
+  BookingGate,
   BookingOutcome,
   BookingView,
   PublicLocation,
@@ -233,6 +234,12 @@ export function parseBookingOutcome(raw: unknown): BookingOutcome {
   }
 }
 
+export function parseGate(raw: unknown): BookingGate {
+  const value = record(raw);
+  if (typeof value['paused'] !== 'boolean') return bad();
+  return { paused: value['paused'], ...(value['cause'] === 'noShows' ? { cause: 'noShows' as const } : {}) };
+}
+
 export function parseFound(raw: unknown): FoundBooking[] {
   return list(record(raw)['bookings']).map((item) => {
     const value = record(item);
@@ -414,7 +421,7 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
     // The skin check-in (Cl-5) is for after the visit: the server says when (RECORDS-TREATMENT-03); without its answer
     // (no health form published, or an older server) the booking's own phase decides the same way.
     checkIn: {
-      available: form?.checkIn?.available ?? (booking.phase === 'past' && booking.status === 'confirmed'),
+      available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
       serviceName: booking.service.name,
     },
   };

@@ -13,6 +13,7 @@ import {
   parseCancelled,
   parseConfirmed,
   parseFound,
+  parseGate,
   parseHold,
   parseOfferedHold,
   parseLate,
@@ -29,6 +30,7 @@ import {
 } from './parse';
 import { ApiError } from './errors';
 import type {
+  BookingGate,
   BookingOutcome,
   BookingView,
   CancelRequest,
@@ -70,6 +72,8 @@ export interface Api {
   createBooking(request: CreateBookingRequest): Promise<BookingOutcome>;
   /** "Forget this device": the server deletes the trusted-device token (5.18); the same answer for an unknown one. */
   forgetDevice(token: string): Promise<void>;
+  /** JOURNEY-08: before the code, whether online booking is paused for this browser's own client (5.19). */
+  checkBookingGate(slug: string, device: { token: string; email: string }): Promise<BookingGate>;
   joinWaitlist(request: WaitlistRequest): Promise<void>;
   findBookings(request: FindBookingsRequest): Promise<FoundBooking[]>;
   getBooking(token: string): Promise<BookingView>;
@@ -123,6 +127,7 @@ export function createApi(transport: Transport): Api {
       await transport.call('forgetDevice', { token });
     },
 
+    checkBookingGate: async (slug, device) => parseGate(await transport.call('checkBookingGate', { slug, device })),
     joinWaitlist: async (request) => {
       await transport.call('joinWaitlist', request);
     },

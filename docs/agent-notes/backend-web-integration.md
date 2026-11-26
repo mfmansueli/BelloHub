@@ -58,6 +58,12 @@ behind `/api/<name>` on staging and set `TRUSTED_PROXY_HOPS=2` in `functions/.en
 second entry from the end. Too low only degrades the limits (they key on the proxy's address); too high lets a client
 dodge them with a forged entry, so the default stays conservative.
 
+**2026-11-26 (wave 5 SV-05):** the functions now log `proxy.forwardedFor { kind: hosting | direct, count }` once per
+instance and per path (`src/http/callable.ts`, the entry count only, never an address). After the next dev deploy: one
+call through `https://bello-hub.web.app/api/getPublicPage` and one straight to the function URL, then read the two
+lines in Cloud Logging. If `hosting` shows one entry more than `direct`, set `TRUSTED_PROXY_HOPS=2` in
+`functions/.env.bello-hub` and redeploy; if they are equal, 1 stays. Not deployed by the slice (no deploys).
+
 ## 4. `scripts/e2e-local.sh` (S8 exit criterion)
 
 What it does, in order: fake secrets file if missing -> `npm ci` where needed -> Playwright Chromium -> `npm run build`

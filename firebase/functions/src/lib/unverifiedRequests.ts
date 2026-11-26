@@ -15,7 +15,7 @@ export function newReference(random: Random): string {
   return [...random.bytes(REFERENCE_LENGTH)].map((byte) => REFERENCE_ALPHABET[byte % REFERENCE_ALPHABET.length]).join('');
 }
 
-/** The request is released 24 hours after it was made, or when the visit would start, whichever comes first. */
+/** The request is released 4 hours after it was made (SEC-06), or when the visit would start, whichever comes first. */
 export function requestExpiry(now: number, startsAt: number): number {
   return Math.min(now + UNVERIFIED_REQUEST_HOURS * 3_600_000, startsAt);
 }

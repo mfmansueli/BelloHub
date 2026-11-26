@@ -33,11 +33,17 @@ export interface Calendar {
   account: AccountDoc;
 }
 
-/** Reads the three documents that describe a bookable professional. Null when the slug is unknown or incomplete. */
-export async function loadCalendar(reader: Reader, db: Firestore, slug: string): Promise<Calendar | null> {
+/**
+ * Reads the three documents that describe a bookable professional. Null when the slug is unknown or incomplete. An
+ * address she left (D62-10) leads to her current one: a booking made under the old address keeps its `slug`, and its
+ * token calls (move, request a move) must still find her calendar. The claim keeps her uid, so this never crosses to
+ * someone else; `slug` in the result is the current address.
+ */
+export async function loadCalendar(reader: Reader, db: Firestore, address: string): Promise<Calendar | null> {
   const r = refs(db);
-  const claim = dataOf<SlugDoc>(await reader.doc(r.slug(slug)));
+  const claim = dataOf<SlugDoc>(await reader.doc(r.slug(address)));
   if (!claim) return null;
+  const slug = claim.movedTo ?? address;
   const [profileSnap, availabilitySnap, accountSnap] = await Promise.all([
     reader.doc(r.profile(slug)),
     reader.doc(r.availability(claim.ownerUid)),

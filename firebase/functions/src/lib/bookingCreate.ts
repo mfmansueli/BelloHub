@@ -6,16 +6,18 @@ import type { Transaction } from 'firebase-admin/firestore';
 import { FieldValue } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
-import { MAX_PENDING_UNVERIFIED_PER_CONTACT, RATE } from '../config/limits.js';
+import { MAX_PENDING_UNVERIFIED_PER_CONTACT, MAX_PENDING_UNVERIFIED_PER_IP, RATE } from '../config/limits.js';
 import type { LocaleId } from '../contracts/common.js';
 import { iso } from '../contracts/common.js';
+import { notifyOwner } from '../push/notifyOwner.js';
 import { tokenHash, withNewTokenHash } from './bookingAccess.js';
+import { bookingAttemptId, writeAttempt } from './bookingAttempts.js';
 import { sendBookingEmail } from './bookingEmails.js';
 import type { OfferInput } from './calendar.js';
 import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from './calendar.js';
-import { noShowState, writeContact, writeRegistration } from './contacts.js';
+import { noShowState, withEmailHash, writeContact, writeRegistration } from './contacts.js';
 import { sha256Hex } from './crypto.js';
-import type { BookingDoc, ContactDoc, IdempotencyDoc, WaitlistDoc } from './docs.js';
+import type { BookingAttemptDoc, BookingDoc, ContactDoc, IdempotencyDoc, WaitlistDoc } from './docs.js';
 import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import { emailHashOf, peekEmailProof, phoneHashOf, proofHash, useEmailProof } from './emailProof.js';
 import { AppError } from './errors.js';
@@ -40,8 +42,11 @@ export type Proof =
   | { kind: 'phone' }
   /** An email proof from verifyEmailCode, checked and consumed inside the transaction. */
   | { kind: 'email'; proof: string }
-  /** The caller holds a manage or portal token of a booking of this client (rebook). */
-  | { kind: 'token' }
+  /**
+   * The caller holds a manage or portal token of a booking of this client (rebook). The client comes from the server,
+   * not from what was typed; `phoneUnproven` carries over from the booking the token opens (D82).
+   */
+  | { kind: 'token'; phoneUnproven?: boolean }
   /** A trusted-device token for this page and `client.email` (returning client, verify-fallback item 2). */
   | { kind: 'device'; token: string }
   /** No proof: the client confirms with the professional on WhatsApp. Always a request, flagged unverified. */
@@ -81,7 +86,7 @@ export type BookingOutcome =
   | { status: 'paused'; pausedUntil?: string; cause?: 'noShows' };
 
 type TxResult =
-  | { kind: 'done'; outcome: BookingOutcome }
+  | { kind: 'done'; outcome: BookingOutcome; attempt?: { id: string; pushes: boolean } }
   | { kind: 'created'; booking: BookingDoc; bookingId: string; professionalName: string; replay: boolean };
 
 const NO_NO_SHOW_POLICY: NoShowPolicy = { isOn: false, limit: 3, action: 'tell', lateCancelCounts: false, countingMonths: 12 };
@@ -150,7 +155,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
           ? await useTrustedDevice(tx, deps.db, deps.pepper, proof.token, request.slug, email, now)
           : undefined;
     if (proof.kind === 'whatsapp') {
-      await refusePendingUnverified(reader, deps, ownerUid, phoneHash, emailHash, now);
+      await refusePendingUnverified(reader, deps, ownerUid, { phoneHash, emailHash, ipHash: request.ipHash }, now);
     }
     const contact = dataOf<ContactDoc>(await reader.doc(r.contact(ownerUid, phoneHash)));
     await readCalendarLock(tx, deps.db, ownerUid);
@@ -161,7 +166,18 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const { profile, availability, account } = calendar;
     const offer = resolveOffer(profile, request.offer);
     const noShowPolicy = availability?.noShow ?? NO_NO_SHOW_POLICY;
-    const noShow = noShowState(noShowPolicy, contact, now);
+
+    // ---- who this is (D82, SEC-05): a typed phone is a hint, never an identity ----
+    // The page acts on what it knows about the phone (one of her clients, missed visits, a stop) only when this call
+    // proves it: an SMS code proves the phone; an e-mail code or a trusted device proves an address she already has for
+    // this client. Otherwise the visitor is answered as a new client, whatever the phone is, so no answer reveals
+    // anything about the person behind a number. She still sees the match in the app (`phoneUnproven`, the no-show flag).
+    const emailMatches =
+      emailHash !== undefined && (proof.kind === 'email' || proof.kind === 'device') && (contact?.emailHashes ?? []).includes(emailHash);
+    const proven = proof.kind === 'phone' || (proof.kind === 'token' && proof.phoneUnproven !== true) || emailMatches;
+    const known = proven ? contact : undefined;
+    const registeredBefore = contact?.registered ?? false;
+    const noShow = noShowState(noShowPolicy, known, now);
     const noShowAction = noShowPolicy.isOn ? noShowPolicy.action : undefined;
 
     // ---- pause ----
@@ -174,20 +190,40 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
         now,
         noShowAction,
         noShowLimitReached: noShow.limitReached,
-        onlineBookingStopped: contact?.onlineBookingStopped ?? false
+        onlineBookingStopped: known?.onlineBookingStopped ?? false
       })
     ) {
       const showDate = pagePaused && pausedUntil !== undefined && pausedUntil > now;
       // JOURNEY-20: the page explains missed appointments only when they are the cause; a client she stopped by hand
       // (or a page paused for everyone) is never told about missed visits.
-      const noShows = !pagePaused && !(contact?.onlineBookingStopped ?? false);
+      const noShows = !pagePaused && !(known?.onlineBookingStopped ?? false);
+      // JOURNEY-07 (SV-03): a client she paused tried; she gets a note of it (one per client) when the try carries a
+      // proof. A WhatsApp try proves nothing, so a stranger cannot fill her list; a page paused for everyone is hers.
+      const clientPaused = !pagePaused && proof.kind !== 'whatsapp';
+      const attempt = clientPaused
+        ? writeAttempt(
+            tx,
+            deps,
+            dataOf<BookingAttemptDoc>(await reader.doc(r.bookingAttempt(bookingAttemptId(ownerUid, phoneHash)))),
+            {
+              ownerUid,
+              phoneHash,
+              client: { name: request.client.name, phone: request.client.phone },
+              cause: noShows ? 'noShows' : 'stopped',
+              serviceName: offer.serviceName,
+              startsAt: request.startsAt
+            },
+            now
+          )
+        : undefined;
       return {
         kind: 'done',
         outcome: {
           status: 'paused',
           ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}),
           ...(noShows ? { cause: 'noShows' as const } : {})
-        }
+        },
+        ...(attempt ? { attempt } : {})
       };
     }
 
@@ -205,14 +241,16 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     }
 
     // ---- the decision (D13, D15, D42, D61) ----
-    const isNewClient = !(contact?.registered ?? false);
-    const reason = approvalReason({
+    const decided = approvalReason({
       confirmNewClients: profile.booking.requiresApproval,
-      isNewClient,
+      isNewClient: !(known?.registered ?? false),
       holdNewClients: account.holdNewClients === true,
       noShowAction,
       noShowLimitReached: noShow.limitReached
     });
+    // A phone already registered never counts again (D42), so an unproven one she already has waits as a new client to
+    // confirm rather than behind the plan; the visitor is shown the same either way (approvalShown).
+    const reason = decided === 'freeRegistrationsUsed' && registeredBefore ? 'newClient' : decided;
     if (proof.kind === 'device' && (reason !== null || noShow.limitReached)) {
       // A trusted device skips the code only for a booking confirmed at once; anything she must look at goes back to
       // the code, so an approval is never decided on an old proof.
@@ -227,7 +265,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const booking: BookingDoc = {
       schemaVersion: 1,
       ownerUid,
-      slug: request.slug,
+      // D62-10: the current address, also when the call came through one she left.
+      slug: calendar.slug,
       status,
       ...(reason ? { pendingReason: reason } : {}),
       serviceId: offer.serviceId,
@@ -257,6 +296,12 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       policy: profile.policy,
       rulesText: profile.rulesText,
       noShowPolicy: { isOn: noShowPolicy.isOn, limit: noShowPolicy.limit, lateCancelCounts: noShowPolicy.lateCancelCounts },
+      // JOURNEY-07 (SV-03): the app tells her that a client at her limit booked (whatever the limit's action).
+      // D82: the flag is for her app, so it reads the phone's marks even when the page could not act on them.
+      ...(noShowPolicy.isOn && noShowState(noShowPolicy, contact, now).limitReached ? { noShowLimitReached: true as const } : {}),
+      // D82: nothing proved this phone is the client's (no SMS code, no e-mail she already has for it): the app asks
+      // her before it files the visit under a client with that number.
+      ...(proven ? {} : { phoneUnproven: true as const }),
       rescheduleCount: 0,
       createdAt: ts(now),
       updatedAt: ts(now),
@@ -265,6 +310,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
         ? {
             verification: 'whatsapp' as const,
             reference: newReference(deps.random),
+            // SEC-06: one waiting unverified request per caller's address (its /64 for IPv6).
+            requestIpHash: request.ipHash,
             pendingExpiresAt: ts(requestExpiry(now, request.startsAt))
           }
         : status === 'pendingApproval'
@@ -284,7 +331,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       // A confirmed booking from an unknown phone makes her a client of this professional: it counts toward the free
       // registrations at once (D42), keyed by the phone so the app's later reserveRegistration does not count twice.
       let registrationId = contact?.registrationId;
-      if (isNewClient) {
+      if (!registeredBefore) {
         registrationId = `b_${deps.random.uuid().replaceAll('-', '')}`;
         writeRegistration(tx, r, ownerUid, registrationId, 'booking', now);
       }
@@ -297,7 +344,12 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
         {
           registered: true,
           ...(registrationId ? { registrationId } : {}),
-          bookingCount: (contact?.bookingCount ?? 0) + 1
+          bookingCount: (contact?.bookingCount ?? 0) + 1,
+          // D82: the address joins the client's only when this booking made her the client or proved the phone, so a
+          // stranger's own address never becomes a key to someone else's record.
+          ...(emailHash && proof.kind !== 'whatsapp' && (proven || !registeredBefore)
+            ? { emailHashes: withEmailHash(contact?.emailHashes, emailHash) }
+            : {})
         },
         now
       );
@@ -312,7 +364,10 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     return { kind: 'created', booking, bookingId: bookingRef.id, professionalName: profile.displayName, replay: false };
   });
 
-  if (result.kind === 'done') return result.outcome;
+  if (result.kind === 'done') {
+    if (result.attempt?.pushes) await notifyOwner(deps, ownerUid, { kind: 'bookingAttempt', id: result.attempt.id });
+    return result.outcome;
+  }
   const { booking, bookingId } = result;
   // A replay was already emailed the first time. An unverified request is not emailed at all: the address is not
   // proven, and the server must not mail a stranger on anyone's word. She gets the link when it is approved.
@@ -392,15 +447,15 @@ async function refusePendingUnverified(
   reader: ReturnType<typeof txReader>,
   deps: Deps,
   ownerUid: string,
-  phoneHash: string,
-  emailHash: string | undefined,
+  who: { phoneHash: string; emailHash: string | undefined; ipHash: string },
   now: number
 ): Promise<void> {
   const r = refs(deps.db);
-  const byPhone = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('phoneHash', '==', phoneHash));
-  const byEmail = emailHash
-    ? await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('emailHash', '==', emailHash))
+  const byPhone = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('phoneHash', '==', who.phoneHash));
+  const byEmail = who.emailHash
+    ? await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('emailHash', '==', who.emailHash))
     : undefined;
+  const byIp = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('requestIpHash', '==', who.ipHash));
   const waiting = (docs: readonly { data(): unknown }[]): BookingDoc[] =>
     docs
       .map((doc) => doc.data() as BookingDoc)
@@ -410,8 +465,15 @@ async function refusePendingUnverified(
           booking.verification === 'whatsapp' &&
           (msOpt(booking.pendingExpiresAt) ?? 0) > now
       );
-  for (const found of [waiting(byPhone.docs), waiting(byEmail?.docs ?? [])]) {
-    if (found.length >= MAX_PENDING_UNVERIFIED_PER_CONTACT) {
+  const limits: [BookingDoc[], number][] = [
+    [waiting(byPhone.docs), MAX_PENDING_UNVERIFIED_PER_CONTACT],
+    [waiting(byEmail?.docs ?? []), MAX_PENDING_UNVERIFIED_PER_CONTACT],
+    // SEC-06: from one address (an IPv6 /64) only one unverified request waits at a time, so a few machines cannot
+    // fill her day with requests nobody proved.
+    [waiting(byIp.docs), MAX_PENDING_UNVERIFIED_PER_IP]
+  ];
+  for (const [found, max] of limits) {
+    if (found.length >= max) {
       const soonest = Math.min(...found.map((booking) => msOpt(booking.pendingExpiresAt) ?? now));
       throw new AppError('RATE_LIMITED', { retryAfterSeconds: Math.max(1, Math.ceil((soonest - now) / 1000)) });
     }

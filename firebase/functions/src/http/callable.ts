@@ -30,9 +30,28 @@ export function toHttpsError(error: unknown): HttpsError {
   return new HttpsError('internal', 'INTERNAL');
 }
 
+const shapesLogged = new Set<string>();
+
+/**
+ * SV-05 (TRUSTED_PROXY_HOPS, docs/agent-notes/backend-web-integration.md section 3): once per instance and per path
+ * (through the Hosting /api rewrite or straight to the function), how many entries X-Forwarded-For carries. Only the
+ * count is logged, never an address. After a dev deploy, one call from a browser through `/api/<name>` and one straight
+ * to the function URL settle the value: if the Hosting path shows one entry more than the direct path, its client
+ * address is the second from the end and `TRUSTED_PROXY_HOPS` should be 2.
+ */
+function logForwardedShape(deps: Deps, viaHosting: boolean, forwarded: string | string[] | undefined): void {
+  const kind = viaHosting ? 'hosting' : 'direct';
+  if (shapesLogged.has(kind)) return;
+  shapesLogged.add(kind);
+  const joined = Array.isArray(forwarded) ? forwarded.join(',') : (forwarded ?? '');
+  const count = joined.split(',').filter((entry) => entry.trim().length > 0).length;
+  deps.log.info('proxy.forwardedFor', { kind, count });
+}
+
 /** The caller's IP, hashed with the pepper: used for rate limits and never stored or logged in the clear. */
 export function ipHashOf(deps: Deps, request: CallableRequest): string {
   const forwarded = request.rawRequest.headers['x-forwarded-for'];
+  logForwardedShape(deps, request.rawRequest.headers['x-forwarded-host'] !== undefined, forwarded);
   const ip = clientIpFrom(
     Array.isArray(forwarded) ? forwarded.join(',') : forwarded,
     request.rawRequest.socket.remoteAddress,

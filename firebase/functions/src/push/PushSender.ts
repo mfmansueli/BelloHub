@@ -1,7 +1,7 @@
 // Push behind an interface (docs/11 section 7). A message is a KIND and an ID, nothing else: the app resolves the lock
 // screen text from a localization key, so a name or a detail can never reach a notification.
 
-export type PushKind = 'booking' | 'bookingLate' | 'bookingConfirmed' | 'rescheduleRequest' | 'waitlist' | 'mailbox';
+export type PushKind = 'booking' | 'bookingLate' | 'bookingConfirmed' | 'rescheduleRequest' | 'waitlist' | 'mailbox' | 'bookingAttempt';
 
 /**
  * What the client did to a booking, so the alert says it (push-messages notes): a new confirmed booking, a request
@@ -14,7 +14,7 @@ export const BOOKING_PUSH_EVENTS: readonly BookingPushEvent[] = ['new', 'request
 
 export interface PushMessage {
   kind: PushKind;
-  /** A booking, request, waitlist or item id; empty when the kind needs none. */
+  /** A booking, request, waitlist, item or booking-attempt id; empty when the kind needs none. */
   id: string;
   /** Only for `booking`: what happened. Missing means `new` (the meaning the key had before events existed). */
   event?: BookingPushEvent;
@@ -63,7 +63,9 @@ export const PUSH_ALERT_KEYS: Record<PushAlert, string> = {
   bookingConfirmed: 'push.booking.clientConfirmed',
   rescheduleRequest: 'push.reschedule.request',
   waitlist: 'push.waitlist.new',
-  mailbox: 'push.mailbox.new'
+  mailbox: 'push.mailbox.new',
+  // JOURNEY-07 (SV-03): a client she paused tried to book. The event only, like every alert (D67): never who.
+  bookingAttempt: 'push.booking.attempt'
 };
 
 /** The alert a message raises; nil for a wake-up only (`silent`). */

@@ -52,6 +52,7 @@ export const getFormContext = defineCallable(useCase('getFormContext'));
 export const submitSealed = defineCallable(useCase('submitSealed'), { memory: '512MiB' });
 export const getPortal = defineCallable(useCase('getPortal'));
 export const forgetDevice = defineCallable(useCase('forgetDevice'));
+export const checkBookingGate = defineCallable(useCase('checkBookingGate'));
 
 // MARK: - Owner functions (the iPhone app)
 

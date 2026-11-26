@@ -5,13 +5,13 @@ import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, readCalendarLock, timingFields } from '../lib/calendar.js';
-import type { PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
-import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
+import { ms, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import { FieldValue } from 'firebase-admin/firestore';
 
@@ -53,7 +53,21 @@ export const updateBookingByOwner = defineUseCase({
         (timing.processingMinutes === 0 && timing.processingStartMinutes !== 0)) {
         throw new AppError('INVALID_ARGUMENT', { fields: ['timing'] });
       }
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(refs(deps.db).profile(booking.data.slug)));
+      // SEC-01: the same service, length, add-ons, guests and timing change nothing and send nothing.
+      const shape = timingFields(timing);
+      const old = booking.data;
+      const same =
+        (input.serviceId ?? old.serviceId) === old.serviceId &&
+        input.serviceName === old.serviceName &&
+        durationMinutes === old.durationMinutes &&
+        guestCount === old.guestCount &&
+        JSON.stringify(addOns) === JSON.stringify(old.addOns) &&
+        (shape.prepMinutes ?? 0) === (old.prepMinutes ?? 0) &&
+        (shape.cleanupMinutes ?? 0) === (old.cleanupMinutes ?? 0) &&
+        (shape.processingStartMinutes ?? 0) === (old.processingStartMinutes ?? 0) &&
+        (shape.processingMinutes ?? 0) === (old.processingMinutes ?? 0);
+      if (same) return { unchanged: true as const };
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
       const calendar = await loadCalendar(reader, deps.db, booking.data.slug);
       if (calendar?.ownerUid !== uid) throw new AppError('NOT_FOUND');
@@ -63,7 +77,6 @@ export const updateBookingByOwner = defineUseCase({
       if (isOccupied(occupied, startsAt, endsAt, { durationMinutes, timing },
         calendar.availability?.bufferMinutes ?? 0)) throw new AppError('CONFLICT');
       const mints = booking.data.client.email !== undefined;
-      const shape = timingFields(timing);
       tx.update(booking.ref, {
         ...(mints ? { manageTokenHashes: withNewTokenHash(booking.data.manageTokenHashes, tokenHash(manageToken)) } : {}),
         ...(input.serviceId ? { serviceId: input.serviceId } : {}),
@@ -87,6 +100,7 @@ export const updateBookingByOwner = defineUseCase({
       };
     });
 
+    if ('unchanged' in result) return { endsAt: iso(endsAt) };
     await sendBookingEmail(deps, {
       template: 'bookingUpdated',
       booking: result.booking,

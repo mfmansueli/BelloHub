@@ -2,6 +2,7 @@ import { defineUseCase, ownerUid } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import { instantMs } from '../contracts/common.js';
 import * as contract from '../contracts/owner.js';
+import { clearAttempt } from '../lib/bookingAttempts.js';
 import { marksOf, withMark, withoutMark, writeContact } from '../lib/contacts.js';
 import type { AvailabilityDoc, ContactDoc } from '../lib/docs.js';
 import { phoneHashOf } from '../lib/emailProof.js';
@@ -68,6 +69,8 @@ export const markNoShow = defineUseCase({
       } as const;
       return countedNoShows(policy, marksOf(updated), msOpt(updated.noShowResetAt), now);
     });
+    // JOURNEY-07 (SV-03): she started the count again, so a note that this client tried while paused is done with.
+    if (input.action === 'reset') await clearAttempt(deps, uid, phoneHash);
     return { counted };
   }
 });

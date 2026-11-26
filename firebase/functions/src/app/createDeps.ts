@@ -25,6 +25,7 @@ import {
   PHONE_HASH_PEPPER,
   PLAN_PRODUCT_IDS,
   TRUSTED_PROXY_HOPS,
+  EMAIL_DAILY_BUDGET,
   WEB_BASE_URL,
   WHATSAPP_AUTOMATION
 } from '../config/params.js';
@@ -49,8 +50,8 @@ let cached: Deps | undefined;
 
 /**
  * Wires the real world: Admin SDK, Cloud Logging, FCM, and in the emulator the recording stand-ins. Built once per
- * instance. The email provider (H7) and the App Store verifier (H14) switch themselves on from their parameters; the
- * WhatsApp provider (H13) is the one TODO left.
+ * instance. The email provider (H7), the Sign in with Apple revoker (H22) and the App Store verifier (H14) switch
+ * themselves on from their parameters; WhatsApp stays manual in v1 (D68), so its provider is always the disabled one.
  */
 export function createDeps(): Deps {
   if (cached) return cached;
@@ -85,6 +86,7 @@ export function createDeps(): Deps {
       emulator,
       validateOutputs: emulator,
       trustedProxyHops: Math.max(1, TRUSTED_PROXY_HOPS.value()),
+      emailDailyBudget: Math.max(10, EMAIL_DAILY_BUDGET.value()),
       planProductIds: PLAN_PRODUCT_IDS.value()
         .split(',')
         .map((id) => id.trim())
@@ -100,7 +102,11 @@ export function createDeps(): Deps {
   return cached;
 }
 
-/** TODO(HUMAN-H14): put Apple's root certificates in `certs/apple/` and set `APPLE_ENVIRONMENT` + `APPLE_APP_ID` for Production. */
+/**
+ * App Store verification for `syncPlan` and the server notifications (H14). Since D59 the plan is proven on her iPhone,
+ * so no root certificate ships in `certs/apple/` and the verifier stays unconfigured on purpose (every server-side plan
+ * reads `none`, which nothing gates on). Root certificates plus `APPLE_ENVIRONMENT` and `APPLE_APP_ID` switch it on.
+ */
 function createAppStoreVerifier(): AppStoreVerifier {
   const rootCertificates = loadAppleRootCertificates(APPLE_ROOT_CERTS_DIR.value());
   if (rootCertificates.length === 0) return new UnconfiguredAppStoreVerifier();
@@ -113,7 +119,11 @@ function createAppStoreVerifier(): AppStoreVerifier {
   });
 }
 
-/** TODO(HUMAN-H17): set `APPLE_SIGNIN_KEY_ID` and the `APPLE_SIGNIN_PRIVATE_KEY` secret (the .p8 of a Sign in with Apple key). */
+/**
+ * The Sign in with Apple revocation on account deletion (D44, docs/14 H22): on once `APPLE_SIGNIN_KEY_ID` and the
+ * `APPLE_SIGNIN_PRIVATE_KEY` secret (the .p8 of a Sign in with Apple key) are set for the project; until then the
+ * deletion answers `appleRevocation: "skipped"`.
+ */
 function createAppleRevoker(log: Logger): AppleTokenRevoker {
   const keyId = APPLE_SIGNIN_KEY_ID.value();
   const revoker = keyId
@@ -126,7 +136,11 @@ function createAppleRevoker(log: Logger): AppleTokenRevoker {
   return revoker ?? new UnconfiguredAppleTokenRevoker();
 }
 
-/** TODO(HUMAN-H7): set `EMAIL_FROM` and the `EMAIL_API_KEY` secret once the vendor account (Resend, EU region) has a DPA. */
+/**
+ * Transactional e-mail (H7, Resend EU, D77 free plan): on where `EMAIL_FROM` and the `EMAIL_API_KEY` secret are set
+ * (the dev project has them); without them no e-mail goes out (`DisabledEmailProvider`) and the code step answers
+ * `NOT_CONFIGURED`.
+ */
 function createMessenger(): ProviderClientMessenger {
   const from = EMAIL_FROM.value();
   const email = from

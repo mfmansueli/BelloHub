@@ -28,7 +28,7 @@ import {
 import { PublicLocationSchema, PublicProfileSchema } from './profile.js';
 
 const RulesText = z.partialRecord(LocaleSchema, z.string());
-const BookingStatus = z.enum(['confirmed', 'pendingApproval', 'cancelledByClient', 'cancelledByPro', 'declined', 'noShow']);
+const BookingStatus = z.enum(['confirmed', 'pendingApproval', 'cancelledByClient', 'cancelledByPro', 'declined', 'completed', 'noShow']);
 
 // MARK: - Page and slots
 
@@ -165,6 +165,17 @@ export const createBooking = {
 export const forgetDevice = {
   input: z.strictObject({ token: Token }),
   output: OkSchema
+};
+
+/**
+ * JOURNEY-08 (SV-02): before the e-mail code, a browser that already verified an address on this page (its
+ * trusted-device token, 5.8) learns whether online booking is paused for the client that token belongs to (the no-show
+ * limit with "Pause online booking", or booking stopped by hand). Only that browser's own client is answered, never a
+ * typed phone, so nobody can test numbers. A page paused for everyone is already on getPublicPage and is not repeated.
+ */
+export const checkBookingGate = {
+  input: z.strictObject({ slug: SlugSchema, device: z.strictObject({ token: Token, email: Email }) }),
+  output: z.strictObject({ paused: z.boolean(), cause: z.literal('noShows').optional() })
 };
 
 export const findBookings = {

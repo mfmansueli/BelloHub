@@ -9,7 +9,7 @@ import { AppError } from '../lib/errors.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { msOpt, plainReader, ts } from '../lib/store.js';
 
-/** "Yes, I will be there" (Bk-9): sets `clientConfirmedAt`, updates client contact if provided; the booking trigger tells the professional. */
+/** "Yes, I will be there" (Bk-9): sets `clientConfirmedAt`, fills in a missing client contact if provided (never replaces one, D82); the booking trigger tells the professional. */
 export const confirmPresence = defineUseCase({
   name: 'confirmPresence',
   access: 'token',
@@ -44,12 +44,14 @@ export const confirmPresence = defineUseCase({
       updatedAt: ts(now)
     };
 
-    if (input.client?.email) {
+    // D82 (SEC-05): a manage link may fill in what the booking lacks, never replace a phone or address it already has, so
+    // the holder of a forwarded link cannot move a visit (or its no-show marks) onto another person.
+    if (input.client?.email && !booking.data.client.email) {
       email = input.client.email;
       updates['client.email'] = email;
       updates.emailHash = emailHashOf(deps.pepper, email);
     }
-    if (input.client?.phone) {
+    if (input.client?.phone && !booking.data.client.phone) {
       phone = input.client.phone;
       updates['client.phone'] = phone;
       updates.phoneHash = phoneHashOf(deps.pepper, phone);
