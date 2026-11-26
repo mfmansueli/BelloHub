@@ -18,6 +18,17 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 | `scripts/accessibility-report.py` (groups the `A11Y-FINDING` lines of a bundle, or of a stopped run's staged output) | done | | |
 | Findings list for F1 and F2: docs/plans/accessibility-findings.md (F1-02, F1-03; F2-01..05, F2-08..19; D-01; four withdrawn), the same ids in `AccessibilityFindings.known` | done | | report runs 1 and 2 (all 17 suites, five localizations, both sizes) |
 
+## Runs
+
+| Run | What | Result |
+|---|---|---|
+| 1, 2 (report) | all 17 suites, five localizations, both sizes | the findings; walk failures Record AX5 (menu), Clients and S12 AX5 (lazy list), fixed |
+| 3 (report) | Onboarding, Home, Calendar, Clients, Record, Appointment, catalog, LargerText, CommonTasks `-uiDark`; en, de, ar | 47 of 49; no unknown finding; T7 (iPhone 18 Pro typing) and one rules test (fixed) |
+| 4 (report) | TreatmentFlow, More, BookingSetup, Import, Services, Account, Health, Inbox, time-zone notice, S12; en, de, ar | 45 of 48; one new finding F2-19; Import default and Health AX5 walks fixed; More AX5 field sheet flaky |
+| T7 check | ClientsUITests one test and T7 on "iPhone 17e" | 2 of 2 |
+| fast, after merging flow-completeness | unit tests, check-accessibility gates | 3,201 passed |
+| 5 (normal mode, after the merge) | rules tests, Health AX5, Import default, time-zone notice; en, ar | 24 of 24 |
+
 ## Decisions
 
 - **One audit for every suite.** `app.auditAccessibility("<locale>[ AX5] <screen>", options)`: the 17 copies of the
