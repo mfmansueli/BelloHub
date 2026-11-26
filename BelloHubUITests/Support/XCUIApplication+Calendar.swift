@@ -115,6 +115,16 @@ extension XCUIApplication {
         }
     }
 
+    /// Drags the content up by about a third of the screen, slowly and holding at the end, so a list does not fling
+    /// past what the drag brought into view: the week at accessibility sizes is a lazy stack, which drops a visit
+    /// that leaves the screen from the tree, so a `swipeUp()` could find the visit and lose it a moment later.
+    @MainActor
+    func dragContentUp() {
+        let from = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
+        let to = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+        from.press(forDuration: 0.05, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.1)
+    }
+
     /// The identifiers of a chip family (`reschedule.slot.`), in order, to pick one by position.
     @MainActor
     func chips(prefix: String) -> [XCUIElement] {

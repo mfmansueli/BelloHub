@@ -187,7 +187,9 @@ struct CalendarContentView: View {
             WeekAgendaList(
                 days: viewModel.weekDays, visits: viewModel.visits(on:), clientName: viewModel.clientName(of:),
                 now: now, formatters: formatters, onSelectDay: openDay,
-                onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: $0)) }
+                onAdd: { agendaSheet = .newAppointment(clientID: nil, startsAt: addTime(on: $0)) },
+                onReschedule: { agendaSheet = .reschedule(appointmentID: $0) },
+                onCancel: { agendaSheet = .cancel(appointmentID: $0) }
             )
         } else {
             let scale = viewModel.scale
