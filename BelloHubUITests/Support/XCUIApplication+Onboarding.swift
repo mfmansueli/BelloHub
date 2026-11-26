@@ -10,16 +10,23 @@ extension XCUIApplication {
     static let developmentCode = "123456"
 
     /// Types into a text field by its identifier: taps it first so the keyboard is up. A tap that lands while the
-    /// keyboard's suggestion bar is still moving the form gives no focus ("Neither element nor any descendant has
-    /// keyboard focus", CommonTasksAccessibilityUITests in dark mode), so it taps once more before typing.
+    /// keyboard is still changing (a name keyboard with its contact suggestions giving way to the phone pad) can give
+    /// no focus ("Neither element nor any descendant has keyboard focus", CommonTasksAccessibilityUITests T7), so it
+    /// taps again, the last time at the field's leading edge, before typing.
     @MainActor
     func type(_ text: String, intoField identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = textFields[identifier]
         XCTAssertTrue(field.waitForExistence(timeout: 5), "no field \(identifier)", file: file, line: line)
-        field.tap()
         let hasFocus = NSPredicate(format: "hasKeyboardFocus == true")
-        let focused = XCTNSPredicateExpectation(predicate: hasFocus, object: field)
-        if XCTWaiter().wait(for: [focused], timeout: 2) != .completed { field.tap() }
+        for attempt in 0..<3 {
+            if attempt < 2 {
+                field.tap()
+            } else {
+                field.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.5)).tap()
+            }
+            let focused = XCTNSPredicateExpectation(predicate: hasFocus, object: field)
+            if XCTWaiter().wait(for: [focused], timeout: 3) == .completed { break }
+        }
         field.typeText(text)
     }
 
