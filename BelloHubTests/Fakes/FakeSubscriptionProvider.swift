@@ -62,6 +62,11 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         case .inGracePeriod(let period, let expiresAt):
             StoreEntitlement(productID: products.productID(for: period), renewal: .gracePeriod, expiresAt: nil,
                              graceExpiresAt: expiresAt)
+        case .paymentIssue:
+            StoreEntitlement(productID: products.monthly, renewal: .billingRetry, expiresAt: TestClock.days(-1))
+        case .revoked:
+            StoreEntitlement(productID: products.monthly, renewal: .revoked, expiresAt: TestClock.days(20),
+                             revokedAt: TestClock.days(-1))
         }
     }
 

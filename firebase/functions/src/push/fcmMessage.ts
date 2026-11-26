@@ -11,7 +11,8 @@ import { PUSH_ALERT_KEYS, pushAlertOf, wakesApp } from './PushSender.js';
  *
  * A mailbox push (D67) is a visible alert that also wakes the app (`content-available`) and carries
  * `data.alerted: "1"`: the app then knows this item already rang and raises no local alert of its own for it. A wake-up
- * only (`silent`, her switch for that kind is off) is a background push with no `alerted`.
+ * only (`silent`, her switch for that kind is off) is a background push with no `alerted`. A booking made, moved or
+ * cancelled also wakes the app (JOURNEY-03, `wakesApp`), with no `alerted`: that flag is the mailbox's.
  */
 export function buildFcmMessage(token: string, message: PushMessage): Message {
   const data: Record<string, string> = { kind: message.kind, id: message.id };
@@ -27,8 +28,8 @@ export function buildFcmMessage(token: string, message: PushMessage): Message {
       }
     };
   }
-  const wakes = wakesApp(message.kind);
-  if (wakes) data.alerted = '1';
+  const wakes = wakesApp(message);
+  if (message.kind === 'mailbox') data.alerted = '1';
   const urgent = message.kind === 'bookingLate';
   const passive = message.passive === true && !urgent;
   return {

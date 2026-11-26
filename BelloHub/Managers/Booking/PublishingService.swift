@@ -279,15 +279,24 @@ final class PublishingService {
         }
     }
 
+    /// The server account as the setup starts (ENTRY-05): idempotent, so a returning professional is recognized and
+    /// keeps her address. Nil offline or on any failure: the setup then goes on as a first day.
+    func setupAccount(countryCode: String, locale: String) async -> AccountInfo? {
+        try? await knownAccount(countryCode: countryCode, locale: locale)
+    }
+
+    /// The account of this session, asked of the server once.
+    private func knownAccount(countryCode: String, locale: String) async throws -> AccountInfo {
+        if let account { return account }
+        let info = try await repository.ensureAccount(countryCode: countryCode, locale: locale)
+        account = info
+        claimedSlug = info.slug
+        return info
+    }
+
     /// The server needs an account before anything else, and the address under her name before the page.
     private func ensureAccountAndAddress(_ inputs: PublishInputs) async throws {
-        if account == nil {
-            let info = try await repository.ensureAccount(
-                countryCode: inputs.profile.regionCode, locale: inputs.profile.appLocaleID
-            )
-            account = info
-            claimedSlug = info.slug
-        }
+        _ = try await knownAccount(countryCode: inputs.profile.regionCode, locale: inputs.profile.appLocaleID)
         guard let slug = inputs.setup.slug, slug != claimedSlug else { return }
         try await repository.claimSlug(slug)
         claimedSlug = slug

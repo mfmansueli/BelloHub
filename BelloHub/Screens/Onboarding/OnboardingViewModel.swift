@@ -27,6 +27,11 @@ final class OnboardingViewModel {
     private(set) var result: OnboardingResult?
     /// Why the "WhatsApp for clients" number cannot be right; set when she tries to continue, cleared as she types.
     private(set) var clientWhatsAppFailure: PhoneNormalizer.Failure?
+    /// ENTRY-05: the server already knows this account (a reinstall or a new iPhone): About you says welcome back.
+    /// Set only by `checkAccountAsync()` (+Returning), which needs it settable outside this file.
+    var returningAccount: AccountInfo?
+    /// Asked once per setup (+Returning).
+    @ObservationIgnored var askedAccount = false
 
     private let profile: ProfileService
     /// Where the setup stores her "WhatsApp for clients" choice (the booking setup); nil in tests that do not need it.
@@ -41,6 +46,8 @@ final class OnboardingViewModel {
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let onFinished: @MainActor () -> Void
+    /// The server account (`PublishingService.setupAccount`); nil in tests and previews that do not need it.
+    let accountCheck: SetupAccountCheck?
 
     init(
         draft: OnboardingDraft,
@@ -54,6 +61,7 @@ final class OnboardingViewModel {
         deviceTimeZoneID: String = TimeZone.current.identifier,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
+        accountCheck: SetupAccountCheck? = nil,
         onFinished: @escaping @MainActor () -> Void
     ) {
         let saved = progress?.load()
@@ -70,6 +78,7 @@ final class OnboardingViewModel {
         self.now = now
         self.makeID = makeID
         self.onFinished = onFinished
+        self.accountCheck = accountCheck
     }
 
     // MARK: - Navigation
@@ -260,7 +269,7 @@ final class OnboardingViewModel {
         let built = OnboardingBuilder.build(draft: draft, catalog: catalog, now: now(), makeID: makeID)
         do {
             try await profile.saveOnboarding(built)
-            await storeClientWhatsApp(timeZoneID: built.profile.timeZoneID)
+            await storeBookingSetup(timeZoneID: built.profile.timeZoneID)
             result = built
             progress?.clear()
             onFinished()
@@ -275,13 +284,17 @@ final class OnboardingViewModel {
     // MARK: - Private
 
     /// Best effort: the workspace is saved already, and a number that did not reach the booking setup is one she sets
-    /// again in More, Booking page, WhatsApp for clients; failing the whole setup over it would be worse.
-    private func storeClientWhatsApp(timeZoneID: String) async {
-        guard let choice = clientWhatsAppChoice, let bookingSetup else { return }
+    /// again in More, Booking page, WhatsApp for clients; failing the whole setup over it would be worse. A returning
+    /// professional's address goes in too (ENTRY-05), so Booking page shows her link and not "choose an address".
+    private func storeBookingSetup(timeZoneID: String) async {
+        let choice = clientWhatsAppChoice
+        let slug = returningAccount?.slug
+        guard choice != nil || slug != nil, let bookingSetup else { return }
         do {
             if !bookingSetup.hasLoaded { try await bookingSetup.load(timeZoneID: timeZoneID) }
             var setup = bookingSetup.setup
-            setup.clientWhatsAppE164 = choice
+            if let choice { setup.clientWhatsAppE164 = choice }
+            if setup.slug == nil, let slug { setup.slug = slug }
             try await bookingSetup.saveSetup(setup)
         } catch {
             return

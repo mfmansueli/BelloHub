@@ -270,6 +270,7 @@ extension RootView {
                     profile: profile, regions: regions, suggestedName: session.user?.displayName,
                     progress: setupProgress, bookingSetup: bookingSetup, signInPhone: session.user?.phoneE164,
                     signInMethod: session.user?.method,
+                    accountCheck: { [publishing] in await publishing.setupAccount(countryCode: $0, locale: $1) },
                     onFinished: model.didFinishSetup,
                     onExit: { Task { await model.signOut() } }
                 )

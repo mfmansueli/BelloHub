@@ -38,6 +38,8 @@ struct InboxPreviewHost<Content: View>: View {
             .environment(BookingSetupService(vault: vault))
             .environment(MessageService(vault: vault))
             .environment(ClientLinkService(repository: OfflineInboxRepository()))
+            .environment(sync.appointments)
+            .environment(TimeBlockService(vault: vault))
             .task { sync.startListening(userId: "preview") }
     }
 }

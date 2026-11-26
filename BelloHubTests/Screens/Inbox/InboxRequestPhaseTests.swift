@@ -48,4 +48,16 @@ struct InboxRequestPhaseTests {
         #expect(InboxRequestPhase.slotTaken.canAnswer && InboxRequestPhase.open.canAnswer)
         #expect(!InboxRequestPhase.sending.canAnswer && !InboxRequestPhase.accepted.canAnswer)
     }
+
+    @Test("A request whose visit was canceled or moved is closed, with nothing to answer (JOURNEY-16)")
+    func rescheduleVisitChanged() {
+        for status in [RescheduleRequest.Status.pending, .cancelled] {
+            #expect(InboxRequestPhase.reschedule(makeRescheduleRequest(status: status), isLoading: false,
+                                                 isSending: false, slotTaken: false, visitChanged: true)
+                    == .visitChanged)
+        }
+        #expect(InboxRequestPhase.reschedule(makeRescheduleRequest(status: .accepted), isLoading: false,
+                                             isSending: false, slotTaken: false, visitChanged: true) == .accepted)
+        #expect(!InboxRequestPhase.visitChanged.canAnswer)
+    }
 }

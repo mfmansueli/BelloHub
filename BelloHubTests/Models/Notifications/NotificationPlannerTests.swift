@@ -53,6 +53,7 @@ struct NotificationPlannerTests {
         #expect(notification.kind == .nextVisit)
         #expect(notification.fireDate == TestClock.date("2026-10-01 14:45"))
         #expect(notification.id == "bello.nextVisit.\(visit.id.uuidString)")
+        #expect(notification.userInfo[PlannedNotification.bookingIDKey] == nil, "a visit she booked has no booking id")
     }
 
     @Test("Visits that do not hold time, are over, or start inside the lead are not announced",

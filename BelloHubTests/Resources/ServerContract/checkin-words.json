@@ -1,0 +1,87 @@
+{
+ "ar": {
+  "cl5.good": "ممتازة",
+  "cl5.irritated": "متهيجة قليلًا",
+  "cl5.okay": "كل شيء طبيعي",
+  "cl5.reaction": "متهيجة"
+ },
+ "de": {
+  "cl5.good": "Sehr gut",
+  "cl5.irritated": "Etwas gereizt",
+  "cl5.okay": "Alles normal",
+  "cl5.reaction": "Gereizt"
+ },
+ "en": {
+  "cl5.good": "Great",
+  "cl5.irritated": "A bit irritated",
+  "cl5.okay": "All normal",
+  "cl5.reaction": "Irritated"
+ },
+ "en-GB": {
+  "cl5.good": "Great",
+  "cl5.irritated": "A bit irritated",
+  "cl5.okay": "All normal",
+  "cl5.reaction": "Irritated"
+ },
+ "es": {
+  "cl5.good": "Muy bien",
+  "cl5.irritated": "Algo irritada",
+  "cl5.okay": "Todo normal",
+  "cl5.reaction": "Irritada"
+ },
+ "es-419": {
+  "cl5.good": "Muy bien",
+  "cl5.irritated": "Un poco irritada",
+  "cl5.okay": "Todo normal",
+  "cl5.reaction": "Irritada"
+ },
+ "es-MX": {
+  "cl5.good": "Muy bien",
+  "cl5.irritated": "Un poco irritada",
+  "cl5.okay": "Todo normal",
+  "cl5.reaction": "Irritada"
+ },
+ "fr": {
+  "cl5.good": "Très bien",
+  "cl5.irritated": "Un peu irritée",
+  "cl5.okay": "Tout est normal",
+  "cl5.reaction": "Irritée"
+ },
+ "hi": {
+  "cl5.good": "बहुत अच्छी",
+  "cl5.irritated": "थोड़ी जलन",
+  "cl5.okay": "सब सामान्य",
+  "cl5.reaction": "जलन"
+ },
+ "id": {
+  "cl5.good": "Sangat baik",
+  "cl5.irritated": "Sedikit iritasi",
+  "cl5.okay": "Semua normal",
+  "cl5.reaction": "Iritasi"
+ },
+ "it": {
+  "cl5.good": "Ottima",
+  "cl5.irritated": "Un po' irritata",
+  "cl5.okay": "Tutto normale",
+  "cl5.reaction": "Irritata"
+ },
+ "manifest": {},
+ "pt-BR": {
+  "cl5.good": "Ótima",
+  "cl5.irritated": "Um pouco irritada",
+  "cl5.okay": "Tudo normal",
+  "cl5.reaction": "Irritada"
+ },
+ "pt-PT": {
+  "cl5.good": "Ótima",
+  "cl5.irritated": "Um pouco irritada",
+  "cl5.okay": "Tudo normal",
+  "cl5.reaction": "Irritada"
+ },
+ "tr": {
+  "cl5.good": "Çok iyi",
+  "cl5.irritated": "Biraz tahriş",
+  "cl5.okay": "Her şey normal",
+  "cl5.reaction": "Tahriş"
+ }
+}

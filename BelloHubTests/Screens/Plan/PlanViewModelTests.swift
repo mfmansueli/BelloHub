@@ -90,6 +90,32 @@ struct PlanViewModelTests {
         #expect(viewModel.canBuy)
     }
 
+    @Test("A pending purchase keeps saying so after the screen closes, until a plan arrives")
+    func pendingOutlivesTheScreen() async {
+        let provider = FakeSubscriptionProvider(purchaseOutcome: .pending)
+        let (first, service) = await makeViewModel(provider: provider)
+        await first.buyAsync()
+
+        let reopened = PlanViewModel(subscription: service, mode: .paywall)
+        #expect(reopened.notice == nil)
+        #expect(reopened.displayedNotice == .pending)
+
+        provider.entitlementsNow = [StoreEntitlement(
+            productID: FakeSubscriptionProvider.products.yearly, renewal: .subscribed, expiresAt: TestClock.days(365)
+        )]
+        await service.refreshState()
+        #expect(reopened.displayedNotice == nil)
+        #expect(service.pendingSince == nil)
+    }
+
+    @Test("During billing retry there is nothing to buy: the way forward is Manage")
+    func paymentIssueCannotBuy() async {
+        let (viewModel, _) = await makeViewModel(provider: FakeSubscriptionProvider(state: .paymentIssue))
+        #expect(viewModel.state == .paymentIssue)
+        #expect(!viewModel.canBuy)
+        #expect(viewModel.presentation.managesSubscription)
+    }
+
     @Test("Manage opens the store's sheet")
     func manage() async {
         let provider = FakeSubscriptionProvider(state: .active(period: .monthly, expiresAt: nil, willRenew: true))

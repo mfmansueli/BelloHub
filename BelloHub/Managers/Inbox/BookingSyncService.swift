@@ -30,6 +30,9 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var slotTaken: Set<String> = []
     /// The last write the server refused for good.
     private(set) var lastFailure: BookingRepositoryError?
+    /// JOURNEY-16: reschedule requests the server would not answer because they were already closed (the visit was
+    /// canceled or moved first). 2.11 says so instead of an error.
+    private(set) var closedRequests: Set<String> = []
     /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
     /// +RefusedMoves.
     var refusedMoves: [Appointment] = []
@@ -129,6 +132,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         visitIDs = [:]
         answering = []
         slotTaken = []
+        closedRequests = []
         sentNewClientHold = nil
         sentNotificationPrefs = nil
         lastFailure = nil
@@ -189,6 +193,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
             snapshot.bookings = fetchedBookings
             snapshot.rescheduleRequests = fetchedRequests
             snapshot.waitlist = fetchedWaitlist
+            snapshot.dropExpiredOffers(now: now())
             snapshot.syncedAt = now()
             answering = answering.filter { id in
                 fetchedBookings.contains { $0.id == id && $0.isPendingRequest }
@@ -271,29 +276,16 @@ final class BookingSyncService: LinkVisitChangeReporting {
         queue.enqueue(.resetNoShowCount(phone: phone))
     }
 
-    /// Offers a time to somebody waiting (2.9). Needs the server's answer now, so it is not queued.
-    func offer(_ offer: WaitlistOffer) async throws -> WaitlistOfferOutcome {
-        let outcome = try await repository.offerWaitlistSlot(offer)
-        if case .offered = outcome, let index = snapshot.waitlist.firstIndex(where: { $0.id == offer.waitlistId }) {
-            snapshot.waitlist[index].status = .offered
-            snapshot.waitlist[index].offeredAt = now()
-            persist()
-        }
-        return outcome
-    }
-
-    /// "Suggest another time": needs the server's answer at once (the held time and its key), so it is not queued.
-    /// The request reads as declined as soon as the server took the suggestion.
-    func suggest(bookingID: String, startsAt: Date) async throws -> BookingSuggestionOutcome {
-        let outcome = try await repository.suggestBookingTime(bookingId: bookingID, startsAt: startsAt)
-        if case .suggested = outcome { update(booking: bookingID) { $0.status = .declined } }
-        return outcome
-    }
-
     func removeWaitlistEntry(id: String) {
         snapshot.waitlist.removeAll { $0.id == id }
         persist()
         queue.enqueue(.removeWaitlistEntry(waitlistId: id))
+    }
+
+    /// The one way the extensions change the snapshot (`+Offers`): the change is kept in the per-user cache at once.
+    func changeSnapshot(_ change: (inout InboxSnapshot) -> Void) {
+        change(&snapshot)
+        persist()
     }
 
     /// She looked at a booking's last change: it leaves the "new" list.
@@ -323,7 +315,7 @@ extension BookingSyncService {
         case (.respondBookingRequest(let id, _), .failed(let failure)),
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
-            lastFailure = failure
+            didFailAnswer(action.kind, failure: failure)
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)
@@ -347,6 +339,17 @@ extension BookingSyncService {
         default:
             break
         }
+    }
+
+    /// BOOKING_NOT_ACTIVE on a reschedule answer: closed on the server first (JOURNEY-16); 2.11 says so, the card goes.
+    private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
+        guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
+            lastFailure = failure
+            return
+        }
+        closedRequests.insert(id)
+        update(request: id) { $0.status = .cancelled }
+        syncNow()
     }
 
     private func didAnswer(booking id: String, _ answer: BookingRequestOutcome) {

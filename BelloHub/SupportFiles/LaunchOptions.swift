@@ -62,14 +62,16 @@ struct LaunchOptions: Equatable {
     /// Shows one screen directly instead of the tab bar, for UI tests of a screen another stage has not wired in yet:
     /// `health` (4.5, for the seeded client), `formTemplates` (6.14) or `treatmentFlow` (5.1 to 5.9).
     var route: String?
-    /// The plan a UI test launches with (`-uiPlan none|active`); nil keeps the store the test build would use.
+    /// The plan a UI test launches with (`-uiPlan none|active|pending|grace|paymentIssue|revoked`,
+    /// `UITestSubscriptionProvider.Scenario`); nil keeps the store the test build would use.
     var uiPlan: String?
     /// `scripted` replaces the voice capture and the structuring with scripted ones (the treatment flow's 5.2 to 5.4).
     var uiVoice: String?
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
     /// `fake` makes the booking server an in-memory fake, so a UI test can go online and see the real states without
-    /// network. Without it a UI-test launch has no server at all (publishing says "not online").
+    /// network. Without it a UI-test launch has no server at all (publishing says "not online"). `returning` is the
+    /// same fake for an account the server already knows (her address `maria`, ENTRY-05).
     var uiOnline: String?
     /// `fixtures` fills the in-memory inbox server (`UITestInboxRepository`) with a booking request, a new booking, a
     /// reschedule request, a waitlist and a sealed health form addressed to the test key, so the inbox screens can be

@@ -24,12 +24,13 @@ struct SettingsSubtitles {
         guard let state = subscription?.state else { return nil }
         switch state {
         case .unknown: return nil
-        case .none:
+        case .none, .revoked:
             guard let usage = registrations, usage != .unknown, !usage.isUnlimited else {
                 return Text("more.row.plan.none")
             }
             return Text(RegistrationLimitNote.counter(usage).localized(in: locale))
         case .active, .inGracePeriod: return Text("more.row.plan.active")
+        case .paymentIssue: return Text("more.row.plan.paymentIssue")
         }
     }
 

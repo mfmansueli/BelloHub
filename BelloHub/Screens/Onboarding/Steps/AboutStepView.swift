@@ -18,6 +18,9 @@ struct AboutStepView: View {
             identifier: "about", onContinue: viewModel.goNext
         ) {
             VStack(alignment: .leading, spacing: Spacing.md) {
+                if viewModel.returningAccount != nil {
+                    WelcomeBackNotice(link: viewModel.returningLink)
+                }
                 BelloTextField(
                     title: "onb.about.name", text: nameBinding, prompt: "onb.about.namePrompt",
                     errorMessage: showsNameError ? "onb.about.nameError" : nil, identifier: "onboarding.about.nameField"
@@ -31,6 +34,8 @@ struct AboutStepView: View {
                 whatsAppField
             }
         }
+        // ENTRY-05: asked once per setup; offline it says nothing.
+        .task { await viewModel.checkAccountAsync() }
     }
 
     /// Where she works: sets the currency, the time zone and the booking page languages. Starts from the phone's

@@ -16,6 +16,10 @@ struct AccountInfo: Decodable, Equatable, Sendable {
     /// The address she already owns on the server, if any.
     let slug: String?
 
+    /// She used Bello Hub before with this account (an address or registered clients on the server), so a setup on an
+    /// empty iPhone is a reinstall or a new iPhone, not her first day (ENTRY-05).
+    var isReturning: Bool { slug != nil || registrations.count >= 1 }
+
     struct Registrations: Decodable, Equatable, Sendable {
         let count: Int
         let freeLimit: Int

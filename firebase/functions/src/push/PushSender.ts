@@ -78,7 +78,16 @@ export function publishedPushKeys(): string[] {
   return [...new Set(Object.values(PUSH_ALERT_KEYS))].sort();
 }
 
-/** Whether the push also wakes the app (`content-available`): a mailbox item, which the app opens and imports. */
-export function wakesApp(kind: PushKind): boolean {
-  return kind === 'mailbox';
+/** The booking events that change her day: the app wakes for them (JOURNEY-03). A request changes nothing yet. */
+const WAKING_BOOKING_EVENTS: readonly BookingPushEvent[] = ['new', 'moved', 'cancelled'];
+
+/**
+ * Whether the push also wakes the app (`content-available`): a mailbox item, which the app opens and imports, and a
+ * booking that was made, moved or cancelled (JOURNEY-03), so the app syncs and plans its "about to start" alerts and
+ * Apple Calendar again while it is in the background, and drops the alert of a moved or cancelled visit even when it
+ * stays locked. The payload stays a kind, an id and the event word.
+ */
+export function wakesApp(message: PushMessage): boolean {
+  if (message.kind === 'mailbox') return true;
+  return message.kind === 'booking' && WAKING_BOOKING_EVENTS.includes(message.event ?? 'new');
 }

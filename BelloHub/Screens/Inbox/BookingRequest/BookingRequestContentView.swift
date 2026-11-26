@@ -104,6 +104,7 @@ struct BookingRequestContentView: View {
                     declinedText: "bookingRequest.declined", isWaitingForNetwork: viewModel.isWaitingForNetwork,
                     identifier: "bookingRequest.outcome"
                 )
+                heldSuggestion(clientName: booking.client.name)
                 // HOME-04: the screen never ends on a sentence.
                 RequestNextStepsRow(
                     steps: viewModel.nextSteps, firstName: viewModel.clientFirstName, agendaSheet: $agendaSheet
@@ -119,6 +120,39 @@ struct BookingRequestContentView: View {
                     onDecline: viewModel.askToDecline, onAccept: viewModel.approve
                 )
             }
+        }
+    }
+
+    // MARK: - Suggested time in flight (HOME-05)
+
+    /// The time she suggested is still held: what and until when, and the link to send again.
+    @ViewBuilder
+    private func heldSuggestion(clientName: String) -> some View {
+        if viewModel.phase == .declined, let held = viewModel.heldSuggestion, let url = viewModel.suggestionURL {
+            heldSuggestion(held, url: url, clientName: clientName)
+        }
+    }
+
+    private func heldSuggestion(_ held: HeldOffer, url: URL, clientName: String) -> some View {
+        let when = "\(formatters.weekdayDayMonth(held.startsAt)), \(formatters.time(held.startsAt))"
+        let name = BidiIsolate.wrap(viewModel.clientFirstName)
+        let until = BidiIsolate.wrapLeftToRight(formatters.time(held.expiresAt))
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(
+                style: .info,
+                title: Text(LocalizedStringResource(
+                    "bookingRequest.suggest.inFlight.title", defaultValue: "Time suggested: \(when)"
+                ).localized(in: locale)),
+                message: Text(LocalizedStringResource(
+                    "bookingRequest.suggest.inFlight.message",
+                    defaultValue: "Held for \(name) until \(until). Send the link again if they did not get it."
+                ).localized(in: locale))
+            )
+            .accessibilityIdentifier("bookingRequest.suggest.inFlight")
+            SuggestionShareButton(
+                url: url, clientName: clientName, title: "bookingRequest.suggest.sendAgain",
+                identifier: "bookingRequest.suggest.sendAgainButton"
+            )
         }
     }
 

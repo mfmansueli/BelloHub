@@ -23,12 +23,14 @@ final class HomeViewModel {
     private let notifications: NotificationService?
     /// Her booking page; nil in tests that only check the agenda part.
     private let publishing: PublishingService?
+    /// Her clients' messages, synced with the inbox on pull to refresh (HOME-09); nil in tests of the local part.
+    private let mailbox: MailboxService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, inbox: BookingSyncService? = nil, permissions: PermissionService? = nil,
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
+        mailbox: MailboxService? = nil, prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
     ) {
         self.settings = settings
         self.bookingSetup = bookingSetup
@@ -36,6 +38,7 @@ final class HomeViewModel {
         self.permissions = permissions
         self.notifications = notifications
         self.publishing = publishing
+        self.mailbox = mailbox
         source = AgendaDigestSource(service: digest, bookingSetup: bookingSetup, settings: settings, prefs: prefs)
         queueSource = FollowUpQueueSource(digest: source, queue: queue)
     }
@@ -47,15 +50,25 @@ final class HomeViewModel {
     }
 
     func pending(digest: AgendaDigest, now: Date) -> HomePending {
-        let requests = inbox.map {
-            InboxAlerts.make(snapshot: $0.snapshot, answering: $0.answering, timeZone: settings.timeZone, now: now)
-        }
+        let requests = inboxAlerts(now: now)
         return HomePending.make(
             queue: queueSource.make(now: now),
             requestCount: (requests?.bookingRequests.count ?? 0) + (requests?.reschedules.count ?? 0),
             notificationsUndecided: permissions?.status(of: .notifications) == .notDetermined,
-            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false
+            hasUpcomingVisit: digest.nextVisit != nil, isPageLive: publishing?.state.isLive ?? false,
+            waitlistCount: requests?.canTakeOpenTime ?? 0
         )
+    }
+
+    /// HOME-09: the one request waiting, when there is exactly one; nil sends "Booking requests" to Alerts.
+    func requestRoute(now: Date) -> AgendaRoute? {
+        inboxAlerts(now: now)?.singleRequestRoute
+    }
+
+    private func inboxAlerts(now: Date) -> InboxAlerts? {
+        inbox.map {
+            InboxAlerts.make(snapshot: $0.snapshot, answering: $0.answering, timeZone: settings.timeZone, now: now)
+        }
     }
 
     /// Her page is not online yet: Home leads with the card that puts it online (HOME-01).
@@ -98,10 +111,19 @@ final class HomeViewModel {
         Task { await refreshAsync() }
     }
 
+    /// Pull to refresh reads everything Home shows: her calendar, the message logs, and the server's requests and
+    /// her clients' messages (HOME-09), side by side.
     func refreshAsync() async {
-        await source.service.refresh()
-        await queueSource.queue.refreshLogs()
+        async let calendar: Void = source.service.refresh()
+        async let logs: Void = queueSource.queue.refreshLogs()
+        async let requests: Void = syncServer()
+        _ = await (calendar, logs, requests)
         await loadHours()
+    }
+
+    private func syncServer() async {
+        await inbox?.syncAsync()
+        await mailbox?.syncAsync()
     }
 
     /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders

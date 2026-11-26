@@ -5,10 +5,13 @@
 
 import SwiftUI
 
-/// The body of 2.11: the visit as it is and the time the client asks for, the client's note, how close to the visit
-/// the request came against her free-change window, and Decline / Move the visit.
+/// The body of 2.11: the visit as it is and the time the client asks for (with what her calendar holds then), the
+/// client's note, how close to the visit the request came against her free-change window, and Decline / Move the
+/// visit. A taken time offers Choose another time (3.4 Reschedule of the visit, HOME-06); a visit canceled or moved
+/// since the client asked closes the request (JOURNEY-16).
 struct RescheduleRequestContentView: View {
     @State private var viewModel: RescheduleRequestViewModel
+    @State private var agendaSheet: AgendaSheet?
     let settings: CalendarSettings
     @Environment(\.locale) private var locale
 
@@ -26,6 +29,8 @@ struct RescheduleRequestContentView: View {
             .navigationBarTitleDisplayMode(.inline)
             .refreshable { await viewModel.refreshAsync() }
             .confirmationSeal(whenTrue: viewModel.phase == .accepted)
+            .task { await viewModel.loadAsync() }
+            .agendaSheet(item: $agendaSheet)
     }
 
     // MARK: - States
@@ -74,6 +79,7 @@ struct RescheduleRequestContentView: View {
                     )
                     .accessibilityIdentifier("rescheduleRequest.slotTaken")
                 }
+                if viewModel.phase == .visitChanged { closedNotice(request) }
                 if viewModel.phase.canAnswer, let timing = viewModel.timing, timing.isLate { lateNotice(timing) }
                 RequestOutcomeNotice(
                     phase: viewModel.phase, acceptedText: "rescheduleRequest.accepted",
@@ -85,10 +91,16 @@ struct RescheduleRequestContentView: View {
             .padding(.bottom, Spacing.lg)
         }
         .safeAreaInset(edge: .bottom) {
-            if viewModel.phase.canAnswer {
+            if viewModel.phase == .slotTaken {
+                // HOME-06: the asked time is gone, so the primary answer becomes moving the visit to a time she picks.
+                RequestAnswerBar(
+                    primaryTitle: Text("rescheduleRequest.chooseOther"), identifierPrefix: "rescheduleRequest.taken",
+                    canAccept: viewModel.visitID != nil, onDecline: viewModel.decline, onAccept: chooseAnotherTime
+                )
+            } else if viewModel.phase.canAnswer {
                 RequestAnswerBar(
                     primaryTitle: Text("rescheduleRequest.accept"), identifierPrefix: "rescheduleRequest",
-                    canAccept: viewModel.phase == .open, onDecline: viewModel.decline, onAccept: viewModel.accept
+                    onDecline: viewModel.decline, onAccept: viewModel.accept
                 )
             }
         }
@@ -100,7 +112,7 @@ struct RescheduleRequestContentView: View {
                 Text("rescheduleRequest.now").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
                 Text(range(request.currentStart, request.currentEnd))
                     .font(Typography.body).foregroundStyle(Palette.ink2)
-                    .strikethrough(viewModel.phase != .declined)
+                    .strikethrough(strikesCurrentTime)
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("rescheduleRequest.current")
@@ -108,10 +120,45 @@ struct RescheduleRequestContentView: View {
                 Text("rescheduleRequest.asksFor").font(Typography.metaStrong).foregroundStyle(Palette.sageText)
                 Text(range(request.requestedStart, request.requestedEnd))
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                if viewModel.phase == .open, let check = viewModel.requestedTime { calendarLine(check) }
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("rescheduleRequest.requested")
         }
+    }
+
+    /// The current time is struck through while the move is still possible or done, not once it is off.
+    private var strikesCurrentTime: Bool {
+        [.open, .slotTaken, .sending, .accepted].contains(viewModel.phase)
+    }
+
+    private func calendarLine(_ check: RequestedTimeCheck) -> some View {
+        let text: LocalizedStringKey = switch check {
+        case .free: "rescheduleRequest.calendar.free"
+        case .otherVisit: "rescheduleRequest.calendar.otherVisit"
+        case .blocked: "rescheduleRequest.calendar.blocked"
+        }
+        return Label(text, systemImage: (check == .free ? Icon.checkCircle : Icon.alert).symbolName)
+            .font(Typography.meta)
+            .foregroundStyle(check == .free ? Palette.ink2 : Palette.roseText)
+            .accessibilityIdentifier("rescheduleRequest.calendar.\(String(describing: check))")
+    }
+
+    private func closedNotice(_ request: RescheduleRequest) -> some View {
+        let name = BidiIsolate.wrap(request.clientName)
+        return InlineNotice(
+            style: .info, title: Text("rescheduleRequest.closed.title"),
+            message: Text(LocalizedStringResource(
+                "rescheduleRequest.closed.message",
+                defaultValue: "The visit was canceled or moved after \(name) asked, so there is nothing to answer."
+            ).localized(in: locale))
+        )
+        .accessibilityIdentifier("rescheduleRequest.closed")
+    }
+
+    private func chooseAnotherTime() {
+        guard let visitID = viewModel.visitID else { return }
+        agendaSheet = .reschedule(appointmentID: visitID)
     }
 
     private func range(_ start: Date, _ end: Date) -> LocalizedStringResource {
