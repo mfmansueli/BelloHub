@@ -87,8 +87,7 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, defaults: defaults),
             permissions: permissions,
-            vault: vault,
-            profile: profile,
+            vault: vault, profile: profile,
             registration: .init(
                 vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore(),
                 nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
@@ -206,17 +205,16 @@ struct AppDependencies {
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
         let session = SessionService(provider: LocalDevAuthProvider(defaults: defaults), defaults: defaults)
+        // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card put
+        // away in one run hidden in every later run on that simulator.
+        let nudges = DefaultsRegistrationNudgeStore(defaults: defaults)
         return AppDependencies(
             session: session,
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
             vault: vault, profile: profile,
-            // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card
-            // put away in one run hidden in every later run on that simulator.
-            registration: ClientRegistrationService(
-                vault: vault, subscription: subscription, nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
-            ),
+            registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
             timeBlocks: timeBlocks,
