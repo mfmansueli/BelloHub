@@ -70,6 +70,12 @@ final class NoShowMarkViewModel {
         return countsAgainstClient ? projection.after : projection.before
     }
 
+    /// Her booking page knows this visit, so it counts the miss too; a visit added by hand that never reached the
+    /// server is counted on this iPhone only (JOURNEY-10).
+    var countsOnBookingPage: Bool {
+        visit?.appointment.bookingID != nil
+    }
+
     /// Counting this one is what takes her to the limit.
     var reachesLimit: Bool {
         countsAgainstClient && (projection?.reachesLimit ?? false)
