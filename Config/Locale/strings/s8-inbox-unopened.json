@@ -218,9 +218,9 @@
    "Demandez au client de la renvoyer depuis le lien de réservation.",
    "Bitte die Person, den Bogen über den Buchungslink noch einmal zu senden.",
    "Müşteriden randevu bağlantısı üzerinden tekrar göndermesini isteyin.",
-   "Minta klien mengirimkannya lagi lewat tautan janji temu.",
-   "क्लाइंट से कहें कि अपॉइंटमेंट लिंक से इसे दोबारा भेजें।",
-   "يُرجى الطلب من العميل إعادة إرسالها عبر رابط المواعيد."
+   "Minta klien mengirimkannya lagi lewat tautan pemesanan.",
+   "क्लाइंट से कहें कि बुकिंग लिंक से इसे दोबारा भेजें।",
+   "يُرجى الطلب من العميل إعادة إرسالها عبر رابط الحجز."
   ],
   [
    "alerts.mailbox.unmatched.title",

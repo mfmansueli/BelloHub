@@ -16856,7 +16856,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُرجى الطلب من العميل إعادة إرسالها عبر رابط المواعيد."
+            "value" : "يُرجى الطلب من العميل إعادة إرسالها عبر رابط الحجز."
           }
         },
         "de" : {
@@ -16904,13 +16904,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट से कहें कि अपॉइंटमेंट लिंक से इसे दोबारा भेजें।"
+            "value" : "क्लाइंट से कहें कि बुकिंग लिंक से इसे दोबारा भेजें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Minta klien mengirimkannya lagi lewat tautan janji temu."
+            "value" : "Minta klien mengirimkannya lagi lewat tautan pemesanan."
           }
         },
         "it" : {
@@ -43880,7 +43880,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رابط المواعيد الخاص بك"
+            "value" : "رابط الحجز الخاص بك"
           }
         },
         "de" : {
@@ -43928,13 +43928,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका अपॉइंटमेंट लिंक"
+            "value" : "आपका बुकिंग लिंक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan janji temu kamu"
+            "value" : "Tautan pemesanan kamu"
           }
         },
         "it" : {
@@ -60290,7 +60290,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة رابط المواعيد"
+            "value" : "مشاركة رابط الحجز"
           }
         },
         "de" : {
@@ -60338,13 +60338,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट लिंक साझा करें"
+            "value" : "बुकिंग लिंक साझा करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bagikan tautan janji temu"
+            "value" : "Bagikan tautan pemesanan"
           }
         },
         "it" : {
@@ -62882,7 +62882,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não deu para salvar a alteração"
+            "value" : "Não foi possível salvar a alteração"
           }
         },
         "pt-PT" : {
@@ -78668,7 +78668,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "رابط المواعيد"
+            "value" : "رابط الحجز"
           }
         },
         "de" : {
@@ -78716,13 +78716,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट लिंक"
+            "value" : "बुकिंग लिंक"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan janji temu"
+            "value" : "Tautan pemesanan"
           }
         },
         "it" : {
@@ -82628,7 +82628,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "إرسال رابط المواعيد"
+            "value" : "إرسال رابط الحجز"
           }
         },
         "de" : {
@@ -82676,13 +82676,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट लिंक भेजें"
+            "value" : "बुकिंग लिंक भेजें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kirim tautan janji temu"
+            "value" : "Kirim tautan pemesanan"
           }
         },
         "it" : {
@@ -87146,7 +87146,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مشاركة رابط المواعيد"
+            "value" : "مشاركة رابط الحجز"
           }
         },
         "de" : {
@@ -87194,13 +87194,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अपॉइंटमेंट लिंक शेयर करें"
+            "value" : "बुकिंग लिंक शेयर करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bagikan tautan janji temu"
+            "value" : "Bagikan tautan pemesanan"
           }
         },
         "it" : {
@@ -95786,7 +95786,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ابنِ الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز إذا اخترت ذلك."
+            "value" : "لبناء الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز عند اختيار ذلك."
           }
         },
         "de" : {
@@ -122624,97 +122624,97 @@
       }
     },
     "help.accessibility" : {
-      "comment" : "Help > Need a person? row title: opens an email to report an accessibility barrier (excellence plan §2.9).",
+      "comment" : "Help > Need a person? row title: opens an email to report an accessibility problem (excellence plan §2.9). A verb, like the rows next to it (Write to support, Send feedback). The accessibility statement names this row in every language: keep the two equal.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ملاحظات إمكانية الوصول"
+            "value" : "الإبلاغ عن مشكلة في إمكانية الوصول"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feedback zur Barrierefreiheit"
+            "value" : "Problem mit der Barrierefreiheit melden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accessibility feedback"
+            "value" : "Report an accessibility problem"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accessibility feedback"
+            "value" : "Report an accessibility problem"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comentarios sobre accesibilidad"
+            "value" : "Informar de un problema de accesibilidad"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comentarios sobre accesibilidad"
+            "value" : "Reportar un problema de accesibilidad"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comentarios sobre accesibilidad"
+            "value" : "Reportar un problema de accesibilidad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avis sur l’accessibilité"
+            "value" : "Signaler un problème d’accessibilité"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सुलभता फ़ीडबैक"
+            "value" : "सुलभता की समस्या बताएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Masukan aksesibilitas"
+            "value" : "Laporkan masalah aksesibilitas"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feedback sull’accessibilità"
+            "value" : "Segnala un problema di accessibilità"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feedback de acessibilidade"
+            "value" : "Relatar um problema de acessibilidade"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Comentários sobre acessibilidade"
+            "value" : "Comunicar um problema de acessibilidade"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erişilebilirlik geri bildirimi"
+            "value" : "Erişilebilirlik sorunu bildirin"
           }
         }
       }
     },
     "help.accessibility.subtitle" : {
-      "comment" : "Subtitle of the Accessibility feedback row.",
+      "comment" : "Subtitle of the Report an accessibility problem row. 5 business days is the promise of the accessibility statement (D95); en-GB says working days (override).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -122732,13 +122732,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tell us what got in your way. We answer within 5 working days."
+            "value" : "Tell us what got in your way. We reply within 5 business days."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tell us what got in your way. We answer within 5 working days."
+            "value" : "Tell us what got in your way. We reply within 5 working days."
           }
         },
         "es" : {
@@ -122774,7 +122774,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ceritakan apa yang menghambatmu. Kami menjawab dalam 5 hari kerja."
+            "value" : "Ceritakan apa yang menghambatmu. Kami membalas dalam 5 hari kerja."
           }
         },
         "it" : {
@@ -122798,7 +122798,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sizi neyin zorladığını bize anlatın. 5 iş günü içinde yanıt veriyoruz."
+            "value" : "Sizi zorlayan şeyi bize anlatın. 5 iş günü içinde yanıt veriyoruz."
           }
         }
       }
@@ -122900,85 +122900,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لفريق الدعم (يمكن تغيير أي سطر أو حذفه):"
+            "value" : "تفاصيل تساعدنا (يمكن تغيير أي سطر أو حذفه):"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Für den Support (du kannst jede Zeile ändern oder löschen):"
+            "value" : "Details, die uns helfen (du kannst jede Zeile ändern oder löschen):"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "For support (you can change or delete any line):"
+            "value" : "Details that help us (you can edit or delete any line):"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For support (you can change or delete any line):"
+            "value" : "Details that help us (you can edit or delete any line):"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para soporte (puedes cambiar o borrar cualquier línea):"
+            "value" : "Datos que nos ayudan (puedes cambiar o borrar cualquier línea):"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para soporte (puedes cambiar o borrar cualquier línea):"
+            "value" : "Datos que nos ayudan (puedes cambiar o borrar cualquier línea):"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para soporte (puedes cambiar o borrar cualquier línea):"
+            "value" : "Datos que nos ayudan (puedes cambiar o borrar cualquier línea):"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour le support (vous pouvez modifier ou supprimer chaque ligne) :"
+            "value" : "Détails utiles pour nous (vous pouvez modifier ou supprimer chaque ligne) :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सपोर्ट के लिए (आप कोई भी पंक्ति बदल या हटा सकते हैं):"
+            "value" : "ये जानकारी हमारे काम आती है (आप कोई भी पंक्ति बदल या हटा सकते हैं):"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk tim dukungan (kamu bisa mengubah atau menghapus baris mana pun):"
+            "value" : "Detail yang membantu kami (kamu bisa mengubah atau menghapus baris mana pun):"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per l’assistenza (puoi modificare o eliminare qualsiasi riga):"
+            "value" : "Dettagli che ci aiutano (puoi modificare o eliminare qualsiasi riga):"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para o suporte (você pode alterar ou apagar qualquer linha):"
+            "value" : "Detalhes que nos ajudam (você pode alterar ou apagar qualquer linha):"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para o apoio (pode alterar ou apagar qualquer linha):"
+            "value" : "Detalhes que nos ajudam (pode alterar ou apagar qualquer linha):"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Destek için (herhangi bir satırı değiştirebilir veya silebilirsiniz):"
+            "value" : "Bize yardımcı olacak bilgiler (herhangi bir satırı değiştirebilir veya silebilirsiniz):"
           }
         }
       }
@@ -123170,85 +123170,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإعدادات المفعّلة: لا شيء يمكن للتطبيق رصده"
+            "value" : "إعدادات تسهيلات الاستخدام المفعّلة: لا شيء يمكن للتطبيق رصده"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aktive Einstellungen: keine, die die App erkennen kann"
+            "value" : "Aktive Bedienungshilfen: keine, die die App erkennen kann"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Settings in use: none the app can see"
+            "value" : "Accessibility settings on: none the app can detect"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Settings in use: none the app can see"
+            "value" : "Accessibility settings on: none the app can detect"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajustes activados: ninguno que la app pueda detectar"
+            "value" : "Ajustes de accesibilidad activados: ninguno que la app pueda detectar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funciones activadas: ninguna que la app pueda detectar"
+            "value" : "Opciones de accesibilidad activadas: ninguna que la app pueda detectar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funciones activadas: ninguna que la app pueda detectar"
+            "value" : "Opciones de accesibilidad activadas: ninguna que la app pueda detectar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réglages activés : aucun que l’app puisse détecter"
+            "value" : "Réglages d’accessibilité activés : aucun que l’app puisse détecter"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू सेटिंग्स: ऐसी कोई नहीं जो ऐप देख सके"
+            "value" : "चालू सुलभता सेटिंग्स: कोई नहीं जिसे ऐप पहचान सके"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengaturan yang aktif: tidak ada yang terbaca oleh aplikasi"
+            "value" : "Pengaturan aksesibilitas yang aktif: tidak ada yang terdeteksi oleh aplikasi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impostazioni attive: nessuna che l’app possa rilevare"
+            "value" : "Impostazioni di accessibilità attive: nessuna che l’app possa rilevare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajustes ativados: nenhum que o app consiga detectar"
+            "value" : "Ajustes de acessibilidade ativados: nenhum que o app consiga detectar"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definições ativadas: nenhuma que a app consiga detetar"
+            "value" : "Definições de acessibilidade ativadas: nenhuma que a app consiga detetar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Açık ayarlar: uygulamanın görebildiği bir ayar yok"
+            "value" : "Açık erişilebilirlik ayarları: uygulamanın algılayabildiği bir ayar yok"
           }
         }
       }
@@ -123260,85 +123260,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما الذي أعاق الاستخدام؟ يُرجى ذكر الشاشة وما الذي كان يُراد القيام به:"
+            "value" : "ما الذي أعاق الاستخدام؟ يُرجى ذكر الشاشة وما كان المطلوب القيام به:"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wo bist du nicht weitergekommen? Nenn uns den Bildschirm und was du tun wolltest:"
+            "value" : "Wo bist du nicht weitergekommen? Sag uns, auf welchem Bildschirm du warst und was du tun wolltest:"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "What got in your way? Tell us the screen and what you were trying to do:"
+            "value" : "What got in your way? Tell us which screen you were on and what you were trying to do:"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "What got in your way? Tell us the screen and what you were trying to do:"
+            "value" : "What got in your way? Tell us which screen you were on and what you were trying to do:"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Qué te ha dificultado el uso? Dinos la pantalla y qué intentabas hacer:"
+            "value" : "¿Qué te ha dificultado el uso? Cuéntanos en qué pantalla estabas y qué intentabas hacer:"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Qué se te complicó? Dinos la pantalla y qué intentabas hacer:"
+            "value" : "¿Qué se te complicó? Cuéntanos en qué pantalla estabas y qué intentabas hacer:"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Qué se te complicó? Dinos la pantalla y qué intentabas hacer:"
+            "value" : "¿Qué se te complicó? Cuéntanos en qué pantalla estabas y qué intentabas hacer:"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Qu’est-ce qui a fait obstacle ? Indiquez-nous l’écran et ce que vous cherchiez à faire :"
+            "value" : "Qu’est-ce qui a fait obstacle ? Dites-nous sur quel écran vous étiez et ce que vous cherchiez à faire :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपको किस चीज़ से दिक्कत हुई? स्क्रीन का नाम लिखें और यह भी कि आप क्या करने की कोशिश कर रहे थे:"
+            "value" : "आपको किस चीज़ से दिक्कत हुई? बताएँ कि आप किस स्क्रीन पर थे और क्या करने की कोशिश कर रहे थे:"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apa yang menghambatmu? Sebutkan layarnya dan apa yang sedang kamu coba lakukan:"
+            "value" : "Apa yang menghambatmu? Ceritakan kamu sedang di layar mana dan apa yang ingin kamu lakukan:"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cosa ti ha messo in difficoltà? Indicaci la schermata e cosa stavi cercando di fare:"
+            "value" : "Cosa ti ha messo in difficoltà? Dicci in quale schermata eri e cosa stavi cercando di fare:"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que atrapalhou? Diga a tela e o que você estava tentando fazer:"
+            "value" : "O que atrapalhou? Conte em qual tela você estava e o que tentava fazer:"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O que dificultou a utilização? Indique o ecrã e o que estava a tentar fazer:"
+            "value" : "O que dificultou a utilização? Indique em que ecrã estava e o que tentava fazer:"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sizi ne zorladı? Ekranı ve ne yapmaya çalıştığınızı bize yazın:"
+            "value" : "Sizi ne zorladı? Hangi ekranda olduğunuzu ve ne yapmaya çalıştığınızı yazın:"
           }
         }
       }
@@ -123590,7 +123590,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modalità Scuro"
+            "value" : "Modalità Scura"
           }
         },
         "pt-BR" : {
@@ -123608,7 +123608,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Karanlık Mod"
+            "value" : "Koyu Mod"
           }
         }
       }
@@ -123884,91 +123884,91 @@
       }
     },
     "help.accessibilityMail.setting.invertColors" : {
-      "comment" : "iOS setting group name (Smart or Classic Invert), as iOS shows it.",
+      "comment" : "iOS has two switches, Smart Invert and Classic Invert (Display & Text Size); the app can only see that one of them is on, so the line names both, with Apple's words in each language.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عكس الألوان"
+            "value" : "عكس ذكي أو كلاسيكي"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Farben umkehren"
+            "value" : "Intelligent oder klassisch invertieren"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Invert Colors"
+            "value" : "Smart Invert or Classic Invert"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invert Colors"
+            "value" : "Smart Invert or Classic Invert"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invertir colores"
+            "value" : "Inversión inteligente o clásica"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invertir colores"
+            "value" : "Inversión inteligente o clásica"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invertir colores"
+            "value" : "Inversión inteligente o clásica"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversion des couleurs"
+            "value" : "Inversion intelligente ou classique"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रंग इनवर्ट करें"
+            "value" : "स्मार्ट या क्लासिक इनवर्ट"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversi Warna"
+            "value" : "Inversi Cerdas atau Klasik"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversione colori"
+            "value" : "Inversione smart o classica"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inverter Cores"
+            "value" : "Inversão Inteligente ou Clássica"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inverter cores"
+            "value" : "Inversão inteligente ou clássica"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renkleri Ters Çevir"
+            "value" : "Akıllı veya Klasik Ters Çevir"
           }
         }
       }
@@ -124022,7 +124022,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Police plus grande (%@)"
+            "value" : "Texte plus grand (%@)"
           }
         },
         "hi" : {
@@ -124322,7 +124322,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controlo por seleção"
+            "value" : "Controlo por manípulo"
           }
         },
         "tr" : {
@@ -124424,91 +124424,91 @@
       }
     },
     "help.accessibilityMail.settings" : {
-      "comment" : "Email body line; %@ is a list of iOS accessibility settings that are on.",
+      "comment" : "Email body line; %@ is a list of iOS accessibility settings that are on. de and ar use the name iOS gives the Accessibility section (Bedienungshilfen, تسهيلات الاستخدام).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الإعدادات المفعّلة: %@"
+            "value" : "إعدادات تسهيلات الاستخدام المفعّلة: %@"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aktive Einstellungen: %@"
+            "value" : "Aktive Bedienungshilfen: %@"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Settings in use: %@"
+            "value" : "Accessibility settings on: %@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Settings in use: %@"
+            "value" : "Accessibility settings on: %@"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajustes activados: %@"
+            "value" : "Ajustes de accesibilidad activados: %@"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funciones activadas: %@"
+            "value" : "Opciones de accesibilidad activadas: %@"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Funciones activadas: %@"
+            "value" : "Opciones de accesibilidad activadas: %@"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réglages activés : %@"
+            "value" : "Réglages d’accessibilité activés : %@"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू सेटिंग्स: %@"
+            "value" : "चालू सुलभता सेटिंग्स: %@"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengaturan yang aktif: %@"
+            "value" : "Pengaturan aksesibilitas yang aktif: %@"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impostazioni attive: %@"
+            "value" : "Impostazioni di accessibilità attive: %@"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajustes ativados: %@"
+            "value" : "Ajustes de acessibilidade ativados: %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Definições ativadas: %@"
+            "value" : "Definições de acessibilidade ativadas: %@"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Açık ayarlar: %@"
+            "value" : "Açık erişilebilirlik ayarları: %@"
           }
         }
       }
@@ -126974,7 +126974,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Qué son los 10 registros gratis?"
+            "value" : "¿Qué son los 10 registros gratuitos?"
           }
         },
         "es-419" : {
@@ -151634,7 +151634,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إضافة هذا الموعد يدويًا، لذلك تتضمن الرسالة رابط المواعيد الخاص بك."
+            "value" : "تمت إضافة هذا الموعد يدويًا، لذلك تتضمن الرسالة رابط الحجز الخاص بك."
           }
         },
         "de" : {
@@ -151682,13 +151682,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट आपने खुद जोड़ा है, इसलिए मैसेज में आपका अपॉइंटमेंट लिंक है।"
+            "value" : "यह अपॉइंटमेंट आपने खुद जोड़ा है, इसलिए मैसेज में आपका बुकिंग लिंक है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu menambahkan janji temu ini sendiri, jadi pesannya berisi tautan janji temu kamu."
+            "value" : "Kamu menambahkan janji temu ini sendiri, jadi pesannya berisi tautan pemesanan kamu."
           }
         },
         "it" : {
@@ -151724,7 +151724,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر تجهيز رابط %@، لذلك تتضمن الرسالة رابط المواعيد الخاص بك."
+            "value" : "تعذّر تجهيز رابط %@، لذلك تتضمن الرسالة رابط الحجز الخاص بك."
           }
         },
         "de" : {
@@ -151772,13 +151772,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ का निजी लिंक तैयार नहीं हो सका, इसलिए मैसेज में आपका अपॉइंटमेंट लिंक है।"
+            "value" : "%@ का निजी लिंक तैयार नहीं हो सका, इसलिए मैसेज में आपका बुकिंग लिंक है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan untuk %@ tidak bisa disiapkan, jadi pesannya berisi tautan janji temu kamu."
+            "value" : "Tautan untuk %@ tidak bisa disiapkan, jadi pesannya berisi tautan pemesanan kamu."
           }
         },
         "it" : {
@@ -151994,7 +151994,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "انتهى هذا الموعد أو أُلغي، لذلك تتضمن الرسالة رابط المواعيد الخاص بك."
+            "value" : "انتهى هذا الموعد أو أُلغي، لذلك تتضمن الرسالة رابط الحجز الخاص بك."
           }
         },
         "de" : {
@@ -152042,13 +152042,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट बीत चुका है या रद्द हो चुका है, इसलिए मैसेज में आपका अपॉइंटमेंट लिंक है।"
+            "value" : "यह अपॉइंटमेंट बीत चुका है या रद्द हो चुका है, इसलिए मैसेज में आपका बुकिंग लिंक है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji temu ini sudah lewat atau dibatalkan, jadi pesannya berisi tautan janji temu kamu."
+            "value" : "Janji temu ini sudah lewat atau dibatalkan, jadi pesannya berisi tautan pemesanan kamu."
           }
         },
         "it" : {
@@ -152084,7 +152084,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يوجد اتصال بالإنترنت، لذلك تتضمن الرسالة رابط المواعيد الخاص بك. عند الإرسال تُعاد محاولة الحصول على رابط %@."
+            "value" : "لا يوجد اتصال بالإنترنت، لذلك تتضمن الرسالة رابط الحجز الخاص بك. عند الإرسال تُعاد محاولة الحصول على رابط %@."
           }
         },
         "de" : {
@@ -152132,13 +152132,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आप ऑफ़लाइन हैं, इसलिए मैसेज में आपका अपॉइंटमेंट लिंक है। भेजते समय %@ का निजी लिंक फिर से आज़माया जाएगा।"
+            "value" : "आप ऑफ़लाइन हैं, इसलिए मैसेज में आपका बुकिंग लिंक है। भेजते समय %@ का निजी लिंक फिर से आज़माया जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu sedang offline, jadi pesannya berisi tautan janji temu kamu. Saat dikirim, tautan untuk %@ dicoba lagi."
+            "value" : "Kamu sedang offline, jadi pesannya berisi tautan pemesanan kamu. Saat dikirim, tautan untuk %@ dicoba lagi."
           }
         },
         "it" : {
@@ -182828,7 +182828,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط المواعيد %@ خاصًا بهذا الحساب."
+            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
           }
         },
         "de" : {
@@ -182876,13 +182876,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका अपॉइंटमेंट लिंक %@ आपका ही रहेगा।"
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan janji temumu %@ tetap milikmu."
+            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan pemesananmu %@ tetap milikmu."
           }
         },
         "it" : {
@@ -209768,7 +209768,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ملفك الشخصي ورابط الحجز الخاص بك والإعدادات التي تستخدمينها أكثر."
+            "value" : "ملفك الشخصي ورابط الحجز الخاص بك والإعدادات الأكثر استخدامًا."
           }
         },
         "de" : {
@@ -238238,7 +238238,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أوقفها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
+            "value" : "يمكن إيقافها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
           }
         },
         "de" : {
@@ -257630,7 +257630,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يتبع التقويم وصفحة المواعيد المنطقة الزمنية لنشاطك التجاري."
+            "value" : "يتبع التقويم وصفحة الحجز المنطقة الزمنية لنشاطك التجاري."
           }
         },
         "de" : {
@@ -257678,13 +257678,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका कैलेंडर और अपॉइंटमेंट पेज व्यवसाय के समय क्षेत्र के अनुसार चलते हैं।"
+            "value" : "आपका कैलेंडर और बुकिंग पेज व्यवसाय के समय क्षेत्र के अनुसार चलते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kalender dan halaman janji temumu mengikuti zona waktu bisnis."
+            "value" : "Kalender dan halaman pemesananmu mengikuti zona waktu bisnis."
           }
         },
         "it" : {
@@ -258794,7 +258794,7 @@
       }
     },
     "toast.action.undo" : {
-      "comment" : "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). Keep it one short word; fr/it avoid nothing here but read it next to 'cancelled' visits, so it must read as undo, not cancel (translator).",
+      "comment" : "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -288104,7 +288104,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Juga di halaman janji temu saya"
+            "value" : "Juga di halaman pemesanan saya"
           }
         },
         "it" : {
@@ -288194,7 +288194,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Siapa pun yang membuka halaman janji temumu bisa melihatnya. Pilih ini hanya untuk salon atau studio."
+            "value" : "Siapa pun yang membuka halaman pemesananmu bisa melihatnya. Pilih ini hanya untuk salon atau studio."
           }
         },
         "it" : {

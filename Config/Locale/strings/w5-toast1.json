@@ -16,7 +16,7 @@
  "strings": [
   [
    "toast.action.undo",
-   "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). Keep it one short word; fr/it avoid nothing here but read it next to 'cancelled' visits, so it must read as undo, not cancel (translator).",
+   "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit.",
    "Undo",
    "Desfazer",
    "Desfazer",
@@ -146,7 +146,7 @@
    "catalog.sample.toast.problem",
    "Design Catalog sample (DEBUG only): a problem toast, nothing was saved.",
    "Couldn't save that change",
-   "Não deu para salvar a alteração",
+   "Não foi possível salvar a alteração",
    "Não foi possível guardar a alteração",
    "No se pudo guardar el cambio",
    "No se ha podido guardar el cambio",

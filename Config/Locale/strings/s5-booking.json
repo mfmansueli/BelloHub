@@ -1485,9 +1485,9 @@
    "Votre lien de réservation",
    "Dein Buchungslink",
    "Randevu bağlantınız",
-   "Tautan janji temu kamu",
-   "आपका अपॉइंटमेंट लिंक",
-   "رابط المواعيد الخاص بك"
+   "Tautan pemesanan kamu",
+   "आपका बुकिंग लिंक",
+   "رابط الحجز الخاص بك"
   ],
   [
    "bookingSettings.link.noAddress",

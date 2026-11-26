@@ -167,6 +167,13 @@ STYLE_RULES = [
     # LANG-12 (glossary "free registration"): the ten free clients are counted as registrations everywhere.
     ("it", "all", r"(?i)\bclienti gratuiti\b", "LANG-12 it: registrazioni gratuite (glossary)"),
     ("hi", "app", r"मुफ़्त पंजीकरण", "LANG-12 hi: मुफ़्त रजिस्ट्रेशन in the app (glossary); पंजीकरण stays for a licence and in legal texts"),
+    ("es", "all", r"(?i)\bregistros? gratis\b", "LANG-12 es: registros gratuitos in Spain (glossary); gratis is es-MX's word"),
+    # LANG-15 (glossary "booking link" / "booking page", copywriter 2026-11-26): the link carries the page's word.
+    ("id", "all", r"(?i)\btautan janji temu", "LANG-15 id: tautan pemesanan (glossary)"),
+    # On the client pages "halaman janji temu" is the client's own appointment page (Bk-9), another page.
+    ("id", "app", r"(?i)\bhalaman janji temu", "LANG-15 id: the booking page is halaman pemesanan (glossary)"),
+    ("hi", "all", r"अपॉइंटमेंट (लिंक|पेज)", "LANG-15 hi: बुकिंग लिंक / बुकिंग पेज (glossary)"),
+    ("ar", "all", r"(رابط|صفحة) المواعيد", "LANG-15 ar: رابط الحجز / صفحة الحجز (glossary)"),
     # LANG-14 (docs/07 §4.5): Turkish question particles and case suffixes follow the vowel of the word before them,
     # so they never sit right after a name placeholder (Ayşe mi, Burcu mu): "için mi", "adına mı", "adlı müşteri".
     ("tr", "all", r"(%(\d+\$)?@|\{\w+\}) m[iıuü]\b", "LANG-14 tr: no question particle right after a placeholder"),
