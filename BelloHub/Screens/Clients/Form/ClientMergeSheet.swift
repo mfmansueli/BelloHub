@@ -142,7 +142,7 @@ struct ClientMergeSheet: View {
         return LocalizedStringResource(
             "clientMerge.confirmMessage",
             defaultValue: """
-            Records, photos and notes of \(from) move to \(into). The profile of \(from) is removed. \
+            Records, photos and notes of \(from) move to \(into). That profile is removed. \
             This cannot be undone.
             """
         ).localized(in: locale)

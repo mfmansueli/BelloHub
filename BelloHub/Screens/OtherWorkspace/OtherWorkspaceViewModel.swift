@@ -47,7 +47,7 @@ final class OtherWorkspaceViewModel {
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "otherWorkspace.erase.error",
-                defaultValue: "We could not erase this iPhone's workspace. Try again."
+                defaultValue: "Could not erase the other workspace. Try again."
             ))
         }
     }

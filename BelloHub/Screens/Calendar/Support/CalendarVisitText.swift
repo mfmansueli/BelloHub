@@ -23,7 +23,7 @@ struct CalendarVisitText {
         case .booked: LocalizedStringResource("calendar.visit.status.booked", defaultValue: "Booked")
         case .confirmed: LocalizedStringResource("calendar.visit.status.confirmed", defaultValue: "Confirmed")
         case .completed: LocalizedStringResource("calendar.visit.status.completed", defaultValue: "Completed")
-        case .cancelled: LocalizedStringResource("calendar.visit.status.cancelled", defaultValue: "Cancelled")
+        case .cancelled: LocalizedStringResource("calendar.visit.status.cancelled", defaultValue: "Canceled")
         case .noShow: LocalizedStringResource("calendar.visit.status.noShow", defaultValue: "No-show")
         }
     }

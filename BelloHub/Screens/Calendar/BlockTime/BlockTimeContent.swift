@@ -245,7 +245,7 @@ struct BlockTimeContent: View {
         }
         let count = viewModel.affectedVisits.count
         return Text(LocalizedStringResource(
-            "blockTime.saveAndCancel", defaultValue: "Block and cancel \(count) visits"
+            "blockTime.saveAndCancel", defaultValue: "Block and cancel \(count) appointments"
         ).localized(in: locale))
     }
 

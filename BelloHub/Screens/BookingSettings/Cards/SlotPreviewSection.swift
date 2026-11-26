@@ -98,7 +98,7 @@ struct SlotPreviewSection: View {
             if !preview.alsoBookable.isEmpty {
                 Text(LocalizedStringResource(
                     "bookingSettings.preview.alsoBookable",
-                    defaultValue: "Also bookable with “Show all times”: \(alsoText(preview))"
+                    defaultValue: "Also bookable, one tap away: \(alsoText(preview))"
                 ).localized(in: locale))
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("bookingSettings.preview.alsoBookable")

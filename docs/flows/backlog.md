@@ -5,7 +5,7 @@ outcome, P2 heavy or unclear, P3 polish. Update the status in the same change th
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| COPY-01 | Strings (ar) | The Arabic catalog mixes masculine and feminine commands to the professional (~90 masculine, ~35 feminine): pick one address and apply it everywhere | P2 | rule decided (docs/07 §4.1, check-strings COPY-01); applied except the COPY_PENDING keys of s10-account, s7-record, s8-inbox-unopened and web/src/i18n | docs/agent-notes/flow-copy2.md |
+| COPY-01 | Strings (ar) | The Arabic catalog mixes masculine and feminine commands to the professional (~90 masculine, ~35 feminine): pick one address and apply it everywhere | P2 | rule decided (docs/07 §4.1, check-strings COPY-01); fixed: applied everywhere, COPY_PENDING empty (w5-c0 93e15f6d; Arabic drafts await the translator's native pass) | docs/agent-notes/flow-copy2.md |
 | COPY-02 | Strings (pt-BR) | The client record is both "ficha" and "registro"; the glossary says "Registro" | P2 | rule decided (docs/07 §4.2); 🔧 c72779a0 removed the last prontuário and COPY_PENDING entries (incident.*, recordHistory.*, exportRecord.*) | docs/agent-notes/flow-copy2.md |
 | COPY-03 | Strings | Texts about an iCloud copy "yet" (privacy.where.icloud.subtitle, help.topic.whereData.answer) hint at an unshipped feature | P2 | done (flow-copy2: no "yet"; says how records reach a new iPhone) | docs/agent-notes/flow-copy2.md |
 

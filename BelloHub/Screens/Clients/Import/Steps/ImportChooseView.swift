@@ -109,7 +109,7 @@ struct ImportChooseView: View {
             }
         } header: {
             Text(LocalizedStringResource(
-                "import.skipped.title", defaultValue: "\(viewModel.skippedEntries.count) skipped"
+                "import.skipped.title", defaultValue: "Entries skipped: \(viewModel.skippedEntries.count)"
             ).localized(in: locale))
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2).textCase(nil)
                 .accessibilityAddTraits(.isHeader)
@@ -147,7 +147,7 @@ struct ImportChooseView: View {
     private var selectionCount: some View {
         Text(LocalizedStringResource(
             "import.choose.count",
-            defaultValue: "\(viewModel.selection.count) of \(viewModel.readyEntries.count) selected"
+            defaultValue: "Selected: \(viewModel.selection.count) of \(viewModel.readyEntries.count)"
         ).localized(in: locale))
             .font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("importClients.selectionCount")

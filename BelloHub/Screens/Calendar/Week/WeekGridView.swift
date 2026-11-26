@@ -158,7 +158,7 @@ struct WeekGridView: View {
     private func headingLabel(_ layout: CalendarDayLayout) -> String {
         let count = layout.visits.count
         let visits = String(localized: LocalizedStringResource(
-            "calendar.week.visitCount", defaultValue: "\(count) visits", locale: formatters.locale
+            "calendar.week.visitCount", defaultValue: "\(count) appointments", locale: formatters.locale
         ))
         return "\(formatters.weekdayDayMonth(layout.day)), \(visits)"
     }
