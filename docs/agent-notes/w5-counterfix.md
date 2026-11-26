@@ -23,12 +23,15 @@ different defaults than the session was the bug at the root.
   Tests: `HomeViewModelTests.registrationCard` (a Home built again reads the same dismissals),
   `ClientRegistrationServiceTests.nudgeDismissalsFollowTheStore`.
 
-## In progress / left
+## Tests (after merging flow-completeness 6050b8e6)
 
-- Not yet run: `scripts/test.sh fast`, then `only` ClientsUITests, HomeUITests, ImportClientsUITests. The first fast
-  run stopped with "No space left on device" (the Mac's data volume had 137 MiB free: about 60 GB of build/ folders in
-  old worktrees, 73 GB of simulators, 24 GB of ~/Library DerivedData). Nothing was deleted: that is the owner's call.
-- Then merge flow-completeness, rerun fast, mark FT-12 rows.
+- 0e2b180b merge; 5df8cc8a SwiftLint follow-up (no new warnings: nudge test in `ClientRegistrationNudgeTests`, shorter
+  `AppDependencies` builders).
+- `scripts/test.sh fast`: 3150 passed, 0 warnings.
+- `scripts/test.sh only` ClientsUITests, HomeUITests, ImportClientsUITests: 19 passed, including
+  `testTheFreeRegistrationCounterOnHomeAndClientsOpensPlan`, on the base simulator that still holds the stale
+  `.standard` dismissal.
+- FT-12 marked in docs/plans/wave-5.md. No docs/flows row names the Home card, so no flow row changed.
 
 ## Seen, not fixed (out of scope)
 
