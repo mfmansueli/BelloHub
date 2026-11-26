@@ -70,7 +70,7 @@ final class ClientsAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("newClient.nameField").waitForExistence(timeout: 5))
         try audit(app, "\(tag) new client with the name missing")
         app.tapButton("newClient.cancelButton")
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 5), "\(tag) back on the list")
+        XCTAssertTrue(app.waitForClientRow(), "\(tag) back on the list")
     }
 
     private func auditProfile(_ app: XCUIApplication, tag: String) throws {

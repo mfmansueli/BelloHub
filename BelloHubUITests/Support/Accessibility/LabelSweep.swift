@@ -10,6 +10,8 @@ import XCTest
 enum LabelSweep {
     static let separators: Set<Character> = ["\u{00B7}", "\u{2022}", "\u{22C5}"]
     static let isolates: ClosedRange<UInt32> = 0x2066...0x2069
+    /// The left-to-right, right-to-left and Arabic letter marks, invisible like the isolates.
+    static let directionMarks: Set<UInt32> = [0x200E, 0x200F, 0x061C]
 
     /// The label rules this element breaks.
     static func problems(of element: AuditedElement) -> [LabelRule] {
@@ -41,9 +43,12 @@ enum LabelSweep {
 
     /// A control she taps that answers in less than `minimum` points on its shorter side (one point of tolerance for
     /// the hairline rounding of frames).
+    /// A link that is an address written in a sentence (a policy's web or e-mail address) is left out too: WCAG 2.5.8
+    /// exempts targets inline in text, whose size the line of text sets.
     static func isOutOfReach(_ element: AuditedElement, minimum: CGFloat) -> Bool {
         guard element.isControl, element.isEnabled, !element.isInSystemBar, !element.isSystemSized,
               !element.frame.isEmpty else { return false }
+        if element.type == .link, isAddress(element.label) { return false }
         return min(element.frame.width, element.frame.height) < minimum - 1
     }
 
@@ -56,12 +61,20 @@ enum LabelSweep {
     /// A catalog key or an identifier: words joined by dots with no space ("home.greeting", "clients.row.3"), or the
     /// element's own identifier. A web address ("bellohub.app") is a real thing to read and is left alone.
     static func looksLikeIdentifier(_ label: String, identifier: String) -> Bool {
+        if isAddress(label) { return false }
         if !identifier.isEmpty, label == identifier, identifier.contains(".") { return true }
         guard label.range(of: "^[a-z][A-Za-z0-9]*(\\.[A-Za-z0-9]+)+$", options: .regularExpression) != nil else {
             return false
         }
         let domain = "\\.(app|com|net|org|io|br|pt|de|it|fr|es|mx|uk|tr|id|in)$"
         return label.range(of: domain, options: .regularExpression) == nil
+    }
+
+    /// A web or e-mail address, read as it is written.
+    static func isAddress(_ text: String) -> Bool {
+        let mail = "^\\S+@\\S+\\.\\S+$"
+        if text.contains("://") || text.hasPrefix("mailto:") { return true }
+        return text.range(of: mail, options: .regularExpression) != nil
     }
 
     /// An emoji drawn as one: a scalar shown as emoji by default, or one turned into an emoji by VS16. Digits and "#"
@@ -101,7 +114,7 @@ enum LabelSweep {
 
     private static func normalized(_ text: String) -> String {
         let kept = text.lowercased().unicodeScalars.map { scalar -> String in
-            if isolates.contains(scalar.value) { return "" }
+            if isolates.contains(scalar.value) || directionMarks.contains(scalar.value) { return "" }
             return CharacterSet.punctuationCharacters.contains(scalar) ? " " : String(scalar)
         }.joined()
         return kept.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")

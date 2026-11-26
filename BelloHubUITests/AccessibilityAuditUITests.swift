@@ -150,7 +150,7 @@ final class AccessibilityAuditUITests: XCTestCase {
             arguments: ["-uiSeed", "clients", "-uiCalendar", "-uiCalendarVisits"]
         )
         app.openClientsTab()
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 15), "\(tag) client list")
+        XCTAssertTrue(app.waitForClientRow(timeout: 15), "\(tag) client list")
         try audit(app, "\(tag) clients")
         // In pt-BR at AX5 the win-back card fills the screen and the list (a lazy collection) drops the rows below
         // it from the tree while the audit runs: scroll until one is there again.

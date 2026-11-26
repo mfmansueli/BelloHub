@@ -51,9 +51,9 @@ extension XCUIApplication {
         let onScreen = elements.filter { geometry.isFullyVisible($0.frame) && !geometry.isUnderKeyboard($0.frame) }
         for element in onScreen {
             for rule in LabelSweep.problems(of: element) {
-                findings.append(
-                    AuditFinding(screen: screen, rule: .label(rule), element: element, detail: element.label)
-                )
+                let shown = element.childTexts.joined(separator: " | ")
+                let detail = rule == .labelInName ? "shows \(shown)" : element.label
+                findings.append(AuditFinding(screen: screen, rule: .label(rule), element: element, detail: detail))
             }
             let size = options.reach(for: element)
             if LabelSweep.isOutOfReach(element, minimum: size.rawValue) {

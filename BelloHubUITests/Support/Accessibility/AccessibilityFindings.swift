@@ -11,7 +11,7 @@ import Foundation
 /// docs/plans/accessibility-findings.md: the slice that fixes it deletes the entry in the same change, and the suite
 /// then proves the fix. Never add an entry to make a new failure pass: fix it, or list it there first with its size.
 enum AccessibilityFindings {
-    static let known: [KnownFinding] = homeCalendarAlerts + clientsRecordsOnboarding
+    static let known: [KnownFinding] = homeCalendarAlerts + clientsRecordsOnboarding + designSystem
 
     /// F1: Home, Calendar, Alerts and the visit screens they open.
     private static let homeCalendarAlerts: [KnownFinding] = [
@@ -49,7 +49,33 @@ enum AccessibilityFindings {
             element: "incident.visitPicker|recordHistory.correction.fieldPicker|onboarding.services.firstMenu"
                 + "|onboarding.services.durationMenu"
         ),
-        KnownFinding(id: "F2-10", screen: "about", rule: "label.emoji")
+        KnownFinding(id: "F2-10", screen: "about", rule: "label.emoji"),
+        KnownFinding(
+            id: "F2-11", screen: "services|add-ons|products|credentials|quick replies|availability|record fields"
+                + "|stop confirmation|profile, |knowledge|recovery key",
+            rule: "dynamicType", detail: "partially unsupported"
+        ),
+        KnownFinding(id: "F2-12", screen: "stop confirmation", rule: "header"),
+        KnownFinding(id: "F2-13", screen: "camera", rule: "hitRegion", element: "treatmentFlow.camera.flashToggle"),
+        KnownFinding(id: "F2-14", screen: "tag sheet|field sheet", rule: "label.emptyLabel",
+                     sizes: [CGSize(width: 134, height: 44)]),
+        KnownFinding(id: "F2-15", screen: "", rule: "reach", element: "treatmentFlow.|visitForm."),
+        KnownFinding(
+            id: "F2-16", screen: "", rule: "reach",
+            element: "addOnEditor.minutesMenu|availability.breakSheet.appliesPicker|availability.bufferPicker"
+                + "|availability.dayOffSheet.kindPicker|importClients.mapping.|languageRegion.appLanguageMenu"
+                + "|privacy.lockAfterMenu|serviceEditor.durationMenu|serviceEditor.patchHoursMenu"
+                + "|workplace.countryPicker"
+        ),
+        KnownFinding(id: "F2-17", screen: "choose contacts", rule: "reach", element: "importClients.selectAllButton"),
+        KnownFinding(id: "F2-18", screen: "mapping", rule: "label.labelInName", element: "importClients.mapping.")
+    ]
+
+    /// D: the Design System's own components, in the catalog.
+    private static let designSystem: [KnownFinding] = [
+        KnownFinding(id: "D-01", screen: "catalog components", rule: "reach", sizes: [
+            CGSize(width: 37, height: 44), CGSize(width: 41, height: 44)
+        ])
     ]
 
     /// Label rules reported (`A11Y-DEFERRED` lines) but not failing yet, with the slice whose change makes them pass.

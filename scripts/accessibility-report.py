@@ -6,17 +6,31 @@ Run the audits with TEST_RUNNER_AUDIT_REPORT=1 (every finding is printed, nothin
 It reads the A11Y-FINDING lines from each bundle's action log and prints one row per screen, rule and element, with
 the localizations and text sizes it was seen in. --tsv prints the raw lines instead.
 """
+import glob
 import json
+import os
 import subprocess
 import sys
 from collections import OrderedDict
 
 
+def staged_lines(bundle):
+    """A run stopped before it finished leaves no action log, only the runners' output under Staging/."""
+    found = []
+    for path in glob.glob(os.path.join(bundle, "Staging", "**", "StandardOutputAndStandardError*.txt"), recursive=True):
+        with open(path, encoding="utf-8", errors="replace") as handle:
+            found.extend(line.rstrip("\n") for line in handle if line.startswith("A11Y-"))
+    return found
+
+
 def lines_of(bundle):
-    raw = subprocess.run(
+    result = subprocess.run(
         ["xcrun", "xcresulttool", "get", "log", "--path", bundle, "--type", "action"],
-        capture_output=True, text=True, check=True,
-    ).stdout
+        capture_output=True, text=True,
+    )
+    if result.returncode != 0:
+        return staged_lines(bundle)
+    raw = result.stdout
     found = []
 
     def walk(node):

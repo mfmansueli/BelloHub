@@ -130,6 +130,24 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertFalse(LabelSweep.isSystemDrawnShape(middle, type: .button, identifier: "", in: window))
     }
 
+    func testAnAddressInASentenceIsNeitherAnIdentifierNorOutOfReach() {
+        let line = CGRect(x: 0, y: 0, width: 159, height: 22)
+        let link = makeElement(type: .link, label: "https://bellohub.app", frame: line)
+        XCTAssertTrue(LabelSweep.problems(of: link).isEmpty)
+        XCTAssertFalse(LabelSweep.isOutOfReach(link, minimum: ReachSize.standard.rawValue))
+        let mail = makeElement(type: .link, label: "help@bellohub.app", frame: line)
+        XCTAssertFalse(LabelSweep.isOutOfReach(mail, minimum: ReachSize.standard.rawValue))
+        let more = makeElement(type: .link, label: "Read more", frame: CGRect(x: 0, y: 0, width: 80, height: 22))
+        XCTAssertTrue(LabelSweep.isOutOfReach(more, minimum: ReachSize.standard.rawValue))
+    }
+
+    func testAKnownFindingWithNoScreenMatchesEveryScreen() {
+        let known = KnownFinding(id: "F2-15", screen: "", rule: "reach", element: "treatmentFlow.")
+        let chip = makeElement(identifier: "treatmentFlow.form.field.a", type: .button)
+        let finding = AuditFinding(screen: AuditScreen("hi review"), rule: .reach(.glove), element: chip, detail: "")
+        XCTAssertTrue(known.matches(finding))
+    }
+
     func testAvatarInitialsMayKeepTheirSize() {
         let initials = makeElement(label: "MS", frame: CGRect(x: 338, y: 300, width: 44, height: 44))
         XCTAssertNotNil(dismissal(.dynamicType, initials))

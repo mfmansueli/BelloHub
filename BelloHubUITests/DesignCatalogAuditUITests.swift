@@ -43,8 +43,11 @@ final class DesignCatalogAuditUITests: XCTestCase {
                               "\(locale) \(section) did not render")
                 let tag = AuditRun.tag(locale: locale, largestText: largestText)
                 // The catalog is one long sample page under a debug launch flag, with no screen heading of its own.
+                // It sets its own text size (its size switch, `DesignCatalogView` `.dynamicTypeSize`), so the Dynamic
+                // Type audit reads every sample as "unsupported"; the screens' own audits measure Dynamic Type.
                 var options = AuditOptions()
                 options.needsHeader = false
+                options.exceptions.custom = { kind, _ in kind == .dynamicType }
                 try app.auditAccessibility("\(tag) catalog \(section)", options)
                 app.terminate()
             }

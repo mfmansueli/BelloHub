@@ -21,6 +21,8 @@ struct KnownFinding {
     /// Only elements of these sizes (one point either way): an element with no identifier and no label, such as a
     /// toolbar item with no name, is told apart by its size.
     var sizes: [CGSize] = []
+    /// Only findings whose detail contains this ("partially unsupported"). Empty: any.
+    var detail = ""
     /// Only in these localizations; `nil`: in all.
     var locales: Set<String>?
     /// Only at the largest text size.
@@ -31,6 +33,7 @@ struct KnownFinding {
               Self.any(screen, { finding.screen.name.contains($0) }) else { return false }
         if let locales, !locales.contains(finding.screen.locale) { return false }
         if largestTextOnly, !finding.screen.largestText { return false }
+        if !detail.isEmpty, !finding.detail.contains(detail) { return false }
         if !sizes.isEmpty {
             guard let frame = finding.element?.frame, sizes.contains(where: { Self.isClose($0, frame.size) }) else {
                 return false
@@ -44,7 +47,7 @@ struct KnownFinding {
     }
 
     private static func any(_ alternatives: String, _ test: (String) -> Bool) -> Bool {
-        alternatives.split(separator: "|").map(String.init).contains(where: test)
+        alternatives.split(separator: "|", omittingEmptySubsequences: false).map(String.init).contains(where: test)
     }
 
     private static func isClose(_ size: CGSize, _ other: CGSize) -> Bool {
