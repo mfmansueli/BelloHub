@@ -25,21 +25,21 @@ final class InterfaceLanguageUITests: XCTestCase {
     func testBrazilianPortugueseAppliesEverywhere() {
         check(Expected(
             menuItem: "Português (Brasil)", appLanguageSection: "Idioma do app", screenTitle: "Idioma e região",
-            locked: "O Bello Hub está bloqueado.", firstTab: "Início"
+            locked: "O Bello Hub está bloqueado", firstTab: "Início"
         ))
     }
 
     func testEuropeanPortugueseAppliesEverywhere() {
         check(Expected(
             menuItem: "Português (Portugal)", appLanguageSection: "Idioma da app", screenTitle: "Idioma e região",
-            locked: "O Bello Hub está bloqueado.", firstTab: "Início"
+            locked: "O Bello Hub está bloqueado", firstTab: "Início"
         ))
     }
 
     func testGermanAppliesEverywhere() {
         check(Expected(
             menuItem: "Deutsch", appLanguageSection: "Sprache der App", screenTitle: "Sprache und Region",
-            locked: "Bello Hub ist gesperrt.", firstTab: "Start"
+            locked: "Bello Hub ist gesperrt", firstTab: "Start"
         ))
     }
 

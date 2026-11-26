@@ -26,6 +26,14 @@ final class InboxUITests: XCTestCase {
         XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "no outcome")
         XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
 
+        // HOME-04: the screen does not end on a sentence: Open visit and Message are there once the visit arrived.
+        XCTAssertTrue(app.buttons["bookingRequest.next.message"].waitForExistence(timeout: 10), "no Message")
+        let openVisit = app.buttons["bookingRequest.next.openVisit"]
+        XCTAssertTrue(openVisit.waitForExistence(timeout: 10), "no Open visit")
+        openVisit.tap()
+        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 5), "the visit did not open")
+        app.goBack()
+
         // Back on Alerts, the request is gone from the list.
         app.goBack()
         XCTAssertTrue(app.element("alerts.subtitle").waitForExistence(timeout: 5))
@@ -74,6 +82,28 @@ final class InboxUITests: XCTestCase {
 
         XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "Lara was not accepted")
         XCTAssertFalse(app.buttons["bookingRequest.acceptButton"].exists, "the answer buttons stayed")
+    }
+
+    /// HOME-04: Decline e-mails the client, so it asks first and offers to suggest another time instead.
+    func testDecliningABookingRequestAsksFirst() {
+        let app = launchedOnAlerts()
+        app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
+        XCTAssertTrue(app.element("bookingRequest.client").waitForExistence(timeout: 5))
+
+        app.tapButton("bookingRequest.declineButton")
+        app.tapButton("bookingRequest.declineSuggestButton")
+        XCTAssertTrue(
+            app.buttons["bookingRequest.suggest.sendButton"].waitForExistence(timeout: 5),
+            "Suggest instead did not open the suggestion"
+        )
+        app.tapButton("bookingRequest.suggest.closeButton")
+
+        // Decline, confirmed: the request ends declined and only a message is offered.
+        app.tapButton("bookingRequest.declineButton")
+        app.tapButton("bookingRequest.declineConfirmButton")
+        XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "no outcome")
+        XCTAssertTrue(app.buttons["bookingRequest.next.message"].waitForExistence(timeout: 5), "no Message")
+        XCTAssertFalse(app.buttons["bookingRequest.next.openVisit"].exists, "Open visit after a decline")
     }
 
     func testAcceptingARescheduleRequest() {

@@ -244,7 +244,8 @@ extension RootView {
     @ViewBuilder
     private var stage: some View {
         if !vault.isAvailable {
-            StorageUnavailableView()
+            // Try again (ENTRY-08): once the store opens, the launch path runs again so her profile loads from it.
+            StorageUnavailableView { if vault.reopen() { await model.start() } }
         } else {
             switch model.stage {
             case .loading:

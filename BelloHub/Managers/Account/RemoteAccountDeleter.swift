@@ -27,6 +27,12 @@ struct RemoteAccountDeleter: AccountDeleting {
         return Self.outcome(appleRevocation: answer.appleRevocation, sentAppleCode: code != nil)
     }
 
+    /// `previewAccountDeletion`: the count the delete offer step shows (ENTRY-04).
+    func upcomingBookingsToCancel() async throws -> Int {
+        let answer: Preview = try await client.call("previewAccountDeletion", PreviewBody())
+        return max(0, answer.upcomingBookings)
+    }
+
     /// `"skipped"` without a code is a phone account (nothing to revoke). With a code it means the Apple key is not
     /// configured on that server, so the grant is still alive and she is told to revoke it in Settings.
     static func outcome(appleRevocation: String, sentAppleCode: Bool) -> AccountDeletionOutcome {
@@ -43,6 +49,13 @@ struct RemoteAccountDeleter: AccountDeleting {
     private struct Body: Encodable {
         let confirm: Bool
         let appleAuthorizationCode: String?
+    }
+
+    /// The strict schema takes an empty object.
+    private struct PreviewBody: Encodable {}
+
+    private struct Preview: Decodable {
+        let upcomingBookings: Int
     }
 
     private struct Answer: Decodable {
