@@ -291,6 +291,14 @@ legal rule of §4.6, now in the app): *mi / mı / mu / mü* follows the name's l
 Burcu or Can. Write *Bu randevu %@ için mi?*, *%@ adlı müşterinin dosyasında*. A `LANG-14` rule fails on a particle
 after `%@` or `{name}`.
 
+**LANG-15 (decided 2026-11-26, copywriter w5-copy3): the booking link carries the booking page's word.** The link
+opens the page, and the page was already *halaman pemesanan / बुकिंग पेज / صفحة الحجز* in some forty keys, while the
+link was split between *tautan janji temu / अपॉइंटमेंट लिंक / رابط المواعيد* (the glossary) and *tautan pemesanan /
+बुकिंग लिंक / رابط الحجز* (Help, Account, onboarding, the Help page). Now id *tautan pemesanan*, hi *बुकिंग लिंक*, ar
+*رابط الحجز* everywhere (glossary rows "booking link" and the new "booking page"). On the client pages id *halaman janji
+temu* stays for the client's own appointment page (Bk-9), another page. `LANG-15` rules fail on the old forms, and es
+*registros gratis* fails in Spain (LANG-12: *registros gratuitos*; *gratis* is es-MX's word).
+
 **Status words and smaller decisions (2026-11-26):**
 - hi *अपॉइंटमेंट* is feminine, as in the rest of the catalog (*बुक हो गई, रद्द कर दी गई, पिछली अपॉइंटमेंट, सहेजी गई*);
   bk9.status.past stays *पिछली अपॉइंटमेंट*.
