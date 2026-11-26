@@ -1,0 +1,82 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "toast.settings.saveFailed",
+   "Toast (problem) on every settings screen when a switch, picker or rule could not be saved; the control went back and the toast offers Try again. At most 40 characters in English, no names.",
+   "Couldn't save that change",
+   "Não foi possível salvar a alteração",
+   "Não foi possível guardar a alteração",
+   "No se pudo guardar el cambio",
+   "No se ha podido guardar el cambio",
+   "Impossibile salvare la modifica",
+   "Impossible d'enregistrer la modification",
+   "Änderung konnte nicht gespeichert werden",
+   "Değişiklik kaydedilemedi",
+   "Perubahan tidak bisa disimpan",
+   "बदलाव सहेजा नहीं जा सका",
+   "تعذّر حفظ التغيير"
+  ],
+  [
+   "toast.settings.saved",
+   "VoiceOver announcement (and short toast) after a settings field she typed was saved. One word.",
+   "Saved",
+   "Salvo",
+   "Guardado",
+   "Guardado",
+   "Guardado",
+   "Salvato",
+   "Enregistré",
+   "Gespeichert",
+   "Kaydedildi",
+   "Tersimpan",
+   "सहेजा गया",
+   "تم الحفظ"
+  ],
+  [
+   "toast.settings.linkCopied",
+   "VoiceOver announcement after she copied her booking link (the button label already reads Copied).",
+   "Link copied",
+   "Link copiado",
+   "Link copiado",
+   "Enlace copiado",
+   "Enlace copiado",
+   "Link copiato",
+   "Lien copié",
+   "Link kopiert",
+   "Bağlantı kopyalandı",
+   "Link disalin",
+   "लिंक कॉपी हो गया",
+   "تم نسخ الرابط"
+  ],
+  [
+   "toast.settings.copied",
+   "VoiceOver announcement after she copied a ready-made text (not the link).",
+   "Copied",
+   "Copiado",
+   "Copiado",
+   "Copiado",
+   "Copiado",
+   "Copiato",
+   "Copié",
+   "Kopiert",
+   "Kopyalandı",
+   "Disalin",
+   "कॉपी हो गया",
+   "تم النسخ"
+  ]
+ ]
+}
