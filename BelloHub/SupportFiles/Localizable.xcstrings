@@ -10190,7 +10190,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ hat online gebucht und dein Limit für Nichterscheinen schon erreicht"
+            "value" : "%@ hat online gebucht, obwohl dein Limit für Nichterscheinen erreicht ist"
           }
         },
         "en" : {
@@ -10226,7 +10226,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ a réservé en ligne en ayant atteint votre limite d’absences"
+            "value" : "%@ a réservé en ligne après avoir atteint votre limite d’absences"
           }
         },
         "hi" : {
@@ -12056,7 +12056,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato salvato. Riprova."
+            "value" : "Impossibile salvare. Riprova."
           }
         },
         "pt-BR" : {
@@ -12092,7 +12092,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ hat %2$@ gebucht, %3$@, mit der Telefonnummer von %4$@, sie aber nicht bestätigt. Bis du antwortest, kommt nichts, was über diese Buchung gesendet wird, in diese Akte."
+            "value" : "%1$@ hat %2$@ gebucht, %3$@, mit der Telefonnummer von %4$@, die Nummer aber nicht bestätigt. Bis du antwortest, kommt nichts, was über diese Buchung gesendet wird, in diese Akte."
           }
         },
         "en" : {
@@ -12344,7 +12344,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu %@ mi?"
+            "value" : "Bu randevu %@ için mi?"
           }
         }
       }
@@ -12626,13 +12626,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا ترتبط بأي عميل بعد، لذا لا يمكن الاحتفاظ بها في سجل. للاحتفاظ بها، يُرجى اختيار العميل أولًا."
+            "value" : "لا يرتبط بأي عميل بعد، لذا لا يمكن الاحتفاظ به في سجل. للاحتفاظ به، يُرجى اختيار العميل أولًا."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie gehört noch zu keiner Person, deshalb kann sie in keiner Akte bleiben. Um sie zu behalten, wähle zuerst die Person aus."
+            "value" : "Sie ist noch keiner Person zugeordnet und kann deshalb nicht in einer Akte behalten werden. Um sie zu behalten, wähle zuerst die Person aus."
           }
         },
         "en" : {
@@ -12650,7 +12650,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía no está vinculado a ningún cliente, así que no se puede guardar en una ficha. Para guardarlo, primero elige al cliente."
+            "value" : "Todavía no está vinculada a ningún cliente, así que no se puede guardar en una ficha. Para guardarla, primero elige al cliente."
           }
         },
         "es-419" : {
@@ -12716,7 +12716,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حذف هذه المتابعة؟"
+            "value" : "حذف هذا الرد؟"
           }
         },
         "de" : {
@@ -12740,19 +12740,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este seguimiento?"
+            "value" : "¿Eliminar esta respuesta?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este seguimiento?"
+            "value" : "¿Eliminar este check-in?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Eliminar este seguimiento?"
+            "value" : "¿Eliminar este check-in?"
           }
         },
         "fr" : {
@@ -12776,7 +12776,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eliminare questo aggiornamento?"
+            "value" : "Eliminare questo check-in?"
           }
         },
         "pt-BR" : {
@@ -13166,7 +13166,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر الاحتفاظ بالمتابعة. لا تزال هنا، ويمكن المحاولة مرة أخرى."
+            "value" : "تعذّر الاحتفاظ بالرد. لا يزال هنا، ويمكن المحاولة مرة أخرى."
           }
         },
         "de" : {
@@ -13190,19 +13190,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+            "value" : "No se ha podido guardar la respuesta. Sigue aquí para que lo intentes de nuevo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+            "value" : "No se pudo guardar el check-in. Sigue aquí para que lo intentes de nuevo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+            "value" : "No se pudo guardar el check-in. Sigue aquí para que lo intentes de nuevo."
           }
         },
         "fr" : {
@@ -13226,7 +13226,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato possibile conservare l'aggiornamento. È ancora qui, puoi riprovare."
+            "value" : "Non è stato possibile conservare il check-in. È ancora qui, puoi riprovare."
           }
         },
         "pt-BR" : {
@@ -13256,7 +13256,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الحالتين تُزال من التنبيهات ومن الخادم. عند الاحتفاظ بها يبقى ما أرسله العميل في سجله."
+            "value" : "في الحالتين يُزال من التنبيهات ومن الخادم. عند الاحتفاظ به يبقى ما أرسله العميل في سجله."
           }
         },
         "de" : {
@@ -13280,7 +13280,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En cualquier caso, sale de Alertas y del servidor. Si lo guardas, lo que ha enviado el cliente se queda en su ficha."
+            "value" : "En cualquier caso, sale de Alertas y del servidor. Si la guardas, lo que ha enviado el cliente se queda en su ficha."
           }
         },
         "es-419" : {
@@ -13346,7 +13346,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاحتفاظ بهذه المتابعة في سجل %@؟"
+            "value" : "الاحتفاظ بهذا الرد في سجل %@؟"
           }
         },
         "de" : {
@@ -13370,19 +13370,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+            "value" : "¿Guardar esta respuesta en la ficha de %@?"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+            "value" : "¿Guardar este check-in en la ficha de %@?"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+            "value" : "¿Guardar este check-in en la ficha de %@?"
           }
         },
         "fr" : {
@@ -13406,7 +13406,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Conservare questo aggiornamento nella scheda di %@?"
+            "value" : "Conservare questo check-in nella scheda di %@?"
           }
         },
         "pt-BR" : {
@@ -13424,7 +13424,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu durum bildirimi %@ dosyasında saklansın mı?"
+            "value" : "Bu durum bildirimi %@ adlı müşterinin dosyasında saklansın mı?"
           }
         }
       }
@@ -13796,7 +13796,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متابعة بعد الزيارة"
+            "value" : "رد بعد الزيارة"
           }
         },
         "de" : {
@@ -13820,19 +13820,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimiento después de la visita"
+            "value" : "Respuesta tras la visita"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimiento después de la visita"
+            "value" : "Check-in después de la visita"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimiento después de la visita"
+            "value" : "Check-in después de la visita"
           }
         },
         "fr" : {
@@ -13856,7 +13856,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiornamento dopo la visita"
+            "value" : "Check-in dopo la visita"
           }
         },
         "pt-BR" : {
@@ -13874,7 +13874,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ziyaret sonrası durum"
+            "value" : "Ziyaret sonrası durum bildirimi"
           }
         }
       }
@@ -15098,7 +15098,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On dirait %@. Seuls le numéro de téléphone ou le nom correspondent : vérifiez d'abord qu'il s'agit du bon client."
+            "value" : "On dirait %@. Seul le numéro de téléphone ou le nom correspond : vérifiez d'abord qu'il s'agit du bon client."
           }
         },
         "hi" : {
@@ -16202,7 +16202,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "De %1$@, %2$@. Este número não confere com o cadastrado, então nada pode ser enviado nem apagado por aqui."
+            "value" : "De %1$@, %2$@. Este número não corresponde ao do cadastro, então nada pode ser enviado nem apagado por aqui."
           }
         },
         "pt-PT" : {
@@ -16970,19 +16970,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido abrir una ficha"
+            "value" : "No se ha podido abrir una ficha de salud"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo abrir una ficha"
+            "value" : "No se pudo abrir una ficha de salud"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo abrir una ficha"
+            "value" : "No se pudo abrir una ficha de salud"
           }
         },
         "fr" : {
@@ -17006,19 +17006,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non è stato possibile aprire una scheda"
+            "value" : "Non è stato possibile aprire una scheda sanitaria"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir uma ficha"
+            "value" : "Não foi possível abrir uma ficha de saúde"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir uma ficha"
+            "value" : "Não foi possível abrir uma ficha de saúde"
           }
         },
         "tr" : {
@@ -23114,7 +23114,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन यह समय आपके बुकिंग पेज पर पहले से बुक है। नीचे समय बदलें चुनें और क्लाइंट से नया समय पक्का करें।"
+            "value" : "यह अपॉइंटमेंट iPhone पर सहेजी गई है, लेकिन यह समय आपके बुकिंग पेज पर पहले से बुक है। नीचे समय बदलें चुनें और क्लाइंट से नया समय पक्का करें।"
           }
         },
         "id" : {
@@ -23294,7 +23294,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन आपके बुकिंग पेज पर नहीं जुड़ा, इसलिए क्लाइंट के पास अभी इसका ऑनलाइन लिंक नहीं है। फिर कोशिश करें।"
+            "value" : "यह अपॉइंटमेंट iPhone पर सहेजी गई है, लेकिन आपके बुकिंग पेज पर नहीं जुड़ी, इसलिए क्लाइंट के पास अभी इसका ऑनलाइन लिंक नहीं है। फिर कोशिश करें।"
           }
         },
         "id" : {
@@ -33674,7 +33674,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık ve onayları aç"
+            "value" : "Sağlık ve onamları aç"
           }
         }
       }
@@ -43028,7 +43028,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट अपने साथ किसी दोस्त या रिश्तेदार को ला सकते हैं। अपॉइंटमेंट एक के बाद एक होते हैं और समय जुड़ता जाता है।"
+            "value" : "क्लाइंट अपने साथ किसी दोस्त या रिश्तेदार को ला सकते हैं। अपॉइंटमेंट एक के बाद एक होती हैं और समय जुड़ता जाता है।"
           }
         },
         "id" : {
@@ -63506,7 +63506,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Visite, schede, foto, schede sanitarie e note escono da questo iPhone, e anche il server delle prenotazioni dimentica questa persona. Non si può annullare. Esporta prima se ti è stata chiesta una copia."
+            "value" : "Visite, schede trattamento, foto, schede sanitarie e note escono da questo iPhone, e anche il server delle prenotazioni dimentica questa persona. Non si può annullare. Esporta prima se ti è stata chiesta una copia."
           }
         },
         "pt-BR" : {
@@ -71984,7 +71984,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Form bağlantısı, randevu sayfanızdaki bir randevuyla gelir. Bu müşteri için randevu bulunamadı ya da çevrimdışısınız. Randevuda kendi formunuzu kullanıp fotoğrafını veya dosyasını Sağlık ve onaylar bölümünde saklayabilirsiniz."
+            "value" : "Form bağlantısı, randevu sayfanızdaki bir randevuyla gelir. Bu müşteri için randevu bulunamadı ya da çevrimdışısınız. Randevuda kendi formunuzu kullanıp fotoğrafını veya dosyasını Sağlık ve onamlar bölümünde saklayabilirsiniz."
           }
         }
       }
@@ -80006,7 +80006,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yalnızca tek tek işaretlediğiniz fotoğraflar ve yalnızca imzalı fotoğraf onayıyla. Dosyadan başka hiçbir şey onlarla gitmez."
+            "value" : "Yalnızca tek tek işaretlediğiniz fotoğraflar ve yalnızca imzalı fotoğraf onamıyla. Dosyadan başka hiçbir şey onlarla gitmez."
           }
         }
       }
@@ -80108,7 +80108,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تسمح الموافقة الموقعة على التصوير بمشاركة الصور التي تختارينها. هذا فقط: تبقى الملاحظات والصحة خاصة."
+            "value" : "تسمح الموافقة الموقعة على التصوير بمشاركة الصور المختارة. هذا فقط: تبقى الملاحظات والصحة خاصة."
           }
         },
         "de" : {
@@ -80186,7 +80186,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmzalı bir fotoğraf onayı seçtiğiniz fotoğrafları paylaşmanıza izin verir. Sadece bunu: notlar ve sağlık bilgileri gizli kalır."
+            "value" : "İmzalı bir fotoğraf onamı seçtiğiniz fotoğrafları paylaşmanıza izin verir. Sadece bunu: notlar ve sağlık bilgileri gizli kalır."
           }
         }
       }
@@ -80276,7 +80276,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "İmzalı fotoğraf onayı yok: tüm fotoğraflar gizli kalır. Bir belgeyi imzalamak dosyanın geri kalanını asla açmaz."
+            "value" : "İmzalı fotoğraf onamı yok: tüm fotoğraflar gizli kalır. Bir belgeyi imzalamak dosyanın geri kalanını asla açmaz."
           }
         }
       }
@@ -80468,7 +80468,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المتابعات"
+            "value" : "الردود بعد الزيارات"
           }
         },
         "de" : {
@@ -80492,19 +80492,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimientos"
+            "value" : "Respuestas tras las visitas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimientos"
+            "value" : "Check-ins"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimientos"
+            "value" : "Check-ins"
           }
         },
         "fr" : {
@@ -80528,7 +80528,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiornamenti dopo le visite"
+            "value" : "Check-in"
           }
         },
         "pt-BR" : {
@@ -89564,7 +89564,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onayı sil"
+            "value" : "Onamı sil"
           }
         }
       }
@@ -89654,7 +89654,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu onay kaydı silinsin mi? Onunla saklanan fotoğraf veya dosya da silinir."
+            "value" : "Bu onam kaydı silinsin mi? Onunla saklanan fotoğraf veya dosya da silinir."
           }
         }
       }
@@ -91184,7 +91184,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onayı kaydet"
+            "value" : "Onamı kaydet"
           }
         }
       }
@@ -91634,7 +91634,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay"
+            "value" : "Onam"
           }
         }
       }
@@ -91814,7 +91814,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni onay"
+            "value" : "Yeni onam"
           }
         }
       }
@@ -97358,7 +97358,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fin"
+            "value" : "Issue"
           }
         },
         "hi" : {
@@ -97376,7 +97376,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come è finito"
+            "value" : "Com'è finito"
           }
         },
         "pt-BR" : {
@@ -97766,13 +97766,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "كل"
+            "value" : "الفاصل بين الجلسات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alle"
+            "value" : "Abstand"
           }
         },
         "en" : {
@@ -97790,55 +97790,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada"
+            "value" : "Frecuencia"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada"
+            "value" : "Frecuencia"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada"
+            "value" : "Frecuencia"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tous les"
+            "value" : "Fréquence"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हर"
+            "value" : "अंतराल"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Setiap"
+            "value" : "Interval"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ogni"
+            "value" : "Frequenza"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cada"
+            "value" : "Intervalo"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A cada"
+            "value" : "Intervalo"
           }
         },
         "tr" : {
@@ -99842,7 +99842,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sitzungen erledigt"
+            "value" : "Erledigte Sitzungen"
           }
         },
         "en" : {
@@ -99860,25 +99860,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas"
+            "value" : "Sesiones realizadas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas"
+            "value" : "Sesiones realizadas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas"
+            "value" : "Sesiones realizadas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Séances faites"
+            "value" : "Séances réalisées"
           }
         },
         "hi" : {
@@ -99896,19 +99896,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sedute fatte"
+            "value" : "Sedute svolte"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões feitas"
+            "value" : "Sessões realizadas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões feitas"
+            "value" : "Sessões realizadas"
           }
         },
         "tr" : {
@@ -104234,7 +104234,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay"
+            "value" : "Onam"
           }
         }
       }
@@ -104324,7 +104324,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hangi onayların ne zaman imzalandığı"
+            "value" : "Hangi onamların ne zaman imzalandığı"
           }
         }
       }
@@ -104504,7 +104504,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay"
+            "value" : "Onam"
           }
         }
       }
@@ -108734,7 +108734,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay %@ tarihinde imzalandı"
+            "value" : "Onam %@ tarihinde imzalandı"
           }
         }
       }
@@ -108824,7 +108824,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz imzalanmış onay yok"
+            "value" : "Henüz imzalanmış onam yok"
           }
         }
       }
@@ -114080,7 +114080,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nota de reacción del %@. Pediste hacer seguimiento al cliente."
+            "value" : "Nota de reacción del %@. Has pedido hacer un seguimiento del cliente."
           }
         },
         "es-419" : {
@@ -116378,7 +116378,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mudar as perguntas cria uma nova versão. As fichas já preenchidas continuam como estavam."
+            "value" : "Mudar as perguntas cria uma nova versão. Os formulários já preenchidos continuam como estavam."
           }
         },
         "pt-PT" : {
@@ -117020,7 +117020,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay ekle"
+            "value" : "Onam ekle"
           }
         }
       }
@@ -117386,7 +117386,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Henüz onay kaydı yok. Sizinle imzaladıklarını buraya not edin; kâğıt sizde kalır."
+            "value" : "Henüz onam kaydı yok. Sizinle imzaladıklarını buraya not edin; kâğıt sizde kalır."
           }
         }
       }
@@ -117476,7 +117476,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kendi kaydınız: sizinle kâğıt üzerinde imzaladıkları. Uygulamada onay metni yoktur ve imza istenmez."
+            "value" : "Kendi kaydınız: sizinle kâğıt üzerinde imzaladıkları. Uygulamada onam metni yoktur ve imza istenmez."
           }
         }
       }
@@ -117566,7 +117566,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Veli onayı"
+            "value" : "Veli onamı"
           }
         }
       }
@@ -118106,7 +118106,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu onay kaydını açar."
+            "value" : "Bu onam kaydını açar."
           }
         }
       }
@@ -118196,7 +118196,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diğer onay"
+            "value" : "Diğer onam"
           }
         }
       }
@@ -118286,7 +118286,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraf onayı"
+            "value" : "Fotoğraf onamı"
           }
         }
       }
@@ -118646,7 +118646,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uygulama onayı"
+            "value" : "Uygulama onamı"
           }
         }
       }
@@ -118952,19 +118952,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha de salud en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha de salud en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
+            "value" : "Aún no hay fichas de salud guardadas. Usa tu propia ficha de salud en la cita, fírmala con el cliente y guarda aquí una foto o un archivo."
           }
         },
         "fr" : {
@@ -118988,19 +118988,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna scheda sanitaria conservata. Usa la tua scheda all’appuntamento, firmatela insieme e conserva qui una foto o un file."
+            "value" : "Nessuna scheda sanitaria conservata. Usa la tua scheda sanitaria all’appuntamento, firmatela insieme e conserva qui una foto o un file."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma ficha de saúde guardada ainda. Use a sua própria ficha no atendimento, assine com o cliente e guarde aqui uma foto ou arquivo."
+            "value" : "Nenhuma ficha de saúde guardada ainda. Use a sua própria ficha de saúde no atendimento, assine com o cliente e guarde aqui uma foto ou arquivo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda sem fichas de saúde guardadas. Use a sua própria ficha no atendimento, assine-a com o cliente e guarde aqui uma foto ou ficheiro."
+            "value" : "Ainda sem fichas de saúde guardadas. Use a sua própria ficha de saúde no atendimento, assine-a com o cliente e guarde aqui uma foto ou ficheiro."
           }
         },
         "tr" : {
@@ -119042,19 +119042,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, rellenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus propias fichas, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
+            "value" : "Tus propias fichas de salud, llenadas y firmadas en persona con el cliente. La app no hace preguntas de salud; lo que guardas aquí nunca sale de este iPhone."
           }
         },
         "fr" : {
@@ -119078,19 +119078,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le tue schede, compilate e firmate di persona all’appuntamento. L’app non fa domande sulla salute; ciò che conservi qui non lascia mai questo iPhone."
+            "value" : "Le tue schede sanitarie, compilate e firmate di persona all’appuntamento. L’app non fa domande sulla salute; ciò che conservi qui non lascia mai questo iPhone."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas próprias fichas, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone."
+            "value" : "Suas próprias fichas de saúde, preenchidas e assinadas pessoalmente com o cliente. O app não faz perguntas de saúde; o que você guarda aqui nunca sai deste iPhone."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As suas próprias fichas, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone."
+            "value" : "As suas próprias fichas de saúde, preenchidas e assinadas presencialmente com o cliente. A app não faz perguntas de saúde; o que guarda aqui nunca sai deste iPhone."
           }
         },
         "tr" : {
@@ -119186,7 +119186,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir ebeveyn veya veli yanıtladı. Onayını onaylar listesine not edin."
+            "value" : "Bir ebeveyn veya veli yanıtladı. Onamını Onamlar listesine not edin."
           }
         }
       }
@@ -121394,19 +121394,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha no tiene fecha."
+            "value" : "Esta ficha de salud no tiene fecha."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha no tiene fecha."
+            "value" : "Esta ficha de salud no tiene fecha."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha no tiene fecha."
+            "value" : "Esta ficha de salud no tiene fecha."
           }
         },
         "fr" : {
@@ -121430,19 +121430,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questa scheda non ha una data."
+            "value" : "Questa scheda sanitaria non ha una data."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha não tem data."
+            "value" : "Esta ficha de saúde não tem data."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta ficha não tem data."
+            "value" : "Esta ficha de saúde não tem data."
           }
         },
         "tr" : {
@@ -121808,7 +121808,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onaylar"
+            "value" : "Onamlar"
           }
         }
       }
@@ -122078,7 +122078,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık ve onaylar"
+            "value" : "Sağlık ve onamlar"
           }
         }
       }
@@ -122492,7 +122492,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rapports de plantages et de blocages de cet iPhone, sans noms, notes ni photos. Vous choisissez où ils vont."
+            "value" : "Rapports de plantages et de blocages de cet iPhone, sans noms, notes ni photos. Vous choisissez où les envoyer."
           }
         },
         "hi" : {
@@ -124568,7 +124568,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "10 मुफ़्त पंजीकरण का क्या मतलब है?"
+            "value" : "10 मुफ़्त रजिस्ट्रेशन का क्या मतलब है?"
           }
         },
         "id" : {
@@ -126770,7 +126770,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متابعة بعد الموعد، ومتابعات حان وقتها، وعملاء لم يعودوا منذ فترة. قرار التواصل يعود إليك."
+            "value" : "الاطمئنان بعد الموعد، ومتابعات حان وقتها، وعملاء لم يعودوا منذ فترة. قرار التواصل يعود إليك."
           }
         },
         "de" : {
@@ -148844,7 +148844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يمكن إرسال رابط المتابعة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
+            "value" : "لا يمكن إرسال رابط الرد بعد الزيارة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
           }
         },
         "de" : {
@@ -148868,7 +148868,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace de seguimiento solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él."
+            "value" : "El enlace para responder tras la visita solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él."
           }
         },
         "es-419" : {
@@ -148892,13 +148892,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चेक-इन लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।"
+            "value" : "हालचाल का लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tautan check-in baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu."
+            "value" : "Tautan untuk memberi kabar baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu."
           }
         },
         "it" : {
@@ -148916,13 +148916,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link do check-in só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele."
+            "value" : "O link para dar notícias só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider."
+            "value" : "Durum bildirimi bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider."
           }
         }
       }
@@ -167822,7 +167822,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se sienten tus clientes tras la visita"
+            "value" : "Respuestas tras la visita"
           }
         },
         "es-419" : {
@@ -167846,13 +167846,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट चेक-इन"
+            "value" : "क्लाइंट का हालचाल"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in klien"
+            "value" : "Kabar klien"
           }
         },
         "it" : {
@@ -167870,13 +167870,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-ins dos clientes"
+            "value" : "Notícias dos clientes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri check-in’leri"
+            "value" : "Müşteri durum bildirimleri"
           }
         }
       }
@@ -169826,13 +169826,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप और पूरे करने वाले रिकॉर्ड शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ, स्वास्थ्य फ़ॉर्म और चेक-इन बिना आवाज़ के आते हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
+            "value" : "रिमाइंडर, सारांश, जन्मदिन, फ़ॉलो-अप और पूरे करने वाले रिकॉर्ड शांत घंटे ख़त्म होने तक रुके रहते हैं। आपके पेज की सूचनाएँ, स्वास्थ्य फ़ॉर्म और हालचाल बिना आवाज़ के आते हैं; किसी क्लाइंट के देर से आने और आज की विज़िट से जुड़ी हर बात पर फिर भी आवाज़ आती है। सब कुछ चुप कराने के लिए iPhone पर कोई फ़ोकस मोड चालू करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, dan catatan yang perlu dilengkapi menunggu sampai jam tenang selesai. Notifikasi dari halamanmu, formulir kesehatan, dan check-in masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone."
+            "value" : "Pengingat, ringkasan, ulang tahun, tindak lanjut, dan catatan yang perlu dilengkapi menunggu sampai jam tenang selesai. Notifikasi dari halamanmu, formulir kesehatan, dan kabar klien masuk tanpa suara; klien yang terlambat dan semua tentang kunjungan hari ini tetap berbunyi. Untuk membisukan semuanya, nyalakan mode Fokus di iPhone."
           }
         },
         "it" : {
@@ -169850,13 +169850,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembretes, resumos, aniversários, seguimentos e registos por completar esperam pelo fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e os check-ins chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone."
+            "value" : "Lembretes, resumos, aniversários, seguimentos e registos por completar esperam pelo fim do horário de silêncio. Os alertas da sua página, as fichas de saúde e as notícias dos clientes chegam sem som; um cliente atrasado e tudo sobre as visitas de hoje continuam a tocar. Para silenciar tudo, ative um modo de Foco no iPhone."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler ve tamamlanacak kayıtlar sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler, sağlık formları ve check-in’ler sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın."
+            "value" : "Hatırlatmalar, özetler, doğum günleri, takipler ve tamamlanacak kayıtlar sessiz saatler bitene kadar bekler. Sayfanızdan gelen bildirimler, sağlık formları ve durum bildirimleri sessiz gelir; geciken bir müşteri ve bugünkü randevularla ilgili her şey yine de çalar. Her şeyi susturmak için iPhone’unuzda bir Odak modu açın."
           }
         }
       }
@@ -172892,7 +172892,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pemesanan baru, pembatalan, dan check-in klien. Layar kunci tidak pernah menampilkan nama."
+            "value" : "Pemesanan baru, pembatalan, dan kabar dari klien. Layar kunci tidak pernah menampilkan nama."
           }
         },
         "it" : {
@@ -172910,7 +172910,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Novas marcações, desmarcações e check-ins de clientes. O ecrã de bloqueio nunca mostra o nome de ninguém."
+            "value" : "Novas marcações, desmarcações e notícias dos clientes. O ecrã de bloqueio nunca mostra o nome de ninguém."
           }
         },
         "tr" : {
@@ -174626,7 +174626,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onaylar"
+            "value" : "Onamlar"
           }
         }
       }
@@ -185138,7 +185138,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hai usato i tuoi 10 clienti gratuiti"
+            "value" : "Hai usato le tue 10 registrazioni gratuite"
           }
         },
         "pt-BR" : {
@@ -187778,13 +187778,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "متابعات وقائمة انتظار وتسجيلات حضور"
+            "value" : "متابعات وقائمة انتظار وردود بعد الزيارة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Folgetermine, Warteliste und Check-ins"
+            "value" : "Folgetermine, Warteliste und Rückmeldungen"
           }
         },
         "en" : {
@@ -187802,7 +187802,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimientos, lista de espera y valoraciones tras la visita"
+            "value" : "Seguimientos, lista de espera y respuestas tras la visita"
           }
         },
         "es-419" : {
@@ -187820,19 +187820,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suivis, liste d’attente et check-ins"
+            "value" : "Suivis, liste d’attente et nouvelles des clients"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉलो-अप, प्रतीक्षा सूची और चेक-इन"
+            "value" : "फ़ॉलो-अप, प्रतीक्षा सूची और हालचाल"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tindak lanjut, daftar tunggu, dan check-in"
+            "value" : "Tindak lanjut, daftar tunggu, dan kabar klien"
           }
         },
         "it" : {
@@ -187850,13 +187850,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seguimentos, lista de espera e check-ins"
+            "value" : "Seguimentos, lista de espera e notícias dos clientes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Takipler, bekleme listesi ve check-in’ler"
+            "value" : "Takipler, bekleme listesi ve durum bildirimleri"
           }
         }
       }
@@ -194312,19 +194312,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha rellenada para un menor"
+            "value" : "Ficha de salud rellenada para un menor"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha llenada para un menor"
+            "value" : "Ficha de salud llenada para un menor"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha llenada para un menor"
+            "value" : "Ficha de salud llenada para un menor"
           }
         },
         "fr" : {
@@ -194348,19 +194348,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scheda compilata per un minore"
+            "value" : "Scheda sanitaria compilata per un minore"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha preenchida para menor de idade"
+            "value" : "Ficha de saúde preenchida para menor de idade"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ficha preenchida para menor de idade"
+            "value" : "Ficha de saúde preenchida para menor de idade"
           }
         },
         "tr" : {
@@ -205808,13 +205808,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "محاولة حجز من عميل لا يمكنه الحجز عبر الإنترنت حاليًا"
+            "value" : "محاولة حجز من عميل لا يتوفر له الحجز عبر الإنترنت"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Person wollte buchen, aber Online-Buchen ist für sie ausgeschaltet"
+            "value" : "Jemand wollte buchen, aber Online-Buchen ist für diese Person nicht möglich"
           }
         },
         "en" : {
@@ -205832,19 +205832,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente ha intentado reservar, pero tiene la reserva online desactivada"
+            "value" : "Un cliente ha intentado reservar, pero la reserva online no está disponible para él"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente intentó agendar, pero tiene la reserva en línea desactivada"
+            "value" : "Un cliente intentó agendar, pero la reserva en línea no está disponible para él"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un cliente intentó agendar, pero tiene la reserva en línea desactivada"
+            "value" : "Un cliente intentó agendar, pero la reserva en línea no está disponible para él"
           }
         },
         "fr" : {
@@ -205874,13 +205874,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente tentou agendar, mas o agendamento online dele está suspenso"
+            "value" : "Um cliente tentou agendar, mas o agendamento online não está liberado para ele"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente tentou marcar, mas as marcações online dele estão suspensas"
+            "value" : "Um cliente tentou marcar, mas as marcações online não estão disponíveis para ele"
           }
         },
         "tr" : {
@@ -206486,13 +206486,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक क्लाइंट ने विज़िट के बाद चेक-इन भेजा।"
+            "value" : "एक क्लाइंट ने विज़िट के बाद अपना हालचाल भेजा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seorang klien mengirim check-in setelah kunjungan."
+            "value" : "Seorang klien mengirim kabar setelah kunjungan."
           }
         },
         "it" : {
@@ -206510,13 +206510,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cliente enviou um check-in após a visita."
+            "value" : "Um cliente deu notícias depois da visita."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir müşteri ziyaret sonrası check-in gönderdi."
+            "value" : "Bir müşteri ziyaret sonrası durum bildirimi gönderdi."
           }
         }
       }
@@ -206576,13 +206576,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चेक-इन मिला"
+            "value" : "क्लाइंट का हालचाल मिला"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in diterima"
+            "value" : "Kabar dari klien"
           }
         },
         "it" : {
@@ -206600,13 +206600,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in recebido"
+            "value" : "Notícias de um cliente"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in alındı"
+            "value" : "Durum bildirimi alındı"
           }
         }
       }
@@ -216416,7 +216416,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Paylaşmak için müşterinin imzaladığı fotoğraf onayı gerekir. O zamana kadar fotoğraflar özel kalır."
+            "value" : "Paylaşmak için müşterinin imzaladığı fotoğraf onamı gerekir. O zamana kadar fotoğraflar özel kalır."
           }
         }
       }
@@ -216776,7 +216776,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraflar özeldir. Müşteri paylaşıma onay vermedikçe yalnızca siz görürsünüz."
+            "value" : "Fotoğraflar özeldir. Müşteri paylaşıma onam vermedikçe yalnızca siz görürsünüz."
           }
         }
       }
@@ -218558,7 +218558,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scorri per togliere le risposte che non usi. Le schede già salvate restano come sono e durante la visita puoi sempre scrivere quello che vuoi."
+            "value" : "Scorri per togliere le risposte che non usi. Le schede trattamento già salvate restano come sono e durante la visita puoi sempre scrivere quello che vuoi."
           }
         },
         "pt-BR" : {
@@ -223460,7 +223460,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gelöschte Einträge zählen mit. Mit einem Abo kannst du so viel Kundschaft registrieren, wie du brauchst."
+            "value" : "Auch gelöschte Personen zählen mit. Mit einem Abo kannst du so viele Personen registrieren, wie du brauchst."
           }
         },
         "en" : {
@@ -230774,19 +230774,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %1$@. Aviso marcado para %2$@."
+            "value" : "En la ficha de salud: %1$@. Aviso marcado para %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
+            "value" : "En la ficha de salud: %1$@. Alerta marcada para %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
+            "value" : "En la ficha de salud: %1$@. Alerta marcada para %2$@."
           }
         },
         "fr" : {
@@ -230810,19 +230810,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella scheda: %1$@. Avviso segnato per %2$@."
+            "value" : "Nella scheda sanitaria: %1$@. Avviso segnato per %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %1$@. Alerta marcado para %2$@."
+            "value" : "Na ficha de saúde: %1$@. Alerta marcado para %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %1$@. Alerta assinalado para %2$@."
+            "value" : "Na ficha de saúde: %1$@. Alerta assinalado para %2$@."
           }
         },
         "tr" : {
@@ -231404,19 +231404,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay ficha para comparar con los avisos que marcaste para %@."
+            "value" : "No hay ficha de salud para comparar con los avisos que marcaste para %@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay ficha para comparar con las alertas que marcaste para %@."
+            "value" : "No hay ficha de salud para comparar con las alertas que marcaste para %@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No hay ficha para comparar con las alertas que marcaste para %@."
+            "value" : "No hay ficha de salud para comparar con las alertas que marcaste para %@."
           }
         },
         "fr" : {
@@ -231440,19 +231440,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non c'è una scheda da confrontare con gli avvisi che hai segnato per %@."
+            "value" : "Non c'è una scheda sanitaria da confrontare con gli avvisi che hai segnato per %@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não há ficha para comparar com os alertas que você marcou para %@."
+            "value" : "Não há ficha de saúde para comparar com os alertas que você marcou para %@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não há ficha para comparar com os alertas que assinalou para %@."
+            "value" : "Não há ficha de saúde para comparar com os alertas que assinalou para %@."
           }
         },
         "tr" : {
@@ -232268,7 +232268,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Notunuz Sağlık ve onaylar bölümünde."
+            "value" : "Notunuz Sağlık ve onamlar bölümünde."
           }
         }
       }
@@ -257798,7 +257798,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteriyle paylaşmak veya portfolyoda kullanmak için müşterinin fotoğraf onayı gerekir; henüz imzalanmadı."
+            "value" : "Müşteriyle paylaşmak veya portfolyoda kullanmak için müşterinin fotoğraf onamı gerekir; henüz imzalanmadı."
           }
         }
       }
@@ -263828,7 +263828,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri fotoğraf onayını imzalamadı; bu yüzden fotoğraflar paylaşılamaz veya portfolyoda kullanılamaz."
+            "value" : "Müşteri fotoğraf onamını imzalamadı; bu yüzden fotoğraflar paylaşılamaz veya portfolyoda kullanılamaz."
           }
         }
       }
@@ -263918,7 +263918,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fotoğraf onayı imzalandı"
+            "value" : "Fotoğraf onamı imzalandı"
           }
         }
       }
@@ -269108,13 +269108,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस सेवा के बाद की देखभाल के निर्देश और एक चेक-इन लिंक भेजें।"
+            "value" : "इस सेवा के बाद की देखभाल के निर्देश और हालचाल बताने का एक लिंक भेजें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kirim perawatan lanjutan untuk layanan ini dan tautan check-in."
+            "value" : "Kirim perawatan lanjutan untuk layanan ini dan tautan untuk memberi kabar."
           }
         },
         "it" : {
@@ -269132,13 +269132,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envie os cuidados pós-tratamento deste serviço e um link de check-in."
+            "value" : "Envie os cuidados pós-tratamento deste serviço e um link para o cliente dar notícias."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu hizmetin uygulama sonrası bakım önerilerini ve bir check-in bağlantısı gönderin."
+            "value" : "Bu hizmetin uygulama sonrası bakım önerilerini ve bir durum bildirimi bağlantısı gönderin."
           }
         }
       }

@@ -280,7 +280,7 @@
   "cl4.back": "Volver a mi cita",
   "cl4.closed.text": "{name} no pide ficha para esta cita.",
   "cl4.closed.title": "No hay ficha que rellenar.",
-  "cl4.err.key": "Esta ficha no se puede sellar ahora. Escribe a {name}.",
+  "cl4.err.key": "Este formulario no se puede sellar ahora. Escribe a {name}.",
   "cl4.err.name": "Escribe un nombre.",
   "cl4.err.required": "Responde a esta pregunta.",
   "cl4.err.send": "No hemos podido enviarla. Tus respuestas siguen aquí: inténtalo de nuevo.",

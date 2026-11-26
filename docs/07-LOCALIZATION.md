@@ -255,6 +255,57 @@ consultation (a CUP booking word); the booking page says *primo appuntamento*. a
 natives use), not the translated *زيارة أولى*. de *Neu*, tr *Yeni*, id *Baru* have no gender. The profession tag
 firstVisit uses the same words. `LANG-10` rules fail on it *prima visita* and ar *زيارة أولى*.
 
+**LANG-11 (decided 2026-11-26): one name for a check-in, never the follow-up's.** What a client sends after a visit (how
+they feel, a note, a photo, glossary "check-in") had three or four names per language, and in es-MX, es and ar the same
+word as the follow-up (*Seguimiento*, *متابعة*), so "¿Eliminar este seguimiento?" read as deleting a follow-up. Now:
+pt-BR, es-MX (es-419), it, en keep the loanword *check-in*, already the word of their push, settings and Plan rows;
+pt-PT *notícias* (*estas notícias*, *Notícias depois da visita*, *um link para o cliente dar notícias*); es (Spain)
+*respuesta tras la visita* (feminine: *esta respuesta*, *Respuestas tras las visitas*), the word its push already used;
+fr *nouvelles*; de *Rückmeldung*; tr *durum bildirimi* (*check-in* is the hotel's and the airport's word in Turkish);
+id *kabar*; hi *हालचाल*; ar *رد بعد الزيارة* (masculine: *هذا الرد*; the plan feature said *تسجيلات حضور*, an
+attendance check-in). Her own action (checking in on a client) stays a verb: *pedir notícias, preguntar cómo sigue,
+nachfragen, الاطمئنان*. `LANG-11` rules fail on the loanword in pt-PT, es, fr, de, tr, id, hi and ar, and (a
+`CONTEXT_RULES` rule, which reads the English) on *seguimiento* in es / es-MX and *متابع* in ar where the English
+says check-in and not follow-up.
+
+**LANG-12 (decided 2026-11-26): the ten free clients are "free registrations" in every place** (glossary "free
+registration", D42): the paywall title, the Clients counter, the Home card and Help use one noun. it *registrazioni
+gratuite* (the paywall said *10 clienti gratuiti*); hi *मुफ़्त रजिस्ट्रेशन* in the app (Help said *पंजीकरण*, which stays for a licence registration in
+Credentials and in the legal texts' formal register); fr *dossiers gratuits* (LANG-02). Rules fail on it *clienti gratuiti* and hi
+*मुफ़्त पंजीकरण*.
+
+**LANG-13 (decided 2026-11-26): tr consent is *onam*, never *onay*.** The glossary said *Onam*, the health screens
+*Onaylar, Uygulama onayı, Fotoğraf onayı*. *Onam* is the salon's own word (*onam formu* for lasers, lashes, permanent
+make-up) and *onay* is already a booking's approval and confirmation (*Onaylandı, Onay bekliyor, Onayla*), so one
+screen said "approvals" for consents. Now *Sağlık ve onamlar, Onamlar, Uygulama onamı, Veli onamı, Fotoğraf onamı,
+Onam ekle, onam vermek*. A `CONTEXT_RULES` rule fails on *onay* where the English says consent(s).
+
+**LANG-02, health form (decided 2026-11-26):** a text about a form is never written with the client record's bare
+word: pt-BR, pt-PT *ficha de saúde*, es, es-MX *ficha de salud*, it *scheda sanitaria* ("Esta ficha de saúde não tem
+data", "Ficha de salud rellenada para un menor", "No se ha podido abrir una ficha de salud"); the form templates are
+*formulários*. A `CONTEXT_RULES` rule fails on bare *ficha* / *scheda* where the English says form and not record.
+it *schede* alone is the client records, so the visit records are *schede trattamento* in lists too.
+
+**LANG-14 (decided 2026-11-26): tr never puts a suffix or a question particle right after a name placeholder** (the
+legal rule of §4.6, now in the app): *mi / mı / mu / mü* follows the name's last vowel, so "Bu %@ mi?" is wrong for
+Burcu or Can. Write *Bu randevu %@ için mi?*, *%@ adlı müşterinin dosyasında*. A `LANG-14` rule fails on a particle
+after `%@` or `{name}`.
+
+**Status words and smaller decisions (2026-11-26):**
+- hi *अपॉइंटमेंट* is feminine, as in the rest of the catalog (*बुक हो गई, रद्द कर दी गई, पिछली अपॉइंटमेंट, सहेजी गई*);
+  bk9.status.past stays *पिछली अपॉइंटमेंट*.
+- The booking page's past-visit status agrees with the other statuses and the glossary noun: pt-BR *Agendamento
+  passado* (Cancelado, Confirmado ...), pt-PT *Marcação passada* (Desmarcada, Confirmada ...). *Horário passado* reads
+  as "the time is over", *Visita passada* is not the Brazilian trade word.
+- A push about a client whose online booking is off covers both causes (paused by the no-show limit, stopped by her):
+  pt-BR *não está liberado para ele*, pt-PT / es-MX / es *não está disponível / no está disponible*, de *nicht
+  möglich*, ar *لا يتوفر له*; never *suspenso / desactivada / ausgeschaltet*, which name only one of them.
+- pt-BR "doesn't match the one on file": *não corresponde ao do cadastro* (*não confere com o cadastrado* is office
+  jargon). it a failed save says *Impossibile salvare. Riprova.*, like health.error.save.
+- CSV headers are nouns where the English header leans on its value ("Every" + "4 weeks"): *Intervalo, Frecuencia,
+  Frequenza, Fréquence, Abstand, अंतराल, الفاصل بين الجلسات*; done sessions are *realizadas / svolte / réalisées /
+  Erledigte Sitzungen*.
+
 **de: the booking form's key is the *Formularschlüssel*** (glossary "form" = *Formular*; *Bogen* is the health form,
 *Gesundheitsfragebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
 *Formularschlüssel {keyId}*, so the code she reads in the app and the one the client's page prints have one name.

@@ -43,7 +43,7 @@
    "Der Termin ist auf deinem iPhone gespeichert, aber die Zeit ist auf deiner Buchungsseite schon belegt. Wähle unten Verschieben und bestätige die neue Zeit mit der Person.",
    "Bu randevu iPhone'unuzda kayıtlı, ancak bu saat randevu sayfanızda zaten dolu. Aşağıdan Ertele'yi kullanın ve yeni saati müşteriyle doğrulayın.",
    "Janji temu ini tersimpan di iPhone, tetapi waktunya sudah terisi di halaman pemesananmu. Gunakan Jadwalkan ulang di bawah, lalu konfirmasi waktu baru dengan klien.",
-   "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन यह समय आपके बुकिंग पेज पर पहले से बुक है। नीचे समय बदलें चुनें और क्लाइंट से नया समय पक्का करें।",
+   "यह अपॉइंटमेंट iPhone पर सहेजी गई है, लेकिन यह समय आपके बुकिंग पेज पर पहले से बुक है। नीचे समय बदलें चुनें और क्लाइंट से नया समय पक्का करें।",
    "هذا الموعد محفوظ على iPhone، لكن هذا الوقت محجوز بالفعل في صفحة الحجز. يمكن استخدام «إعادة الجدولة» أدناه ثم تأكيد الوقت الجديد مع العميل."
   ],
   [
@@ -75,7 +75,7 @@
    "Der Termin ist auf deinem iPhone gespeichert, aber nicht auf deiner Buchungsseite. Die Person hat deshalb noch keinen Online-Link dafür. Versuch es noch einmal.",
    "Bu randevu iPhone'unuzda kayıtlı, ancak randevu sayfanıza eklenmedi; bu yüzden müşterinin henüz çevrimiçi bağlantısı yok. Tekrar deneyin.",
    "Janji temu ini tersimpan di iPhone, tetapi belum ditambahkan ke halaman pemesananmu, jadi klien belum punya tautan online untuknya. Coba lagi.",
-   "यह अपॉइंटमेंट iPhone पर सहेजा गया है, लेकिन आपके बुकिंग पेज पर नहीं जुड़ा, इसलिए क्लाइंट के पास अभी इसका ऑनलाइन लिंक नहीं है। फिर कोशिश करें।",
+   "यह अपॉइंटमेंट iPhone पर सहेजी गई है, लेकिन आपके बुकिंग पेज पर नहीं जुड़ी, इसलिए क्लाइंट के पास अभी इसका ऑनलाइन लिंक नहीं है। फिर कोशिश करें।",
    "هذا الموعد محفوظ على iPhone، لكنه لم يُضف إلى صفحة الحجز، لذا لا يملك العميل رابطًا له عبر الإنترنت بعد. يُرجى المحاولة مرة أخرى."
   ],
   [
@@ -2174,7 +2174,7 @@
    "Apri salute e consensi",
    "Ouvrir santé et consentements",
    "Gesundheit und Einwilligungen öffnen",
-   "Sağlık ve onayları aç",
+   "Sağlık ve onamları aç",
    "Buka kesehatan dan persetujuan",
    "स्वास्थ्य और सहमतियाँ खोलें",
    "فتح الصحة والموافقات"
@@ -2263,11 +2263,11 @@
    "preVisit.contra.minor",
    "Contraindication wording for a health form filled in for someone under 18 (D17).",
    "Form filled in for a minor",
-   "Ficha preenchida para menor de idade",
-   "Ficha preenchida para menor de idade",
-   "Ficha llenada para un menor",
-   "Ficha rellenada para un menor",
-   "Scheda compilata per un minore",
+   "Ficha de saúde preenchida para menor de idade",
+   "Ficha de saúde preenchida para menor de idade",
+   "Ficha de salud llenada para un menor",
+   "Ficha de salud rellenada para un menor",
+   "Scheda sanitaria compilata per un minore",
    "Fiche santé remplie pour un mineur",
    "Bogen für eine minderjährige Person ausgefüllt",
    "Reşit olmayan biri için doldurulmuş form",

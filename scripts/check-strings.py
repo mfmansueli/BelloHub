@@ -158,6 +158,18 @@ STYLE_RULES = [
     # LANG-10 (glossary "new (client badge)"): it prima visita is the medical first consultation; ar أول زيارة.
     ("it", "all", r"\b[Pp]rima visita\b", "LANG-10 it: Prima volta / primo appuntamento, never prima visita"),
     ("ar", "all", r"زيارة أولى", "LANG-10 ar: أول زيارة (glossary)"),
+    # LANG-11 (glossary "check-in"): what a client sends after a visit has one name per localization, and never the
+    # follow-up's name (es Seguimiento, ar متابعة). pt-BR, es-MX (es-419), it and en keep the loanword check-in; the
+    # others write their own word (pt-PT notícias, es respuesta tras la visita, fr nouvelles, de Rückmeldung,
+    # tr durum bildirimi, id kabar, hi हालचाल, ar رد بعد الزيارة). The follow-up collision is a CONTEXT_RULES rule.
+    *[(code, "all", r"(?i)\bcheck-?ins?\b|चेक-इन", f"LANG-11 {code}: a check-in is the localization's own word (glossary)")
+      for code in ("pt-PT", "es", "fr", "de", "tr", "id", "hi", "ar")],
+    # LANG-12 (glossary "free registration"): the ten free clients are counted as registrations everywhere.
+    ("it", "all", r"(?i)\bclienti gratuiti\b", "LANG-12 it: registrazioni gratuite (glossary)"),
+    ("hi", "app", r"मुफ़्त पंजीकरण", "LANG-12 hi: मुफ़्त रजिस्ट्रेशन in the app (glossary); पंजीकरण stays for a licence and in legal texts"),
+    # LANG-14 (docs/07 §4.5): Turkish question particles and case suffixes follow the vowel of the word before them,
+    # so they never sit right after a name placeholder (Ayşe mi, Burcu mu): "için mi", "adına mı", "adlı müşteri".
+    ("tr", "all", r"(%(\d+\$)?@|\{\w+\}) m[iıuü]\b", "LANG-14 tr: no question particle right after a placeholder"),
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
@@ -165,6 +177,26 @@ STYLE_RULES = [
      "en-GB is British English"),
     ("*", "all", r"^\s|\s$|  |\.\.\.", "no stray spaces; use … for an ellipsis"),
     ("*", "all", r"\w/(a|as|o|os|e|es|in|innen)\b|\((a|as|o|os|e|es|in|innen)\)", "no gender slashes or brackets"),
+]
+
+
+# Rules that need the English source to know what a word refers to: (localizations, English must match, English must
+# not match or None, the localization must not match, why). Same exemptions as STYLE_RULES.
+CONTEXT_RULES = [
+    # LANG-02 (§4.4): a text about a form, and not about a record, never calls it by the client record's word.
+    (("pt-BR", "pt-PT"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de saúde)",
+     "LANG-02 pt: the health form is ficha de saúde; bare ficha is the client record"),
+    (("es", "es-MX"), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bfichas?\b(?! de salud)",
+     "LANG-02 es: the health form is ficha de salud; bare ficha is the client record"),
+    (("it",), r"(?i)\bforms?\b", r"(?i)\brecords?\b", r"(?i)\bsched[ae]\b(?! sanitari[ae]| client[ei]| trattamento)",
+     "LANG-02 it: the health form is scheda sanitaria; bare scheda is the client record"),
+    # LANG-11: a check-in is not a follow-up.
+    (("es", "es-MX"), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"(?i)\bseguimientos?\b",
+     "LANG-11 es: a check-in is not a seguimiento (the follow-up, glossary)"),
+    (("ar",), r"(?i)\bcheck-?ins?\b", r"(?i)follow-?ups?|returns? due", r"متابع",
+     "LANG-11 ar: a check-in is رد بعد الزيارة, not متابعة (the follow-up, glossary)"),
+    # LANG-13 (glossary "consent"): tr consent is onam; onay is a booking's approval or confirmation.
+    (("tr",), r"\b[Cc]onsents?\b", None, r"(?i)\bonay", "LANG-13 tr: consent is onam (glossary), onay is approval"),
 ]
 
 
@@ -384,6 +416,17 @@ def check_style(catalog, errors):
                 continue
             languages = lib.LOCALIZATIONS if language == "*" else [language]
             for code in languages:
+                for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
+                    match = re.search(pattern, text)
+                    if match:
+                        errors.append(f"style: {key} [{code}] \"{match.group(0)}\": {why}")
+        if key in LANG_PENDING or key in LANG_EXAMPLES:
+            continue
+        english = " ".join(lib.entry_values(entry.get("localizations", {}).get(lib.SOURCE_LANGUAGE)).values())
+        for codes, about, unless, pattern, why in CONTEXT_RULES:
+            if not re.search(about, english) or unless and re.search(unless, english):
+                continue
+            for code in codes:
                 for text in lib.entry_values(entry.get("localizations", {}).get(code)).values():
                     match = re.search(pattern, text)
                     if match:
