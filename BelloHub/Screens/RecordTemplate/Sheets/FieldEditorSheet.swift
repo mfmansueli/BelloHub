@@ -13,6 +13,9 @@ struct FieldEditorSheet: View {
     let viewModel: RecordTemplateViewModel
 
     @State private var draft: RecordFieldDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: RecordFieldDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: RecordFieldSetting?
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +25,9 @@ struct FieldEditorSheet: View {
     init(mode: FieldEditorMode, viewModel: RecordTemplateViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _draft = State(initialValue: mode.field.map(RecordFieldDraft.init(editing:)) ?? RecordFieldDraft())
+        let start = mode.field.map(RecordFieldDraft.init(editing:)) ?? RecordFieldDraft()
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -52,7 +57,7 @@ struct FieldEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("fieldEditor.cancelButton")
                 }
             }
@@ -62,6 +67,10 @@ struct FieldEditorSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "fieldEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .fieldDeletionDialog($pendingDeletion, name: viewModel.name(of:), onConfirm: delete)
     }
 
@@ -180,6 +189,10 @@ struct FieldEditorSheet: View {
     }
 
     // MARK: - Actions
+
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
 
     private func save() {
         guard issue == nil, !isSaving else { return }

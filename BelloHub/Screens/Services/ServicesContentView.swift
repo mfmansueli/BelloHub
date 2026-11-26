@@ -38,7 +38,9 @@ struct ServicesContentView: View {
                         "services.delete.title", defaultValue: "Delete “\(service.name)”?"
                     ).localized(in: locale))
                 },
-                message: { _ in Text("services.delete.message") },
+                message: { service in
+                    ServiceDeletionText.message(upcoming: viewModel.upcomingVisitCount(for: service), locale: locale)
+                },
                 confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),
                 onConfirm: { service in Task { await viewModel.delete(service) } }
             )

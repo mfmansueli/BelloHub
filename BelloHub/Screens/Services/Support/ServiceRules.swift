@@ -9,6 +9,15 @@ import Foundation
 /// `Service`, which choices each control offers and how the list is numbered. One owner for each rule (CLAUDE.md
 /// section 2); the View and the ViewModel only ask.
 enum ServiceRules {
+    /// The visits still to come per service: booked or confirmed, not started yet (SET-14). A visit with no service id
+    /// (an old one) counts for none.
+    static func upcomingVisits(in appointments: [Appointment], now: Date) -> [UUID: Int] {
+        appointments.filter { $0.status.holdsTime && $0.startsAt >= now }
+            .reduce(into: [:]) { counts, visit in
+                if let id = visit.serviceID { counts[id, default: 0] += 1 }
+            }
+    }
+
     /// How long before the first visit a patch test can be asked for, in hours.
     static let patchTestHourOptions = [24, 48, 72]
 

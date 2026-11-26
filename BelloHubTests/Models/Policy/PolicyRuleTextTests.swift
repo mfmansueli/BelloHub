@@ -95,7 +95,8 @@ struct PolicyRuleTextTests {
             == "After 3 missed appointments without a message, Maria confirms your new bookings personally.")
         policy.action = .pauseOnline
         #expect(text(.en).noShowLine(policy)
-            == "After 3 missed appointments without a message, online booking pauses and Maria contacts you.")
+            == "After 3 missed appointments without a message, online booking pauses and "
+            + "you can book by writing to Maria.")
     }
 
     @Test("With protection off there is no no-show line")

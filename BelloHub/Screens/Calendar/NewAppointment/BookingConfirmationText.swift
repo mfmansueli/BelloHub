@@ -41,8 +41,10 @@ enum BookingConfirmationText {
             client: input.client, serviceName: input.serviceName, startsAt: input.startsAt, link: input.link,
             location: input.location, businessName: input.businessName
         )
+        // No link yet (her page is not online, or the client's own link is not ready): the words leading to it go too.
+        let wording = input.link == nil ? QuickReplyRenderer.withoutLink(template) : template
         return QuickReplyRenderer.render(
-            template, values: vals, formatters: input.formatters, isolates: input.localization.isRightToLeft
+            wording, values: vals, formatters: input.formatters, isolates: input.localization.isRightToLeft
         )
     }
 }

@@ -138,6 +138,9 @@ struct QuickRepliesViewModelTests {
     @Test("The preview fills the words for an example client, in the business language and zone")
     func preview() async throws {
         let rig = try await make()
+        var setup = rig.service.setup
+        setup.slug = "maria"
+        try await rig.service.saveSetup(setup)
         let text = rig.model.preview(of: "Hi {name}! {service} on {date} at {time}: {link}")
         #expect(text.replacingOccurrences(of: "\u{202F}", with: " ")
             == "Hi Ana! Glow Facial on Saturday, October 3 at 3:00 PM:\nhttps://bellohub.app/maria")
@@ -150,6 +153,21 @@ struct QuickRepliesViewModelTests {
         setup.slug = "maria-silva"
         try await rig.service.saveSetup(setup)
         #expect(rig.model.preview(of: "{link}") == "https://bellohub.app/maria-silva")
+        #expect(!rig.model.dropsLink(in: "{link}"))
+    }
+
+    @Test("Without a page online the preview never shows a link, and says so (SET-08)")
+    func previewWithoutPage() async throws {
+        let rig = try await make()
+        #expect(rig.model.preview(of: "Hi {name}! Book here:\n{link}") == "Hi Ana!", "no address yet")
+        #expect(rig.model.dropsLink(in: "Book: {link}"))
+        var setup = rig.service.setup
+        setup.slug = "maria-silva"
+        try await rig.service.saveSetup(setup)
+        rig.service.isPageLive = { false }
+        #expect(rig.model.preview(of: "Hi {name}! Book here:\n{link}") == "Hi Ana!", "paused or not published")
+        #expect(rig.model.dropsLink(in: "{link}"))
+        #expect(!rig.model.dropsLink(in: "Hi {name}"), "nothing to say when the text has no link")
     }
 
     @Test("The preview is in Portuguese for a Portuguese business, with a 24-hour clock")

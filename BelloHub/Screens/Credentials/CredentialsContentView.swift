@@ -91,6 +91,23 @@ struct CredentialsContentView: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        if viewModel.leavesCredentialsOut {
+            Section {
+                InlineNotice(
+                    style: .info,
+                    title: Text(LocalizedStringResource(
+                        "credentials.limitNotice",
+                        defaultValue: """
+                        Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
+                        credentials in this list.
+                        """
+                    ).localized(in: locale))
+                )
+                .accessibilityIdentifier("credentials.limitNotice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     // MARK: - Page switch

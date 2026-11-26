@@ -275,9 +275,15 @@ final class ImportClientsViewModel {
         isPaywallPresented = true
     }
 
-    /// The paywall closed: read the counter again, so a plan bought there unlocks "Import the other N".
+    /// The paywall closed: read the counter again and, when a plan was bought or restored there, import the rest of
+    /// the selection at once (SET-07); without a plan "Import the other N" stays where it was.
     func paywallClosed() {
-        Task { await registrar.refreshUsage() }
+        Task { await paywallClosedAsync() }
+    }
+
+    func paywallClosedAsync() async {
+        await registrar.refreshUsage()
+        if canImportRest { await importRest() }
     }
 
     /// The rows the free registrations left out (never saved), now that a plan lets them through.

@@ -75,7 +75,10 @@ export const UNVERIFIED_REQUEST_HOURS = 24;
 export const VERIFIED_REQUEST_HOURS = 48;
 /** WEB-05: how long a purged booking's personal link still leads the client to her booking page (LapsedLinkDoc). */
 export const LAPSED_LINK_DAYS = 180;
-/** D62-10: how long an address she left keeps leading to her new one (and stays reserved for her). */
+/**
+ * D62-10: how long an address she left keeps leading to her new one (and stays reserved for her). The app promises it
+ * in the address-change warning: contracts/limits.json carries the same number for both sides (sharedLimits.test.ts).
+ */
 export const MOVED_SLUG_DAYS = 365;
 /** Unverified requests one phone or one e-mail may have waiting with one professional at the same time. */
 export const MAX_PENDING_UNVERIFIED_PER_CONTACT = 2;

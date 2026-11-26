@@ -1433,38 +1433,6 @@
    "Kolom ini dihapus di perangkat lain.",
    "यह फ़ील्ड किसी दूसरे डिवाइस पर हटा दिया गया।",
    "تم حذف هذا الحقل على جهاز آخر."
-  ],
-  [
-   "formTemplates.placeholder.title",
-   "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-   "Forms",
-   "Formulários",
-   "Formulários",
-   "Formularios",
-   "Formularios",
-   "Moduli",
-   "Formulaires",
-   "Formulare",
-   "Formlar",
-   "Formulir",
-   "फ़ॉर्म",
-   "النماذج"
-  ],
-  [
-   "formTemplates.placeholder.message",
-   "PLACEHOLDER until the forms screen (6.14) is integrated; delete with it.",
-   "Your health form questions will be edited here.",
-   "As perguntas da sua ficha de saúde serão editadas aqui.",
-   "As perguntas da sua ficha de saúde serão editadas aqui.",
-   "Aquí se editarán las preguntas de tu ficha de salud.",
-   "Aquí se editarán las preguntas de tu ficha de salud.",
-   "Qui modificherai le domande della tua scheda sanitaria.",
-   "Vous modifierez ici les questions de votre fiche santé.",
-   "Hier bearbeitest du die Fragen deines Gesundheitsfragebogens.",
-   "Sağlık formunuzun soruları burada düzenlenecek.",
-   "Pertanyaan formulir kesehatanmu akan diedit di sini.",
-   "आपके स्वास्थ्य फ़ॉर्म के सवाल यहाँ बदले जाएँगे।",
-   "ستُعدَّل أسئلة استمارتك الصحية هنا."
   ]
  ]
 }
