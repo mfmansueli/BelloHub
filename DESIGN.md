@@ -460,7 +460,11 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (App Review 3.1.2); Restore purchases stays on both screens.
 - **7.6 Integrations**: Google Calendar is "Coming soon" (H9); Apple Calendar is a switch, one way.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
-  (the optional backup key, a neutral row with no status, D63) and Legal. The More row has no subtitle.
+  (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
+  `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
+  VoiceOver label, then a footnote with the new key code, or an `ErrorNotice` (offline, or any other failure);
+  identifiers `privacy.replaceInboxKeyRow`, `privacy.replaceInboxKeyConfirmButton`, `privacy.replaceInboxKeyDone`,
+  `privacy.replaceInboxKeyError`) and Legal. The More row has no subtitle.
   The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle, laid out as title,
   section and paragraph blocks (`LegalTextRenderer.blocks`: titles in `Typography.subtitle`, numbered sections in
   `bodyStrong`, both VoiceOver headers);

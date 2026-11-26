@@ -11,6 +11,7 @@ import os
 /// real Keychain. In DEBUG only, because a Release build must never run without the real store.
 final class InMemoryKeyStore: KeyStoring, Sendable {
     private let seed: OSAllocatedUnfairLock<Data?>
+    private let generation = OSAllocatedUnfairLock<Int?>(initialState: nil)
 
     init(seed: Data? = nil) {
         self.seed = OSAllocatedUnfairLock(initialState: seed)
@@ -26,6 +27,15 @@ final class InMemoryKeyStore: KeyStoring, Sendable {
 
     func deleteSeed() throws {
         seed.withLock { $0 = nil }
+        generation.withLock { $0 = nil }
+    }
+
+    func loadInboxGeneration() throws -> Int? {
+        generation.withLock { $0 }
+    }
+
+    func saveInboxGeneration(_ newGeneration: Int) throws {
+        generation.withLock { $0 = newGeneration }
     }
 }
 #endif

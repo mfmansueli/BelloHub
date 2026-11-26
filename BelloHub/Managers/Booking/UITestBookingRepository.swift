@@ -17,6 +17,7 @@ actor UITestBookingRepository: BookingRepository {
     private(set) var publishedProfile: PublishProfileRequest?
     private(set) var publishedAvailability: PublishAvailabilityRequest?
     private var slug: String?
+    private var servedKey: InboxPublicKey?
 
     /// `slug` makes the account known already (`-uiOnline returning`, ENTRY-05): a reinstall's setup.
     init(slug: String? = nil) {
@@ -43,16 +44,20 @@ actor UITestBookingRepository: BookingRepository {
     func publishProfile(_ request: PublishProfileRequest) async throws {
         guard slug != nil else { throw BookingRepositoryError.rejected }
         publishedProfile = request
+        servedKey = nil
     }
 
     func publishAvailability(_ request: PublishAvailabilityRequest) async throws {
         publishedAvailability = request
     }
 
-    func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {}
+    /// Like the server, the new key is what the page serves from now on (`updateInboxKey` writes the profile too).
+    func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {
+        servedKey = key
+    }
 
     func servedInboxKey(slug: String) async throws -> InboxPublicKey? {
-        publishedProfile?.profile.inboxKey
+        servedKey ?? publishedProfile?.profile.inboxKey
     }
 }
 #endif
