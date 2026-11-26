@@ -2,18 +2,18 @@
 # rule|file|slice that fixes it. The fixing slice deletes its line in the same change; the gate fails on a stale line.
 # Drag-only reorder: ReorderActions (Move up, Move down, Move to top) arrives with AX-M in R4.
 reorder|BelloHub/Screens/Clients/Knowledge/ClientKnowledgeView.swift|AX-M
-reorder|BelloHub/Screens/Personalization/PersonalizationView.swift|AX-M
-reorder|BelloHub/Screens/RecordTemplate/RecordTemplateView.swift|AX-M
+reorder|BelloHub/Screens/Personalization/PersonalizationContentView.swift|AX-M
+reorder|BelloHub/Screens/RecordTemplate/RecordTemplateContentView.swift|AX-M
 reorder|BelloHub/Screens/RecordTemplate/Sheets/FieldAnswersSheet.swift|AX-M
 reorder|BelloHub/Screens/Services/AddOns/AddOnsContentView.swift|AX-M
 reorder|BelloHub/Screens/Services/ServicesContentView.swift|AX-M
-reorder|BelloHub/Screens/Tags/TagsView.swift|AX-M
+reorder|BelloHub/Screens/Tags/TagsContentView.swift|AX-M
 # Swipe actions with no context menu or named action doing the same (AX-M "swipe twins", R4).
 swipe|BelloHub/Screens/Availability/AvailabilityContentView.swift|AX-M
 swipe|BelloHub/Screens/Clients/Rows/ClientRowActions.swift|AX-M
 swipe|BelloHub/Screens/Credentials/CredentialsContentView.swift|AX-M
-swipe|BelloHub/Screens/Personalization/PersonalizationView.swift|AX-M
+swipe|BelloHub/Screens/Personalization/PersonalizationContentView.swift|AX-M
 swipe|BelloHub/Screens/Products/ProductsContentView.swift|AX-M
-swipe|BelloHub/Screens/RecordTemplate/RecordTemplateView.swift|AX-M
+swipe|BelloHub/Screens/RecordTemplate/RecordTemplateContentView.swift|AX-M
 swipe|BelloHub/Screens/Services/AddOns/AddOnsContentView.swift|AX-M
 swipe|BelloHub/Screens/Services/ServicesContentView.swift|AX-M
