@@ -35,8 +35,9 @@ Fixed while testing: a crash on Save / Cancel of a reaction-note edit (`Binding(
 cf7d41d4); the History test scrolls to its row under the next-step buttons; the scan button is brought into view; the
 audit's one-line exemption now matches the confirmation fields (D62-2, case-insensitive) and the record Details
 values (identifier `clientRecord.info.value`); the History fill-in chip keeps its width and stacks at accessibility
-sizes. `scripts/import-strings.sh --self-test` prints "unknown key blockTime.done.message / reschedule.*" warnings
-that came with the w4-work merge; not from this slice.
+sizes.
+A third flow-completeness merge (strings prune 23b9f0c9, D72) came in after that run: fast green again (2905), no
+warnings.
 
 ## Decisions (small, reversible, taken by reason)
 
