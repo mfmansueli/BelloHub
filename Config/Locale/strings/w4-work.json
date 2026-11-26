@@ -339,7 +339,7 @@
   [
    "blockList.empty.message",
    "Empty state message of the blocked time list; the button below is 'Block time'.",
-   "Time you block for a holiday, a course or a day off shows here.",
+   "Time you block for a vacation, a course or a day off shows here.",
    "O horário que você bloquear para férias, um curso ou uma folga aparece aqui.",
    "O horário que bloquear para férias, um curso ou uma folga aparece aqui.",
    "El horario que bloquees por vacaciones, un curso o un día libre aparece aquí.",
@@ -348,9 +348,9 @@
    "Les créneaux que vous bloquez pour des vacances, une formation ou un jour de repos s'affichent ici.",
    "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag sperrst.",
    "Tatil, kurs veya izin günü için kapattığınız saatler burada görünür.",
-   "Waktu yang kamu blokir untuk libur, kursus, atau hari istirahat muncul di sini.",
-   "छुट्टी, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
-   "يظهر هنا الوقت المحظور لعطلة أو دورة أو يوم راحة."
+   "Waktu yang kamu blokir untuk cuti, kursus, atau hari istirahat muncul di sini.",
+   "अवकाश, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
+   "يظهر هنا الوقت المحظور لإجازة أو دورة أو يوم راحة."
   ],
   [
    "blockList.allDay",

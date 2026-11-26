@@ -10,6 +10,8 @@
  "alerts.waitlist.title": "Waiting list",
  "availability.dayOff.kind.vacation": "Holiday",
  "availability.section.daysOff": "Days off and holidays",
+ "blockList.empty.message": "Time you block for a holiday, a course or a day off shows here.",
+ "blockTime.reason.holiday": "Holiday",
  "cancelAppointment.notice.late": "This is less than %1$@ before the visit. It is saved as a late cancellation, and your rule does not count it towards %2$@'s limit.",
  "cancelAppointment.notice.lateCounts": "This is less than %1$@ before the visit. It is saved as a late cancellation and counts towards %2$@'s limit.",
  "cancelPolicy.cancel.allow.subtitle": "You get an alert right away and the time goes to your waiting list.",
