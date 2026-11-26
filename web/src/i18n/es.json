@@ -66,6 +66,7 @@
   "bk2.pickError": "Primero elige un servicio.",
   "bk2.title": "Elige un servicio",
   "bk2.with": "con {name}",
+  "bk4.hold": "Te guardamos la hora que elijas unos minutos mientras terminas. Si otra persona la reserva antes, verás las siguientes horas libres y no perderás lo que hayas escrito.",
   "bk4.noTimesEnd": "Ya no quedan horas libres. Se puede reservar hasta el {date}.",
   "bk4.noTimesMonth": "No quedan horas libres este mes. Mira el siguiente.",
   "bk4.offer.gone.text": "La hora que {name} te había guardado ha caducado o ya la ha reservado otra persona. Aún puedes elegir otra hora libre.",

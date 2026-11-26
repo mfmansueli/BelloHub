@@ -692,6 +692,15 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   "{name} confirms this booking personally" (JOURNEY-06), and its "Why" text names missed appointments only when they
   are the cause (JOURNEY-20). On the iPhone, the 3.7 count card says "This visit is not on your booking page, so the
   page does not count it." for a visit the page does not know (JOURNEY-10).
+- **Accessibility beyond AA (w5-axw, 2026-11-26, `docs/agent-notes/w5-axw.md`)**: one help slot at the end of main
+  (`help-slot`) holds the Questions row, a secondary "Message {name}" and the calm no-number line on every page (3.2.6);
+  messaging stays in the bar only when it is the page's primary action. Bk-4 has a foot-note under the times saying the
+  time is kept for a few minutes and nothing typed is lost (`hold-note`, no countdown). Forced colours: chosen chips,
+  slots, days, options and segments use Highlight / HighlightText, disabled ones GrayText, every choice keeps a border;
+  the brand mark keeps its colours. Reduce Transparency: the sheet backdrop is a solid scrim with no blur. The page
+  scrolls a focused field clear of the sticky bar, and the focus ring is 3:1 on every surface (hero ink on the hero).
+  E-mails: light and dark schemes from the web tokens, 14 px minimum, buttons instead of bare addresses ("Change or
+  cancel", "Choose a time").
 
 ### Smart slots (D56)
 

@@ -10,10 +10,13 @@ docs/plans/accessibility-excellence.md §2.9, §4 (human pass), §5 slice S and 
 | Web routes `/terms`, `/help`, `/accessibility` (+ `/legal/terms`, `/legal/privacy` aliases), links between the pages and on the landing page | done | bfcc9d79 | web quick green; `test/unit/info-pages.test.ts` 9/9; e2e `info-pages.spec.ts` 16/16 (axe en and ar, 320 px, links, Chromium and WebKit); a11y "public pages" + rtl.spec 21/21 |
 | Accessibility statement `legal/accessibility-statement/<loc>/2026-11.md`, 14 localizations, in `check-legal-status.py` (DOCUMENTS and IN_USE) | done | bfcc9d79 | check-legal-status 112 documents, all rules green |
 | `accessibility` reserved slug (web, server contracts, app `BookingSlug`) | done | bfcc9d79 | BookingSlugTests (in fast), firebase unit 1067/1067 |
-| Help row "Accessibility feedback" (app) | done | 6c65353b | `AccessibilityFeedbackMailTests`; UI `AccountUITests/testAccessibilityFeedbackOpensAMail` + Help tests + `AccountAuditUITests` (see below) |
+| Help row "Accessibility feedback" (app) | done | 6c65353b | fast 3158/3158 (with `AccessibilityFeedbackMailTests`); `only` AccountUITests (accessibility feedback, write to support, help answers, problem reports) + AccountAuditUITests (en, ar, default and AX5): 6/6 |
 | Store links fixed (14 files), Nutrition Labels draft and evidence matrix (docs/store/README.md) | done | docs commit | n/a (docs) |
 | H23 in docs/14 | done | docs commit | n/a |
 | Section-6 decisions as D-rows (docs/02 D85 to D94) and this slice's D95, D96 | done | docs commit | n/a |
+
+Merge of `flow-completeness`: nothing new on it since 8d6efa86 (the branch already contains it), so fast stands.
+Also green: `scripts/test-web.sh quick` after every web change, `scripts/test-firebase.sh unit` (1067), `check-strings --final`.
 
 ## Files outside AX-S ownership touched (one line each)
 

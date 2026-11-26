@@ -66,6 +66,7 @@
   "bk2.pickError": "Choisissez d'abord une prestation.",
   "bk2.title": "Choisissez une prestation",
   "bk2.with": "avec {name}",
+  "bk4.hold": "Nous gardons le créneau choisi quelques minutes, le temps de terminer. Si quelqu'un d'autre le réserve avant vous, vous verrez les créneaux libres suivants et ce que vous avez saisi reste là.",
   "bk4.noTimesEnd": "Il n'y a plus de créneaux libres. La réservation est ouverte jusqu'au {date}.",
   "bk4.noTimesMonth": "Aucun créneau libre ce mois-ci. Regardez le mois suivant.",
   "bk4.offer.gone.text": "Le créneau que {name} vous avait gardé a expiré ou a été réservé par quelqu'un d'autre. Vous pouvez encore choisir un autre créneau libre.",

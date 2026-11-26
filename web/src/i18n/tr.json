@@ -66,6 +66,7 @@
   "bk2.pickError": "Önce bir hizmet seçin.",
   "bk2.title": "Bir hizmet seçin",
   "bk2.with": "{name} ile",
+  "bk4.hold": "Seçtiğiniz saati siz tamamlarken birkaç dakika sizin için tutuyoruz. Başka biri önce alırsa sonraki boş saatleri görürsünüz ve yazdıklarınız kaybolmaz.",
   "bk4.noTimesEnd": "Boş saat kalmadı. Randevu {date} tarihine kadar açık.",
   "bk4.noTimesMonth": "Bu ay boş saat yok. Sonraki aya bakın.",
   "bk4.offer.gone.text": "{name} tarafından sizin için ayrılan saatin süresi doldu ya da başka biri aldı. Yine de başka bir boş saat seçebilirsiniz.",

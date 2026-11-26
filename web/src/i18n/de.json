@@ -66,6 +66,7 @@
   "bk2.pickError": "Wählen Sie zuerst eine Leistung.",
   "bk2.title": "Leistung wählen",
   "bk2.with": "bei {name}",
+  "bk4.hold": "Wir halten die gewählte Zeit ein paar Minuten für Sie frei, während Sie fertig werden. Bucht sie jemand anderes zuerst, sehen Sie die nächsten freien Zeiten, und Ihre Eingaben bleiben erhalten.",
   "bk4.noTimesEnd": "Es gibt keine freien Zeiten mehr. Buchungen sind bis {date} möglich.",
   "bk4.noTimesMonth": "In diesem Monat sind keine Zeiten frei. Sehen Sie im nächsten nach.",
   "bk4.offer.gone.text": "Der Termin, den {name} für Sie freigehalten hat, ist abgelaufen oder wurde von jemand anderem gebucht. Sie können trotzdem eine andere freie Zeit wählen.",
