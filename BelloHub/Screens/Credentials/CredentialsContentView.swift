@@ -97,7 +97,10 @@ struct CredentialsContentView: View {
                     style: .info,
                     title: Text(LocalizedStringResource(
                         "credentials.limitNotice",
-                        defaultValue: "Your page shows your first \(PublishPayloads.credentialsLimit) credentials"
+                        defaultValue: """
+                        Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
+                        credentials in this list.
+                        """
                     ).localized(in: locale))
                 )
                 .accessibilityIdentifier("credentials.limitNotice")

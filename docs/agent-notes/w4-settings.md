@@ -72,6 +72,11 @@ Removed (unused, pruned): `products.footer`, `products.editor.shareHint`, `formT
 
 Reused without change: `clientForm.discard.{title,confirm,keep}`, `registration.limit.counter`, `bookingSetup.retry`.
 
+Copywriter review (2026-11-26): the cap notices say "only the first N" and how to choose (drag for add-ons; the list order for
+credentials); the Export link is the row's own verb; the review sheet is "Already booked", its button "Reschedule" (glossary
+in every language) and its message leads with what happened; "Just tell me" says where she sees it (the no-show count);
+Come back soon says what the link is for ("Or book one here:", dropped with the link). Everything else approved as written.
+
 ## Tests
 
 Final run, 2026-11-26, after merging flow-completeness (20a9c208) and the test fix 2d69794e:

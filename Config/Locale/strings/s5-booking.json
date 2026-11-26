@@ -3767,18 +3767,18 @@
   [
    "noShowPolicy.action.tell.subtitle",
    "Subtitle of the Just tell me choice.",
-   "You see it on the client's appointments when they reach it. Online booking stays open.",
-   "Você vê nos agendamentos do cliente quando ele chega ao limite. O agendamento online continua aberto.",
-   "Vê nas marcações do cliente quando chega ao limite. As marcações online continuam abertas.",
-   "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta.",
-   "Lo ves en las citas de la persona cuando llega al límite. La reserva en línea sigue abierta.",
-   "Lo vedi negli appuntamenti della persona quando raggiunge il limite. La prenotazione online resta aperta.",
-   "Vous le voyez dans les rendez-vous de la personne quand elle atteint la limite. La réservation en ligne reste ouverte.",
-   "Du siehst es an den Terminen der Person, sobald sie die Grenze erreicht. Die Online-Buchung bleibt offen.",
-   "Müşteri sınıra ulaştığında bunu randevularında görürsünüz. Çevrimiçi randevu açık kalır.",
-   "Kamu melihatnya di janji temu klien saat mereka mencapai batas. Pemesanan online tetap terbuka.",
-   "क्लाइंट के सीमा तक पहुँचने पर आपको उनके अपॉइंटमेंट में दिखता है। ऑनलाइन बुकिंग खुली रहती है।",
-   "يظهر ذلك في مواعيد العميل عند بلوغ الحد. يبقى الحجز عبر الإنترنت متاحًا."
+   "You see it in their no-show count. Online booking stays open.",
+   "Você vê isso na contagem de faltas da pessoa. O agendamento online continua aberto.",
+   "Vê-o na contagem de faltas da pessoa. As marcações online continuam abertas.",
+   "Lo ves en su conteo de inasistencias. La reserva en línea sigue abierta.",
+   "Lo ves en su recuento de inasistencias. La reserva en línea sigue abierta.",
+   "Lo vedi nel suo conteggio dei mancati appuntamenti. La prenotazione online resta aperta.",
+   "Vous le voyez dans son compteur d'absences. La réservation en ligne reste ouverte.",
+   "Du siehst es im Zähler der Person. Die Online-Buchung bleibt offen.",
+   "Bunu müşterinin gelmeme sayacında görürsünüz. Çevrimiçi randevu açık kalır.",
+   "Kamu melihatnya di hitungan ketidakhadiran klien. Pemesanan online tetap terbuka.",
+   "आपको यह क्लाइंट के न आने की गिनती में दिखता है। ऑनलाइन बुकिंग खुली रहती है।",
+   "يظهر ذلك في عدّ التغيّب لدى العميل. يبقى الحجز عبر الإنترنت متاحًا."
   ],
   [
    "noShowPolicy.action.approve.title",
@@ -4550,19 +4550,19 @@
   ],
   [
    "quickReplies.default.comeBack.text",
-   "Built-in reply: invites a client who has not been for a while. Keep {name} {service} {link}.",
-   "Hi {name}! It has been a while since your {service}. Want me to find you a time? {link}",
-   "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Quer que eu encontre um horário para você? {link}",
-   "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Quer que lhe encontre uma hora? {link}",
-   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un horario? {link}",
-   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un hueco? {link}",
-   "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Vuoi che ti trovi un orario? {link}",
-   "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. Souhaitez-vous que je vous trouve un créneau ? {link}",
-   "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Soll ich Ihnen einen Termin heraussuchen? {link}",
-   "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Sizin için uygun bir saat bulmamı ister misiniz? {link}",
-   "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Mau saya carikan waktu? {link}",
-   "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। क्या मैं आपके लिए कोई समय ढूँढ दूँ? {link}",
-   "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. هل أبحث لك عن موعد مناسب؟ {link}"
+   "Built-in reply: invites a client who has not been for a while. Keep {name} {service} {link}. Without a link the sentence ending in a colon before {link} is dropped, so the reply still reads whole.",
+   "Hi {name}! It has been a while since your {service}. Want me to find you a time? Or book one here: {link}",
+   "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Quer que eu encontre um horário para você? Ou agende aqui: {link}",
+   "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Quer que lhe encontre uma hora? Ou marque aqui: {link}",
+   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un horario? O agenda aquí: {link}",
+   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. ¿Quieres que te busque un hueco? O reserva aquí: {link}",
+   "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Vuoi che ti trovi un orario? Oppure prenota qui: {link}",
+   "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. Souhaitez-vous que je vous trouve un créneau ? Ou réservez ici : {link}",
+   "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Soll ich Ihnen einen Termin heraussuchen? Oder buchen Sie direkt hier: {link}",
+   "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Sizin için uygun bir saat bulmamı ister misiniz? Ya da buradan randevu alabilirsiniz: {link}",
+   "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Mau saya carikan waktu? Atau pesan langsung di sini: {link}",
+   "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। क्या मैं आपके लिए कोई समय ढूँढ दूँ? या यहाँ खुद बुक करें: {link}",
+   "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. هل أبحث لك عن موعد مناسب؟ أو يمكن الحجز من هنا: {link}"
   ]
  ]
 }

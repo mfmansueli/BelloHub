@@ -275,14 +275,14 @@ Purpose: weekly hours, breaks, buffer and days off that decide free times.
 Next step shown: starter notice "These hours are a suggestion" while unconfirmed (Availability/AvailabilityContentView.swift:80) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Weekday open switch (109-112) | saved | yes | 🔧 de32877 | Closing a day with booked visits lists them first (ClosingHoursReviewSheet: Move, Save my new hours, Cancel) (SET-06) |
+| Weekday open switch (109-112) | saved | yes | 🔧 de32877 | Closing a day with booked visits lists them first (ClosingHoursReviewSheet: Reschedule, Save my new hours, Cancel) (SET-06) |
 | Weekday row edit (113) | Day hours sheet | yes | ✅ | |
 | Day hours sheet: stretches, add, remove, save (Availability/Sheets/DayHoursSheet.swift:38-117) | saved | yes | 🔧 de32877 | Validation errors ✅; booked visits outside the new hours are listed before saving (SET-06) |
 | Break row (127) / Add break (144) | Break sheet | yes | ✅ | |
 | Break sheet: name, from, to, applies, delete, save (Sheets/BreakSheet.swift:41-130) | saved | yes | ✅ | |
 | Buffer picker (160) | saved | yes | ✅ | Same setting as Booking rules buffer |
 | Day off row (184) / swipe delete (194) / Add day off (208) | Day off sheet | yes | 🔧 d1c4235 | Swipe delete asks "Delete these days off?" and says the page offers those days again (SET-21) |
-| Day off sheet: kind, from, to, delete, save (Sheets/DayOffSheet.swift:42-128) | saved | yes | 🔧 de32877 | The visits a day off covers are listed before saving, each with Move; they stay booked unless moved (SET-06) |
+| Day off sheet: kind, from, to, delete, save (Sheets/DayOffSheet.swift:42-128) | saved | yes | 🔧 de32877 | The visits a day off covers are listed before saving, each with Reschedule; they stay booked unless moved (SET-06) |
 States: empty: breaks and days-off empty texts ✅ · loading: skeleton (103) ✅ · error: load retry (86), save dismiss (92) ✅ · offline local · done n/a.
 Friction: Block time (6.6, in daily-work.md) already handles visits in the way; days off and closed days do not reuse it.
 Copy issues: none found.
@@ -501,7 +501,7 @@ The photo reminder switch and the aftercare template of the service editor are t
 | SET-03 | Booking page | Readiness "Offered services" row is not tappable although it is the item that blocks going online; no hours item while the starter week goes online unconfirmed (BS-09, BS-18) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-04 | Booking page | No "View my page": she cannot open what clients see (BS-12) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-05 | Booking page | Changing the address while live gives no warning: shared links and QR break and the old address is freed (BS-07); Q5 whether the old address should redirect for a while | P2 | 🔧 381be29 (server redirect), 853620b (the app warning) | docs/flows/business-settings.md |
-| SET-06 | Availability | Closing a weekday, shortening hours or adding days off over booked visits says nothing and offers nothing; reuse Block time's cancel-or-invite (BS-08) | P2 | 🔧 de32877 (lists the appointments the change leaves out, Move each, Save my new hours or Cancel; nothing cancelled from here) | docs/flows/business-settings.md |
+| SET-06 | Availability | Closing a weekday, shortening hours or adding days off over booked visits says nothing and offers nothing; reuse Block time's cancel-or-invite (BS-08) | P2 | 🔧 de32877 (lists the appointments the change leaves out, Reschedule each, Save my new hours or Cancel; nothing cancelled from here) | docs/flows/business-settings.md |
 | SET-07 | Plan | The paywall does not continue the interrupted save, import or approval after a purchase; no "x of 10 used" on the Plan screen or the More row (ENTRY-ACCOUNT-06, T17) | P2 | 🔧 d939ba0 (paywall closes itself on a plan; import goes on; approval already did; counter on Plan and More); new-client save: CLI-13 0b3c3a1 (flow/w4-clients) | docs/flows/business-settings.md |
 | SET-08 | Messages | Messages and the quick-reply preview carry her link even when the page is not online, and the preview falls back to `bellohub.app/maria` (BS-10) | P2 | 🔧 62523e1 (BookingSetupService.messageLink: only while the page is online; no made-up preview link; {link} and its lead-in dropped; note in the sheet and the editor) | docs/flows/business-settings.md |
 | SET-09 | AI | Voice notes, Organize with the assistant and Delete recordings are saved but read by nothing (RT-08): wire them into the visit form or show them as information only | P2 | 🔧 3500a6b (D62-11: hidden) | docs/flows/business-settings.md |

@@ -96,7 +96,8 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                 """)
         case .comeBack:
             LocalizedStringResource("quickReplies.default.comeBack.text", defaultValue: """
-                Hi {name}! It has been a while since your {service}. Want me to find you a time? {link}
+                Hi {name}! It has been a while since your {service}. Want me to find you a time? \
+                Or book one here: {link}
                 """)
         }
     }

@@ -696,8 +696,8 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   nothing when there are none or the server cannot say).
 - **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
   appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
-  title "Booked at these times", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
-  them with client, day, time and service, each with a tertiary Move (Reschedule); "Save my new hours" keeps the rest
+  title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
+  them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
   booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
   field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
   `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a

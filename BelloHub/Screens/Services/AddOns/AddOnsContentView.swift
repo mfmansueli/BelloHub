@@ -121,7 +121,10 @@ struct AddOnsContentView: View {
                     style: .info,
                     title: Text(LocalizedStringResource(
                         "addOns.limitNotice",
-                        defaultValue: "Your page offers your first \(PublishPayloads.addOnsLimit) add-ons that are on"
+                        defaultValue: """
+                        Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
+                        Drag the ones you want to the top.
+                        """
                     ).localized(in: locale))
                 )
                 .accessibilityIdentifier("addOns.limitNotice")
