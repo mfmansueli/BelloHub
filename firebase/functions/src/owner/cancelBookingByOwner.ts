@@ -7,6 +7,7 @@ import type { BookingDoc, ContactDoc, PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { isLateCancellation } from '../lib/rules.js';
 import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
@@ -49,6 +50,8 @@ export const cancelBookingByOwner = defineUseCase({
         throw new AppError('BOOKING_NOT_ACTIVE', { status: booking.data.status });
       }
       const profile = dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)));
+      // Every read comes before the first write (Firestore transactions).
+      const openRequest = await readOpenRequest(reader, deps.db, booking.id);
       if (by === 'client') {
         const isLate = isLateCancellation(booking.data.policy, ms(booking.data.startsAt), now);
         const contact = dataOf<ContactDoc>(await reader.doc(r.contact(uid, booking.data.phoneHash)));
@@ -77,6 +80,7 @@ export const cancelBookingByOwner = defineUseCase({
           updatedAt: ts(now)
         });
       }
+      closeOpenRequest(tx, openRequest, now);
       return { booking: booking.data, name: profile?.displayName ?? '' };
     });
 

@@ -25,6 +25,7 @@ const NUMBER_FIELDS = [
   'codes',
   'portals',
   'movedSlugs',
+  'lapsedLinks',
   'waitlist',
   'requests',
   'rows',

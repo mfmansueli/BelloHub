@@ -75,12 +75,16 @@ describe('bookings (7 days after the visit)', () => {
     expect((await runCleanup(env.deps, END + 8 * DAY)).bookings).toBe(1);
   });
 
-  it('stops the manage link working once the booking is gone', async () => {
+  it('stops the manage link working once the booking is gone, keeping only the way to her page (WEB-05)', async () => {
     const booked = asBooked(await book(env, pro, { startsAt: START }));
     await runCleanup(env.deps, END + 8 * DAY);
     env.clock.set(END + 8 * DAY);
+    const { getBooking } = await import('../../src/token/getBooking.js');
 
-    await expect(env.call((await import('../../src/token/getBooking.js')).getBooking, { token: booked.manageToken })).rejects.toMatchObject({ code: 'NOT_FOUND' });
+    await expect(env.call(getBooking, { token: booked.manageToken })).rejects.toMatchObject({ code: 'TOKEN_EXPIRED', details: { slug: pro.slug } });
+    await runCleanup(env.deps, END + 8 * DAY + 181 * DAY);
+    env.clock.set(END + 8 * DAY + 181 * DAY);
+    await expect(env.call(getBooking, { token: booked.manageToken })).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 });
 

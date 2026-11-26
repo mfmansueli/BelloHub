@@ -45,6 +45,7 @@ summary { min-block-size: 44px; padding-block: 11px; box-sizing: border-box; cur
 .chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
 .chip { display: inline-flex; align-items: center; justify-content: center; min-block-size: 44px; padding-inline: 16px; border-radius: 22px; background: var(--surface); color: var(--ink); border: 1.5px solid var(--field-border); font-size: var(--fs-meta); font-weight: 600; }
 /* Selected: the selection fill is 1.4:1 on the page in light, so the ring in the selection ink carries the state. */
+.chip:disabled { cursor: progress; }
 .chip[aria-pressed='true'], .chip[aria-checked='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .pill { display: inline-flex; align-items: center; min-block-size: 30px; padding-inline: 12px; border-radius: 15px; background: var(--sunken); color: var(--neutral-text); font-size: var(--fs-footnote); font-weight: 600; }
 
@@ -177,13 +178,6 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 .slot { display: flex; align-items: center; justify-content: center; min-block-size: 48px; border-radius: var(--radius-tile); background: var(--surface); border: 1.5px solid var(--field-border); font-weight: 600; font-variant-numeric: tabular-nums; }
 .slot[aria-pressed='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
 .slot[aria-disabled='true'] { opacity: 0.5; text-decoration: line-through; cursor: not-allowed; }
-.days { display: flex; gap: 10px; overflow-x: auto; padding-block: 4px; scrollbar-width: none; }
-.days::-webkit-scrollbar { display: none; }
-.day { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; inline-size: 64px; min-block-size: 76px; gap: 2px; border-radius: var(--radius-tile); background: var(--surface); border: 1.5px solid var(--field-border); }
-.day[aria-pressed='true'] { background: var(--selection-fill); color: var(--selection-ink); border-color: var(--selection-ink); }
-.day small { font-size: var(--fs-caption); font-weight: 600; }
-.day .best { color: var(--rose-text); }
-.day[aria-pressed='true'] .best { color: var(--selection-ink); }
 
 /* Sheet: the native dialog, so focus is trapped, Escape closes and the page behind is inert */
 dialog.sheet { inline-size: min(100%, var(--column)); max-inline-size: var(--column); margin: auto auto 0; padding: 10px var(--space-gutter) max(34px, env(safe-area-inset-bottom)); border: 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink); box-shadow: var(--sheet); max-block-size: 88dvh; overflow-y: auto; }

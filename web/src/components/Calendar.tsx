@@ -1,4 +1,4 @@
-// The month calendar, the list of times of a day and the strip of days. Dates are civil dates in the professional's
+// The month calendar and the list of times of a day. Dates are civil dates in the professional's
 // time zone; the week starts where her region (or she) says; arrows move between days like a date-picker grid.
 
 import type { JSX } from 'preact';
@@ -175,40 +175,6 @@ export function SlotList({ slots, selected, formatter, onSelect, label, taken }:
           </button>
         );
       })}
-    </div>
-  );
-}
-
-interface DayStripProps {
-  readonly days: readonly { readonly key: DateKey; readonly best?: boolean }[];
-  readonly selected: DateKey | null;
-  readonly formatter: Formatter;
-  readonly onSelect: (day: DateKey) => void;
-  readonly label: string;
-  readonly bestLabel: string;
-}
-
-/** A row of days to pick from (rebook and reschedule). */
-export function DayStrip({ days, selected, formatter, onSelect, label, bestLabel }: DayStripProps): JSX.Element {
-  return (
-    <div class="days" role="group" aria-label={label}>
-      {days.map((day) => (
-        <button
-          key={day.key}
-          type="button"
-          class="day"
-          data-testid={`day-${day.key}`}
-          aria-pressed={selected === day.key ? 'true' : 'false'}
-          aria-label={`${formatter.longDateOf(day.key)}${day.best === true ? `, ${bestLabel}` : ''}`}
-          onClick={() => {
-            onSelect(day.key);
-          }}
-        >
-          <small>{formatter.weekdayShortOf(day.key)}</small>
-          <span class="numeral">{formatter.number(Number(day.key.slice(8)))}</span>
-          {day.best === true ? <small class="best">{bestLabel}</small> : <small aria-hidden="true">&nbsp;</small>}
-        </button>
-      ))}
     </div>
   );
 }

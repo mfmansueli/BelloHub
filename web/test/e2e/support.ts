@@ -29,6 +29,8 @@ export interface SeedInput {
   readonly checkIn?: boolean;
   readonly policy?: Record<string, unknown>;
   readonly declinedMoveMinutes?: number;
+  /** D47: the no-show rule frozen on the booking (sent beside the policy, JOURNEY-15). */
+  readonly noShow?: { readonly limit: number; readonly lateCancelCounts: boolean };
 }
 
 export interface Seeded {
@@ -84,6 +86,11 @@ export class Mock {
     return this.post<Seeded>('/__test/seed', input);
   }
 
+  /** WEB-18: the professional changes the booking while the page is open. */
+  async setStatus(bookingId: string, status: 'cancelledByPro' | 'confirmed' | 'noShow'): Promise<void> {
+    await this.post('/__test/set-status', { bookingId, status });
+  }
+
   async seedPortal(slug: string, name = 'Ana', phone = '+5511987654321', mode: 'direct' | 'approval' | 'paused' = 'direct'): Promise<string> {
     return (await this.post<{ portalToken: string }>('/__test/seed-portal', { slug, name, phone, mode })).portalToken;
   }
@@ -101,6 +108,11 @@ export class Mock {
   /** The hold keys booking codes were sent with (API.md 5.5: the hold is stretched to the code's life). */
   async codeHolds(): Promise<string[]> {
     return (await this.get<{ items: string[] }>('/__test/code-holds')).items;
+  }
+
+  /** WEB-09: she replaces her inbox key; envelopes sealed to the old one are refused from now on. Returns the new key id. */
+  async rotateKey(slug: string): Promise<string> {
+    return (await this.post<{ keyId: string }>('/__test/rotate-key', { slug })).keyId;
   }
 
   async seedExpired(slug: string): Promise<string> {

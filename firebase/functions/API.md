@@ -110,7 +110,7 @@ per professional, listed on each function. The numbers are in `functions/src/con
 | `APP_CHECK_REQUIRED` | 401 | Enforcement is on and the App Check token is missing or invalid | |
 | `FORBIDDEN` | 403 | Signed in but not allowed (not the owner of the resource) | |
 | `NOT_FOUND` | 404 | Unknown slug, token, id | |
-| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked) | |
+| `TOKEN_EXPIRED` | 404 | The token exists but its time is over (booking + 7 days; portal after 180 idle days; revoked) | A manage link: `slug`, the professional's public address (WEB-05), also for 180 days after the booking was purged (`lapsedLinks`); nothing about the client |
 | `RATE_LIMITED` | 429 | Too many calls | `{ retryAfterSeconds }` |
 | `VERIFICATION_FAILED` | 403 | The phone ID token, the email proof or the trusted-device token is missing, wrong, used, expired or for another contact or page | |
 | `VERIFICATION_REQUIRED` | 400 | `createBooking` with a trusted-device token (`device`) for a booking that would not be confirmed at once (approval needed, no-show limit): verify by e-mail code instead | |
@@ -334,9 +334,10 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
        timeZoneID: string; serviceName: string; emailSent: boolean;
        reference?: string;                 // "whatsapp" only: 5 characters from 23456789ABCDEFGHJKMNPQRSTUVWXYZ
        requestExpiresAt?: Instant;         // "whatsapp" only: when the request is released if she has not answered
+       approval?: "newClient" | "personal"; // a request only (JOURNEY-06): her first booking, or she confirms this client's bookings personally; never a count, never the plan (D42)
        deviceToken?: Token; deviceTokenExpiresAt?: Instant }   // confirmed + "email" only: a trusted-device token
    | { status: "slotTaken"; alternatives: Instant[] }          // -> Bk-4 with "That time was just taken. Here are the next ones"
-   | { status: "paused"; pausedUntil?: Instant }               // -> Bk-1 notice, or Bk-10 "online booking is paused for now" when it is about her
+   | { status: "paused"; pausedUntil?: Instant; cause?: "noShows" } // -> Bk-1 notice, or Bk-10 "online booking is paused for now" when it is about her; cause: the no-show limit (JOURNEY-20)
 ```
 - One Firestore transaction (D32) checks the pause switch, the no-show action, the slot against everything that occupies time,
   and creates the booking. **Two simultaneous requests for one slot: exactly one wins, the other gets `slotTaken`.**
@@ -413,6 +414,7 @@ res: {
   startsAt: Instant; endsAt: Instant; durationMinutes: number; timeZoneID: string;
   serverTime: Instant;                // the server clock: a phone with a wrong clock still shows the right free window
   client: { name: string };
+  contact: { hasEmail: boolean; hasPhone: boolean };   // WEB-12: which contacts the booking holds (never the values)
   policy: CancellationPolicy;         // D47: the policy in force when the booking was made (not the page's current one)
   rulesText: Partial<Record<LocaleId, string>>;   // D47: the rule texts published at booking time (the page's current texts only for bookings older than the snapshot)
   lateCancelCounts: boolean;          // D47: under the no-show policy of booking time, a late cancellation counts as a missed visit

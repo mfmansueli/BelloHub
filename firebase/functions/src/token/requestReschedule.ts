@@ -11,6 +11,7 @@ import { consumeRates } from '../lib/rateLimit.js';
 import { clientActions } from '../lib/clientActions.js';
 import { plainReader, refs, ts } from '../lib/store.js';
 import { notifyOwner } from '../push/notifyOwner.js';
+import { sendClientChangeEmail } from '../lib/bookingEmails.js';
 
 /**
  * After the free window the client may ASK to move (docs/10 section 4). The current time stays reserved until the
@@ -60,6 +61,8 @@ export const requestReschedule = defineUseCase({
     };
     await refs(deps.db).rescheduleRequest(booking.id).set(doc);
     await notifyOwner(deps, booking.data.ownerUid, { kind: 'rescheduleRequest', id: booking.id });
+    // JOURNEY-17: "We sent your request" with her link; the e-mail names the time that stays hers until the answer.
+    await sendClientChangeEmail(deps, 'clientAskedMove', booking.data, input.token);
     return { status: 'requested' as const };
   }
 });

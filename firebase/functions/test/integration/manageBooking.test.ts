@@ -8,6 +8,7 @@ import { cancelBooking } from '../../src/token/cancelBooking.js';
 import { confirmPresence } from '../../src/token/confirmPresence.js';
 import { getPortal } from '../../src/public/getPortal.js';
 import { getBooking } from '../../src/token/getBooking.js';
+import { runCleanup } from '../../src/jobs/cleanup.js';
 import { rebook } from '../../src/token/rebook.js';
 import { reportLate } from '../../src/token/reportLate.js';
 import { requestReschedule } from '../../src/token/requestReschedule.js';
@@ -51,6 +52,7 @@ async function view(token: string) {
     policy: { freeWindowHours: number };
     professional: { displayName: string; whatsappE164?: string };
     client: { name: string };
+    contact: { hasEmail: boolean; hasPhone: boolean };
     intakeRequired: boolean;
     pendingReschedule?: { status: string };
     clientConfirmedAt?: string;
@@ -70,6 +72,8 @@ describe('getBooking', () => {
     expect(page.phase).toBe('upcoming');
     expect(page.professional.displayName).toBe('Maria Souza');
     expect(page.client.name).toBe('Ana Costa');
+    // WEB-12: which contacts the booking holds, as booleans only.
+    expect(page.contact).toEqual({ hasEmail: Boolean(ANA.email), hasPhone: true });
     expect(page.policy.freeWindowHours).toBe(24);
     expect(page.rulesText.en).toContain('24 hours');
     expect(page.actions).toMatchObject({
@@ -124,7 +128,25 @@ describe('getBooking', () => {
 
     await expect(view('x'.repeat(22))).rejects.toMatchObject({ code: 'NOT_FOUND' });
     env.clock.set(Date.parse(START) + HOUR + 7 * 24 * HOUR);
-    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'TOKEN_EXPIRED' });
+    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'TOKEN_EXPIRED', details: { slug: pro.slug } });
+  });
+
+  it('keeps leading an old link to her booking page after the booking is purged, then forgets it (WEB-05)', async () => {
+    const booked = await bookFriday();
+    const purgedAt = Date.parse(START) + HOUR + 7 * 24 * HOUR;
+    env.clock.set(purgedAt);
+    expect((await runCleanup(env.deps, purgedAt)).bookings).toBe(1);
+
+    const error = (await view(booked.manageToken).catch((caught: unknown) => caught)) as AppError;
+    expect(error).toMatchObject({ code: 'TOKEN_EXPIRED', details: { slug: pro.slug } });
+    // Only her public address stays: nothing about the client or the visit.
+    const rows = await env.deps.db.collection('lapsedLinks').get();
+    expect(rows.docs.map((row) => Object.keys(row.data()).sort())).toEqual([['expiresAt', 'ownerUid', 'slug']]);
+
+    const later = purgedAt + 181 * 24 * HOUR;
+    env.clock.set(later);
+    expect((await runCleanup(env.deps, later)).lapsedLinks).toBe(1);
+    await expect(view(booked.manageToken)).rejects.toMatchObject({ code: 'NOT_FOUND' });
   });
 
   it('lets a cancelled booking be seen, with nothing to do', async () => {
@@ -360,6 +382,52 @@ describe('rescheduleBooking (direct) and requestReschedule', () => {
     expect((await book(env, pro, { client: BIA, startsAt: START })).status).toBe('slotTaken');
     expect(env.push.messages()).toEqual([{ kind: 'rescheduleRequest', id: booked.bookingId }]);
     expect((await view(booked.manageToken)).pendingReschedule?.status).toBe('pending');
+  });
+
+  it('e-mails the client after she moves, asks to move or cancels her own visit, with the link she used (JOURNEY-17)', async () => {
+    const withEmail = { ...ANA, email: 'ana@example.com' };
+    const booked = asBooked(await book(env, pro, { startsAt: START, client: withEmail }));
+    env.mail.sent.length = 0;
+
+    await env.call(rescheduleBooking, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+    expect(env.mail.sent).toHaveLength(1);
+    expect(env.mail.sent[0]?.to).toBe('ana@example.com');
+    expect(env.mail.sent[0]?.subject).toMatch(/moved|remarcou|cambiaste/i);
+    expect(env.mail.sent[0]?.text).toContain(`/m/${booked.manageToken}`);
+
+    env.clock.set(Date.parse('2026-10-03T17:00:00.000Z') - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T19:30:00.000Z' });
+    expect(env.mail.sent).toHaveLength(2);
+    expect(env.mail.sent[1]?.text).toContain(`/m/${booked.manageToken}`);
+
+    await env.call(cancelBooking, { token: booked.manageToken, acceptLateWarning: true });
+    expect(env.mail.sent).toHaveLength(3);
+    expect(env.mail.sent[2]?.text).toContain(`/m/${booked.manageToken}/rebook`);
+    expect(env.mail.sent[2]?.html).not.toMatch(/Change or cancel/);
+    // Booking facts and a link only (docs/06 section 8).
+    for (const mail of env.mail.sent) expect(mail.text).not.toMatch(/\+55|allerg|health/i);
+  });
+
+  it('closes a waiting request when she cancels the visit, and her page stops showing it (JOURNEY-16)', async () => {
+    const booked = await bookFriday();
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+
+    await env.call(cancelBooking, { token: booked.manageToken, acceptLateWarning: true });
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    expect((await view(booked.manageToken)).pendingReschedule).toBeUndefined();
+  });
+
+  it('closes a waiting request when the professional cancels or moves the visit (JOURNEY-16)', async () => {
+    const booked = await bookFriday();
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId }, ownerContext(pro.uid));
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    expect((await view(booked.manageToken)).pendingReschedule).toBeUndefined();
   });
 
   it('only accepts a request when the policy allows one, and a free time', async () => {

@@ -150,25 +150,17 @@ enum BookingImporter {
             visit.bookingID = booking.id
             visit.manualBookingSyncIssue = nil
         }
+        // JOURNEY-18: the server's start moved (the client moved it on her page, or she accepted a request): a reminder
+        // sent for the old time no longer counts, so the visit comes back to Reminders ready, as after her own move.
+        if visit.startsAt != booking.startsAt {
+            visit.reminderSentAt = nil
+            visit.reminderMarkedSentAt = nil
+        }
         visit.startsAt = booking.startsAt
         visit.endsAt = booking.endsAt
         visit.totalMinutes = booking.totalMinutes
         visit.serviceName = booking.serviceName
-        // Older manual registrations only sent the total interval. Do not erase the richer local appointment with
-        // the server's old empty offer while reconnecting it by UUID.
-        let legacyManualOffer = visit.origin == .manual && booking.serviceId == "manual"
-            && booking.addOns.isEmpty && booking.guestCount == 0 && booking.visitTiming == nil
-        if !legacyManualOffer {
-            visit.addOns = booking.addOns.compactMap { addOn in
-                UUID(uuidString: addOn.id).map {
-                    AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
-                }
-            }
-            visit.guestCount = booking.guestCount
-            visit.serviceTiming = booking.visitTiming
-                ?? (visit.origin == .manual ? visit.serviceTiming : .noExtraTime)
-            visit.serviceMinutes = booking.baseServiceMinutes ?? visit.serviceMinutes
-        }
+        applyOffer(of: booking, to: &visit)
         visit.clientConfirmedAt = booking.clientConfirmedAt
         visit.lateByMinutes = booking.lateByMinutes
         visit.rescheduleCount = booking.rescheduleCount
@@ -201,6 +193,25 @@ enum BookingImporter {
         }
         if visit != appointment { visit.updatedAt = now }
         return visit
+    }
+
+    /// The offer (add-ons, guests, timing) from the server, over what the phone has.
+    private static func applyOffer(of booking: IncomingBooking, to visit: inout Appointment) {
+        // Older manual registrations only sent the total interval. Do not erase the richer local appointment with
+        // the server's old empty offer while reconnecting it by UUID.
+        let legacyManualOffer = visit.origin == .manual && booking.serviceId == "manual"
+            && booking.addOns.isEmpty && booking.guestCount == 0 && booking.visitTiming == nil
+        if !legacyManualOffer {
+            visit.addOns = booking.addOns.compactMap { addOn in
+                UUID(uuidString: addOn.id).map {
+                    AppointmentAddOn(addOnID: $0, name: addOn.name, minutes: addOn.minutes)
+                }
+            }
+            visit.guestCount = booking.guestCount
+            visit.serviceTiming = booking.visitTiming
+                ?? (visit.origin == .manual ? visit.serviceTiming : .noExtraTime)
+            visit.serviceMinutes = booking.baseServiceMinutes ?? visit.serviceMinutes
+        }
     }
 
     private static func normalized(_ phone: String?) -> String? {

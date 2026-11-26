@@ -73,6 +73,8 @@ export const MANAGE_LINK_REUSE_MINUTES = 30;
 export const UNVERIFIED_REQUEST_HOURS = 24;
 /** CROSS-SYSTEM-12: a verified request she never answers is released after this long (or at the visit's start). */
 export const VERIFIED_REQUEST_HOURS = 48;
+/** WEB-05: how long a purged booking's personal link still leads the client to her booking page (LapsedLinkDoc). */
+export const LAPSED_LINK_DAYS = 180;
 /**
  * D62-10: how long an address she left keeps leading to her new one (and stays reserved for her). The app promises it
  * in the address-change warning: contracts/limits.json carries the same number for both sides (sharedLimits.test.ts).

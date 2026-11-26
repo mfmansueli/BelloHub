@@ -151633,6 +151633,96 @@
         }
       }
     },
+    "noShowCount.notOnPage" : {
+      "comment" : "No-show count card at the limit, for a visit added by hand that the booking page does not know. Follows the 'reached your limit' sentence.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذه الزيارة غير موجودة في صفحة الحجز الخاصة بك، لذلك لا تحتسبها الصفحة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Termin ist nicht auf deiner Buchungsseite, daher zählt die Seite ihn nicht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This visit is not on your booking page, so the page does not count it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This visit is not on your booking page, so the page does not count it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita no está en tu página de reservas, así que la página no la cuenta."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita no está en tu página de reservas, así que la página no la cuenta."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta cita no está en tu página de reservas, así que la página no la cuenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce rendez-vous n'est pas sur votre page de réservation : la page ne le compte pas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह विज़िट आपके बुकिंग पेज पर नहीं है, इसलिए पेज इसे नहीं गिनता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunjungan ini tidak ada di halaman pemesanan kamu, jadi halaman itu tidak menghitungnya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo appuntamento non è sulla tua pagina di prenotazione, quindi la pagina non lo conta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este atendimento não está na sua página de agendamento, então a página não o conta."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta marcação não está na sua página de marcações, por isso a página não a conta."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu ziyaret randevu sayfanızda yer almıyor, bu yüzden sayfa onu saymaz."
+          }
+        }
+      }
+    },
     "noShowCount.off" : {
       "comment" : "Count card when no-show protection is off.",
       "extractionState" : "manual",
@@ -157316,85 +157406,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تُحفظ التغييرات تلقائيًا. تبقى الأعداد على هذا iPhone. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
+            "value" : "تُحفظ التغييرات تلقائيًا. يبقى العدد على هذا iPhone وفي صفحة الحجز الخاصة بك، التي تطبّق قاعدتك. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Änderungen werden automatisch gespeichert. Die Zähler bleiben auf diesem iPhone. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt."
+            "value" : "Änderungen werden automatisch gespeichert. Der Zähler liegt auf diesem iPhone und auf deiner Buchungsseite, die deine Regel anwendet. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Changes save automatically. Counts stay on this iPhone. Only your own clients are counted: nothing is shared with other professionals."
+            "value" : "Changes save automatically. The count is kept on this iPhone and on your booking page, which applies your rule. Only your own clients are counted: nothing is shared with other professionals."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Changes save automatically. Counts stay on this iPhone. Only your own clients are counted: nothing is shared with other professionals."
+            "value" : "Changes save automatically. The count is kept on this iPhone and on your booking page, which applies your rule. Only your own clients are counted: nothing is shared with other professionals."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. El conteo queda en este iPhone y en tu página de reservas, que aplica tu regla. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. El conteo queda en este iPhone y en tu página de reservas, que aplica tu regla. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los cambios se guardan automáticamente. Los conteos se quedan en este iPhone. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
+            "value" : "Los cambios se guardan automáticamente. El conteo queda en este iPhone y en tu página de reservas, que aplica tu regla. Solo se cuentan tus propios clientes: nada se comparte con otros profesionales."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les modifications s'enregistrent automatiquement. Les comptages restent sur cet iPhone. Seuls vos propres clients sont comptés : rien n'est partagé avec d'autres professionnels."
+            "value" : "Les modifications s'enregistrent automatiquement. Le comptage est conservé sur cet iPhone et sur votre page de réservation, qui applique votre règle. Seuls vos propres clients sont comptés : rien n'est partagé avec d'autres professionnels."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में रहती है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
+            "value" : "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में और आपके बुकिंग पेज पर रहती है, जो आपका नियम लागू करता है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perubahan tersimpan otomatis. Hitungan tetap di iPhone ini. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain."
+            "value" : "Perubahan tersimpan otomatis. Hitungan disimpan di iPhone ini dan di halaman pemesanan kamu, yang menerapkan aturanmu. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le modifiche vengono salvate automaticamente. I conteggi restano su questo iPhone. Vengono contati solo i tuoi clienti: nulla viene condiviso con altri professionisti."
+            "value" : "Le modifiche vengono salvate automaticamente. Il conteggio resta su questo iPhone e sulla tua pagina di prenotazione, che applica la tua regola. Vengono contati solo i tuoi clienti: nulla viene condiviso con altri professionisti."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As alterações são salvas automaticamente. As contagens ficam neste iPhone. Só os seus próprios clientes são contados: nada é compartilhado com outros profissionais."
+            "value" : "As alterações são salvas automaticamente. A contagem fica neste iPhone e na sua página de agendamento, que aplica a sua regra. Só os seus próprios clientes são contados: nada é compartilhado com outros profissionais."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "As alterações são guardadas automaticamente. As contagens ficam neste iPhone. Só são contados os seus próprios clientes: nada é partilhado com outros profissionais."
+            "value" : "As alterações são guardadas automaticamente. A contagem fica neste iPhone e na sua página de marcações, que aplica a sua regra. Só são contados os seus próprios clientes: nada é partilhado com outros profissionais."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Değişiklikler otomatik kaydedilir. Sayımlar bu iPhone'da kalır. Yalnızca kendi müşterileriniz sayılır: başka uzmanlarla hiçbir şey paylaşılmaz."
+            "value" : "Değişiklikler otomatik kaydedilir. Sayım bu iPhone'da ve kuralınızı uygulayan randevu sayfanızda tutulur. Yalnızca kendi müşterileriniz sayılır: başka uzmanlarla hiçbir şey paylaşılmaz."
           }
         }
       }

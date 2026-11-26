@@ -33,6 +33,8 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   useDocumentTitle(profile.displayName);
 
   const accepting = profile.booking.acceptingBookings;
+  // WEB-19: a page with no service to book shows that calmly, with a way to message her, never an empty list.
+  const bookable = accepting && profile.services.length > 0;
 
   // A page with one service: the free times she will see two screens later are already certain, so ask for them now
   // (slotsPrefetch.ts). With several services the service step asks once she picks one.
@@ -50,7 +52,7 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
       : t('bk1.paused.back', { date: format.longDate(profile.booking.pausedUntil), name: profile.firstName });
   const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
 
-  const bar = accepting ? (
+  const bar = bookable ? (
     <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
       {t('bk1.book')}
     </Link>
@@ -110,7 +112,10 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         <h2 id="services-title" class="section">
           {t('bk1.services')}
         </h2>
-        <ul class="card card-flush list mt-sm" data-testid="services">
+        {profile.services.length === 0 ? (
+          <p class="well mt-sm" data-testid="no-services">{t('bk1.noServices', { name: profile.firstName })}</p>
+        ) : null}
+        <ul class="card card-flush list mt-sm" data-testid="services" hidden={profile.services.length === 0}>
           {profile.services.map((service) => (
             <li key={service.id}>
               <button

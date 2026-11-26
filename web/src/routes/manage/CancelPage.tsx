@@ -10,6 +10,7 @@ import { api } from '../../api/client';
 import type { BookingView } from '../../api/types';
 import { useFormatter } from '../../app/context';
 import { manageRoute, navigate } from '../../app/router';
+import { isStale, markChanged } from '../../app/staleBooking';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Chip } from '../../components/Choices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
@@ -35,8 +36,8 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
   const { actions } = booking;
   const mode = actions.cancel === 'free' ? 'free' : actions.cancel === 'allowedWithWarning' ? 'allowLate' : 'message';
   const resched = actions.reschedule;
-  // D47: the warning appears only when the booking's own policy says a late cancellation counts and gives the limit;
-  // the published policy (API.md 5.11) does not carry those fields today, so it never claims a consequence.
+  // D47: the warning appears only when the booking's own rule says a late cancellation counts and gives the limit
+  // (getBooking sends both beside the policy; bookingView folds them in, JOURNEY-15).
   const counts = lateCancelCountsAgainst(mode === 'allowLate' ? 'allowLate' : mode === 'free' ? 'free' : 'message', policy) && typeof policy.noShowLimit === 'number';
   const cancellable = (booking.status === 'confirmed' || booking.status === 'pendingApproval') && actions.cancel !== 'unavailable';
   const [reason, setReason] = useState<string | null>(null);
@@ -59,6 +60,12 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
       const response = await api.cancelBooking({ token, ...(reason === null ? {} : { reason }), ...(mode === 'allowLate' ? { acceptLateWarning: true } : {}) });
       setDone({ late: response.isLateCancellation });
     } catch (error) {
+      // WEB-18: the booking changed since this page read it: Bk-9 reads it again and says so.
+      if (isStale(error)) {
+        markChanged(token);
+        navigate(manageRoute(token), true);
+        return;
+      }
       setFailure(error);
     } finally {
       setBusy(false);
@@ -74,7 +81,7 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
           <Title>{late ? t('cl6.done.late', { name: pro.firstName }) : t('cl6.done.free')}</Title>
           <p class="lead" data-testid="done-text">
             {late ? t('cl6.doneText.late') : t('cl6.doneText.free', { name: pro.firstName })}
-            {done.late ? ` ${t('cl6.doneText.counts')}` : ''}
+            {done.late && counts ? ` ${t('cl6.doneText.counts')}` : ''}
           </p>
         </div>
         <LinkButton to={manageRoute(token, 'rebook')} testId="book-again">

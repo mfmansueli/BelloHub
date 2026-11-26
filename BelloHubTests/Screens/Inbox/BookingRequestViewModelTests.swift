@@ -213,6 +213,23 @@ struct BookingRequestViewModelTests {
         #expect(model.historyClientID == client.id)
     }
 
+    @Test("Starting the count from zero also resets it on this iPhone, so both sides agree (JOURNEY-10)")
+    func resetReachesThisIPhone() async throws {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        let client = Client(name: "Ana Costa", phoneE164: "+5511981234410", createdAt: TestClock.now)
+        let repository = try #require(rig.vault.repository)
+        try await repository.save(client)
+        await model.loadAsync()
+        model.resetsCount = true
+        model.approve()
+        #expect(await Wait.untilMain { model.phase == .accepted })
+        let clientID = client.id
+        #expect(await Wait.until {
+            (try? await repository.client(id: clientID))??.noShowCountResetAt != nil
+        })
+    }
+
     @Test("An unverified request shows the badge instead of a guessed reason, and approving works as usual")
     func unverifiedRequest() async {
         var booking = makeIncomingBooking(reason: nil)

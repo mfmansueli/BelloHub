@@ -141,12 +141,23 @@ export const createBooking = {
        * CROSS-SYSTEM-12; or the visit's start, whichever comes first).
        */
       requestExpiresAt: Instant.optional(),
+      /**
+       * A request only (JOURNEY-06): why it waits, coarse. `newClient` (her first booking; also when the free
+       * registrations are used up, which the page never learns, D42) or `personal` (she confirms this client's
+       * bookings personally). Never a count.
+       */
+      approval: z.enum(['newClient', 'personal']).optional(),
       /** Only on a confirmed booking verified by an e-mail code: a trusted-device token for this page and this e-mail. */
       deviceToken: Token.optional(),
       deviceTokenExpiresAt: Instant.optional()
     }),
     SlotResultAlternatives,
-    z.strictObject({ status: z.literal('paused'), pausedUntil: Instant.optional() })
+    z.strictObject({
+      status: z.literal('paused'),
+      pausedUntil: Instant.optional(),
+      /** JOURNEY-20: paused for her because of the no-show limit (not by hand, not for everyone). Never a count. */
+      cause: z.enum(['noShows']).optional()
+    })
   ])
 };
 
@@ -214,6 +225,8 @@ export const getBooking = {
     timeZoneID: TimeZoneId,
     serverTime: Instant,
     client: z.strictObject({ name: z.string() }),
+    /** WEB-12: which contacts the booking already holds (booleans only, never the values), so "Will you be there?" asks only for a missing one. */
+    contact: z.strictObject({ hasEmail: z.boolean(), hasPhone: z.boolean() }),
     /** D47: the policy in force when the booking was made. */
     policy: CancellationPolicySchema,
     rulesText: RulesText,

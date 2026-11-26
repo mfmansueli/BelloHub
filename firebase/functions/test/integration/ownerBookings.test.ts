@@ -196,7 +196,7 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     expect(stored).toMatchObject({ status: 'cancelledByClient', cancelledBy: 'client', isLateCancellation: true, recordedByOwner: true });
     expect(stored.lastClientAction).toBeUndefined();
     const contact = (await refs(env.deps.db).contact(pro.uid, stored.phoneHash).get()).data() as ContactDoc;
-    expect(contact.marks?.map((mark) => mark.kind)).toEqual(['lateCancel']);
+    expect(contact.marks.map((mark) => mark.kind)).toEqual(['lateCancel']);
     expect(env.mail.sent).toHaveLength(0);
     expect(env.push.calls).toHaveLength(0);
     expect(await env.call(getBooking, { token: booked.manageToken })).toMatchObject({ status: 'cancelledByClient' });
@@ -233,6 +233,18 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
     const stored = await bookingDoc(env, booked.bookingId);
     expect(stored.purgeAt.toMillis()).toBe(Date.parse('2026-10-11T14:00:00.000Z'));
     expect(stored.clientConfirmedAt).toBeUndefined();
+  });
+
+  it('closes a waiting reschedule request when she moves the visit herself, so an Accept cannot move it again (JOURNEY-16)', async () => {
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+    env.clock.set(Date.parse(START) - 10 * HOUR);
+    await env.call(requestReschedule, { token: booked.manageToken, startsAt: LATER });
+
+    await env.call(moveBookingByOwner, { bookingId: booked.bookingId, startsAt: '2026-10-04T13:00:00.000Z' }, owner());
+
+    expect((await refs(env.deps.db).rescheduleRequest(booked.bookingId).get()).data()).toMatchObject({ status: 'cancelled' });
+    const page = (await env.call(getBooking, { token: booked.manageToken })) as { pendingReschedule?: unknown };
+    expect(page.pendingReschedule).toBeUndefined();
   });
 
   it('cannot touch another professional\'s booking', async () => {

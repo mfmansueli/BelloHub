@@ -8,11 +8,11 @@ import { useRef, useState } from 'preact/hooks';
 
 import { api } from '../../api/client';
 import { ApiError } from '../../api/errors';
-import type { FormContext, SealedEnvelope } from '../../api/types';
+import type { FormContext, InboxKey, SealedEnvelope } from '../../api/types';
 import { TokenLayout } from '../../app/TokenLayout';
 import { manageRoute } from '../../app/router';
 import { SealError } from '../../crypto/envelope';
-import { sealInBrowser, sendEnvelope } from '../../crypto/submit';
+import { currentInboxKey, sealAndSend } from '../../crypto/submit';
 import { Button, LinkButton } from '../../components/Button';
 import { ErrorNotice, Notice } from '../../components/Feedback';
 import { PhoneField, TextArea, TextField } from '../../components/Field';
@@ -36,11 +36,35 @@ export function MyDataPage({ token }: { token: string }): JSX.Element {
 
 type Request = 'copy' | 'delete';
 
+// WEB-19: "Request sent" survives a reload and Back then Forward. The kinds she sent are kept on this history entry
+// (`history.state`, like the answer of Bk-8, app/booking/recall.ts), never in Web Storage, and hold no name, phone or
+// content: only "copy" and/or "delete".
+const SENT_KEY = 'bhDataSent';
+
+function sentOnThisEntry(): ReadonlySet<Request> {
+  try {
+    const state = window.history.state as Record<string, unknown> | null;
+    const value = state?.[SENT_KEY];
+    return new Set(Array.isArray(value) ? value.filter((kind): kind is Request => kind === 'copy' || kind === 'delete') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function keepSent(sent: ReadonlySet<Request>): void {
+  try {
+    const state = (window.history.state ?? {}) as Record<string, unknown>;
+    window.history.replaceState({ ...state, [SENT_KEY]: [...sent] }, '', window.location.href);
+  } catch {
+    // A browser that refuses the state forgets it on reload, as before.
+  }
+}
+
 function MyData({ token, context }: { token: string; context: FormContext }): JSX.Element {
   const { t } = useI18n();
   const pro = context.professional;
   const [open, setOpen] = useState<Request | null>(null);
-  const [sent, setSent] = useState<ReadonlySet<Request>>(new Set());
+  const [sent, setSent] = useState<ReadonlySet<Request>>(sentOnThisEntry);
   useDocumentTitle(t('cl7.title'));
 
   const rows: readonly { icon: IconName; title: string; sub: string }[] = [
@@ -113,7 +137,12 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
           token={token}
           context={context}
           onClose={() => { setOpen(null); }}
-          onSent={() => { setSent((current) => new Set([...current, open])); setOpen(null); }}
+          onSent={() => {
+            const next = new Set([...sent, open]);
+            setSent(next);
+            keepSent(next);
+            setOpen(null);
+          }}
         />
       )}
     </Screen>
@@ -140,6 +169,8 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
   const [failure, setFailure] = useState<unknown>(null);
   const [sealFailed, setSealFailed] = useState(false);
   const envelope = useRef<SealedEnvelope | null>(null);
+  // The key the request is sealed to: the page's, or her new one after a rotation (WEB-09).
+  const inboxKey = useRef<InboxKey | null>(context.inboxKey);
 
   const submit = async (): Promise<void> => {
     const next: { name?: string; phone?: string } = {};
@@ -152,25 +183,24 @@ function RequestSheet({ kind, token, context, onClose, onSent }: SheetProps): JS
     setFailure(null);
     setSealFailed(false);
     try {
-      if (envelope.current === null) {
-        const trimmed = note.trim();
-        envelope.current = await sealInBrowser({
-          kind: 'datarequest',
-          payload: { schema: 1 as const, request: kind, name: name.trim(), phone: normalized.e164, ...(trimmed === '' ? {} : { note: trimmed }), submittedAt: new Date().toISOString() },
-          inboxKey: context.inboxKey,
-        });
-      }
-      await sendEnvelope(token, envelope.current);
-      envelope.current = null;
+      const trimmed = note.trim();
+      await sealAndSend({
+        token,
+        kind: 'datarequest',
+        payload: () => ({ schema: 1 as const, request: kind, name: name.trim(), phone: normalized.e164, ...(trimmed === '' ? {} : { note: trimmed }), submittedAt: new Date().toISOString() }),
+        inboxKey: inboxKey.current,
+        sealed: envelope.current,
+        freshKey: () => currentInboxKey(pro.slug),
+        keep: (sealed, key) => {
+          envelope.current = sealed;
+          inboxKey.current = key;
+        },
+      });
       onSent();
     } catch (error) {
-      if (error instanceof SealError) setSealFailed(true);
-      else if (error instanceof ApiError && error.code === 'keyMismatch') {
-        // Her key was rotated since this page loaded (see IntakePage): drop the envelope and the cached page.
-        envelope.current = null;
-        api.forgetPublicPage(pro.slug);
-        setSealFailed(true);
-      } else setFailure(error instanceof ApiError ? error : new ApiError('network'));
+      // A seal that cannot be made, or her key changed and her page does not name the new one yet.
+      if (error instanceof SealError || (error instanceof ApiError && error.code === 'keyMismatch')) setSealFailed(true);
+      else setFailure(error instanceof ApiError ? error : new ApiError('network'));
     } finally {
       setBusy(false);
     }

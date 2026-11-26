@@ -656,6 +656,18 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
 - **Bk-9, "Forget this device"**: only when this browser keeps a trusted-device token for the page, a centred meta
   line ("This browser remembers your email…") with a link-button under "My data"; after the tap a quiet notice
   "Done. Next time this browser will ask for a code." Identifiers `forget-device`, `device-forgotten`.
+- **Client pages, wave 4 (w4-web, 2026-11-26, `docs/agent-notes/w4-web.md`)**: the Expired page of a known link offers
+  "Go to the booking page" and honest text instead of a dead end (WEB-05). Bk-9 has "Book your next visit" with Book again after a
+  completed or missed visit too (WEB-06), "Will you be there?" is the question and two buttons, with contact pairs only
+  for a contact the booking lacks (WEB-12), a reload notice "This appointment changed while the page was open." when an
+  action meets a changed booking (WEB-18), and running-late chips that wait while a report is on its way. Cl-9 and
+  Cl-3 pick a day on the free-days month calendar over the whole window (WEB-10); Cl-3 "No free times" carries the
+  message button. A dimmed Continue explains on tap (WEB-17). Bk-8 / Bk-10 survive a reload (WEB-16); Cl-7 keeps
+  "Request sent" on reload (WEB-19). Bk-11 rows of a waiting request carry "Waiting for approval", and "Nothing found"
+  has a Book button. Bk-1 with no service shows a calm well line and no Book button. Bk-10 at the no-show limit says
+  "{name} confirms this booking personally" (JOURNEY-06), and its "Why" text names missed appointments only when they
+  are the cause (JOURNEY-20). On the iPhone, the 3.7 count card says "This visit is not on your booking page, so the
+  page does not count it." for a visit the page does not know (JOURNEY-10).
 
 ### Smart slots (D56)
 

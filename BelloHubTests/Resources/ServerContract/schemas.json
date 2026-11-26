@@ -425,6 +425,13 @@
               "type": "string",
               "format": "date-time"
             },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "newClient",
+                "personal"
+              ]
+            },
             "deviceToken": {
               "type": "string",
               "pattern": "^[A-Za-z0-9_-]{22}$"
@@ -478,6 +485,12 @@
             "pausedUntil": {
               "type": "string",
               "format": "date-time"
+            },
+            "cause": {
+              "type": "string",
+              "enum": [
+                "noShows"
+              ]
             }
           },
           "required": [
@@ -1023,6 +1036,22 @@
           ],
           "additionalProperties": false
         },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "hasEmail": {
+              "type": "boolean"
+            },
+            "hasPhone": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "hasEmail",
+            "hasPhone"
+          ],
+          "additionalProperties": false
+        },
         "policy": {
           "type": "object",
           "properties": {
@@ -1275,6 +1304,7 @@
         "timeZoneID",
         "serverTime",
         "client",
+        "contact",
         "policy",
         "rulesText",
         "lateCancelCounts",
@@ -3973,6 +4003,13 @@
               "type": "string",
               "format": "date-time"
             },
+            "approval": {
+              "type": "string",
+              "enum": [
+                "newClient",
+                "personal"
+              ]
+            },
             "deviceToken": {
               "type": "string",
               "pattern": "^[A-Za-z0-9_-]{22}$"
@@ -4026,6 +4063,12 @@
             "pausedUntil": {
               "type": "string",
               "format": "date-time"
+            },
+            "cause": {
+              "type": "string",
+              "enum": [
+                "noShows"
+              ]
             }
           },
           "required": [

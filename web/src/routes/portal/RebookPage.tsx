@@ -17,11 +17,11 @@ import { loadPublicPage } from '../../app/pageData';
 import { manageRoute, routePath, type Route } from '../../app/router';
 import { groupByDay } from '../../app/booking/slotDays';
 import { Button, LinkButton } from '../../components/Button';
-import { DayStrip } from '../../components/Calendar';
+import { FreeDaysCalendar } from '../../components/FreeDaysCalendar';
 import { SlotChoices } from '../../components/SlotChoices';
 import { ErrorNotice, Notice, Seal } from '../../components/Feedback';
 import { Avatar, Footer, Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
-import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
+import { MessageButton, MessagePro, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { addDays, zonedDateKey, type DateKey } from '../../lib/datetime';
 import { whatsAppUrl } from '../../lib/whatsapp';
@@ -38,7 +38,6 @@ interface RebookInfo {
 }
 
 const DAYS_AHEAD = 35;
-const DAY_CHOICES = 12;
 
 export function RebookPage({ token, kind }: { token: string; kind: 'manage' | 'portal' }): JSX.Element {
   return (
@@ -96,6 +95,8 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
   const pro = info.professional;
   useDocumentTitle(info.firstName === undefined ? t('cl3.titleAnon') : t('cl3.title', { name: info.firstName }));
 
+  const today = useMemo(() => zonedDateKey(Date.now(), pro.timeZoneID), [pro.timeZoneID]);
+  const lastDay = addDays(today, DAYS_AHEAD);
   const [load, setLoad] = useState<Load>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
   const [day, setDay] = useState<DateKey | null>(null);
@@ -110,9 +111,8 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
     if (info.offerState !== 'ready') return;
     let current = true;
     setLoad({ status: 'loading' });
-    const from = zonedDateKey(Date.now(), pro.timeZoneID);
     api
-      .getSlots({ slug: pro.slug, serviceId: info.service.id, addOnIds: info.addOnIds, guests: info.guests, from, to: addDays(from, DAYS_AHEAD) })
+      .getSlots({ slug: pro.slug, serviceId: info.service.id, addOnIds: info.addOnIds, guests: info.guests, from: today, to: lastDay })
       .then(
         (response) => {
           if (!current) return;
@@ -133,7 +133,8 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
 
   const byDay = load.status === 'ready' ? load.byDay : new Map<DateKey, readonly string[]>();
   const best = info.recommendedDate === undefined ? undefined : zonedDateKey(Date.parse(info.recommendedDate), pro.timeZoneID);
-  const days = useMemo(() => [...byDay.keys()].sort().slice(0, DAY_CHOICES).map((key) => ({ key, best: key === best })), [byDay, best]);
+  // WEB-10: every day of the window with free time, on the month calendar.
+  const freeDays = useMemo(() => new Set(byDay.keys()), [byDay]);
   const slots = day === null ? [] : (byDay.get(day) ?? []);
   const moreSlots = day === null || load.status !== 'ready' ? [] : (load.moreByDay.get(day) ?? []);
   const message = whatsAppUrl(pro.whatsappE164, t('wa.book', { name: pro.firstName }));
@@ -244,20 +245,30 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           <ErrorNotice error={load.error} />
           <Button variant="secondary" inline onClick={() => { setAttempt((value) => value + 1); }}>{t('common.retry')}</Button>
         </div>
-      ) : load.status === 'loading' ? (
-        <div class="skeleton skeleton-block" aria-busy="true" />
-      ) : days.length === 0 ? (
-        <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+      ) : load.status === 'ready' && freeDays.size === 0 ? (
+        // WEB-20: "message {name}" comes with the button (or the calm line), as on Cl-9.
+        <div class="stack-sm">
+          <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
+          <MessagePro url={message} name={pro.firstName} variant="secondary" />
+        </div>
       ) : (
         <>
-          <div class="stack-sm">
-            <h2 class="section">{t('cl3.day')}</h2>
-            <DayStrip days={days} selected={day} formatter={format} onSelect={(key) => { setDay(key); setPick(null); }} label={t('cl3.day')} bestLabel={t('cl3.best')} />
-            {best === undefined ? null : <p class="foot-note">{t('cl3.bestNote', { name: pro.firstName })}</p>}
-          </div>
-          <div class="stack-sm">
-            <h2 class="section">{t('cl3.time')}</h2>
-            <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl3.time')} />
+          <FreeDaysCalendar
+            freeDays={load.status === 'ready' ? freeDays : null}
+            today={today}
+            lastDay={lastDay}
+            selected={day}
+            formatter={format}
+            onSelect={(key) => { setDay(key); setPick(null); }}
+          />
+          {best === undefined ? null : <p class="foot-note" data-testid="recommended">{t('cl2.recommended', { date: format.longDateOf(best) })}</p>}
+          <div class="stack-sm" aria-live="polite">
+            <h2 class="section">{day === null ? t('cl3.time') : format.longDateOf(day)}</h2>
+            {load.status === 'loading' ? (
+              <div class="skeleton skeleton-block" aria-busy="true" />
+            ) : (
+              <SlotChoices key={day ?? ''} slots={slots} more={moreSlots} selected={pick} formatter={format} onSelect={setPick} label={t('cl3.time')} />
+            )}
           </div>
         </>
       )}
