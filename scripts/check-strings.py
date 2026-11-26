@@ -43,10 +43,9 @@ COPY_PENDING = {
     "bk6.help.spam", "cl3.guestsUnavailable", "cl3.offerUnavailable", "help.topic.bookingLink.answer",
     "help.topic.deleteClient.answer", "ics.page",
 }
-# LANG values waiting for the language pass because another slice was editing their file. Empty it as they are
-# rewritten; never add new keys. more.signOut.confirmMessage (s3-shell.json, flow/w3-entry): LANG-04 "Apple ID" ->
-# "Apple Account" in 12 localizations, exact before/after in docs/agent-notes/w3-lang2.md.
-LANG_PENDING: set[str] = {"more.signOut.confirmMessage"}
+# LANG values waiting for the language pass because another slice was editing their file (the agent note of that pass
+# lists the exact before/after). Empty it as they are rewritten; never add new keys.
+LANG_PENDING: set[str] = set()
 # Dictated-note examples quote one real person, so a gendered pronoun is part of the example (LANG-01 exemption).
 LANG_EXAMPLES = {"treatmentFlow.register.example.text"}
 # Strings that speak to the professional and quote what a client reads, so both addresses appear in them.
@@ -133,6 +132,13 @@ STYLE_RULES = [
      "LANG-04: Apple Account (glossary), never Apple ID"),
     # LANG-05 (D65): en is American; en-GB is derived with Config/Locale/en-GB-spelling.json and says cancelled.
     ("en", "all", r"\b[Cc]ancell(ed|ing)\b", "LANG-05: en is American (canceled, canceling)"),
+    # LANG-06 (glossary "email"): one spelling of the word per localization. en, en-GB, it, id email; pt-BR, pt-PT, fr
+    # e-mail; de E-Mail; es, es-MX correo; tr e-posta; hi ईमेल; ar البريد الإلكتروني. A {email} placeholder is not a word.
+    *[(code, "all", r"(?i)\be-mails?\b", f"LANG-06 {code}: email, not e-mail (glossary)") for code in ("en", "en-GB", "it", "id")],
+    *[(code, "all", r"(?<![{\w])[Ee]mails?\b(?!\})", f"LANG-06 {code}: e-mail (glossary)") for code in ("pt-BR", "pt-PT", "fr")],
+    ("de", "all", r"(?<![{\w-])([Ee]mail|e-[Mm]ail|E-mail)(?![}\w])", "LANG-06 de: E-Mail (glossary)"),
+    *[(code, "all", r"(?i)(?<![{\w])e-?mails?\b(?!\})|ई-मेल", f"LANG-06 {code}: the localization's own word (glossary)")
+      for code in ("es", "es-MX", "tr", "hi", "ar")],
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
