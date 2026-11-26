@@ -995,6 +995,28 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
 
+### Daily work, wave 4 (w4-work, 2026-11-26, `docs/agent-notes/w4-work.md`)
+
+- **Calendar**: coming back from a visit keeps the week (no skeleton). A visit block whose move was refused or that is
+  not on the booking page carries an amber mark; VoiceOver reads what it means. A tap on a blocked band (day, list or
+  week) opens **Block time** on that block ("Edit blocked time", Save changes, Remove block). The menu has
+  **Blocked time**, a live list of the blocks ahead (empty, loading, error).
+- **Block time**: "Keep them" is the first choice and the default; "Several days in a row" sets From and Until (up to
+  180 days). When visits were canceled, done lists each client with "Open WhatsApp" (row marked Opened), not one sheet
+  per client.
+- **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
+  before confirming, and on done a link offering the freed time to the waitlist.
+- **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
+  always offers "Message {name}" first, then Done.
+- **This week**: day rows and "Left today" open that day in Calendar, "Open slots" scrolls to the free times, a
+  waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
+- **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
+  this change, Keep writing). A failed save for next time shows in the notice.
+- **Before you start**: the service's photo reminder as a notice; "No consent" and "No patch test" open the client's
+  health on that form.
+- **Follow-ups**: Book keeps the service of the last visit. "Your day" opens Calendar on today; "Running late?" on Home
+  only for a visit today.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
