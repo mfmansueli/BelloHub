@@ -10,8 +10,9 @@ applied the patch cleanly, built it, fixed the five SwiftLint warnings, wrote th
 |---|---|---|
 | Treatment plans (WORK-01, D62-9): plan on the client (service, sessions, interval, sessions done before, sealed notes, reminder), visits linked from New appointment and the visit form (record + booking), session n of N on the record, the appointment, Before you start and the visit details, "Book session n" with the plan's day, rebook reminder in To reach out, finish / stop / resume, plans in the one-client export | 15bdb651 | SessionPlanProgressTests, SessionPlanRebookTests, SessionPlanChoiceTests, SessionPlanCodingTests, SessionPlanRulesTests, SessionPlanViewModelTests, FollowUpPlannerPlansTests, FollowUpQueuePlanTests, FollowUpReasonTextTests, ClientProfileBuilderTests, RecordExportPlansTests, TreatmentRecordBuilderTests, TreatmentRecordDecodingTests, NewAppointmentPlanTests; UI TreatmentPlanUITests |
 | Strings: sessionPlan.* moved to Config/Locale/strings/w4-plans.json, new keys in every localization | 37aa3b1d | check-strings --final, NavigationTitleFitTests (sessionPlan.newTitle inline) |
-| Unit and UI tests | see the commit list below | scripts/test.sh fast: running |
-| DESIGN.md "Treatment plans, wave 4", daily-work.md WORK-01 / WORK-18 / 3.2 / 3.3 / 4.8 / queue rows, clients.md CLI-07 note | see the commit list below | - |
+| Unit and UI tests | d7ca1983, 49cf5fff (lint), 0d6488ea (accessibility containers found by the UI test) | scripts/test.sh fast after the final merge of flow-completeness: 2937 passed, 0 failed, no warnings; scripts/test.sh only BelloHubUITests/TreatmentPlanUITests: passed (before and after the merge) |
+| DESIGN.md "Treatment plans, wave 4", daily-work.md WORK-01 / WORK-18 / 3.2 / 3.3 / 4.8 / queue rows, clients.md CLI-07 note | 53b4f278 | - |
+| Merge of flow-completeness (w4-work): `FollowUpBooking.sheet` is the one owner of the queue's Book, now with the plan and its day; `FollowUpAction.booking` removed; one `serviceID` on FollowUp / FollowUpItem; 4 keys w4-work removed pruned from the catalog | 2e0b7fa0, 3c10e79f | fast + UI test above |
 
 Row check: WORK-01 was not stale (no screen created a plan, `Appointment.sessionPlanID` was never set). WORK-18 is a
 decision (D62-9): "only through treatment plans", marked with 15bdb651. CLI-07 stays open; its "session plan card not
@@ -30,8 +31,8 @@ tappable" part is fixed by 15bdb651 (noted in the row).
   nothing booked, no upcoming visit of the plan's service, day reached), `SessionPlanRules` (form), `VisitPlanSession`.
 - Shared services touched (small): `ClientRepository.allSessionPlans()` (SwiftData, in-memory, FlakyHealthRepository
   fake), `AgendaDigestService.sessionPlans`, `AgendaDigest.Input.plans`, `FollowUpPlanner.dueFollowUps(plans:)`,
-  `FollowUpReason.planSessionDue`, `FollowUpItem.serviceID/sessionPlanID/suggestedDay`, `FollowUpAction.booking(for:)`
-  (FollowUpRowCard.onBook now passes the item: w4-work's WORK-16 only has to set `item.serviceID` for plain returns),
+  `FollowUpReason.planSessionDue`, `FollowUpItem.sessionPlanID/suggestedDay` (with w4-work's `serviceID`), `FollowUpBooking.sheet(for:)`
+  (w4-work's WORK-16 owner, extended with the plan and its day; FollowUpRowCard.onBook passes the item),
   `AppointmentService.setSessionPlan`, `NewAppointmentPrefill.sessionPlanID/day`, `AppointmentBuilder.Choice.sessionPlanID`,
   `ClientsRoute.sessionPlan`, `AgendaRoute.sessionPlan(clientID:planID:)`. The confirmation-message extension of
   NewAppointmentViewModel moved to `NewAppointmentViewModel+Messages` (file length).
@@ -76,3 +77,16 @@ Unchanged keys the feature reads from other batches: appointment.plan.progress, 
 4. Copywriter review of the keys above; translator pass on it *seduta* / *sessione*.
 
 No open money, legal or account questions.
+
+## Commits (first parent, oldest last)
+
+```
+3c10e79f w4-plans: prune the four catalog keys w4-work removed (the merge kept them; import-strings --self-test warned)
+2e0b7fa0 Merge flow-completeness into flow/w4-plans: w4-work's FollowUpBooking.sheet is the one owner of the queue's Book (the plan and its day join WORK-16's service; FollowUpAction.booking removed), FollowUp and FollowUpItem keep one serviceID, rows and DESIGN.md keep both waves
+0d6488ea w4-plans: plan timeline, plan list and plan notices are accessibility containers, so their steps, cards and buttons keep their own identifiers (found by TreatmentPlanUITests)
+49cf5fff w4-plans: SwiftLint clean (VisitPlanSession line length, FollowUpQueuePlanTests world as a struct)
+53b4f278 w4-plans docs: DESIGN.md treatment plans (wave 4), daily-work.md WORK-01 and WORK-18 (decided: only through treatment plans), 3.2 / 3.3 / 4.8 / queue rows, clients.md CLI-07 note, agent notes; the applied work-in-progress patch removed
+d7ca1983 w4-plans tests: plan progress (booked, recorded visits, sessions before), rebook reminder, plan choices and status, coding and sealed keys, form rules, the plan view model, the queue's plan session and its Book, the profile's plans, the export, the record's plan link, New appointment in a plan; UI: create a plan from the record and book session 1
+37aa3b1d w4-plans strings: sessionPlan.* move to Config/Locale/strings/w4-plans.json with every localization; new keys for the plan screen, the record, New appointment, the visit form and details, the queue reason and the export
+15bdb651 w4-plans: treatment plans (WORK-01, D62-9): a plan on the client, visits linked when booked or recorded, session n of N on the record, the appointment and the visit, Book session n from the plan, the rebook reminder in the follow-up queue, finish / stop / resume, plans in the one-client export
+```
