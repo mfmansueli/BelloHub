@@ -340,5 +340,4 @@ struct ClientRegistrationServiceTests {
         #expect(try await rig.service.register(client) == .updated)
 
         #expect(onlineBooking.switches == [OnlineBookingSwitch(phone: "+5511900000001", stopped: true)])
-    }
-}
+    }}
