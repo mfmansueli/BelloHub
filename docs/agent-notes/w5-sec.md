@@ -13,6 +13,17 @@ rows SC-01, SC-02, SC-03. Engineering review, not legal advice. Nothing was depl
 | SC-02 dependency audit | done: functions 0 vulnerabilities; web 7 moderate (dev only); vitest 4.1.12 patch taken | 398c3a0c | scripts/test-web.sh quick |
 | SC-03 Replace form key on Privacy | done | e53ae9dd | fast (InboxKeyGenerationTests, PublishingInboxKeyRotationTests, InboxKeyViewModelTests, KeychainKeyStoreTests), only InboxKeyRotationUITests |
 
+## Runs
+
+- Before the merge: `scripts/test.sh fast` 3046 passed (76a3c981); `scripts/test.sh only` InboxKeyRotationUITests,
+  AccountUITests backup key, PublishUITests (5) passed after the dialog-button fix (c37dbf10);
+  `scripts/test-firebase.sh static` (lint, types, build, audit) and `emulator` (70 rules + 379 use-case tests) passed;
+  `scripts/test-web.sh quick` passed (54.5 KB gzip).
+- Merged `flow-completeness` (af1b34c2: w5-doc, w5-c0) in ff82b2cc; conflicts in docs only (BREACH-PLAN §4 kept the
+  button text, backlog kept both the new JOURNEY rows and the SEC section, wave-5 kept the w5-doc FT-11 note and the SC
+  rows); merge-strings and check-strings --final green. After the merge: `fast` 3046 passed with no warning,
+  `only` InboxKeyRotationUITests and the backup-key UI test passed.
+
 ## SC-03: what was built
 
 - Privacy > Advanced > **Replace form key** (`Screens/Privacy/Advanced/PrivacyAdvancedSection.swift`,
