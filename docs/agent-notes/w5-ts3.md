@@ -96,3 +96,11 @@ Added (batch Config/Locale/strings/w5-ts3.json, English drafted, 12 localization
 - toast.incident.saved, .followUpOn, .followUpOff (VoiceOver only)
 
 Changed: none. Removed: followUpQueue.error.save (from routine-a.json; the catalog drops it at the next --prune).
+
+## Commits (2026-11-26)
+
+- f6b960d4 code, strings, unit tests; 01d6f20a UI tests, menu ids, DESIGN.md, wave-5 / plan / flow rows;
+  9c002c36 Undo outlives its screen (Archive holds the form model, follow-ups hold the shared queue) and lint;
+  43ed3a7b merge of flow-completeness (docs only, no conflict); 6cc6e946 previews carry `ToastService`.
+- Tests: one `scripts/test.sh only BelloHubTests ClientArchiveToastUITests FollowUpsToastUITests ClientsUITests` run
+  (queued behind other worktrees' runs, one xcodebuild at a time).
