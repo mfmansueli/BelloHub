@@ -36,6 +36,9 @@ enum Motion {
         static let reducedFade = 0.2
         /// The white flash when a photo is taken.
         static let flash = 0.12
+        /// One beat of the unread dot's ring. Two of them fit the 5 s that WCAG 2.2.2 allows moving information
+        /// before it must stop (`UnreadPulse`).
+        static let dotPulse = 2.5
     }
 
     /// How far a block travels while it fades in.
@@ -53,6 +56,10 @@ enum Motion {
     static let slideOffset: CGFloat = 24
     /// Peak opacity of the white capture flash.
     static let flashOpacity = 0.2
+    /// How many times the unread dot pulses after it appears, then it rests (decided 2026-11-26: at most twice, 5 s).
+    static let dotPulseCount = 2
+    /// The longest any information may move by itself before it stops (WCAG 2.2.2 Pause, Stop, Hide).
+    static let ambientInformationBudget = 5.0
 
     /// Delay for the block at `index` of a screen's top-level blocks.
     static func arrivalDelay(index: Int) -> Double {

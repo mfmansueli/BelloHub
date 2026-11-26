@@ -13,7 +13,7 @@ private struct MotionBarModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .opacity(shown || !policy.allowsFade ? 1 : 0)
-            .offset(y: shown || !policy.allowsMovement ? 0 : Motion.riseOffset)
+            .offset(y: shown || !policy.allowsTravel ? 0 : Motion.riseOffset)
             .onAppear {
                 guard !shown else { return }
                 if policy.allowsFade {

@@ -25,7 +25,7 @@ struct OfflineBanner: View {
         .padding(.horizontal, Spacing.md)
         .frame(minHeight: Spacing.touchTarget)
         .background(Palette.amberBg, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-        .transition(policy.allowsMovement
+        .transition(policy.allowsTravel
             ? .opacity.combined(with: .offset(y: -Motion.riseOffset))
             : .opacity)
         .accessibilityElement(children: .combine)
