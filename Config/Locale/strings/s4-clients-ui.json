@@ -766,22 +766,6 @@
    "غدًا"
   ],
   [
-   "clientProfile.knowledge.title",
-   "Client profile: section title for what she remembers about the client.",
-   "Client knowledge",
-   "O que você lembra",
-   "O que recorda",
-   "Lo que recuerdas",
-   "Lo que recuerdas",
-   "Cosa ricordi",
-   "Ce dont vous vous souvenez",
-   "Was du dir merkst",
-   "Hatırladıklarınız",
-   "Yang kamu ingat",
-   "आपको क्या याद है",
-   "ما تتذكره"
-  ],
-  [
    "clientProfile.knowledge.edit",
    "Client profile: action of the knowledge section, opens its editor.",
    "Edit",
@@ -1363,22 +1347,6 @@
    "مهم معرفته"
   ],
   [
-   "clientForm.note.prompt",
-   "Form: placeholder of the private note.",
-   "Sensitivities, preferences, anything you never want to forget",
-   "Sensibilidades, preferências, tudo o que você nunca quer esquecer",
-   "Sensibilidades, preferências, tudo o que nunca quer esquecer",
-   "Sensibilidades, preferencias, todo lo que nunca quieras olvidar",
-   "Sensibilidades, preferencias, todo lo que nunca quieras olvidar",
-   "Sensibilità, preferenze, tutto ciò che non vuoi mai dimenticare",
-   "Sensibilités, préférences, tout ce que vous ne voulez jamais oublier",
-   "Empfindlichkeiten, Vorlieben, alles, was du nie vergessen willst",
-   "Hassasiyetler, tercihler, asla unutmak istemedikleriniz",
-   "Kepekaan, preferensi, apa pun yang tak ingin kamu lupakan",
-   "संवेदनशीलताएँ, पसंद, जो कुछ आप कभी भूलना नहीं चाहते",
-   "الحساسيات والتفضيلات وكل ما يجب ألّا يُنسى"
-  ],
-  [
    "clientForm.note.footer",
    "Form: footnote of the private note. 'Before you start' is the name of a screen (translate it as that screen's title will be).",
    "Stays private. It appears at the top of Before you start.",
@@ -1505,22 +1473,6 @@
    "Terjadi masalah",
    "कुछ गड़बड़ हो गई",
    "حدث خطأ ما"
-  ],
-  [
-   "clientForm.error.save",
-   "Form: the save failed.",
-   "Nothing was saved. Check that your iPhone has space and try again.",
-   "Nada foi salvo. Veja se o iPhone tem espaço e tente de novo.",
-   "Nada foi guardado. Verifique se o iPhone tem espaço e tente novamente.",
-   "No se guardó nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "No se ha guardado nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "Non è stato salvato nulla. Controlla che l'iPhone abbia spazio e riprova.",
-   "Rien n'a été enregistré. Vérifiez que votre iPhone a de la place et réessayez.",
-   "Es wurde nichts gespeichert. Prüfe, ob dein iPhone Speicherplatz hat, und versuche es erneut.",
-   "Hiçbir şey kaydedilmedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
-   "Tidak ada yang tersimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
-   "कुछ भी सहेजा नहीं गया। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "لم يُحفظ شيء. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
   ],
   [
    "clientForm.error.load",
@@ -1955,22 +1907,6 @@
    "دمج ملفين في ملف واحد"
   ],
   [
-   "clientKnowledge.title",
-   "Client knowledge screen: title (what she remembers about the client).",
-   "Client knowledge",
-   "O que você lembra",
-   "O que recorda",
-   "Lo que recuerdas",
-   "Lo que recuerdas",
-   "Cosa ricordi",
-   "Ce dont vous vous souvenez",
-   "Was du dir merkst",
-   "Hatırladıklarınız",
-   "Yang kamu ingat",
-   "आपको क्या याद है",
-   "ما تتذكره"
-  ],
-  [
    "clientKnowledge.done",
    "Client knowledge screen: saves and closes.",
    "Done",
@@ -2065,22 +2001,6 @@
    "Profil ini tidak dapat dimuat. Coba lagi.",
    "यह प्रोफ़ाइल लोड नहीं हो सकी। फिर कोशिश करें।",
    "تعذّر تحميل هذا الملف. يُرجى المحاولة مرة أخرى."
-  ],
-  [
-   "clientKnowledge.error.save",
-   "Client knowledge screen: the save failed.",
-   "Nothing was saved. Check that your iPhone has space and try again.",
-   "Nada foi salvo. Veja se o iPhone tem espaço e tente de novo.",
-   "Nada foi guardado. Verifique se o iPhone tem espaço e tente novamente.",
-   "No se guardó nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "No se ha guardado nada. Comprueba que tu iPhone tenga espacio e inténtalo de nuevo.",
-   "Non è stato salvato nulla. Controlla che l'iPhone abbia spazio e riprova.",
-   "Rien n'a été enregistré. Vérifiez que votre iPhone a de la place et réessayez.",
-   "Es wurde nichts gespeichert. Prüfe, ob dein iPhone Speicherplatz hat, und versuche es erneut.",
-   "Hiçbir şey kaydedilmedi. iPhone'unuzda yer olduğundan emin olup tekrar deneyin.",
-   "Tidak ada yang tersimpan. Pastikan iPhone kamu punya ruang lalu coba lagi.",
-   "कुछ भी सहेजा नहीं गया। जाँचें कि iPhone में जगह है और फिर कोशिश करें।",
-   "لم يُحفظ شيء. يُرجى التأكد من وجود مساحة على iPhone والمحاولة مرة أخرى."
   ],
   [
    "clientKnowledge.section.sensitivities",

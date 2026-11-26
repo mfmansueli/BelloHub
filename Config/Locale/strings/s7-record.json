@@ -1887,22 +1887,6 @@
    "حفظ في السجل"
   ],
   [
-   "incident.lockNote",
-   "4.9 footer",
-   "Once saved, this note cannot be edited.",
-   "Depois de salva, esta anotação não pode ser editada.",
-   "Depois de guardada, esta nota não pode ser editada.",
-   "Una vez guardada, esta nota no se puede editar.",
-   "Una vez guardada, esta nota no se puede editar.",
-   "Una volta salvata, questa nota non si può più modificare.",
-   "Une fois enregistrée, cette note ne peut plus être modifiée.",
-   "Nach dem Speichern lässt sich diese Notiz nicht mehr bearbeiten.",
-   "Kaydedildikten sonra bu not düzenlenemez.",
-   "Setelah disimpan, catatan ini tidak bisa diedit.",
-   "सहेजने के बाद यह नोट बदला नहीं जा सकता।",
-   "بعد الحفظ، لا يمكن تعديل هذه الملاحظة."
-  ],
-  [
    "incident.error.load",
    "4.9 load error",
    "We could not open this client. Try again.",
@@ -2765,22 +2749,6 @@
    "Bagikan",
    "साझा करें",
    "مشاركة"
-  ],
-  [
-   "exportRecord.back",
-   "4.10 button",
-   "Back to profile",
-   "Voltar ao perfil",
-   "Voltar ao perfil",
-   "Volver al perfil",
-   "Volver al perfil",
-   "Torna al profilo",
-   "Retour au profil",
-   "Zurück zum Profil",
-   "Profile dön",
-   "Kembali ke profil",
-   "प्रोफ़ाइल पर वापस",
-   "العودة إلى الملف"
   ],
   [
    "exportRecord.ready.deleted",
