@@ -132,11 +132,13 @@ struct AppDependencies {
     }
 
     /// StoreKit for the purchase and the signed facts, the iPhone for the verdict (D59): nothing about a purchase goes
-    /// to our server.
+    /// to our server. The last proven state lives in the Keychain (SEC-33); the copy builds before it kept in
+    /// UserDefaults is dropped unread, since an edited backup could have set it.
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
-        SubscriptionService(
+        defaults.removeObject(forKey: DefaultsKey.legacySubscriptionSnapshot)
+        return SubscriptionService(
             provider: StoreKitSubscriptionProvider(),
-            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults)),
+            verifier: DeviceSubscriptionVerifier(store: KeychainSubscriptionSnapshotStore()),
             defaults: defaults
         )
     }
