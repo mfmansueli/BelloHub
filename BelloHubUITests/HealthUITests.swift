@@ -86,8 +86,11 @@ final class HealthUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiCamera", "scripted"])
         XCTAssertTrue(app.buttons["health.addConsentButton"].waitForExistence(timeout: 20))
         app.tapButton("health.addConsentButton")
-        XCTAssertTrue(app.buttons["consent.scanButton"].waitForExistence(timeout: 15))
-        app.tapButton("consent.scanButton")
+        let scan = app.buttons["consent.scanButton"]
+        XCTAssertTrue(scan.waitForExistence(timeout: 15))
+        // The paper's buttons sit at the bottom of the sheet, below the fold.
+        app.bringIntoView(scan, clearOf: app.buttons["consent.saveButton"])
+        scan.tap()
         XCTAssertTrue(app.element("consent.documentPreview").waitForExistence(timeout: 20), "the scan is not attached")
 
         app.tapButton("consent.closeButton")
