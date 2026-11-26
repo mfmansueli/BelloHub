@@ -38,7 +38,7 @@ App Store Connect asks, for each type: collected? linked to the user? used for t
 | Contacts | No | | | | The contact picker reads one contact on her tap, on the device; the list never leaves the phone |
 | User Content · Emails or Text Messages | No | | | | WhatsApp messages open in WhatsApp with the text ready; the app does not send them |
 | User Content · Photos or Videos | No | | | | Treatment photos stay in the vault (iCloud, encrypted); the profile photo on the booking page is not uploaded in v1 (check before submission if that changes) |
-| User Content · Audio Data | No | | | | Voice notes are transcribed on the device and the audio is discarded |
+| User Content · Audio Data | No | | | | No voice in v1 (D53): the app has no microphone access and no microphone purpose string (D83) |
 | User Content · Gameplay Content | No | | | | |
 | User Content · Customer Support | No | | | | Support is by email outside the app |
 | User Content · Other User Content | Yes | Yes | No | App Functionality | Her public booking page (`PublishProfileRequest`, `publishAvailability`): services she chose to publish (prices only if she shows them), hours and busy times without any detail, booking rules and policy texts, credentials, the health-form template (questions only), the inbox public key |
@@ -47,7 +47,7 @@ App Store Connect asks, for each type: collected? linked to the user? used for t
 | Identifiers · Device ID | Yes | Yes | No | App Functionality | The Firebase Cloud Messaging token, for push about her bookings |
 | Purchases · Purchase History | No | | | | Since D59 (2026-10-12) her plan is verified on the iPhone with StoreKit 2; no transaction, receipt or plan state is sent to our server. Apple handles the purchase itself |
 | Usage Data (all) | No | | | | No analytics |
-| Diagnostics · Crash Data, Performance Data, Other | No | | | | No crash SDK (Crashlytics was removed in S0); MetricKit, if added, stays on the device |
+| Diagnostics · Crash Data, Performance Data, Other | No | | | | No crash SDK (Crashlytics was removed in S0). MetricKit crash and hang reports stay on the iPhone (LP-04, `Managers/Diagnostics`); the app never sends them. She can share them herself through the share sheet (Help > Send problem reports), to whoever she picks: data she sends by her own action, outside the app, is not collected by the app |
 | Other Data | No | | | | |
 
 ### Data her clients give through the web page

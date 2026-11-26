@@ -14,7 +14,8 @@ final class MoreUITests: XCTestCase {
     }
 
     /// SET-25 and SET-19: the clients section opens the import, and Integrations' Instagram bio link opens Share your
-    /// link (where the bio text is), not the booking page above it.
+    /// link (where the bio text is), not the booking page above it. D83: no row that does nothing on the way (Other
+    /// booking apps, Google Calendar, AI settings).
     func testImportRowAndInstagramLink() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
@@ -22,11 +23,16 @@ final class MoreUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["more.importRow"]))
         app.tapButton("more.importRow")
         XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "the import opens")
+        XCTAssertFalse(app.element("importClients.source.others").exists, "no Other booking apps row")
         app.tapButton("importClients.cancelButton")
         XCTAssertTrue(app.buttons["more.importRow"].waitForExistence(timeout: 5))
 
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["more.helpRow"]))
+        XCTAssertFalse(app.element("more.aiSettingsRow").exists, "no AI settings row until the assistant ships")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["more.integrationsRow"]))
         app.tapButton("more.integrationsRow")
+        XCTAssertTrue(app.switches["integrations.appleSwitch"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.element("integrations.googleRow").exists, "no Google Calendar row until it is built")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["integrations.instagramRow"]))
         app.tapButton("integrations.instagramRow")
         XCTAssertTrue(app.textFields["shareLink.addressField"].waitForExistence(timeout: 8), "Share your link opens")

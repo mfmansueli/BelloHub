@@ -132,8 +132,10 @@ Everything else is either done or Claude Code's job (list at the end).
   Apple Distribution certificate at the first archive; with the API key of H14 Claude Code archives and uploads itself.
 - 🤖 **Universal links are not wired.** `https://bellohub.app/.well-known/apple-app-site-association` is served (app id
   `X5392U638Q.com.bellohub`), but the app has no `com.apple.developer.associated-domains` entitlement, so a booking link
-  never opens the app. Claude Code can add `applinks:bellohub.app` (Xcode registers the capability with
-  `-allowProvisioningUpdates`) if you want links to open the app instead of Safari.
+  never opens the app. Decided for v1 (wave 5 LP-06, w5-l0): **not wired**. Every link in v1 is a client's page
+  (booking, manage, form, check-in); opening them in the app would stop her previewing her own page as a client sees
+  it, and the app has no screen for them. Reversible: add `applinks:bellohub.app` with the paths that need the app
+  when such a link exists.
 - 👤 **Optional:** add Mateus to the team (App Store Connect → Users and Access → **+**, role Admin, or App Manager plus
   Developer). ❓ whether he is already in: the API key of H14 settles it.
 
@@ -165,7 +167,8 @@ Voice is unavailable in v1 (D53); when it ships, run transcription in Portuguese
 - ❓ Budget alert: the owner created one on 2026-10-08; the Budget API is off, so it could not be read. The console
   (Billing → Budgets & alerts) settles it.
 - 🤖 **Storage lifecycle not applied:** `firebase/storage-lifecycle.json` (delete `inbox/` objects after 31 days) is not
-  on the bucket. Claude Code can apply it; no input needed.
+  on the bucket. Claude Code can apply it; no input needed: `scripts/deploy-firebase.sh dev lifecycle` (needs gcloud) or
+  Cloud Console > Storage > the bucket > Lifecycle (wave 5 LP-05, left for the end-of-R1 dev deploy).
 - 🤖 Point-in-time recovery and delete protection are off: Claude Code turns them on in the production project.
 - 👤 **Production:** a separate `prod` project or "promote `bello-hub`" (item 10 of the list). `firebase/firebase.prod.json`
   and `firebase/config/prod.json` are ready. Only the project creation with your billing account, the APNs key upload

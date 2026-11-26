@@ -21,13 +21,25 @@ ENABLE_PREVIEWS = YES
 LD_RUNPATH_SEARCH_PATHS = @executable_path/Frameworks
 SWIFT_EMIT_LOC_STRINGS = YES
 
-// MARK: - Server addresses (read by ServerConfig through Config/App-Info.plist)
-// `//` starts a comment in an xcconfig, so the scheme separator is written `/$()/`. The link base is the product domain
-// `bellohub.app` (Firebase Hosting custom domain, connected 2026-10-11; D54). Functions are the dev project's `bello-hub` in europe-west1.
-BELLO_FUNCTIONS_BASE_URL = https:/$()/europe-west1-bello-hub.cloudfunctions.net
+// MARK: - Backend, per configuration (read by ServerConfig and FirebaseBootstrap through Config/App-Info.plist)
+// One Firebase project per configuration: its id (the Firestore the inbox reads, under the same rules), its client
+// options file (BelloHub/SupportFiles/<name>.plist) and its functions in europe-west1. D78: every configuration, Release
+// included, stays on the dev project `bello-hub` until the owner sends the production project. The switch is then this
+// one change: set BELLO_PROD_FIREBASE_PROJECT_ID, add BelloHub/SupportFiles/GoogleService-Info-Prod.plist (downloaded
+// from that project, bundle id com.bellohub), and point the two [config=Release] lines at the PROD values.
+// PRODUCTION_PROJECT_NOT_SET is a placeholder, never a value: scripts/check-backend-config.sh (run by
+// check-project-settings.sh and test.sh) and ServerConfigTests fail while any configuration resolves to it.
+BELLO_DEV_FIREBASE_PROJECT_ID = bello-hub
+BELLO_PROD_FIREBASE_PROJECT_ID = PRODUCTION_PROJECT_NOT_SET
+BELLO_FIREBASE_PROJECT_ID = $(BELLO_DEV_FIREBASE_PROJECT_ID)
+BELLO_FIREBASE_PROJECT_ID[config=Release] = $(BELLO_DEV_FIREBASE_PROJECT_ID)
+BELLO_FIREBASE_OPTIONS_FILE = GoogleService-Info-Dev
+BELLO_FIREBASE_OPTIONS_FILE[config=Release] = GoogleService-Info-Dev
+// `//` starts a comment in an xcconfig, so the scheme separator is written `/$()/`. The functions follow the project
+// id. The link base is the product domain `bellohub.app` (Firebase Hosting custom domain of the dev project, connected
+// 2026-10-11; D54); it moves with the domain, not with the configuration.
+BELLO_FUNCTIONS_BASE_URL = https:/$()/europe-west1-$(BELLO_FIREBASE_PROJECT_ID).cloudfunctions.net
 BELLO_WEB_BASE_URL = https:/$()/bellohub.app
-// The Firestore project the inbox reads from (bookings, requests, waitlist, sealed items), with the same rules.
-BELLO_FIREBASE_PROJECT_ID = bello-hub
 // The two products of the one plan (D33, D59): the app reads them through the Info.plist (`PlanProducts`), never from a
 // Swift literal. They must match App Store Connect and Config/BelloHub.storekit.
 BELLO_PLAN_MONTHLY_PRODUCT_ID = com.bellohub.pro.monthly
@@ -42,9 +54,9 @@ INFOPLIST_FILE = Config/App-Info.plist
 // App Store Connect and Xcode Cloud stop asking about it on every build.
 INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO
 INFOPLIST_KEY_CFBundleDisplayName = Bello Hub
-// Usage descriptions (localized in InfoPlist.xcstrings; these are the English fallbacks the system shows first).
+// Usage descriptions (localized in InfoPlist.xcstrings; these are the English fallbacks the system shows first). No
+// microphone until voice ships (D53, D83): the app has no microphone code, so it asks for no microphone reason.
 INFOPLIST_KEY_NSFaceIDUsageDescription = To unlock your clients and records.
-INFOPLIST_KEY_NSMicrophoneUsageDescription = To record treatment notes by voice.
 INFOPLIST_KEY_NSCameraUsageDescription = To take treatment photos.
 INFOPLIST_KEY_NSCalendarsFullAccessUsageDescription = To show your appointments in a Bello Hub calendar on this iPhone.
 INFOPLIST_KEY_NSContactsUsageDescription = To import the clients you choose.

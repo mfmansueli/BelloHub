@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// 7.10 Help and support: common questions as rows that open their answer, then the ways to reach a person (e-mail
-/// support, send feedback). No chat in v1: the prototype's "Chat with support" has no service behind it, so the
+/// support, send feedback, and, once the iPhone has reported a crash or a freeze, send those problem reports through
+/// the share sheet, LP-04). No chat in v1: the prototype's "Chat with support" has no service behind it, so the
 /// row is e-mail (see the S10 notes). Presentation only: local state, no ViewModel.
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
@@ -15,6 +16,8 @@ struct HelpView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     /// Her word for clients names the Clients tab; optional for the same reason.
     @Environment(ProfileService.self) private var profile: ProfileService?
+    /// The problem reports MetricKit left on this iPhone; optional so the preview builds without it.
+    @Environment(DiagnosticsService.self) private var diagnostics: DiagnosticsService?
     @State private var expanded: Set<String> = []
     /// No mail app took the address (Mail removed or no account): the alert gives her the address to copy (SET-20).
     @State private var showsNoMail = false
@@ -108,7 +111,25 @@ struct HelpView: View {
                             subtitle: Text("help.feedback.subtitle"), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.feedbackButton")
+                problemReports
             }
+        }
+    }
+
+    /// Shown only when there is something to send (a row with nothing behind it would do nothing, D83). The share
+    /// sheet is the consent: the app never sends a report by itself, and she picks who gets it.
+    @ViewBuilder
+    private var problemReports: some View {
+        if let data = diagnostics?.exportData {
+            ShareLink(
+                item: DiagnosticsArchive(data: data),
+                preview: SharePreview(Text("help.diagnostics.preview"))
+            ) {
+                MoreRow(icon: .share, tint: .neutral, title: Text("help.diagnostics"),
+                        subtitle: Text("help.diagnostics.subtitle"), showsChevron: true)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("help.diagnosticsButton")
         }
     }
 

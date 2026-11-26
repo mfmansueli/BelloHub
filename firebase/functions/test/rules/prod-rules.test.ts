@@ -60,6 +60,52 @@ describe('the default project cannot reach the cloud by accident', () => {
     const aliases = Object.entries(rc.projects).filter(([, id]) => id === 'bello-hub').map(([alias]) => alias).sort();
     expect(aliases).toEqual(['bello-hub-deny-all', 'dev']);
   });
+
+  it('keeps the production alias a placeholder until the owner sends the project (D78), and never the dev project', () => {
+    const rc = JSON.parse(read('../../../.firebaserc')) as { projects: Record<string, string> };
+    const prod = rc.projects.prod ?? '';
+    expect(prod).not.toBe('bello-hub');
+    if (prod.startsWith('demo-')) {
+      // scripts/deploy-firebase.sh refuses a demo- id, so "deploy prod" cannot run before LP-07.
+      expect(prod).toBe('demo-production-project-not-set');
+    } else {
+      // functions/src/http/callable.ts accepts *.web.app and *.firebaseapp.com only for site ids with this prefix.
+      expect(prod).toMatch(/^bello-?hub/);
+    }
+  });
+});
+
+describe('the production parameters template (functions/.env.prod)', () => {
+  const parse = (text: string): Map<string, string> =>
+    new Map(
+      text
+        .split('\n')
+        .map((line) => line.trim())
+        .filter((line) => line !== '' && !line.startsWith('#'))
+        .map((line) => {
+          const at = line.indexOf('=');
+          return [line.slice(0, at), line.slice(at + 1)] as [string, string];
+        })
+    );
+  const dev = parse(read('../../.env.bello-hub'));
+  const prod = parse(read('../../.env.prod'));
+
+  it('declares every parameter the dev project has, so none is forgotten at the switch', () => {
+    expect([...dev.keys()].filter((key) => !prod.has(key))).toEqual([]);
+  });
+
+  it('verifies purchases against the App Store production environment and keeps the reply-to address (D64, D79)', () => {
+    expect(prod.get('APPLE_ENVIRONMENT')).toBe('Production');
+    expect(prod.get('EMAIL_REPLY_TO')).toMatch(/^[^@\s]+@[^@\s]+$/);
+    expect(['true', 'false']).toContain(prod.get('ENFORCE_APP_CHECK'));
+    expect(prod.get('WEB_BASE_URL')).toBe('https://bellohub.app');
+  });
+
+  it('holds no secret: the secrets live in Secret Manager', () => {
+    for (const secret of ['PHONE_HASH_PEPPER', 'EMAIL_API_KEY', 'APPLE_SIGNIN_PRIVATE_KEY']) {
+      expect(prod.has(secret)).toBe(false);
+    }
+  });
 });
 
 describe('the production Firestore rules behave as deny all on the emulator', () => {

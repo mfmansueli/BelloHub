@@ -5,20 +5,17 @@
 
 import SwiftUI
 
-/// One way to bring clients in: an icon tile, a title and a line under it. A row with no action is not available yet
-/// ("Other booking apps, Coming soon"): it is drawn quiet and is not a button, so VoiceOver reads it as plain text
-/// instead of a control that does nothing.
+/// One way to bring clients in: an icon tile, a title and a line under it, the whole row one button. Only sources
+/// that work have a row (D83: "Other booking apps, Coming soon" was removed before App Review).
 struct ImportSourceRow: View {
     enum Tone {
         case sand
         case sage
-        case neutral
 
         fileprivate var fill: Color {
             switch self {
             case .sand: Palette.neutralWash
             case .sage: Palette.sageWash
-            case .neutral: Palette.sunken
             }
         }
 
@@ -26,7 +23,6 @@ struct ImportSourceRow: View {
             switch self {
             case .sand: Palette.neutralText
             case .sage: Palette.sageText
-            case .neutral: Palette.ink2
             }
         }
     }
@@ -36,18 +32,12 @@ struct ImportSourceRow: View {
     let title: LocalizedStringKey
     let subtitle: LocalizedStringKey
     let identifier: String
-    /// Nil for a source that does not exist yet.
-    var action: (() -> Void)?
+    let action: () -> Void
 
     var body: some View {
-        if let action {
-            Button(action: action) { content }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier(identifier)
-        } else {
-            content
-                .accessibilityIdentifier(identifier)
-        }
+        Button(action: action) { content }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(identifier)
     }
 
     private var content: some View {
@@ -59,18 +49,16 @@ struct ImportSourceRow: View {
                 .background(tone.fill, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(title).font(Typography.bodyStrong).foregroundStyle(action == nil ? Palette.ink2 : Palette.ink)
+                Text(title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(subtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.leading)
             Spacer(minLength: Spacing.sm)
-            if action != nil {
-                Image(icon: .forward)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundStyle(Palette.ink3)
-                    .flipsForRightToLeftLayoutDirection(true)
-                    .accessibilityHidden(true)
-            }
+            Image(icon: .forward)
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(Palette.ink3)
+                .flipsForRightToLeftLayoutDirection(true)
+                .accessibilityHidden(true)
         }
         .padding(.horizontal, Spacing.md)
         .padding(.vertical, Spacing.sm)

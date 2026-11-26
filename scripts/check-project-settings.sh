@@ -75,3 +75,7 @@ if [[ -n "$missing" ]]; then
     exit 1
 fi
 echo "test plans name only tests that exist"
+
+# Each configuration talks to one Firebase project, never the production placeholder (D78, LP-01).
+"$root/scripts/check-backend-config.sh" > /dev/null
+echo "the per-configuration backend is consistent"

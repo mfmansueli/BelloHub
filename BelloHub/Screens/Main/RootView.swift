@@ -126,6 +126,7 @@ struct RootView: View {
         .environment(navigation)
         .environment(followUpQueue)
         .environment(options)
+        .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
         .belloLocaleTypography()
         // The interface language, above every stage, the privacy cover and the lock screen: sheets, alerts, menus and

@@ -279,7 +279,7 @@ Copy issues: the field label is "Message" (`messageClient.replies`) right under 
 Only inside 4.2 / 4.3: chips + "+ New tag" alert (`:35-44`). ✅ works. 💡 no way to tag from the record hero (chips are not tappable) or several clients at once from the list; the tag chip on the list filters (✅).
 
 ### 4.6 Import clients  (`Clients/Import/`)
-Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps" is an honest "Coming soon" text ✅.
+Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps, Coming soon" is removed before App Review (LP-03, D83, 🔧 69271df9).
 
 Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker closed the whole import, so nothing was ever imported. 🔧 flow/w5-importfix: the picker is presented from a hidden UIKit host (`Managers/Import/ContactPickerHost.swift`), so its own dismissal closes only the picker; Cancel keeps the import open and the picker opens again. `ContactsImportUITests` drives the real picker (the `-uiContacts` fixture never showed it, which is why no test caught it).
 

@@ -109,6 +109,8 @@ struct LaunchOptions: Equatable {
     /// `-uiDifferentiateWithoutColor`: runs the app as with Differentiate Without Color on, so state never rides on
     /// color alone (accessibility-parity.md row 3).
     var uiDifferentiateWithoutColor = false
+    /// `-uiDiagnostics`: one sample problem report is kept, so Help shows Send problem reports (LP-04).
+    var uiDiagnostics = false
 
     init() {}
 
@@ -147,6 +149,7 @@ struct LaunchOptions: Equatable {
         uiCrossFade = arguments.contains("-uiCrossFade")
         uiDimFlashing = arguments.contains("-uiDimFlashing")
         uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
+        uiDiagnostics = arguments.contains("-uiDiagnostics")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

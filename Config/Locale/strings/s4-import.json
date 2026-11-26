@@ -127,38 +127,6 @@
    "ملف CSV يضم الاسم والهاتف"
   ],
   [
-   "import.source.others.title",
-   "Import source row that does not exist yet: other booking apps.",
-   "Other booking apps",
-   "Outros apps de agenda",
-   "Outras apps de marcações",
-   "Otras apps de citas",
-   "Otras apps de citas",
-   "Altre app di prenotazione",
-   "Autres applis de rendez-vous",
-   "Andere Buchungs-Apps",
-   "Diğer randevu uygulamaları",
-   "Aplikasi janji temu lain",
-   "दूसरे अपॉइंटमेंट ऐप",
-   "تطبيقات حجز أخرى"
-  ],
-  [
-   "import.source.others.subtitle",
-   "Second line of the source that is not available yet.",
-   "Coming soon",
-   "Em breve",
-   "Em breve",
-   "Próximamente",
-   "Próximamente",
-   "Prossimamente",
-   "Bientôt disponible",
-   "Demnächst",
-   "Yakında",
-   "Segera hadir",
-   "जल्द आ रहा है",
-   "قريبًا"
-  ],
-  [
    "import.sources.spreadsheetHint",
    "Footnote on the first import step: Excel files must be exported as CSV first.",
    "Using Excel or Numbers? Export the file as CSV first, then choose it here.",
