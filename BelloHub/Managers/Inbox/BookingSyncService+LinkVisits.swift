@@ -16,9 +16,10 @@ extension BookingSyncService {
         ledger.noteChange(of: change.bookingID)
         switch change {
         case .cancelled(let bookingID, let by):
-            queue.enqueue(
-                by == .client ? .cancelBookingForClient(bookingId: bookingID) : .cancelBookingByOwner(bookingId: bookingID)
-            )
+            let action: OutboundAction.Kind = by == .client
+                ? .cancelBookingForClient(bookingId: bookingID)
+                : .cancelBookingByOwner(bookingId: bookingID)
+            queue.enqueue(action)
         case .moved(let bookingID, let startsAt):
             queue.enqueue(.moveBookingByOwner(bookingId: bookingID, startsAt: startsAt))
         case .noShow(let bookingID, let clientID, let markID, let markedAt, let forgiven):

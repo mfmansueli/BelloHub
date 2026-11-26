@@ -70,14 +70,8 @@ struct NotificationTexts: Sendable {
                     "notification.recordsToWrite.body", defaultValue: "\(count) visits are waiting for their record."
                 ).resolved(in: locale)
             },
-            closeDayTitle: LocalizedStringResource(
-                "notification.closeDay.title", defaultValue: "Close your day"
-            ).resolved(in: locale),
-            closeDayBody: { count in
-                LocalizedStringResource(
-                    "notification.closeDay.body", defaultValue: "\(count) visits to close or record."
-                ).resolved(in: locale)
-            },
+            closeDayTitle: closeDayTitle(in: locale),
+            closeDayBody: { closeDayBody($0, in: locale) },
             checkInTitle: checkInTitle(in: locale),
             checkInBody: checkInBody(in: locale),
             followUpsDueTitle: LocalizedStringResource(
@@ -95,6 +89,17 @@ struct NotificationTexts: Sendable {
     // `localized(in:)` within the function length limit.
     private static func checkInTitle(in locale: Locale) -> String {
         LocalizedStringResource("notification.checkIn.title", defaultValue: "Time to check in").resolved(in: locale)
+    }
+
+    // JOURNEY-04: the evening nudge when the day still has visits nobody closed.
+    private static func closeDayTitle(in locale: Locale) -> String {
+        LocalizedStringResource("notification.closeDay.title", defaultValue: "Close your day").resolved(in: locale)
+    }
+
+    private static func closeDayBody(_ count: Int, in locale: Locale) -> String {
+        LocalizedStringResource(
+            "notification.closeDay.body", defaultValue: "\(count) visits to close or record."
+        ).resolved(in: locale)
     }
 
     private static func checkInBody(in locale: Locale) -> String {
