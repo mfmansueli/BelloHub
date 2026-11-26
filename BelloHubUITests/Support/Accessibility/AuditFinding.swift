@@ -31,7 +31,7 @@ struct AuditFinding {
     let element: AuditedElement?
     let detail: String
 
-    /// One tab-separated line: localization, size, screen, rule, identifier, label, frame, detail.
+    /// One tab-separated line: localization, size, screen, rule, identifier, label, frame, detail, element type.
     var reportLine: String {
         let frame = element.map { element -> String in
             let box = element.frame
@@ -39,7 +39,7 @@ struct AuditFinding {
         }
         let fields = [
             screen.locale, screen.largestText ? "AX5" : "default", screen.name, rule.description,
-            element?.identifier ?? "", element?.label ?? "", frame ?? "", detail
+            element?.identifier ?? "", element?.label ?? "", frame ?? "", detail, element?.typeName ?? ""
         ]
         return fields.map { $0.replacingOccurrences(of: "\t", with: " ").replacingOccurrences(of: "\n", with: " ") }
             .joined(separator: "\t")

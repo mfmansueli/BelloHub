@@ -16,7 +16,9 @@ enum LabelSweep {
         let label = element.label
         var found: [LabelRule] = []
         if label.isEmpty {
-            if element.isEnabled, Self.namedControls.contains(element.type) { found.append(.emptyLabel) }
+            if element.isEnabled, !element.isInsideNamedControl, Self.namedControls.contains(element.type) {
+                found.append(.emptyLabel)
+            }
             return found
         }
         if looksLikeIdentifier(label, identifier: element.identifier) { found.append(.identifierLike) }
@@ -26,7 +28,7 @@ enum LabelSweep {
             found.append(.isoDate)
         }
         if containsEmoji(label) { found.append(.emoji) }
-        if !startsWithVisibleText(element) { found.append(.visibleTextFirst) }
+        if !containsVisibleText(element) { found.append(.labelInName) }
         return found
     }
 
@@ -74,16 +76,34 @@ enum LabelSweep {
         return false
     }
 
-    /// A button or link whose drawn text the system exposes: its label starts with that text (case and spacing aside).
-    /// Texts under four characters are left out: initials on an avatar ("MS"), a weekday's abbreviation ("seg") or a
-    /// day number are not what she says to Voice Control, and the label spells them out on purpose.
-    static func startsWithVisibleText(_ element: AuditedElement) -> Bool {
+    /// A button or link whose drawn text the system exposes: its label contains that text (case, punctuation, spacing
+    /// and isolate marks aside). WCAG 2.5.3 asks for "contains"; "starts with" is only its advice, and the composed
+    /// labels say the client's name first on purpose (a visit block: "Julia Mendes, Deep Cleansing, 10:30"). Texts
+    /// under four characters are left out: initials on an avatar ("MS") and day numbers are spelled out on purpose.
+    static func containsVisibleText(_ element: AuditedElement) -> Bool {
         guard [.button, .link].contains(element.type) else { return true }
         guard let visible = element.childTexts.map(normalized).first(where: { $0.count >= 4 }) else { return true }
-        return normalized(element.label).hasPrefix(visible)
+        return normalized(element.label).contains(visible)
+    }
+
+    /// The system draws these and decides where they answer: the sheet's grabber (100 x 24, centred) and a list row's
+    /// reorder grip (about 27 pt wide, a row tall, at the row's edge). Their labels are the system's own words in each
+    /// language, so they are found by shape, and only without an identifier (the app's own narrow buttons have one).
+    static func isSystemDrawnShape(
+        _ frame: CGRect, type: XCUIElement.ElementType, identifier: String, in window: CGRect
+    ) -> Bool {
+        guard type == .button, identifier.isEmpty, !window.isEmpty else { return false }
+        let grabber = abs(frame.width - 100) < 2 && abs(frame.height - 24) < 2 && abs(frame.midX - window.midX) < 2
+        let nearEdge = frame.minX - window.minX < 60 || window.maxX - frame.maxX < 60
+        let grip = (20...30).contains(frame.width) && frame.height >= 43 && nearEdge
+        return grabber || grip
     }
 
     private static func normalized(_ text: String) -> String {
-        text.lowercased().components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
+        let kept = text.lowercased().unicodeScalars.map { scalar -> String in
+            if isolates.contains(scalar.value) { return "" }
+            return CharacterSet.punctuationCharacters.contains(scalar) ? " " : String(scalar)
+        }.joined()
+        return kept.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }.joined(separator: " ")
     }
 }

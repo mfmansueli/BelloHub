@@ -102,10 +102,32 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         button.childTexts = ["Save"]
         XCTAssertTrue(LabelSweep.problems(of: button).isEmpty)
         button.label = "Store the visit"
-        XCTAssertEqual(LabelSweep.problems(of: button), [.visibleTextFirst])
+        XCTAssertEqual(LabelSweep.problems(of: button), [.labelInName])
+        button.label = "Julia Mendes, Deep Cleansing, ⁨10:30–11:45⁩"
+        button.childTexts = ["Deep Cleansing."]
+        XCTAssertTrue(LabelSweep.problems(of: button).isEmpty, "contains is enough (WCAG 2.5.3)")
         var avatar = makeElement(type: .button, label: "Quick access")
         avatar.childTexts = ["MS"]
         XCTAssertTrue(LabelSweep.problems(of: avatar).isEmpty, "initials are not what she says")
+    }
+
+    func testThePartsOfANamedControlNeedNoNameOfTheirOwn() {
+        var knob = makeElement(type: .switch, label: "")
+        XCTAssertEqual(LabelSweep.problems(of: knob), [.emptyLabel])
+        knob.isInsideNamedControl = true
+        XCTAssertTrue(LabelSweep.problems(of: knob).isEmpty)
+    }
+
+    func testTheSheetGrabberAndTheReorderGripAreTheSystems() {
+        let window = CGRect(x: 0, y: 0, width: 402, height: 874)
+        let grabber = CGRect(x: 151, y: 58, width: 100, height: 24)
+        XCTAssertTrue(LabelSweep.isSystemDrawnShape(grabber, type: .button, identifier: "", in: window))
+        let grip = CGRect(x: 344, y: 424, width: 27, height: 44)
+        XCTAssertTrue(LabelSweep.isSystemDrawnShape(grip, type: .button, identifier: "", in: window))
+        let edit = CGRect(x: 353, y: 524, width: 28, height: 44)
+        XCTAssertFalse(LabelSweep.isSystemDrawnShape(edit, type: .button, identifier: "profile.edit", in: window))
+        let middle = CGRect(x: 180, y: 424, width: 27, height: 44)
+        XCTAssertFalse(LabelSweep.isSystemDrawnShape(middle, type: .button, identifier: "", in: window))
     }
 
     func testAvatarInitialsMayKeepTheirSize() {

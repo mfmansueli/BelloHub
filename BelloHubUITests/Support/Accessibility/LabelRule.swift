@@ -21,7 +21,7 @@ enum LabelRule: String, CaseIterable {
     case isoDate
     /// An emoji, read by its Unicode name.
     case emoji
-    /// Voice Control matches what she says against the start of the label: a button's label starts with the text it
-    /// shows.
-    case visibleTextFirst
+    /// Voice Control matches what she says against the label: a button's label contains the text it shows (WCAG 2.5.3
+    /// Label in Name).
+    case labelInName
 }

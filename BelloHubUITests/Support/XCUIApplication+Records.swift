@@ -52,12 +52,17 @@ extension XCUIApplication {
         dismissKeyboard()
     }
 
-    /// Opens the client record's actions menu and picks one item, then waits for the screen it opens.
+    /// Opens the client record's actions menu and picks one item, then waits for the screen it opens. At AX5 the menu
+    /// is taller than the screen and its last items (Export) are only in the tree once the menu has scrolled.
     @MainActor
     func chooseRecordMenuItem(
         _ identifier: String, expecting expected: String, file: StaticString = #filePath, line: UInt = #line
     ) {
         tapButton("clientRecord.menu", file: file, line: line)
+        let item = buttons[identifier].firstMatch
+        for _ in 0..<3 where !item.waitForExistence(timeout: 2) {
+            collectionViews.firstMatch.swipeUp()
+        }
         tapButton(identifier, file: file, line: line)
         XCTAssertTrue(element(expected).waitForExistence(timeout: 10), "\(identifier) did not show \(expected)",
                       file: file, line: line)
