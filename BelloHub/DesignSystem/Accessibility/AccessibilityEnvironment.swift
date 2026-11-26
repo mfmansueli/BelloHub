@@ -44,4 +44,11 @@ extension EnvironmentValues {
     var dimsFlashingLights: Bool {
         accessibilityDimFlashingLights || accessibilityOverrides.dimFlashingLights
     }
+
+    /// Bold Text, as the typography reads it (`View.font(_ token:)`). The hook cannot just set `legibilityWeight`:
+    /// each hosting controller (a navigation destination, a sheet) refills that value from its own traits, so a root
+    /// override is lost one screen down (seen in `AccessibilitySettingsUITests`); a custom value is inherited.
+    var typographyLegibilityWeight: LegibilityWeight? {
+        accessibilityOverrides.boldText ? .bold : legibilityWeight
+    }
 }

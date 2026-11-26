@@ -146,7 +146,8 @@ resolves to `wght` 500 and automatic optical size (checked against an explicit v
 
 **Bold Text (D34).** The system bolds only San Francisco (measured: `legibilityWeight = .bold` left DM Sans and
 Fraunces unchanged), so each style is a `TypographyToken` applied with `.font(_:)` (`View+Typography.swift`), which
-reads `legibilityWeight` and steps the weight one notch: DM Sans 400 to 600, 600 to 700, Fraunces 500 to 600. Call
+reads `legibilityWeight` (through `typographyLegibilityWeight`, so the test hook reaches every screen) and steps the
+weight one notch: DM Sans 400 to 600, 600 to 700, Fraunces 500 to 600. Call
 sites keep `.font(Typography.body)`. `-uiBoldText` (DEBUG) turns it on for tests; `TypographyBoldTextTests` renders
 text and proves it gets heavier.
 
