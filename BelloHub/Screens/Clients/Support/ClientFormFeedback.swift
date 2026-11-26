@@ -63,9 +63,13 @@ enum ClientFormFeedback: CaseIterable, Equatable {
         switch self {
         case .saved: LocalizedStringResource("toast.clients.saved", defaultValue: "Saved")
         case .savedBookingPage:
-            LocalizedStringResource("toast.clients.savedBookingPage", defaultValue: "Saved · your booking page follows")
+            LocalizedStringResource(
+                "toast.clients.savedBookingPage", defaultValue: "Saved · your booking page follows"
+            )
         case .savedWaiting:
-            LocalizedStringResource("toast.clients.savedWaiting", defaultValue: "Saved · it goes out when you're online")
+            LocalizedStringResource(
+                "toast.clients.savedWaiting", defaultValue: "Saved · it goes out when you're online"
+            )
         case .archived: LocalizedStringResource("toast.clients.archived", defaultValue: "Archived")
         case .restored: LocalizedStringResource("toast.clients.restored", defaultValue: "Restored")
         case .checkFields:

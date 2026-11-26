@@ -145,7 +145,9 @@ struct ClientMergeViewModelTests {
         let other = makeListedClient(name: "Ana C.")
         let world = try await makeWorld(with: [kept, other])
         let toasts = ToastRig()
-        let model = ClientMergeViewModel(keptID: kept.id, vault: world.vault, profile: world.profile, toasts: toasts.service)
+        let model = ClientMergeViewModel(
+            keptID: kept.id, vault: world.vault, profile: world.profile, toasts: toasts.service
+        )
         await model.load()
 
         await model.mergeAsync(other)

@@ -47,7 +47,8 @@ struct ClientRecordScreen: View {
         case .edit(let id):
             ClientEditView(
                 clientID: id, vault: vault, profile: profile, registrar: registration, regions: regions,
-                toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing, onOpenExisting: { clientRoute = .profile(clientID: $0) },
+                toasts: toasts, outbound: inbox?.queue, onFinish: didFinishEditing,
+                onOpenExisting: { clientRoute = .profile(clientID: $0) },
                 onMerged: { clientRoute = nil }, onDeleted: { clientRoute = nil; dismiss() }
             )
         case .knowledge(let id):

@@ -183,11 +183,13 @@ final class FollowUpsViewModel {
     }
 
     /// Undo puts the suggestion back (the same as "Bring back"), and says so to VoiceOver: the row is back in view.
+    /// It holds the shared queue, not this model, so it still works if she left the screen before tapping it.
     private func undo(_ item: FollowUpItem) -> ToastAction {
-        ToastAction(.undo) { [weak self] in
-            guard let self else { return }
-            self.queueSource.queue.restore(item.occurrence)
-            self.toasts?.announce(Self.text(.undone), haptic: true)
+        let queue = queueSource.queue
+        let toasts = toasts
+        return ToastAction(.undo) {
+            queue.restore(item.occurrence)
+            toasts?.announce(Self.text(.undone), haptic: true)
         }
     }
 }

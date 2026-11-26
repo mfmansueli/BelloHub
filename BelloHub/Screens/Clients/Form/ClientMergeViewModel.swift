@@ -113,7 +113,9 @@ final class ClientMergeViewModel {
     static func text(merged: Bool) -> String {
         merged
             ? String(interface: LocalizedStringResource("toast.clients.merged", defaultValue: "Profiles merged"))
-            : String(interface: LocalizedStringResource("toast.clients.mergeFailed", defaultValue: "Couldn't merge them"))
+            : String(interface: LocalizedStringResource(
+                "toast.clients.mergeFailed", defaultValue: "Couldn't merge them"
+            ))
     }
 
     func dismissError() {

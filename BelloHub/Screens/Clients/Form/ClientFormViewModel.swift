@@ -246,12 +246,7 @@ final class ClientFormViewModel {
         guard let client = clientToSave(archiving: archived) else {
             // Archive and Restore close their dialog before saving: without a word, a field with a problem higher up
             // made them do nothing at all (CLI-11). Save needs none, the fields say what is wrong.
-            // An edit's fields can be scrolled out of view: the toast points at them (C08).
-            if let toasts, !isNew {
-                toasts.show(.checkFields)
-            } else if archived != nil {
-                errorMessage = String(interface: LocalizedStringResource("clientForm.error.fixFields"))
-            }
+            reportInvalidFields(archiving: archived)
             return
         }
         isSaving = true
@@ -318,6 +313,27 @@ final class ClientFormViewModel {
         errorMessage = String(interface: LocalizedStringResource("clientForm.error.load"))
     }
 
+    /// The business time zone decides which year is "this year" for a birthday (docs/07 section 2.4).
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
+        return calendar
+    }
+}
+
+// MARK: - Toasts
+
+extension ClientFormViewModel {
+    /// An edit's fields can be scrolled out of view: the toast points at them (C08). Without the service, Archive and
+    /// Restore keep their alert.
+    private func reportInvalidFields(archiving archived: Bool?) {
+        if let toasts, !isNew {
+            toasts.show(.checkFields)
+        } else if archived != nil {
+            errorMessage = String(interface: LocalizedStringResource("clientForm.error.fixFields"))
+        }
+    }
+
     private func tagFailed() {
         guard let toasts else { return fail() }
         toasts.show(.tagFailed)
@@ -329,7 +345,9 @@ final class ClientFormViewModel {
         guard let toasts, let original else { return }
         switch ending {
         case .archived:
-            toasts.show(.archived, action: ToastAction(.undo) { [weak self] in self?.undoArchive() })
+            // A strong capture on purpose: the edit screen (and its weak references) is gone by the time she taps
+            // Undo; the toast's `clear()` drops the closure, so the model never outlives the toast.
+            toasts.show(.archived, action: ToastAction(.undo) { self.undoArchive() })
         case .restored:
             toasts.show(.restored)
         case .updated, .registered:
@@ -344,18 +362,13 @@ final class ClientFormViewModel {
         Task {
             guard let client = clientToSave(archiving: false) else { return }
             do {
-                guard case .updated = try await registrar.register(client) else { throw VaultRepositoryError.unavailable }
+                guard case .updated = try await registrar.register(client) else {
+                    throw VaultRepositoryError.unavailable
+                }
                 toasts?.show(ClientFormFeedback.restored.text, feedback: .undone)
             } catch {
                 toasts?.show(.restoreFailed)
             }
         }
-    }
-
-    /// The business time zone decides which year is "this year" for a birthday (docs/07 section 2.4).
-    private var calendar: Calendar {
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        return calendar
     }
 }

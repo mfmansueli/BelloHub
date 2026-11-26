@@ -27,7 +27,9 @@ enum HealthToast: CaseIterable {
         case .saved: String(interface: LocalizedStringResource("toast.health.saved", defaultValue: "Saved"))
         case .deleted: String(interface: LocalizedStringResource("toast.health.deleted", defaultValue: "Deleted"))
         case .fileFailed:
-            String(interface: LocalizedStringResource("toast.health.fileFailed", defaultValue: "Couldn't add this file"))
+            String(interface: LocalizedStringResource(
+                "toast.health.fileFailed", defaultValue: "Couldn't add this file"
+            ))
         case .questionsSaved:
             String(interface: LocalizedStringResource(
                 "toast.health.questionsSaved", defaultValue: "Questions saved"
