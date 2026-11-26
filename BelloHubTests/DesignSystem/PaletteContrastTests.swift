@@ -91,6 +91,23 @@ struct PaletteContrastTests {
         }
     }
 
+    /// With Increase Contrast the palette goes beyond AA (WCAG 1.4.6, accessibility-excellence.md section 2.2): every
+    /// text pair reaches 7:1 and every part and icon 4.5:1 (the large-text level), so the setting buys real comfort.
+    @Test("With Increase Contrast every text pair reaches 7:1 and every part 4.5:1", arguments: [false, true])
+    @MainActor
+    func increasedContrastReachesEnhanced(isDark: Bool) {
+        let increased = Appearance(isDark: isDark, isIncreasedContrast: true)
+
+        for pair in Self.textPairs {
+            let ratio = pair.ratio(in: increased)
+            #expect(ratio >= 7, "\(pair.name) is \(ratio):1 in \(increased.testDescription), enhanced needs 7:1")
+        }
+        for pair in Self.partPairs {
+            let ratio = pair.ratio(in: increased)
+            #expect(ratio >= 4.5, "\(pair.name) is \(ratio):1 in \(increased.testDescription), enhanced needs 4.5:1")
+        }
+    }
+
     @Test("Increase Contrast never lowers a ratio", arguments: [false, true])
     @MainActor
     func increasedContrastIsNeverWorse(isDark: Bool) {
