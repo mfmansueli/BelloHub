@@ -66,6 +66,7 @@
   "bk2.pickError": "Scegli prima un servizio.",
   "bk2.title": "Scegli un servizio",
   "bk2.with": "con {name}",
+  "bk4.hold": "Teniamo l'orario che scegli per qualche minuto mentre finisci. Se qualcun altro lo prenota prima, vedrai i prossimi orari liberi e quello che hai scritto resta.",
   "bk4.noTimesEnd": "Non ci sono più orari liberi. Si può prenotare fino al {date}.",
   "bk4.noTimesMonth": "Nessun orario libero questo mese. Prova il prossimo.",
   "bk4.offer.gone.text": "L'orario che {name} aveva tenuto per te è scaduto o è stato prenotato da un'altra persona. Puoi ancora scegliere un altro orario libero.",

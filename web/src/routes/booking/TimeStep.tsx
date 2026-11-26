@@ -245,6 +245,13 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         )}
       </div>
 
+      {/* No countdown (2.2.1): one calm line that the time is kept and nothing she typed is lost if it goes. */}
+      {load.status === 'ready' && !noneThisMonth ? (
+        <p class="foot-note" data-testid="hold-note">
+          {t('bk4.hold')}
+        </p>
+      ) : null}
+
       <p class="foot-note" data-testid="zone-note">
         {t('bk4.zone', { place })}
         {showDeviceWarning ? ` ${t('bk4.zoneDevice')}` : ''}
