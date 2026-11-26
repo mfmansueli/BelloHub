@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Connected apps (Google Calendar coming soon, Apple Calendar with the access flow), WhatsApp, the Instagram bio
-/// link (her booking link) and the import of contacts (the import sheet of 4.6).
+/// Connected apps (Apple Calendar with the access flow), WhatsApp, the Instagram bio link (her booking link) and the
+/// import of contacts (the import sheet of 4.6). Google Calendar is not shown until it is built (H9, D83): a "Coming
+/// soon" row does nothing and invites an App Review rejection (guideline 2.1).
 struct IntegrationsContentView: View {
     @State private var viewModel: IntegrationsViewModel
 
@@ -47,12 +48,6 @@ struct IntegrationsContentView: View {
     private var calendars: some View {
         SettingsSection(title: "integrations.section.calendars") {
             ListCard(dividerInset: 72) {
-                // Google Calendar needs OAuth credentials a human provides (H9): shown, not offered.
-                MoreRow(
-                    icon: .calendar, tint: .neutral, title: Text("integrations.google"),
-                    subtitle: Text("integrations.comingSoon")
-                )
-                .accessibilityIdentifier("integrations.googleRow")
                 appleCalendarRow
             }
         }

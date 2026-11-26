@@ -23,7 +23,7 @@ final class DeviceCheckUITests: XCTestCase {
         "more.accountRow", "more.planRow", "more.servicesRow", "more.availabilityRow", "more.bookingPageRow",
         "more.quickRepliesRow", "more.notificationsRow", "more.privacyRow", "more.tagsRow", "more.recordFieldsRow",
         "more.formsRow", "more.productsRow", "more.credentialsRow", "more.personalizationRow", "more.integrationsRow",
-        "more.aiSettingsRow", "more.helpRow"
+        "more.helpRow"
     ]
 
     override func setUp() async throws {

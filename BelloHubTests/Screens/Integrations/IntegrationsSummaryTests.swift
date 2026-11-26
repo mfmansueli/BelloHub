@@ -17,12 +17,11 @@ struct IntegrationsSummaryTests {
         #expect(IntegrationsSummary.appleCalendarState(access: .denied, enabled: true) == .deniedInSettings)
     }
 
-    @Test("Google is coming soon (H9); WhatsApp is connected in a WhatsApp region, available elsewhere")
+    @Test("WhatsApp is connected in a WhatsApp region, available elsewhere")
     func otherRows() {
         let brazil = IntegrationsSummary(
             calendarAccess: .notDetermined, calendarEnabled: false, messagingChannel: .whatsapp
         )
-        #expect(brazil.googleCalendar == .comingSoon)
         #expect(brazil.whatsApp == .connected)
         #expect(brazil.instagram == .available)
         #expect(brazil.contacts == .available)

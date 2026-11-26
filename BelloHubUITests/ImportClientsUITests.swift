@@ -28,8 +28,7 @@ final class ImportClientsUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiContacts", "four", "-uiRegisteredClients", "8"])
         openImport(app)
         XCTAssertTrue(app.element("registration.limitNote").exists, "the limit is explained before importing")
-        XCTAssertTrue(app.element("importClients.source.others").exists)
-        XCTAssertFalse(app.buttons["importClients.source.others"].exists, "other apps are not available yet")
+        XCTAssertFalse(app.element("importClients.source.others").exists, "no row for an import that isn't built (D83)")
 
         app.tapButton("importClients.source.contacts")
         XCTAssertTrue(app.staticTexts["importClients.choose.title"].waitForExistence(timeout: 5))

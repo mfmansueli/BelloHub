@@ -81,7 +81,9 @@ struct MoreView: View {
         .accessibilityIdentifier("more.profileCard")
     }
 
-    /// Her plan, notifications, the assistant (S7's 7.5), integrations, privacy and help (S10).
+    /// Her plan, notifications, integrations, privacy and help (S10). The AI settings row (7.5) is hidden until the
+    /// assistant ships in wave 6 (D69, D83): it only said "Not available yet". `MoreRoute.aiSettings` and
+    /// `AISettingsView` stay for then, as the Team row's do.
     private var preferencesSection: some View {
         VStack(alignment: .leading, spacing: 0) {
             sectionHeader(Text("more.section.preferences"))
@@ -94,14 +96,6 @@ struct MoreView: View {
                 }
                 link(.notifications, identifier: "more.notificationsRow") {
                     MoreRow(icon: .bell, tint: .peach, title: Text("more.row.notifications"), showsChevron: true)
-                }
-                link(.aiSettings, identifier: "more.aiSettingsRow") {
-                    // Voice and the assistant are optional and may not be available on this iPhone yet; the row
-                    // says so, so nobody expects them to be on.
-                    MoreRow(
-                        icon: .sparkle, tint: .rose, title: Text("more.row.aiSettings"),
-                        subtitle: Text("more.row.aiSettings.subtitle"), showsChevron: true
-                    )
                 }
                 link(.integrations, identifier: "more.integrationsRow") {
                     MoreRow(icon: .link, tint: .sage, title: Text("more.row.integrations"), showsChevron: true)

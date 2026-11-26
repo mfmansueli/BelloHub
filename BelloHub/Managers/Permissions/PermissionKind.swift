@@ -3,9 +3,10 @@
 //  BelloHub
 //
 
-/// The system permissions the onboarding explains one by one. The order is the order of the screens.
+/// The system permissions the app asks for, in the order the onboarding explains them. No microphone until voice
+/// ships (D53, D83): the app has no microphone code and no microphone purpose string, so App Review sees no request
+/// for something the build does not do.
 enum PermissionKind: String, CaseIterable, Identifiable, Sendable {
-    case microphone
     case notifications
     case camera
     case contacts
