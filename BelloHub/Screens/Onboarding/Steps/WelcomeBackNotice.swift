@@ -19,7 +19,9 @@ struct WelcomeBackNotice: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
+            // The notice's id sits on the notice itself: on the stack it would replace the link's own id.
             InlineNotice(style: .info, title: Text("onb.welcomeBack.title"), message: Text(message))
+                .accessibilityIdentifier("onboarding.welcomeBack")
             if let url = Self.restoreHelpURL {
                 Link(destination: url) { Text("onb.welcomeBack.restore") }
                     .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
@@ -27,7 +29,6 @@ struct WelcomeBackNotice: View {
                     .accessibilityIdentifier("onboarding.welcomeBack.restoreLink")
             }
         }
-        .accessibilityIdentifier("onboarding.welcomeBack")
     }
 
     private var message: String {
