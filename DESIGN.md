@@ -385,7 +385,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Clients**: an "Archived" filter chip and a Restore row; a merge picker with search; an inline "this number is already
   saved" notice with a button to open her; a warning over a list that shows old data after a failed refresh; a "this
   profile is no longer here" state. Omitted until their stages: Message and Book actions, history, photos and products
-  tabs, the "Send my booking link" switch, "Save and book", photo changes, delete client data, no-show history.
+  tabs, the "Send your booking link" switch, "Save and book", photo changes, delete client data, no-show history.
 - **Client edit and knowledge** are pushed with Cancel (and a confirmation when something changed); New client is the only
   sheet. The knowledge screen also edits the private note.
 - **Copy is neutral**: no "she" for the client; "New" reads "First visit" where the word would need gender agreement.
@@ -1014,7 +1014,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Record, next step (CLI-20)**: the primary button follows the day (`ClientRecordNextStep`): "Register visit" on the
   day of her visit; "Message about next visit" (opens that visit's quick replies) when one is booked; otherwise "Book
   next visit". "Register visit" stays beside it as a secondary button. A client never seen, with the booking link set
-  up, also gets "Send my booking link" (tertiary).
+  up, also gets "Send your booking link" (tertiary).
 - **Shortcuts that act (CLI-07)**: the "Not back" strip on Clients opens Win back (chevron, hint); the session plan
   card opens the plan (4.8); the no-shows chip and the Habits no-shows row open the no-show history; "Online booking
   stopped" and "Archived" chips open Edit; the Info "Next" tile opens the appointment. Each tappable chip carries a

@@ -25,7 +25,7 @@ struct ClientProfileView: View {
     @State private var comparing: ComparedPhotos?
     @State private var viewingPhotos: PhotoViewerRequest?
     @Environment(ProfileService.self) private var profile
-    /// Whether she has a booking link, for "Send my booking link"; nil in previews.
+    /// Whether she has a booking link, for "Send your booking link"; nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
 

@@ -65,8 +65,8 @@ struct ClientDeleteDataRow: View {
         let notice = String(localized: LocalizedStringResource(
             "clientEdit.deleteData.upcoming",
             defaultValue: """
-            Appointments still to come: \(count) (next: \(day)). They are deleted too, and \(name) is not told. \
-            Cancel them first to let \(name) know.
+            Upcoming appointments: \(count) (next: \(day)). They are deleted too, without telling \(name). \
+            To let \(name) know, cancel them first.
             """
         ).localized(in: locale))
         return "\(notice)\n\n\(base)"

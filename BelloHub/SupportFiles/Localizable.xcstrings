@@ -59594,19 +59594,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Citas próximas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
+            "value" : "Próximas citas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Citas próximas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
+            "value" : "Próximas citas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Citas próximas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
+            "value" : "Próximas citas: %1$lld (siguiente: %2$@). También se eliminan, sin avisar a %3$@. Para avisar a %4$@, cancélalas primero."
           }
         },
         "fr" : {
@@ -77048,79 +77048,79 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Meinen Buchungslink senden"
+            "value" : "Buchungslink senden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Send my booking link"
+            "value" : "Send your booking link"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Send my booking link"
+            "value" : "Send your booking link"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar mi enlace de reserva"
+            "value" : "Enviar enlace de reserva"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar mi enlace de reserva"
+            "value" : "Enviar enlace de reserva"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar mi enlace de reserva"
+            "value" : "Enviar enlace de reserva"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Envoyer mon lien de réservation"
+            "value" : "Envoyer le lien de réservation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मेरा अपॉइंटमेंट लिंक भेजें"
+            "value" : "अपॉइंटमेंट लिंक भेजें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kirim tautan janji temu saya"
+            "value" : "Kirim tautan janji temu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Invia il mio link di prenotazione"
+            "value" : "Invia il link di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar meu link de agendamento"
+            "value" : "Enviar link de agendamento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enviar o meu link de marcação"
+            "value" : "Enviar link de marcação"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu bağlantımı gönder"
+            "value" : "Randevu bağlantısını gönder"
           }
         }
       }
