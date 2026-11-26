@@ -127,6 +127,9 @@ Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs
   notes: use git log and git status), finish or revert uncommitted edits, run fast + its UI tests, copywriter pass,
   merge. w3-lang2 is finished (merge after a green fast). w4-plans: git apply docs/agent-notes/w4-plans.patch.
   w4-home: run the HOME-08 tests first.
+- 2026-11-26 09:59: WAVE 4 CLOSED. After D72-D80, w4-calfix and w4-smokefix: fast 3022/3022, smoke 143 passed + the one failure
+  fixed (PreVisitChecksCard identifiers; AppointmentUITests 9/9), installed on "Mansuelli iPhone 15 Pro". Next: wave 5 per
+  docs/plans/wave-5.md (rounds R0-R6). Open owner question: the UK at launch (not open / organizer only / representative).
 - 2026-11-26 07:32: all seven wave-4 slices merged (settings, work, web, plans, home, clients, copy leftovers); fast 3008/3008;
   Firebase static/unit 1054/emulator 68+379, web quick green; functions + firestore:indexes (lapsedLinks TTL) + hosting
   deployed to dev. Still open before the wave-4 close: w4-home D74 refused-deletion fix, w4-copy D72 Public holiday chip,
