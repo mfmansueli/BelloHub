@@ -16,8 +16,10 @@ struct RecoveryKeyContentView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
 
-    init(service: RecoveryKeyService, businessName: String) {
-        _viewModel = State(initialValue: RecoveryKeyViewModel(service: service, businessName: businessName))
+    init(service: RecoveryKeyService, businessName: String, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: RecoveryKeyViewModel(
+            service: service, businessName: businessName, toasts: toasts
+        ))
     }
 
     // MARK: - Body
