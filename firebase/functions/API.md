@@ -98,7 +98,8 @@ staging passes, H5). With it off, a missing token is accepted and the call is st
 App Check token** (D46: no Firebase SDK, no reCAPTCHA, `connect-src 'self'`), so `ENFORCE_APP_CHECK` must stay off for
 the projects the web page calls, or the public/token functions must be exempted before it is turned on.
 
-**Rate limits** (all return `RATE_LIMITED` with `details.retryAfterSeconds`): per IP, per token, per phone or email and
+**Rate limits** (all return `RATE_LIMITED` with `details.retryAfterSeconds`): per IP (SEC-02: an IPv6 address counts as
+its /64, an IPv4-mapped one as its IPv4; `lib/clientIp.ts`), per token, per phone or email and
 per professional, listed on each function. The numbers are in `functions/src/config/limits.ts`.
 
 ## 3. Error codes (`error.message`)
@@ -278,7 +279,8 @@ res: { status: "held"; holdId: string; expiresAt: Instant }
    | { status: "slotTaken"; alternatives: Instant[] }      // up to 5 next free starts
    | { status: "paused" }
 ```
-One hold per `holdKey`: a new hold replaces the previous one. Limits: 20/hour per IP.
+One hold per `holdKey`: a new hold replaces the previous one. Limits: 20/hour per IP, and at most 3 live holds per
+caller's address on one professional's calendar (SEC-06; `RATE_LIMITED` with the seconds until the first one lapses).
 
 ### 5.4 `getHold`  (public)
 Opens a link the professional sent from the waitlist (`<web>/<slug>/time?offer=<holdKey>`).
@@ -363,11 +365,11 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
 - Limits: 10/hour per IP, 5/hour per phone, 300/day per professional.
 - **Unverified request (`whatsapp`, "I didn't get the code").** Allowed only when her public page has `whatsappE164`
   (else `NOT_ALLOWED`). The booking is always `pendingApproval` (whatever else applies), stored with
-  `verification: "whatsapp"`, a `reference` and `pendingExpiresAt` = the earlier of 24 hours from now and the visit's
+  `verification: "whatsapp"`, a `reference` and `pendingExpiresAt` = the earlier of 4 hours from now (SEC-06) and the visit's
   start; the response carries both so the page can prefill the WhatsApp message. No e-mail is sent when it is made (the
   address is not proven); approving it (6.3 `respondBookingRequest`) mints a new manage token and e-mails the personal
   link. If she does not answer, `cleanupJob` sets it to `declined` with `expiredAt` and the time is free again. Extra
-  limits: 5/day per IP, 3/day per e-mail, 3/day per phone, 50/day per professional, and at most 2 waiting unverified
+  limits: 5/day per IP, 3/day per e-mail, 3/day per phone, 10/day per professional (SEC-06), one waiting per caller's address (IPv6: its /64), and at most 2 waiting unverified
   requests per phone and per e-mail with one professional (`RATE_LIMITED` with `retryAfterSeconds` until the earliest
   one is released). A replay with the same `idempotencyKey` must use the same kind of verification.
 - **Trusted device (`device`).** A booking confirmed with a fresh `email` proof returns `deviceToken` (90 days, never
@@ -943,7 +945,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | Sealed envelope | when the app acknowledges it, and in any case 30 days after it arrived |
 | Hold | 5 minutes (offers: their own length) |
 | Email code, email proof | 30 min, 30 min |
-| Unverified request (`verification: "whatsapp"`) not answered | released (`declined`) 24 hours after it was made, or at the visit's start; then as any booking |
+| Unverified request (`verification: "whatsapp"`) not answered | released (`declined`) 4 hours after it was made (SEC-06), or at the visit's start; then as any booking |
 | Trusted-device token (hash) | 90 days, or "Forget this device", or with her data |
 | Waitlist entry | 7 days after its last day |
 | Reschedule request | with its booking |

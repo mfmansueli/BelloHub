@@ -1,5 +1,5 @@
 import { defineUseCase } from '../app/UseCase.js';
-import { RATE } from '../config/limits.js';
+import { MAX_LIVE_HOLDS_PER_IP, RATE } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { instantMs, iso } from '../contracts/common.js';
 import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from '../lib/calendar.js';
@@ -7,7 +7,7 @@ import type { HoldDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { findHoldsByKey, holdKeyHash } from '../lib/holds.js';
 import { consumeRate } from '../lib/rateLimit.js';
-import { refs, ts, txReader } from '../lib/store.js';
+import { ms, refs, ts, txReader } from '../lib/store.js';
 import { HOLD_MINUTES } from '../lib/rules.js';
 import { runTransaction } from '../lib/tx.js';
 
@@ -41,6 +41,15 @@ export const holdSlot = defineUseCase({
         return { status: 'slotTaken' as const, alternatives: check.alternatives.map(iso) };
       }
 
+      // SEC-06: one address keeps at most a few live holds on her calendar (its own replaced hold does not count).
+      const replaced = new Set(previous.map((hold) => hold.snapshot.ref.path));
+      const mine = await reader.query(refs(deps.db).holds().where('ownerUid', '==', calendar.ownerUid).where('ipHash', '==', ctx.ipHash));
+      const live = mine.docs.filter((doc) => !replaced.has(doc.ref.path) && ms((doc.data() as HoldDoc).expiresAt) > now);
+      if (live.length >= MAX_LIVE_HOLDS_PER_IP) {
+        const soonest = Math.min(...live.map((doc) => ms((doc.data() as HoldDoc).expiresAt)));
+        throw new AppError('RATE_LIMITED', { retryAfterSeconds: Math.max(1, Math.ceil((soonest - now) / 1000)) });
+      }
+
       for (const hold of previous) tx.delete(hold.snapshot.ref);
       const ref = refs(deps.db).hold(deps.random.uuid().replaceAll('-', '').slice(0, 20));
       const expiresAt = now + HOLD_MINUTES * 60_000;
@@ -55,6 +64,7 @@ export const holdSlot = defineUseCase({
         ...timingFields(offer.timing),
         expiresAt: ts(expiresAt),
         holdKeyHash: holdKeyHash(input.holdKey),
+        ipHash: ctx.ipHash,
         kind: 'soft'
       } satisfies HoldDoc);
       bumpCalendarLock(tx, deps.db, calendar.ownerUid);

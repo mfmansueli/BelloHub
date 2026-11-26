@@ -25,7 +25,8 @@ export const RATE = {
   unverifiedIp: perDay(5),
   unverifiedEmail: perDay(3),
   unverifiedPhone: perDay(3),
-  unverifiedOwnerDay: perDay(50),
+  /** SEC-06: each one holds her time and sends a push, so about ten a day (was 50). */
+  unverifiedOwnerDay: perDay(10),
   /** "Forget this device". */
   forgetDeviceIp: perHour(20),
   /** JOURNEY-08: the per-client pause check a returning browser makes before the e-mail code. */
@@ -71,8 +72,12 @@ export const MAX_MANAGE_TOKENS_PER_BOOKING = 5;
 export const OWNER_RESTORE_MINUTES = 60;
 
 export const MANAGE_LINK_REUSE_MINUTES = 30;
-/** An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. */
-export const UNVERIFIED_REQUEST_HOURS = 24;
+/**
+ * An unverified (WhatsApp) request waits at most this long for her answer, then the time is released. SEC-06: 4 hours
+ * (was 24), so requests nobody proved cannot keep a day of her calendar; a real client who wrote to her is answered
+ * well within it, and she can still book the time by hand.
+ */
+export const UNVERIFIED_REQUEST_HOURS = 4;
 /** CROSS-SYSTEM-12: a verified request she never answers is released after this long (or at the visit's start). */
 export const VERIFIED_REQUEST_HOURS = 48;
 /** WEB-05: how long a purged booking's personal link still leads the client to her booking page (LapsedLinkDoc). */
@@ -88,6 +93,10 @@ export const BOOKING_ATTEMPT_DAYS = 30;
 export const BOOKING_ATTEMPT_PUSH_HOURS = 24;
 /** Unverified requests one phone or one e-mail may have waiting with one professional at the same time. */
 export const MAX_PENDING_UNVERIFIED_PER_CONTACT = 2;
+/** SEC-06: unverified requests one caller's address (an IPv6 /64) may have waiting with one professional. */
+export const MAX_PENDING_UNVERIFIED_PER_IP = 1;
+/** SEC-06: live soft holds one caller's address may keep on one professional's calendar at the same time. */
+export const MAX_LIVE_HOLDS_PER_IP = 3;
 /** A trusted-device token (returning clients skip the code) lives this long and is never renewed. */
 export const TRUSTED_DEVICE_DAYS = 90;
 /** Trusted devices kept per e-mail and page; a new one replaces the oldest. */

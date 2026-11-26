@@ -285,6 +285,8 @@ export interface BookingDoc extends TimingFields {
    */
   verification?: 'whatsapp';
   reference?: string;
+  /** SEC-06: an unverified request only, the keyed hash of the caller's address (/64 for IPv6); one waits per address. */
+  requestIpHash?: string;
   pendingExpiresAt?: Timestamp;
   /** Set by the cleanup job when an unverified request was released unanswered (status becomes `declined`). */
   expiredAt?: Timestamp;
@@ -303,6 +305,8 @@ export interface BookingDoc extends TimingFields {
 
 export interface HoldDoc extends TimingFields {
   ownerUid: string;
+  /** SEC-06: a soft hold only, the keyed hash of the caller's address (/64 for IPv6), to cap live holds per address. */
+  ipHash?: string;
   slug: string;
   serviceId: string;
   addOnIds: string[];

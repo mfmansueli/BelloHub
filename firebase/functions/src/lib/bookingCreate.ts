@@ -6,7 +6,7 @@ import type { Transaction } from 'firebase-admin/firestore';
 import { FieldValue } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
-import { MAX_PENDING_UNVERIFIED_PER_CONTACT, RATE } from '../config/limits.js';
+import { MAX_PENDING_UNVERIFIED_PER_CONTACT, MAX_PENDING_UNVERIFIED_PER_IP, RATE } from '../config/limits.js';
 import type { LocaleId } from '../contracts/common.js';
 import { iso } from '../contracts/common.js';
 import { notifyOwner } from '../push/notifyOwner.js';
@@ -152,7 +152,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
           ? await useTrustedDevice(tx, deps.db, deps.pepper, proof.token, request.slug, email, now)
           : undefined;
     if (proof.kind === 'whatsapp') {
-      await refusePendingUnverified(reader, deps, ownerUid, phoneHash, emailHash, now);
+      await refusePendingUnverified(reader, deps, ownerUid, { phoneHash, emailHash, ipHash: request.ipHash }, now);
     }
     const contact = dataOf<ContactDoc>(await reader.doc(r.contact(ownerUid, phoneHash)));
     await readCalendarLock(tx, deps.db, ownerUid);
@@ -290,6 +290,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
         ? {
             verification: 'whatsapp' as const,
             reference: newReference(deps.random),
+            // SEC-06: one waiting unverified request per caller's address (its /64 for IPv6).
+            requestIpHash: request.ipHash,
             pendingExpiresAt: ts(requestExpiry(now, request.startsAt))
           }
         : status === 'pendingApproval'
@@ -420,15 +422,15 @@ async function refusePendingUnverified(
   reader: ReturnType<typeof txReader>,
   deps: Deps,
   ownerUid: string,
-  phoneHash: string,
-  emailHash: string | undefined,
+  who: { phoneHash: string; emailHash: string | undefined; ipHash: string },
   now: number
 ): Promise<void> {
   const r = refs(deps.db);
-  const byPhone = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('phoneHash', '==', phoneHash));
-  const byEmail = emailHash
-    ? await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('emailHash', '==', emailHash))
+  const byPhone = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('phoneHash', '==', who.phoneHash));
+  const byEmail = who.emailHash
+    ? await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('emailHash', '==', who.emailHash))
     : undefined;
+  const byIp = await reader.query(r.bookings().where('ownerUid', '==', ownerUid).where('requestIpHash', '==', who.ipHash));
   const waiting = (docs: readonly { data(): unknown }[]): BookingDoc[] =>
     docs
       .map((doc) => doc.data() as BookingDoc)
@@ -438,8 +440,15 @@ async function refusePendingUnverified(
           booking.verification === 'whatsapp' &&
           (msOpt(booking.pendingExpiresAt) ?? 0) > now
       );
-  for (const found of [waiting(byPhone.docs), waiting(byEmail?.docs ?? [])]) {
-    if (found.length >= MAX_PENDING_UNVERIFIED_PER_CONTACT) {
+  const limits: [BookingDoc[], number][] = [
+    [waiting(byPhone.docs), MAX_PENDING_UNVERIFIED_PER_CONTACT],
+    [waiting(byEmail?.docs ?? []), MAX_PENDING_UNVERIFIED_PER_CONTACT],
+    // SEC-06: from one address (an IPv6 /64) only one unverified request waits at a time, so a few machines cannot
+    // fill her day with requests nobody proved.
+    [waiting(byIp.docs), MAX_PENDING_UNVERIFIED_PER_IP]
+  ];
+  for (const [found, max] of limits) {
+    if (found.length >= max) {
       const soonest = Math.min(...found.map((booking) => msOpt(booking.pendingExpiresAt) ?? now));
       throw new AppError('RATE_LIMITED', { retryAfterSeconds: Math.max(1, Math.ceil((soonest - now) / 1000)) });
     }
