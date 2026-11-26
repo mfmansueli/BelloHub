@@ -1234,6 +1234,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   **Availability**: a new break over a booked visit opens the closing-hours review like a shorter day.
 - **Follow-ups (FT-11)**: Check in after a visit opens the message with Aftercare picked; the requests line opens the
   one request itself. A missing client record offers Go back.
+- **Export all (FT-02)**: the archive has `treatment_plans.csv` (client, plan, service, sessions done, sessions,
+  every, started, how it ended, end date, notes), after `reactions.csv`.
 - **From your clients, D82 (SEC-03, SEC-04)**: a health form, check-in or data request that matches a client only by
   the booking's phone or an older form's name says "Looks like {name}. Only the phone number or the name matches:
   check it's the right client first." with **It's {name}** (`.belloSecondary`, `alerts.mailbox.<id>.confirmClient`) and

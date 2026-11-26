@@ -265,7 +265,7 @@ Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (me
 | Book session n | New appointment with service, plan and day (a past day opens today) | yes | 🔧 | 15bdb651 |
 | ... menu: Mark as finished / Stop plan (confirmation) / Resume plan | stores the ending (`SessionPlanRules.ended/resumed`) | yes | 🔧 | 15bdb651: an ended plan sends no reminder and is not offered when booking; its visits stay |
 States: loading / error - `VisitStateView` with Try again; missing plan - "Plan not found"; save error - inline with Dismiss; saved - "Saved" until the next edit; all done / ended - info notice with its one action.
-Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) has no plans yet (FT-02 rest, Managers/Export: J-app2's files).
+Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) lists the plans in `treatment_plans.csv` (🔧 w5-japp2 8d064a75, FT-02 rest), and the "due" filter and the returns-due alert read plans (cd6e9e02).
 Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; tr and ar titles without a clinical word); copywriter review pending (docs/agent-notes/w4-plans.md).
 
 ## Visit record flow
