@@ -6,7 +6,7 @@ import { Timestamp } from 'firebase-admin/firestore';
 import { describe, expect, it } from 'vitest';
 
 import { cleanText } from '../../src/lib/sanitize.js';
-import { clientIpFrom } from '../../src/lib/clientIp.js';
+import { clientIpFrom, rateKeyOfIp } from '../../src/lib/clientIp.js';
 import { ALLOWED_ORIGINS } from '../../src/http/callable.js';
 import { base64url, base64urlByteLength, fromBase64url, inboxKeyId, keyedHash, safeEqualHex, sha256Hex } from '../../src/lib/crypto.js';
 import type { InboxKeyringEntry, WaitlistDoc } from '../../src/lib/docs.js';
@@ -36,6 +36,25 @@ describe('cleanText', () => {
     for (const text of ['ماريا سوزا', 'मारिया सूज़ा', 'João da Conceição', 'Müller-Lüdenscheidt', 'İlker', 'Ana 🌸']) {
       expect(cleanText(text, false)).toBe(text);
     }
+  });
+});
+
+describe('rateKeyOfIp (SEC-02: one IPv6 subscriber is one bucket)', () => {
+  it('keys an IPv6 address by its /64, however it is written', () => {
+    expect(rateKeyOfIp('2001:db8:1:2:aaaa:bbbb:cccc:dddd')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('2001:db8:1:2::9')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('2001:0DB8:0001:0002:0:0:0:1')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('[2001:db8:1:2::9]:443')).toBe('2001:db8:1:2::/64');
+    expect(rateKeyOfIp('fe80::1%en0')).toBe('fe80:0:0:0::/64');
+    expect(rateKeyOfIp('2001:db8:1:3::9')).not.toBe(rateKeyOfIp('2001:db8:1:2::9'));
+  });
+
+  it('keys an IPv4-mapped address as its IPv4, and keeps IPv4 and junk as they are', () => {
+    expect(rateKeyOfIp('::ffff:203.0.113.7')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('::ffff:cb00:7107')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('203.0.113.7')).toBe('203.0.113.7');
+    expect(rateKeyOfIp('unknown')).toBe('unknown');
+    expect(clientIpFrom('1.1.1.1, 2001:db8:5:6::1', undefined, 1)).toBe('2001:db8:5:6::/64');
   });
 });
 
