@@ -30,12 +30,12 @@ Sei il titolare del trattamento delle informazioni dei tuoi clienti. Ti serve un
 Raccogli solo le informazioni sulla salute che servono al tuo lavoro. Sono categorie particolari di dati. Restano sul tuo iPhone, cifrate. Quando un cliente compila online la tua scheda sanitaria, viene sigillata nel browser del cliente e solo il tuo iPhone può aprirla.
 
 ## A6. Messaggi ai tuoi clienti
-Bello Hub invia ai tuoi clienti le e-mail della prenotazione descritte nell'informativa sulla privacy, compreso un promemoria il giorno prima, da agenda@mail.bellohub.app. Le risposte a queste e-mail arrivano alla nostra assistenza, non a te. Le conversazioni WhatsApp con i tuoi clienti avvengono su WhatsApp, tra te e loro; Bello Hub mostra solo il tuo numero sulla pagina di prenotazione.
+Bello Hub invia ai tuoi clienti le email della prenotazione descritte nell'informativa sulla privacy, compreso un promemoria il giorno prima, da agenda@mail.bellohub.app. Le risposte a queste email arrivano alla nostra assistenza, non a te. Le conversazioni WhatsApp con i tuoi clienti avvengono su WhatsApp, tra te e loro; Bello Hub mostra solo il tuo numero sulla pagina di prenotazione.
 
 ## A7. Accordo sul trattamento dei dati
 Questa sezione si applica ai dati personali dei tuoi clienti che Bello Hub tratta per tuo conto ed è il contratto richiesto dall'articolo 28 del GDPR.
-1. **Oggetto e durata.** Ospitare la tua pagina pubblica di prenotazione, le prenotazioni e le richieste, la verifica dell'e-mail dei clienti, le e-mail della prenotazione e la casella sigillata di ciò che i clienti ti inviano, finché esiste l'account e poi per i tempi di cancellazione dell'informativa sulla privacy.
-2. **Dati e interessati.** Nome, cellulare, e-mail, servizio, orario, stato, note scritte nella pagina e lingua dei tuoi clienti; un'impronta con chiave del cellulare, per riconoscere chi torna; buste sigillate che non possiamo aprire.
+1. **Oggetto e durata.** Ospitare la tua pagina pubblica di prenotazione, le prenotazioni e le richieste, la verifica dell'email dei clienti, le email della prenotazione e la casella sigillata di ciò che i clienti ti inviano, finché esiste l'account e poi per i tempi di cancellazione dell'informativa sulla privacy.
+2. **Dati e interessati.** Nome, cellulare, email, servizio, orario, stato, note scritte nella pagina e lingua dei tuoi clienti; un'impronta con chiave del cellulare, per riconoscere chi torna; buste sigillate che non possiamo aprire.
 3. **Istruzioni.** Trattiamo i dati solo secondo le tue istruzioni documentate, cioè questi termini e il tuo uso dell'app, e per nessuno scopo nostro, salvo obbligo di legge; in tal caso ti avvisiamo prima, se la legge lo consente.
 4. **Riservatezza.** Chi lavora con noi e può accedere ai dati è vincolato alla riservatezza. Non possiamo leggere le buste sigillate.
 5. **Sicurezza.** Applichiamo le misure descritte nell'informativa sulla privacy, adeguate al rischio (articolo 32).

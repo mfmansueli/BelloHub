@@ -103,6 +103,34 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 ## Baseline (untouched scaffold, before any S0 edit)
 `scripts/test.sh full`: `** TEST SUCCEEDED **`. 9 unit tests in 4 suites (Swift Testing) and 1 UI test (`LaunchUITests`), 0 failures.
 
+## RESUME HERE (2026-11-26, flow waves; supersedes older resume notes below)
+Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs/flows/plan.md, decisions D61-D71.
+- Wave 3 merged (w3-server, w3-settings, w3-work, w3-entry, w3-legal, w3-lang, w3-lang2, w3-webcal): fast 2832/0,
+  firebase unit 1041, web quick ok; functions + hosting deployed to bello-hub dev 2026-11-26. Smoke 127/3 (3 UI tests expected the old Locked title with a full stop; fixed a98cb3ee, rerun green); installed on
+  "Mansuelli iPhone 15 Pro" 2026-11-26 01:36.
+  E-mail check left: book on the owner's page with his own e-mail (code e-mail proves Resend delivery).
+- Wave 4 running in worktrees `.claude/worktrees/w4-<name>`, branches `flow/w4-<name>`: clients, work, web, settings
+  (each also got JOURNEY rows from docs/flows/journeys.md J8-J11); plans and home were stopped early for the usage
+  limit: restart them from docs/agent-notes/w4-plans.md and w4-home.md. Translator `flow/w3-lang2` (email spelling,
+  more.signOut Apple Account, drop "recordings" from privacy 2026-11) merges when done.
+- Per slice at the end: copywriter pass on its keys (agent notes list them), merge, strings check; at wave end fast +
+  smoke, deploy dev, install on the iPhone. Owner limit: at most 5 agents at once.
+- 2026-11-26 ~01:00: all agents stopped at 95% usage. State per worktree (commits ahead / uncommitted files):
+  w4-clients: 4 commits, 75 uncommitted
+  w4-work: 15 commits, 0 uncommitted
+  w4-web: 14 commits, 6 uncommitted
+  w4-settings: 13 commits, 0 uncommitted
+  w4-home: 3 commits, 0 uncommitted
+  w4-plans: 1 commits, 0 uncommitted
+  w3-lang2: 2 commits, 0 uncommitted
+  Uncommitted work of w4-clients and w4-web was saved as a last "WIP: stopped at the usage limit" commit on each branch (unbuilt, untested). On resume: for each, read docs/agent-notes/w4-<name>.md (w4-clients, w4-work, w4-web, w4-settings may have no final
+  notes: use git log and git status), finish or revert uncommitted edits, run fast + its UI tests, copywriter pass,
+  merge. w3-lang2 is finished (merge after a green fast). w4-plans: git apply docs/agent-notes/w4-plans.patch.
+  w4-home: run the HOME-08 tests first.
+- 2026-11-26 02:31: w3-lang2 merged; wave 4 resumed with 5 agents (clients, web, work, settings, home) in their
+  worktrees; w4-plans waits for a free slot (git apply docs/agent-notes/w4-plans.patch).
+- Wave 5 = launch readiness, wave 6 = AI after launch (D69).
+
 ## Current stage
 **v1 is complete (S12 done 2026-10-11, tags `stage-S12` and `v1.0.0-rc1`).** Every stage S0 to S12 is tagged. What is left is human work only (RESUME HERE, "v1 complete", and `docs/14-HUMAN-TASKS.md`).
 
