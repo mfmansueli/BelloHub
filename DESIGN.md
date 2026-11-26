@@ -385,7 +385,7 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
 - **Clients**: an "Archived" filter chip and a Restore row; a merge picker with search; an inline "this number is already
   saved" notice with a button to open her; a warning over a list that shows old data after a failed refresh; a "this
   profile is no longer here" state. Omitted until their stages: Message and Book actions, history, photos and products
-  tabs, the "Send my booking link" switch, "Save and book", photo changes, delete client data, no-show history.
+  tabs, the "Send your booking link" switch, "Save and book", photo changes, delete client data, no-show history.
 - **Client edit and knowledge** are pushed with Cancel (and a confirmation when something changed); New client is the only
   sheet. The knowledge screen also edits the private note.
 - **Copy is neutral**: no "she" for the client; "New" reads "First visit" where the word would need gender agreement.
@@ -1020,6 +1020,41 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
+
+### Clients and records, wave 4 (2026-11-26, `docs/agent-notes/w4-clients.md`)
+
+- **Record, next step (CLI-20)**: the primary button follows the day (`ClientRecordNextStep`): "Register visit" on the
+  day of her visit; "Message about next visit" (opens that visit's quick replies) when one is booked; otherwise "Book
+  next visit". "Register visit" stays beside it as a secondary button. A client never seen, with the booking link set
+  up, also gets "Send your booking link" (tertiary).
+- **Shortcuts that act (CLI-07)**: the "Not back" strip on Clients opens Win back (chevron, hint); each session
+  plan card opens its plan (4.8, `ClientPlansSection` from w4-plans); the no-shows chip and the Habits no-shows row
+  open the no-show history; "Online booking stopped" and "Archived" chips open Edit; the Info "Next" tile opens the
+  appointment. Each tappable chip carries a chevron and a 44 pt target; the others stay labels.
+- **Client rows (CLI-24)**: native `swipeActions` and the same buttons in a `contextMenu`: Book, Message, Call (Call only
+  with a number that dials). Archived rows have none.
+- **New client (CLI-18, CLI-19)**: from the Clients tab, "Save and book" (secondary, under Save) saves her and opens New
+  appointment over her record. The empty list offers "Share your booking link" (tertiary). The client picker of
+  Register visit starts with "New client"; saving her picks her.
+- **Message (CLI-21)**: the hero Message button is always there; the general message sheet shows her quick replies
+  that need no visit as chips above "Your message".
+- **Photo viewer (CLI-09, WORK-11)**: `fullScreenCover` from the record's Photos and from Visit details: page `TabView`,
+  pinch and double-tap zoom (1x to 4x, a jump under Reduce Motion), "2 of 5" title, kind, day, a "Who can see it" menu
+  (sharing needs a photo consent, D2) and Share in the toolbar for a shared photo with a consent; the share sheet
+  never offers the camera roll and the temporary file goes when it closes.
+- **Health form row (CLI-08)**: a button with chevron that opens Health and consents on that form's answers; with
+  several answered forms a "Form" menu picks one.
+- **Consent / paper form (CLI-15)**: "Scan paper" (VisionKit document camera; one page a photo, several a PDF) beside
+  the library and files; Close and the swipe down ask before dropping changes. A health form says "Save form" /
+  "Delete form".
+- **Knowledge (CLI-17)**: each entry is a text field, fixed in place; one emptied is dropped on Done. Title "What you
+  remember".
+- **Reaction note (D70, JOURNEY-14)**: Incident detail has Edit for 24 hours after saving (severity chips and the three
+  fields; Cancel / Save changes in the toolbar, swipe-down off while editing) and a lock line: "You can change this note
+  until …" or "Kept as written…". Follow up off cancels the check-in reminder when no other note of hers asks for one;
+  on sets it for tomorrow 10:00 when notifications are allowed.
+- **Delete her data (CLI-12)**: the confirmation names her appointments still to come and the next one, and says they
+  are deleted without telling her unless she cancels them first.
 
 ### Treatment plans, wave 4 (2026-11-26, `docs/agent-notes/w4-plans.md`)
 

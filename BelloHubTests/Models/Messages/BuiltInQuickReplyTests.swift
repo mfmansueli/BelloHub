@@ -55,7 +55,8 @@ struct BuiltInQuickReplyTests {
         #expect(rescheduleText.contains("\n{address}\n"), "\(localization.rawValue) reschedule")
         #expect(rescheduleText.hasSuffix("\n{link}"), "\(localization.rawValue) reschedule")
 
-        for builtIn in [BuiltInQuickReply.confirm, .reschedule] {
+        // JOURNEY-20: the come-back reply no longer promises openings; an untouched old one is updated too.
+        for builtIn in [BuiltInQuickReply.confirm, .reschedule, .comeBack] {
             let previous = builtIn.previousText(in: localization)
             #expect(previous?.isEmpty == false && previous != builtIn.text(in: localization))
         }

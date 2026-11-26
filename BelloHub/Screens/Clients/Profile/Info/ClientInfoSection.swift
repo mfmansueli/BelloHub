@@ -29,7 +29,7 @@ struct ClientInfoSection: View {
                    identifier: "clientProfile.knowledgeEditButton", perform: onEditKnowledge)
             KnowledgeSummaryCard(client: snapshot.client)
             habitsHeader
-            HabitsCard(habits: snapshot.habits, source: snapshot.client.source)
+            HabitsCard(habits: snapshot.habits, source: snapshot.client.source, clientID: snapshot.client.id)
         }
         // A container, so the identifier names the section and leaves the Edit buttons inside it their own.
         .accessibilityElement(children: .contain)
@@ -55,7 +55,20 @@ struct ClientInfoSection: View {
         .accessibilityIdentifier("clientRecord.info.detailsCard")
     }
 
+    /// The next booking opens its appointment (reschedule, message, cancel), CLI-07; "Nothing booked" is a label.
+    @ViewBuilder
     private var nextBooking: some View {
+        if let next = snapshot.nextAppointment {
+            NavigationLink(value: AgendaRoute.appointment(id: next.id)) { nextTile }
+                .buttonStyle(.plain)
+                .accessibilityHint(Text("clientRecord.info.next.openHint"))
+                .accessibilityIdentifier("clientProfile.next")
+        } else {
+            nextTile
+        }
+    }
+
+    private var nextTile: some View {
         let next = snapshot.nextAppointment
         return VisitTile(
             title: "clientProfile.next",
@@ -128,6 +141,8 @@ struct ClientInfoSection: View {
             Text(verbatim: value).font(Typography.body).foregroundStyle(Palette.ink)
                 .multilineTextAlignment(dynamicTypeSize.isAccessibilitySize ? .leading : .trailing)
                 .textSelection(.enabled)
+                // Selectable text stays its own accessibility element; the identifier names it for the audit.
+                .accessibilityIdentifier("clientRecord.info.value")
         }
         .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
         .padding(.horizontal, Spacing.md)

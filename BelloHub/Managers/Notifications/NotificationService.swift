@@ -120,6 +120,15 @@ final class NotificationService {
         await reschedule()
     }
 
+    /// Takes back the check-in reminder of this client (JOURNEY-14): she turned off "Follow up" on the reaction note it
+    /// was set for. Nothing to do when none waits.
+    func cancelCheckIn(clientID: UUID) async {
+        let reminders = checkIns.load()
+        guard reminders.contains(where: { $0.clientID == clientID }) else { return }
+        checkIns.save(reminders.filter { $0.clientID != clientID })
+        await reschedule()
+    }
+
     /// A reminder for this client waits to ring.
     func hasCheckInReminder(clientID: UUID) -> Bool {
         checkIns.load().contains { $0.clientID == clientID && $0.fireAt > now() }

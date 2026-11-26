@@ -80,6 +80,26 @@ final class HealthUITests: XCTestCase {
         ).count, 1, "the same test, not a second one")
     }
 
+    /// CLI-15: the paper is scanned (the scripted document camera: two pages, kept as one PDF), and Close asks before
+    /// throwing the filled sheet away.
+    func testScanThePaperAndCloseAsksFirst() {
+        let app = XCUIApplication.launchedOnHealth(extraArguments: ["-uiCamera", "scripted"])
+        XCTAssertTrue(app.buttons["health.addConsentButton"].waitForExistence(timeout: 20))
+        app.tapButton("health.addConsentButton")
+        let scan = app.buttons["consent.scanButton"]
+        XCTAssertTrue(scan.waitForExistence(timeout: 15))
+        // The paper's buttons sit at the bottom of the sheet, below the fold.
+        app.bringIntoView(scan, clearOf: app.buttons["consent.saveButton"])
+        scan.tap()
+        XCTAssertTrue(app.element("consent.documentPreview").waitForExistence(timeout: 20), "the scan is not attached")
+
+        app.tapButton("consent.closeButton")
+        XCTAssertTrue(app.buttons["consent.discardConfirmButton"].waitForExistence(timeout: 5), "Close did not ask")
+        app.tapButton("consent.discardConfirmButton")
+        XCTAssertTrue(app.buttons["consent.saveButton"].waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["health.consent.empty"].exists, "nothing was saved")
+    }
+
     func testNoteAConsentThenEditItToNotSigned() {
         let app = XCUIApplication.launchedOnHealth()
         XCTAssertTrue(app.buttons["health.addConsentButton"].waitForExistence(timeout: 20))

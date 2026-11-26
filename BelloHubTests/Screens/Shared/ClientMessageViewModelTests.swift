@@ -85,6 +85,19 @@ struct ClientMessageViewModelTests {
         #expect(text.contains("Beatriz"))
     }
 
+    @Test("From the record, her quick replies that need no visit are offered and fill the text (CLI-21)")
+    func generalOffersQuickReplies() async throws {
+        let rig = try await makeRig(kind: .general)
+        await rig.model.loadAsync()
+
+        let reply = try #require(rig.model.replies.first, "no quick reply offered")
+        #expect(rig.model.replies.allSatisfy { !$0.text.contains("{time}") && !$0.text.contains("{date}") })
+        rig.model.select(reply)
+
+        #expect(rig.model.selectedReplyID == reply.id)
+        #expect(!rig.model.draft.isEmpty && !rig.model.draft.contains("{name}"))
+    }
+
     @Test("An empty message cannot be opened")
     func emptyDraft() async throws {
         let rig = try await makeRig()

@@ -16,6 +16,12 @@ struct KnowledgeListRulesTests {
         #expect(result == .added(["Quiet room", "Fragrance-free"]))
     }
 
+    @Test("Fixed entries are saved trimmed; an emptied one and a second that now says the same are dropped (CLI-17)")
+    func normalized() {
+        let fixed = KnowledgeListRules.normalized([" Fragrance-free ", "", "Quiet room", "quiet ROOM", "  "])
+        #expect(fixed == ["Fragrance-free", "Quiet room"])
+    }
+
     @Test("Spaces alone add nothing")
     func empty() {
         #expect(KnowledgeListRules.adding("   ", to: ["Quiet room"]) == .empty)

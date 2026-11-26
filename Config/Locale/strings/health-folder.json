@@ -47,22 +47,6 @@
    "الاستمارات الصحية"
   ],
   [
-   "health.section.answers",
-   "Section header of 4.5: answers of a health form recorded in the app before D60 or sent from the booking page, read-only",
-   "Answers recorded in the app",
-   "Respostas registradas no app",
-   "Respostas registadas na app",
-   "Respuestas registradas en la app",
-   "Respuestas registradas en la app",
-   "Risposte registrate nell’app",
-   "Réponses enregistrées dans l’app",
-   "In der App erfasste Antworten",
-   "Uygulamada kaydedilen yanıtlar",
-   "Jawaban yang dicatat di aplikasi",
-   "ऐप में दर्ज जवाब",
-   "إجابات مسجّلة في التطبيق"
-  ],
-  [
    "health.forms.empty",
    "Empty health forms folder of 4.5 (D60): the app asks no health question; she keeps her own signed form",
    "No health form kept yet. Use your own form at the visit, sign it with the client and keep a photo or file of it here.",
