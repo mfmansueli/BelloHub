@@ -6,9 +6,11 @@
 import Foundation
 import Observation
 
-/// State and actions of a saved incident opened from the record (WORK-03): the note as she wrote it (read only), the
-/// visit it belongs to, and its "Follow up with the client" switch, which she turns off once she has checked in. It
-/// reads and writes the vault only; nothing leaves the phone.
+/// State and actions of a saved incident opened from the record (WORK-03): the note as she wrote it, the visit it
+/// belongs to, and its "Follow up with the client" switch, which she turns off once she has checked in. For 24 hours
+/// after saving the note can be changed (D70, `IncidentEditRules`); after that it is read only. The switch also moves
+/// the check-in reminder (JOURNEY-14): off cancels it when no other note of the client still asks for a follow-up, on
+/// sets it for tomorrow morning. It reads and writes the vault only; nothing leaves the phone.
 @MainActor
 @Observable
 final class IncidentDetailViewModel {
@@ -27,13 +29,27 @@ final class IncidentDetailViewModel {
     /// The visit the note is tied to, when there is one and it still exists.
     private(set) var visit: TreatmentRecord?
     private(set) var saveErrorMessage: String?
+    /// The edit form while she changes the note (D70); nil while reading.
+    var editDraft: IncidentEditRules.Draft?
+    private(set) var isSaving = false
 
     private let vault: VaultService
+    private let remind: (@MainActor (UUID) async -> Void)?
+    private let cancelReminder: (@MainActor (UUID) async -> Void)?
+    private let now: @Sendable () -> Date
 
-    init(clientID: UUID, incidentID: UUID, vault: VaultService) {
+    init(
+        clientID: UUID, incidentID: UUID, vault: VaultService,
+        remind: (@MainActor (UUID) async -> Void)? = nil,
+        cancelReminder: (@MainActor (UUID) async -> Void)? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
+    ) {
         self.clientID = clientID
         self.incidentID = incidentID
         self.vault = vault
+        self.remind = remind
+        self.cancelReminder = cancelReminder
+        self.now = now
     }
 
     // MARK: - Derived
@@ -43,6 +59,17 @@ final class IncidentDetailViewModel {
     /// "Book a check visit": a reaction check for the service of the visit the note is tied to.
     var checkVisitPrefill: NewAppointmentPrefill {
         NewAppointmentPrefill(serviceID: visit?.serviceID, visitType: .reactionCheck)
+    }
+
+    /// The note can still be changed (D70).
+    var canEdit: Bool {
+        incident.map { IncidentEditRules.canEdit($0, now: now()) } ?? false
+    }
+
+    var isEditing: Bool { editDraft != nil }
+
+    var canSaveEdit: Bool {
+        !isSaving && (editDraft.map(IncidentEditRules.canSave) ?? false)
     }
 
     // MARK: - Actions
@@ -73,7 +100,7 @@ final class IncidentDetailViewModel {
     }
 
     /// She checked in (off), or wants to keep it in mind again (on). The switch shows the change at once and goes
-    /// back if the vault refuses it.
+    /// back if the vault refuses it; the reminder follows only a change the vault kept.
     func setFollowUp(_ isOn: Bool) {
         Task { await setFollowUpAsync(isOn) }
     }
@@ -88,6 +115,53 @@ final class IncidentDetailViewModel {
         } catch {
             current.needsFollowUp = !isOn
             incident = current
+            saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
+            return
+        }
+        if isOn {
+            await remind?(clientID)
+        } else {
+            // The reminder is one per client: it stays while another note of hers still asks for a follow-up.
+            let others = (try? await repository.incidents(for: clientID)) ?? []
+            if !others.contains(where: { $0.id != incidentID && $0.needsFollowUp }) { await cancelReminder?(clientID) }
+        }
+    }
+
+    // MARK: - Editing (D70)
+
+    func startEditing() {
+        guard let incident, canEdit else { return }
+        editDraft = IncidentEditRules.draft(from: incident)
+    }
+
+    func cancelEditing() {
+        editDraft = nil
+    }
+
+    func saveEdit() {
+        Task { await saveEditAsync() }
+    }
+
+    /// Saves the changed note. After the lock the vault refuses it: the screen says the note is now kept as written.
+    func saveEditAsync() async {
+        guard canSaveEdit, let incident, let draft = editDraft, let repository = vault.repository,
+              let changed = IncidentEditRules.edited(incident, with: draft) else { return }
+        guard canEdit else {
+            editDraft = nil
+            saveErrorMessage = String(interface: LocalizedStringResource("incidentDetail.edit.locked"))
+            return
+        }
+        isSaving = true
+        defer { isSaving = false }
+        do {
+            try await repository.save(changed)
+            self.incident = changed
+            editDraft = nil
+            saveErrorMessage = nil
+        } catch VaultRepositoryError.recordLocked {
+            editDraft = nil
+            saveErrorMessage = String(interface: LocalizedStringResource("incidentDetail.edit.locked"))
+        } catch {
             saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
         }
     }

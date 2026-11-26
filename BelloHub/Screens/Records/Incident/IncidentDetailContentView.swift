@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// The body of a saved incident (WORK-03): when, how serious, what happened, where, what she did and the visit it
-/// belongs to, read only; then "Follow up with the client", which she switches off once she has checked in, and the
-/// next steps: message the client, book a check visit. Bello Hub never judges the reaction, it only keeps her note.
+/// belongs to; for 24 hours after saving an Edit button turns these into fields (D70), then they are read only. Then
+/// "Follow up with the client", which she switches off once she has checked in, and the next steps: message the
+/// client, book a check visit. Bello Hub never judges the reaction, it only keeps her note.
 struct IncidentDetailContentView: View {
     @State private var viewModel: IncidentDetailViewModel
     @State private var agendaSheet: AgendaSheet?
@@ -15,9 +16,12 @@ struct IncidentDetailContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, incidentID: UUID, vault: VaultService) {
+    init(
+        clientID: UUID, incidentID: UUID, vault: VaultService,
+        remind: (@MainActor (UUID) async -> Void)? = nil, cancelReminder: (@MainActor (UUID) async -> Void)? = nil
+    ) {
         _viewModel = State(initialValue: IncidentDetailViewModel(
-            clientID: clientID, incidentID: incidentID, vault: vault
+            clientID: clientID, incidentID: incidentID, vault: vault, remind: remind, cancelReminder: cancelReminder
         ))
     }
 
@@ -34,10 +38,26 @@ struct IncidentDetailContentView: View {
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button { dismiss() } label: { Text("common.close") }
-                            .accessibilityIdentifier("incidentDetail.closeButton")
+                        if viewModel.isEditing {
+                            Button { viewModel.cancelEditing() } label: { Text("common.cancel") }
+                                .accessibilityIdentifier("incidentDetail.edit.cancelButton")
+                        } else {
+                            Button { dismiss() } label: { Text("common.close") }
+                                .accessibilityIdentifier("incidentDetail.closeButton")
+                        }
+                    }
+                    ToolbarItem(placement: .confirmationAction) {
+                        if viewModel.isEditing {
+                            Button { viewModel.saveEdit() } label: { Text("patch.saveChanges") }
+                                .disabled(!viewModel.canSaveEdit)
+                                .accessibilityIdentifier("incidentDetail.edit.saveButton")
+                        } else if viewModel.canEdit {
+                            Button { viewModel.startEditing() } label: { Text("clientProfile.edit") }
+                                .accessibilityIdentifier("incidentDetail.editButton")
+                        }
                     }
                 }
+                .interactiveDismissDisabled(viewModel.isEditing)
         }
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $agendaSheet)
@@ -74,9 +94,16 @@ struct IncidentDetailContentView: View {
                     .accessibilityIdentifier("incidentDetail.saveError")
                 }
                 header(incident)
-                facts(incident)
-                followUp(incident)
-                actions
+                if viewModel.editDraft != nil {
+                    editForm
+                } else {
+                    facts(incident)
+                }
+                lockLine(incident)
+                if !viewModel.isEditing {
+                    followUp(incident)
+                    actions
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.vertical, Spacing.md)
@@ -120,6 +147,52 @@ struct IncidentDetailContentView: View {
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
         }
+    }
+
+    /// D70: the fields of the note while she changes it; the visit and the follow-up are not part of the edit.
+    @ViewBuilder
+    private var editForm: some View {
+        if let draft = Binding($viewModel.editDraft) {
+            VStack(alignment: .leading, spacing: Spacing.lg) {
+                ChoiceChips(
+                    title: "incident.severity", options: IncidentSeverity.allCases,
+                    isSelected: { draft.wrappedValue.severity == $0 }, label: { $0.title.resolved(in: locale) },
+                    identifier: { "incidentDetail.edit.severity.\($0.rawValue)" },
+                    onSelect: { draft.wrappedValue.severity = $0 }
+                )
+                BelloNoteField(
+                    title: Text("incident.what"), text: draft.what, isSensitive: true,
+                    identifier: "incidentDetail.edit.whatField"
+                )
+                BelloTextField(
+                    title: "incident.area", text: draft.area, isSensitive: true,
+                    identifier: "incidentDetail.edit.areaField"
+                )
+                BelloNoteField(
+                    title: Text("incident.did"), text: draft.did, isSensitive: true,
+                    identifier: "incidentDetail.edit.didField"
+                )
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("incidentDetail.editForm")
+        }
+    }
+
+    /// Until when the note can change, or that it is kept as written (D70).
+    private func lockLine(_ incident: Incident) -> some View {
+        let text: LocalizedStringResource = if viewModel.canEdit {
+            LocalizedStringResource(
+                "incidentDetail.editableUntil",
+                defaultValue: "You can change this note until \(formatters.dateTime(incident.lockedAt))."
+            ).localized(in: locale)
+        } else {
+            LocalizedStringResource("incidentDetail.locked").localized(in: locale)
+        }
+        return Label { Text(text) } icon: { Image(icon: .lock) }
+            .font(Typography.footnote)
+            .foregroundStyle(Palette.ink2)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("incidentDetail.lockLine")
     }
 
     private func visitTitle(_ record: TreatmentRecord) -> String {
