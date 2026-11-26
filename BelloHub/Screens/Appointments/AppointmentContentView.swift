@@ -275,7 +275,7 @@ extension AppointmentContentView {
     private func links(_ checklist: PreVisitChecklist, visit: VisitContext) -> some View {
         if let plan = checklist.plan {
             linkRow(
-                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id),
+                icon: .repeatArrows, route: .sessionPlan(clientID: visit.client.id, planID: plan.planID),
                 title: planTitle(plan), identifier: "appointment.sessionPlanRow"
             )
         }
@@ -313,16 +313,23 @@ extension AppointmentContentView {
         .accessibilityIdentifier(identifier)
     }
 
+    /// "Legs, session 3 of 6" for a visit booked into the plan; "Legs: next is session 3 of 6" for the plan she is in
+    /// when this visit is not one of its sessions.
     private func planTitle(_ plan: PreVisitChecklist.Plan) -> Text {
         let name = plan.name
-        guard let session = plan.progress.currentSessionNumber else {
+        let total = plan.progress.totalSessions
+        if plan.isThisVisitsPlan, let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber {
+            return Text(LocalizedStringResource(
+                "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
+            ).localized(in: locale))
+        }
+        guard let next = plan.progress.currentSessionNumber else {
             return Text(LocalizedStringResource(
                 "appointment.plan.finished", defaultValue: "\(name): all sessions done"
             ).localized(in: locale))
         }
-        let total = plan.progress.totalSessions
         return Text(LocalizedStringResource(
-            "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
+            "appointment.plan.next", defaultValue: "\(name): next is session \(next) of \(total)"
         ).localized(in: locale))
     }
 

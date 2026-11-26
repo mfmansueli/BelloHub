@@ -62,7 +62,10 @@ final class PlanViewModel {
     var isLoadingOffers: Bool { subscription.isLoadingOffers }
     var offersErrorMessage: String? { subscription.offersErrorMessage }
     var chosenOffer: PlanOffer? { subscription.offer(for: choice) }
-    var canBuy: Bool { chosenOffer != nil && !isBusy && !state.hasActivePlan }
+    var canBuy: Bool { chosenOffer != nil && !isBusy && state.canSubscribe }
+    /// The notice on screen: the last answer, else a purchase still waiting for approval (it outlives the screen and a
+    /// relaunch, so she is not left reading "No plan" and buying twice).
+    var displayedNotice: Notice? { notice ?? (subscription.isPurchasePending ? .pending : nil) }
 
     // MARK: - Loading
 

@@ -18,6 +18,11 @@ actor UITestBookingRepository: BookingRepository {
     private(set) var publishedAvailability: PublishAvailabilityRequest?
     private var slug: String?
 
+    /// `slug` makes the account known already (`-uiOnline returning`, ENTRY-05): a reinstall's setup.
+    init(slug: String? = nil) {
+        self.slug = slug
+    }
+
     func isSlugAvailable(_ slug: String) async throws -> SlugAvailability {
         if Self.reservedSlugs.contains(slug) { return .reserved }
         return Self.takenSlugs.contains(slug) ? .taken : .available

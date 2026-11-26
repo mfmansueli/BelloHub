@@ -155,7 +155,7 @@ struct HomeContentView: View {
             if !pending.isEmpty {
                 HomeTodayCard(
                     pending: pending, formatters: formatters,
-                    onBookingRequests: { navigation?.selection = .alerts },
+                    onBookingRequests: { openRequests(now: now) },
                     onTurnOnNotifications: viewModel.turnOnNotifications
                 )
                 .motionRow()
@@ -178,13 +178,32 @@ struct HomeContentView: View {
                 .motionRow()
             }
             if !digest.restOfToday.isEmpty { restOfToday(digest).motionRow() }
-            if !reachOut.isEmpty { HomeReachOutCard(reachOut: reachOut, formatters: formatters).motionRow() }
+            if !reachOut.isEmpty {
+                HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
+            }
             weekRow(digest)
         }
         .motionRows(ids: HomeBlockIDs.make(
             digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose,
             showsPageOffer: showsPageOffer
         ))
+    }
+
+    /// One request opens itself; several are answered on Alerts (HOME-09).
+    private func openRequests(now: Date) {
+        if let route = viewModel.requestRoute(now: now) {
+            navigation?.homePath.append(route)
+        } else {
+            navigation?.selection = .alerts
+        }
+    }
+
+    /// A reach-out row's own action, the same as in the follow-up queue (HOME-09).
+    private func perform(_ action: FollowUpAction) {
+        switch action {
+        case .sheet(let sheet): agendaSheet = sheet
+        case .resumeVisit(let request): visitFlow = request
+        }
     }
 
     /// The booking page settings, on the More tab (the one screen of that setting), where Go online is.

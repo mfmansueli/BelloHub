@@ -42,4 +42,15 @@ struct PlanPresentationTests {
         #expect(PlanPresentation.features.count == 5)
         #expect(Set(PlanPresentation.features).count == 5)
     }
+
+    @Test("Billing retry offers Manage instead of the cards; a refund offers the cards again")
+    func lapsedStates() {
+        let issue = PlanPresentation(offers: [], state: .paymentIssue)
+        #expect(!issue.showsChoice && issue.managesSubscription && !issue.isActive)
+        let refunded = PlanPresentation(offers: [], state: .revoked)
+        #expect(refunded.showsChoice && !refunded.managesSubscription)
+        let active = PlanPresentation(offers: [], state: .active(period: .yearly, expiresAt: nil, willRenew: true))
+        #expect(!active.showsChoice && active.managesSubscription)
+        #expect(PlanPresentation(offers: [], state: .unknown).showsChoice, "the cards load while the store answers")
+    }
 }

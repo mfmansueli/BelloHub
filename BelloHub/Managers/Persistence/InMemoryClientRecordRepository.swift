@@ -129,6 +129,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         plansByID.values.filter { $0.clientID == clientID }.sorted { $0.startDate < $1.startDate }
     }
 
+    func allSessionPlans() -> [SessionPlan] {
+        plansByID.values.sorted { $0.startDate < $1.startDate }
+    }
+
     func save(_ plan: SessionPlan) {
         plansByID[plan.id] = plan
         changes.notify()

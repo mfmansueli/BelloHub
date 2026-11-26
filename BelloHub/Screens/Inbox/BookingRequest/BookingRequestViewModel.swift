@@ -38,7 +38,6 @@ final class BookingRequestViewModel {
     var isSuggestSheetPresented = false
     var suggestedStart = Date()
     private(set) var isSuggesting = false
-    private(set) var suggestion: BookingSuggestionOutcome?
     private(set) var suggestionErrorMessage: String?
 
     @ObservationIgnored private let sync: BookingSyncService
@@ -143,15 +142,19 @@ final class BookingRequestViewModel {
 
     // MARK: - Suggest another time
 
-    /// The server held the suggested time (the request is declined).
-    var isSuggested: Bool {
-        if case .suggested? = suggestion { true } else { false }
+    /// HOME-05: the suggested time the server holds for this request, read from the inbox snapshot, so the link can be
+    /// sent again after she left the screen, until the hold expires.
+    var heldSuggestion: HeldOffer? {
+        sync.snapshot.liveOffer(.suggestion, targetID: bookingID, now: now())
     }
 
-    /// The link the client opens for the suggested time; nil until the server held it.
+    /// The server held the suggested time (the request is declined).
+    var isSuggested: Bool { heldSuggestion != nil }
+
+    /// The link the client opens for the suggested time; nil until the server held it, or once the hold expired.
     var suggestionURL: URL? {
-        guard case .suggested(let holdKey, _)? = suggestion, let link else { return nil }
-        return BookingSuggestionOutcome.offerURL(link: link, holdKey: holdKey)
+        guard let held = heldSuggestion, let link else { return nil }
+        return held.url(link: link)
     }
 
     /// Opens the sheet on the same time a day later, a starting point she changes. "A day later" is a calendar day in
@@ -162,7 +165,6 @@ final class BookingRequestViewModel {
         calendar.timeZone = TimeZone(identifier: booking.timeZoneID) ?? .gmt
         suggestedStart = calendar.date(byAdding: .day, value: 1, to: booking.startsAt)
             ?? booking.startsAt.addingTimeInterval(86_400)
-        suggestion = nil
         suggestionErrorMessage = nil
         isSuggestSheetPresented = true
     }
@@ -173,14 +175,12 @@ final class BookingRequestViewModel {
 
     /// Needs the server's answer at once (the held time and its key): offline it fails and says so.
     func suggestAsync() async {
-        guard !isSuggesting, suggestion == nil, suggestedStart > now() else { return }
+        guard !isSuggesting, !isSuggested, suggestedStart > now() else { return }
         isSuggesting = true
         suggestionErrorMessage = nil
         defer { isSuggesting = false }
         do {
-            suggestion = try await sync.suggest(bookingID: bookingID, startsAt: suggestedStart)
-            if suggestion == .slotTaken {
-                suggestion = nil
+            if try await sync.suggest(bookingID: bookingID, startsAt: suggestedStart) == .slotTaken {
                 suggestionErrorMessage = Self.slotTakenMessage
             }
         } catch {

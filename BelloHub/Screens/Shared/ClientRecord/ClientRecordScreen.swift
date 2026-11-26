@@ -52,6 +52,8 @@ struct ClientRecordScreen: View {
             ClientKnowledgeView(clientID: id, vault: vault, registrar: registration, onFinish: { clientRoute = nil })
         case .health(let id, let formID):
             ClientHealthView(clientID: id, formID: formID)
+        case .sessionPlan(let id, let planID):
+            SessionPlanView(clientID: id, planID: planID)
         }
     }
 

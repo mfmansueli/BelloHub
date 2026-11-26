@@ -18,6 +18,8 @@ enum AppointmentBuilder {
         var startsAt: Date
         /// The visit a reaction check looks at again.
         var linkedAppointmentID: UUID?
+        /// The treatment plan the visit is a session of (D62-9).
+        var sessionPlanID: UUID?
     }
 
     static func totalMinutes(_ choice: Choice) -> Int {
@@ -37,7 +39,7 @@ enum AppointmentBuilder {
             addOns: choice.addOns.map { AppointmentAddOn(addOnID: $0.id, name: $0.name, minutes: $0.minutes) },
             guests: choice.guestNames.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) },
             serviceTiming: choice.service.visitTiming, serviceMinutes: choice.service.durationMinutes,
-            createdAt: now
+            sessionPlanID: choice.sessionPlanID, createdAt: now
         )
     }
 

@@ -136,7 +136,8 @@ struct AppDependencies {
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
         SubscriptionService(
             provider: StoreKitSubscriptionProvider(),
-            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults))
+            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults)),
+            defaults: defaults
         )
     }
 
@@ -187,7 +188,7 @@ struct AppDependencies {
         let appointments = AppointmentService(vault: vault)
         let timeBlocks = TimeBlockService(vault: vault)
         let biometrics = UITestBiometrics(mode: options.biometricsMode.flatMap(UITestBiometrics.Mode.init) ?? .success)
-        let subscription = SubscriptionService.preview(hasPlan: options.uiPlan == "active")
+        let subscription = SubscriptionService.preview(scenario: options.uiPlan)
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )
@@ -242,7 +243,11 @@ struct AppDependencies {
 
     /// No network in a UI test: either the in-memory fake server (`-uiOnline fake`) or none at all.
     private static func uiTestBookingServer(options: LaunchOptions) -> any BookingRepository {
-        options.uiOnline == "fake" ? UITestBookingRepository() : OfflineBookingRepository()
+        switch options.uiOnline {
+        case "fake": UITestBookingRepository()
+        case "returning": UITestBookingRepository(slug: "maria")
+        default: OfflineBookingRepository()
+        }
     }
 
     /// The inbox of a UI-test launch: the in-memory inbox server when `-uiInbox` names a scenario, none otherwise.

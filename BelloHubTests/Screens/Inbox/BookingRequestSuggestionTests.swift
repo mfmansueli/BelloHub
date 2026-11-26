@@ -43,6 +43,33 @@ struct BookingRequestSuggestionTests {
         #expect(model.suggestionErrorMessage == nil)
     }
 
+    @Test("HOME-05: the suggested time and its link outlive the screen, and Alerts lists it until the hold expires")
+    func suggestionSurvivesLeaving() async throws {
+        let (first, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        first.beginSuggestion()
+        await first.suggestAsync()
+
+        let again = BookingRequestViewModel(
+            bookingID: "bk-1", sync: rig.sync, vault: rig.vault, link: BookingLink(slug: "maria"),
+            now: { TestClock.now }
+        )
+        #expect(again.phase == .declined)
+        let held = try #require(again.heldSuggestion)
+        #expect(held.startsAt == first.suggestedStart && held.holdKey == "held")
+        #expect(again.suggestionURL?.query()?.contains("offer=held") == true)
+
+        let alerts = InboxAlerts.make(
+            snapshot: rig.sync.snapshot, answering: [], timeZone: TestClock.saoPaulo, now: TestClock.now
+        )
+        #expect(alerts.suggestions.map(\.id) == ["bk-1"])
+        let expired = InboxAlerts.make(
+            snapshot: rig.sync.snapshot, answering: [], timeZone: TestClock.saoPaulo,
+            now: held.expiresAt.addingTimeInterval(1)
+        )
+        #expect(expired.suggestions.isEmpty)
+    }
+
     @Test("A time that is not free asks for another one and leaves the request open")
     func slotTaken() async {
         let (model, rig) = await makeModel()

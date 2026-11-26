@@ -37,7 +37,7 @@ struct RequestNextSteps: Equatable, Sendable {
             )
         case .declined:
             return RequestNextSteps(openVisitID: nil, message: clientID.map(Message.client) ?? chat)
-        case .loading, .missing, .open, .sending, .slotTaken, .withdrawn:
+        case .loading, .missing, .open, .sending, .slotTaken, .withdrawn, .visitChanged:
             return .none
         }
     }

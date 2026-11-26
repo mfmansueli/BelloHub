@@ -29,19 +29,19 @@ Taps from Home: 0.
 | Register visit | client picker → visit form (`:78`) | yes | 🔧 49baca1 | The hero glow no longer takes the taps |
 | Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | The only way to "Go online" from Home, one level down (HOME-01) |
 | Sync banner | what has not reached the server | informs | 🔧 4abd555 | |
-| Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | Two Back paths (HOME-09) |
+| Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09) |
 | Next visit card | Before you start / Appointment / Running late | yes | ✅ | daily-work.md 3.2 |
 | Clear day: "Your day is clear / New bookings will show up here." | nothing (`:152`) | no | ⛔ | HOME-01 (HOME-INBOX-18): no "Put your page online" or "Share your link" |
-| Today: booking requests | switches to Alerts (`:166`) | yes | 🟡 | One request could open itself (HOME-09) |
+| Today: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
 | Today: reminders / unfinished visits | 2.7 on its filter | yes | ✅ | |
 | Today: Turn on notifications | system prompt, then reminders planned | yes | 🟡 | Only when a visit is coming (ENTRY-02) |
 | Visits to close (No-show, Cancel, Mark completed, See all) | sheets / Alerts | yes | 🔧 a66c7cf | daily-work.md wave-1 list |
 | Records to complete / See all | visit form / Alerts | yes | ✅ | |
 | Rest of today rows | Appointment | yes | ✅ | |
-| To reach out: preview rows | nothing | no | 🟡 | HOME-09 (HOME-INBOX-20) |
+| To reach out: preview rows | the queue's main action for that row | yes | 🔧 a13554ed | HOME-09 (HOME-INBOX-20) |
 | To reach out: open | 2.7 All | yes | ✅ | |
 | This week row | 2.6 | yes | ✅ | daily-work.md 2.6 |
-| Pull to refresh | digest and message logs | partly | 🟡 | Does not sync the inbox or the mailbox (HOME-09) |
+| Pull to refresh | digest, message logs, the inbox and the mailbox | yes | 🔧 a13554ed | HOME-09 |
 States: loading - three skeleton rows; error - Try again (`ScreenStateView`); empty - the clear day (⛔ above);
 offline - the sync banner says what waits; done - n/a.
 Friction: on the first day Home has nothing to do and does not say that the page is not online (HOME-01).
@@ -59,11 +59,11 @@ Next step shown: per card (Review, Open, Before you start, Log a reaction, Expor
 | Permission strip | system prompt / Settings | yes | ✅ | |
 | Needs your attention: refused move | Choose another time / Message / Keep | yes | 🔧 a76ff39 | daily-work.md 3.2 |
 | Needs your attention: overlap with a visit she added | the visit to move | yes | 🔧 4abd555 | |
-| Requests: booking request card, Review | 2.10 | yes | ✅ | No "Not verified" or expiry on the card (HOME-INBOX-22, P3, folded into HOME-09) |
+| Requests: booking request card, Review | 2.10 | yes | ✅ | 🔧 a13554ed: "Not verified" and the expiry on the card (HOME-INBOX-22, HOME-09) |
 | Requests: reschedule card, Review | 2.11 | yes | ✅ | |
 | Requests: waitlist card | 2.9 | yes | ✅ | |
-| Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) or Done; Mark all as seen | partly | 🟡 | HOME-07: no Reply for late, no Offer the time for a cancel |
-| From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 |
+| Booking activity: booked, cancelled, moved, confirmed, running late | Open (the visit) plus Reply (late), Offer the time (a cancel the waitlist fits) or Message; Done; Mark all as seen | yes | 🔧 41c4c131 | HOME-07 |
+| From your clients (check-in, data request, health form, unmatched form) | their actions | yes | 🔧 b509ce8 | clients.md hand-off section; ringing: HOME-02, HOME-03; closing the loop with the client: JOURNEY-01 🔧 8f20ff80 |
 | Visits to close / Records to complete | sheets / visit form | yes | ✅ | Scroll target of "Records to complete" taps |
 | Coming up: Before you start | sheet | yes | ✅ | |
 | To reach out: open | 2.7 | yes | ✅ | |
@@ -91,7 +91,7 @@ error inline.
 ### 2.11 Reschedule request  (Inbox/RescheduleRequest/)
 Reached from: Alerts card; the "New reschedule request" push.
 Purpose: accept or decline a move the client asked for after her window.
-Next step shown: Accept / Decline - ✅; when the time is taken only Decline - 🟡 HOME-06. A decline is e-mailed (🔧 daa7f55).
+Next step shown: Accept / Decline - ✅; when the time is taken Choose another time (Reschedule of her visit) with a free/busy line - 🔧 905592a0 HOME-06. A decline is e-mailed (🔧 daa7f55).
 
 ### 2.9 Waitlist  (Inbox/Waitlist/)
 Reached from: the Alerts waitlist card; the "Waitlist update" push.
@@ -111,7 +111,7 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | New booking confirmed through your page | server push | a confirmed online booking | the visit (Calendar stack) | ✅ | |
 | A client canceled / moved an appointment | server push | client action on the web | the visit | ✅ | Booking activity card too |
 | A client confirmed they're coming | server push | "Will you be there?" yes | the visit | ✅ | |
-| A client is running late | server push (time-sensitive) | client chip on the web | the visit | ✅ | No Reply on its card (HOME-07) |
+| A client is running late | server push (time-sensitive) | client chip on the web | the visit | ✅ | Reply on its card 🔧 41c4c131 (HOME-07) |
 | New reschedule request | server push | request after the window | 2.11 | ✅ | |
 | Waitlist update | server push | a client cancels and someone on the waitlist could take the time | 2.9 | ✅ | |
 | Something new from a client (mailbox item) | server push, generic (D67), quiet hours hold it | a new check-in (unless "Client check-ins" is off), form or data request (always, D71) | the item on Alerts | 🔧 | HOME-02: 1d99874 server, 515b7dc6 app (no double ring) |
@@ -136,11 +136,11 @@ depends on iOS budgets and needs a device check.
 | HOME-02 | Mailbox alerts | "Check-in received" and "Health form received" are local alerts the app posts after it opens the sealed item, and the server push for a mailbox item is silent (`firebase/functions/src/push/fcmMessage.ts:21`, docs/06 §3.5); PushService listens only while the app is unlocked (`Screens/Main/RootView.swift:169,184`). With the app closed or locked, a reaction check-in waits without a sound until she opens Bello Hub, while D66-3 says every check-in rings. Needs: a visible generic push for a new mailbox item ("Something new from a client", loc-key only, no name, held by quiet hours on the server once w3-server has them), keeping the content sealed | P1 | 🔧 1d99874 (D67, server: visible generic alert `push.mailbox.new`, payload `alerted=1`, held by quiet hours) + 515b7dc6 (app: no local alert for an item the server rang, learned per user; a tap opens the item) | docs/flows/home-and-alerts.md |
 | HOME-03 | Alerts badge, data requests | The Alerts badge counts booking items only (`Alerts/Support/AlertsBadge.swift:11-15`): check-ins, health forms waiting for a client and data requests add nothing. A data request (copy or deletion) never rings either (`Models/Notifications/MailboxNotification.swift` has form and check-in only). Needs: unhandled mailbox items in the badge; a generic local alert "A client asked about their data" while the check-ins switch is on | P2 | 🔧 0505a6e5 (badge counts check-ins, data requests and items to open or match; generic data-request alert while the check-ins switch is on) | docs/flows/home-and-alerts.md |
 | HOME-04 | Booking request | Decline is one tap with no confirmation although it e-mails the client (`Inbox/Components/RequestAnswerBar.swift:19`, HOME-INBOX-12); after Approve the screen ends on "Approved. The visit is in your calendar." with no Open visit or Message (HOME-INBOX-09). Needs: a confirmation with "Suggest another time instead"; after an answer, Open visit and Message <name> | P2 | 🔧 4d594f43 (Decline asks, with "Suggest another time instead"; after an answer Open visit and Message <name>) | audit home-inbox.md HOME-INBOX-09, 12 |
-| HOME-05 | Suggest a time, waitlist offers | The hold key of a suggested time and of a waitlist offer lives only in the screen's memory (`BookingRequestViewModel.suggestion`, `WaitlistViewModel.results`): leaving the screen loses the link, and an "Offered" person can never be offered again (HOME-INBOX-03, 04). Needs: offers in flight kept in the inbox snapshot until they expire, with Send again / Offer again | P2 | open | audit home-inbox.md HOME-INBOX-03, 04 |
-| HOME-06 | Reschedule request | When the asked time is taken only Decline is left (`Inbox/RescheduleRequest/RescheduleRequestContentView.swift:70-76`); no Choose another time (Reschedule of the linked visit) and no free/busy line (HOME-INBOX-13) | P2 | open | audit home-inbox.md HOME-INBOX-13 |
-| HOME-07 | Booking activity | Activity cards offer Open only (`Alerts/Cards/BookingActivityCards.swift:46-55`): "is running late" has no Reply, "cancelled" no Offer the time to the waitlist (HOME-INBOX-10 rest, WORK-09) | P2 | open | audit home-inbox.md HOME-INBOX-10 |
-| HOME-08 | Waitlist | The board shows one open time (the earliest cancellation) and offers the cancelled service, not the person's own; people without an open time have only Remove; reachable only from Alerts (HOME-INBOX-14) | P2 | open | audit home-inbox.md HOME-INBOX-14 |
-| HOME-09 | Home small hand-offs | "Booking requests" row only switches to Alerts (one request could open itself); reach-out preview rows are inert; pull to refresh on Home does not sync the inbox and mailbox; Language and region opens with two different Back paths (HOME-INBOX-19, 20, 15 part, 21) | P3 | open | audit home-inbox.md HOME-INBOX-15, 19-21 |
+| HOME-05 | Suggest a time, waitlist offers | The hold key of a suggested time and of a waitlist offer lives only in the screen's memory (`BookingRequestViewModel.suggestion`, `WaitlistViewModel.results`): leaving the screen loses the link, and an "Offered" person can never be offered again (HOME-INBOX-03, 04). Needs: offers in flight kept in the inbox snapshot until they expire, with Send again / Offer again | P2 | 🔧 0fbadc6d (offers and suggested times kept in the inbox snapshot until they expire; Send again, Offer again, Alerts card) | audit home-inbox.md HOME-INBOX-03, 04 |
+| HOME-06 | Reschedule request | When the asked time is taken only Decline is left (`Inbox/RescheduleRequest/RescheduleRequestContentView.swift:70-76`); no Choose another time (Reschedule of the linked visit) and no free/busy line (HOME-INBOX-13) | P2 | 🔧 905592a0 (Choose another time opens Reschedule of her visit; a free/busy line for the asked time; a request the server closed reads closed) | audit home-inbox.md HOME-INBOX-13 |
+| HOME-07 | Booking activity | Activity cards offer Open only (`Alerts/Cards/BookingActivityCards.swift:46-55`): "is running late" has no Reply, "cancelled" no Offer the time to the waitlist (HOME-INBOX-10 rest, WORK-09) | P2 | 🔧 41c4c131 (late → Reply; cancelled → Offer the time when the waitlist fits it, else Message) | audit home-inbox.md HOME-INBOX-10 |
+| HOME-08 | Waitlist | The board shows one open time (the earliest cancellation) and offers the cancelled service, not the person's own; people without an open time have only Remove; reachable only from Alerts (HOME-INBOX-14) | P2 | 🔧 789d675d (every open time, the person's own service, Offer a time for the others, Home row; tests not run yet) | audit home-inbox.md HOME-INBOX-14 |
+| HOME-09 | Home small hand-offs | "Booking requests" row only switches to Alerts (one request could open itself); reach-out preview rows are inert; pull to refresh on Home does not sync the inbox and mailbox; Language and region opens with two different Back paths (HOME-INBOX-19, 20, 15 part, 21) | P3 | 🔧 a13554ed (one request opens itself; reach-out rows act; pull to refresh syncs inbox and mailbox; Language and region opens from More; Not verified and expiry on the card) | audit home-inbox.md HOME-INBOX-15, 19-21 |
 
 Linked, tracked elsewhere: WORK-09 (Cancel and Block time hand off to the waitlist), CLI-10 (data request card; done
 by flow-mailbox b509ce8, the row in clients.md still says open), ENTRY-02 (permission on day one).

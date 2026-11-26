@@ -29,6 +29,10 @@ final class MailboxService {
     private(set) var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
     private(set) var imports: [HealthFormImport] = []
+    /// JOURNEY-01: what she did about each open data request, by item id (+DataRequests).
+    var dataRequests: [String: DataRequestProgress] = [:]
+    /// JOURNEY-01: the data requests she marked handled, newest last (+DataRequests).
+    var answeredRequests: [AnsweredDataRequest] = []
     /// Check-ins and data requests already announced on the lock screen, so a relaunch (the item is opened again) does
     /// not ring twice.
     @ObservationIgnored private var announced: [String] = []
@@ -90,6 +94,8 @@ final class MailboxService {
         imports = stored.imports
         announced = stored.announced ?? []
         serverAlerts = stored.serverAlerts ?? false
+        dataRequests = stored.dataRequests ?? [:]
+        answeredRequests = stored.answeredRequests ?? []
         syncNow()
     }
 
@@ -103,6 +109,8 @@ final class MailboxService {
         imports = []
         announced = []
         serverAlerts = false
+        dataRequests = [:]
+        answeredRequests = []
         deliveredAlerts = []
         errorMessage = nil
         isSyncing = false
@@ -300,31 +308,20 @@ final class MailboxService {
 
     // MARK: - Storage (ids and times only)
 
-    private struct Stored: Codable {
-        var undecryptable: [UndecryptableItem] = []
-        var imports: [HealthFormImport] = []
-        /// Optional: stores written before check-ins were announced have none.
-        var announced: [String]?
-        /// Optional: stores written before D67 have none.
-        var serverAlerts: Bool?
-    }
+    /// The service's clock, for +DataRequests.
+    func currentDate() -> Date { now() }
 
-    private func persist() {
+    /// Kept per user at once; internal so +DataRequests saves its steps the same way.
+    func persist() {
         guard let userID else { return }
         // Only the newest ids: an item leaves the server within days, so older ones can never come back.
         let stored = Stored(
             undecryptable: undecryptable, imports: imports, announced: Array(announced.suffix(50)),
-            serverAlerts: serverAlerts ? true : nil
+            serverAlerts: serverAlerts ? true : nil, dataRequests: dataRequests.isEmpty ? nil : dataRequests,
+            answeredRequests: answeredRequests.isEmpty ? nil : Array(answeredRequests.suffix(20))
         )
         defaults.set(try? JSONEncoder().encode(stored), forKey: Self.key(userID))
     }
-
-    private static func load(_ defaults: UserDefaults, key: String) -> Stored? {
-        guard let data = defaults.data(forKey: key) else { return nil }
-        return try? JSONDecoder().decode(Stored.self, from: data)
-    }
-
-    private static func key(_ userID: String) -> String { DefaultsKey.mailboxUndecryptable + "." + userID }
 }
 
 // MARK: - Her actions
@@ -340,6 +337,7 @@ extension MailboxService {
 
     /// She dealt with a check-in or a data request: it leaves the inbox and the server.
     func markHandled(messageID: String) {
+        noteAnswered(messageID: messageID)
         messages.removeAll { $0.id == messageID }
         queue.enqueue(.acknowledgeMailboxItem(itemId: messageID))
     }

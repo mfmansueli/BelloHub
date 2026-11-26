@@ -17,6 +17,16 @@ struct BookingActivity: Equatable, Sendable {
         case late
     }
 
+    /// HOME-07: the step a change asks of her, beside Open.
+    enum FollowUp: Equatable, Sendable {
+        /// "Is running late": answer the client about the visit.
+        case reply(visitID: UUID)
+        /// A client canceled and somebody waits for a time: the waitlist (2.9), where the freed time is offered.
+        case offerTime
+        /// A client canceled and nobody waits: a message about the visit, to book again.
+        case message(visitID: UUID)
+    }
+
     struct Item: Identifiable, Equatable, Sendable {
         /// The booking's id.
         let id: String
@@ -49,6 +59,18 @@ struct BookingActivity: Equatable, Sendable {
             )
         }
         return BookingActivity(items: Array(recent.prefix(limit)), moreCount: max(recent.count - limit, 0))
+    }
+
+    /// The follow-up of a change: Reply for "running late", the waitlist or a message for a cancellation. Nothing for
+    /// a new booking, a move or a confirmation, which only need to be seen.
+    static func followUp(for item: Item, hasWaitlist: Bool) -> FollowUp? {
+        switch item.kind {
+        case .late: return item.visitID.map { FollowUp.reply(visitID: $0) }
+        case .cancelled:
+            if hasWaitlist { return .offerTime }
+            return item.visitID.map { FollowUp.message(visitID: $0) }
+        case .booked, .moved, .confirmed: return nil
+        }
     }
 
     /// What the client did, by what the booking says now; nil for what is not hers to tell (her own cancel, a

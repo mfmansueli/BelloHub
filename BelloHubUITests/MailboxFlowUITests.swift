@@ -7,7 +7,8 @@ import XCTest
 
 /// What clients send reaches its purpose (flow-mailbox), against the in-memory inbox server (`-uiInbox mailbox`):
 /// Helena's check-in reporting a reaction names her and leads to the reaction note, its alert opens the card, her
-/// health form opens her answers, Camila's deletion request leads to the export, and a form no booking matches goes
+/// health form opens her answers, Camila's deletion request leads to the export and then to telling her (JOURNEY-01),
+/// and a form no booking matches goes
 /// into the record she chooses.
 @MainActor
 final class MailboxFlowUITests: XCTestCase {
@@ -67,7 +68,14 @@ final class MailboxFlowUITests: XCTestCase {
         app.bringIntoView(export)
         export.tap()
 
-        XCTAssertTrue(app.buttons["exportRecord.closeButton"].waitForExistence(timeout: 10), "the export did not open")
+        let close = app.buttons["exportRecord.closeButton"]
+        XCTAssertTrue(close.waitForExistence(timeout: 10), "the export did not open")
+        close.tap()
+
+        // JOURNEY-01: once the export was opened, the card offers to tell the client, and says by when to answer.
+        let tell = app.buttons["alerts.mailbox.\(Self.deletionID).tell"]
+        XCTAssertTrue(tell.waitForExistence(timeout: 10), "Tell the client is not offered after the export")
+        XCTAssertTrue(app.element("alerts.mailbox.\(Self.deletionID)").label.contains("answer by"))
     }
 
     func testAFormNoBookingMatchesGoesIntoTheChosenRecord() {

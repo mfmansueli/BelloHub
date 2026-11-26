@@ -16,6 +16,7 @@ enum AlertBlockIDs {
         ids += attention.overlaps.map { "overlap.\($0.id)" }
         ids += inbox.bookingRequests.map { "request.\($0.id)" }
         ids += inbox.reschedules.map { "reschedule.\($0.id)" }
+        ids += inbox.suggestions.map { "suggestion.\($0.id)" }
         if inbox.waitingCount > 0 { ids.append("waitlist") }
         ids += activity.items.map { "activity.\($0.id)" }
         if mailbox.importedCount > 0 { ids.append("imported") }

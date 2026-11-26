@@ -78,6 +78,7 @@ extension TreatmentFlowViewModel {
         // Her template may ask other fields for this service; what she already wrote stays.
         buildFieldsKeepingAnswers()
         prefillAftercare()
+        refreshSuggestedPlan()
         draftChanged()
     }
 
@@ -172,13 +173,14 @@ extension TreatmentFlowViewModel {
             serviceID: service?.id ?? savedRecord?.serviceID ?? request.serviceID, serviceName: serviceName,
             id: recordID, createdAt: savedRecord?.createdAt ?? now(), source: usedTranscript ? .voice : .manual,
             aiAssisted: aiAssisted, performedAt: performedAt, status: status,
-            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks
+            carried: savedRecord ?? carriedFromBase, returnWeeks: chosenReturnWeeks, sessionPlanID: sessionPlanID
         )
         let record = TreatmentRecordBuilder.build(draft: draft, fields: reviewFields, context: context, locale: locale)
         do {
             try await repository.save(record)
             // The repository decides the lock and the finalize time; read back what it stored.
             savedRecord = (try? await repository.record(id: record.id)) ?? record
+            await linkBookingToPlan()
             return true
         } catch {
             failure = .save
@@ -191,5 +193,14 @@ extension TreatmentFlowViewModel {
     func ensureStored() async -> Bool {
         if savedRecord != nil { return true }
         return await persist(status: .draft)
+    }
+}
+
+// MARK: - Validation
+
+extension TreatmentFlowViewModel {
+    /// The number field holds something that is not a number, so the form marks it.
+    func issue(forNumberField key: String) -> Bool {
+        issues.contains(.invalidNumber(key: key))
     }
 }

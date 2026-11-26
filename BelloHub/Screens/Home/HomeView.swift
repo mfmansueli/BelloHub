@@ -18,13 +18,15 @@ struct HomeView: View {
     @Environment(PermissionService.self) private var permissions: PermissionService?
     @Environment(NotificationService.self) private var notifications: NotificationService?
     @Environment(PublishingService.self) private var publishing: PublishingService?
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
         HomeContentView(
             viewModel: HomeViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue, inbox: inbox,
-                permissions: permissions, notifications: notifications, publishing: publishing
+                permissions: permissions, notifications: notifications, publishing: publishing,
+                mailbox: mailbox
             ),
             settings: settings
         )

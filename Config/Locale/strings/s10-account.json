@@ -1516,7 +1516,7 @@
    "Planınız hâlâ çalışıyor. Devam etmesi için App Store’da ödeme yönteminizi güncelleyin.",
    "Paket kamu masih berjalan. Perbarui metode pembayaran di App Store untuk mempertahankannya.",
    "आपका प्लान अभी चल रहा है। इसे बनाए रखने के लिए App Store में भुगतान विधि अपडेट करें।",
-   "ما زالت خطتك تعمل. حدّثي طريقة الدفع في App Store للاحتفاظ بها."
+   "ما زالت الخطة تعمل. يلزم تحديث طريقة الدفع في App Store للاحتفاظ بها."
   ],
   [
    "plan.section.choose",
@@ -3312,19 +3312,19 @@
   ],
   [
    "export.subtitle",
-   "Export all: intro.",
-   "Everything in your Bello Hub account, to keep or move elsewhere.",
-   "Tudo da sua conta Bello Hub, para guardar ou levar para outro lugar.",
-   "Tudo da sua conta Bello Hub, para guardar ou levar para outro lado.",
-   "Todo lo de tu cuenta de Bello Hub, para guardarlo o llevarlo a otro lugar.",
-   "Todo lo de tu cuenta de Bello Hub, para guardarlo o llevarlo a otro sitio.",
-   "Tutto ciò che c’è nel tuo account Bello Hub, da conservare o portare altrove.",
-   "Tout ce que contient votre compte Bello Hub, à garder ou à emporter ailleurs.",
-   "Alles aus deinem Bello-Hub-Konto, zum Aufbewahren oder Mitnehmen.",
-   "Bello Hub hesabınızdaki her şey; saklamak veya başka yere taşımak için.",
-   "Semua yang ada di akun Bello Hub kamu, untuk disimpan atau dipindahkan.",
-   "आपके Bello Hub खाते की हर चीज़, रखने या कहीं और ले जाने के लिए।",
-   "كل ما في حساب Bello Hub الخاص بك، للاحتفاظ به أو نقله إلى مكان آخر."
+   "Export all (7.8), under the title: what the ZIP holds (PRIV-04: it says what it holds instead of \"everything\").",
+   "Your clients, visits, records, health forms, consents and business details, to keep or move elsewhere.",
+   "Seus clientes, atendimentos, registros, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lugar.",
+   "Os seus clientes, marcações, registos, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lado.",
+   "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar.",
+   "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro sitio.",
+   "I tuoi clienti, appuntamenti, schede trattamento, schede sanitarie, consensi e dati dell’attività, da conservare o portare altrove.",
+   "Vos clients, rendez-vous, fiches de soin, fiches santé, consentements et informations d’activité, à garder ou à emporter ailleurs.",
+   "Deine Kundschaft, Termine, Einträge, Gesundheitsfragebögen, Einwilligungen und Business-Daten, zum Aufbewahren oder Mitnehmen.",
+   "Müşterileriniz, randevularınız, uygulama kayıtlarınız, sağlık formları, onamlar ve işletme bilgileriniz; saklamak veya başka yere taşımak için.",
+   "Klien, janji temu, catatan perawatan, formulir kesehatan, persetujuan, dan data bisnismu, untuk disimpan atau dipindahkan.",
+   "आपके क्लाइंट, विज़िट, ट्रीटमेंट रिकॉर्ड, स्वास्थ्य फ़ॉर्म, सहमति और बिज़नेस की जानकारी, रखने या कहीं और ले जाने के लिए।",
+   "عملاؤك ومواعيدك وسجلات الجلسات والاستمارات الصحية والموافقات وبيانات عملك، للاحتفاظ بها أو نقلها إلى مكان آخر."
   ],
   [
    "export.section.include",
@@ -4091,7 +4091,7 @@
    "Nächste Sitzung",
    "Sonraki seans",
    "Sesi berikutnya",
-   "अगला सत्र",
+   "अगला सेशन",
    "الجلسة التالية"
   ],
   [

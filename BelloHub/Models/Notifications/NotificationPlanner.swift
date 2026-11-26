@@ -89,7 +89,7 @@ enum NotificationPlanner {
             return PlannedNotification(
                 id: "\(PlannedNotification.identifierPrefix)nextVisit.\(visit.id.uuidString)", kind: .nextVisit,
                 fireDate: delivery, title: texts.nextVisitTitle, body: texts.nextVisitBody,
-                targetID: visit.id.uuidString
+                targetID: visit.id.uuidString, bookingID: visit.bookingID
             )
         }
     }

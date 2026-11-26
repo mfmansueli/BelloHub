@@ -269,4 +269,52 @@ struct MailboxServiceTests {
         #expect(rig.mailbox.imports.isEmpty && rig.mailbox.undecryptable.isEmpty)
     }
 
+    // MARK: - Data requests (JOURNEY-01)
+
+    @Test("A data request's steps survive a relaunch, and handling it logs when it came and when she answered")
+    func dataRequestRoundTrip() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = [
+            "request": "delete", "name": "Ana Costa", "phone": "+5511981234410",
+            "submittedAt": "2026-10-01T13:00:00.000Z"
+        ]
+        let envelope = try rig.keys.seal(payload, kind: .datarequest, itemId: "dr-1")
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .datarequest, id: "dr-1")])
+        await rig.start()
+        let sent = try #require(PayloadInstant.parse("2026-10-01T13:00:00.000Z"))
+        #expect(rig.mailbox.receivedAt(itemID: "dr-1") == sent, "the deadline counts from the client's request")
+
+        rig.mailbox.noteDataRequest(.exported, itemID: "dr-1")
+        rig.mailbox.noteDataRequest(.deleted, itemID: "dr-1")
+        #expect(rig.mailbox.dataRequests["dr-1"]?.canTell == true)
+
+        rig.mailbox.stopListening()
+        #expect(rig.mailbox.dataRequests.isEmpty)
+        rig.mailbox.startListening(userId: InboxRig.userID)
+        let mailbox = rig.mailbox
+        #expect(await Wait.untilMain { !mailbox.messages.isEmpty })
+        let progress = try #require(rig.mailbox.dataRequests["dr-1"])
+        #expect(progress.exportedAt == TestClock.now && progress.deletedAt == TestClock.now && progress.toldAt == nil)
+
+        rig.mailbox.markHandled(messageID: "dr-1")
+
+        #expect(rig.mailbox.dataRequests["dr-1"] == nil)
+        #expect(rig.mailbox.answeredRequests == [
+            AnsweredDataRequest(id: "dr-1", isDeletion: true, receivedAt: sent, answeredAt: TestClock.now)
+        ])
+    }
+
+    @Test("A check-in marked handled is not logged as an answered data request")
+    func checkinIsNotLogged() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        await rig.repository.setMailbox([MailboxRig.item(try sealedCheckin(rig), kind: .checkin, id: "ck-1")])
+        await rig.start()
+
+        rig.mailbox.markHandled(messageID: "ck-1")
+
+        #expect(rig.mailbox.answeredRequests.isEmpty)
+    }
+
 }

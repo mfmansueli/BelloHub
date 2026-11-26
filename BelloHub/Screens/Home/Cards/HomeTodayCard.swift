@@ -40,6 +40,15 @@ struct HomeTodayCard: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.today.requests")
+        case .waitlist(let count):
+            NavigationLink(value: AgendaRoute.waitlist) {
+                HomeCountRow(
+                    icon: .clock, tone: .sage, title: Text("home.today.waitlist"),
+                    subtitle: Text("home.today.waitlist.subtitle"), count: formatters.number(count)
+                )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("home.today.waitlist")
         case .reminders(let count):
             NavigationLink(value: AgendaRoute.followUps(.reminders)) {
                 HomeCountRow(icon: .chat, title: Text("home.today.reminders"), count: formatters.number(count))

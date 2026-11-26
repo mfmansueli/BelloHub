@@ -1015,10 +1015,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   day of her visit; "Message about next visit" (opens that visit's quick replies) when one is booked; otherwise "Book
   next visit". "Register visit" stays beside it as a secondary button. A client never seen, with the booking link set
   up, also gets "Send your booking link" (tertiary).
-- **Shortcuts that act (CLI-07)**: the "Not back" strip on Clients opens Win back (chevron, hint); the session plan
-  card opens the plan (4.8); the no-shows chip and the Habits no-shows row open the no-show history; "Online booking
-  stopped" and "Archived" chips open Edit; the Info "Next" tile opens the appointment. Each tappable chip carries a
-  chevron and a 44 pt target; the others stay labels.
+- **Shortcuts that act (CLI-07)**: the "Not back" strip on Clients opens Win back (chevron, hint); each session
+  plan card opens its plan (4.8, `ClientPlansSection` from w4-plans); the no-shows chip and the Habits no-shows row
+  open the no-show history; "Online booking stopped" and "Archived" chips open Edit; the Info "Next" tile opens the
+  appointment. Each tappable chip carries a chevron and a 44 pt target; the others stay labels.
 - **Client rows (CLI-24)**: native `swipeActions` and the same buttons in a `contextMenu`: Book, Message, Call (Call only
   with a number that dials). Archived rows have none.
 - **New client (CLI-18, CLI-19)**: from the Clients tab, "Save and book" (secondary, under Save) saves her and opens New
@@ -1043,6 +1043,37 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   on sets it for tomorrow 10:00 when notifications are allowed.
 - **Delete her data (CLI-12)**: the confirmation names her appointments still to come and the next one, and says they
   are deleted without telling her unless she cancels them first.
+
+### Treatment plans, wave 4 (2026-11-26, `docs/agent-notes/w4-plans.md`)
+
+- **4.8 Treatment plan** (D62-9, WORK-01), pushed from the client record: "New treatment plan" in the record's menu
+  (`clientRecord.menu.newPlan`) or a plan card. A new plan is its form, then the timeline the numbers would give; a
+  stored plan shows the timeline first, then "Details" and the form. Fields: Service (native menu picker with "No
+  service", `sessionPlan.servicePicker`), Plan name (optional, prompt "Legs, spring"), steppers for Number of
+  sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions already done (counted as done, "Before the
+  plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). One primary per
+  state in the bottom bar: "Save plan" / "Save changes" while editing, "Book session n" (`sessionPlan.bookButton`)
+  when the saved plan runs. Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu
+  (`sessionPlan.menu`); an all-done plan shows an info notice with "Mark as finished", an ended one an info notice
+  with "Resume plan". Timeline rows (`sessionPlan.step.<n>`, one VoiceOver element each): done (sage check, the
+  visit's day), booked (sage calendar, day and time), next (rose clock, "Around <day>"), later (ink2). The app
+  suggests no number of its own: the weeks start at the service's follow-up interval when it has one.
+- **Client record**: `ClientPlansSection` replaces the single card: a tappable sage card per running or all-done plan
+  (`clientProfile.plan.<id>`, hint "Opens the plan"), and finished or stopped plans folded in a native
+  DisclosureGroup "Past plans (n)" with one row each ("Finished · 4 of 6 done").
+- **New appointment**: a "Treatment plan" section with a native menu picker (`newAppointment.planPicker`, "Not part of
+  a plan" first, each plan as "Legs · session 3 of 6"), only when the client has a plan running; choosing a plan
+  takes its service. Opened from "Book session n" or a plan's queue row it starts on the plan, its service and the
+  plan's day (a past day opens today).
+- **Visit form**: `VisitPlanCard` above the fields when the client has a plan: picker and "Session n of N" in sage;
+  read only once the record is locked. Visit details: a sage row "Legs · session 3 of 6" (`visitDetail.plan`) that
+  opens the plan. Appointment and Before you start: the plan row says the visit's session, or "next is session n of
+  N" for a visit in no plan.
+- **To reach out**: a plan's session due with nothing booked is a return row ("Legs: session 3 of 6 is due, and
+  nothing is booked for it."); its Book opens New appointment in the plan.
+- **One-client export**: a "Treatment plans" section (with the treatments): name and service, "4 of 6 sessions done ·
+  every 4 weeks", start, how it ended; her notes only where internal notes are allowed.
+- No new tokens or components.
 
 ### Daily work, wave 4 (w4-work, 2026-11-26, `docs/agent-notes/w4-work.md`)
 
@@ -1070,6 +1101,32 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   records owed count in the Alerts badge; an unclosed visit stays listed for a year.
 - **Message sheet** (JOURNEY-13): Aftercare chosen before the booked end shows an info line under the preview with the
   time the check-in link can go.
+
+### Home and Alerts, wave 4 (2026-11-26, `docs/agent-notes/w4-home.md`)
+
+- **Suggested times and waitlist offers** live in the inbox snapshot until they expire: 2.10 shows a held suggestion
+  with "Send again"; Alerts lists held suggestions in Requests (no badge); the waitlist board lists more open times,
+  offers the person's own service, "Offer a time" (sheet) for people no open time fits, and "Offer again" after a
+  hold ran out. Home "Today" has a waitlist row when an open time fits someone not offered yet.
+- **2.11 Reschedule request**: a line under the asked time says whether it is free, overlaps another visit or a
+  blocked time; when it is taken the primary is "Choose another time" (Reschedule of her visit). A request the server
+  closed, or whose visit was canceled or moved, says so and has no Accept / Decline.
+- **Booking activity cards**: Open plus a follow-up: Reply (running late), Offer the time (a cancel the waitlist
+  fits), else Message.
+- **Booking request card (Alerts)**: "Not verified" and the expiry in its message.
+- **Home**: one booking request opens itself; reach-out rows do the queue's main action (chevron and hint); pull to
+  refresh also syncs the inbox and the mailbox.
+- **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
+- **Data request card**: "Received … · answer by …" (15 days in Brazil, one month elsewhere), the steps taken (export
+  opened, data deleted, chat opened), "Tell {name}" (`.belloSecondary`, a WhatsApp chat with the answer ready) once
+  something was answered; the card stays after a deletion until Mark as handled. Privacy, Clients' data lists
+  "Data requests you answered" (kind, received, answered).
+- **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
+  products, credentials and messages.
+- **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
+  backup" (Apple's article).
+- **Plan / paywall**: "Payment failed" (billing retry) with "Update payment" as the primary and no plan cards;
+  "Plan refunded" with the cards again; a pending purchase keeps its notice when Plan opens again.
 
 ## Empty, loading and error states
 

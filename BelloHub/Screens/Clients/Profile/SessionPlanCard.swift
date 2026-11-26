@@ -5,41 +5,54 @@
 
 import SwiftUI
 
-/// Where she is in a series of sessions ("Skin barrier repair, session 3 of 6, every 4 weeks"). The record wraps it in
-/// a
-/// link to the session plan screen (4.8), so it carries the chevron (CLI-07).
+/// One treatment plan on the client's record ("Legs, spring · Session 3 of 6 · every 4 weeks"). Tapping opens the plan
+/// (4.8), where she books the next session, edits, finishes or stops it.
 struct SessionPlanCard: View {
-    let plan: ClientProfileSnapshot.ActivePlan
+    let entry: ClientProfileSnapshot.PlanEntry
     let formatters: Formatters
+    let onOpen: () -> Void
     @Environment(\.locale) private var locale
 
     var body: some View {
-        HStack(spacing: Spacing.row) {
-            Image(icon: .repeatArrows)
-                .font(.system(size: 17, weight: .medium))
-                .foregroundStyle(Palette.sageText)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: plan.plan.name)
-                    .font(Typography.bodyStrong)
-                Text(progress)
-                    .font(Typography.meta)
+        Button(action: onOpen) {
+            HStack(spacing: Spacing.row) {
+                Image(icon: .repeatArrows)
+                    .font(.system(size: 17, weight: .medium))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: Spacing.xxs) {
+                    Text(verbatim: entry.plan.title)
+                        .font(Typography.bodyStrong)
+                        .multilineTextAlignment(.leading)
+                    Text(progress)
+                        .font(Typography.meta)
+                        .multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: Spacing.sm)
+                Image(icon: .forward)
+                    .font(.system(size: 13, weight: .semibold))
+                    .flipsForRightToLeftLayoutDirection(true)
+                    .accessibilityHidden(true)
             }
-            Spacer(minLength: 0)
-            Image(icon: .forward)
-                .font(.system(size: 13, weight: .semibold))
-                .accessibilityHidden(true)
+            .foregroundStyle(Palette.sageText)
+            .padding(Spacing.md)
+            .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
+            .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+            .contentShape(Rectangle())
         }
-        .foregroundStyle(Palette.sageText)
-        .padding(Spacing.md)
-        .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
+        .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
+        .accessibilityHint(Text("clientProfile.plan.openHint"))
+        .accessibilityIdentifier("clientProfile.plan.\(entry.plan.id.uuidString)")
     }
 
     private var progress: LocalizedStringResource {
-        let session = plan.progress.currentSessionNumber ?? plan.progress.totalSessions
-        let total = plan.progress.totalSessions
-        let every = formatters.weeks(plan.plan.intervalWeeks)
+        let total = entry.progress.totalSessions
+        guard let session = entry.progress.currentSessionNumber else {
+            return LocalizedStringResource(
+                "clientProfile.plan.allDone", defaultValue: "All \(total) sessions done"
+            ).localized(in: locale)
+        }
+        let every = formatters.weeks(entry.plan.intervalWeeks)
         return LocalizedStringResource(
             "clientProfile.plan.progress", defaultValue: "Session \(session) of \(total) · every \(every)"
         ).localized(in: locale)

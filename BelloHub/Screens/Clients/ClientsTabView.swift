@@ -91,6 +91,8 @@ struct ClientsTabView: View {
             )
         case .health(let clientID, let formID):
             ClientHealthView(clientID: clientID, formID: formID)
+        case .sessionPlan(let clientID, let planID):
+            SessionPlanView(clientID: clientID, planID: planID)
         }
     }
 

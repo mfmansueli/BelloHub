@@ -17,4 +17,7 @@ struct RecordExportSource: Sendable {
     /// Every health form of hers, the ones she sent through her link and the ones filled in at a visit (D62-3).
     var healthForms: [HealthForm] = []
     var patchTests: [PatchTest] = []
+    /// Her treatment plans, with the visits that count in them (D62-9).
+    var plans: [SessionPlan] = []
+    var appointments: [Appointment] = []
 }

@@ -840,10 +840,10 @@ server never sends arguments (`loc-args`), a title or a body.
 
 | `data.kind` | `data.event` | `data.id` | alert (`loc-key`) | notes |
 |---|---|---|---|---|
-| `booking` | `new` | booking id | `push.booking.new` | a new confirmed booking from the page |
+| `booking` | `new` | booking id | `push.booking.new` **and** `content-available: 1` | a new confirmed booking from the page |
 | `booking` | `request` | booking id | `push.booking.request` | a new booking waiting for her approval (`pendingApproval`, also the unverified WhatsApp requests of D58) |
-| `booking` | `moved` | booking id | `push.booking.moved` | the client moved the booking |
-| `booking` | `cancelled` | booking id | `push.booking.cancelled` | the client cancelled the booking |
+| `booking` | `moved` | booking id | `push.booking.moved` **and** `content-available: 1` | the client moved the booking |
+| `booking` | `cancelled` | booking id | `push.booking.cancelled` **and** `content-available: 1` | the client cancelled the booking |
 | `bookingLate` | none | booking id | `push.booking.late` | a client reported running late (urgent: ignores quiet hours) |
 | `bookingConfirmed` | none | booking id | `push.booking.clientConfirmed` | a client confirmed she is coming |
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
@@ -851,7 +851,9 @@ server never sends arguments (`loc-args`), a title or a body.
 | `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
-that predates it still opens the booking). Every `loc-key` must exist in the app's string catalog in all fourteen
+that predates it still opens the booking). A booking made, moved or cancelled also wakes the app (JOURNEY-03): it syncs
+and plans its "about to start" alerts and Apple Calendar again while in the background, and drops the pending alert of
+a moved or cancelled booking (found by the booking id the alert carries) even while it stays locked. Every `loc-key` must exist in the app's string catalog in all fourteen
 localizations, or iOS shows the raw key: the list is published as `contracts/push-keys.json` (`npm run gen:push-keys`,
 a unit test fails when it drifts from `PUSH_ALERT_KEYS`), copied into the iOS test bundle by
 `scripts/sync-server-contract.sh`, and an iOS test checks the catalog against it. A new key ships in the app first,

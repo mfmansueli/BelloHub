@@ -30,6 +30,8 @@ struct AgendaDigest: Equatable, Sendable {
         /// Every record's clear mark: a visit she recorded with no booking counts as a last visit, and the "Come back
         /// in" she chose on a record sets its return.
         var recordMarks: [RecordMark] = []
+        /// Her clients' treatment plans: a plan's next session due with nothing booked is a return (D62-9).
+        var plans: [SessionPlan] = []
     }
 
     /// How far ahead "next up" looks.
@@ -98,7 +100,7 @@ struct AgendaDigest: Equatable, Sendable {
             ),
             followUps: FollowUpPlanner.dueFollowUps(
                 clients: input.clients, appointments: input.appointments, services: input.services,
-                marks: input.recordMarks, now: now, calendar: calendar
+                marks: input.recordMarks, plans: input.plans, now: now, calendar: calendar
             ),
             winBack: FollowUpPlanner.winBack(
                 clients: input.clients, appointments: input.appointments, services: input.services,
