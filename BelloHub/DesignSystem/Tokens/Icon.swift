@@ -76,6 +76,10 @@ enum Icon: String, CaseIterable {
     case paperclip = "paperclip"
     case checkCircle = "checkmark.circle"
     case ellipsis = "ellipsis"
+    /// The toast's `sent` glyph: it left the iPhone.
+    case send = "paperplane.fill"
+    /// The toast's `problem` glyph, drawn on its own disc.
+    case exclamation = "exclamationmark"
 
     var symbolName: String { rawValue }
 }
