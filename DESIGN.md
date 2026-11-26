@@ -1228,12 +1228,12 @@ states, Personalization has an empty line per list and an error alert for a dupl
   booking) an info notice "{name} cannot book online right now" with the reason, and "Start the count again" (or
   "Allow online booking again", `.belloSecondary`) behind the No-show history confirmation; the text goes without the
   booking page until then (`clientMessage.paused`).
-- **To reach out (FT-06)**: a reaction note with Follow up on is a row ("Reaction note of {day}. You asked to follow up
+- **To reach out (FT-06)**: a reaction note with Follow up on is a row ("Reaction note from {day}. You asked to follow up
   with the client.") under After visits, with "Open the note" (no message line, no Later). The check-in reminder opens
   that note over the client's record.
 - **Booking activity (FT-07, FT-08)**: a client's move reads "{old day, time} → {new}" when the iPhone knew the old
-  start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online at
-  your no-show limit" (peach) with Start the count again (No-show history). A new section **Tried to book**
+  start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online after
+  reaching your no-show limit" (peach) with Start the count again (No-show history). A new section **Tried to book**
   (`BookingAttemptCards`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
   and the tries; Message, Start the count again / Allow online booking again, Done.
 - **Services (FT-09)**: the delete dialog also says how many people on the waitlist asked for the service.
@@ -1246,12 +1246,12 @@ states, Personalization has an empty line per list and an error alert for a dupl
   the booking's phone or an older form's name says "Looks like {name}. Only the phone number or the name matches:
   check it's the right client first." with **It's {name}** (`.belloSecondary`, `alerts.mailbox.<id>.confirmClient`) and
   Choose the client (`.belloTertiary`) side by side (`MailboxLikelyClient`); nothing is filed before. A data request
-  whose typed number is neither the client's nor the booking's reads "This number is not the one on the booking, so
+  whose typed number is neither the client's nor the booking's reads "This number doesn't match the one on file, so
   nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
 - **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
   already had is a peach card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
-  "{typed name} booked {service}, {day, time}, with the phone number of {client} but did not prove it. Until you
-  answer, nothing from this booking goes into that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
+  "{typed name} booked {service}, {day, time}, with the phone number of {client} but didn't confirm the number.
+  Until you answer, nothing sent through this booking is filed in that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
   is an alert. Not counted in the badge.
 - No new tokens or components.

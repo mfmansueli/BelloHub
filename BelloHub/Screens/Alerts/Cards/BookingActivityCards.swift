@@ -129,7 +129,7 @@ struct BookingActivityCards: View {
         switch item.kind {
         case .booked where item.atNoShowLimit:
             return LocalizedStringResource(
-                "alerts.activity.bookedAtLimit", defaultValue: "\(who) booked online at your no-show limit"
+                "alerts.activity.bookedAtLimit", defaultValue: "\(who) booked online after reaching your no-show limit"
             )
         case .booked: return LocalizedStringResource("alerts.activity.booked", defaultValue: "\(who) booked online")
         case .cancelled:

@@ -29,7 +29,7 @@ struct FollowUpReasonText {
             let day = formatters.weekdayDayMonth(occurredAt)
             return text(LocalizedStringResource(
                 "followUpQueue.reason.reaction",
-                defaultValue: "Reaction note of \(day). You asked to follow up with the client."
+                defaultValue: "Reaction note from \(day). You asked to follow up with the client."
             ))
         case let .postVisit(start, service):
             let day = formatters.weekdayDayMonth(start)
