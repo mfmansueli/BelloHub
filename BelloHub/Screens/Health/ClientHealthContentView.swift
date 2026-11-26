@@ -10,11 +10,13 @@ import SwiftUI
 /// with the loading and error states and the two sheets. Everything on it is private to the professional.
 struct ClientHealthContentView: View {
     @State private var viewModel: ClientHealthViewModel
+    @State private var pendingStart: ClientHealthStart?
 
     init(
         clientID: UUID, repository: (any HealthRepository)?, records: (any TreatmentRepository)?,
-        profile: ProfileService, photos: any PhotoProcessing, locale: Locale
+        profile: ProfileService, photos: any PhotoProcessing, locale: Locale, start: ClientHealthStart? = nil
     ) {
+        _pendingStart = State(initialValue: start)
         _viewModel = State(initialValue: ClientHealthViewModel(
             clientID: clientID, repository: repository, records: records, profile: profile, photos: photos,
             locale: locale
@@ -36,7 +38,14 @@ struct ClientHealthContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("health.title"))
         .navigationBarTitleDisplayMode(.inline)
-        .task { await viewModel.load() }
+        .task {
+            await viewModel.load()
+            // Opened from a pre-visit line: the form she came for, once (WORK-15).
+            if let start = pendingStart {
+                pendingStart = nil
+                viewModel.start(start)
+            }
+        }
         .refreshable { await viewModel.load() }
         .sheet(item: $model.patchSheet, onDismiss: viewModel.reload) { sheet in
             PatchTestSheet(viewModel: sheet)

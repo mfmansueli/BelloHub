@@ -31,7 +31,6 @@ final class RescheduleViewModel {
     private(set) var context = SchedulingContext.empty
     /// Her services, for the extra and processing time of each visit (D56).
     private(set) var services: [Service] = []
-    var messagesClient = true
     private(set) var errorMessage: String?
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false

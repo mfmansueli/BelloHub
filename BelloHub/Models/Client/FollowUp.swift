@@ -29,4 +29,7 @@ struct FollowUp: Equatable, Identifiable, Sendable {
     var intervalWeeks: Int?
     /// Set when a plan's next session is due; nil for a return after a single visit.
     var plan: PlanSession?
+    /// The service of that last visit, so "Book" starts on the service that is due (WORK-16). Nil when it is gone or
+    /// the visit had none.
+    var serviceID: UUID?
 }

@@ -2,6 +2,8 @@ import { randomUUID } from 'node:crypto';
 
 import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 
+import type { ContactDoc } from '../../src/lib/docs.js';
+import { refs } from '../../src/lib/store.js';
 import { cancelBookingByOwner } from '../../src/owner/cancelBookingByOwner.js';
 import { markNoShow } from '../../src/owner/markNoShow.js';
 import { restoreBookingByOwner } from '../../src/owner/restoreBookingByOwner.js';
@@ -76,6 +78,27 @@ describe('restoreBookingByOwner (WORK-06)', () => {
     // A second undo (a replay from the queue) is the same success, with no second e-mail.
     expect(await env.call(restoreBookingByOwner, { bookingId: booked.bookingId }, owner())).toEqual({ status: 'confirmed' });
     expect(env.mail.sent).toHaveLength(1);
+  });
+
+  it('JOURNEY-02: undoes a client cancel she recorded, with no e-mail and without its late mark', async () => {
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.lateCancelCounts': true });
+    const booked = asBooked(await book(env, pro, { startsAt: START, client: withEmail }));
+    env.clock.set(Date.parse(START) - 2 * 60 * MINUTE);
+    await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());
+    const cancelled = await bookingDoc(env, booked.bookingId);
+    const contactRef = refs(env.deps.db).contact(pro.uid, cancelled.phoneHash);
+    expect(((await contactRef.get()).data() as ContactDoc).marks).toHaveLength(1);
+    env.clock.advance(5 * MINUTE);
+    env.mail.sent.length = 0;
+
+    expect(await env.call(restoreBookingByOwner, { bookingId: booked.bookingId }, owner())).toEqual({ status: 'confirmed' });
+
+    const stored = await bookingDoc(env, booked.bookingId);
+    expect(stored.status).toBe('confirmed');
+    expect(stored.recordedByOwner).toBeUndefined();
+    expect(stored.isLateCancellation).toBeUndefined();
+    expect(((await contactRef.get()).data() as ContactDoc).marks).toEqual([]);
+    expect(env.mail.sent).toHaveLength(0);
   });
 
   it("refuses the client's own cancellation, an undo too late, and a time somebody took meanwhile", async () => {

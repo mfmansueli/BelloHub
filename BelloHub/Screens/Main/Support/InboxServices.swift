@@ -118,7 +118,7 @@ struct InboxServices {
         guard visit.bookingID == nil else { return }
         guard visit.status.holdsTime else {
             // The first server response might have been lost before she cancelled locally.
-            try await repository.cancelBookingByOwner(id: id.uuidString.lowercased())
+            try await repository.cancelBookingByOwner(id: id.uuidString.lowercased(), byClient: false)
             return
         }
         guard let client = try await store.client(id: visit.clientID) else { throw BookingRepositoryError.rejected }

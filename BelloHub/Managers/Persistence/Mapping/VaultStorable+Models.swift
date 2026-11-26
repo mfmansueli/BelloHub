@@ -21,7 +21,7 @@ extension Client: VaultStorable {
 
 extension Appointment: VaultStorable {
     static var kind: VaultKind { .appointment }
-    static var sensitiveKeys: Set<String> { ["privateNote"] }
+    static var sensitiveKeys: Set<String> { ["privateNote", "cancellationReason"] }
 
     var index: VaultIndex {
         VaultIndex(ownerID: clientID, secondaryID: serviceID, dateA: startsAt, dateB: endsAt,

@@ -99,6 +99,14 @@ final class MessageClientViewModel {
         )
     }
 
+    /// JOURNEY-13: the Aftercare reply is chosen before the booked end, so the client's own link cannot open the
+    /// check-in yet and the message goes without that line: the sheet says when the link can go. Nil otherwise.
+    var checkInLinkFrom: Date? {
+        guard selectedReply?.builtIn == .aftercare, let visit, let choice = linkChoice, choice.source == .manageLink,
+              choice.link != nil, visit.appointment.endsAt > now() else { return nil }
+        return visit.appointment.endsAt
+    }
+
     /// The Aftercare reply is chosen and the service has no aftercare text of hers: the sheet tells her (for her eyes
     /// only) that the message carries no care tips, and where to add them.
     var lacksServiceAftercare: Bool {

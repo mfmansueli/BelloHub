@@ -33,16 +33,6 @@ enum FollowUpAction: Equatable, Sendable {
         }
     }
 
-    /// What "Book" opens: New appointment for the client, with the service, the plan and the day the reason knows.
-    static func booking(for item: FollowUpItem) -> AgendaSheet {
-        .newAppointment(
-            clientID: item.clientID, startsAt: nil,
-            prefill: NewAppointmentPrefill(
-                serviceID: item.serviceID, sessionPlanID: item.sessionPlanID, day: item.suggestedDay
-            )
-        )
-    }
-
     /// "Book" next to the message, for the reasons that end in a new visit.
     static func offersBooking(_ item: FollowUpItem) -> Bool {
         item.kind == .returnDue || item.kind == .notBack

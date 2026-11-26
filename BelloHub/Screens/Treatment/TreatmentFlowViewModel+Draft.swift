@@ -164,7 +164,9 @@ extension TreatmentFlowViewModel {
     func persist(status: RecordStatus) async -> Bool {
         guard let repository, let client else { return false }
         isSaving = true
-        failure = nil
+        // A list that could not keep a quick answer stays said until she dismisses it: the next save of the record
+        // does not fix it.
+        if case .reuse = failure {} else { failure = nil }
         defer { isSaving = false }
         let context = TreatmentRecordBuilder.Context(
             clientID: client.id, appointmentID: savedRecord?.appointmentID ?? request.appointmentID ?? appointment?.id,

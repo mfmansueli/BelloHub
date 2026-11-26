@@ -125,7 +125,7 @@ struct FollowUpsContentView: View {
     private func card(_ row: FollowUpQueue.Row, isSetAside: Bool = false) -> some View {
         FollowUpRowCard(
             row: row, formatters: formatters, isSetAside: isSetAside,
-            onAction: perform, onBook: { agendaSheet = FollowUpAction.booking(for: $0) },
+            onAction: perform, onBook: { agendaSheet = FollowUpBooking.sheet(for: $0) },
             onMarkSent: { markedSent += 1; viewModel.markSent($0) }, onSnooze: viewModel.snooze,
             onDismiss: viewModel.dismiss,
             onRestore: viewModel.restore, onFinishClosing: viewModel.finishClosing

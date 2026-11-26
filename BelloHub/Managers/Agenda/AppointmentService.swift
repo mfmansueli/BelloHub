@@ -160,10 +160,14 @@ final class AppointmentService {
     /// `AppointmentTransitions.Refusal.closed` when the visit no longer holds its time.
     @discardableResult
     func cancel(
-        id: UUID, by who: CancelledBy, policy: CancellationPolicy, now: Date = Date()
+        id: UUID, by who: CancelledBy, policy: CancellationPolicy, reason: String? = nil, now: Date = Date()
     ) async throws -> Appointment {
         try await change(id, onlyWhileOpen: true) {
-            AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now)
+            var cancelled = AppointmentTransitions.cancelled($0, by: who, policy: policy, now: now)
+            // Her private reason (WORK-09): kept on the visit, never part of what reaches the booking page.
+            cancelled.cancellationReason = reason.flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+                .flatMap { $0.isEmpty ? nil : $0 }
+            return cancelled
         }
     }
 

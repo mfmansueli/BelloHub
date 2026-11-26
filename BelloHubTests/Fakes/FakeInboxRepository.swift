@@ -118,7 +118,15 @@ actor FakeInboxRepository: InboxRepository {
         guard let index = requests.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
         let outcome = accept ? (rescheduleOutcome ?? .accepted) : .declined
         switch outcome {
-        case .accepted: requests[index].status = .accepted
+        case .accepted:
+            requests[index].status = .accepted
+            // As the server does: the booking moves to the asked time and counts the move.
+            if let booking = bookings.firstIndex(where: { $0.id == requests[index].bookingId }) {
+                bookings[booking].startsAt = requests[index].requestedStart
+                bookings[booking].endsAt = requests[index].requestedEnd
+                bookings[booking].rescheduleCount += 1
+                bookings[booking].updatedAt = TestClock.now
+            }
         case .declined: requests[index].status = .declined
         case .slotTaken: break
         }
@@ -199,11 +207,11 @@ actor FakeInboxRepository: InboxRepository {
         }
     }
 
-    func cancelBookingByOwner(id: String) async throws {
-        try write("cancelBookingByOwner:\(id)")
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        try write(byClient ? "cancelBookingForClient:\(id)" : "cancelBookingByOwner:\(id)")
         try changeActive(id) {
-            $0.status = .cancelledByPro
-            $0.cancelledBy = "professional"
+            $0.status = byClient ? .cancelledByClient : .cancelledByPro
+            $0.cancelledBy = byClient ? "client" : "professional"
             $0.cancelledAt = TestClock.now
             $0.isLateCancellation = false
         }

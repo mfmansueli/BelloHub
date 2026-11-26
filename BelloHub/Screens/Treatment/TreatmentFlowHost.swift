@@ -7,10 +7,11 @@ import SwiftUI
 
 /// The flow's navigation stack. It owns the ViewModel (`@State`), maps every `TreatmentFlowStep` to its screen, and
 /// closes the flow. The visit form is the root. Closing never loses anything: the draft is saved first, and she can
-/// keep it for later or delete it.
+/// keep it for later or delete it; a change that could not be saved asks before it is dropped (WORK-10).
 struct TreatmentFlowHost: View {
     @State private var viewModel: TreatmentFlowViewModel
     @State private var asksAboutDraft = false
+    @State private var asksAboutUnsavedChange = false
     @State private var agendaSheet: AgendaSheet?
     @State private var recordSheet: RecordSheet?
     @Environment(\.dismiss) private var dismiss
@@ -49,6 +50,18 @@ struct TreatmentFlowHost: View {
         } message: {
             Text("visitForm.leave.message")
         }
+        .confirmationDialog(
+            Text("visitForm.unsaved.title"), isPresented: $asksAboutUnsavedChange, titleVisibility: .visible
+        ) {
+            Button { retryThenClose() } label: { Text("treatmentFlow.retry") }
+                .accessibilityIdentifier("treatmentFlow.unsaved.retryButton")
+            Button(role: .destructive) { close() } label: { Text("visitForm.unsaved.discard") }
+                .accessibilityIdentifier("treatmentFlow.unsaved.discardButton")
+            Button(role: .cancel) {} label: { Text("visitForm.leave.stay") }
+                .accessibilityIdentifier("treatmentFlow.unsaved.stayButton")
+        } message: {
+            Text("visitForm.unsaved.message")
+        }
     }
 
     // MARK: - Destinations
@@ -76,15 +89,28 @@ struct TreatmentFlowHost: View {
     // MARK: - Closing
 
     /// A draft with something in it is saved, then she chooses to keep it for later or delete it; an empty form or a
-    /// finalized record closes at once.
+    /// finalized record closes at once. When that last save failed she chooses first (`TreatmentCloseRule`).
     private func cancel() {
         Task {
             await viewModel.autosaveNow()
-            if viewModel.savedRecord?.isDraft == true {
-                asksAboutDraft = true
-            } else {
-                close()
-            }
+            decideClose()
+        }
+    }
+
+    private func decideClose() {
+        switch TreatmentCloseRule.decide(isDraft: viewModel.savedRecord?.isDraft, autosave: viewModel.autosave) {
+        case .askAboutUnsavedChange: asksAboutUnsavedChange = true
+        case .askAboutDraft: asksAboutDraft = true
+        case .close: close()
+        }
+    }
+
+    /// "Try again" in the unsaved dialog: saved now, she closes as usual; still failing, the form stays open with the
+    /// notice that says what to fix.
+    private func retryThenClose() {
+        Task {
+            await viewModel.autosaveNow()
+            if viewModel.autosave != .failed { decideClose() }
         }
     }
 

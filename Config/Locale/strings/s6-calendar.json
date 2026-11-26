@@ -545,22 +545,6 @@
    "تُفتح رسالة لكل عميل، تُقرأ أولًا ثم تُرسل يدويًا."
   ],
   [
-   "blockTime.done.message",
-   "Block time: confirmation, button on a client row to open the message.",
-   "Message",
-   "Mensagem",
-   "Mensagem",
-   "Mensaje",
-   "Mensaje",
-   "Messaggio",
-   "Message",
-   "Nachricht",
-   "Mesaj",
-   "Pesan",
-   "संदेश",
-   "رسالة"
-  ],
-  [
    "blockTime.done.back",
    "Block time: confirmation, closes the sheet.",
    "Back to calendar",
@@ -1777,38 +1761,6 @@
    "اليوم والوقت الجديدان"
   ],
   [
-   "reschedule.message.title",
-   "Reschedule: switch title. %@ is the client's name.",
-   "Message %@ on WhatsApp",
-   "Avisar %@ no WhatsApp",
-   "Avisar %@ no WhatsApp",
-   "Avisar a %@ por WhatsApp",
-   "Avisar a %@ por WhatsApp",
-   "Avvisa %@ su WhatsApp",
-   "Prévenir %@ sur WhatsApp",
-   "%@ per WhatsApp informieren",
-   "%@ kişisine WhatsApp'tan yaz",
-   "Beri tahu %@ lewat WhatsApp",
-   "%@ को WhatsApp पर बताएँ",
-   "إبلاغ %@ عبر واتساب"
-  ],
-  [
-   "reschedule.message.subtitle",
-   "Reschedule: switch subtitle. A message opens ready after the move.",
-   "Tell them about the new time",
-   "Avise sobre o novo horário",
-   "Avise sobre o novo horário",
-   "Avísale del nuevo horario",
-   "Avísale del nuevo horario",
-   "Comunica il nuovo orario",
-   "Informez du nouvel horaire",
-   "Über die neue Zeit informieren",
-   "Yeni saati bildirin",
-   "Beri tahu soal waktu baru",
-   "नए समय के बारे में बताएँ",
-   "أخبره بالوقت الجديد"
-  ],
-  [
    "reschedule.confirm",
    "Reschedule: primary button.",
    "Confirm new time",
@@ -1871,22 +1823,6 @@
    "Beri tahu klien",
    "क्लाइंट को संदेश भेजें",
    "إبلاغ العميل"
-  ],
-  [
-   "reschedule.done.back",
-   "Reschedule: confirmation, closes the sheet.",
-   "Back to calendar",
-   "Voltar à agenda",
-   "Voltar à agenda",
-   "Volver a la agenda",
-   "Volver a la agenda",
-   "Torna all'agenda",
-   "Retour à l'agenda",
-   "Zurück zum Kalender",
-   "Takvime dön",
-   "Kembali ke kalender",
-   "कैलेंडर पर वापस",
-   "العودة إلى التقويم"
   ],
   [
    "reschedule.notFound.title",

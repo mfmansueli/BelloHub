@@ -124,7 +124,12 @@ export const respondRescheduleRequest = {
 };
 
 export const cancelBookingByOwner = {
-  input: z.strictObject({ bookingId: DocId, reason: looseText(200, true).optional() }),
+  input: z.strictObject({
+    bookingId: DocId,
+    reason: looseText(200, true).optional(),
+    /** JOURNEY-02: who asked for it. "client" when she records that the client called to cancel; default "professional". */
+    by: z.enum(['professional', 'client']).optional()
+  }),
   output: z.strictObject({ status: z.literal('cancelled') })
 };
 

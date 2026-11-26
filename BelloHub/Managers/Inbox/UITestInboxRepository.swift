@@ -216,10 +216,10 @@ actor UITestInboxRepository: InboxRepository {
         }
     }
 
-    func cancelBookingByOwner(id: String) async throws {
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
         try change(id) {
-            $0.status = .cancelledByPro
-            $0.cancelledBy = "professional"
+            $0.status = byClient ? .cancelledByClient : .cancelledByPro
+            $0.cancelledBy = byClient ? "client" : "professional"
             $0.cancelledAt = Date()
             $0.isLateCancellation = false
         }

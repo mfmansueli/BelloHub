@@ -5,14 +5,22 @@
 
 import SwiftUI
 
-/// The rest of what the visit holds: the add-ons, the guests and her private note (encrypted at rest). Nothing shows
-/// when the visit has none of them.
+/// The rest of what the visit holds: the add-ons, the guests, her private note and, for a cancelled visit, her private
+/// reason (both encrypted at rest). Nothing shows when the visit has none of them.
 struct AppointmentExtrasCard: View {
     let appointment: Appointment
     let formatters: Formatters
 
     private var hasContent: Bool {
         !appointment.addOns.isEmpty || appointment.numberOfGuests > 0 || !(appointment.privateNote ?? "").isEmpty
+            || reason != nil
+    }
+
+    private var reason: String? {
+        guard appointment.status == .cancelled, let text = appointment.cancellationReason, !text.isEmpty else {
+            return nil
+        }
+        return text
     }
 
     var body: some View {
@@ -35,6 +43,18 @@ struct AppointmentExtrasCard: View {
                     }
                     .accessibilityElement(children: .combine)
                     .accessibilityIdentifier("appointment.privateNote")
+                }
+                if let reason {
+                    VStack(alignment: .leading, spacing: Spacing.xs) {
+                        Label { Text("cancelAppointment.reason.title") } icon: { Image(icon: .lock) }
+                            .font(Typography.metaStrong)
+                            .foregroundStyle(Palette.ink2)
+                        Text(verbatim: reason)
+                            .font(Typography.body)
+                            .foregroundStyle(Palette.ink)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("appointment.cancelReason")
                 }
             }
             .padding(Spacing.md)

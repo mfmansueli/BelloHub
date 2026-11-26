@@ -68,7 +68,7 @@ struct FollowUpQueuePlanTests {
         let (ana, plan, visits) = (world.ana, world.plan, world.visits)
         let item = try #require(queue(visits, clients: [ana], plans: [plan]).rows.first?.primary)
 
-        #expect(FollowUpAction.booking(for: item) == .newAppointment(
+        #expect(FollowUpBooking.sheet(for: item) == .newAppointment(
             clientID: ana.id, startsAt: nil,
             prefill: NewAppointmentPrefill(serviceID: laser.id, sessionPlanID: plan.id, day: item.suggestedDay)
         ))
@@ -81,7 +81,7 @@ struct FollowUpQueuePlanTests {
             reason: .returnDue(serviceName: "Laser", intervalWeeks: 4, lastVisit: TestClock.now)
         )
 
-        #expect(FollowUpAction.booking(for: item) == .newAppointment(
+        #expect(FollowUpBooking.sheet(for: item) == .newAppointment(
             clientID: item.clientID, startsAt: nil, prefill: NewAppointmentPrefill()
         ))
     }

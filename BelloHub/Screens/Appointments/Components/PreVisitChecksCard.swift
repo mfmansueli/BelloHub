@@ -7,12 +7,15 @@ import SwiftUI
 
 /// The checks before a visit as lines with an icon: the service against the health form, the health form, the consent
 /// and the patch test. Every line says its meaning in words; the icon and color only repeat it. It informs and never
-/// blocks (D16), and it shows no answer of the health form, only whether a warning applies.
+/// blocks (D16), and it shows no answer of the health form, only whether a warning applies. With `onRecord`, a missing
+/// consent or patch test offers the step that records it (WORK-15).
 struct PreVisitChecksCard: View {
     let checklist: PreVisitChecklist
     let serviceName: String
     let formatters: Formatters
     let now: Date
+    /// Opens Health and consents on the form for what is missing; nil shows the lines only.
+    var onRecord: ((ClientHealthStart) -> Void)?
     @Environment(\.locale) private var locale
 
     private enum Tone {
@@ -41,6 +44,8 @@ struct PreVisitChecksCard: View {
         let id: String
         let tone: Tone
         let text: Text
+        /// The step that records what this line misses.
+        var action: ClientHealthStart?
     }
 
     var body: some View {
@@ -63,12 +68,25 @@ struct PreVisitChecksCard: View {
                 .padding(.vertical, Spacing.row)
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("preVisit.line.\(line.id)")
+                if let action = line.action, let onRecord { actionButton(action, onRecord: onRecord) }
             }
         }
         .padding(.horizontal, Spacing.md)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .overlay { RoundedRectangle(cornerRadius: Radius.tile, style: .continuous).strokeBorder(Palette.hairline) }
         .accessibilityIdentifier("preVisit.checks")
+    }
+
+    private func actionButton(
+        _ action: ClientHealthStart, onRecord: @escaping (ClientHealthStart) -> Void
+    ) -> some View {
+        Button { onRecord(action) } label: {
+            Text(action == .consent ? "health.consent.add" : "health.patch.record")
+                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+        }
+        .padding(.leading, 20 + Spacing.row)
+        .accessibilityIdentifier("preVisit.action.\(action.rawValue)")
     }
 
     // MARK: - Lines
@@ -116,7 +134,7 @@ struct PreVisitChecksCard: View {
 
     private var consentLine: Line {
         guard let signed = checklist.consentSignedAt else {
-            return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"))
+            return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"), action: .consent)
         }
         let date = formatters.recentDate(signed, now: now)
         return Line(id: "consent", tone: .good, text: text("preVisit.consent.signed", "ConsentRecord signed \(date)."))
@@ -132,7 +150,7 @@ struct PreVisitChecksCard: View {
         case .missing:
             return Line(id: "patchTest", tone: .warning, text: text(
                 "preVisit.patch.missing", "No patch test on record. \(service) asks for one."
-            ))
+            ), action: .patchTest)
         case .stillObserving(let until):
             let when = formatters.dateTime(until)
             return Line(id: "patchTest", tone: .warning, text: text(

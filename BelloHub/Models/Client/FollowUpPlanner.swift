@@ -52,7 +52,7 @@ enum FollowUpPlanner {
                   due <= now else { return nil }
             return FollowUp(clientID: client.id, serviceName: last.serviceName, lastVisit: last.date, dueSince: due,
                             daysSinceLastVisit: days(from: last.date, to: now, calendar: calendar),
-                            intervalWeeks: weeks)
+                            intervalWeeks: weeks, serviceID: last.serviceID)
         }
         .sorted { $0.dueSince < $1.dueSince }
     }
@@ -78,7 +78,8 @@ enum FollowUpPlanner {
             )
             guard elapsed >= threshold else { return nil }
             return WinBackCandidate(
-                clientID: client.id, lastVisit: last.date, daysSinceLastVisit: elapsed, thresholdDays: threshold
+                clientID: client.id, lastVisit: last.date, daysSinceLastVisit: elapsed, thresholdDays: threshold,
+                serviceID: last.serviceID
             )
         }
         .sorted { $0.daysSinceLastVisit > $1.daysSinceLastVisit }
@@ -112,7 +113,8 @@ enum FollowUpPlanner {
             plan: FollowUp.PlanSession(
                 planID: plan.id, planName: plan.title, serviceID: plan.serviceID, session: due.session,
                 totalSessions: plan.totalSessions
-            )
+            ),
+            serviceID: plan.serviceID
         )
     }
 

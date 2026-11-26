@@ -231,6 +231,20 @@ struct NotificationPlannerTests {
         #expect(planned(now: TestClock.now, count: 2, on: false).isEmpty, "switched off in the settings")
     }
 
+    @Test("A day with visits still open says so in the evening nudge: visits to close or record (JOURNEY-04)")
+    func closeTheDay() throws {
+        let open = makeVisit(start: TestClock.date("2026-10-01 15:00"))
+        let planned = NotificationPlanner.plan(
+            NotificationPlanner.Input(now: TestClock.now, calendar: calendar, appointments: [], clients: [],
+                                      prefs: prefs(), recordsToWrite: 1, dayVisits: [open]),
+            texts: texts
+        )
+        let nudge = try #require(planned.first { $0.kind == .recordsToWrite })
+        #expect(nudge.title == texts.closeDayTitle)
+        #expect(nudge.body == texts.closeDayBody(2))
+        #expect(nudge.fireDate == TestClock.date("2026-10-01 19:00"))
+    }
+
     @Test("Prefs saved before the records switch existed keep her choices and turn it on")
     func oldPrefsDecode() throws {
         let json = """

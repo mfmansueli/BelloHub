@@ -57,8 +57,12 @@ struct FollowUpQueue: Equatable, Sendable {
 
     static func make(_ input: Input) -> FollowUpQueue {
         let byID = Dictionary(input.clients.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
-        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID) + returns(input)
-            + notBack(input) + birthdays(input)
+        let away = notBack(input)
+        // Not back replaces Return due for the same client (JOURNEY-09): one reason, one message, not two lines that
+        // both say "come back soon" and stay "Ready to send" after the win-back went.
+        let awayIDs = Set(away.map(\.clientID))
+        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID)
+            + returns(input).filter { !awayIDs.contains($0.clientID) } + away + birthdays(input)
         let delivered = items.map { withDelivery($0, input: input) }
         var active: [FollowUpItem] = []
         var aside: [FollowUpItem] = []
@@ -136,6 +140,7 @@ struct FollowUpQueue: Equatable, Sendable {
                 )
             )
             item.serviceName = followUp.serviceName
+            item.serviceID = followUp.serviceID
             return item
         }
     }
@@ -159,11 +164,13 @@ struct FollowUpQueue: Equatable, Sendable {
             let lastDay = input.calendar.startOfDay(for: candidate.lastVisit)
             let due = input.calendar.date(byAdding: .day, value: candidate.thresholdDays, to: lastDay)
                 ?? candidate.lastVisit
-            return FollowUpItem(
+            var item = FollowUpItem(
                 kind: .notBack, clientID: candidate.clientID,
                 occurrence: "notBack:\(candidate.clientID):\(Int(candidate.lastVisit.timeIntervalSince1970))",
                 due: due, reason: .notBack(daysSinceLastVisit: candidate.daysSinceLastVisit)
             )
+            item.serviceID = candidate.serviceID
+            return item
         }
     }
 
