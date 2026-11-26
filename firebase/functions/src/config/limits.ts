@@ -28,6 +28,8 @@ export const RATE = {
   unverifiedOwnerDay: perDay(50),
   /** "Forget this device". */
   forgetDeviceIp: perHour(20),
+  /** JOURNEY-08: the per-client pause check a returning browser makes before the e-mail code. */
+  bookingGateIp: perHour(60),
   /** Emails about bookings (confirmation, approval, change) per professional, to protect cost and sender reputation. */
   bookingEmailOwnerDay: perDay(500),
   findBookingsIp: perHour(10),

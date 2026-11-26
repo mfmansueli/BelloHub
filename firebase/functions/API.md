@@ -541,6 +541,19 @@ res: { ok: true }        // the same whether or not the token existed
 ```
 Limits: 20/hour per IP.
 
+### 5.19 `checkBookingGate`  (public, JOURNEY-08)
+Before the e-mail code, a browser holding a trusted-device token for this page (5.8) asks whether online booking is
+paused for the client that token was issued to: the no-show limit with "Pause online booking", or booking she stopped
+for that client by hand. Only that client is answered (the token's phone hash), never a typed number, so the call
+cannot test phones. A page paused for everyone is already on `getPublicPage` and is not repeated here.
+```ts
+req: { slug: Slug, device: { token: Token, email: Email } }
+res: { paused: boolean, cause?: "noShows" }   // cause only when the no-show limit is the reason (as 5.8 paused)
+                                              // an unknown, expired or other-page token answers { paused: false }
+```
+Limits: 60/hour per IP. createBooking still decides; the web shows Bk-1's paused-for-you notice and keeps "Booking for
+someone else?" open (the token's client may be booking for another person).
+
 ---
 
 ## 6. Owner functions (the iOS app)  (owner: Auth + App Check)
@@ -954,7 +967,7 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `submitSealed` `getPortal` `forgetDevice` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`

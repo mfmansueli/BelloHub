@@ -232,6 +232,13 @@
         }
       },
       {
+        "source": "/api/checkBookingGate",
+        "function": {
+          "functionId": "checkBookingGate",
+          "region": "europe-west1"
+        }
+      },
+      {
         "source": "/api/getBooking",
         "function": {
           "functionId": "getBooking",

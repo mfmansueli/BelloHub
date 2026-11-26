@@ -9,9 +9,11 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { runCleanup } from '../../src/jobs/cleanup.js';
 import { deleteClientServerData } from '../../src/owner/deleteClientServerData.js';
 import { respondBookingRequest } from '../../src/owner/respondBookingRequest.js';
+import { setOnlineBookingStopped } from '../../src/owner/setOnlineBookingStopped.js';
 import type { BookingDoc, HoldDoc, TrustedDeviceDoc } from '../../src/lib/docs.js';
 import { refs, ts } from '../../src/lib/store.js';
 import { deviceTokenHash } from '../../src/lib/trustedDevices.js';
+import { checkBookingGate } from '../../src/public/checkBookingGate.js';
 import { forgetDevice } from '../../src/public/forgetDevice.js';
 import { getSlots } from '../../src/public/getSlots.js';
 import { holdSlot } from '../../src/public/holdSlot.js';
@@ -331,5 +333,45 @@ describe('the soft hold covers the e-mail code', () => {
     env.clock.advance(6 * 60_000);
     await env.call(sendEmailCode, { slug: pro.slug, email: EMAIL, locale: 'pt-BR', purpose: 'booking', holdKey });
     expect(await holdExpiry()).toBe(original);
+  });
+});
+
+describe('the paused gate before the code (JOURNEY-08, SV-02)', () => {
+  const gate = (token: string, email = EMAIL, slug = pro.slug) => env.call(checkBookingGate, { slug, device: { token, email } });
+
+  async function atTheLimit(): Promise<void> {
+    const hash = (await bookingDoc(env, (await refs(env.deps.db).bookings().where('ownerUid', '==', pro.uid).limit(1).get()).docs[0]!.id)).phoneHash;
+    const marks = [1, 2, 3].map((n) => ({ id: `m${n}`, at: ts(Date.parse('2026-09-01T12:00:00.000Z') + n), kind: 'noShow' as const }));
+    await refs(env.deps.db).contact(pro.uid, hash).update({ marks });
+  }
+
+  it('says nothing is paused for a client in good standing', async () => {
+    expect(await gate(await trustedToken())).toEqual({ paused: false });
+  });
+
+  it('tells the browser of a client at the limit, with the no-show cause only when she pauses at the limit', async () => {
+    const token = await trustedToken();
+    await atTheLimit();
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
+    expect(await gate(token)).toEqual({ paused: true, cause: 'noShows' });
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'approveNewBookings' });
+    expect(await gate(token)).toEqual({ paused: false });
+  });
+
+  it('tells the browser of a client she stopped by hand, with no cause', async () => {
+    const token = await trustedToken();
+    await env.call(setOnlineBookingStopped, { phone: ANA.phone, stopped: true }, ownerContext(pro.uid));
+    expect(await gate(token)).toEqual({ paused: true });
+  });
+
+  it('answers as if nothing were known for an unknown, expired, other-address or other-page token', async () => {
+    const token = await trustedToken();
+    await atTheLimit();
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
+    expect(await gate('x'.repeat(22))).toEqual({ paused: false });
+    expect(await gate(token, 'other@example.com')).toEqual({ paused: false });
+    expect(await gate(token, EMAIL, 'nobody-here')).toEqual({ paused: false });
+    env.clock.advance(91 * DAY);
+    expect(await gate(token)).toEqual({ paused: false });
   });
 });

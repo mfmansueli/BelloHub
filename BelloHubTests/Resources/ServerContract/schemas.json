@@ -114,6 +114,61 @@
       "additionalProperties": false
     }
   },
+  "checkBookingGate": {
+    "access": "public",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "slug": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]{1,28}[a-z0-9]$"
+        },
+        "device": {
+          "type": "object",
+          "properties": {
+            "token": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{22}$"
+            },
+            "email": {
+              "type": "string",
+              "maxLength": 254,
+              "format": "email",
+              "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+            }
+          },
+          "required": [
+            "token",
+            "email"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "slug",
+        "device"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "paused": {
+          "type": "boolean"
+        },
+        "cause": {
+          "type": "string",
+          "const": "noShows"
+        }
+      },
+      "required": [
+        "paused"
+      ],
+      "additionalProperties": false
+    }
+  },
   "claimSlug": {
     "access": "owner",
     "input": {
