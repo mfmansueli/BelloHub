@@ -167,7 +167,7 @@ End of R1: copywriter and translator passes, merge (C0 already in; J-server firs
 names. AX-D owns `View+UITesting.swift` and the hooks' behaviour; T1 only reads `-uiToastHold`. AX-W owns
 `web/src/styles`, `web/src/components`, `web/test`, `firebase/functions/src/messaging`; AX-S owns new
 `web/src/routes` pages and `web/src/legal`, `Screens/Help`. End: copy passes (statement, Help row, hold line,
-preheaders, toast button titles), merge, `fast` + `smoke`, **deploy to dev** (web and e-mail), install.
+preheaders, toast button titles), merge, `fast` + the touched UI tests, **deploy to dev** (web and e-mail), install.
 
 **R3 (about 2-3 days + half a day for T7; 5 agents)**: T2, T3, T4, T5, T6 per toasts.md §5, each also fixing its
 §4.3 rows (TS-02..06 above). Merge T3 and T4 before T6. Then T7 by the coordinator with the two language agents.
@@ -215,7 +215,8 @@ availability, submission with manual release, then phased release.
 | Check | When |
 |---|---|
 | `fast` + `only` the slice's UI tests | every slice, before its merge |
-| `smoke` on the merged head | end of R0, R1, R2, R3, R4, R5 |
+| `fast` + `only` the UI tests of the areas the round touched and what connects to them (owner, 2026-11-26: no whole `smoke` per round) | end of every round |
+| `scripts/clean-worktrees.sh` (merged worktrees, simulator clones, old logs) | end of every round |
 | copywriter, then translator, then `check-strings` | every slice with keys; T7 and the R4 Voice Control names as one-voice passes |
 | deploy to dev (bello-hub) | end of R1 (server), R2 (web, e-mail), R5 (anything P or CK changed before prod) |
 | install on "Mansuelli iPhone 15 Pro" (`scripts/run-device.sh`) | end of every round |
