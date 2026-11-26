@@ -44,6 +44,8 @@ final class TreatmentFlowViewModel {
     var appointment: Appointment?
     /// Her services, for a visit with no appointment: she picks what was done.
     var services: [Service] = []
+    /// Every service she has, on or off: a switched-off service still narrows a record field (FT-03).
+    var knownServiceIDs: Set<UUID> = []
     var fields: [TreatmentFormField] = []
     /// The form's fields plus the recommendation, which only the voice path proposes.
     var reviewFields: [TreatmentFormField] = []
@@ -220,7 +222,7 @@ final class TreatmentFlowViewModel {
             if let appointmentID = request.appointmentID {
                 appointment = try await repository.appointment(id: appointmentID)
             }
-            services = try await repository.services().filter(\.isActive)
+            let allServices = try await loadServices(from: repository)
             let records = try await repository.records(for: loaded.id)
             let existing = existingRecord(in: records)
             if existing == nil {
@@ -228,7 +230,7 @@ final class TreatmentFlowViewModel {
                 suggestBooking(appointments: bookings, records: records)
             }
             let serviceID = existing?.serviceID ?? request.serviceID ?? appointment?.serviceID
-            if let serviceID { service = try await repository.services().first { $0.id == serviceID } }
+            if let serviceID { service = allServices.first { $0.id == serviceID } }
             let consent = PhotoConsentRules.latestPhotoConsent(try await repository.consents(for: loaded.id))
             hasPhotoConsent = consent != nil
             photoConsentDate = consent?.signedAt
@@ -295,7 +297,7 @@ final class TreatmentFlowViewModel {
             ?? ProfessionCatalog(localization: localization.rawValue, status: "needs_review", entries: [])
         let template = TreatmentFormFields.resolve(
             template: profile.template, professions: profile.profile?.professions ?? [], catalog: catalog,
-            notesName: names.notes, serviceID: service?.id, existingServiceIDs: Set(services.map(\.id))
+            notesName: names.notes, serviceID: service?.id, existingServiceIDs: knownServiceIDs
         )
         let professions = profile.profile?.professions ?? []
         fields = TreatmentFormFields.withVisitFields(
@@ -352,5 +354,17 @@ final class TreatmentFlowViewModel {
             isListening = false
             Task { _ = await voice.stop() }
         }
+    }
+}
+
+// MARK: - Services
+
+extension TreatmentFlowViewModel {
+    /// Her services: the active ones to pick from, and every id (on or off) for the record fields they narrow (FT-03).
+    func loadServices(from repository: any ClientRecordRepository) async throws -> [Service] {
+        let all = try await repository.services()
+        services = all.filter(\.isActive)
+        knownServiceIDs = Set(all.map(\.id))
+        return all
     }
 }

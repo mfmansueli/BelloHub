@@ -138,6 +138,13 @@ struct CalendarContentView: View {
                     .accessibilityIdentifier("calendar.day.empty")
             }
             if visits.isEmpty || layout.isClosed { addOnThisDay(day) }
+            // The list at accessibility sizes has its own Add button and no hours to tap.
+            if !typeSize.isAccessibilitySize, viewModel.showsFreeHourHint(on: day, now: now) {
+                Text("calendar.day.freeHourHint")
+                    .font(Typography.meta).foregroundStyle(Palette.ink2)
+                    .padding(.horizontal, Spacing.gutter)
+                    .accessibilityIdentifier("calendar.day.freeHourHint")
+            }
             if typeSize.isAccessibilitySize {
                 DayAgendaList(
                     layout: layout, appointments: visits, blocks: viewModel.blocks,

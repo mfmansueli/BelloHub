@@ -49279,6 +49279,96 @@
         }
       }
     },
+    "calendar.day.freeHourHint" : {
+      "comment" : "Calendar, day view: one line under the day header when the day has visits and is not over yet. Tapping an empty hour in the timeline opens New appointment at that time (CP-04).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن لمس ساعة فارغة لحجزها."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tippe auf eine freie Stunde, um sie zu buchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tap a free hour to book it."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tap a free hour to book it."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca una hora libre para reservarla."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca una hora libre para agendar."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toca una hora libre para agendar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Touchez une heure libre pour la réserver."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुक करने के लिए किसी खाली घंटे पर टैप करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ketuk jam kosong untuk memesannya."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tocca un'ora libera per prenotarla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toque em uma hora livre para agendar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Toque numa hora livre para fazer uma marcação."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu eklemek için boş bir saate dokunun."
+          }
+        }
+      }
+    },
     "calendar.error.unavailable" : {
       "comment" : "Calendar: the vault could not be opened.",
       "extractionState" : "manual",
@@ -252836,91 +252926,91 @@
       }
     },
     "treatmentFlow.camera.denied.message" : {
-      "comment" : "Camera denied: explanation",
+      "comment" : "Camera denied: explanation. iOS may restart the app when the camera permission changes in Settings; the visit form is saved as a draft before Settings opens (RT-13).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لالتقاط الصور هنا، يمكن السماح بالكاميرا من الإعدادات، أو إضافة صورة من المكتبة بدلًا من ذلك."
+            "value" : "لالتقاط الصور هنا، يمكن السماح بالكاميرا من الإعدادات. يبقى ما كُتب محفوظًا كمسودة، حتى إذا أُعيد تشغيل Bello Hub. ويمكن أيضًا إضافة صورة من المكتبة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um hier Fotos aufzunehmen, erlaube die Kamera in den Einstellungen oder füge stattdessen ein Foto aus deiner Mediathek hinzu."
+            "value" : "Um hier Fotos aufzunehmen, erlaube die Kamera in den Einstellungen. Was du geschrieben hast, bleibt als Entwurf gespeichert, auch wenn Bello Hub neu startet. Du kannst auch ein Foto aus deiner Mediathek hinzufügen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To take photos here, allow the camera in Settings, or add a photo from your library instead."
+            "value" : "To take photos here, allow the camera in Settings. What you wrote stays saved as a draft, even if Bello Hub restarts. You can also add a photo from your library."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "To take photos here, allow the camera in Settings, or add a photo from your library instead."
+            "value" : "To take photos here, allow the camera in Settings. What you wrote stays saved as a draft, even if Bello Hub restarts. You can also add a photo from your library."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para hacer fotos aquí, permite la cámara en Ajustes o añade una foto de tu biblioteca."
+            "value" : "Para hacer fotos aquí, permite la cámara en Ajustes. Lo que has escrito queda guardado como borrador, aunque Bello Hub se reinicie. También puedes añadir una foto de tu biblioteca."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes o agrega una foto de tu biblioteca."
+            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes. Lo que escribiste queda guardado como borrador, aunque Bello Hub se reinicie. También puedes agregar una foto de tu biblioteca."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes o agrega una foto de tu biblioteca."
+            "value" : "Para tomar fotos aquí, permite la cámara en Ajustes. Lo que escribiste queda guardado como borrador, aunque Bello Hub se reinicie. También puedes agregar una foto de tu biblioteca."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour prendre des photos ici, autorisez l’appareil photo dans Réglages ou ajoutez une photo depuis votre photothèque."
+            "value" : "Pour prendre des photos ici, autorisez l’appareil photo dans Réglages. Ce que vous avez écrit reste enregistré comme brouillon, même si Bello Hub redémarre. Vous pouvez aussi ajouter une photo depuis votre photothèque."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यहाँ फ़ोटो लेने के लिए सेटिंग्स में कैमरे की अनुमति दें, या लाइब्रेरी से फ़ोटो जोड़ें।"
+            "value" : "यहाँ फ़ोटो लेने के लिए सेटिंग्स में कैमरे की अनुमति दें। आपने जो लिखा है वह ड्राफ़्ट के रूप में सहेजा रहता है, भले ही Bello Hub दोबारा शुरू हो। आप लाइब्रेरी से भी फ़ोटो जोड़ सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Untuk mengambil foto di sini, izinkan kamera di Pengaturan, atau tambahkan foto dari pustaka."
+            "value" : "Untuk mengambil foto di sini, izinkan kamera di Pengaturan. Yang sudah kamu tulis tetap tersimpan sebagai draf, meski Bello Hub dimulai ulang. Kamu juga bisa menambahkan foto dari pustaka."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per scattare foto qui, consenti la fotocamera in Impostazioni o aggiungi una foto dalla libreria."
+            "value" : "Per scattare foto qui, consenti la fotocamera in Impostazioni. Quello che hai scritto resta salvato come bozza, anche se Bello Hub si riavvia. Puoi anche aggiungere una foto dalla libreria."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tirar fotos aqui, permita a câmera em Ajustes ou adicione uma foto da sua galeria."
+            "value" : "Para tirar fotos aqui, permita a câmera em Ajustes. O que você escreveu fica salvo como rascunho, mesmo que o Bello Hub reinicie. Você também pode adicionar uma foto da sua galeria."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para tirar fotografias aqui, permita a câmara em Definições ou adicione uma fotografia da sua biblioteca."
+            "value" : "Para tirar fotografias aqui, permita a câmara em Definições. O que escreveu fica guardado como rascunho, mesmo que o Bello Hub reinicie. Também pode adicionar uma fotografia da sua biblioteca."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Burada fotoğraf çekmek için Ayarlar’dan kameraya izin verin ya da kitaplığınızdan bir fotoğraf ekleyin."
+            "value" : "Burada fotoğraf çekmek için Ayarlar’dan kameraya izin verin. Yazdıklarınız, Bello Hub yeniden başlasa bile taslak olarak kayıtlı kalır. Kitaplığınızdan da fotoğraf ekleyebilirsiniz."
           }
         }
       }
