@@ -365,7 +365,17 @@ extension BookingSyncService {
 
     private func didAnswer(request id: String, _ answer: RescheduleOutcome) {
         switch answer {
-        case .accepted: update(request: id) { $0.status = .accepted }
+        case .accepted:
+            update(request: id) { $0.status = .accepted }
+            // Her own Accept is no news for her (JOURNEY-19): once the moved booking is read it leaves "Booking
+            // activity", as her other changes do.
+            if let bookingID = snapshot.rescheduleRequests.first(where: { $0.id == id })?.bookingId {
+                Task {
+                    await syncAsync()
+                    markSeen(bookingID: bookingID)
+                }
+                return
+            }
         case .declined: update(request: id) { $0.status = .declined }
         case .slotTaken: slotTaken.insert(id)
         }

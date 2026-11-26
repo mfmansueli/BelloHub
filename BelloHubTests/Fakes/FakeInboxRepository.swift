@@ -118,7 +118,15 @@ actor FakeInboxRepository: InboxRepository {
         guard let index = requests.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
         let outcome = accept ? (rescheduleOutcome ?? .accepted) : .declined
         switch outcome {
-        case .accepted: requests[index].status = .accepted
+        case .accepted:
+            requests[index].status = .accepted
+            // As the server does: the booking moves to the asked time and counts the move.
+            if let booking = bookings.firstIndex(where: { $0.id == requests[index].bookingId }) {
+                bookings[booking].startsAt = requests[index].requestedStart
+                bookings[booking].endsAt = requests[index].requestedEnd
+                bookings[booking].rescheduleCount += 1
+                bookings[booking].updatedAt = TestClock.now
+            }
         case .declined: requests[index].status = .declined
         case .slotTaken: break
         }
