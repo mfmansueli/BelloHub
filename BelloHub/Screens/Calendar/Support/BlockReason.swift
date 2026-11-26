@@ -12,6 +12,7 @@ enum BlockReason: String, CaseIterable, Identifiable, Sendable {
     case family
     case course
     case holiday
+    case publicHoliday
     case other
 
     var id: String { rawValue }
@@ -22,6 +23,7 @@ enum BlockReason: String, CaseIterable, Identifiable, Sendable {
         case .family: LocalizedStringResource("blockTime.reason.family", defaultValue: "Family")
         case .course: LocalizedStringResource("blockTime.reason.course", defaultValue: "Course or event")
         case .holiday: LocalizedStringResource("blockTime.reason.holiday", defaultValue: "Vacation")
+        case .publicHoliday: LocalizedStringResource("blockTime.reason.publicHoliday", defaultValue: "Public holiday")
         case .other: LocalizedStringResource("blockTime.reason.other", defaultValue: "Other")
         }
     }

@@ -256,7 +256,7 @@
   ],
   [
    "blockTime.reason.holiday",
-   "Block time: reason chip for her own time off; the same word as availability.dayOff.kind.vacation in every localization (en-GB says Holiday).",
+   "Block time: reason chip for her own time off; the same word as availability.dayOff.kind.vacation in every localization (en-GB says Holiday). Sits next to blockTime.reason.publicHoliday, so the two must read as different things.",
    "Vacation",
    "Férias",
    "Férias",
@@ -269,6 +269,22 @@
    "Cuti",
    "अवकाश",
    "إجازة"
+  ],
+  [
+   "blockTime.reason.publicHoliday",
+   "Block time: reason chip for a public holiday she closes on (D72); next to blockTime.reason.holiday (her own vacation). en-GB keeps Public holiday: it also serves Australia, New Zealand, South Africa and India, where Bank holiday is not said.",
+   "Public holiday",
+   "Feriado",
+   "Feriado",
+   "Día festivo",
+   "Festivo",
+   "Giorno festivo",
+   "Jour férié",
+   "Feiertag",
+   "Resmî tatil",
+   "Libur nasional",
+   "सार्वजनिक अवकाश",
+   "عطلة رسمية"
   ],
   [
    "blockTime.reason.other",
