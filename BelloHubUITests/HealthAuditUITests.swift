@@ -58,7 +58,10 @@ final class HealthAuditUITests: XCTestCase {
             try audit(app, "\(tag) consent sheet, not signed")
             app.tapButton("consent.saveButton")
             let consent = app.button(withPrefix: "health.consent.")
-            XCTAssertTrue(consent.waitForExistence(timeout: 20), "\(tag) consent row")
+            // At AX5 in Arabic the new health form row pushes the consents below the fold, and the list only has
+            // the rows near the screen in its tree.
+            XCTAssertTrue(consent.waitForExistence(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
+            app.bringIntoView(consent)
             try audit(app, "\(tag) consents")
             consent.tap()
             XCTAssertTrue(app.buttons["consent.deleteButton"].waitForExistence(timeout: 15), "\(tag) consent edit")
