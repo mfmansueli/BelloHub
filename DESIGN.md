@@ -1015,7 +1015,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Before you start**: the service's photo reminder as a notice; "No consent" and "No patch test" open the client's
   health on that form.
 - **Follow-ups**: Book keeps the service of the last visit. "Your day" opens Calendar on today; "Running late?" on Home
-  only for a visit today.
+  only for a visit today. A client both due and away for months is one Not back row.
+- **Closing the day** (JOURNEY-04): the evening notification "Close your day" counts the day's visits still open plus
+  the records owed, after her last visit and never before 19:00, and lands on Visits to close; visits to close and
+  records owed count in the Alerts badge; an unclosed visit stays listed for a year.
+- **Message sheet** (JOURNEY-13): Aftercare chosen before the booked end shows an info line under the preview with the
+  time the check-in link can go.
 
 ## Empty, loading and error states
 
