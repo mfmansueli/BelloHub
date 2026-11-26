@@ -20,11 +20,14 @@ final class RescheduleRequestViewModel {
     @ObservationIgnored private let sync: BookingSyncService
     @ObservationIgnored private let appointments: AppointmentService?
     @ObservationIgnored private let timeBlocks: TimeBlockService?
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    @ObservationIgnored private let toasts: ToastService?
 
     init(
         requestID: String, sync: BookingSyncService, appointments: AppointmentService? = nil,
-        timeBlocks: TimeBlockService? = nil
+        timeBlocks: TimeBlockService? = nil, toasts: ToastService? = nil
     ) {
+        self.toasts = toasts
         self.requestID = requestID
         self.sync = sync
         self.appointments = appointments
@@ -87,5 +90,13 @@ final class RescheduleRequestViewModel {
     func refreshAsync() async {
         await sync.syncAsync()
         await loadAsync()
+    }
+
+    /// Her answer reached the server: the notice shows it; VoiceOver hears it with the success haptic (I08, I09).
+    func phaseChanged(from old: InboxRequestPhase, to new: InboxRequestPhase) {
+        guard let line = RequestOutcomeAnnouncement.line(
+            from: old, to: new, request: .reschedule, clientHasEmail: booking?.client.email?.isEmpty == false
+        ) else { return }
+        toasts?.announce(line.text, haptic: true)
     }
 }

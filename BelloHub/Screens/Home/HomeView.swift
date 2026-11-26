@@ -21,6 +21,7 @@ struct HomeView: View {
     @Environment(MailboxService.self) private var mailbox: MailboxService?
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -28,7 +29,7 @@ struct HomeView: View {
             viewModel: HomeViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue, inbox: inbox,
                 permissions: permissions, notifications: notifications, publishing: publishing,
-                mailbox: mailbox, registration: registration, subscription: subscription
+                mailbox: mailbox, registration: registration, subscription: subscription, toasts: toasts
             ),
             settings: settings
         )

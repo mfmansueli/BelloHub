@@ -16,6 +16,7 @@ struct NotificationOfferSection: View {
 
     @Environment(PermissionService.self) private var permissions: PermissionService?
     @Environment(NotificationService.self) private var notifications: NotificationService?
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     private var shows: Bool {
         guard let permissions else { return false }
@@ -37,9 +38,20 @@ struct NotificationOfferSection: View {
         .task { await permissions?.refresh() }
     }
 
+    /// I31: a no makes the card leave; a toast says notifications are off, with Settings.
     private func turnOn() {
         Task {
-            guard await permissions?.request(.notifications) == .granted else { return }
+            guard let permissions else { return }
+            guard await permissions.request(.notifications) == .granted else {
+                toasts?.show(
+                    String(interface: LocalizedStringResource(
+                        "toast.home.notificationsOff", defaultValue: "Notifications are off"
+                    )),
+                    kind: .problem, feedback: .needsAttention,
+                    action: ToastAction(.settings) { SystemSettingsOpener().openSettings() }
+                )
+                return
+            }
             await notifications?.reschedule()
         }
     }

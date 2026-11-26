@@ -17,6 +17,7 @@ struct PaywallSheet: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(SubscriptionService.self) private var subscription
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         NavigationStack {
@@ -29,8 +30,14 @@ struct PaywallSheet: View {
                 }
         }
         .presentationBackground(Palette.bg)
+        // I38: the sheet closes by itself after a purchase or a restore; the toast lands on the screen beneath.
+        .toastHost(inPresentation: true)
         .onChange(of: subscription.hasActivePlan) { _, active in
-            if active { dismiss() }
+            guard active else { return }
+            toasts?.showOnReturn(String(interface: LocalizedStringResource(
+                "toast.plan.active", defaultValue: "Plan active"
+            )))
+            dismiss()
         }
     }
 }

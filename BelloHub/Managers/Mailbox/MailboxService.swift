@@ -25,8 +25,9 @@ import Observation
 @Observable
 final class MailboxService {
     /// Check-ins and data requests opened on the phone, waiting for her. In memory only (a check-in may carry a photo).
-    private(set) var messages: [MailboxMessage] = []
-    private(set) var undecryptable: [UndecryptableItem] = []
+    /// Set only here and by +Answers (her answers to them).
+    var messages: [MailboxMessage] = []
+    var undecryptable: [UndecryptableItem] = []
     /// Forms imported and not yet opened from the inbox.
     private(set) var imports: [HealthFormImport] = []
     /// JOURNEY-01: what she did about each open data request, by item id (+DataRequests).
@@ -40,6 +41,8 @@ final class MailboxService {
     @ObservationIgnored private var serverAlerts = false
     /// The items whose server alert is in Notification Center, read once per sync.
     @ObservationIgnored private var deliveredAlerts: Set<String> = []
+    /// TS-04: who hears an acknowledgement refused for good, by action id (+DataRequests' `didFinish`).
+    @ObservationIgnored var refusalHandlers: [UUID: @MainActor () -> Void] = [:]
     private(set) var isSyncing = false
     private(set) var errorMessage: String?
 
@@ -320,9 +323,6 @@ final class MailboxService {
     /// The service's clock, for +DataRequests.
     func currentDate() -> Date { now() }
 
-    /// The server writes still waiting in the queue (observed), for +DataRequests (D74).
-    var pendingWriteIDs: Set<UUID> { Set(queue.pending.map(\.id)) }
-
     /// Kept per user at once; internal so +DataRequests saves its steps the same way.
     func persist() {
         guard let userID else { return }
@@ -347,20 +347,6 @@ extension MailboxService {
         persist()
     }
 
-    /// She dealt with a check-in or a data request: it leaves the inbox and the server.
-    func markHandled(messageID: String) {
-        noteAnswered(messageID: messageID)
-        messages.removeAll { $0.id == messageID }
-        queue.enqueue(.acknowledgeMailboxItem(itemId: messageID))
-    }
-
-    /// She gave up on an item that does not open: it leaves the list and the server.
-    func dismissUndecryptable(id: String) {
-        undecryptable.removeAll { $0.id == id }
-        persist()
-        queue.enqueue(.acknowledgeMailboxItem(itemId: id))
-    }
-
     /// She opened the imported forms from the inbox.
     func markImportsSeen() {
         imports = []
@@ -371,12 +357,6 @@ extension MailboxService {
     func markImportSeen(id: String) {
         imports.removeAll { $0.id == id }
         persist()
-    }
-
-    /// She chose the client of a check-in or a request (or confirmed who it looked like, D82). In memory.
-    func assign(messageID: String, to clientID: UUID) {
-        guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return }
-        messages[index].apply(MailboxClientFinding(match: MailboxClientMatch(clientID: clientID)))
     }
 
     /// A health form that matched no client: she chose the client, so it is opened again and imported into that
