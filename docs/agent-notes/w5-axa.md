@@ -13,7 +13,7 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 | Clipped-text audit no longer skips Arabic and Devanagari (`TallScript`: only the Latin-metrics forecast is left) | done | 89797bcd | rules tests |
 | Dead `onboarding.permissions.continueButton` fallback removed (ImportAuditUITests) | done | 89797bcd | |
 | Deeper large text (P9): `LargerTextUITests` | done | second commit | probe run: 5 of 6 green, Add client reach was the toolbar capsule (fixed in the check) |
-| `CommonTasksAccessibilityUITests` | done | second commit | probe with `-uiDark`: 4 of 5 green, T7 a focus race in `type(_:intoField:)` (fixed: second tap) |
+| `CommonTasksAccessibilityUITests` | done | second commit | run 3 with `-uiDark`: 4 of 5 green; T7 passes on "iPhone 17e" (and ClientsUITests with it) but not on "iPhone 18 Pro", where no second text field ever takes focus: a simulator state, not the test (see below) |
 | `scripts/check-accessibility.sh` in `test.sh fast`, `check-warnings.sh`; baseline `scripts/accessibility-baseline.txt` | done | second commit | `--self-test` |
 | `scripts/accessibility-report.py` (groups the `A11Y-FINDING` lines of a bundle, or of a stopped run's staged output) | done | | |
 | Findings list for F1 and F2: docs/plans/accessibility-findings.md (F1-02, F1-03; F2-01..05, F2-08..18; D-01; four withdrawn), the same ids in `AccessibilityFindings.known` | done | | report runs 1 and 2 (all 17 suites, five localizations, both sizes) |
@@ -56,6 +56,10 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 - **The design catalog's Dynamic Type audit is off**: the catalog pins its own text size (its size switch).
 - **Avatar initials** (one to three capitals in a square of at most 64 pt) may keep their size: `View+FixedAvatarText`
   caps them on purpose so they fit the circle.
+- **Typing tests on "iPhone 18 Pro" fail on this Mac**: after the first field, no text field takes keyboard focus
+  (ClientsUITests fails the same way there, and both pass on "iPhone 17e"). The audits do not type much and ran
+  there; T7 and anything that fills a form run on the project's default simulator. A retry in `type(_:intoField:)` did
+  not help and was taken out again (it slowed every typed field).
 - **Report runs stay under two hours each**: a detached command is stopped at two hours, and a stopped run leaves no
   action log; `accessibility-report.py` then reads the runners' output under the bundle's `Staging/`.
 - **Audit localizations everywhere**: Account (was `en`, `ar`), the time-zone notice (was `en`, `pt-BR`) and the S12
@@ -71,13 +75,12 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 - `scripts/test.sh`, `scripts/check-warnings.sh`: one line each to run `check-accessibility.sh`.
 - `Config/TestPlans/UISmoke.xctestplan`: the two new slow suites skipped.
 - `docs/13-TESTING-QUALITY.md` section 3: the shared audit and the gate.
-- `BelloHubUITests/Support/XCUIApplication+Onboarding.swift` (mine, Support): `type(_:intoField:)` taps again when
-  the first tap gave no focus.
 - `BelloHubUITests/Support/XCUIApplication+Records.swift` (Support): `chooseRecordMenuItem` scrolls the menu at AX5
   (Export was below the fold, RecordAudit at AX5 failed on it).
 - `BelloHubUITests/Support/XCUIApplication+Clients.swift` (Support): `waitForClientRow`, used by ClientsAudit and the
   S12 walk at AX5, where the cards above the lazy list push every row out of the tree.
 - `docs/plans/accessibility-findings.md` (new): the F1, F2 and D findings.
+- `docs/flows/backlog.md`: a new section with rows A11Y-01..03 pointing at the findings.
 
 ## Keys for the copywriter
 
