@@ -60,6 +60,8 @@ struct AddOnEditorSheet: View {
             .onAppear { isFocused = mode.addOn == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // Its host makes "Add-on saved" wait until the sheet has closed, so it lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .discardChangesDialog(
@@ -184,7 +186,7 @@ struct AddOnEditorSheet: View {
 
     private func delete(_ addOn: AddOn) {
         Task {
-            if await viewModel.delete(addOn) { dismiss() }
+            if await viewModel.delete(addOn, inEditor: true) { dismiss() }
         }
     }
 }
