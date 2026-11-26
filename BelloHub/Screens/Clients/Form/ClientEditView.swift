@@ -42,9 +42,13 @@ struct ClientEditView: View {
         onOpenExisting: @escaping (UUID) -> Void, onMerged: @escaping () -> Void,
         onDeleted: @escaping () -> Void = {}
     ) {
+        var networkWaits: (@MainActor () -> Bool)?
+        if let outbound {
+            networkWaits = { outbound.waitsForNetwork }
+        }
         _viewModel = State(initialValue: ClientFormViewModel(
             mode: .edit(clientID: clientID), registrar: registrar, vault: vault, profile: profile, regions: regions,
-            toasts: toasts, networkWaits: outbound.map { queue in { queue.waitsForNetwork } }
+            toasts: toasts, networkWaits: networkWaits
         ))
         self.toasts = toasts
         self.vault = vault
