@@ -22,7 +22,7 @@ All writes by Functions with the Admin SDK except where "owner" is stated. Docum
 
 - `accounts/{uid}`: `phone`, `slug`, `countryCode`, `locale`, `plan {state, expiresAt, source}`, `inboxKeyring [{keyId, pub, createdAt, retiredAt?}]`, `deletion {requestedAt?}`, `createdAt`. Owner may update only `locale` and device-related non-sensitive fields; plan and deletion are function-only.
 - `slugs/{slug}`: `ownerUid` (unique claim; created in a transaction by `claimSlug`).
-- `publicProfiles/{slug}`: published snapshot (see `05`). Owner writes through `publishProfile` (validated and sanitized, size-limited, rule texts per locale, `inboxKey`). Public read.
+- `publicProfiles/{slug}`: published snapshot (see `05`). Owner writes through `publishProfile` (validated and sanitized, size-limited, rule texts per locale, `inboxKey`). No direct client read (wave 5 SC-01): the page and the app read it through the rate-limited `getPublicPage`.
 - `availability/{uid}`: weekly rules, breaks, days off, `bufferMinutes`, `minNoticeHours`, `maxDaysAhead`, `slotStepMinutes` and `compactDay` (D56, optional: 15 and on when absent), `busy [{start, end, kind}]` (an appointment may carry its `prepMinutes`, `cleanupMinutes`, `processingStartMinutes`, `processingMinutes`), `timeZoneID`, `updatedAt`. Function-only read (the page calls `getSlots`).
 - `bookings/{bookingId}`: `ownerUid`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `status` (`confirmed`, `pendingApproval`, `cancelledByClient`, `cancelledByPro`, `declined`, `completed`, `noShow`), `client {name, phone, email?, locale}`, `manageTokenHash`, `origin`, `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `createdAt`, `purgeAt` (= `endsAt` + 7 days). Owner reads through query by `ownerUid`; the client only via functions with the token.
 - `holds/{id}`: `ownerUid`, `startsAt`, `endsAt`, `expiresAt` (5 min), `sessionKeyHash`. Firestore TTL on `expiresAt`.
@@ -79,7 +79,7 @@ service cloud.firestore {
   match /databases/{db}/documents {
     function isOwner(uid) { return request.auth != null && request.auth.uid == uid; }
     match /{document=**} { allow read, write: if false; }
-    match /publicProfiles/{slug} { allow read: if true; allow write: if false; }   // writes only via function (validated)
+    match /publicProfiles/{slug} { allow read, write: if false; }   // read through getPublicPage, written by publishProfile
     match /accounts/{uid} { allow read: if isOwner(uid);
       allow update: if isOwner(uid) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['locale']); }
     match /bookings/{id} { allow read: if request.auth != null && resource.data.ownerUid == request.auth.uid; allow write: if false; }
