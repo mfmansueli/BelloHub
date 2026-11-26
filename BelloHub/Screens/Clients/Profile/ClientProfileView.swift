@@ -115,8 +115,8 @@ struct ClientProfileView: View {
                 }
                 .buttonStyle(.belloPrimary)
                 .accessibilityIdentifier("clientRecord.registerButton")
-                if let plan = snapshot.plan {
-                    SessionPlanCard(plan: plan, formatters: formatters)
+                ClientPlansSection(snapshot: snapshot, formatters: formatters) { plan in
+                    onOpen(.sessionPlan(clientID: client.id, planID: plan.id))
                 }
                 ClientRecordSectionPicker(selection: $viewModel.section)
                     .padding(.top, Spacing.sm)
@@ -175,6 +175,10 @@ struct ClientProfileView: View {
                 Label { Text("clientRecord.menu.book") } icon: { Image(icon: .calendar) }
             }
             .accessibilityIdentifier("clientRecord.menu.book")
+            Button { onOpen(.sessionPlan(clientID: clientID, planID: nil)) } label: {
+                Label { Text("clientRecord.menu.newPlan") } icon: { Image(icon: .repeatArrows) }
+            }
+            .accessibilityIdentifier("clientRecord.menu.newPlan")
             Button {
                 onAgendaSheet(.clientMessage(.init(clientID: clientID, kind: .healthForm(appointmentID: nil))))
             } label: {

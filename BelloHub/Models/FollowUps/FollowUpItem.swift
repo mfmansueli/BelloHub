@@ -19,8 +19,12 @@ struct FollowUpItem: Identifiable, Equatable, Sendable {
     var appointmentID: UUID?
     var recordID: UUID?
     var serviceName: String?
-    /// The service a return or a "not back" is about, so "Book" keeps it (WORK-16).
+    /// The service "Book" starts with: the one a return or a "not back" is about (WORK-16), or a plan's service.
     var serviceID: UUID?
+    /// The treatment plan a booking from this reason belongs to (D62-9).
+    var sessionPlanID: UUID?
+    /// The day "Book" opens on: the day the plan's session became due (New appointment opens today when that is past).
+    var suggestedDay: Date?
     var delivery: MessageDeliveryState = .readyToSend
 
     var id: String { occurrence }

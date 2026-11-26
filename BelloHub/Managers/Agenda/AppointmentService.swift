@@ -208,6 +208,17 @@ final class AppointmentService {
         }
     }
 
+    /// Puts a visit in one of the client's treatment plans, or takes it out (D62-9). Kept on the iPhone: the booking
+    /// page never hears of plans, so a link visit's booking is not touched.
+    @discardableResult
+    func setSessionPlan(id: UUID, planID: UUID?) async throws -> Appointment {
+        try await change(id) {
+            var visit = $0
+            visit.sessionPlanID = planID
+            return visit
+        }
+    }
+
     /// Records that she says she sent the reminder herself (routine-a item 6). The app never sees WhatsApp, so this is
     /// her statement, kept apart from `reminderSentAt` (the chat was opened) and shown as "marked as sent by you".
     /// D62-8 "She confirmed": the client said yes to her (on WhatsApp, in person). A visit from her link tells the

@@ -14,7 +14,7 @@ extension View {
             case .weekGlance: WeekGlanceView()
             case .followUps(let filter): FollowUpsView(filter: filter)
             case .winBack: FollowUpsView(filter: .notBack)
-            case .sessionPlan(let clientID): SessionPlanView(clientID: clientID)
+            case .sessionPlan(let clientID, let planID): SessionPlanView(clientID: clientID, planID: planID)
             case .noShowHistory(let clientID): NoShowHistoryView(clientID: clientID)
             case .bookingRequest(let id): BookingRequestView(bookingID: id)
             case .rescheduleRequest(let id): RescheduleRequestView(requestID: id)

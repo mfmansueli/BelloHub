@@ -5,24 +5,50 @@
 
 import SwiftUI
 
-/// The body of 4.8: the plan's name, how many sessions and how far apart, the timeline those numbers give, and whether
-/// she wants a reminder to rebook. No prices: only the rhythm.
+/// The body of 4.8, a treatment plan (D62-9). A new plan is its form, with the timeline the numbers would give. A
+/// stored plan shows where the client is first (the timeline), then its details; the one primary action is "Book
+/// session n" while the plan runs and the form is saved, "Save" while she edits. Finishing, stopping and resuming are
+/// in the toolbar menu. No prices, no advice: only the rhythm she chose.
 struct SessionPlanContentView: View {
     @State private var viewModel: SessionPlanViewModel
+    @State private var agendaSheet: AgendaSheet?
+    @State private var confirmsStop = false
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService) {
+    init(
+        clientID: UUID, planID: UUID?, vault: VaultService, appointments: AppointmentService, profile: ProfileService
+    ) {
         _viewModel = State(initialValue: SessionPlanViewModel(
-            clientID: clientID, vault: vault, appointments: appointments, profile: profile
+            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
         ))
     }
+
+    private var formatters: Formatters { viewModel.business.formatters(displayLocale: locale) }
 
     var body: some View {
         content
             .background(Palette.bg)
-            .navigationTitle(Text("sessionPlan.title"))
+            .navigationTitle(Text(viewModel.isNew ? "sessionPlan.newTitle" : "sessionPlan.title"))
             .navigationBarTitleDisplayMode(.inline)
-            .task { await viewModel.loadAsync() }
+            .toolbar {
+                if viewModel.existing != nil {
+                    ToolbarItem(placement: .topBarTrailing) { actionsMenu }
+                }
+            }
+            .task {
+                await viewModel.loadAsync()
+                viewModel.startListening()
+            }
+            .onDisappear { viewModel.stopListening() }
+            .agendaSheet(item: $agendaSheet)
+            .confirmationDialog(Text("sessionPlan.stop.confirm.title"), isPresented: $confirmsStop,
+                                titleVisibility: .visible) {
+                Button(role: .destructive) { viewModel.end(.stopped) } label: { Text("sessionPlan.stop") }
+                    .accessibilityIdentifier("sessionPlan.stop.confirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("sessionPlan.stop.confirm.message")
+            }
     }
 
     // MARK: - States
@@ -31,10 +57,16 @@ struct SessionPlanContentView: View {
     private var content: some View {
         if viewModel.client != nil {
             form
+        } else if viewModel.isMissing {
+            EmptyState(
+                icon: .repeatArrows, title: Text("sessionPlan.missing.title"),
+                message: Text("sessionPlan.missing.message")
+            )
+            .accessibilityIdentifier("sessionPlan.missing")
+            .frame(maxHeight: .infinity)
         } else {
             VisitStateView(
-                prefix: "sessionPlan", isMissing: viewModel.isMissing, errorMessage: viewModel.errorMessage,
-                retry: viewModel.load
+                prefix: "sessionPlan", isMissing: false, errorMessage: viewModel.errorMessage, retry: viewModel.load
             )
         }
     }
@@ -44,29 +76,23 @@ struct SessionPlanContentView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                if viewModel.isNew {
+                    Text("sessionPlan.subtitle").font(Typography.body).foregroundStyle(Palette.ink2)
+                }
+                statusNotice
                 if let message = viewModel.saveErrorMessage {
                     ErrorNotice(
                         message: message, actionTitle: "appointment.error.dismiss", action: viewModel.dismissSaveError
                     )
                     .accessibilityIdentifier("sessionPlan.saveError")
                 }
-                BelloTextField(
-                    title: "sessionPlan.name", text: $viewModel.draft.name, prompt: "sessionPlan.name.prompt",
-                    errorMessage: nil, identifier: "sessionPlan.nameField"
-                )
-                steppers
-                timeline
-                ToggleRow(
-                    title: LocalizedStringResource("sessionPlan.remind").resolved(in: locale),
-                    subtitle: LocalizedStringResource("sessionPlan.remind.detail").resolved(in: locale),
-                    isOn: $viewModel.draft.remindToRebook, identifier: "sessionPlan.remindToggle"
-                )
-                .belloCard(cornerRadius: Radius.tile)
-                if viewModel.isFinished {
-                    Button { viewModel.startNewPlan() } label: { Text("sessionPlan.startNew") }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("sessionPlan.startNewButton")
+                if viewModel.isNew {
+                    SessionPlanFormFields(viewModel: viewModel)
+                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                } else {
+                    SessionPlanTimelineCard(progress: viewModel.timeline, formatters: formatters)
+                    SectionHeader(title: "sessionPlan.details")
+                    SessionPlanFormFields(viewModel: viewModel)
                 }
             }
             .padding(.horizontal, Spacing.gutter)
@@ -74,110 +100,115 @@ struct SessionPlanContentView: View {
         }
         .scrollDismissesKeyboard(.interactively)
         .accessibilityIdentifier("sessionPlan.form")
-        .safeAreaInset(edge: .bottom) { saveButton }
+        .safeAreaInset(edge: .bottom) { bottomBar }
     }
 
-    private var steppers: some View {
-        let formatters = viewModel.business.formatters(displayLocale: locale)
-        return VStack(spacing: 0) {
-            Stepper(value: $viewModel.draft.totalSessions, in: SessionPlanRules.sessionRange) {
-                labeled("sessionPlan.sessions", value: formatters.number(viewModel.draft.totalSessions))
+    /// Why a stored plan has nothing to book: it ended (with Resume), or every session is done (with Mark as finished).
+    @ViewBuilder
+    private var statusNotice: some View {
+        switch viewModel.status {
+        case .finished, .stopped:
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                InlineNotice(style: .info, title: endedTitle, message: Text("sessionPlan.ended.message"))
+                Button { viewModel.resume() } label: { Text("sessionPlan.resume") }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("sessionPlan.resumeButton")
             }
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.sessionsStepper")
-            Rectangle().fill(Palette.hairline).frame(height: 1).padding(.vertical, Spacing.sm).accessibilityHidden(true)
-            Stepper(value: $viewModel.draft.intervalWeeks, in: SessionPlanRules.intervalWeekRange) {
-                labeled("sessionPlan.interval", value: formatters.weeks(viewModel.draft.intervalWeeks))
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("sessionPlan.endedNotice")
+        case .allDone:
+            VStack(alignment: .leading, spacing: Spacing.sm) {
+                InlineNotice(style: .info, title: "sessionPlan.allDone.title",
+                             message: "sessionPlan.allDone.message")
+                Button { viewModel.end(.finished) } label: { Text("sessionPlan.finish") }
+                    .buttonStyle(.belloSecondary)
+                    .accessibilityIdentifier("sessionPlan.finishButton")
             }
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("sessionPlan.intervalStepper")
-        }
-        .padding(Spacing.md)
-        .belloCard(cornerRadius: Radius.tile)
-    }
-
-    private func labeled(_ title: LocalizedStringKey, value: String) -> some View {
-        VStack(alignment: .leading, spacing: Spacing.xxs) {
-            Text(title).font(Typography.meta).foregroundStyle(Palette.ink2)
-            Text(verbatim: value).font(Typography.bodyStrong).foregroundStyle(Palette.ink).motionNumber(value)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("sessionPlan.allDoneNotice")
+        case .active, nil:
+            EmptyView()
         }
     }
 
-    // MARK: - Timeline
+    /// "Finished on 12 May" / "Stopped on 12 May".
+    private var endedTitle: Text {
+        let day = viewModel.existing?.endedAt.map(formatters.shortDate) ?? ""
+        let resource: LocalizedStringResource = viewModel.status == .finished
+            ? LocalizedStringResource("sessionPlan.ended.finished", defaultValue: "Finished on \(day)")
+            : LocalizedStringResource("sessionPlan.ended.stopped", defaultValue: "Stopped on \(day)")
+        return Text(resource.localized(in: locale))
+    }
 
-    private var timeline: some View {
-        let formatters = viewModel.business.formatters(displayLocale: locale)
-        let progress = viewModel.timeline
-        return VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text("sessionPlan.timeline").font(Typography.section).foregroundStyle(Palette.ink)
-                .accessibilityAddTraits(.isHeader)
-            VStack(spacing: 0) {
-                ForEach(Array(progress.steps.enumerated()), id: \.element.number) { index, step in
-                    if index > 0 {
-                        Rectangle().fill(Palette.hairline).frame(height: 1).accessibilityHidden(true)
-                    }
-                    stepRow(step, formatters: formatters)
+    /// Finish, stop or resume: what she does to the plan as a whole, out of the way.
+    private var actionsMenu: some View {
+        Menu {
+            switch viewModel.status {
+            case .active:
+                Button { viewModel.end(.finished) } label: {
+                    Label { Text("sessionPlan.finish") } icon: { Image(icon: .checkCircle) }
                 }
-            }
-            .padding(.horizontal, Spacing.md)
-            .belloCard(cornerRadius: Radius.tile)
-        }
-        .accessibilityIdentifier("sessionPlan.timeline")
-    }
-
-    private func stepRow(_ step: SessionPlanProgress.Step, formatters: Formatters) -> some View {
-        HStack(spacing: Spacing.row) {
-            Image(icon: step.state == .done ? .check : .clock)
-                .font(.system(size: 14, weight: .semibold))
-                .foregroundStyle(color(of: step.state))
-                .frame(width: 24)
-                .accessibilityHidden(true)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(LocalizedStringResource(
-                    "sessionPlan.step", defaultValue: "Session \(step.number)"
-                ).localized(in: locale))
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                if let date = step.date {
-                    Text(verbatim: formatters.shortDate(date)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                .accessibilityIdentifier("sessionPlan.menu.finish")
+                Button(role: .destructive) { confirmsStop = true } label: {
+                    Label { Text("sessionPlan.stop") } icon: { Image(icon: .close) }
                 }
+                .accessibilityIdentifier("sessionPlan.menu.stop")
+            case .allDone:
+                Button { viewModel.end(.finished) } label: {
+                    Label { Text("sessionPlan.finish") } icon: { Image(icon: .checkCircle) }
+                }
+                .accessibilityIdentifier("sessionPlan.menu.finish")
+            case .finished, .stopped:
+                Button { viewModel.resume() } label: {
+                    Label { Text("sessionPlan.resume") } icon: { Image(icon: .repeatArrows) }
+                }
+                .accessibilityIdentifier("sessionPlan.menu.resume")
+            case nil:
+                EmptyView()
             }
-            Spacer(minLength: Spacing.sm)
-            Text(label(of: step.state)).font(Typography.metaStrong).foregroundStyle(color(of: step.state))
+        } label: {
+            Image(icon: .ellipsis)
+                .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
-        .padding(.vertical, Spacing.row)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("sessionPlan.step.\(step.number)")
+        .accessibilityLabel(Text("sessionPlan.menu.label"))
+        .accessibilityIdentifier("sessionPlan.menu")
     }
 
-    private func color(of state: SessionStepState) -> Color {
-        switch state {
-        case .done: Palette.sageText
-        case .current: Palette.roseText
-        case .upcoming: Palette.ink2
-        }
-    }
+    // MARK: - Bottom bar
 
-    private func label(of state: SessionStepState) -> LocalizedStringKey {
-        switch state {
-        case .done: "sessionPlan.state.done"
-        case .current: "sessionPlan.state.current"
-        case .upcoming: "sessionPlan.state.upcoming"
+    @ViewBuilder
+    private var bottomBar: some View {
+        Group {
+            if let session = viewModel.sessionToBook, let sheet = viewModel.bookingSheet {
+                Button { agendaSheet = sheet } label: {
+                    Label {
+                        Text(LocalizedStringResource("sessionPlan.book", defaultValue: "Book session \(session)")
+                            .localized(in: locale))
+                    } icon: { Image(icon: .calendar) }
+                }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("sessionPlan.bookButton")
+            } else if viewModel.hasChanges || viewModel.isNew || viewModel.didSave {
+                saveButton
+            }
         }
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.vertical, Spacing.md)
+        .background(Palette.bg)
     }
 
     private var saveButton: some View {
         Button { viewModel.save() } label: {
             if viewModel.isSaving {
                 ProgressView()
+            } else if viewModel.didSave, !viewModel.hasChanges {
+                Text("sessionPlan.saved")
             } else {
-                Text(viewModel.didSave ? "sessionPlan.saved" : "sessionPlan.save")
+                Text(viewModel.isNew ? "sessionPlan.save" : "sessionPlan.saveChanges")
             }
         }
         .buttonStyle(.belloPrimary)
-        .disabled(!viewModel.canSave || viewModel.didSave)
-        .padding(.horizontal, Spacing.gutter)
-        .padding(.vertical, Spacing.md)
-        .background(Palette.bg)
+        .disabled(!viewModel.canSave)
         .accessibilityIdentifier("sessionPlan.saveButton")
     }
 }

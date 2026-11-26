@@ -6,17 +6,21 @@
 import Foundation
 import Observation
 
-/// State and actions of a client's session plan (4.8): the plan in progress (or a new one), its form and the timeline
-/// the numbers produce. The timeline reads the client's completed visits, so changing the number of sessions or the
-/// weeks between them moves the dates at once.
+/// State and actions of one treatment plan (4.8, D62-9): a new plan for a client, or one she already has. The form
+/// (service, sessions, weeks between them, sessions done before, her notes, the rebook reminder), the timeline the
+/// numbers and the linked visits give, "Book session n" with the plan's day, and finishing, stopping or resuming it.
+/// It reads the vault again on every change, so a session booked from here shows as booked at once.
 @MainActor
 @Observable
 final class SessionPlanViewModel {
     let clientID: UUID
     private(set) var client: Client?
-    /// The stored plan being edited; nil while she writes a new one.
+    /// The stored plan; nil while she writes a new one.
     private(set) var existing: SessionPlan?
     private(set) var appointments: [Appointment] = []
+    private(set) var marks: [RecordMark] = []
+    /// Her active services, plus the plan's own when it was switched off since.
+    private(set) var services: [Service] = []
     private(set) var business: AgendaBusinessContext
     private(set) var isLoading = true
     private(set) var isMissing = false
@@ -29,17 +33,23 @@ final class SessionPlanViewModel {
         didSet { if draft != oldValue { didSave = false } }
     }
 
+    private let planID: UUID?
     private let vault: VaultService
     private let appointmentService: AppointmentService
     private let profile: ProfileService
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
+    /// She moved the weeks stepper herself: picking a service no longer replaces them with the service's interval.
+    private var intervalChosen = false
+    private let listeners = TaskBag()
 
     init(
-        clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
-        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
+        clientID: UUID, planID: UUID? = nil, vault: VaultService, appointments: AppointmentService,
+        profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
+        makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
+        self.planID = planID
         self.vault = vault
         appointmentService = appointments
         self.profile = profile
@@ -50,22 +60,54 @@ final class SessionPlanViewModel {
 
     // MARK: - Derived
 
-    var canSave: Bool {
-        !isSaving && SessionPlanRules.canSave(draft)
+    var isNew: Bool { existing == nil }
+
+    /// The form differs from what is stored (always true for a new plan).
+    var hasChanges: Bool {
+        existing.map { draft != SessionPlanDraft(plan: $0) } ?? true
     }
 
+    var canSave: Bool {
+        !isSaving && hasChanges && SessionPlanRules.canSave(draft)
+    }
+
+    /// The steps the draft would give, drawn from the visits linked to the plan, so changing a number moves the dates
+    /// at once.
     var timeline: SessionPlanProgress {
-        SessionPlanRules.timeline(
-            for: draft, existing: existing, appointments: appointments, now: now(), calendar: business.calendar
+        let plan = SessionPlanRules.plan(
+            from: draft, clientID: clientID, existing: existing, services: services, now: now(),
+            id: existing?.id ?? clientID
+        )
+        return SessionPlanProgress.make(
+            plan: plan, appointments: appointments, marks: marks, calendar: business.calendar
         )
     }
 
-    /// The plan has all its sessions: the screen offers to start a new one.
-    var isFinished: Bool {
-        existing != nil && timeline.isFinished
+    /// Where the stored plan stands; nil for a new one.
+    var status: SessionPlanStatus? {
+        existing.map { SessionPlanStatus.of($0, progress: timeline) }
     }
 
-    // MARK: - Actions
+    /// "Book session n": a running plan with the form saved and a session with nothing booked for it.
+    var sessionToBook: Int? {
+        guard status == .active, !hasChanges else { return nil }
+        return timeline.sessionToBook
+    }
+
+    /// New appointment for the next session: the plan's service and its day (the interval after the last session).
+    var bookingSheet: AgendaSheet? {
+        guard let plan = existing, sessionToBook != nil else { return nil }
+        return .newAppointment(
+            clientID: clientID, startsAt: nil,
+            prefill: NewAppointmentPrefill(
+                serviceID: plan.serviceID, sessionPlanID: plan.id, day: timeline.nextSuggestedDate
+            )
+        )
+    }
+
+    var selectedService: Service? { services.first { $0.id == draft.serviceID } }
+
+    // MARK: - Loading
 
     func load() {
         Task { await loadAsync() }
@@ -85,13 +127,21 @@ final class SessionPlanViewModel {
                 return
             }
             let plans = try await repository.sessionPlans(for: clientID)
-            appointments = try await appointmentService.appointments(for: clientID)
+            // After a new plan's first save, a retry reads that plan, not a blank form.
+            let id = planID ?? existing?.id
+            let stored = id.flatMap { id in plans.first { $0.id == id } }
+            if id != nil, stored == nil {
+                isMissing = true
+                isLoading = false
+                return
+            }
+            let all = try await repository.services()
+            services = all.filter { $0.isActive || $0.id == stored?.serviceID }
+            try await readVisits(repository)
+            let isFirstLoad = client == nil
             client = loaded
-            existing = SessionPlanRules.openingPlan(
-                plans: plans, appointments: appointments, calendar: business.calendar
-            )
-            draft = existing.map(SessionPlanDraft.init(plan:)) ?? SessionPlanDraft()
-            didSave = false
+            existing = stored
+            if isFirstLoad { draft = stored.map(SessionPlanDraft.init(plan:)) ?? newDraft() }
             errorMessage = nil
             isLoading = false
         } catch {
@@ -100,18 +150,83 @@ final class SessionPlanViewModel {
         }
     }
 
+    /// Reads the visits again after every change in the vault (a session booked from here, a visit recorded), while
+    /// the screen shows.
+    func startListening() {
+        guard let repository = vault.repository else { return }
+        let changes = repository.clients()
+        listeners.add([Task { [weak self] in
+            for await _ in changes {
+                guard let self, !Task.isCancelled else { return }
+                try? await readVisits(repository)
+            }
+        }])
+    }
+
+    func stopListening() {
+        listeners.cancelAll()
+    }
+
+    // MARK: - Editing
+
+    func selectService(_ id: UUID?) {
+        draft.serviceID = id
+        // Her own interval for this service, when the service has one; the app never proposes one of its own.
+        if isNew, !intervalChosen, let weeks = selectedService?.followUpWeeks,
+           SessionPlanRules.intervalWeekRange.contains(weeks) {
+            draft.intervalWeeks = weeks
+        }
+    }
+
+    func setIntervalWeeks(_ weeks: Int) {
+        intervalChosen = true
+        draft.intervalWeeks = weeks
+    }
+
+    func setTotalSessions(_ total: Int) {
+        draft.totalSessions = total
+        draft.sessionsBefore = min(draft.sessionsBefore, SessionPlanRules.beforeRange(totalSessions: total).upperBound)
+    }
+
+    // MARK: - Saving
+
     func save() {
         Task { await saveAsync() }
     }
 
     func saveAsync() async {
-        guard canSave, let repository = vault.repository else { return }
+        guard canSave else { return }
+        let plan = SessionPlanRules.plan(
+            from: draft, clientID: clientID, existing: existing, services: services, now: now(), id: makeID()
+        )
+        await store(plan)
+    }
+
+    /// Ends the plan: no more reminders, not offered when booking. Its visits stay where they are.
+    func end(_ ending: SessionPlanEnding) {
+        guard let existing else { return }
+        Task { await store(SessionPlanRules.ended(existing, as: ending, now: now())) }
+    }
+
+    func resume() {
+        guard let existing else { return }
+        Task { await store(SessionPlanRules.resumed(existing)) }
+    }
+
+    func dismissSaveError() {
+        saveErrorMessage = nil
+    }
+
+    // MARK: - Private
+
+    private func store(_ plan: SessionPlan) async {
+        guard !isSaving, let repository = vault.repository else { return }
         isSaving = true
         defer { isSaving = false }
-        let plan = SessionPlanRules.plan(from: draft, clientID: clientID, existing: existing, now: now(), id: makeID())
         do {
             try await repository.save(plan)
             existing = plan
+            draft = SessionPlanDraft(plan: plan)
             didSave = true
             saveErrorMessage = nil
         } catch {
@@ -119,14 +234,22 @@ final class SessionPlanViewModel {
         }
     }
 
-    /// Leaves the finished plan alone and starts a blank one.
-    func startNewPlan() {
-        existing = nil
-        draft = SessionPlanDraft()
-        didSave = false
+    private func readVisits(_ repository: any ClientRecordRepository) async throws {
+        appointments = try await appointmentService.appointments(for: clientID)
+        marks = try await repository.recordMarks().filter { $0.clientID == clientID }
     }
 
-    func dismissSaveError() {
-        saveErrorMessage = nil
+    /// A new plan starts on her last visit's service when it is still offered.
+    private func newDraft() -> SessionPlanDraft {
+        var draft = SessionPlanDraft()
+        let last = appointments.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt }
+        if let serviceID = last?.serviceID, services.contains(where: { $0.id == serviceID }) {
+            draft.serviceID = serviceID
+            if let weeks = services.first(where: { $0.id == serviceID })?.followUpWeeks,
+               SessionPlanRules.intervalWeekRange.contains(weeks) {
+                draft.intervalWeeks = weeks
+            }
+        }
+        return draft
     }
 }

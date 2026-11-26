@@ -27,6 +27,7 @@ struct RecordExportDocumentBuilder {
         if !content.patchTests.isEmpty { sections.append(patchTestSection(content.patchTests)) }
         if let knowledge = content.knowledge { sections.append(knowledgeSection(knowledge)) }
         if !content.consents.isEmpty { sections.append(consentSection(content.consents)) }
+        if !content.plans.isEmpty { sections.append(planSection(content.plans)) }
         sections += content.treatments.map(treatmentSection)
         if !content.incidents.isEmpty { sections.append(incidentSection(content.incidents)) }
         let pictures = content.photos.compactMap { photo in photoData[photo.id].map { (photo, $0) } }
@@ -126,6 +127,33 @@ struct RecordExportDocumentBuilder {
             )
         }
         return Section(heading: resolve("exportRecord.doc.consent"), items: items)
+    }
+
+    /// Each plan as its name and service, then "4 of 6 sessions done · every 4 weeks", when it started, how it ended
+    /// and her notes when the copy carries them.
+    private func planSection(_ plans: [RecordExportContent.Plan]) -> Section {
+        let items = plans.map { entry -> RecordExportDocument.Item in
+            let plan = entry.plan
+            let done = entry.progress.completedSessions
+            let total = entry.progress.totalSessions
+            let every = formatters.weeks(plan.intervalWeeks)
+            let started = formatters.shortDate(plan.startDate)
+            var parts = [
+                resolve(LocalizedStringResource(
+                    "exportRecord.doc.plan.progress", defaultValue: "\(done) of \(total) sessions done · every \(every)"
+                )),
+                resolve(LocalizedStringResource("exportRecord.doc.plan.started", defaultValue: "Started \(started)"))
+            ]
+            if let ending = plan.ending {
+                let day = plan.endedAt.map(formatters.shortDate) ?? ""
+                parts.append("\(resolve(ending.title)) \(day)".trimmingCharacters(in: .whitespaces))
+            }
+            if let notes = plan.notes, !notes.isEmpty { parts.append(notes) }
+            let service = plan.serviceName.flatMap { $0 == plan.title ? nil : $0 }
+            let label = [plan.title, service].compactMap { $0 }.joined(separator: " · ")
+            return .line(label: label, value: parts.joined(separator: " · "))
+        }
+        return Section(heading: resolve("exportRecord.doc.plans"), items: items)
     }
 
     private func treatmentSection(_ treatment: RecordExportContent.Treatment) -> Section {

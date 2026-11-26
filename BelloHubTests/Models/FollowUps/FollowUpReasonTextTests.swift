@@ -25,6 +25,13 @@ struct FollowUpReasonTextTests {
         #expect(sentence.contains("nothing is booked"))
     }
 
+    @Test("A plan's session due says the plan, which session of how many, and that nothing is booked")
+    func planSessionDue() {
+        let sentence = text().why(.planSessionDue(planName: "Legs", session: 3, totalSessions: 6))
+        #expect(sentence.contains("Legs") && sentence.contains("3") && sentence.contains("6"))
+        #expect(sentence.contains("nothing is booked"))
+    }
+
     @Test("Opened is never sent: the line says WhatsApp does not confirm it; her mark is called hers")
     func delivery() {
         let opened = text().delivery(.conversationOpened(at: TestClock.now))
@@ -47,6 +54,7 @@ struct FollowUpReasonTextTests {
             .unfinishedVisit(serviceName: "Glow", openSteps: [.photos]),
             .postVisit(visitStart: TestClock.now, serviceName: "Glow"),
             .returnDue(serviceName: "Glow", intervalWeeks: 4, lastVisit: TestClock.now),
+            .planSessionDue(planName: "Glow", session: 3, totalSessions: 6),
             .notBack(daysSinceLastVisit: 70),
             .birthday(date: TestClock.now, isToday: true)
         ]

@@ -31,6 +31,8 @@ enum TreatmentRecordBuilder {
         var carried: TreatmentRecord?
         /// The "Come back in" chip she chose, when the next-session note is one; nil for a note in her own words.
         var returnWeeks: Int?
+        /// The treatment plan the visit counts for (D62-9); nil for none.
+        var sessionPlanID: UUID?
     }
 
     enum Issue: Equatable, Sendable {
@@ -63,7 +65,8 @@ enum TreatmentRecordBuilder {
             id: context.id, clientID: context.clientID, appointmentID: context.appointmentID,
             serviceID: context.serviceID, serviceName: context.serviceName, createdAt: context.createdAt,
             performedAt: context.performedAt, status: context.status, source: context.source,
-            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted
+            result: draft.result ?? .notRecorded, aiAssisted: context.aiAssisted,
+            sessionPlanID: context.sessionPlanID
         )
         carry(context.carried, into: &record, fields: fields)
         var entries: [RecordFieldEntry] = []

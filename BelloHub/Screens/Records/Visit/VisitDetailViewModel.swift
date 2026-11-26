@@ -36,6 +36,8 @@ final class VisitDetailViewModel: RecordCorrecting {
     var draftProblem: RecordEditRules.Problem?
     /// Bookings of the visit's day this record could be linked to (`VisitDetailViewModel+BookingLink`).
     var bookingCandidates: [Appointment] = []
+    /// The treatment plan this visit is a session of, if any (`VisitDetailViewModel+Plan`, D62-9).
+    var planSession: VisitPlanSession?
 
     let vault: VaultService
     let profile: ProfileService
@@ -143,6 +145,7 @@ final class VisitDetailViewModel: RecordCorrecting {
             photoConsents = consents
             templateFields = makeTemplateFields()
             await loadBookingCandidates()
+            await loadPlanSession()
             errorMessage = nil
             isMissing = false
             isLoading = false

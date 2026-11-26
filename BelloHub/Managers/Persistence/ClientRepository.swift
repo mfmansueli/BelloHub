@@ -52,7 +52,10 @@ protocol ClientRepository: Sendable {
     /// Removes one consent record and its document. Deleting an id that is not there changes nothing.
     func deleteConsent(id: UUID) async throws
 
+    /// One client's treatment plans, oldest first.
     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan]
+    /// Every client's plans, for the rebook reminders of the follow-up queue (D62-9).
+    func allSessionPlans() async throws -> [SessionPlan]
     func save(_ plan: SessionPlan) async throws
 }
 

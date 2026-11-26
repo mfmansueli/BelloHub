@@ -107,6 +107,7 @@ struct VisitDetailContentView: View {
                                 action: viewModel.dismissActionError)
                 }
                 if state == .draft { draftNotice }
+                if let session = viewModel.planSession { VisitPlanRow(session: session) }
                 VisitPhotosCard(
                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
                     onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) }

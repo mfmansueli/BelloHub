@@ -10,7 +10,8 @@ import Foundation
 ///
 /// A client's last visit is her latest completed booking or the latest visit she recorded without one (a walk-in, an
 /// earlier visit written later), read from the records' clear marks. The return interval is the "Come back in N
-/// weeks" she chose on that visit's record, else the service's follow-up interval.
+/// weeks" she chose on that visit's record, else the service's follow-up interval. A client in a treatment plan with
+/// "Remind me to rebook" on follows the plan's own rhythm instead (`SessionPlanRebook`, D62-9).
 enum FollowUpPlanner {
     /// "Haven't returned" starts at this many days since the last visit.
     static let winBackDays = 60
@@ -23,19 +24,29 @@ enum FollowUpPlanner {
         max(winBackDays, (returnWeeks ?? 0) * 7 + winBackGraceDays)
     }
 
-    /// Clients whose last visit is at least its return interval ago and who have nothing booked. Most overdue first.
-    /// Archived clients and clients who asked not to be messaged are left out.
+    /// Clients whose last visit is at least its return interval ago and who have nothing booked, and clients whose
+    /// plan's next session is due with nothing booked for it. Most overdue first. Archived clients and clients who
+    /// asked not to be messaged are left out.
     static func dueFollowUps(
-        clients: [Client], appointments: [Appointment], services: [Service], marks: [RecordMark] = [], now: Date,
-        calendar: Calendar
+        clients: [Client], appointments: [Appointment], services: [Service], marks: [RecordMark] = [],
+        plans: [SessionPlan] = [], now: Date, calendar: Calendar
     ) -> [FollowUp] {
         let weeksByService = Dictionary(uniqueKeysWithValues: services.compactMap { service in
             service.followUpWeeks.map { (service.id, $0) }
         })
         let marksByClient = Dictionary(grouping: marks, by: \.clientID)
+        let plansByClient = Dictionary(grouping: plans, by: \.clientID)
         return reachable(clients).compactMap { client -> FollowUp? in
             let own = appointments.filter { $0.clientID == client.id }
-            guard let last = lastVisit(own, marks: marksByClient[client.id] ?? []), !hasUpcoming(own, now: now),
+            let ownMarks = marksByClient[client.id] ?? []
+            let ownPlans = plansByClient[client.id] ?? []
+            if let due = SessionPlanRebook.due(
+                plans: ownPlans, appointments: own, marks: ownMarks, now: now, calendar: calendar
+            ).first {
+                return planFollowUp(due, clientID: client.id, now: now, calendar: calendar)
+            }
+            guard let last = lastVisit(own, marks: ownMarks), !hasUpcoming(own, now: now),
+                  !followsPlan(last, plans: ownPlans, appointments: own, marks: ownMarks, calendar: calendar),
                   let weeks = last.returnWeeks ?? last.serviceID.flatMap({ weeksByService[$0] }), weeks > 0,
                   let due = calendar.date(byAdding: .day, value: weeks * 7, to: calendar.startOfDay(for: last.date)),
                   due <= now else { return nil }
@@ -91,6 +102,35 @@ enum FollowUpPlanner {
 
     // MARK: - Private
 
+    private static func planFollowUp(
+        _ due: SessionPlanRebook.Due, clientID: UUID, now: Date, calendar: Calendar
+    ) -> FollowUp {
+        let plan = due.plan
+        let last = due.lastVisit ?? plan.startDate
+        return FollowUp(
+            clientID: clientID, serviceName: plan.serviceName ?? plan.title, lastVisit: last, dueSince: due.dueSince,
+            daysSinceLastVisit: days(from: last, to: now, calendar: calendar), intervalWeeks: plan.intervalWeeks,
+            plan: FollowUp.PlanSession(
+                planID: plan.id, planName: plan.title, serviceID: plan.serviceID, session: due.session,
+                totalSessions: plan.totalSessions
+            ),
+            serviceID: plan.serviceID
+        )
+    }
+
+    /// The last visit belongs to a plan that still runs with its reminder on: the plan's rhythm decides when she is
+    /// due, so the single-visit return stays quiet.
+    private static func followsPlan(
+        _ last: PastVisit, plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark], calendar: Calendar
+    ) -> Bool {
+        guard let planID = last.sessionPlanID, let plan = plans.first(where: { $0.id == planID }),
+              plan.remindToRebook else { return false }
+        let progress = SessionPlanProgress.make(
+            plan: plan, appointments: appointments, marks: marks, calendar: calendar
+        )
+        return SessionPlanStatus.of(plan, progress: progress).isActive
+    }
+
     private static func reachable(_ clients: [Client]) -> [Client] {
         clients.filter { !$0.isArchived && $0.remindersEnabled }
     }
@@ -102,6 +142,8 @@ enum FollowUpPlanner {
         let serviceName: String
         /// The "Come back in" she chose on the visit's record.
         let returnWeeks: Int?
+        /// The treatment plan the visit counts for.
+        var sessionPlanID: UUID?
     }
 
     /// The latest of her completed bookings and of the visits she recorded with no booking. Drafts are not visits
@@ -114,11 +156,11 @@ enum FollowUpPlanner {
         )
         let booked = appointments.filter { $0.status == .completed }.map {
             PastVisit(date: $0.startsAt, serviceID: $0.serviceID, serviceName: $0.serviceName,
-                      returnWeeks: weeksByBooking[$0.id])
+                      returnWeeks: weeksByBooking[$0.id], sessionPlanID: $0.sessionPlanID)
         }
         let recorded = finalized.filter(\.isWalkInVisit).map {
             PastVisit(date: $0.visitDate, serviceID: $0.serviceID, serviceName: $0.serviceName,
-                      returnWeeks: $0.returnWeeks)
+                      returnWeeks: $0.returnWeeks, sessionPlanID: $0.sessionPlanID)
         }
         return (booked + recorded).max { $0.date < $1.date }
     }

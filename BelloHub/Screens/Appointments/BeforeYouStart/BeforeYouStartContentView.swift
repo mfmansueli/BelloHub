@@ -185,10 +185,10 @@ struct BeforeYouStartContentView: View {
 
     private func planRow(_ plan: PreVisitChecklist.Plan, clientID: UUID) -> some View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
-        let session = plan.progress.currentSessionNumber ?? plan.progress.totalSessions
+        let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber ?? plan.progress.totalSessions
         let total = plan.progress.totalSessions
         let every = formatters.weeks(plan.intervalWeeks)
-        return NavigationLink { SessionPlanView(clientID: clientID) } label: {
+        return NavigationLink { SessionPlanView(clientID: clientID, planID: plan.planID) } label: {
             HStack(spacing: Spacing.row) {
                 Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium))
                     .foregroundStyle(Palette.sageText).accessibilityHidden(true)
