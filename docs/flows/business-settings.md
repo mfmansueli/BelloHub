@@ -64,9 +64,9 @@ Taps from Home / appointment / client: 2.
 | Language and region (118) | 7.2 | yes | ✅ | |
 | Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | |
 | Delete account (140) | Delete account sheet | yes | ✅ | Sheet blocks dismiss while deleting (Account/Sheets/DeleteAccountSheet.swift:48). With a plan it says Apple bills Bello Hub Pro and offers Manage subscription (ENTRY-03, 🔧 831fdfa) |
-States: empty n/a · loading: fields filled from ProfileService · error: save error notice · offline: saved locally, published later · done: Saved state on the button.
-Friction: the WhatsApp number shown is not editable and not the one clients reach; if her business number differs she has nowhere to put it.
-Copy issues: "WhatsApp number" for a field that is only her sign-in phone and never reaches clients (promise not kept).
+States: empty n/a · loading: fields filled from ProfileService · error: save error notice · offline: saved locally, published later · done: a "Saved" InlineNotice (`account.savedNotice`) under the fields.
+Friction: none left for the phone: it reads "Sign-in phone" and her clients' number is "WhatsApp for clients" in Booking page (D62-1, 🔧 1a7e010).
+Copy issues: none (the "WhatsApp number" label is gone, 🔧 1a7e010).
 
 ---
 
