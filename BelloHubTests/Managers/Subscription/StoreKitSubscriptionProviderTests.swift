@@ -14,9 +14,9 @@ import Testing
 /// prove, read through `SubscriptionService` and the on-device verifier the app uses (D59). Ask to Buy approved and
 /// declined, a refund while the paywall is open, and a failed renewal with and without Billing Grace Period.
 ///
-/// Purchases are made with the session's own `buyProduct` (no system sheet): `Product.purchase()` called from a hosted
-/// unit test did not return on the iOS 26 simulator, even with `disableDialogs`, so the provider's `purchase` mapping
-/// (purchased, pending, cancelled) stays with the scripted store and the device check (DV-02).
+/// Completed purchases are made with the session's own `buyProduct` (no system sheet): `Product.purchase()` called
+/// from a hosted unit test did not return on the iOS 26 simulator, even with `disableDialogs`. `buyProduct` skips Ask
+/// to Buy, so those two tests buy through the service and wait for the store to record the request.
 /// The local store signs real dates, so the service reads the real clock here, not `TestClock`. One session is the
 /// whole simulator's store, so the suite runs one test at a time and each test starts from an empty store; a test that
 /// waits on the store gives up after a minute instead of holding the run.
@@ -36,8 +36,11 @@ struct StoreKitSubscriptionProviderTests {
 
         let offers = try await StoreKitSubscriptionProvider(products: products).offers()
 
+        // The amounts follow the simulator's storefront (a run in another region rounds them), so only their shape is
+        // checked: both priced, the year cheaper than twelve months.
         #expect(offers.map(\.period) == [.monthly, .yearly])
-        #expect(offers.map(\.price) == [Decimal(string: "14.99"), Decimal(string: "149.99")])
+        #expect(offers.allSatisfy { $0.price > 0 && !$0.displayPrice.isEmpty })
+        #expect(offers.count == 2 && offers[1].price < offers[0].price * 12)
     }
 
     @Test("A completed purchase reads as an active plan that renews, through the store's updates")
@@ -70,8 +73,9 @@ struct StoreKitSubscriptionProviderTests {
         await service.start()
         defer { service.stop() }
 
-        _ = try? await session.buyProduct(identifier: products.monthly)
-        let pending = try pendingTransaction(in: session)
+        let purchase = Task { try await service.purchase(.monthly) }
+        defer { purchase.cancel() }
+        let pending = try await pendingTransaction(in: session)
         await service.refreshState()
         #expect(!service.hasActivePlan)
 
@@ -79,6 +83,7 @@ struct StoreKitSubscriptionProviderTests {
 
         #expect(await Wait.untilMain { service.hasActivePlan })
         #expect(service.state.period == .monthly)
+        #expect(!service.isPurchasePending)
     }
 
     @Test("Ask to Buy declined: no plan, the gate stays closed and she can still subscribe")
@@ -90,8 +95,9 @@ struct StoreKitSubscriptionProviderTests {
         await service.start()
         defer { service.stop() }
 
-        _ = try? await session.buyProduct(identifier: products.yearly)
-        try session.declineAskToBuyTransaction(identifier: try pendingTransaction(in: session))
+        let purchase = Task { try await service.purchase(.yearly) }
+        defer { purchase.cancel() }
+        try session.declineAskToBuyTransaction(identifier: try await pendingTransaction(in: session))
 
         // A decline sends the app nothing (StoreKit has no event for it), so the store is read again as the paywall
         // does when it reappears; the pending note runs out on its own (`PendingPurchase.lifetime`).
@@ -206,8 +212,13 @@ struct StoreKitSubscriptionProviderTests {
         return false
     }
 
-    private func pendingTransaction(in session: SKTestSession) throws -> UInt {
-        try #require(session.allTransactions().last { $0.pendingAskToBuyConfirmation }).identifier
+    /// The purchase waiting for a parent's answer, once the store has recorded it (`buyProduct` skips Ask to Buy, so
+    /// these purchases go through the provider).
+    private func pendingTransaction(in session: SKTestSession) async throws -> UInt {
+        await Wait.until(timeout: .seconds(20)) {
+            session.allTransactions().contains { $0.pendingAskToBuyConfirmation }
+        }
+        return try #require(session.allTransactions().last { $0.pendingAskToBuyConfirmation }).identifier
     }
 
     private func transaction(for period: PlanPeriod, in session: SKTestSession) throws -> UInt {
