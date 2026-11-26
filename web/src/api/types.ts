@@ -218,6 +218,12 @@ export type BookingOutcome =
   /** `cause` (JOURNEY-20): paused for her because of the no-show limit, not by hand and not for everyone. */
   | { readonly status: 'paused'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
 
+/** 5.19 `checkBookingGate` (JOURNEY-08): paused for the client this browser's trusted device belongs to. */
+export interface BookingGate {
+  readonly paused: boolean;
+  readonly cause?: 'noShows';
+}
+
 /** 5.9 `findBookings`. */
 export interface FindBookingsRequest {
   readonly slug: string;

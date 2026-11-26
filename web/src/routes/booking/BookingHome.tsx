@@ -1,5 +1,6 @@
 // Bk-1: the professional's public page (docs/10 section 2). Profile, credentials, services, her rules, "Already
-// booked? Find my appointment", and the notice when she has paused online booking.
+// booked? Find my appointment", and the notice when she has paused online booking, for everyone or (JOURNEY-08, a
+// returning browser) for this client only.
 
 import type { JSX } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
@@ -23,6 +24,7 @@ import { Sheet } from '../../components/Sheet';
 import { MessageButton, NoMessageNumber } from '../../components/MessagePro';
 import { useI18n } from '../../i18n';
 import { whatsAppUrl } from '../../lib/whatsapp';
+import { useBookingGate } from './bookingGate';
 
 export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
@@ -35,6 +37,10 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   const accepting = profile.booking.acceptingBookings;
   // WEB-19: a page with no service to book shows that calmly, with a way to message her, never an empty list.
   const bookable = accepting && profile.services.length > 0;
+  // JOURNEY-08: paused for this browser's own client. The services stay open behind "Booking for someone else?": the
+  // device's client may be booking for another person, and createBooking decides for the phone typed on Bk-5.
+  const gate = useBookingGate(profile);
+  const pausedForYou = bookable && gate !== null;
 
   // A page with one service: the free times she will see two screens later are already certain, so ask for them now
   // (slotsPrefetch.ts). With several services the service step asks once she picks one.
@@ -50,9 +56,9 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
     profile.booking.pausedUntil === undefined
       ? t('bk1.paused.unsure')
       : t('bk1.paused.back', { date: format.longDate(profile.booking.pausedUntil), name: profile.firstName });
-  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
+  const message = whatsAppUrl(profile.whatsappE164, t(pausedForYou ? 'wa.blocked' : 'wa.hello', { name: profile.firstName }));
 
-  const bar = bookable ? (
+  const bar = bookable && !pausedForYou ? (
     <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
       {t('bk1.book')}
     </Link>
@@ -87,6 +93,18 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
         </Notice>
       )}
       {accepting || message !== null ? null : <NoMessageNumber name={profile.firstName} />}
+      {pausedForYou ? (
+        <Notice kind="warning" title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
+          {t('bk10.blocked.text', { name: profile.firstName })}
+        </Notice>
+      ) : null}
+      {pausedForYou && message === null ? <NoMessageNumber name={profile.firstName} /> : null}
+      {pausedForYou ? (
+        <Link to={slugRoute(profile.slug, 'service')} class="list-row well" testId="book-someone-else">
+          <span class="grow strong">{t('bk1.someoneElse')}</span>
+          <Icon name="chevron" class="icon-quiet" />
+        </Link>
+      ) : null}
 
       {accepting && profile.booking.requiresApproval ? (
         <Notice kind="info" icon="info" testId="approval">

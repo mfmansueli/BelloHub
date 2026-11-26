@@ -6,6 +6,7 @@
 import { ApiError } from './errors';
 import type {
   BookedResult,
+  BookingGate,
   BookingOutcome,
   BookingView,
   PublicLocation,
@@ -231,6 +232,12 @@ export function parseBookingOutcome(raw: unknown): BookingOutcome {
     default:
       return bad();
   }
+}
+
+export function parseGate(raw: unknown): BookingGate {
+  const value = record(raw);
+  if (typeof value['paused'] !== 'boolean') return bad();
+  return { paused: value['paused'], ...(value['cause'] === 'noShows' ? { cause: 'noShows' as const } : {}) };
 }
 
 export function parseFound(raw: unknown): FoundBooking[] {

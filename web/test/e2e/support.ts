@@ -101,8 +101,8 @@ export class Mock {
   }
 
   /** A trusted device for `email` on `slug` (API.md 5.8 `device`), as an earlier code-verified booking leaves it. */
-  seedDevice(slug: string, email: string): Promise<{ token: string; expiresAt: string }> {
-    return this.post('/__test/seed-device', { slug, email });
+  seedDevice(slug: string, email: string, phone?: string): Promise<{ token: string; expiresAt: string }> {
+    return this.post('/__test/seed-device', { slug, email, ...(phone === undefined ? {} : { phone }) });
   }
 
   /** The hold keys booking codes were sent with (API.md 5.5: the hold is stretched to the code's life). */

@@ -110,6 +110,8 @@ interface Device {
   slug: string;
   email: string;
   expiresAt: number;
+  /** The client the device was issued to (the server keeps her phone hash; 5.19 answers about her). */
+  phone?: string;
 }
 
 interface Hold {
@@ -590,11 +592,24 @@ export class MockApi {
     return { ok: true };
   }
 
+  /** 5.19 (JOURNEY-08): whether online booking is paused for the client this trusted device was issued to. */
+  checkBookingGate(input: Json, now = Date.now()): Json {
+    this.maybeFail('checkBookingGate');
+    const slug = str(input['slug'], 'slug');
+    const sent = (typeof input['device'] === 'object' && input['device'] !== null ? input['device'] : {}) as { token?: unknown; email?: unknown };
+    const device = this.devices.get(String(sent.token));
+    const email = typeof sent.email === 'string' ? sent.email.trim().toLowerCase() : '';
+    if (device?.slug !== slug || device.email !== email || device.expiresAt <= now || device.phone === undefined) return { paused: false };
+    const action = this.scenario(slug).noShow[device.phone];
+    if (action === 'pauseOnline') return { paused: true, cause: 'noShows' };
+    return action === 'stopped' ? { paused: true } : { paused: false };
+  }
+
   /** Test control: a trusted device for `email` on `slug`, as if an earlier code-verified booking had made it. */
-  seedDevice(slug: string, email: string, now = Date.now()): { token: string; expiresAt: string } {
+  seedDevice(slug: string, email: string, now = Date.now(), phone?: string): { token: string; expiresAt: string } {
     this.profile(slug);
     const value = token().slice(0, 22);
-    this.devices.set(value, { slug, email: email.trim().toLowerCase(), expiresAt: now + 90 * DAY });
+    this.devices.set(value, { slug, email: email.trim().toLowerCase(), expiresAt: now + 90 * DAY, ...(phone === undefined ? {} : { phone }) });
     return { token: value, expiresAt: iso(now + 90 * DAY) };
   }
 
@@ -671,7 +686,7 @@ export class MockApi {
         this.manageTokens.set(manageToken, stored.id);
         const booked = this.booked(stored, manageToken, profile) as BookedResult;
         if (verification === 'email' && stored.status === 'confirmed' && email !== undefined) {
-          const device = this.seedDevice(slug, email, now);
+          const device = this.seedDevice(slug, email, now, phone);
           result = { ...booked, deviceToken: device.token, deviceTokenExpiresAt: device.expiresAt };
         } else {
           result = booked;
