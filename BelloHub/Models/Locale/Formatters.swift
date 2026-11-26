@@ -84,6 +84,14 @@ struct Formatters: Sendable {
         )
     }
 
+    /// "1 hour, 20 minutes": the same length spelled out, for what VoiceOver and a braille display read
+    /// (`SpokenLabel`). Abbreviations such as "h" and "min" are read badly in some languages (WCAG 3.1.4).
+    func spokenDuration(minutes: Int) -> String {
+        Duration.seconds(minutes * 60).formatted(
+            Duration.UnitsFormatStyle(allowedUnits: [.hours, .minutes], width: .wide).locale(locale)
+        )
+    }
+
     /// "90 min": minutes only, never turned into hours, because a list of services reads better when every duration
     /// is in the same unit.
     func minutes(_ value: Int) -> String {

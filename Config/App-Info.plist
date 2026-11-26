@@ -2,8 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<!-- Keys that INFOPLIST_KEY_* cannot express (arrays). Merged into the generated Info.plist.
-	     Everything else lives in Config/App.xcconfig. -->
+	<!-- Keys that INFOPLIST_KEY_* cannot express (arrays, and keys Xcode has no build setting for). Merged into the
+	     generated Info.plist. Everything else lives in Config/App.xcconfig. -->
 	<key>CFBundleLocalizations</key>
 	<array>
 		<string>pt-BR</string>
@@ -46,6 +46,11 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
+	<!-- Assistive Access runs the app full screen instead of in a reduced frame: the layouts are adaptive (safe areas,
+	     AX5 reflow), so nothing needs the frame (accessibility-excellence.md, decided: key yes, dedicated scene no).
+	     AssistiveAccessTests checks it; the owner's device pass (H23 item 7) walks T3, T4 and T8 in that mode. -->
+	<key>UISupportsFullScreenInAssistiveAccess</key>
+	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<!-- Silent pushes wake the app to fetch sealed mailbox items (docs/06-PRIVACY-SECURITY.md section 3.5). -->
