@@ -42,8 +42,12 @@ Nothing else on the checklist was the cause: the picker needs no Contacts permis
 
 - [x] Root cause found and reproduced on the simulator
 - [x] Fix + unit tests + UI test (simulator)
-- [ ] Device run (in progress)
-- [ ] fast, merge flow-completeness, install on the iPhone
+- [x] Merged flow-completeness (af1b34c2) into the branch (conflict in docs/flows/clients.md CLI-25: kept theirs, added
+  CLI-26); `fast` on the merged head: 3037 passed
+- [x] Fixed build (merged head) installed and launched on "Mansuelli iPhone 15 Pro" with scripts/run-device.sh
+- [ ] Device UI run of `ContactsImportUITests`: blocked twice with "Timed out while enabling automation mode" (the
+  runner cannot turn on UI automation on that iPhone; needs Settings > Developer > Enable UI Automation and the
+  passcode when the iPhone asks). Owner steps in the final report.
 
 ## Decisions
 
