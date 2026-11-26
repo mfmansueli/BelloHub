@@ -52,7 +52,9 @@ enum AgendaToast {
 
     /// A change on the visit could not be saved: nothing was changed.
     static var changeFailed: String {
-        String(interface: LocalizedStringResource("toast.visit.changeFailed", defaultValue: "Couldn't save that change"))
+        String(interface: LocalizedStringResource(
+            "toast.visit.changeFailed", defaultValue: "Couldn't save that change"
+        ))
     }
 
     // MARK: - Appointment
@@ -81,6 +83,31 @@ enum AgendaToast {
     static var savedClientTold: String {
         String(interface: LocalizedStringResource(
             "toast.visit.savedSent", defaultValue: "Saved · the client gets an email"
+        ))
+    }
+
+    // MARK: - Booking page (W19)
+
+    /// The retry for a visit made by hand is under way.
+    static var pageAdding: String {
+        String(interface: LocalizedStringResource(
+            "toast.visit.pageAdding", defaultValue: "Adding it to your booking page…"
+        ))
+    }
+
+    static var pageAdded: String {
+        String(interface: LocalizedStringResource("toast.visit.pageAdded", defaultValue: "On your booking page"))
+    }
+
+    static var pageWaiting: String {
+        String(interface: LocalizedStringResource(
+            "toast.visit.pageWaiting", defaultValue: "It goes out when you're online"
+        ))
+    }
+
+    static var pageFailed: String {
+        String(interface: LocalizedStringResource(
+            "toast.visit.pageFailed", defaultValue: "Couldn't add it to your booking page"
         ))
     }
 

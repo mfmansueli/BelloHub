@@ -50,13 +50,35 @@ final class TreatmentFlowUITests: XCTestCase {
     }
 
     func testClosingKeepsTheDraftForLater() {
-        let app = XCUIApplication.launchedOnTreatmentFlow()
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
         app.typeNotes("Calm skin.")
 
         app.tapButton("treatmentFlow.register.cancelButton")
         app.tapButton("treatmentFlow.keepButton")
         XCTAssertTrue(app.element("treatmentFlow.debug.closed").waitForExistence(timeout: 10))
+        // TS-02 W38: the screen beneath says nothing of the draft, so the toast does.
+        XCTAssertTrue(app.element("toast.message.done").waitForExistence(timeout: 8), "no Draft kept toast")
+    }
+
+    /// TS-02 W45: a photo deleted with one tap comes back with the toast's Undo.
+    func testADeletedPhotoComesBackWithUndo() {
+        let app = XCUIApplication.launchedOnTreatmentFlow(toastHold: true)
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        app.tapButton("treatmentFlow.photos.takeButton")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        app.tapButton("treatmentFlow.camera.captureButton")
+        app.tapButton("treatmentFlow.camera.saveButton")
+        let tile = app.element(withPrefix: "treatmentFlow.photos.row.")
+        XCTAssertTrue(tile.waitForExistence(timeout: 20))
+
+        tile.tap()
+        app.tapButton("treatmentFlow.photos.deleteButton")
+        XCTAssertTrue(app.element("toast.message.done").waitForExistence(timeout: 8), "no Photo deleted toast")
+        XCTAssertFalse(tile.exists, "the tile did not leave")
+
+        app.tapButton("toast.action")
+        XCTAssertTrue(tile.waitForExistence(timeout: 10), "Undo did not bring the photo back")
     }
 
     func testFinalizedRecordOpensItsDetails() {

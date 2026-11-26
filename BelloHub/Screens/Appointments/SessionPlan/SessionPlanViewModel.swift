@@ -46,8 +46,8 @@ final class SessionPlanViewModel {
 
     init(
         clientID: UUID, planID: UUID? = nil, vault: VaultService, appointments: AppointmentService,
-        profile: ProfileService, toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() },
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        profile: ProfileService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.planID = planID

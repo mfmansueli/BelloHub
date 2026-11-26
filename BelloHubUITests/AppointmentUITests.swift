@@ -41,7 +41,7 @@ final class AppointmentUITests: XCTestCase {
 
     /// D62-7 (WORK-07): a booked visit is edited from its detail; her private note shows on it.
     func testEditABookedVisitAndWriteHerPrivateNote() {
-        let app = XCUIApplication.launchedOnAppointments()
+        let app = XCUIApplication.launchedOnAppointments(toastHold: true)
         app.tapButton("debugAppointments.upcoming")
         XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
 
@@ -52,6 +52,9 @@ final class AppointmentUITests: XCTestCase {
         note.tap()
         note.typeText("Bring the serum")
         app.tapButton("appointmentEdit.saveButton")
+
+        // TS-02 W21: the sheet closed on save, so the toast lands on the visit beneath.
+        XCTAssertTrue(app.element("toast.message.done").waitForExistence(timeout: 8), "no Saved toast")
 
         let shown = app.element("appointment.privateNote")
         for _ in 0 ..< 6 where !shown.exists { app.swipeUp() }

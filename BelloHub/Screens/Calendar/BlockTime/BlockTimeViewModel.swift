@@ -30,9 +30,9 @@ final class BlockTimeViewModel {
     private(set) var saveErrorMessage: String?
     private(set) var isSaving = false
     /// The cancelled visits whose chat she opened from the done screen.
-    private(set) var opened: Set<UUID> = []
+    var opened: Set<UUID> = []
     /// Neither WhatsApp nor Messages could open: the text waits in the share card.
-    private(set) var share: SharePayload?
+    var share: SharePayload?
 
     static let candidateDayCount = 14
     /// The longest stretch "Several days in a row" closes in one go (a long holiday, a leave).
@@ -51,13 +51,13 @@ final class BlockTimeViewModel {
     let days: CalendarDays
     private let timeBlocks: TimeBlockService
     private let appointmentService: AppointmentService
-    private let bookingSetup: BookingSetupService
+    let bookingSetup: BookingSetupService
     private let vault: VaultService
-    private let messages: MessageService?
-    private let toasts: ToastService
-    private let business: AgendaBusinessContext?
+    let messages: MessageService?
+    let toasts: ToastService
+    let business: AgendaBusinessContext?
     private let timeZoneID: String
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
 
     init(
         day: Date?, timeZoneID: String, firstWeekday: Int = 2,
@@ -243,13 +243,21 @@ final class BlockTimeViewModel {
         )
         let affected = BlockPlanner.affected(by: blocks, appointments: appointments)
         do {
-            try await timeBlocks.block(blocks)
+            // The changed block replaces the one she opened: written first, so a failure never loses her time off.
+            try await timeBlocks.block(blocks, replacing: editing?.id)
+        } catch TimeBlockService.ReplaceFailure.bothKept {
+            // W03: it used to say "Nothing was changed" here, while the new block was written.
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "blockTime.error.oldKept",
+                defaultValue: "The new time is blocked, but the old block is still there. Remove it in Blocked time."
+            ))
+            return false
         } catch {
-            saveErrorMessage = Self.nothingChangedMessage
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
+            ))
             return false
         }
-        // The changed block replaces the one she opened: written first, so a failure never loses her time off.
-        guard await replaceEdited(with: blocks) else { return false }
         var outcome = Outcome(blockedDays: blocks.count, cancelled: [], failedCancellations: 0, kept: affected)
         if visitChoice == .cancelAndInvite {
             outcome.kept = []
@@ -274,33 +282,6 @@ final class BlockTimeViewModel {
         saveErrorMessage = nil
     }
 
-    private static var nothingChangedMessage: String {
-        String(interface: LocalizedStringResource(
-            "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
-        ))
-    }
-
-    /// W03: the old block could not be removed after the new one was written. The new one is taken back so "Nothing
-    /// was changed" stays true; if that fails too, she is told both blocks are there (it used to say nothing changed).
-    private func replaceEdited(with blocks: [TimeBlock]) async -> Bool {
-        guard let editing else { return true }
-        do {
-            try await timeBlocks.removeBlock(id: editing.id)
-            return true
-        } catch {
-            do {
-                for block in blocks { try await timeBlocks.removeBlock(id: block.id) }
-                saveErrorMessage = Self.nothingChangedMessage
-            } catch {
-                saveErrorMessage = String(interface: LocalizedStringResource(
-                    "blockTime.error.oldKept",
-                    defaultValue: "The new time is blocked, but the old block is still there. Remove it in Blocked time."
-                ))
-            }
-            return false
-        }
-    }
-
     /// "Remove block" in edit mode: the time can be booked again.
     @discardableResult
     func removeEditedBlock() async -> Bool {
@@ -314,44 +295,6 @@ final class BlockTimeViewModel {
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource("calendar.block.remove.failed"))
             return false
-        }
-    }
-
-    // MARK: - Telling the clients
-
-    /// The chat can open: the screen was given her messages and business.
-    var canTell: Bool { messages != nil && business != nil }
-
-    func tell(_ visit: Appointment) {
-        Task { await tellAsync(visit) }
-    }
-
-    /// Opens the chat of one cancelled client with the cancellation message ready (the same text as 3.5 Cancel); she
-    /// reads it and presses send.
-    func tellAsync(_ visit: Appointment) async {
-        guard let messages, let business, let client = clients[visit.clientID] else {
-            // W05: the client is gone (deleted, merged): say it instead of doing nothing.
-            toasts.show(AgendaToast.chatFailed, kind: .problem)
-            return
-        }
-        let link = bookingSetup.setup.slug.map { BookingLink(slug: $0).messageText }
-        let text = AppointmentMessageComposer.text(
-            for: .cancelled,
-            values: AppointmentMessageComposer.values(client: client, appointment: visit, link: link),
-            localization: business.localization, formatters: business.messageFormatters
-        )
-        let outcome = await messages.send(
-            text: text, to: client.id, phoneE164: client.phoneE164,
-            template: AppointmentMessageKind.cancelled.logTemplate, preferred: business.preferredChannel, now: now()
-        )
-        // W05: "Opened" only when a chat app opened; the share card is not a chat yet (it was a false success).
-        switch outcome {
-        case .opened:
-            opened.insert(visit.id)
-            share = nil
-            toasts.announce(AgendaToast.chatOpened, haptic: true)
-        case .needsShareSheet(let shared):
-            share = SharePayload(text: shared)
         }
     }
 

@@ -25,7 +25,8 @@ struct VisitsToCloseSection: View {
 
     var body: some View {
         VisitsToCloseContent(
-            viewModel: VisitsToCloseViewModel(appointments: appointments, toasts: toasts), visits: visits, clientNames: clientNames,
+            viewModel: VisitsToCloseViewModel(appointments: appointments, toasts: toasts), visits: visits,
+            clientNames: clientNames,
             formatters: formatters, now: now, limit: limit, onNoShow: onNoShow, onCancel: onCancel, onSeeAll: onSeeAll
         )
     }

@@ -71,6 +71,7 @@ struct VisitPhotosSection: View {
                 Button(role: .destructive) { Task { await viewModel.deletePhoto(photo.id) } } label: {
                     Text("treatmentFlow.photos.delete")
                 }
+                .accessibilityIdentifier("treatmentFlow.photos.deleteButton")
             }
         } label: {
             VStack(alignment: .leading, spacing: Spacing.xxs) {

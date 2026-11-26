@@ -130,16 +130,6 @@ final class TreatmentFlowViewModel {
     var organizeTask: Task<Void, Never>?
     var startedAt: Date?
 
-    /// The names of the fields the flow adds itself, in her language.
-    struct FieldNames: Equatable, Sendable {
-        var serviceFallback: String
-        var notes: String
-        var recommendation: String
-        var aftercare = "Aftercare"
-        var reaction = "Reaction"
-        var reminder = "Remember next time"
-    }
-
     init(
         request: TreatmentFlowRequest,
         repository: (any ClientRecordRepository)?,
