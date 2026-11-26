@@ -24,6 +24,9 @@ Sentence case everywhere, no all-caps eyebrows. Warm, direct microcopy (docs/01-
 - One primary action per screen. Destructive actions are never the visual primary.
 - Right-to-left and non-Latin scripts are first-class (Arabic, Hindi): `leading`/`trailing` only, `Directional`
   for horizontal motion, `BidiIsolate` around names, phones and times inside translated text.
+- The toast (`ToastPill`) is the one custom feedback component: iOS 26 has no public toast, snackbar or transient
+  banner for apps (`.alert` blocks, TipKit teaches, a notification reaches the lock screen). Everything around it stays
+  native (D76, docs/plans/toasts.md).
 
 ## Tokens
 
@@ -144,8 +147,17 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 
 `Spacing`: `xxs` 2 · `xs` 4 · `sm` 8 · `row` 12 · `md` 16 · `gutter` 20 · `lg` 24 · `section` 30 · `xl` 32 ·
 `touchTarget` 44. `Radius`: `hero` 30 · `card` 24 · `tileSmall` 20 · `tile` 18 · `button` 18 · `control` 14 ·
-`input` 14, plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
+`input` 14, `toast` 22 (`Radius+Toast.swift`), plus `Radius.concentric(outer:inset:)` (inner radius = outer minus padding). Sheets use the system radius.
 `Elevation` `e1`, `e2`, `sheet`: two warm shadow layers in light; in dark a 1 pt top highlight replaces the shadow.
+
+### Toast colors (`ToastPalette`, w5-toast1)
+
+An area namespace like `HeroPalette`, opaque on purpose so one pair per appearance can be measured over glass, photos
+and the hero (`ToastContrastTests`, four appearances): `fill` graphite `#1F1F1F` light / `#333333` dark (one step
+above `surface`), `ink` ivory `#FAFAF9` (12:1 or more), `rim` `#7A7A7A` (`#9E9E9E` dark with Increase Contrast; 3:1
+against the page, a card, a well, the hero graphite and black), discs `doneDisc` `#4CC27A` (done and sent),
+`waitingDisc` `#F0B33C`, `problemDisc` `#FF8A7E` with a graphite `glyph` `#141414` (every disc pair 5:1 or more). The
+button is `Palette.action` with `Palette.onAction`.
 
 ### Icons (`Icon`)
 
@@ -180,6 +192,12 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     a label, always with the `.success` haptic; Reduce Motion shows the drawn check at once.
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
     its controls fade with their switch (`ease(0.28)`), the before/after handle settles on an end or the middle.
+  - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
+    with a 0.2 s fade, so a new toast taking its place never crosses it. The disc grows from 50 % (`soft` overshoot for
+    done and sent) after 0.05 s; then the check draws (0.3 s from 0.2 s), the plane slides 6 pt in the reading
+    direction, the clock's hands turn once, or the "!" shakes pinned at its foot (-12°, 9°, -4°, 0° over 0.4 s); all
+    over by 0.65 s. The result's haptic plays as the glyph lands (0.2 s). Reduce Motion: a 0.2 s fade and a still,
+    finished icon; `-uiTesting`: no motion; Low Power Mode changes nothing (one-shot).
   - **Calendar:** the day or week slides in from the side of travel (24 pt, `DaySlide`, mirrors in Arabic), the selected
     day chip slides between days, the now line and a moved visit glide (`motionSettle`).
 
@@ -214,6 +232,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
 | `GlowBackdrop` | The page color with an orange glow (`rose`) from the top leading corner (300 pt) and a faint warm one (`HeroPalette.glowSage`) from the top trailing corner (240 pt), peak 16 %. Only `ink`, `ink2` and `coralText` may sit on a glow (`BackdropContrastTests`); `roseText` links live lower, on the plain page color |
 | `DataImage` | Image bytes (a vault photo or a scanned paper) drawn as an image; promoted from the treatment flow by D55 because two features use it |
+| `ToastPill` + `ToastGlyph` (`Components/Toast/`, w5-toast1) | One opaque `ToastPalette.fill` pill, radius 22, 1 pt rim, `e2`, at least 44 pt high, at most 560 pt wide: the kind's 26 pt disc (scaled with .subheadline), the words in `metaStrong` (never cut, they wrap) and at most one button, a 32 pt `action` capsule in a 44 pt target. At accessibility sizes a toast with a button puts the button under the words, trailing. A toast without a button dismisses on a tap; any toast on a swipe up or the VoiceOver escape. Identifiers `toast.message.<kind>` and `toast.action`. Generic: `ToastHost` (`Screens/Shared/Toast`) reads `ToastService` and draws it |
 | `PDFDocumentView` | A PDF from memory through PDFKit (`UIViewRepresentable`); nothing is written to disk (D55, the consent paper preview) |
 
 Strings with arguments use a semantic key plus a default value, never `Text("key \(arg)")` (which looks up the key
@@ -224,9 +243,13 @@ Strings with arguments use a semantic key plus a default value, never `Text("key
 
 `-designCatalog` shows every token and component, with a menu for language (all fourteen, including right-to-left
 Arabic and Hindi), text size (small to AX5) and appearance. Launch arguments: `-uiLocale <id>`,
-`-catalogSection colors|typography|buttons|components|motion`, `-catalogTextSize small|standard|large|accessibility3|accessibility5`,
+`-catalogSection colors|typography|buttons|components|motion|toasts`, `-catalogTextSize small|standard|large|accessibility3|accessibility5`,
 `-catalogDark`. `DesignCatalogAuditUITests` runs the accessibility audit (clipped text, element description) on
 the catalog in `en`, `pt-BR`, `de`, `ar` and `hi`, at the default size and at AX5.
+
+The Toasts section (w5-toast1) shows every kind with and without a button, and, launched from the app, live chips
+(`catalog.toast.show.<kind>`, `.undo`) that raise a real toast through `ToastService` (`ToastCatalogDemo`);
+`ToastCatalogUITests` uses them with `-uiToastHold`.
 
 Review screenshots of the app in light and dark (Home, Calendar, Alerts, Clients, a client, the new-appointment sheet,
 the catalog): `TEST_RUNNER_SCREENSHOT_DIR=$PWD/build/screenshots ONLY_TESTING=BelloHubUITests/ColorReviewUITests
@@ -1211,6 +1234,15 @@ states, Personalization has an empty line per list and an error alert for a dupl
   with no clipped text, checks Arabic mirroring (first tab and back button on the right) and runs a double-length
   pseudolanguage; with `TEST_RUNNER_SCREENSHOT_DIR` it saves `<localization>-<screen>.png` for native readers.
 - Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text.
+- **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
+  the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
+  sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times
+  (`ToastTiming`): 3 s, a problem 4.5 s, with a button 6 s, +1.5 s past 60 characters, with VoiceOver and a button at
+  least 12 s and stopped while VoiceOver focus is on it, with Switch Control and a button until dismissed, working up
+  to 60 s, `-uiToastHold` 60 s. A button is never the only way to do what it offers (WCAG 2.2.1). One result
+  vocabulary (`FeedbackKind`): saved, sent, waiting and undone play `.success`, needs attention `.warning`, failed
+  `.error`. A toast never names a client or shows record content; `toast.*` keys take counts only
+  (`ToastStringsTests`).
 
 ### Clients, Home, Alerts and settings, wave 5 (w5-japp2, 2026-11-26, `docs/agent-notes/w5-japp2.md`)
 
