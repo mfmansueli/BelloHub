@@ -124,9 +124,27 @@ struct MessageClientContentView: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("messageClient.aftercareNone")
                 }
+                if let from = viewModel.checkInLinkFrom { checkInLater(from) }
                 if viewModel.showsLinkLine { linkNote }
             }
         }
+    }
+
+    /// JOURNEY-13: before the booked end the check-in link cannot go yet; she sees when it can.
+    private func checkInLater(_ from: Date) -> some View {
+        let time = viewModel.business.formatters(displayLocale: locale).time(from)
+        return Label {
+            Text(LocalizedStringResource(
+                "messageClient.aftercare.checkInLater",
+                defaultValue: """
+                    The check-in link can go once the visit time is over, at \(time). \
+                    Sent now, this message has the care text only.
+                    """
+            ).localized(in: locale))
+        } icon: { Image(icon: .info) }
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("messageClient.checkInLater")
     }
 
     /// Which link the message carries, said quietly: her client's own link to change or cancel, or her booking page and
