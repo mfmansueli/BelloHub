@@ -24,6 +24,8 @@ final class ClientRecordUITests: XCTestCase {
         XCTAssertTrue(app.buttons["clientRecord.registerButton"].exists)
         XCTAssertTrue(app.element("clientRecord.visit.\(draftRecordID)").waitForExistence(timeout: 10))
         let pending = app.element("clientRecord.booking.\(pendingAppointmentID)")
+        // The next-step buttons sit above History (CLI-20), so the row can start below the lazily built part.
+        XCTAssertTrue(app.scrollUntilExists(pending))
         app.scrollAboveBottomBar(pending)
         XCTAssertTrue(pending.waitForExistence(timeout: 10), "a completed booking with no record is listed as pending")
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)

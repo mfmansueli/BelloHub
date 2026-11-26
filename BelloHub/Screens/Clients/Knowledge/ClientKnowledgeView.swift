@@ -6,8 +6,9 @@
 import SwiftUI
 
 /// 4.4 ClientKnowledge. What she wants to remember about a client, in her own words: the private "important to know"
-/// note and three lists (sensitivities, preferences, recurring requests). A native `List` held in edit mode, so
-/// removing and reordering entries are the system's own controls, always on screen and spoken by VoiceOver.
+/// note and four lists (allergies, sensitivities, preferences, recurring requests). A native `List` held in edit mode,
+/// so removing and reordering entries are the system's own controls, always on screen and spoken by VoiceOver. Each
+/// entry is its own text field, so a typo is fixed in place (CLI-17); an entry emptied is dropped on Done.
 /// Nothing is saved until Done.
 ///
 /// Pushed on the Clients stack with its back button replaced by Cancel, which asks before throwing changes away.
@@ -149,12 +150,14 @@ struct ClientKnowledgeView: View {
     }
 
     private func entries(of section: KnowledgeSection) -> some View {
-        ForEach(Array(viewModel.entries(in: section).enumerated()), id: \.offset) { _, entry in
-            Text(verbatim: entry)
+        ForEach(Array(viewModel.entries(in: section).enumerated()), id: \.offset) { index, _ in
+            TextField(text: entry(index, in: section), axis: .vertical) { Text(section.title) }
                 .font(Typography.body)
                 .foregroundStyle(Palette.ink)
+                .autocorrectionDisabled()
                 .frame(minHeight: Spacing.touchTarget)
                 .listRowBackground(Palette.surface)
+                .accessibilityIdentifier("clientKnowledge.entry.\(section.rawValue).\(index)")
         }
         .onDelete { viewModel.remove(at: $0, from: section) }
         .onMove { viewModel.move(from: $0, to: $1, in: section) }
@@ -211,6 +214,16 @@ struct ClientKnowledgeView: View {
     }
 
     // MARK: - Helpers
+
+    private func entry(_ index: Int, in section: KnowledgeSection) -> Binding<String> {
+        Binding(
+            get: {
+                let entries = viewModel.entries(in: section)
+                return entries.indices.contains(index) ? entries[index] : ""
+            },
+            set: { viewModel.edit($0, at: index, in: section) }
+        )
+    }
 
     private func pending(for section: KnowledgeSection) -> Binding<String> {
         Binding(get: { viewModel.pending[section] ?? "" }, set: { viewModel.pending[section] = $0 })

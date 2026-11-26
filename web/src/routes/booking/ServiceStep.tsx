@@ -59,6 +59,7 @@ export function ServiceStep({ profile }: { profile: PublicProfile }): JSX.Elemen
       <Button
         disabled={service === undefined}
         testId="continue"
+        onDisabledPress={() => { setMissing(true); }}
         onClick={() => {
           if (service === undefined) {
             setMissing(true);

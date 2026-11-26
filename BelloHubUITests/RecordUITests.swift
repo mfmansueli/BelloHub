@@ -66,10 +66,19 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("incidentDetail.form").waitForExistence(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("Swelling"))
         XCTAssertTrue(app.buttons["incidentDetail.messageButton"].exists)
+        // D70: the same day the note can still be changed.
+        XCTAssertTrue(app.element("incidentDetail.lockLine").waitForExistence(timeout: 5))
+        app.tapButton("incidentDetail.editButton")
+        XCTAssertTrue(app.element("incidentDetail.editForm").waitForExistence(timeout: 5))
+        app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
+        app.tapButton("incidentDetail.edit.saveButton")
+        XCTAssertTrue(app.element("incidentDetail.what").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))
+        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "the keyboard stays after Save")
         let toggle = app.switches["incidentDetail.followUpToggle"]
         XCTAssertEqual(toggle.value as? String, "1")
         app.flipSwitch("incidentDetail.followUpToggle")
-        XCTAssertEqual(toggle.value as? String, "0")
+        XCTAssertEqual(toggle.value as? String, "0", app.debugDescription)
         app.tapButton("incidentDetail.closeButton")
         XCTAssertTrue(app.element("incidentDetail.form").waitForNonExistence(timeout: 5))
         let followedUp = app.buttons.matching(NSPredicate(

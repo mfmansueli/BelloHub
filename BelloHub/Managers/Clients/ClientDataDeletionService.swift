@@ -23,6 +23,13 @@ final class ClientDataDeletionService {
         self.queue = queue
     }
 
+    /// Her appointments, as the vault has them, for the confirmation to name the ones still to come (CLI-12): deleting
+    /// removes them too, and the client is not told. Empty when the vault cannot be read; the deletion itself says so.
+    func appointments(of clientID: UUID) async -> [Appointment] {
+        guard let repository = vault.repository else { return [] }
+        return (try? await repository.appointments(for: clientID)) ?? []
+    }
+
     /// Deletes her on the phone, then queues the server deletion and returns the queued actions' ids (empty when the
     /// server never had her), so a data request can wait for the server's confirmation (D74). Throws when the vault
     /// could not delete (nothing is queued then: the server keeps her as long as the phone does).

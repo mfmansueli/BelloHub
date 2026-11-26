@@ -11,7 +11,7 @@ import { useFormatter } from '../../app/context';
 import { manageRoute, slugRoute } from '../../app/router';
 import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
-import { ErrorNotice } from '../../components/Feedback';
+import { ErrorNotice, StatusChip } from '../../components/Feedback';
 import { CodeField, TextField } from '../../components/Field';
 import { Screen, Title, TopBar, useDocumentTitle } from '../../components/Layout';
 import { MessageButton } from '../../components/MessagePro';
@@ -143,6 +143,12 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
                 <span class="sub">
                   {t('bk9.with', { name: profile.displayName, meta: format.minutes(Math.round((Date.parse(booking.endsAt) - Date.parse(booking.startsAt)) / 60_000)) })}
                 </span>
+                {/* WEB-19: a request still waiting says so here too, as on its own page. */}
+                {booking.status === 'pendingApproval' ? (
+                  <span data-testid="found-pending">
+                    <StatusChip kind="pending">{t('bk9.status.pending')}</StatusChip>
+                  </span>
+                ) : null}
                 <span class="strong rose">{t('bk11.open')}</span>
               </span>
               <Icon name="chevron" class="icon-quiet" />
@@ -151,6 +157,12 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
         ))}
       </ul>
       {bookings.length > 0 ? <p class="well well-icon"><Icon name="link" /><span>{t('bk11.keepLink')}</span></p> : null}
+      {/* WEB-19: nothing found is a way to book, not a dead end. */}
+      {bookings.length === 0 && profile.booking.acceptingBookings && profile.services.length > 0 ? (
+        <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="find-book">
+          {t('bk1.book')}
+        </Link>
+      ) : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
       <MessageButton url={message} name={profile.firstName} variant="secondary" />
       <LinkBack profile={profile} />

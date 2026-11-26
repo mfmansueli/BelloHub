@@ -6,6 +6,10 @@
 //                   (lib/trustedDevice.ts; returning clients skip the code, API.md 5.8)
 //   sessionStorage  non-clinical booking fields (service, time, name, phone) so a refresh does not lose them
 // A health answer, a code, a proof or a manage token is never stored. The routes that handle them import nothing from here.
+// Not storage, but kept by the browser all the same: the history entry of Bk-8 / Bk-10 holds createBooking's answer
+// (with the new booking's personal link) in `history.state` so a reload shows it again (WEB-16, app/booking/recall.ts).
+// It lives as long as that one entry, like the URL of a visited /m/{token} page, and holds no phone, e-mail or answer.
+// Cl-7 keeps there only which requests she sent ("copy", "delete") so "Request sent" survives a reload (WEB-19).
 
 export const STORAGE_KEYS = {
   language: 'bh.lang',

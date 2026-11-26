@@ -36,6 +36,23 @@ struct ClientMessageComposerTests {
         #expect(!message.contains("{"))
     }
 
+    @Test("A message from the record offers only the replies with no day, time or aftercare, in her order (CLI-21)")
+    func repliesWithoutVisit() {
+        func reply(_ title: String, _ text: String, at position: Int) -> QuickReply {
+            QuickReply(
+                id: UUID(), builtInKey: nil, title: title, text: text, position: position, updatedAt: TestClock.now
+            )
+        }
+        let replies = [
+            reply("Thanks", "Thank you, {name}!", at: 2),
+            reply("Confirm", "See you on {date} at {time}", at: 0),
+            reply("Link", "Book here: {link}", at: 1),
+            reply("Care", "{aftercare}", at: 3)
+        ]
+
+        #expect(ClientMessageComposer.repliesWithoutVisit(replies).map(\.title) == ["Link", "Thanks"])
+    }
+
     @Test("Her own rewritten reply wins over the built-in wording")
     func ownReply() {
         let own = QuickReply(

@@ -209,7 +209,8 @@ test.describe('the skin check-in (Cl-5)', () => {
     await page.getByTestId('photo-input').setInputFiles({ name: 'my-skin-photo.png', mimeType: 'image/png', buffer: PNG_1PX });
     await expect(page.getByTestId('photo-preview')).toBeVisible();
     await page.getByTestId('send-checkin').click();
-    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    // JOURNEY-11: the page says what is true (she has the message), not a promise made for her ("today").
+    await expect(page.getByTestId('checkin-reply')).toHaveText('Maria has your message.');
 
     expect(envelopes(guard)).toHaveLength(1);
     expectNoClearText(guard, [SECRET, 'my-skin-photo']);
@@ -228,7 +229,8 @@ test.describe('the skin check-in (Cl-5)', () => {
     await open(page, `/m/${token}/checkin`);
     await tap(page, 'feeling-good');
     await page.getByTestId('send-checkin').click();
-    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    // JOURNEY-11: no "see you at your next visit" for a client who may have none booked.
+    await expect(page.getByTestId('checkin-reply')).toHaveText('Maria has your answer. Thank you.');
     const item = onlyItem(await mock.inbox(slug));
     expect(item.payload).toMatchObject({ feeling: 'good' });
     expect((item.sizeBytes - 16) % 1024).toBe(0);
@@ -240,6 +242,95 @@ test.describe('the skin check-in (Cl-5)', () => {
     await page.getByTestId('send-checkin').click();
     await expect(page.getByTestId('feeling-missing')).toBeVisible();
     expect(envelopes(guard)).toHaveLength(0);
+  });
+});
+
+test.describe('her key changed while the page was open (WEB-09)', () => {
+  test('the health form seals again to her new key and arrives, without a reload or typing anything again', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/form`);
+    await answerIntake(page);
+    const newKey = await mock.rotateKey(slug);
+    await page.getByTestId('submit-intake').click();
+    await expect(page.getByTestId('sealed-message')).toBeVisible();
+    const [first, second] = envelopes(guard);
+    expect(first?.keyId).not.toBe(newKey);
+    expect(second?.keyId).toBe(newKey);
+    expect(second?.itemId).not.toBe(first?.itemId);
+    expectNoClearText(guard, [SECRET]);
+    expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ answers: { anythingElse: SECRET } });
+  });
+
+  test('the check-in does the same', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: -24 * HOUR, status: 'completed', checkIn: true });
+    await open(page, `/m/${token}/checkin`);
+    await tap(page, 'feeling-good');
+    const newKey = await mock.rotateKey(slug);
+    await page.getByTestId('send-checkin').click();
+    await expect(page.getByTestId('checkin-reply')).toBeVisible();
+    expect(envelopes(guard).map((envelope) => envelope.keyId).at(-1)).toBe(newKey);
+    expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ feeling: 'good' });
+  });
+
+  test('a data request does the same', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/data`);
+    await page.getByTestId('ask-copy').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.getByTestId('request-phone').fill('11 98765 4321');
+    const newKey = await mock.rotateKey(slug);
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    expect(envelopes(guard).map((envelope) => envelope.keyId).at(-1)).toBe(newKey);
+    expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ request: 'copy', name: NAME });
+  });
+
+  test('"Request sent" stays after a reload and Back then Forward, and nothing personal is kept (WEB-19)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/data`);
+    await page.getByTestId('ask-copy').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await page.reload();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await expect(page.getByTestId('ask-delete')).toBeEnabled();
+    const kept = await page.evaluate(() => JSON.stringify(window.history.state));
+    expect(kept).not.toContain(NAME);
+    expect(kept).not.toMatch(/98765/);
+    expect(await page.evaluate(() => window.sessionStorage.length + window.localStorage.length)).toBe(0);
+    await page.goBack();
+    await page.goForward();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+  });
+
+  test('when her new key cannot be read yet, the answers stay and the next try goes through', async ({ page, mock, guard, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/form`);
+    await answerIntake(page);
+    const newKey = await mock.rotateKey(slug);
+    const unavailable = JSON.stringify({ error: { status: 'UNAVAILABLE', message: 'TRY_AGAIN' } });
+    await page.route('**/api/getPublicPage', async (route) => {
+      await route.fulfill({ status: 503, contentType: 'application/json', body: unavailable });
+    });
+    await page.getByTestId('submit-intake').click();
+    await expect(page.getByTestId('retry-hint')).toBeVisible();
+    await expect(page.getByTestId('answer-anythingElse')).toHaveValue(SECRET);
+    expect(await mock.inbox(slug)).toHaveLength(0);
+    await page.unroute('**/api/getPublicPage');
+    await page.getByTestId('submit-intake').click();
+    await expect(page.getByTestId('sealed-message')).toBeVisible();
+    // The refused key is not tried again: one envelope for the old key, then hers.
+    const sent = envelopes(guard);
+    expect(sent.at(-1)?.keyId).toBe(newKey);
+    expect(sent.filter((envelope) => envelope.keyId !== newKey)).toHaveLength(1);
+    onlyItem(await mock.inbox(slug));
   });
 });
 

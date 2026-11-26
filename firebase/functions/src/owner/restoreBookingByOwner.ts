@@ -70,7 +70,7 @@ export const restoreBookingByOwner = defineUseCase({
       if (recorded) {
         const contact = dataOf<ContactDoc>(await reader.doc(refs(deps.db).contact(uid, booking.data.phoneHash)));
         const markId = `lc_${booking.id}`;
-        if (contact?.marks?.some((mark) => mark.id === markId)) {
+        if (contact?.marks.some((mark) => mark.id === markId)) {
           writeContact(tx, refs(deps.db), uid, booking.data.phoneHash, contact, { marks: withoutMark(contact.marks, markId) }, now);
         }
       }

@@ -26,6 +26,10 @@ enum ClientMessageComposer {
         case .general:
             return LocalizedStringResource("clientMessage.general", defaultValue: "Hi {name}! ")
                 .resolved(in: localization.locale)
+        case .bookingLink:
+            return LocalizedStringResource(
+                "clientMessage.bookingLink", defaultValue: "Hi {name}! You can book your visits with me here:\n{link}"
+            ).resolved(in: localization.locale)
         case .healthForm:
             return LocalizedStringResource(
                 "clientMessage.healthForm",
@@ -57,6 +61,24 @@ enum ClientMessageComposer {
         return QuickReplyRenderer.render(
             values.link == nil ? QuickReplyRenderer.withoutLink(wording) : wording, values: values,
             formatters: formatters, isolates: localization.isRightToLeft
+        )
+    }
+
+    /// Her quick replies that read right with no visit (CLI-21): a message from the record has no day or time, and
+    /// no service aftercare, so a reply that uses {date}, {time} or {aftercare} is left out. In her order.
+    static func repliesWithoutVisit(_ replies: [QuickReply]) -> [QuickReply] {
+        let visitOnly = [QuickReplyVariable.date, .time, .aftercare].map(\.token)
+        return replies
+            .filter { reply in !visitOnly.contains { reply.text.contains($0) } }
+            .sorted { $0.position < $1.position }
+    }
+
+    /// One of her quick replies, filled in for this client the way the record's message fills its own words.
+    static func text(
+        of reply: QuickReply, values: QuickReplyValues, localization: AppLocalization, formatters: Formatters
+    ) -> String {
+        QuickReplyRenderer.render(
+            reply.text, values: values, formatters: formatters, isolates: localization.isRightToLeft
         )
     }
 

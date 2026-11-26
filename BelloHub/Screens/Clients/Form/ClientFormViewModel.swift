@@ -42,6 +42,8 @@ final class ClientFormViewModel {
     private(set) var duplicateClientID: UUID?
     /// The free registrations are used: the paywall sheet is up.
     var showsPaywall = false
+    /// The paywall came up for the save she pressed: when it closes with a plan, that save goes on (CLI-13).
+    private var savesAfterPaywall = false
 
     private let registrar: any ClientRegistering
     private let vault: VaultService
@@ -203,14 +205,35 @@ final class ClientFormViewModel {
         errorMessage = nil
     }
 
+    /// The paywall closed (CLI-13). With a plan bought there, the save she started goes on by itself and her profile
+    /// opens; closed without one, the form stays as she left it and the paywall does not come back on its own.
+    func paywallClosed() {
+        Task { await paywallClosedAsync() }
+    }
+
+    func paywallClosedAsync() async {
+        guard savesAfterPaywall else { return }
+        savesAfterPaywall = false
+        await registrar.refreshUsage()
+        guard !(await registrar.needsPlanForNewClient()) else { return }
+        await persist(archiving: nil, opensPaywall: false)
+    }
+
     // MARK: - Private
 
     private var shown: [ClientFormRules.Issue] { showsValidation ? issues : [] }
 
-    private func persist(archiving archived: Bool?) async {
+    private func persist(archiving archived: Bool?, opensPaywall: Bool = true) async {
         guard !isSaving else { return }
         showsValidation = true
-        guard let client = clientToSave(archiving: archived) else { return }
+        guard let client = clientToSave(archiving: archived) else {
+            // Archive and Restore close their dialog before saving: without a word, a field with a problem higher up
+            // made them do nothing at all (CLI-11). Save needs none, the fields say what is wrong.
+            if archived != nil {
+                errorMessage = String(interface: LocalizedStringResource("clientForm.error.fixFields"))
+            }
+            return
+        }
         isSaving = true
         errorMessage = nil
         defer { isSaving = false }
@@ -231,6 +254,8 @@ final class ClientFormViewModel {
                 duplicateClientID = existingID
                 duplicatePhone = draft.phone.trimmingCharacters(in: .whitespacesAndNewlines)
             case .needsSubscription:
+                guard opensPaywall else { return }
+                savesAfterPaywall = true
                 showsPaywall = true
             }
         } catch {

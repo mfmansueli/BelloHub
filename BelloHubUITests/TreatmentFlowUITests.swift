@@ -71,6 +71,30 @@ final class TreatmentFlowUITests: XCTestCase {
         XCTAssertTrue(app.element("visitDetail.field.notes").label.contains("Calm"))
     }
 
+    /// CLI-09, WORK-11: a photo of the visit opens in the viewer, private, with who can see it and no Share.
+    func testAVisitPhotoOpensInTheViewer() {
+        let app = XCUIApplication.launchedOnTreatmentFlow()
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        app.tapButton("treatmentFlow.photos.takeButton")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        app.tapButton("treatmentFlow.camera.captureButton")
+        app.tapButton("treatmentFlow.camera.saveButton")
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
+        app.tapButton("treatmentFlow.form.saveButton")
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        app.tapButton("treatmentFlow.saved.historyButton")
+        XCTAssertTrue(app.element("visitDetail.overview").waitForExistence(timeout: 10))
+
+        let tile = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'visitDetail.photo.'")).firstMatch
+        app.scrollUntilHittable(tile)
+        tile.tap()
+        XCTAssertTrue(app.element("photoViewer.pages").waitForExistence(timeout: 10), "the viewer did not open")
+        XCTAssertTrue(app.element("photoViewer.visibility").exists)
+        XCTAssertFalse(app.buttons["photoViewer.shareButton"].exists, "a private photo offers no Share")
+        app.tapButton("photoViewer.closeButton")
+        XCTAssertTrue(app.element("visitDetail.overview").waitForExistence(timeout: 10))
+    }
+
     /// RECORDS-TREATMENT-14: after a visit with a reaction, the Saved step offers the reaction note, a check visit and
     /// a reminder; Log a reaction opens the Incident sheet for this visit.
     func testAReactionOffersItsNextSteps() {

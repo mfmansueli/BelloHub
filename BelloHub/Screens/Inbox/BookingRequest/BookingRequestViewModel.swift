@@ -277,7 +277,19 @@ final class BookingRequestViewModel {
     private func send() {
         guard let booking else { return }
         approvesAfterPlan = false
-        if offersCountReset, resetsCount { sync.resetNoShowCount(phone: booking.client.phone) }
+        if offersCountReset, resetsCount {
+            sync.resetNoShowCount(phone: booking.client.phone)
+            Task { await resetLocalCount() }
+        }
         sync.respond(toBooking: bookingID, approve: true)
+    }
+
+    /// JOURNEY-10: one count on both sides. The reset sent to her booking page also starts the count on this iPhone
+    /// from zero, so No-show history and the next no-show sheet agree with the page. The history itself stays.
+    private func resetLocalCount() async {
+        guard let clientID = historyClientID, let repository = vault.repository,
+              var client = try? await repository.client(id: clientID) else { return }
+        client.noShowCountResetAt = now()
+        _ = try? await repository.save(client)
     }
 }

@@ -150,8 +150,12 @@ final class ClientsAuditUITests: XCTestCase {
         // The name is a single line by nature, like the fields below; its field grows with the text size (52 pt
         // to 64 pt at AX5). Tag chips wrap their text and grow too (132 pt wide at the default size, 324 pt
         // at AX5 for the same words), so a chip is never cut either.
-        let oneLineFields = ["phoneField", "emailField", ".addField.", "nameField", ".tag."]
-        if oneLineFields.contains(where: { element.identifier.contains($0) }) { return true }
+        // The confirmation fields (D62-2) are the same one-line phone and e-mail fields.
+        let oneLineFields = ["phonefield", "emailfield", ".addfield.", "namefield", ".tag."]
+        if oneLineFields.contains(where: { element.identifier.lowercased().contains($0) }) { return true }
+        // The record's Details values (phone, e-mail, dates) wrap at the default size and stack under their label at
+        // accessibility sizes (`ClientInfoSection.row`), so nothing is cut.
+        if element.identifier == "clientRecord.info.value" { return true }
         let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
         return element.label.unicodeScalars.contains { scalar in
             fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }

@@ -26,6 +26,11 @@ final class ClientMessageViewModel {
     /// "Send health form" and the server could not give the client's own link (no visit from the booking page,
     /// offline): the sheet says so instead of sending her booking page (D62-6).
     private(set) var hasNoFormLink = false
+    /// "Message" from the record (CLI-21): her quick replies that need no visit, to start from one.
+    private(set) var replies: [QuickReply] = []
+    private(set) var selectedReplyID: UUID?
+    /// What fills a reply's words for this client: her name, last service, booking link, address, business.
+    private var values = QuickReplyValues()
 
     private let appointments: AppointmentService
     private let vault: VaultService
@@ -90,6 +95,15 @@ final class ClientMessageViewModel {
                 hasNoFormLink = link == nil
             }
             client = loaded
+            if case .general = request.kind {
+                replies = ClientMessageComposer.repliesWithoutVisit(setup.quickReplies)
+                values = ClientMessageComposer.values(
+                    for: request.kind, client: loaded,
+                    lastServiceName: ClientMessageComposer.lastServiceName(in: history),
+                    link: link, location: setup.setup.location
+                )
+                values.business = businessName
+            }
             if draft.isEmpty, !hasNoFormLink { draft = text(for: loaded, history: history, link: link) }
             errorMessage = nil
             isLoading = false
@@ -97,6 +111,14 @@ final class ClientMessageViewModel {
             isLoading = false
             errorMessage = String(interface: LocalizedStringResource("messageClient.error.load"))
         }
+    }
+
+    /// She picked a quick reply: the text becomes that reply, filled in for this client; she can still edit it.
+    func select(_ reply: QuickReply) {
+        selectedReplyID = reply.id
+        draft = ClientMessageComposer.text(
+            of: reply, values: values, localization: business.localization, formatters: business.messageFormatters
+        )
     }
 
     func open() {
@@ -114,6 +136,14 @@ final class ClientMessageViewModel {
     }
 
     // MARK: - Private
+
+    private var businessName: String? {
+        guard let current = profile.profile else { return nil }
+        let name = current.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !name.isEmpty { return name }
+        let display = current.displayName.trimmingCharacters(in: .whitespacesAndNewlines)
+        return display.isEmpty ? nil : display
+    }
 
     /// The client's own link on the health form: from the visit she sent it from, else the client's next visit from
     /// the booking page. Nil when the server can make none.

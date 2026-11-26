@@ -1,6 +1,7 @@
-// Bk-10: "Maria will confirm this one." The booking was created and waits for the professional. The server never
-// says why (API.md 5.8: a new client, the free registrations, or missed appointments all look the same), so the
-// page says only that she confirms it herself, and nothing about money or limits (D42). And the other case: online booking is
+// Bk-10: "Maria will confirm this one." The booking was created and waits for the professional. The server says why
+// only coarsely (API.md 5.8 `approval`, JOURNEY-06): her first booking ("newClient", which also covers the free
+// registrations: nothing about money or limits, D42) or "personal" (she confirms this client's bookings herself, the
+// no-show limit, never with a count), so a returning client is never told she is new. And the other case: online booking is
 // paused for this client only, with a way to message her. A verified request shows its own personal link (WEB-08): it
 // opens the request's page, which says whether she confirmed and lets the client change or cancel.
 //
@@ -17,6 +18,7 @@ import { useFormatter } from '../../app/context';
 import { manageRoute, navigate, slugRoute } from '../../app/router';
 import { allowedStep } from '../../app/booking/machine';
 import { dispatchBooking, useBooking } from '../../app/booking/store';
+import { useRecall } from '../../app/booking/recall';
 import { Button, ExternalLink, LinkButton } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { Notice, Seal } from '../../components/Feedback';
@@ -30,12 +32,13 @@ import { whatsAppUrl } from '../../lib/whatsapp';
 export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element | null {
   const { t } = useI18n();
   const format = useFormatter();
-  const [state] = useBooking(profile.slug, profile.regionCode);
+  const [state, dispatch] = useBooking(profile.slug, profile.regionCode);
+  const recalling = useRecall(profile.slug, state, dispatch);
   const [why, setWhy] = useState(false);
   const result = state.result;
   useDocumentTitle(result?.status === 'paused' ? t('bk10.blocked.title') : t('bk10.title', { name: profile.firstName }));
 
-  const redirect = allowedStep('review', state) !== 'review';
+  const redirect = !recalling && allowedStep('review', state) !== 'review';
   useEffect(() => {
     if (redirect) navigate(slugRoute(profile.slug), true);
   }, [redirect, profile.slug]);
@@ -65,7 +68,10 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           </button>
           {why ? (
             <div id="why" class="well stack-sm" data-testid="why-text">
-              <p>{t('bk10.whyText', { name: profile.firstName, window: format.hours(profile.policy.freeWindowHours) })}</p>
+              {/* JOURNEY-20: missed appointments are named only when they are the cause (not when she stopped it by hand). */}
+              {result.cause === 'noShows' ? (
+                <p>{t('bk10.whyText', { name: profile.firstName, window: format.hours(profile.policy.freeWindowHours) })}</p>
+              ) : null}
               <p>{t('bk10.whyMore', { name: profile.firstName })}</p>
             </div>
           ) : null}
@@ -146,7 +152,7 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         <Seal tone="amber" />
         <Title>{t('bk10.title', { name: profile.firstName })}</Title>
         <p class="lead" data-testid="review-reason">
-          {t('bk10.reason.newClient', { name: profile.firstName })}
+          {result.status !== 'slotTaken' && result.approval === 'personal' ? t('bk10.reason.personal', { name: profile.firstName }) : t('bk10.reason.newClient', { name: profile.firstName })}
         </p>
       </div>
 

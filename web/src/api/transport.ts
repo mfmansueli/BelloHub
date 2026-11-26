@@ -4,7 +4,8 @@
 //                                                        -> 4xx/5xx { "error": { "status", "message": CODE, "details"? } }
 //
 // Reads are POSTs too, so a token is never in a URL (docs/06 section 5). `error.message` is a stable machine code,
-// never prose; `details` never holds personal data (only `retryAfterSeconds`, `fields`, `action`, `maxBytes`).
+// never prose; `details` never holds personal data (only `retryAfterSeconds`, `fields`, `action`, `maxBytes`, and the
+// professional's public `slug` on an expired personal link).
 
 import { ApiError, codeForServer, codeForStatus } from './errors';
 
@@ -71,8 +72,15 @@ export function toError(status: number, payload: unknown): ApiError {
     const error = (payload as Record<string, unknown>)['error'];
     if (typeof error === 'object' && error !== null) {
       const { message, details } = error as Record<string, unknown>;
-      const retryAfter = typeof details === 'object' && details !== null ? (details as Record<string, unknown>)['retryAfterSeconds'] : undefined;
-      return new ApiError(codeForServer(message) ?? codeForStatus(status), status, typeof retryAfter === 'number' ? retryAfter : undefined);
+      const fields = typeof details === 'object' && details !== null ? (details as Record<string, unknown>) : {};
+      const retryAfter = fields['retryAfterSeconds'];
+      const slug = fields['slug'];
+      return new ApiError(
+        codeForServer(message) ?? codeForStatus(status),
+        status,
+        typeof retryAfter === 'number' ? retryAfter : undefined,
+        typeof slug === 'string' ? slug : undefined,
+      );
     }
   }
   return new ApiError(codeForStatus(status), status);

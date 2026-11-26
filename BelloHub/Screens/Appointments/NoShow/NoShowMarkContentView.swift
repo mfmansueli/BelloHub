@@ -82,7 +82,8 @@ struct NoShowMarkContentView: View {
                     kind(name: name)
                     if let status = viewModel.shownStatus {
                         NoShowCountCard(
-                            clientName: name, status: status, policy: viewModel.policy, identifier: "noShowMark.count"
+                            clientName: name, status: status, policy: viewModel.policy, identifier: "noShowMark.count",
+                            countsOnBookingPage: viewModel.countsOnBookingPage
                         ) { changeRule }
                     }
                     note(name: name)

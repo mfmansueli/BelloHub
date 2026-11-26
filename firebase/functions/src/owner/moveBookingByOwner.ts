@@ -9,6 +9,7 @@ import type { PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
+import { closeOpenRequest, readOpenRequest } from '../lib/openRequest.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
@@ -48,6 +49,7 @@ export const moveBookingByOwner = defineUseCase({
         { excludeBookingId: input.bookingId });
       if (isOccupied(occupied, startsAt, endsAt, bookingOffer(booking.data),
         calendar.availability?.bufferMinutes ?? 0)) throw new AppError('CONFLICT');
+      const openRequest = await readOpenRequest(reader, deps.db, input.bookingId);
       const mints = booking.data.client.email !== undefined;
       tx.update(booking.ref, {
         ...(mints ? { manageTokenHashes: withNewTokenHash(booking.data.manageTokenHashes, tokenHash(manageToken)) } : {}),
@@ -60,6 +62,7 @@ export const moveBookingByOwner = defineUseCase({
         reminderSentAt: FieldValue.delete(),
         updatedAt: ts(now)
       });
+      closeOpenRequest(tx, openRequest, now);
       bumpCalendarLock(tx, deps.db, uid);
       return {
         booking: { ...booking.data, startsAt: ts(startsAt), endsAt: ts(endsAt) },

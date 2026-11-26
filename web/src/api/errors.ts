@@ -8,6 +8,8 @@ export class ApiError extends Error {
     readonly code: ApiErrorCode,
     readonly status = 0,
     readonly retryAfterSeconds?: number,
+    /** WEB-05: on an expired personal link, the professional's public address (never anything about the client). */
+    readonly slug?: string,
   ) {
     super(code);
     this.name = 'ApiError';

@@ -24,7 +24,7 @@ import { consumeRate, consumeRates } from './rateLimit.js';
 import { newReference, requestExpiry, verifiedRequestExpiry } from './unverifiedRequests.js';
 import { issueTrustedDevice, peekTrustedDevice, useTrustedDevice } from './trustedDevices.js';
 import type { NoShowPolicy } from './rules.js';
-import { approvalReason, isPausedFor, purgeAtFor } from './rules.js';
+import { approvalReason, approvalShown, isPausedFor, purgeAtFor } from './rules.js';
 import { dataOf, ms, msOpt, refs, ts, txReader } from './store.js';
 import { runTransaction } from './tx.js';
 
@@ -73,11 +73,12 @@ export type BookingOutcome =
       emailSent: boolean;
       reference?: string;
       requestExpiresAt?: string;
+      approval?: 'newClient' | 'personal';
       deviceToken?: string;
       deviceTokenExpiresAt?: string;
     }
   | { status: 'slotTaken'; alternatives: string[] }
-  | { status: 'paused'; pausedUntil?: string };
+  | { status: 'paused'; pausedUntil?: string; cause?: 'noShows' };
 
 type TxResult =
   | { kind: 'done'; outcome: BookingOutcome }
@@ -177,7 +178,17 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       })
     ) {
       const showDate = pagePaused && pausedUntil !== undefined && pausedUntil > now;
-      return { kind: 'done', outcome: { status: 'paused', ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}) } };
+      // JOURNEY-20: the page explains missed appointments only when they are the cause; a client she stopped by hand
+      // (or a page paused for everyone) is never told about missed visits.
+      const noShows = !pagePaused && !(contact?.onlineBookingStopped ?? false);
+      return {
+        kind: 'done',
+        outcome: {
+          status: 'paused',
+          ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}),
+          ...(noShows ? { cause: 'noShows' as const } : {})
+        }
+      };
     }
 
     // ---- the slot ----
@@ -333,6 +344,7 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     ...(booking.pendingExpiresAt && booking.status === 'pendingApproval'
       ? { requestExpiresAt: iso(ms(booking.pendingExpiresAt)) }
       : {}),
+    ...(booking.pendingReason && booking.status === 'pendingApproval' ? { approval: approvalShown(booking.pendingReason) } : {}),
     ...(device ? { deviceToken: device.token, deviceTokenExpiresAt: iso(device.expiresAt) } : {})
   };
 }

@@ -11,15 +11,29 @@ import SwiftUI
 struct ClientsView: View {
     let onAdd: () -> Void
     let onImport: () -> Void
+    /// The "not back" strip: the follow-up queue on "Not back" (CLI-07).
+    let onOpenWinBack: () -> Void
+    /// A row's swipe and long-press actions (CLI-24): a message to the client, a new appointment for the client.
+    let onMessage: (UUID) -> Void
+    let onBook: (UUID) -> Void
 
     @State private var viewModel: ClientsViewModel
     @Environment(ProfileService.self) private var profile
+    /// Her booking link for the empty list's "Share your booking link" (CLI-18); nil in previews.
+    @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
 
-    init(vault: VaultService, profile: ProfileService, onAdd: @escaping () -> Void, onImport: @escaping () -> Void) {
+    init(
+        vault: VaultService, profile: ProfileService, onAdd: @escaping () -> Void, onImport: @escaping () -> Void,
+        onOpenWinBack: @escaping () -> Void = {}, onMessage: @escaping (UUID) -> Void = { _ in },
+        onBook: @escaping (UUID) -> Void = { _ in }
+    ) {
         _viewModel = State(initialValue: ClientsViewModel(vault: vault, profile: profile))
         self.onAdd = onAdd
         self.onImport = onImport
+        self.onOpenWinBack = onOpenWinBack
+        self.onMessage = onMessage
+        self.onBook = onBook
     }
 
     var body: some View {
@@ -28,7 +42,16 @@ struct ClientsView: View {
             .navigationTitle(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
             .toolbar { if showsToolbar { toolbar } }
             .task { viewModel.startListening() }
+            .task {
+                guard let bookingSetup, !bookingSetup.hasLoaded else { return }
+                try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier)
+            }
             .onChange(of: profile.tags) { viewModel.tagsChanged() }
+            .alert(Text("clientProfile.call.failedTitle"), isPresented: callFailed) {
+                Button(role: .cancel) {} label: { Text("common.close") }
+            } message: {
+                Text("clientProfile.call.failedMessage")
+            }
     }
 
     // MARK: - States
@@ -85,6 +108,14 @@ struct ClientsView: View {
                 Button(action: onImport) { Text("clients.import") }
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("clients.empty.importButton")
+                // New clients also come from the link: sharing it is the other way to fill this list.
+                if let link = bookingSetup?.setup.slug.map({ BookingLink(slug: $0) }) {
+                    ShareLink(item: link.url) {
+                        Label { Text("clients.empty.shareLink") } icon: { Image(icon: .share) }
+                    }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("clients.empty.shareLinkButton")
+                }
             }
             .padding(.horizontal, Spacing.gutter)
         }
@@ -95,7 +126,7 @@ struct ClientsView: View {
         ScrollView {
             EmptyState(
                 icon: .alert, title: Text("clients.error.title"), message: Text(viewModel.errorMessage ?? ""),
-                actionTitle: "clients.error.retry", action: viewModel.refresh
+                actionTitle: "clients.error.retry", action: viewModel.retry
             )
             .padding(.horizontal, Spacing.gutter)
         }
@@ -121,7 +152,9 @@ struct ClientsView: View {
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
                 if viewModel.winBackCount > 0 {
-                    WinBackStrip(counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale))
+                    WinBackStrip(
+                        counted: profile.clientTerm.countText(viewModel.winBackCount, in: locale), onOpen: onOpenWinBack
+                    )
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
@@ -159,7 +192,22 @@ struct ClientsView: View {
             )
         }
         .listRowBackground(Palette.surface)
+        // The jobs she opens a record for most, one swipe or a long press away (CLI-24). Archived clients keep only
+        // the row: they are out of the daily lists on purpose.
+        .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+            if !entry.client.isArchived { rowActions(entry) }
+        }
+        .contextMenu {
+            if !entry.client.isArchived { rowActions(entry) }
+        }
         .accessibilityIdentifier("clients.row.\(entry.id.uuidString)")
+    }
+
+    private func rowActions(_ entry: ClientListEntry) -> ClientRowActions {
+        ClientRowActions(
+            clientID: entry.id, canCall: viewModel.canCall(entry), onBook: { onBook(entry.id) },
+            onMessage: { onMessage(entry.id) }, onCall: { viewModel.call(entry) }
+        )
     }
 
     private var countHeader: some View {
@@ -218,6 +266,10 @@ struct ClientsView: View {
     }
 
     // MARK: - Helpers
+
+    private var callFailed: Binding<Bool> {
+        Binding(get: { viewModel.callFailed }, set: { if !$0 { viewModel.dismissCallFailure() } })
+    }
 
     private var searchText: Binding<String> {
         Binding(get: { viewModel.searchText }, set: { viewModel.setSearchText($0) })

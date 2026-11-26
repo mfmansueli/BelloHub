@@ -6,13 +6,15 @@
 import SwiftUI
 
 /// The photos of this visit, each named by its kind, with "Add photo" and, when there is a "before" and an "after",
-/// a one-tap comparison. Photos are private unless she shared one.
+/// a one-tap comparison. A tap on a photo opens the photo viewer (WORK-11), where she can zoom, change who can see it
+/// and share it. Photos are private unless she shared one.
 struct VisitPhotosCard: View {
     let photos: [Photo]
     let formatters: Formatters
     let loadThumbnail: (Photo) async -> Data?
     let onAdd: () -> Void
     let onCompare: (Photo, Photo) -> Void
+    let onOpen: (Photo) -> Void
 
     private let columns = [GridItem(.adaptive(minimum: 88, maximum: 140), spacing: Spacing.sm)]
 
@@ -55,6 +57,13 @@ struct VisitPhotosCard: View {
     }
 
     private func tile(_ photo: Photo) -> some View {
+        Button { onOpen(photo) } label: { tileLabel(photo) }
+            .buttonStyle(.plain)
+            .accessibilityHint(Text("clientRecord.photos.openHint"))
+            .accessibilityIdentifier("visitDetail.photo.\(photo.id.uuidString)")
+    }
+
+    private func tileLabel(_ photo: Photo) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Color.clear
                 .aspectRatio(1, contentMode: .fit)
@@ -67,7 +76,7 @@ struct VisitPhotosCard: View {
                 .font(Typography.footnote)
                 .foregroundStyle(Palette.ink2)
         }
+        .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("visitDetail.photo.\(photo.id.uuidString)")
     }
 }

@@ -8,11 +8,16 @@ import SwiftUI
 
 /// The sheet that records a paper signed in person, a consent (D55) or her own health form (D60): what it is about,
 /// her own label, signed or not and when, a note, and an optional photo or file of the real signed paper. Editing an
-/// existing record also offers to delete it. Sealed in the vault when she saves; the paper itself stays with her.
+/// existing record also offers to delete it. The paper can be scanned with the document camera (CLI-15), one page as a
+/// photo, several as a PDF. Close asks before throwing changes away. Sealed in the vault when she saves; the paper
+/// itself stays with her.
 struct ConsentRecordSheet: View {
     @Bindable var viewModel: ConsentRecordViewModel
     @State private var pickedPhoto: PhotosPickerItem?
     @State private var isImportingFile = false
+    @State private var isScanning = false
+    @State private var confirmsDiscard = false
+    private let scanner: any DocumentScanning = VisionDocumentScanning.make()
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -22,7 +27,7 @@ struct ConsentRecordSheet: View {
                 SheetHeader(
                     title: title,
                     subtitle: "consent.subtitle", closeLabel: "common.close",
-                    closeIdentifier: "consent.closeButton", onClose: { dismiss() }
+                    closeIdentifier: "consent.closeButton", onClose: close
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
                     kindChips
@@ -49,6 +54,21 @@ struct ConsentRecordSheet: View {
         .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
+        .interactiveDismissDisabled(viewModel.hasChanges)
+        .fullScreenCover(isPresented: $isScanning) {
+            DocumentScannerSheet { pages in
+                isScanning = false
+                if let pages { Task { await viewModel.attachScan(pages) } }
+            }
+            .ignoresSafeArea()
+        }
+        .confirmationDialog(
+            Text("clientForm.discard.title"), isPresented: $confirmsDiscard, titleVisibility: .visible
+        ) {
+            Button(role: .destructive) { dismiss() } label: { Text("clientForm.discard.confirm") }
+                .accessibilityIdentifier("consent.discardConfirmButton")
+            Button(role: .cancel) {} label: { Text("clientForm.discard.keep") }
+        }
         .onChange(of: viewModel.didSave) { _, didSave in
             if didSave { dismiss() }
         }
@@ -60,15 +80,21 @@ struct ConsentRecordSheet: View {
             Task { await viewModel.attachFile(outcome) }
         }
         .confirmationDialog(
-            Text("consent.delete.confirm"), isPresented: $viewModel.isConfirmingDelete, titleVisibility: .visible
+            Text(isForm ? "consent.delete.confirm.form" : "consent.delete.confirm"),
+            isPresented: $viewModel.isConfirmingDelete, titleVisibility: .visible
         ) {
-            Button(role: .destructive) { viewModel.delete() } label: { Text("consent.delete") }
+            Button(role: .destructive) { viewModel.delete() } label: { Text(deleteLabel) }
                 .accessibilityIdentifier("consent.deleteConfirmButton")
             Button(role: .cancel) {} label: { Text("common.cancel") }
         }
     }
 
     // MARK: - Parts
+
+    /// A health form is not a consent: its buttons say "form" (CLI-25).
+    private var isForm: Bool { viewModel.draft.kind == .healthForm }
+
+    private var deleteLabel: LocalizedStringKey { isForm ? "consent.delete.form" : "consent.delete" }
 
     /// Follows the kind she has chosen, so a health form never reads "New consent".
     private var title: LocalizedStringKey {
@@ -133,6 +159,13 @@ struct ConsentRecordSheet: View {
             } else {
                 Text("consent.document.hint").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                    if scanner.isAvailable {
+                        Button(action: scan) {
+                            Label { Text("consent.document.scan") } icon: { Image(icon: .scan) }
+                        }
+                        .buttonStyle(.belloSecondary)
+                        .accessibilityIdentifier("consent.scanButton")
+                    }
                     PhotosPicker(selection: $pickedPhoto, matching: .images) {
                         Label { Text("consent.document.addPhoto") } icon: { Image(icon: .image) }
                     }
@@ -179,7 +212,7 @@ struct ConsentRecordSheet: View {
 
     private var deleteButton: some View {
         Button(role: .destructive) { viewModel.isConfirmingDelete = true } label: {
-            Label { Text("consent.delete") } icon: { Image(icon: .trash) }
+            Label { Text(deleteLabel) } icon: { Image(icon: .trash) }
         }
         .buttonStyle(.belloTertiary)
         .accessibilityIdentifier("consent.deleteButton")
@@ -195,7 +228,7 @@ struct ConsentRecordSheet: View {
                     .accessibilityIdentifier("consent.error")
             }
             Button { viewModel.save() } label: {
-                if viewModel.isSaving { ProgressView() } else { Text("consent.save") }
+                if viewModel.isSaving { ProgressView() } else { Text(isForm ? "consent.save.form" : "consent.save") }
             }
             .buttonStyle(.belloPrimary)
             .disabled(!viewModel.canSave)
@@ -210,6 +243,19 @@ struct ConsentRecordSheet: View {
 
     private func text(_ key: LocalizedStringResource) -> String {
         String(localized: key.localized(in: locale))
+    }
+
+    private func close() {
+        if viewModel.hasChanges { confirmsDiscard = true } else { dismiss() }
+    }
+
+    private func scan() {
+        if scanner.answersAtOnce {
+            let pages = scanner.scriptedPages()
+            Task { await viewModel.attachScan(pages) }
+        } else {
+            isScanning = true
+        }
     }
 
     private func load(_ item: PhotosPickerItem) async {

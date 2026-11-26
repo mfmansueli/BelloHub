@@ -91,6 +91,8 @@ interface StoredBooking {
   client: { name: string; phone: string; email?: string; locale: string };
   note?: string;
   policy: PolicyValues;
+  /** D47: the no-show rule frozen on the booking, when her protection was on (the server's `noShowPolicy`). */
+  noShow?: { limit: number; lateCancelCounts: boolean };
   rescheduleCount: number;
   clientConfirmedAt?: string;
   lateByMinutes?: number;
@@ -99,6 +101,8 @@ interface StoredBooking {
   /** "Confirm on WhatsApp" (API.md 5.8): an unverified request and the reference she quotes. */
   verification?: 'whatsapp';
   reference?: string;
+  /** JOURNEY-06: why a request waits, as createBooking tells the page. */
+  approval?: 'newClient' | 'personal';
 }
 
 /** A trusted-device token (API.md 5.8 `device`): one page, one address, 90 days. */
@@ -212,7 +216,8 @@ export class MockApi {
   private readonly manageTokens = new Map<string, string>();
   private readonly portalTokens = new Map<string, Portal>();
   private readonly holds = new Map<string, Hold>();
-  private readonly expiredTokens = new Set<string>();
+  /** Links of purged bookings, with the public address they still lead to (WEB-05, the server's lapsedLinks). */
+  private readonly expiredTokens = new Map<string, string>();
   private readonly idempotent = new Map<string, { request: string; result: BookingOutcome }>();
   private readonly attempts = new Map<string, number>();
   private readonly items = new Map<string, string>();
@@ -226,6 +231,8 @@ export class MockApi {
   resendAfterSeconds = 30;
   private inboxSeed = new Uint8Array(sha(SEED_INBOX_LABEL));
   private inboxKey: InboxKey | null = null;
+  /** WEB-09: professionals (by slug) whose inbox key was replaced after a page loaded; the others keep the shared one. */
+  private readonly rotatedKeys = new Map<string, { seed: Uint8Array; key: InboxKey }>();
 
   constructor() {
     for (const scenario of scenarios()) this.scenarioBySlug.set(scenario.slug, scenario);
@@ -251,6 +258,21 @@ export class MockApi {
     this.rescheduleRequests.length = 0;
     this.failures.clear();
     this.resendAfterSeconds = 30;
+    this.rotatedKeys.clear();
+  }
+
+  /** She replaces her inbox key (a new iPhone, a reset vault): envelopes sealed to the old one are refused from now on. */
+  async rotateKey(slug: string): Promise<string> {
+    this.scenario(slug);
+    const seed = new Uint8Array(randomBytes(32));
+    const key = (await inboxKeyFromSeed(seed)).publicKey;
+    this.rotatedKeys.set(slug, { seed, key });
+    return key.keyId;
+  }
+
+  private keyOf(slug: string): { seed: Uint8Array; key: InboxKey } {
+    if (this.inboxKey === null) throw new Error('mock not initialised');
+    return this.rotatedKeys.get(slug) ?? { seed: this.inboxSeed, key: this.inboxKey };
   }
 
   failNext(name: string, code: string, status: number, times = 1): void {
@@ -282,8 +304,7 @@ export class MockApi {
   }
 
   private profile(slug: string): WireProfile {
-    if (this.inboxKey === null) throw new Error('mock not initialised');
-    return { ...this.scenario(slug).profile(this.inboxKey), slug };
+    return { ...this.scenario(slug).profile(this.keyOf(slug).key), slug };
   }
 
   private header(profile: WireProfile): WireBooking['professional'] {
@@ -298,9 +319,10 @@ export class MockApi {
     const text = str(value, 'token');
     const id = this.manageTokens.get(text);
     const booking = id === undefined ? undefined : this.bookings.get(id);
-    // An expired token and one that never existed carry no detail (API.md: `details` never holds personal data).
-    if (booking === undefined) throw new MockError(this.expiredTokens.has(text) ? 'TOKEN_EXPIRED' : 'NOT_FOUND');
-    if (booking.endsAt + 7 * DAY < now) throw new MockError('TOKEN_EXPIRED');
+    // WEB-05: an expired link names only the professional's public address; one that never existed names nothing.
+    const lapsed = this.expiredTokens.get(text);
+    if (booking === undefined) throw lapsed === undefined ? new MockError('NOT_FOUND') : new MockError('TOKEN_EXPIRED', { slug: lapsed });
+    if (booking.endsAt + 7 * DAY < now) throw new MockError('TOKEN_EXPIRED', { slug: booking.slug });
     return booking;
   }
 
@@ -379,6 +401,10 @@ export class MockApi {
       serverTime: iso(now),
       client: { name: booking.client.name },
       policy: booking.policy,
+      contact: { hasEmail: booking.client.email !== undefined && booking.client.email !== '', hasPhone: booking.client.phone !== '' },
+      // Beside the policy, as getBooking sends them (JOURNEY-15).
+      lateCancelCounts: booking.noShow?.lateCancelCounts === true,
+      ...(booking.noShow === undefined ? {} : { noShowLimit: booking.noShow.limit }),
       rulesText: profile.rulesText,
       actions: this.actions(booking, now),
       ...(booking.clientConfirmedAt === undefined ? {} : { clientConfirmedAt: booking.clientConfirmedAt }),
@@ -407,6 +433,7 @@ export class MockApi {
       ...(booking.reference === undefined ? {} : { reference: booking.reference, requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + DAY)) }),
       // CROSS-SYSTEM-12: a verified request is released after 48 hours too.
       ...(booking.reference === undefined && booking.status === 'pendingApproval' ? { requestExpiresAt: iso(Math.min(booking.startsAt, Date.now() + 2 * DAY)) } : {}),
+      ...(booking.approval === undefined || booking.status !== 'pendingApproval' ? {} : { approval: booking.approval }),
     };
   }
 
@@ -603,6 +630,8 @@ export class MockApi {
     if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
     } else if (noShow === 'pauseOnline') {
+      result = { status: 'paused', cause: 'noShows' };
+    } else if (noShow === 'stopped') {
       result = { status: 'paused' };
     } else {
       const serviceId = str(input['serviceId'], 'serviceId');
@@ -624,6 +653,7 @@ export class MockApi {
           slug,
           status: needsApproval || unverified ? 'pendingApproval' : 'confirmed',
           ...(unverified ? { verification: 'whatsapp' as const, reference: referenceCode() } : {}),
+          ...(needsApproval ? { approval: noShow === 'approveNewBookings' ? ('personal' as const) : ('newClient' as const) } : {}),
           serviceId,
           addOnIds,
           guests,
@@ -767,6 +797,8 @@ export class MockApi {
     if (verdict === 'askByMessage' || verdict === 'unavailable') throw new MockError('NOT_ALLOWED', { action: 'message' });
     if (verdict === 'allowedWithWarning' && input['acceptLateWarning'] !== true) throw new MockError('CONFIRMATION_REQUIRED');
     booking.status = 'cancelledByClient';
+    // JOURNEY-16: a waiting request ends with its visit.
+    if (booking.pendingReschedule?.status === 'pending') delete booking.pendingReschedule;
     return { status: 'cancelled', isLateCancellation: verdict === 'allowedWithWarning' };
   }
 
@@ -822,7 +854,7 @@ export class MockApi {
     let serviceId: string;
     let addOnIds: string[];
     let guests = 0;
-    let mode: Portal['mode'];
+    let mode: Portal['mode'] | 'stopped';
     if (portal !== undefined) {
       slug = portal.slug;
       client = { name: portal.name, phone: portal.phone, locale: 'en' };
@@ -838,12 +870,17 @@ export class MockApi {
       const sameAddOns = addOnIds.length === base.addOnIds.length &&
         addOnIds.every((id) => base.addOnIds.includes(id));
       guests = serviceId === base.serviceId && sameAddOns ? base.guests : 0;
-      mode = this.scenario(slug).noShow[client.phone] === 'pauseOnline' ? 'paused' : this.scenario(slug).noShow[client.phone] === 'approveNewBookings' ? 'approval' : 'direct';
+      const action = this.scenario(slug).noShow[client.phone];
+      mode = action === 'pauseOnline' ? 'paused' : action === 'stopped' ? 'stopped' : action === 'approveNewBookings' ? 'approval' : 'direct';
     }
     const profile = this.profile(slug);
     let result: BookingOutcome;
-    if (mode === 'paused' || this.isPaused(profile, now)) {
+    if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
+    } else if (mode === 'paused') {
+      result = { status: 'paused', cause: 'noShows' };
+    } else if (mode === 'stopped') {
+      result = { status: 'paused' };
     } else {
       if (guests > profile.booking.maxGuests) throw new MockError('INVALID_ARGUMENT', { fields: ['guests'] });
       const minutes = this.duration(profile, serviceId, addOnIds, guests);
@@ -890,7 +927,7 @@ export class MockApi {
       professional: { displayName: profile.displayName },
       formVersion: 1,
       template: TEMPLATE,
-      inboxKey: this.inboxKey,
+      inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
       checkIn: { available: booking.status === 'confirmed' && now >= booking.endsAt },
     };
@@ -904,7 +941,8 @@ export class MockApi {
     if (envelope === undefined || envelope.v !== 1 || envelope.suite !== 'hpke-x25519-hkdf-sha256-chacha20poly1305') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
     if (envelope.kind !== 'intake' && envelope.kind !== 'checkin' && envelope.kind !== 'datarequest') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.kind'] });
     if (typeof envelope.itemId !== 'string' || !UUID.test(envelope.itemId) || typeof envelope.enc !== 'string' || typeof envelope.ct !== 'string') throw new MockError('INVALID_ARGUMENT', { fields: ['envelope'] });
-    if (envelope.keyId !== this.inboxKey.keyId) throw new MockError('KEY_MISMATCH');
+    const inbox = this.keyOf(booking.slug);
+    if (envelope.keyId !== inbox.key.keyId) throw new MockError('KEY_MISMATCH');
     const maxBytes = PAYLOAD_LIMITS[envelope.kind] + 1024;
     const ctBytes = decodeBase64Url(envelope.ct).length;
     if (ctBytes > maxBytes) throw new MockError('PAYLOAD_TOO_LARGE', { maxBytes });
@@ -917,7 +955,7 @@ export class MockApi {
     // The server never sees the answers. This stand-in opens the envelope only so a test can compare it to what was typed.
     let text: string;
     try {
-      text = await openEnvelope(envelope as SealedEnvelope, this.inboxSeed);
+      text = await openEnvelope(envelope as SealedEnvelope, inbox.seed);
     } catch {
       throw new MockError('INVALID_ARGUMENT', { fields: ['envelope.ct'] });
     }
@@ -930,7 +968,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -951,6 +989,7 @@ export class MockApi {
       durationMinutes: minutes,
       client: { name: input.name ?? 'Helena Duarte', phone: input.phone ?? '+5511987654321', email: input.email ?? 'helena@example.com', locale: 'en' },
       policy: { ...profile.policy, ...input.policy },
+      ...(input.noShow === undefined ? {} : { noShow: input.noShow }),
       rescheduleCount: input.rescheduleCount ?? 0,
       ...(input.intake === 'done' ? { intakeSubmittedAt: iso(now - 20 * DAY) } : {}),
       // CROSS-SYSTEM-09: a change she was asked for and declined, that many minutes after the current start.
@@ -986,10 +1025,16 @@ export class MockApi {
       }));
   }
 
+  /** WEB-18: the professional changes a booking while the client's page is open. */
+  setStatus(bookingId: string, status: BookingStatus): void {
+    const booking = this.bookings.get(bookingId);
+    if (booking !== undefined) booking.status = status;
+  }
+
   seedExpired(slug: string): string {
     this.scenario(slug);
     const value = token();
-    this.expiredTokens.add(value);
+    this.expiredTokens.set(value, slug);
     return value;
   }
 

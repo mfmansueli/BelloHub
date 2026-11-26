@@ -10,6 +10,8 @@ import SwiftUI
 /// that needs the vault cannot be made in the initializer of a view that has no parameters but the client's id.
 struct ClientHealthView: View {
     let clientID: UUID
+    /// The health form to show the answers of, when the record opened one (CLI-08).
+    var formID: UUID?
     /// A sheet to open at once, when a pre-visit line sent her here to record it (WORK-15).
     var start: ClientHealthStart?
     @Environment(VaultService.self) private var vault
@@ -17,15 +19,16 @@ struct ClientHealthView: View {
     @Environment(\.photoProcessing) private var photoProcessing
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, start: ClientHealthStart? = nil) {
+    init(clientID: UUID, formID: UUID? = nil, start: ClientHealthStart? = nil) {
         self.clientID = clientID
+        self.formID = formID
         self.start = start
     }
 
     var body: some View {
         ClientHealthContentView(
-            clientID: clientID, repository: vault.repository, records: vault.repository, profile: profile,
-            photos: photoProcessing, locale: locale, start: start
+            clientID: clientID, formID: formID, repository: vault.repository, records: vault.repository,
+            profile: profile, photos: photoProcessing, locale: locale, start: start
         )
     }
 }
