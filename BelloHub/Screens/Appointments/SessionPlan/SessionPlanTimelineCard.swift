@@ -32,6 +32,8 @@ struct SessionPlanTimelineCard: View {
             .padding(.horizontal, Spacing.md)
             .belloCard(cornerRadius: Radius.tile)
         }
+        // A container, so the heading, the summary and each step keep their own identifiers.
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("sessionPlan.timeline")
     }
 

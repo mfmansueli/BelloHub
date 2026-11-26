@@ -114,6 +114,7 @@ struct SessionPlanContentView: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("sessionPlan.resumeButton")
             }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("sessionPlan.endedNotice")
         case .allDone:
             VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -123,6 +124,7 @@ struct SessionPlanContentView: View {
                     .buttonStyle(.belloSecondary)
                     .accessibilityIdentifier("sessionPlan.finishButton")
             }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("sessionPlan.allDoneNotice")
         case .active, nil:
             EmptyView()

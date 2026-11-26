@@ -23,6 +23,7 @@ struct ClientPlansSection: View {
                 }
                 if !snapshot.pastPlans.isEmpty { past }
             }
+            .accessibilityElement(children: .contain)
             .accessibilityIdentifier("clientProfile.plans")
         }
     }
