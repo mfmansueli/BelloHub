@@ -46,7 +46,7 @@ final class LargerTextUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnHome(locale: locale, largestText: true)
             let new = app.buttons["home.quick.newAppointment"]
-            app.assertReach(new, "\(locale) New appointment")
+            assertTappable(new, "\(locale) New appointment")
             new.tap()
             reachAfterScrolling(app, "newAppointment.confirmButton", "\(locale) Book")
             app.tapButton("newAppointment.cancelButton")
@@ -63,7 +63,7 @@ final class LargerTextUITests: XCTestCase {
             XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 15), "\(locale) home")
             app.openClientsTab()
             let add = app.buttons["clients.addButton"]
-            app.assertReach(add, "\(locale) Add client")
+            assertTappable(add, "\(locale) Add client")
             add.tap()
             XCTAssertTrue(app.textFields["newClient.nameField"].waitForExistence(timeout: 8), "\(locale) new client")
             reachAfterScrolling(app, "newClient.saveButton", "\(locale) Save")
@@ -111,6 +111,15 @@ final class LargerTextUITests: XCTestCase {
     }
 
     // MARK: - Helpers
+
+    /// A navigation-bar item: the system draws a 36 pt capsule and answers in more (`AuditedElement.isSystemSized`),
+    /// so it only has to be there and tappable at AX5.
+    private func assertTappable(
+        _ item: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line
+    ) {
+        XCTAssertTrue(item.waitForExistence(timeout: 10), "\(name) is not there", file: file, line: line)
+        XCTAssertTrue(item.isHittable, "\(name) cannot be tapped", file: file, line: line)
+    }
 
     /// Scrolls until the button is clear of the bars, then checks that it answers in 44 pt and can be tapped.
     private func reachAfterScrolling(

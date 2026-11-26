@@ -62,6 +62,11 @@ extension XCUIApplication {
                 findings.append(AuditFinding(screen: screen, rule: .reach(size), element: element, detail: detail))
             }
         }
+        if AuditRun.isReportOnly {
+            let headings = elements.filter(\.isHeader).map(\.label)
+            let traits = LabelSweep.hasHeader(elements) == nil ? "no traits" : "\(headings.count) headings"
+            print("A11Y-HEADINGS\t\(screen)\t\(traits)\t\(headings.joined(separator: " | "))")
+        }
         // A part of a screen already audited ("home, lower half") has scrolled its heading away.
         if options.needsHeader, !screen.name.contains(","), LabelSweep.hasHeader(elements) == false {
             findings.append(

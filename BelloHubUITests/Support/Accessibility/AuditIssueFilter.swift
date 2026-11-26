@@ -45,6 +45,9 @@ enum AuditIssueFilter {
            element.label.allSatisfy(\.isNumber) {
             return "an insight tile's figure, capped at AX2 on purpose (InsightTile)"
         }
+        if kind == .dynamicType, isAvatarInitials(element) {
+            return "an avatar's initials, capped on purpose so they fit the circle"
+        }
         if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
             return "under the pinned Continue bar while the audit enlarges the text"
         }
@@ -52,5 +55,14 @@ enum AuditIssueFilter {
             return "a forecast for Arabic or Devanagari text measured with Latin metrics (TallScript)"
         }
         return nil
+    }
+
+    /// One to three capital letters in a square of at most 64 pt: the initials of an avatar (`ClientAvatar`, the
+    /// Quick access button).
+    static func isAvatarInitials(_ element: AuditedElement) -> Bool {
+        let label = element.label
+        let frame = element.frame
+        return (1...3).contains(label.count) && label.allSatisfy { $0.isUppercase }
+            && abs(frame.width - frame.height) < 2 && frame.width <= 64
     }
 }

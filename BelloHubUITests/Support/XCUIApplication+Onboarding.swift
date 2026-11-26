@@ -9,12 +9,17 @@ extension XCUIApplication {
     /// The fixed code of the development sign-in provider (`LocalDevAuthProvider.fixedCode`).
     static let developmentCode = "123456"
 
-    /// Types into a text field by its identifier: taps it first so the keyboard is up.
+    /// Types into a text field by its identifier: taps it first so the keyboard is up. A tap that lands while the
+    /// keyboard's suggestion bar is still moving the form gives no focus ("Neither element nor any descendant has
+    /// keyboard focus", CommonTasksAccessibilityUITests in dark mode), so it taps once more before typing.
     @MainActor
     func type(_ text: String, intoField identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = textFields[identifier]
         XCTAssertTrue(field.waitForExistence(timeout: 5), "no field \(identifier)", file: file, line: line)
         field.tap()
+        let hasFocus = NSPredicate(format: "hasKeyboardFocus == true")
+        let focused = XCTNSPredicateExpectation(predicate: hasFocus, object: field)
+        if XCTWaiter().wait(for: [focused], timeout: 2) != .completed { field.tap() }
         field.typeText(text)
     }
 

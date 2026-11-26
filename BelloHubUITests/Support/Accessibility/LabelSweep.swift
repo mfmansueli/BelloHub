@@ -40,7 +40,8 @@ enum LabelSweep {
     /// A control she taps that answers in less than `minimum` points on its shorter side (one point of tolerance for
     /// the hairline rounding of frames).
     static func isOutOfReach(_ element: AuditedElement, minimum: CGFloat) -> Bool {
-        guard element.isControl, element.isEnabled, !element.isInSystemBar, !element.frame.isEmpty else { return false }
+        guard element.isControl, element.isEnabled, !element.isInSystemBar, !element.isSystemSized,
+              !element.frame.isEmpty else { return false }
         return min(element.frame.width, element.frame.height) < minimum - 1
     }
 
@@ -74,10 +75,12 @@ enum LabelSweep {
     }
 
     /// A button or link whose drawn text the system exposes: its label starts with that text (case and spacing aside).
+    /// Texts under four characters are left out: initials on an avatar ("MS"), a weekday's abbreviation ("seg") or a
+    /// day number are not what she says to Voice Control, and the label spells them out on purpose.
     static func startsWithVisibleText(_ element: AuditedElement) -> Bool {
-        guard [.button, .link].contains(element.type), let visible = element.childTexts.first else { return true }
-        let shown = normalized(visible)
-        return shown.isEmpty || normalized(element.label).hasPrefix(shown)
+        guard [.button, .link].contains(element.type) else { return true }
+        guard let visible = element.childTexts.map(normalized).first(where: { $0.count >= 4 }) else { return true }
+        return normalized(element.label).hasPrefix(visible)
     }
 
     private static func normalized(_ text: String) -> String {

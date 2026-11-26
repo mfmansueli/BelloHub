@@ -103,6 +103,16 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertTrue(LabelSweep.problems(of: button).isEmpty)
         button.label = "Store the visit"
         XCTAssertEqual(LabelSweep.problems(of: button), [.visibleTextFirst])
+        var avatar = makeElement(type: .button, label: "Quick access")
+        avatar.childTexts = ["MS"]
+        XCTAssertTrue(LabelSweep.problems(of: avatar).isEmpty, "initials are not what she says")
+    }
+
+    func testAvatarInitialsMayKeepTheirSize() {
+        let initials = makeElement(label: "MS", frame: CGRect(x: 338, y: 300, width: 44, height: 44))
+        XCTAssertNotNil(dismissal(.dynamicType, initials))
+        let word = makeElement(label: "Visits", frame: CGRect(x: 338, y: 300, width: 44, height: 44))
+        XCTAssertNil(dismissal(.dynamicType, word))
     }
 
     func testAScreenWithoutTraitsCannotBeCheckedForAHeading() {
@@ -124,6 +134,9 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertTrue(LabelSweep.isOutOfReach(row, minimum: ReachSize.glove.rawValue))
         let text = makeElement(type: .staticText, label: "Ana", frame: CGRect(x: 0, y: 0, width: 30, height: 20))
         XCTAssertFalse(LabelSweep.isOutOfReach(text, minimum: ReachSize.standard.rawValue))
+        var segment = makeElement(type: .button, label: "Week", frame: CGRect(x: 0, y: 0, width: 181, height: 32))
+        segment.isSystemSized = true
+        XCTAssertFalse(LabelSweep.isOutOfReach(segment, minimum: ReachSize.standard.rawValue))
     }
 
     // MARK: - Known findings

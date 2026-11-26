@@ -20,8 +20,11 @@ struct AuditedElement: Equatable {
     var traits: UInt64?
     /// The labels of the static texts drawn inside the element (a button whose children the system exposes).
     var childTexts: [String] = []
-    /// Inside the navigation bar, the tab bar or the keyboard: drawn and sized by the system.
+    /// Inside the tab bar or the status bar: drawn and sized by the system.
     var isInSystemBar = false
+    /// A navigation-bar item or a segment of a segmented control: the system draws the capsule smaller than the area
+    /// that answers (a 36 pt glass item, a 32 pt segment), so the reach check leaves them to the hit-region audit.
+    var isSystemSized = false
 
     var isHeader: Bool {
         traits.map { $0 & Self.headerTrait != 0 } ?? false
@@ -57,7 +60,7 @@ extension AuditedElement {
     /// XCTest has but does not publish (the same one Appium's WebDriverAgent reads); when a later Xcode drops it the
     /// header check reports that it could not run instead of failing every screen.
     @MainActor
-    init(snapshot: XCUIElementSnapshot, isInSystemBar: Bool) {
+    init(snapshot: XCUIElementSnapshot, isInSystemBar: Bool, isSystemSized: Bool = false) {
         let object = snapshot as AnyObject
         var traits: UInt64?
         if object.responds(to: NSSelectorFromString("traits")) {
@@ -67,7 +70,7 @@ extension AuditedElement {
         self.init(
             identifier: snapshot.identifier, label: snapshot.label, type: snapshot.elementType,
             frame: snapshot.frame, isEnabled: snapshot.isEnabled, traits: traits, childTexts: texts,
-            isInSystemBar: isInSystemBar
+            isInSystemBar: isInSystemBar, isSystemSized: isSystemSized
         )
     }
 }
