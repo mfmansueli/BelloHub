@@ -21,7 +21,7 @@ Screen 4.6 ImportClients, end to end, plus the tests of the registration gate (D
   - Imports go through `ClientRegistering.importClients` only; clients have `source = .importedClients` and new UUIDs.
     `ClientImportResult.malformed` is filled by the ViewModel (rows that never reached the gate).
 - **Contacts**: `ContactsImporting` protocol + `SystemContactsImporter` over the system `CNContactPickerViewController`
-  (`ContactPickerSheet`, presented by the `.contactPicker(for:)` modifier). The picker runs outside the app, needs no
+  (`ContactPickerHost`, presented by the `.contactPicker(for:)` modifier). The picker runs outside the app, needs no
   permission and returns only the contacts she ticked, so nothing else of the address book is ever read.
   `ContactCandidateMapper` (the only place that reads a `CNContact`, key by key with `isKeyAvailable`) returns plain
   `ImportCandidate` values. Name = given + family, else nickname, else organization. A contact with several numbers
@@ -52,7 +52,7 @@ Screen 4.6 ImportClients, end to end, plus the tests of the registration gate (D
   `ImportWorkingOverlay`, `ImportClientsPreviews` (DEBUG), `Steps/` (Sources, Mapping, Choose, Result), `Rows/`
   (SourceRow, EntryRow, SkippedRow, ColumnPickerRow, PreviewRow), `Support/` (ImportClientMapper, ImportStep,
   ImportSource, ImportProblem, ImportBatchFit, ImportRegion, ImportColumnOption).
-- `BelloHub/Managers/Import/**`: `ContactsImporting`, `SystemContactsImporter`, `ContactPickerSheet`,
+- `BelloHub/Managers/Import/**`: `ContactsImporting`, `SystemContactsImporter`, `ContactPickerHost`,
   `ContactPickerPresenter`, `ContactCandidateMapper`, `ImportFileReading`, `SystemImportFileReader`,
   `SettingsOpening`, `SystemSettingsOpener`, `ImportDependencies`, DEBUG fixtures and seeding.
 - `BelloHub/Models/Import/**` (pure): `ImportCandidate`, `ImportEntry`, `ImportRowIssue`, `CSVParser`, `ImportTable`,
