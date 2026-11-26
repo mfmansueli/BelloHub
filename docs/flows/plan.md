@@ -63,7 +63,8 @@ Wave 4 slices (2026-11-26, started while wave 3 closes, owner: "pode ativar mais
 - w4-settings: SET-06, 07, 08, 13, 14, 15 rest, 20, 23, one owner for the 365-day redirect.
 - w4-plans: treatment plans (WORK-01, WORK-18).
 - w4-journeys: the four unmapped journeys (docs only), JOURNEY-02 and on: merged.
-- w4-plans: done 2026-11-26 (WORK-01 treatment plans, WORK-18 decided). Left: plans in Export all (PRIV-04); the local "returns due" notification and the client list's "due" filter don't read plans; Edit appointment can't link a visit to a plan.
+- Copy follow-ups (end of wave 4): Swift defaultValues out of date with the catalog (`exportRecord.summary.consent` "ConsentRecord signed", `newAppointment.booked.title`, British "Cancelled"/"cancelling" in `calendar.visit.status.cancelled`, `alerts.activity.cancelled`, `cancelAppointment.who.client`, `alerts.activity.moved`); a check that each defaultValue equals the catalog en; fr "Plan de soins" vs "Programme de soins" (translator).
+- w4-plans: merged 2026-11-26; done 2026-11-26 (WORK-01 treatment plans, WORK-18 decided). Left: plans in Export all (PRIV-04); the local "returns due" notification and the client list's "due" filter don't read plans; Edit appointment can't link a visit to a plan.
 - w4-work: merged 2026-11-26. Left: JOURNEY-04 her close of a visit doesn't reach the server (the client page reads "Completed" from the clock); JOURNEY-19 "from → to" on the activity card and moved-then-confirmed order.
 - w4-settings: merged 2026-11-26. Left: SET-14 waitlist count on service delete, a form question of her own (SET-23), a UI test for SET-06, an Alerts item when a client at the no-show limit books (JOURNEY-07); pt-BR/pt-PT feminine "clientes" in help.topic.freeRegistrations.answer and help.topic.whereData.question (s10-account.json) plus a LANG-01 rule for them (translator).
 - w4-home (after flow/w3-entry is merged): HOME-05..09, PRIV-04, ENTRY-05, JOURNEY-01, StoreKit edge states.
