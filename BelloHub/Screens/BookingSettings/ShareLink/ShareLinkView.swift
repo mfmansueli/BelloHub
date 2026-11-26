@@ -274,9 +274,11 @@ struct ShareLinkView: View {
             )
         }
     }
+}
 
-    // MARK: - Words and drawing
+// MARK: - Words and drawing
 
+extension ShareLinkView {
     private func issueText(_ issue: SlugIssue) -> LocalizedStringKey {
         switch issue {
         case .tooShort: "shareLink.address.issue.tooShort"

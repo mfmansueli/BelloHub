@@ -11,7 +11,13 @@ import Testing
 @Suite("WorkplaceViewModel toasts")
 @MainActor
 struct WorkplaceViewModelToastTests {
-    private func make() async throws -> (WorkplaceViewModel, SettingsToastProbe, FakeBookingSetupRepository) {
+    private struct Rig {
+        let model: WorkplaceViewModel
+        let probe: SettingsToastProbe
+        let repository: FakeBookingSetupRepository
+    }
+
+    private func make() async throws -> Rig {
         let repository = FakeBookingSetupRepository()
         let service = BookingSetupService(repository: repository, now: { TestClock.now })
         try await service.load(timeZoneID: "America/Sao_Paulo")
@@ -21,12 +27,13 @@ struct WorkplaceViewModelToastTests {
         )
         model.street = "Rua Augusta 1200"
         model.city = "São Paulo"
-        return (model, probe, repository)
+        return Rig(model: model, probe: probe, repository: repository)
     }
 
     @Test("Saving and removing the address are said to VoiceOver, with no pill")
     func announces() async throws {
-        let (model, probe, _) = try await make()
+        let rig = try await make()
+        let (model, probe, _) = (rig.model, rig.probe, rig.repository)
         #expect(await model.saveAsync())
         #expect(probe.spoken == [BookingSettingsToast.workplaceSaved.message] && probe.current == nil)
         #expect(await model.removeAsync())
@@ -35,7 +42,8 @@ struct WorkplaceViewModelToastTests {
 
     @Test("A failed save says nothing to VoiceOver: the notice of the open form says it")
     func failureStaysInTheForm() async throws {
-        let (model, probe, repository) = try await make()
+        let rig = try await make()
+        let (model, probe, repository) = (rig.model, rig.probe, rig.repository)
         await repository.setFailsWrites(true)
         #expect(await model.saveAsync() == false)
         #expect(probe.spoken.isEmpty && model.errorMessage != nil)

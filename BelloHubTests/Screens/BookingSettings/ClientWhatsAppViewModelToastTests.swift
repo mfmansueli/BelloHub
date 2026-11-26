@@ -12,9 +12,15 @@ import Testing
 @Suite("ClientWhatsAppViewModel toasts")
 @MainActor
 struct ClientWhatsAppViewModelToastTests {
+    private struct Rig {
+        let model: ClientWhatsAppViewModel
+        let probe: SettingsToastProbe
+        let service: BookingSetupService
+    }
+
     private func make(
         catalog: RegionCatalog? = try? RegionCatalog.loadBundled()
-    ) async throws -> (ClientWhatsAppViewModel, SettingsToastProbe, BookingSetupService) {
+    ) async throws -> Rig {
         let service = BookingSetupService(repository: FakeBookingSetupRepository(), now: { TestClock.now })
         try await service.load(timeZoneID: "America/Sao_Paulo")
         let editor = BookingSetupEditor(service: service)
@@ -22,12 +28,13 @@ struct ClientWhatsAppViewModelToastTests {
         let model = ClientWhatsAppViewModel(
             editor: editor, regionCode: "BR", signInPhone: "+5511981234410", catalog: catalog, toasts: probe.service
         )
-        return (model, probe, service)
+        return Rig(model: model, probe: probe, service: service)
     }
 
     @Test("Saving the number and hiding it are said to VoiceOver")
     func announces() async throws {
-        let (model, probe, _) = try await make()
+        let rig = try await make()
+        let (model, probe, _) = (rig.model, rig.probe, rig.service)
         model.number = "(11) 97777-1234"
         await model.saveAsync()
         #expect(model.didSave && probe.spoken == [BookingSettingsToast.whatsAppSaved.message])
@@ -37,7 +44,8 @@ struct ClientWhatsAppViewModelToastTests {
 
     @Test("Without the phone rules the number is not saved and a problem toast says so")
     func noCatalog() async throws {
-        let (model, probe, service) = try await make(catalog: nil)
+        let rig = try await make(catalog: nil)
+        let (model, probe, service) = (rig.model, rig.probe, rig.service)
         model.number = "(11) 97777-1234"
         await model.saveAsync()
         #expect(!model.didSave && service.setup.clientWhatsAppE164 == nil)
@@ -46,7 +54,8 @@ struct ClientWhatsAppViewModelToastTests {
 
     @Test("A wrong number stays in the field with why, and nothing is announced")
     func wrongNumber() async throws {
-        let (model, probe, _) = try await make()
+        let rig = try await make()
+        let (model, probe, _) = (rig.model, rig.probe, rig.service)
         model.number = "123"
         await model.saveAsync()
         #expect(model.failure == .tooShort && probe.spoken.isEmpty)
