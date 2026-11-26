@@ -98,6 +98,14 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
     legal text uses the language's client address, which is also its contract register (de *Sie*, id *Anda*; the other
     languages match the app); `scripts/check-legal-status.sh` checks it. Notes: docs/agent-notes/w3-lang.md.
 
+**Wave 5 AX-S (2026-11-26): `accessibility-statement`, version `2026-11`, in all fourteen localizations (D95).** The
+public statement at `bellohub.app/accessibility`: the goal (WCAG 2.2 AA, EN 301 549 as the reference, some AAA points),
+what works today, the known limits, how to report a barrier (the operator e-mail, D79; never a UK representative, D81)
+and how we check. It says "we do not claim full conformance" and gets a new version whenever a known limit is fixed
+(re-checked at every release, docs/14 H23). Same rules as the other texts in use (header, placeholders, forbidden claims,
+language and register); the web shows it, the app does not bundle it. The terms (`terms-dpa`) are now also shown on
+`bellohub.app/terms`, to read (D96).
+
 <!-- table:start -->
 | Document | Localization | Region set | Version | Status | Framework |
 |---|---|---|---|---|---|
@@ -199,4 +207,18 @@ reviewer starts from the right places and nobody mistakes a draft for a finished
 | data-requests | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
 | data-requests | hi | India | 2026-11 | draft | DPDP Act 2023 |
 | data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| accessibility-statement | pt-BR | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | pt-PT | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | es-MX | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | es-419 | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | es | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | en | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | en-GB | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | it | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | fr | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | de | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | tr | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | id | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | hi | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| accessibility-statement | ar | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 <!-- table:end -->

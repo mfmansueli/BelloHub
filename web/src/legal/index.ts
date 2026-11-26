@@ -1,13 +1,18 @@
 // The legal texts the pages show, embedded at build time by scripts/build-legal.ts from legal/<document>/<localization>/.
 // One small JSON per document and localization, loaded when a page needs it. Only notices live here (how the booking
-// is used, how to ask for a copy or deletion, Bello Hub's own privacy policy); no consent text of any kind (D55).
+// is used, how to ask for a copy or deletion, Bello Hub's own privacy policy, terms and accessibility statement); no
+// consent text of any kind (D55).
 
 import { useEffect, useState } from 'preact/hooks';
 
 import { useI18n } from '../i18n';
+import operator from './generated/operator.json';
 import type { LocaleId } from '../lib/locales';
 
-export type LegalDocument = 'client-notice' | 'data-requests' | 'privacy-policy';
+export type LegalDocument = 'client-notice' | 'data-requests' | 'privacy-policy' | 'terms-dpa' | 'accessibility-statement';
+
+/** The operator's support address (Config/Legal/operator.json, D64; the Appolium Labs inbox, D79), for the /help page. */
+export const SUPPORT_EMAIL: string = operator.email;
 
 export type Inline = { k: 't'; v: string } | { k: 'b'; v: string } | { k: 'a'; v: string } | { k: 'pro' };
 

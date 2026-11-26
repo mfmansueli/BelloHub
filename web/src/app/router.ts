@@ -20,6 +20,9 @@ export type TokenStep = 'manage' | 'reschedule' | 'cancel' | 'form' | 'checkin' 
 export type Route =
   | { readonly kind: 'landing' }
   | { readonly kind: 'privacy' }
+  | { readonly kind: 'terms' }
+  | { readonly kind: 'help' }
+  | { readonly kind: 'accessibility' }
   | { readonly kind: 'notFound' }
   | { readonly kind: 'slug'; readonly slug: string; readonly step: SlugStep }
   | { readonly kind: 'manage'; readonly token: string; readonly step: TokenStep }
@@ -29,8 +32,17 @@ export type Route =
 export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   'm', 'p', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
   'assets', 'fonts', 'static', 'public', 'bello', 'bellohub', 'hub', 'mail', 'email', 'blog', 'docs', 'security', 'about',
-  'contact', 'legal', 'cookies', 'sitemap', 'robots', 'favicon', 'index', 'manifest', 'well-known',
+  'contact', 'legal', 'cookies', 'sitemap', 'robots', 'favicon', 'index', 'manifest', 'well-known', 'accessibility',
 ]);
+
+/** Bello Hub's own pages (wave 5 AX-S): one word each, the App Store's privacy, terms and support URLs among them. */
+/** A Map, not an object literal, so a slug such as "constructor" never finds an inherited property. */
+const INFO_PAGES: ReadonlyMap<string, 'privacy' | 'terms' | 'help' | 'accessibility'> = new Map([
+  ['privacy', 'privacy'],
+  ['terms', 'terms'],
+  ['help', 'help'],
+  ['accessibility', 'accessibility'],
+] as const);
 
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/;
 const TOKEN = /^[A-Za-z0-9_-]{16,64}$/;
@@ -74,7 +86,13 @@ export function parseRoute(pathname: string): Route {
   const segments = pathname.split('/').filter((part) => part !== '');
   const [first, second, third] = segments;
   if (first === undefined) return { kind: 'landing' };
-  if (first === 'privacy') return segments.length === 1 ? { kind: 'privacy' } : { kind: 'notFound' };
+  const info = INFO_PAGES.get(first);
+  if (info !== undefined) return segments.length === 1 ? { kind: info } : { kind: 'notFound' };
+  // The first store drafts linked /legal/terms and /legal/privacy; those addresses keep working ('legal' is reserved).
+  if (first === 'legal') {
+    const page = second === 'terms' || second === 'privacy' ? second : undefined;
+    return page !== undefined && segments.length === 2 ? { kind: page } : { kind: 'notFound' };
+  }
   if (first === 'm') {
     if (second === undefined || !isValidToken(second)) return { kind: 'notFound' };
     if (third === undefined) return { kind: 'manage', token: second, step: 'manage' };
@@ -98,7 +116,10 @@ export function routePath(route: Route): string {
     case 'landing':
       return '/';
     case 'privacy':
-      return '/privacy';
+    case 'terms':
+    case 'help':
+    case 'accessibility':
+      return `/${route.kind}`;
     case 'notFound':
       return '/';
     case 'slug': {
