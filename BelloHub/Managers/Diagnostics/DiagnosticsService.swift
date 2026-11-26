@@ -22,12 +22,15 @@ final class DiagnosticsService {
 
     private let store: any DiagnosticsStoring
     private let source: (any DiagnosticsSource)?
+    /// The clock for the arrival day and the 30-day window; fixed in tests.
+    private let now: () -> Date
     private var started = false
     private let logger = Logger(subsystem: "app.bellohub", category: "diagnostics")
 
-    init(store: any DiagnosticsStoring, source: (any DiagnosticsSource)?) {
+    init(store: any DiagnosticsStoring, source: (any DiagnosticsSource)?, now: @escaping () -> Date = Date.init) {
         self.store = store
         self.source = source
+        self.now = now
     }
 
     // MARK: - API
@@ -36,18 +39,19 @@ final class DiagnosticsService {
     var exportData: Data? { DiagnosticsExport.data(for: reports) }
 
     /// Loads the kept reports and starts listening. Idempotent.
-    func start(now: Date = .now) {
+    func start() {
         guard !started else { return }
         started = true
-        reports = DiagnosticsRetention.kept(store.load(), adding: [], now: now)
+        reports = DiagnosticsRetention.kept(store.load(), adding: [], now: now())
         source?.start { [weak self] payloads in self?.receive(payloads) }
     }
 
     /// New payloads from the source: sanitized, merged, saved. A payload that is not a JSON object is dropped.
-    func receive(_ payloads: [Data], now: Date = .now) {
-        let new = payloads.compactMap { DiagnosticReport(rawPayload: $0, receivedAt: now) }
+    func receive(_ payloads: [Data]) {
+        let date = now()
+        let new = payloads.compactMap { DiagnosticReport(rawPayload: $0, receivedAt: date) }
         guard !new.isEmpty else { return }
-        let kept = DiagnosticsRetention.kept(reports, adding: new, now: now)
+        let kept = DiagnosticsRetention.kept(reports, adding: new, now: date)
         guard kept != reports else { return }
         // Kept in memory even if the file cannot be written: the report is still worth sharing in this session.
         reports = kept

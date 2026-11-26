@@ -23,10 +23,10 @@ struct DiagnosticsServiceTests {
         ))
         let store = FakeDiagnosticsStore(stored: [kept])
         let source = FakeDiagnosticsSource(past: [makePayload("2 sec")])
-        let service = DiagnosticsService(store: store, source: source)
+        let service = DiagnosticsService(store: store, source: source, now: { now })
 
-        service.start(now: now)
-        service.start(now: now)
+        service.start()
+        service.start()
 
         #expect(source.starts == 1, "listening starts once")
         #expect(service.reports.count == 2)
@@ -38,13 +38,13 @@ struct DiagnosticsServiceTests {
     func delivery() {
         let store = FakeDiagnosticsStore()
         let source = FakeDiagnosticsSource()
-        let service = DiagnosticsService(store: store, source: source)
-        service.start(now: now)
+        let service = DiagnosticsService(store: store, source: source, now: { now })
+        service.start()
         #expect(service.reports.isEmpty)
         #expect(service.exportData == nil, "no row without reports")
 
-        service.receive([makePayload("3 sec"), Data("not json".utf8)], now: now)
-        service.receive([makePayload("3 sec")], now: now)
+        service.receive([makePayload("3 sec"), Data("not json".utf8)])
+        service.receive([makePayload("3 sec")])
 
         #expect(service.reports.count == 1)
         #expect(store.saved.count == 1)
@@ -56,9 +56,9 @@ struct DiagnosticsServiceTests {
     func saveFailure() {
         let store = FakeDiagnosticsStore()
         store.failsToSave = true
-        let service = DiagnosticsService(store: store, source: nil)
-        service.start(now: now)
-        service.receive([makePayload("4 sec")], now: now)
+        let service = DiagnosticsService(store: store, source: nil, now: { now })
+        service.start()
+        service.receive([makePayload("4 sec")])
         #expect(service.reports.count == 1)
     }
 
@@ -67,8 +67,8 @@ struct DiagnosticsServiceTests {
         let old = try #require(DiagnosticReport(
             rawPayload: makePayload("5 sec"), receivedAt: now.addingTimeInterval(-31 * 86_400)
         ))
-        let service = DiagnosticsService(store: FakeDiagnosticsStore(stored: [old]), source: nil)
-        service.start(now: now)
+        let service = DiagnosticsService(store: FakeDiagnosticsStore(stored: [old]), source: nil, now: { now })
+        service.start()
         #expect(service.reports.isEmpty)
     }
 }

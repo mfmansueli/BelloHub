@@ -29,7 +29,8 @@ struct DiagnosticPayloadSanitizerTests {
     @Test("An exception's text and the region setting are removed at any depth; the rest stays")
     func stripsMessages() throws {
         let clean = DiagnosticPayloadSanitizer.sanitized(makeCrashPayload())
-        let text = try #require(String(bytes: try #require(clean), encoding: .utf8))
+        let cleanData = try #require(clean)
+        let text = try #require(String(bytes: cleanData, encoding: .utf8))
         #expect(!text.contains("Ana Souza"))
         #expect(!text.contains("5511"))
         #expect(!text.contains("composedMessage"))
