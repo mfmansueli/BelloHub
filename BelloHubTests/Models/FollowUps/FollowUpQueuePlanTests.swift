@@ -30,7 +30,13 @@ struct FollowUpQueuePlanTests {
         ))
     }
 
-    private func world() -> (Client, SessionPlan, [Appointment]) {
+    private struct World {
+        let ana: Client
+        let plan: SessionPlan
+        let visits: [Appointment]
+    }
+
+    private func world() -> World {
         let ana = Client(name: "Ana Costa", phoneE164: "+5511955550001", createdAt: TestClock.days(-300))
         let plan = SessionPlan(
             clientID: ana.id, name: "", serviceID: laser.id, serviceName: "Laser", totalSessions: 6,
@@ -39,12 +45,13 @@ struct FollowUpQueuePlanTests {
         let visits = [-58, -30].map {
             makeAppointment(clientID: ana.id, daysFromNow: $0, serviceID: laser.id, sessionPlanID: plan.id)
         }
-        return (ana, plan, visits)
+        return World(ana: ana, plan: plan, visits: visits)
     }
 
     @Test("The plan's session due is a return that names the plan and the session, one occurrence per session")
     func planItem() throws {
-        let (ana, plan, visits) = world()
+        let world = world()
+        let (ana, plan, visits) = (world.ana, world.plan, world.visits)
         let item = try #require(queue(visits, clients: [ana], plans: [plan]).rows.first?.primary)
 
         #expect(item.kind == .returnDue)
@@ -57,7 +64,8 @@ struct FollowUpQueuePlanTests {
 
     @Test("Book opens New appointment with the plan's service, the plan and the day it became due")
     func bookOpensThePlansSession() throws {
-        let (ana, plan, visits) = world()
+        let world = world()
+        let (ana, plan, visits) = (world.ana, world.plan, world.visits)
         let item = try #require(queue(visits, clients: [ana], plans: [plan]).rows.first?.primary)
 
         #expect(FollowUpAction.booking(for: item) == .newAppointment(
@@ -80,7 +88,8 @@ struct FollowUpQueuePlanTests {
 
     @Test("Setting aside session 3 hides it, and nothing else of the plan")
     func setAside() {
-        let (ana, plan, visits) = world()
+        let world = world()
+        let (ana, plan, visits) = (world.ana, world.plan, world.visits)
         let decisions = ["planSession:\(plan.id):3": FollowUpDecision(snoozedUntil: TestClock.days(7))]
 
         #expect(queue(visits, clients: [ana], plans: [plan], decisions: decisions).rows.isEmpty)
@@ -91,7 +100,8 @@ struct FollowUpQueuePlanTests {
 
     @Test("A session booked for the plan leaves nothing to follow up")
     func bookedSessionIsQuiet() {
-        let (ana, plan, visits) = world()
+        let world = world()
+        let (ana, plan, visits) = (world.ana, world.plan, world.visits)
         let next = makeAppointment(
             clientID: ana.id, daysFromNow: 4, status: .booked, serviceID: laser.id, sessionPlanID: plan.id
         )

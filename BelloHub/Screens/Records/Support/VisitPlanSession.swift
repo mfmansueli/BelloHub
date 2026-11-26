@@ -23,7 +23,9 @@ struct VisitPlanSession: Equatable, Sendable {
         let appointment = record.appointmentID.flatMap { id in appointments.first { $0.id == id } }
         guard let planID = record.sessionPlanID ?? appointment?.sessionPlanID,
               let plan = plans.first(where: { $0.id == planID }) else { return nil }
-        let progress = SessionPlanProgress.make(plan: plan, appointments: appointments, marks: marks, calendar: calendar)
+        let progress = SessionPlanProgress.make(
+            plan: plan, appointments: appointments, marks: marks, calendar: calendar
+        )
         let session = progress.sessionNumber(ofRecord: record.id)
             ?? record.appointmentID.flatMap { progress.sessionNumber(ofAppointment: $0) }
         return VisitPlanSession(
