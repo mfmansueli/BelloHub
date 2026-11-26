@@ -706,6 +706,9 @@ toast can say it.
 
 ### 4.4 Stale docs found on the way (T6 corrects them)
 
+Done in wave 5 R0 by the DOC slice (w5-doc, DC-02 and DC-04): every line below now says what the code does; T6 has
+nothing left here.
+
 `DESIGN.md:974-975` ("no undo for a cancelled link visit": the code now restores it and e-mails "bookingRestored");
 `docs/flows/daily-work.md:134` (Mark completed has an undo), `:137` (Edit appointment exists), `:233` (Forgive reaches
 the server); `docs/flows/clients.md:126`, `:144`, `:208`, `:225`; `docs/flows/business-settings.md` 6.9, 6.10, 6.13

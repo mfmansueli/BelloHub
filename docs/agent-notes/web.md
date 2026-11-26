@@ -1,5 +1,12 @@
 # Agent notes: S9, the client web app (`web/`)
 
+> **History (S9, 2026-10-10), superseded as a description of the current page.** The page today is described by
+> `docs/10-WEB-BOOKING.md`, `docs/flows/client-web.md` and DESIGN.md. The owner questions of section 9 are answered:
+> 1 by D45 (no first-visit questions), 2 by D48 (guests are a count), 3 by D49 (her published consent text, later D55:
+> no consent text at all), 4 by 790a6c7c (the booking carries `lateCancelCounts`), 5 by D50 (no manage token in
+> third-party URLs), 6 by D52 (forms from the booking link), 7 in DESIGN.md (web "Motion": colour fades only under
+> `prefers-reduced-motion: no-preference`). Checked in wave 5 (w5-doc, DC-04).
+
 Branch `worktree-agent-ac7ea3c725dfcc9b0`, based on 407427e. Nine commits on top: 248bedd foundation and app,
 52e5948 localizations, 265f170 privacy gate and unit tests, 27e6f2d Playwright suite, 6ca27f2 first notes, then the
 second session: da20d8d (speaks API.md exactly), 3275f3f (the WebKit CSP report found and scoped), 4bceba0
@@ -276,7 +283,8 @@ The Playwright suite and the mock read the same `headers`, so what is tested is 
    path to the form, the check-in or the data request. Fine for v1, or should the backend accept a portal token for
    `getFormContext` (with the latest booking) and `submitSealed`?
 7. **Reduce Motion.** Colour fades of chips, buttons and options now stop under Reduce Motion (they ran regardless
-   and axe sampled a mid-fade colour). `DESIGN.md` motion section should say so; this agent did not edit it.
+   and axe sampled a mid-fade colour). Done: DESIGN.md says so (web "Motion"), and `docs/09-MOTION.md` gives the rule
+   for the whole web app.
 
 ## 10. Security checklist (this session's review; one line per item)
 
