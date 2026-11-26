@@ -1,7 +1,7 @@
 # w4-home (wave 4): Home, Alerts, Inbox, Privacy, Export, entry
 
-Branch `flow/w4-home` (merged `flow-completeness` at da158c22, after HOME-05). Not pushed, nothing deployed. Stopped
-early on the owner's usage limit (coordinator, 2026-11-26); the slice restarts from these notes.
+Branch `flow/w4-home` (merged `flow-completeness` at da158c22 and again at bc32c5a0). Not pushed, nothing deployed
+(the JOURNEY-03 server change needs a functions deploy to take effect).
 
 ## Done
 
@@ -17,46 +17,61 @@ an older cache still opens) by `BookingSyncService+Offers` (offer/suggest moved 
 
 ## Resumed 2026-11-26 ~02:00 (second session)
 
+Merged `flow-completeness` again at bc32c5a0 (clean; strings re-merged, check-strings --final clean).
+
 | Item | Commit | Tests |
 |---|---|---|
 | HOME-05 fix: the Alerts booking request card was deleted by the HOME-05 edit (build error) | f698bcd3 | build |
-| HOME-08 strings: en-GB "waiting list", inline title measured | f4ba2796 | check-strings --final |
+| HOME-08 strings: en-GB "waiting list", inline title measured | f4ba2796 | check-strings --final, NavigationTitleFitTests |
 | HOME-06 + JOURNEY-16 app part | 905592a0 | RescheduleRequestViewModelTests, InboxRequestPhaseTests, RequestedTimeCheckTests, RescheduleRequestOutlivedTests |
-| HOME-07 activity cards act | 41c4c131 | BookingActivityFollowUpTests |
-| HOME-09 small hand-offs | a13554ed | InboxAlertsTests.singleRequestRoute |
+| HOME-07 activity cards act | 41c4c131 | BookingActivityFollowUpTests, BookingActivityTests |
+| HOME-09 small hand-offs | a13554ed | InboxAlertsTests.singleRequestRoute, HomeViewModelTests |
 | JOURNEY-12 check-in words | 9535a6d2 | CheckinWordsTests |
 | PRIV-04 Export all holds the whole account | e5f0d567 | DataExportServiceTests.holdsTheWholeAccount, HealthAnswerSummaryTests |
 | JOURNEY-01 data request round trip | 8f20ff80 | DataRequestDeadlineTests, MailboxServiceTests (dataRequestRoundTrip, checkinIsNotLogged), MailboxFlowUITests.testADeletionRequestLeadsToTheExport |
+| ENTRY-05 welcome back on a reinstall / new iPhone | 451219dd | OnboardingReturningTests, OnboardingUITests.testAReturningProfessionalIsWelcomedBack |
+| StoreKit edge states (pending, Ask to Buy, refund, grace, billing retry) | 9461b028 | EntitlementRulesTests (revoked, paymentIssue), SubscriptionServiceTests.pendingSurvivesARelaunch, PlanViewModelTests (pendingOutlivesTheScreen, paymentIssueCannotBuy), PlanPresentationTests.lapsedStates, PlanStatesUITests (new) |
+| JOURNEY-03 booking pushes wake the app | 35c25c72 | firebase unit (messaging, notificationPrefs: 1042 passed) + static; PushEventTests.bookingEvent, NotificationPlannerTests.nextVisitCarriesTheBooking |
+| JOURNEY-20 Home/Alerts items | none | none of its keys is in Home/Alerts: `appointment.message.noShow` is the No-show sheet (daily work), `bk10.*` and `cl*` are web, quick replies are settings |
+| Rows and DESIGN.md | 1eb12bb2 | docs/flows backlog, home-and-alerts, entry-and-account, journeys; DESIGN.md "Home and Alerts, wave 4" |
 
-In progress: ENTRY-05, then StoreKit edge states, JOURNEY-03. Tests queued (only run of the HOME-05..09 suites), fast
-after it.
+Test runs: the `only` run of the HOME-05..09 suites (WaitlistViewModelTests WaitlistBoardTests HomePendingTests
+BookingRequestSuggestionTests HomeViewModelTests InboxSnapshotOffersTests RescheduleRequestViewModelTests
+InboxRequestPhaseTests RequestedTimeCheckTests RescheduleRequestOutlivedTests BookingActivityTests InboxAlertsTests)
+was queued behind the other worktrees' runs; `fast` follows it. Results go in the table below when they land.
 
-## In progress when stopped (first session, done since: JOURNEY-01 8f20ff80)
+### How the new pieces work
 
-Nothing half-done in the tree. I was reading for JOURNEY-01 (data request round trip; MailboxRequestCard,
-MailboxService). Plan sketched: a deadline line on the data-request card ("Received …, answer by …": LGPD 15 days in
-BR, one month elsewhere, D71), after Export / Delete a "Tell <name>" message (MessageService with the typed phone, so it
-works after the client is deleted; booking facts only), the deletion no longer closes the card by itself, then Mark as
-handled. The progress (exported / deleted / told, dates only, item ids) would live in MailboxService, persisted under a
-DefaultsKey. Not started in code.
+- JOURNEY-01: `DataRequestProgress` (exported / deleted / told dates) and `AnsweredDataRequest` (id, kind, received,
+  answered) are kept per user in `MailboxService`'s store (`MailboxService+Store`, `+DataRequests`; ids and dates
+  only). `DataRequestDeadline` is 15 days for a business in BR (LGPD art. 19), one month elsewhere (GDPR 12(3)).
+  "Tell {name}" opens WhatsApp to the number the client typed with `clientText.dataRequest.copy` / `.deleted` (no
+  data in it: she attaches the file). The deletion row no longer closes the card.
+- ENTRY-05: `PublishingService.setupAccount` calls `ensureAccount` (idempotent; countryCode is stored but unused
+  server-side) as About you appears; `AccountInfo.isReturning` = a slug or registrations. The notice links Apple's
+  "Restore from a backup" article; the setup stores her existing slug in the booking setup so Booking page shows her
+  link. Her old page stays live until she goes online from the new iPhone. UI tests: `-uiOnline returning`.
+- StoreKit: `SubscriptionState` gained `.paymentIssue` (billing retry with no grace) and `.revoked`
+  (`EntitlementRules.lapse`), and `canSubscribe`; `PendingPurchase` keeps a pending purchase 24 h
+  (`DefaultsKey.planPendingPurchaseAt`, cleared on account deletion and when a plan is proven). `-uiPlan
+  pending|grace|paymentIssue|revoked` scripts the store (`UITestSubscriptionProvider.Scenario`).
+- JOURNEY-03: `wakesApp(message)` adds `content-available` to booking new / moved / cancelled (no `alerted`, which
+  stays the mailbox's). A next-visit local alert carries `bookingId`; `AppDelegate` runs
+  `OutdatedVisitAlertRemover` for a moved / cancelled booking push before posting the event, so the alert at the old
+  time goes even while the app is locked (the vault, the re-plan and Apple Calendar wait for the unlocked sync; a
+  suspended app in the `.app` stage syncs and re-plans at once).
 
-## Left from the list
+## Left
 
-- HOME-06 (reschedule request whose time is taken: Choose another time = Reschedule of the linked visit, a free/busy
-  line). Server finding: `rescheduleRequests/{bookingId}` (doc id = booking id); setting it to `cancelled` hides it on
-  the client's page (`getBooking.ts` shows only pending/declined), so `moveBookingByOwner` can close it in its
-  transaction without the decline e-mail. Overlaps JOURNEY-16 (server part may be another slice's: check first).
-- HOME-07 (activity cards act: late → Reply, cancelled → Offer the time to the waitlist), HOME-09 (one request opens
-  itself, reach-out rows act, Home pull-to-refresh syncs inbox and mailbox, the two Back paths of Language and region,
-  "Not verified"/expiry on the request card), PRIV-04, ENTRY-05, JOURNEY-01, StoreKit edge states.
-- From the coordinator (journeys audit): JOURNEY-03 (content-available on booking pushes, background sync and re-plan,
-  device check), JOURNEY-12 (check-in card quotes the option the client tapped), JOURNEY-16 app part (Accept/Decline of a
-  request whose visit was canceled or moved say so and clear it; the app can also treat a request whose booking start
-  differs from `currentStart` as closed), JOURNEY-20 Home/Alerts items (none of the listed keys sits in Home/Alerts as
-  far as I read: `appointment.message.noShow` is the NoShow sheet, the others are web/quick replies; confirm).
-- Rows: HOME-05/08 updated in home-and-alerts.md and backlog.md; journeys.md J7-row references unchanged. DESIGN.md
-  paragraph "Home and Alerts, wave 4 (w4-home)" not written yet (UI changed: Alerts suggestion card, 2.10 held
-  suggestion, 2.9 more open times / Offer a time sheet, Home waitlist row).
+- Device checks: JOURNEY-03 background delivery (a suspended app and a terminated one; Low Power Mode; iOS's budget
+  for background pushes); ENTRY-05 with two iPhones on one Apple ID (both publishing); StoreKit in Xcode's
+  Transaction Manager or a sandbox account (Ask to Buy approve/decline, refund while the paywall is open, billing
+  retry with and without grace).
+- No SKTestSession tests: the provider (`StoreKitSubscriptionProvider`) is still covered only by the pure rules and
+  the scripted store.
+- `firebase` emulator tests were not run (only the pure payload changed; unit + static green).
+- FollowUps "requests" row (`FollowUpsContentView`) still only switches tabs (daily work's screen).
+- JOURNEY-16 server part (closing the request when the client cancels or moves on the web) is not in this slice.
 
 ## Decisions (small, reversible)
 
@@ -66,21 +81,53 @@ DefaultsKey. Not started in code.
 - A waitlist offer carries the person's own service when they named one; the server decides whether it fits.
 - People no open time fits get "Offer a time" only when they named a service (the server needs one).
 - Home "Today" shows the waitlist row only when an open time fits someone not offered yet.
+- A taken time's primary answer is Choose another time (Reschedule of her visit; the server's `moveBookingByOwner`
+  closes the request); a refused answer to a reschedule request reads "request closed", not an error.
+- A cancel's activity card offers "Offer the time" only when the waitlist has an open-time match, else Message.
+- The check-in card quotes the web's option words ("Feeling: “Irritated”") instead of judging them.
+- Export all leaves out signatures and scanned pages, as the one-client export does, and says what it holds.
+- Reach-out rows on Home do the queue's main action for that row.
+- Data requests: the deadline is 15 days for a business in Brazil, one month elsewhere (a reminder, not legal advice);
+  Tell {name} uses WhatsApp to the typed number (works after the client is deleted); the steps are dates only.
+- ENTRY-05: the server is asked once as About you appears; offline it says nothing. Her address is kept; the old page
+  is not touched until she goes online.
+- StoreKit: billing retry offers Update payment (Manage subscription) and no purchase; a refund offers the plans
+  again; a pending purchase is remembered for 24 hours (Apple's request lifetime).
+- JOURNEY-03: a booking request does not wake the app (it changes nothing on her day until she answers).
 
-## Keys for the copywriter (all new, in Config/Locale/strings/w4-home.json; merged, check-strings --final passed)
+## Keys for the copywriter (Config/Locale/strings/w4-home.json; merged, check-strings --final passed)
 
-`waitlist.offerAgain`, `bookingRequest.suggest.inFlight.title`, `bookingRequest.suggest.inFlight.message`,
-`bookingRequest.suggest.sendAgain`, `alerts.suggestion.title`, `alerts.suggestion.message`,
-`waitlist.section.moreTimes`, `waitlist.fitsAt`, `waitlist.chooseTime.action`, `waitlist.chooseTime.title`,
-`waitlist.chooseTime.message`, `waitlist.chooseTime.taken`, `home.today.waitlist`, `home.today.waitlist.subtitle`.
-Reused unchanged: `waitlist.offer`, `waitlist.offered`, `home.next.open`, `bookingRequest.suggest.when`,
-`common.close`. Not reviewed by the copywriter yet.
+First session (new): `waitlist.offerAgain`, `bookingRequest.suggest.inFlight.title`,
+`bookingRequest.suggest.inFlight.message`, `bookingRequest.suggest.sendAgain`, `alerts.suggestion.title`,
+`alerts.suggestion.message`, `waitlist.section.moreTimes`, `waitlist.fitsAt`, `waitlist.chooseTime.action`,
+`waitlist.chooseTime.title`, `waitlist.chooseTime.message`, `waitlist.chooseTime.taken`, `home.today.waitlist`,
+`home.today.waitlist.subtitle`. Reused unchanged: `waitlist.offer`, `waitlist.offered`, `home.next.open`,
+`bookingRequest.suggest.when`, `common.close`.
+
+Second session, new (w4-home.json): `rescheduleRequest.chooseOther`, `rescheduleRequest.calendar.free`, `rescheduleRequest.calendar.otherVisit`, `rescheduleRequest.calendar.blocked`, `rescheduleRequest.closed.title`, `rescheduleRequest.closed.message`, `alerts.activity.reply`, `alerts.activity.message`, `alerts.activity.offerTime`, `alerts.request.unverified`, `alerts.request.expires`, `export.csv.actionTaken`, `export.csv.active`, `export.csv.answer`, `export.csv.area`, `export.csv.brand`, `export.csv.category`, `export.csv.channel`, `export.csv.consent`, `export.csv.contraindications`, `export.csv.credential`, `export.csv.filledBy`, `export.csv.followUp`, `export.csv.institution`, `export.csv.messageKind`, `export.csv.minor`, `export.csv.observed`, `export.csv.price`, `export.csv.product`, `export.csv.question`, `export.csv.registration`, `export.csv.severity`, `export.csv.signed`, `export.csv.symptoms`, `export.csv.year`, `export.include.health`, `export.include.health.subtitle`, `export.include.business`, `export.include.business.subtitle`, `alerts.mailbox.request.deadline`, `alerts.mailbox.request.exported`, `alerts.mailbox.request.deleted`, `alerts.mailbox.request.told`, `alerts.mailbox.request.tell`, `clientText.dataRequest.copy`, `clientText.dataRequest.deleted`, `privacy.answeredRequests.title`, `privacy.answeredRequests.row`, `onb.welcomeBack.title`, `onb.welcomeBack.message`, `onb.welcomeBack.messageWithLink`, `onb.welcomeBack.restore`, `plan.status.paymentIssue`, `plan.status.paymentIssue.subtitle`, `plan.status.revoked`, `plan.status.revoked.subtitle`, `plan.updatePayment`, `more.row.plan.paymentIssue`.
+
+Changed in their owner batches: `rescheduleRequest.slotTaken.message` (s8-inbox.json),
+`alerts.mailbox.checkin.good` / `.okay` / `.irritated` / `.reaction` (s8-inbox-unopened.json: the web's option
+words), `export.subtitle` (s10-account.json: says what Export all holds); en-GB override `home.today.waitlist`
+("waiting list"). Removed: none. Client-facing (polite address, CLIENT_FACING): `clientText.dataRequest.copy`,
+`clientText.dataRequest.deleted`. For the translator: `plan.status.grace.subtitle` [ar] (s10-account, not mine) uses
+the feminine imperative "حدّثي"; the rule is no gendered command in Arabic. Nothing reviewed by the copywriter yet.
 
 ## Shared files touched
 
 `Models/Inbox/InboxSnapshot.swift` (new `offers` field, decoder), `Models/Inbox/WaitlistBoard.swift`,
 `Managers/Inbox/BookingSyncService.swift` (+`changeSnapshot`, offer/suggest moved to `+Offers`; `offer` now takes
-`serviceName`), `BelloHubTests/Fakes/FakeInboxRepository.swift` (holds expire 3 h after TestClock.now).
+`serviceName`; `closedRequests`, `didFailAnswer`), `BelloHubTests/Fakes/FakeInboxRepository.swift` (holds expire 3 h
+after TestClock.now), `Models/Inbox/RescheduleRequest.swift` (`isOutlived`), `InboxSnapshot.swift`
+(`pendingReschedules`), `Models/Export/*` and `Managers/Export/DataExportService.swift` (PRIV-04),
+`HealthAnswerSummary` moved from Screens/Health/Support to Models/Health, `NavigationTitleFitTests`
+(`waitlist.chooseTime.title`), `TimeZoneNoticeContent`, `Managers/Mailbox/MailboxService.swift` (+Store,
++DataRequests), `Managers/Booking/PublishingService.swift` (`setupAccount`), `UITestBookingRepository`
+(`init(slug:)`), `AppDependencies` (`-uiOnline returning`, `-uiPlan` scenarios, subscription defaults),
+`LaunchOptions` docs, `DefaultsKey` (`planPendingPurchaseAt`), `Models/Plan/*`, `Managers/Subscription/*`,
+`Screens/Plan/*`, `SettingsSubtitles`, `FakeSubscriptionProvider`, `Models/Notifications/PlannedNotification` /
+`NotificationPlanner` (`bookingID`), `Managers/Push/PushEvent`, `SupportFiles/AppDelegate`,
+`firebase/functions/src/push/PushSender.ts` / `fcmMessage.ts` + unit tests, `firebase/functions/API.md` section 7.
 
 ## Questions (money, legal, account)
 
