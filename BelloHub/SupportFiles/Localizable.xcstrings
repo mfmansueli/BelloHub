@@ -30260,7 +30260,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يظهر هنا الوقت المحظور لعطلة أو دورة أو يوم راحة."
+            "value" : "يظهر هنا الوقت المحظور لإجازة أو دورة أو يوم راحة."
           }
         },
         "de" : {
@@ -30272,7 +30272,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Time you block for a holiday, a course or a day off shows here."
+            "value" : "Time you block for a vacation, a course or a day off shows here."
           }
         },
         "en-GB" : {
@@ -30308,13 +30308,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "छुट्टी, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।"
+            "value" : "अवकाश, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waktu yang kamu blokir untuk libur, kursus, atau hari istirahat muncul di sini."
+            "value" : "Waktu yang kamu blokir untuk cuti, kursus, atau hari istirahat muncul di sini."
           }
         },
         "it" : {
@@ -33056,25 +33056,25 @@
       }
     },
     "blockTime.reason.holiday" : {
-      "comment" : "Block time: reason chip.",
+      "comment" : "Block time: reason chip for her own time off; the same word as availability.dayOff.kind.vacation in every localization (en-GB says Holiday).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عطلة"
+            "value" : "إجازة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feiertag"
+            "value" : "Urlaub"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holiday"
+            "value" : "Vacation"
           }
         },
         "en-GB" : {
@@ -33086,55 +33086,55 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Festivo"
+            "value" : "Vacaciones"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feriado"
+            "value" : "Vacaciones"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feriado"
+            "value" : "Vacaciones"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jour férié"
+            "value" : "Vacances"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "छुट्टी"
+            "value" : "अवकाश"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hari libur"
+            "value" : "Cuti"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Festività"
+            "value" : "Ferie"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feriado"
+            "value" : "Férias"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feriado"
+            "value" : "Férias"
           }
         },
         "tr" : {
@@ -43406,7 +43406,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tempo para arrumar e anotar. Com 10 minutos, uma limpeza de pele que termina às 10:00 deixa a próxima cliente começar às 10:10."
+            "value" : "Tempo para arrumar e anotar. Com 10 minutos, uma limpeza de pele que termina às 10:00 deixa o próximo cliente começar às 10:10."
           }
         },
         "pt-PT" : {
@@ -113240,7 +113240,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas 10 primeiras clientes são grátis, não importa como forem adicionadas. Clientes excluídas continuam contando. Depois disso, um plano remove o limite; nada do que você já tem é bloqueado."
+            "value" : "Seus 10 primeiros clientes são grátis, não importa como forem adicionados. Os clientes excluídos continuam contando. Depois disso, um plano remove o limite; nada do que você já tem é bloqueado."
           }
         },
         "pt-PT" : {
@@ -113942,7 +113942,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मेरी क्लाइंट के रिकॉर्ड कहाँ रखे जाते हैं?"
+            "value" : "मेरे क्लाइंट के रिकॉर्ड कहाँ रखे जाते हैं?"
           }
         },
         "id" : {
@@ -113960,13 +113960,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onde ficam as fichas das minhas clientes?"
+            "value" : "Onde ficam as fichas dos meus clientes?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onde ficam as fichas das minhas clientes?"
+            "value" : "Onde ficam as fichas dos meus clientes?"
           }
         },
         "tr" : {
@@ -175694,7 +175694,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Clientes e marcações ilimitadas"
+            "value" : "Clientes e marcações sem limite"
           }
         },
         "tr" : {
@@ -244340,7 +244340,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट नहीं मिली"
+            "value" : "क्लाइंट नहीं मिला"
           }
         },
         "id" : {
@@ -244352,19 +244352,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente non trovata"
+            "value" : "Cliente non trovato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente não encontrada"
+            "value" : "Cliente não encontrado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cliente não encontrada"
+            "value" : "Cliente não encontrado"
           }
         },
         "tr" : {

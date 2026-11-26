@@ -58,6 +58,17 @@ COPY01_MASCULINE = (rf"(?<![{ARABIC}])[وف]?(استخدم(?![{ARABIC}])(?!\s*(\
                     rf"|هل\s+(تحتاج|تريد)(?![{ARABIC}])")
 # (localization, pattern, why). Applied to every value of the localization; `app` rules skip client-facing keys,
 # `client` rules apply only to them.
+# LANG-01 pt: a feminine word that agrees with "cliente(s)" meaning the client in general: an article or determiner
+# before it ("das minhas clientes", "Suas 10 primeiras clientes", "a próxima cliente") or a participle or adjective
+# right after it ("Clientes excluídas", "Cliente não encontrada"). The generic is o cliente / os clientes (D66).
+PT_FEMININE_CLIENT = (
+    r"(?i)\b(a|da|na|à|pela|uma|numa|duma|esta|essa|aquela|desta|dessa|daquela|nesta|nessa|sua|tua|minha|outra|nova|"
+    r"nenhuma|alguma|própria|mesma|próxima|primeira|última) cliente\b"
+    r"|\b(as|das|nas|às|pelas|numas|estas|essas|aquelas|destas|dessas|nestas|nessas|suas|tuas|minhas|nossas|novas|outras|"
+    r"algumas|muitas|poucas|todas|próprias|mesmas|próximas|primeiras|últimas)( \d+)? clientes\b"
+    r"|\bclientes? (não )?(encontrad|excluíd|eliminad|apagad|removid|cadastrad|registad|registrad|arquivad|importad|"
+    r"selecionad|vinculad|associad|atendid|unid|nov|antig|primeir|últim)as?\b"
+)
 STYLE_RULES = [
     ("pt-PT", "all", r"\b(você|vocês|celular|agendamentos?|tela|usuári[oa]s?|contatos?|equipe|aplicativo|câmera|"
                      r"registros?|salvar|salvo|excluir|excluíd[oa]s?|Oi)\b", "pt-BR word in pt-PT (glossary)"),
@@ -95,10 +106,8 @@ STYLE_RULES = [
     # LANG-01 (docs/07 §4.3): no text assumes the gender of the professional or of the client. The client is the
     # grammatical generic (pt/es/it "o/el/il cliente", fr "le client", hi masculine plural, ar العميل), never a feminine
     # form; the professional is never described with a feminine adjective or noun.
-    ("pt-BR", "all", r"(?i)\b(a|da|na|à|pela|uma|esta|essa|sua|outra|nova|nenhuma) cliente\b|\b(as|das|nas|às|pelas|suas|novas|outras) clientes\b",
-     "LANG-01 pt-BR: the client is o cliente / os clientes"),
-    ("pt-PT", "all", r"(?i)\b(a|da|na|à|pela|uma|esta|essa|sua|outra|nova|nenhuma) cliente\b|\b(as|das|nas|às|pelas|suas|novas|outras) clientes\b",
-     "LANG-01 pt-PT: the client is o cliente / os clientes"),
+    ("pt-BR", "all", PT_FEMININE_CLIENT, "LANG-01 pt-BR: the client is o cliente / os clientes"),
+    ("pt-PT", "all", PT_FEMININE_CLIENT, "LANG-01 pt-PT: the client is o cliente / os clientes"),
     ("pt-BR", "all", r"\b(você mesma|eu mesma|estiver conectada|é a dona)\b", "LANG-01 pt-BR: neutral to the professional"),
     ("pt-PT", "all", r"\b(eu mesma|é a dona|É a dona)\b", "LANG-01 pt-PT: neutral to the professional"),
     ("es", "all", r"(?i)\bclientas?\b|\b(tú|ti) misma\b|\bla dueña\b", "LANG-01 es: el cliente / los clientes, neutral to the professional"),
