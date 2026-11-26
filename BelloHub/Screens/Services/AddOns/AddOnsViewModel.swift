@@ -130,7 +130,7 @@ final class AddOnsViewModel {
             return true
         } catch {
             if inEditor { saveErrorMessage = Self.saveFailure } else {
-                report { [weak self] in await self?.delete(addOn) }
+                report { [weak self] in _ = await self?.delete(addOn) }
             }
             return false
         }

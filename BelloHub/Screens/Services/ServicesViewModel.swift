@@ -193,7 +193,7 @@ final class ServicesViewModel {
             return true
         } catch {
             if inEditor { saveErrorMessage = Self.saveFailure } else {
-                report { [weak self] in await self?.delete(service) }
+                report { [weak self] in _ = await self?.delete(service) }
             }
             return false
         }

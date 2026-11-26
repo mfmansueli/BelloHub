@@ -131,13 +131,14 @@ final class AvailabilityViewModel {
         }
     }
 
-    /// Deletes a break from its sheet, which asks nothing first: the toast offers Undo, which puts it back where it was.
+    /// Deletes a break from its sheet, which asks nothing first: the toast offers Undo, which puts it back in its place.
     func deleteBreak(at index: Int) async {
         guard settings.breaks.indices.contains(index) else { return }
         let removed = settings.breaks[index]
         guard await commit(AvailabilityEditor.removingBreak(at: index, from: settings)) == .saved else { return }
         toasts?.showOnReturn(AvailabilityToast.breakDeleted.message, action: ToastAction(.undo) { [weak self] in
-            Task { await self?.restoreBreak(removed, at: index) }
+            guard let self else { return }
+            Task { await self.restoreBreak(removed, at: index) }
         })
     }
 
@@ -161,7 +162,10 @@ final class AvailabilityViewModel {
         guard let removed = settings.daysOff.first(where: { $0.id == id }) else { return }
         guard await commit(AvailabilityEditor.removingDayOff(id: id, from: settings)) == .saved else { return }
         let undo = offersUndo
-            ? ToastAction(.undo) { [weak self] in Task { await self?.restoreDayOff(removed) } }
+            ? ToastAction(.undo) { [weak self] in
+                guard let self else { return }
+                Task { await self.restoreDayOff(removed) }
+            }
             : nil
         toasts?.showOnReturn(AvailabilityToast.dayOffDeleted.message, action: undo)
     }
@@ -244,7 +248,9 @@ final class AvailabilityViewModel {
                 // S15: an unreadable agenda used to skip the review and save. Saving blind could leave booked visits
                 // outside her hours without her knowing, so the change waits until the check can run.
                 lastSaveFailed = true
-                report(AvailabilityToast.visitsUnchecked.message) { [weak self] in await self?.commit(updated) }
+                report(AvailabilityToast.visitsUnchecked.message) { [weak self] in
+                    _ = await self?.commit(updated)
+                }
                 return .failed
             }
         }
@@ -258,7 +264,9 @@ final class AvailabilityViewModel {
             adoptService()
             lastSaveFailed = true
             if !quiet {
-                report(SettingsToastText.saveFailed) { [weak self] in await self?.commit(updated, checked: checked) }
+                report(SettingsToastText.saveFailed) { [weak self] in
+                    _ = await self?.commit(updated, checked: checked)
+                }
             }
             return .failed
         }
