@@ -6,7 +6,9 @@
 import SwiftUI
 
 /// One scale, nothing outside it (docs/08-DESIGN-SYSTEM.md section 3). Everything goes through
-/// `Font.custom(_:size:relativeTo:)`, so Dynamic Type scales it. Fraunces (500) carries headlines and
+/// `Font.custom(_:size:relativeTo:)`, so Dynamic Type scales it. Each style is a `TypographyToken`, which a view
+/// applies with `.font(_:)` (`View+Typography.swift`): the token reads Bold Text from the environment and steps
+/// its weight up, because the system only does that for its own fonts (D34). Fraunces (500) carries headlines and
 /// big numerals; DM Sans (400 and 600) carries the interface. No light weights, nothing under 11 pt,
 /// no all-caps eyebrows.
 ///
@@ -20,6 +22,8 @@ enum Typography {
     static let title = serif(28, relativeTo: .title)
     static let subtitle = serif(24, relativeTo: .title2)
     static let numeral = serif(24, relativeTo: .title2)
+    /// The big numeral of an insight tile.
+    static let tileNumeral = serif(30, relativeTo: .title)
 
     // MARK: DM Sans (interface)
 
@@ -59,13 +63,13 @@ enum Typography {
 
     // MARK: Builders
 
-    private static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle) -> Font {
-        .custom(FontRegistry.serifFamily, size: size, relativeTo: style).weight(.medium)
+    private static func serif(_ size: CGFloat, relativeTo style: Font.TextStyle) -> TypographyToken {
+        TypographyToken(family: .serif, size: size, textStyle: style, weight: .medium)
     }
 
     private static func sans(
         _ size: CGFloat, relativeTo style: Font.TextStyle, weight: Font.Weight = .regular
-    ) -> Font {
-        .custom(FontRegistry.sansFamily, size: size, relativeTo: style).weight(weight)
+    ) -> TypographyToken {
+        TypographyToken(family: .sans, size: size, textStyle: style, weight: weight)
     }
 }

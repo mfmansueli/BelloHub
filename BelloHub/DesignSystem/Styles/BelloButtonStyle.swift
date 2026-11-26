@@ -62,7 +62,7 @@ struct BelloButtonStyle: ButtonStyle {
         isChip ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: Radius.button, style: .continuous))
     }
 
-    private var font: Font {
+    private var font: TypographyToken {
         switch variant {
         case .tertiary: Typography.calloutStrong
         case .chip: Typography.metaStrong

@@ -54,7 +54,7 @@ struct InsightTile: View {
                 .background(tone.badge, in: Circle())
                 .accessibilityHidden(true)
             Text(verbatim: value)
-                .font(.custom(FontRegistry.serifFamily, size: 30, relativeTo: .title).weight(.medium))
+                .font(Typography.tileNumeral)
                 .foregroundStyle(Palette.onBrandCard)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .motionNumber(value)
