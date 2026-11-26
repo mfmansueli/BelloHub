@@ -50,6 +50,8 @@
  "services.timing.processingHint": "You’re free while it works, like colour developing. Another client can be seen then.",
  "sessionPlan.subtitle": "A series of sessions towards one goal. No prices, just the rhythm.",
  "tags.editor.color": "Colour",
+ "toast.waitlist.removeFailed": "Couldn't remove from the waiting list",
+ "toast.waitlist.removed": "Removed from the waiting list",
  "treatmentFlow.error.organize": "Your words could not be organised. They are kept as notes you can edit.",
  "treatmentFlow.organizing.title": "Organising your record",
  "treatmentFlow.review.badge": "Organised by AI, on this iPhone",

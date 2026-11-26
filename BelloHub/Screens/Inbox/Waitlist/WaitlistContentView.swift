@@ -6,7 +6,9 @@
 import SwiftUI
 
 /// The body of 2.9: the time that opened up (hero), the people waiting for that day with an Offer each, everybody else
-/// still waiting, and "Offer to everyone". Offers need the server at once; an error says so and nothing is half-sent.
+/// still waiting, and "Offer to everyone". Offers need the server at once; an error says so in a toast (it may be far
+/// from the row she tapped) and nothing is half-sent. The chosen-time sheet keeps its own error line, because it stays
+/// open.
 struct WaitlistContentView: View {
     @State private var viewModel: WaitlistViewModel
     let settings: CalendarSettings
@@ -29,12 +31,6 @@ struct WaitlistContentView: View {
                     if let text = viewModel.shareText {
                         ShareFallbackCard(text: text, identifier: "waitlist.shareFallback")
                     }
-                    if let message = viewModel.errorMessage {
-                        ErrorNotice(
-                            message: message, actionTitle: "appointment.error.dismiss", action: viewModel.dismissError
-                        )
-                        .accessibilityIdentifier("waitlist.error")
-                    }
                     states(board, now: context.date)
                 }
                 // A person who is offered, sent or removed leaves the list where she can see it; the first list
@@ -55,7 +51,6 @@ struct WaitlistContentView: View {
         .navigationTitle(Text("waitlist.title"))
         .navigationBarTitleDisplayMode(.large)
         .refreshable { await viewModel.refreshAsync() }
-        .confirmationSeal(whenIncreases: viewModel.sent.count)
         .task { await viewModel.loadHabits() }
         .sheet(item: $viewModel.choosingTimeFor) { entry in WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry) }
     }

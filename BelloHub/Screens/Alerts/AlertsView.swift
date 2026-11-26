@@ -20,6 +20,7 @@ struct AlertsView: View {
     @Environment(FollowUpQueueService.self) private var queue
     @Environment(VaultService.self) private var vault
     @Environment(\.photoProcessing) private var photos
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -27,7 +28,7 @@ struct AlertsView: View {
             viewModel: AlertsViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, permissions: permissions,
                 notifications: notifications, inbox: inbox, mailbox: mailbox, queue: queue,
-                vault: vault, photos: photos
+                vault: vault, photos: photos, toasts: toasts
             )
         )
         // Her zone and week start are only known once her profile is read: new ones build a new ViewModel.

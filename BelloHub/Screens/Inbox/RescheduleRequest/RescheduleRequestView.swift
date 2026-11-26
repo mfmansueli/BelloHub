@@ -13,11 +13,13 @@ struct RescheduleRequestView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(AppointmentService.self) private var appointments
     @Environment(TimeBlockService.self) private var timeBlocks
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         RescheduleRequestContentView(
             viewModel: RescheduleRequestViewModel(
-                requestID: requestID, sync: sync, appointments: appointments, timeBlocks: timeBlocks
+                requestID: requestID, sync: sync, appointments: appointments, timeBlocks: timeBlocks,
+                toasts: toasts
             ),
             settings: CalendarSettings(profile: profile.profile)
         )

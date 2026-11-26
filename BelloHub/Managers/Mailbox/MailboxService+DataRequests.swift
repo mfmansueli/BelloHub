@@ -47,6 +47,12 @@ extension MailboxService {
     /// The queue dropped an action. A server deletion of a data request the server refused for good is kept, and its
     /// request learns it failed (D74), so the card never reads "Data deleted" while the server still has her.
     func didFinish(_ action: OutboundAction, _ outcome: OutboundOutcome) {
+        if let refused = refusalHandlers.removeValue(forKey: action.id), case .failed = outcome {
+            // TS-04: an acknowledgement refused for good; the item comes back with the next sync.
+            refused()
+            syncNow()
+            return
+        }
         guard case .failed = outcome, case .deleteClientServerData = action.kind,
               let itemID = dataRequests.first(where: { $0.value.serverDeletionIDs?.contains(action.id) == true })?.key,
               var progress = dataRequests[itemID] else { return }
@@ -55,6 +61,9 @@ extension MailboxService {
         queue.keepRefused(action)
         persist()
     }
+
+    /// The server writes still waiting in the queue (observed) (D74).
+    var pendingWriteIDs: Set<UUID> { Set(queue.pending.map(\.id)) }
 
     /// "Tell {name}" is offered: after the export of a copy, or once the server confirmed a deletion (D74).
     func canTell(itemID: String, isDeletion: Bool) -> Bool {

@@ -36,6 +36,8 @@ final class AlertsViewModel {
     /// Where a check-in is kept when she marks it handled (FT-10); nil in tests that only check the rest.
     private let vault: VaultService?
     private let photos: any PhotoProcessing
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -46,8 +48,10 @@ final class AlertsViewModel {
         mailbox: MailboxService? = nil,
         queue: FollowUpQueueService? = nil,
         vault: VaultService? = nil,
-        photos: any PhotoProcessing = ImageIOPhotoProcessing()
+        photos: any PhotoProcessing = ImageIOPhotoProcessing(),
+        toasts: ToastService? = nil
     ) {
+        self.toasts = toasts
         self.vault = vault
         self.photos = photos
         self.settings = settings
@@ -206,12 +210,18 @@ final class AlertsViewModel {
 
     /// She dealt with a check-in or a request, or gave up on an item that does not open: either way it leaves the
     /// list and is acknowledged on the server, so nothing a client sent stays unanswered there.
+    ///
+    /// The card leaves, so a toast says where it went (I19, I23, I28); no Undo, because the server deletes its copy. A
+    /// refusal for good brings the item back with the next sync and says so.
     func resolve(_ item: MailboxAlerts.Item) {
+        let lines = AlertsToastLine.resolved(item)
+        let refused: @MainActor () -> Void = { [weak self] in self?.toasts?.show(lines.failed.text, kind: .problem) }
         if item.isMessage {
-            mailbox?.markHandled(messageID: item.id)
+            mailbox?.markHandled(messageID: item.id, onRefused: refused)
         } else {
-            mailbox?.dismissUndecryptable(id: item.id)
+            mailbox?.dismissUndecryptable(id: item.id, onRefused: refused)
         }
+        toasts?.show(lines.done.text)
     }
 
     /// "Log a reaction" from a check-in: the client's words in the notes, dated when the client sent them (FT-10).
@@ -247,8 +257,11 @@ final class AlertsViewModel {
             )
             guard let checkin = CheckinKeeping.checkin(from: message, placement: placement, id: UUID()) else { return }
             try await repository.save(checkin)
-            mailbox?.markHandled(messageID: id)
+            mailbox?.markHandled(messageID: id) { [weak self] in
+                self?.toasts?.show(AlertsToastLine.handleFailed.text, kind: .problem)
+            }
             keepFailed = false
+            toasts?.show(AlertsToastLine.kept.text)
         } catch {
             keepFailed = true
         }
@@ -263,8 +276,11 @@ final class AlertsViewModel {
         inbox?.markSeen(bookingID: bookingID)
     }
 
+    /// I18: the whole section leaves, so a toast says so, with Undo (local marks only: the seen marks go back).
     func markAllActivitySeen() {
-        inbox?.markAllSeen()
+        guard let inbox else { return }
+        let before = inbox.markAllSeen()
+        toasts?.show(AlertsToastLine.allSeen.text, action: ToastAction(.undo) { inbox.restoreSeen(before) })
     }
 
     func markImportsSeen() {
@@ -280,16 +296,21 @@ final class AlertsViewModel {
     /// health form goes into that record.
     func choose(clientID: UUID, for itemID: String, isForm: Bool) {
         guard isForm else {
-            mailbox?.assign(messageID: itemID, to: clientID)
+            // I21: the card redraws with her actions; an item that went meanwhile used to fail with no word.
+            if mailbox?.assign(messageID: itemID, to: clientID) == false {
+                toasts?.show(AlertsToastLine.attachFailed.text, kind: .problem)
+            }
             return
         }
         Task { await attachAsync(itemID: itemID, to: clientID) }
     }
 
+    /// I22: the card leaves into her health forms, so a toast says where it went; a failure keeps its alert.
     func attachAsync(itemID: String, to clientID: UUID) async {
         guard let mailbox else { return }
         let attached = await mailbox.attach(itemID: itemID, to: clientID)
         attachFailed = !attached
+        if attached { toasts?.show(AlertsToastLine.attached.text) }
     }
 
     func dismissAttachFailure() {

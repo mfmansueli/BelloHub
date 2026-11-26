@@ -69,6 +69,8 @@ final class BookingSyncService: LinkVisitChangeReporting {
     @ObservationIgnored var sentNotificationPrefs: ServerNotificationPrefs?
     /// D61: new clients from the booking page were saved, so the registration gate reads its count again.
     @ObservationIgnored var clientsDidArrive: (@MainActor () async -> Void)?
+    /// TS-04: who hears a write the server refused for good, by action id (+Waitlist). In memory only.
+    @ObservationIgnored var refusalHandlers: [UUID: @MainActor (BookingRepositoryError) -> Void] = [:]
 
     init(
         repository: any InboxRepository,
@@ -280,12 +282,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
         queue.enqueue(.resetNoShowCount(phone: phone))
     }
 
-    func removeWaitlistEntry(id: String) {
-        snapshot.waitlist.removeAll { $0.id == id }
-        persist()
-        queue.enqueue(.removeWaitlistEntry(waitlistId: id))
-    }
-
     /// The one way the extensions change the snapshot (`+Offers`): the change is kept in the per-user cache at once.
     func changeSnapshot(_ change: (inout InboxSnapshot) -> Void) {
         change(&snapshot)
@@ -298,6 +294,11 @@ final class BookingSyncService: LinkVisitChangeReporting {
 
 extension BookingSyncService {
     private func didFinish(_ action: OutboundAction, _ outcome: OutboundOutcome) {
+        if let refused = refusalHandlers.removeValue(forKey: action.id), case .failed(let failure) = outcome {
+            refused(failure)
+            syncNow()
+            return
+        }
         switch (action.kind, outcome) {
         case (.respondBookingRequest(let id, _), .bookingRequest(let answer)):
             answering.remove(id)
@@ -327,8 +328,8 @@ extension BookingSyncService {
                 await syncAsync()
                 markSeen(bookingID: bookingID)
             }
-        case (_, .failed(let failure)):
-            lastFailure = failure
+        // TS-04: no other refusal is the request screens' error line (it used to show there as if her answer failed);
+        // the screen that queued it hears it through `refusalHandlers`.
         default:
             break
         }

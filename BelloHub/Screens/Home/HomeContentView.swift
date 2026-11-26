@@ -40,6 +40,15 @@ struct HomeContentView: View {
                     header(now: context.date)
                     shortcuts
                     SyncNoticeBanner()
+                    if viewModel.hoursFailed {
+                        ErrorNotice(
+                            message: String(interface: LocalizedStringResource(
+                                "home.hoursError", defaultValue: "Your working hours could not be read."
+                            )),
+                            actionTitle: "scheduling.tryAgain", action: viewModel.retry
+                        )
+                        .accessibilityIdentifier("home.hoursError")
+                    }
                     // The iPhone's zone differs from the business zone: say so before the day (tz-mismatch-notice).
                     TimeZoneNoticeView(placement: .card, formatters: formatters, now: context.date)
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {

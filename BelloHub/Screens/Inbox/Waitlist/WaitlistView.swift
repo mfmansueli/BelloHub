@@ -15,6 +15,7 @@ struct WaitlistView: View {
     @Environment(VaultService.self) private var vault
     @Environment(MessageService.self) private var messages
     @Environment(BookingSetupService.self) private var setup
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -22,7 +23,7 @@ struct WaitlistView: View {
             viewModel: WaitlistViewModel(
                 sync: sync, timeZone: settings.timeZone, vault: vault, messages: messages,
                 link: setup.setup.slug.map { BookingLink(slug: $0) },
-                business: AgendaBusinessContext(profile: profile.profile), freed: freed
+                business: AgendaBusinessContext(profile: profile.profile), freed: freed, toasts: toasts
             ),
             settings: settings
         )

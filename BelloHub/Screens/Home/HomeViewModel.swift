@@ -29,6 +29,12 @@ final class HomeViewModel {
     /// agenda part.
     private let registration: ClientRegistrationService?
     private let subscription: (any SubscriptionStatusProviding)?
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    private let toasts: ToastService?
+    private let settingsOpener: any SettingsOpening
+
+    /// I40: her hours could not be read, so the week's free time may be missing; Home says so, with Try again.
+    private(set) var hoursFailed = false
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -36,8 +42,11 @@ final class HomeViewModel {
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
         mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
         subscription: (any SubscriptionStatusProviding)? = nil,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
+        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        toasts: ToastService? = nil, settingsOpener: any SettingsOpening = SystemSettingsOpener()
     ) {
+        self.toasts = toasts
+        self.settingsOpener = settingsOpener
         self.registration = registration
         self.subscription = subscription
         self.settings = settings
@@ -157,15 +166,34 @@ final class HomeViewModel {
     }
 
     func turnOnNotifications() {
-        Task {
-            guard await permissions?.request(.notifications) == .granted else { return }
-            await notifications?.reschedule()
+        Task { await turnOnNotificationsAsync() }
+    }
+
+    /// I31: when she says no, the card leaves with no word; a toast says notifications are off, with Settings, the only
+    /// way back (the Alerts tab keeps the lasting path).
+    func turnOnNotificationsAsync() async {
+        guard let permissions else { return }
+        guard await permissions.request(.notifications) == .granted else {
+            toasts?.show(
+                String(interface: LocalizedStringResource(
+                    "toast.home.notificationsOff", defaultValue: "Notifications are off"
+                )),
+                kind: .problem, feedback: .needsAttention,
+                action: ToastAction(.settings) { [settingsOpener] in settingsOpener.openSettings() }
+            )
+            return
         }
+        await notifications?.reschedule()
     }
 
     // MARK: - Private
 
     private func loadHours() async {
-        try? await bookingSetup.load(timeZoneID: settings.timeZoneID)
+        do {
+            try await bookingSetup.load(timeZoneID: settings.timeZoneID)
+            hoursFailed = false
+        } catch {
+            hoursFailed = true
+        }
     }
 }
