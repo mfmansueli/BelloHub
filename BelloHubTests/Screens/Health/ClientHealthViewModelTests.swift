@@ -80,6 +80,27 @@ struct ClientHealthViewModelTests {
         #expect(rig.model.currentTemplate?.version == 2)
     }
 
+    @Test("The record can open an earlier form: its answers show, and a form that is gone falls back to the latest")
+    func shownForm() async throws {
+        let rig = try await makeRig()
+        let older = makeHealthForm(
+            clientID: rig.client.id, version: 1, answers: ["medication": .yes], signedAt: TestClock.days(-90),
+            filledBy: .client
+        )
+        let latest = signedForm(for: rig.client)
+        try await rig.repository.save(older)
+        try await rig.repository.save(latest)
+        rig.model.shownFormID = older.id
+
+        await rig.model.load()
+
+        #expect(rig.model.shownForm?.id == older.id)
+        #expect(rig.model.answeredForms.map(\.id) == [latest.id, older.id])
+        #expect(rig.model.answerRows.contains { $0.key == "medication" && $0.isAnswered })
+        rig.model.shownFormID = UUID()
+        #expect(rig.model.shownForm?.id == latest.id)
+    }
+
     @Test("With no form there are no rows and no review status, and the review period is the default 12 months")
     func noForm() async throws {
         let rig = try await makeRig()

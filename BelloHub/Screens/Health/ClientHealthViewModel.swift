@@ -26,6 +26,9 @@ final class ClientHealthViewModel {
     private(set) var catalog: HealthFormCatalog?
     /// Her visits, newest first, so a document can say which visit it belongs to (optional).
     private(set) var visits: [TreatmentRecord] = []
+    /// The health form whose answers the screen shows: the one tapped on the record's Documents (CLI-08), or one
+    /// chosen among the earlier ones here; nil shows the latest.
+    var shownFormID: UUID?
     /// The sheets. Setting one to nil closes it; the view reloads when a sheet goes away.
     var patchSheet: PatchTestViewModel?
     var consentSheet: ConsentRecordViewModel?
@@ -43,6 +46,7 @@ final class ClientHealthViewModel {
 
     init(
         clientID: UUID,
+        formID: UUID? = nil,
         repository: (any HealthRepository)?,
         records: (any TreatmentRepository)? = nil,
         profile: ProfileService,
@@ -54,6 +58,7 @@ final class ClientHealthViewModel {
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
+        self.shownFormID = formID
         self.repository = repository
         self.records = records
         self.profile = profile
@@ -116,6 +121,16 @@ final class ClientHealthViewModel {
 
     var latestForm: HealthForm? { HealthFormTemplateRules.latestForm(in: forms) }
 
+    /// The form the answers card reads: the one asked for when it still exists, else the latest.
+    var shownForm: HealthForm? {
+        forms.first { $0.id == shownFormID } ?? latestForm
+    }
+
+    /// Every form with answers, newest first, for "Earlier forms" when there is more than one.
+    var answeredForms: [HealthForm] {
+        forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }
+    }
+
     var currentTemplate: HealthFormTemplate? { HealthFormTemplateRules.current(of: templates) }
 
     /// "Ask again every": the professional's setting, or the default until she has edited the form.
@@ -141,9 +156,9 @@ final class ClientHealthViewModel {
         client?.name.split(separator: " ").first.map(String.init) ?? client?.name ?? ""
     }
 
-    /// The rows of the latest form, read against the questions of the version it was signed on.
+    /// The rows of the shown form, read against the questions of the version it was signed on.
     var answerRows: [HealthAnswerSummary.Row] {
-        guard let form = latestForm, let catalog else { return [] }
+        guard let form = shownForm, let catalog else { return [] }
         let template = HealthFormTemplateRules.template(forVersion: form.formVersion, in: templates)
         let labels = HealthAnswerSummary.Labels(
             yes: text("health.answer.yes"), no: text("health.answer.no"), none: text("health.answer.none"),

@@ -12,12 +12,12 @@ struct ClientHealthContentView: View {
     @State private var viewModel: ClientHealthViewModel
 
     init(
-        clientID: UUID, repository: (any HealthRepository)?, records: (any TreatmentRepository)?,
+        clientID: UUID, formID: UUID? = nil, repository: (any HealthRepository)?, records: (any TreatmentRepository)?,
         profile: ProfileService, photos: any PhotoProcessing, locale: Locale
     ) {
         _viewModel = State(initialValue: ClientHealthViewModel(
-            clientID: clientID, repository: repository, records: records, profile: profile, photos: photos,
-            locale: locale
+            clientID: clientID, formID: formID, repository: repository, records: records, profile: profile,
+            photos: photos, locale: locale
         ))
     }
 
@@ -55,7 +55,7 @@ struct ClientHealthContentView: View {
         } else {
             if viewModel.errorMessage != nil { errorNotice }
             formsSection
-            if let form = viewModel.latestForm { answersSection(form) }
+            if let form = viewModel.shownForm { answersSection(form) }
             consentSection
             PatchTestCard(
                 patchTests: viewModel.patchTests, formatters: viewModel.formatters, onRecord: viewModel.startPatchTest,
@@ -118,11 +118,35 @@ struct ClientHealthContentView: View {
     }
 
     /// Answers recorded in the app before D60, or sent from the booking page: kept and readable, never asked again.
+    /// With several forms, a menu picks the one to read (the latest first): every form stays readable (CLI-08).
     private func answersSection(_ form: HealthForm) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             SectionHeader(title: "health.section.answers")
+            if viewModel.answeredForms.count > 1 { formPicker(form) }
             HealthHistoryCard(viewModel: viewModel, form: form)
         }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("health.answers")
+    }
+
+    private func formPicker(_ shown: HealthForm) -> some View {
+        Picker(selection: Binding(get: { shown.id }, set: { viewModel.shownFormID = $0 })) {
+            ForEach(viewModel.answeredForms) { form in
+                Text(verbatim: formTitle(form)).tag(form.id)
+            }
+        } label: {
+            Text("health.answers.pick")
+        }
+        .pickerStyle(.menu)
+        .tint(Palette.roseText)
+        .frame(minHeight: Spacing.touchTarget)
+        .padding(.bottom, Spacing.sm)
+        .accessibilityIdentifier("health.answers.picker")
+    }
+
+    private func formTitle(_ form: HealthForm) -> String {
+        form.signedAt.map { viewModel.formatters.shortDate($0) }
+            ?? String(interface: LocalizedStringResource("health.answers.undated"))
     }
 
     private var consentSection: some View {
