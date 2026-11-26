@@ -11354,181 +11354,181 @@
       }
     },
     "alerts.mailbox.checkin.good" : {
-      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.good: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.good: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحالة: «ممتازة»"
+            "value" : "البشرة: «ممتازة»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Befinden: „Sehr gut“"
+            "value" : "Haut: „Sehr gut“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling: “Great”"
+            "value" : "Skin: “Great”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling: “Great”"
+            "value" : "Skin: “Great”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Muy bien”"
+            "value" : "Piel: “Muy bien”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Muy bien”"
+            "value" : "Piel: “Muy bien”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Muy bien”"
+            "value" : "Piel: “Muy bien”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ressenti : « Très bien »"
+            "value" : "Peau : « Très bien »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हाल: “बहुत अच्छी”"
+            "value" : "त्वचा: “बहुत अच्छी”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kondisi: “Sangat baik”"
+            "value" : "Kulit: “Sangat baik”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come si sente: “Ottima”"
+            "value" : "Pelle: “Ottima”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Ótima”"
+            "value" : "Pele: “Ótima”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Ótima”"
+            "value" : "Pele: “Ótima”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durumu: “Çok iyi”"
+            "value" : "Cilt: “Çok iyi”"
           }
         }
       }
     },
     "alerts.mailbox.checkin.irritated" : {
-      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.irritated: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.irritated: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحالة: «متهيجة قليلًا»"
+            "value" : "البشرة: «متهيجة قليلًا»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Befinden: „Etwas gereizt“"
+            "value" : "Haut: „Etwas gereizt“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling: “A bit irritated”"
+            "value" : "Skin: “A bit irritated”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling: “A bit irritated”"
+            "value" : "Skin: “A bit irritated”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Algo irritada”"
+            "value" : "Piel: “Algo irritada”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Un poco irritada”"
+            "value" : "Piel: “Un poco irritada”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Un poco irritada”"
+            "value" : "Piel: “Un poco irritada”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ressenti : « Un peu irritée »"
+            "value" : "Peau : « Un peu irritée »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हाल: “थोड़ी जलन”"
+            "value" : "त्वचा: “थोड़ी जलन”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kondisi: “Sedikit iritasi”"
+            "value" : "Kulit: “Sedikit iritasi”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come si sente: “Un po' irritata”"
+            "value" : "Pelle: “Un po' irritata”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Um pouco irritada”"
+            "value" : "Pele: “Um pouco irritada”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Um pouco irritada”"
+            "value" : "Pele: “Um pouco irritada”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durumu: “Biraz tahriş”"
+            "value" : "Cilt: “Biraz tahriş”"
           }
         }
       }
@@ -11624,91 +11624,91 @@
       }
     },
     "alerts.mailbox.checkin.okay" : {
-      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.okay: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.okay: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحالة: «كل شيء طبيعي»"
+            "value" : "البشرة: «كل شيء طبيعي»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Befinden: „Alles normal“"
+            "value" : "Haut: „Alles normal“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling: “All normal”"
+            "value" : "Skin: “All normal”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling: “All normal”"
+            "value" : "Skin: “All normal”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Todo normal”"
+            "value" : "Piel: “Todo normal”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Todo normal”"
+            "value" : "Piel: “Todo normal”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Todo normal”"
+            "value" : "Piel: “Todo normal”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ressenti : « Tout est normal »"
+            "value" : "Peau : « Tout est normal »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हाल: “सब सामान्य”"
+            "value" : "त्वचा: “सब सामान्य”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kondisi: “Semua normal”"
+            "value" : "Kulit: “Semua normal”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come si sente: “Tutto normale”"
+            "value" : "Pelle: “Tutto normale”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Tudo normal”"
+            "value" : "Pele: “Tudo normal”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Tudo normal”"
+            "value" : "Pele: “Tudo normal”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durumu: “Her şey normal”"
+            "value" : "Cilt: “Her şey normal”"
           }
         }
       }
@@ -11804,91 +11804,91 @@
       }
     },
     "alerts.mailbox.checkin.reaction" : {
-      "comment" : "Check-in card: the option the client tapped on her check-in page, quoted with the page's own words (web cl5.reaction: keep both identical, JOURNEY-12). Her words, not a verdict of the app.",
+      "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.reaction: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الحالة: «متهيجة»"
+            "value" : "البشرة: «متهيجة»"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Befinden: „Gereizt“"
+            "value" : "Haut: „Gereizt“"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Feeling: “Irritated”"
+            "value" : "Skin: “Irritated”"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feeling: “Irritated”"
+            "value" : "Skin: “Irritated”"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Irritada”"
+            "value" : "Piel: “Irritada”"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Irritada”"
+            "value" : "Piel: “Irritada”"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cómo se siente: “Irritada”"
+            "value" : "Piel: “Irritada”"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ressenti : « Irritée »"
+            "value" : "Peau : « Irritée »"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हाल: “जलन”"
+            "value" : "त्वचा: “जलन”"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kondisi: “Iritasi”"
+            "value" : "Kulit: “Iritasi”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Come si sente: “Irritata”"
+            "value" : "Pelle: “Irritata”"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Irritada”"
+            "value" : "Pele: “Irritada”"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Como se sente: “Irritada”"
+            "value" : "Pele: “Irritada”"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Durumu: “Tahriş”"
+            "value" : "Cilt: “Tahriş”"
           }
         }
       }
@@ -13778,7 +13778,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@ kişisine haber verin"
+            "value" : "%@ kişisine haber ver"
           }
         }
       }
@@ -80384,91 +80384,91 @@
       }
     },
     "clientText.dataRequest.copy" : {
-      "comment" : "Message to the client (WhatsApp), after she exported the client's data: %@ is the client's first name. She attaches the file in the chat herself. No other data in it.",
+      "comment" : "Message to the client (WhatsApp), after she exported the client's data: %@ is the client's first name. A WhatsApp link cannot carry a file, so she sends the file in the same chat right after; the text says so instead of \"attached\". No other data in it. Written in her voice (first person).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا %@، إليك نسخة بياناتك التي طلبتها. الملف مرفق."
+            "value" : "مرحبًا %@، كما طلبت، أرسل إليك نسخة من بياناتك. يصل الملف بعد هذه الرسالة مباشرة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo %@, hier ist die Kopie Ihrer Daten, die Sie angefragt haben. Die Datei ist angehängt."
+            "value" : "Hallo %@, wie gewünscht schicke ich Ihnen eine Kopie Ihrer Daten. Die Datei folgt direkt nach dieser Nachricht."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi %@, here is the copy of your data you asked for. The file is attached."
+            "value" : "Hi %@, as you asked, I'm sending you a copy of your data. The file comes right after this message."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@, here is the copy of your data you asked for. The file is attached."
+            "value" : "Hi %@, as you asked, I'm sending you a copy of your data. The file comes right after this message."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Aquí tienes la copia de tus datos que pediste. Te adjunto el archivo."
+            "value" : "¡Hola, %@! Como pediste, te envío una copia de tus datos. El archivo va justo después de este mensaje."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Aquí tienes la copia de tus datos que pediste. Te adjunto el archivo."
+            "value" : "¡Hola, %@! Como pediste, te envío una copia de tus datos. El archivo va justo después de este mensaje."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, %@! Aquí tienes la copia de tus datos que pediste. Te adjunto el archivo."
+            "value" : "¡Hola, %@! Como pediste, te envío una copia de tus datos. El archivo va justo después de este mensaje."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour %@, voici la copie de vos données que vous avez demandée. Le fichier est joint."
+            "value" : "Bonjour %@, comme vous l’avez demandé, je vous envoie une copie de vos données. Le fichier suit juste après ce message."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते %@, आपने जो अपने डेटा की कॉपी माँगी थी, वह यहाँ है। फ़ाइल साथ में है।"
+            "value" : "नमस्ते %@, आपके कहे अनुसार आपके डेटा की कॉपी भेजी जा रही है। फ़ाइल इस मैसेज के ठीक बाद आएगी।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo %@, berikut salinan data Anda yang Anda minta. Filenya terlampir."
+            "value" : "Halo %@, sesuai permintaan Anda, saya kirimkan salinan data Anda. Filenya menyusul tepat setelah pesan ini."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao %@! Ecco la copia dei tuoi dati che hai chiesto. Ti allego il file."
+            "value" : "Ciao %@! Come hai chiesto, ti mando una copia dei tuoi dati. Il file arriva subito dopo questo messaggio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, %@! Aqui está a cópia dos seus dados que você pediu. O arquivo vai em anexo."
+            "value" : "Oi, %@! Como você pediu, estou enviando uma cópia dos seus dados. O arquivo vai logo depois desta mensagem."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, %@! Aqui está a cópia dos seus dados que pediu. O ficheiro segue em anexo."
+            "value" : "Olá, %@! Como pediu, envio-lhe uma cópia dos seus dados. O ficheiro segue logo a seguir a esta mensagem."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba %@, istediğiniz verilerinizin kopyası ekte."
+            "value" : "Merhaba %@, istediğiniz gibi verilerinizin bir kopyasını gönderiyorum. Dosya bu mesajın hemen ardından geliyor."
           }
         }
       }
@@ -80492,13 +80492,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi %@, your data was deleted as you asked."
+            "value" : "Hi %@, your data has been deleted, as you asked."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi %@, your data was deleted as you asked."
+            "value" : "Hi %@, your data has been deleted, as you asked."
           }
         },
         "es" : {
@@ -91178,7 +91178,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Onay"
+            "value" : "Onam"
           }
         }
       }
@@ -95330,85 +95330,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الخدمات والمنتجات والمؤهلات وقائمة الرسائل التي فتحتها، في جداول بيانات"
+            "value" : "الخدمات والمنتجات والمؤهلات وسجل الرسائل التي فتحتها، في جداول بيانات. لا يتضمن السجل نص الرسائل."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leistungen, Produkte, Qualifikationen und die Liste der Nachrichten, die du geöffnet hast, als Tabellen"
+            "value" : "Leistungen, Produkte, Qualifikationen und ein Verlauf der Nachrichten, die du geöffnet hast, als Tabellen. Der Verlauf enthält keinen Nachrichtentext."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Services, products, credentials and the list of messages you opened, as spreadsheets"
+            "value" : "Services, products, credentials and a log of the messages you opened, as spreadsheets. The log has no message text."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Services, products, credentials and the list of messages you opened, as spreadsheets"
+            "value" : "Services, products, credentials and a log of the messages you opened, as spreadsheets. The log has no message text."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios, productos, formación y la lista de mensajes que abriste, en hojas de cálculo"
+            "value" : "Servicios, productos, formación y el historial de los mensajes que abriste, en hojas de cálculo. El historial no incluye el texto de los mensajes."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios, productos, formación y la lista de mensajes que abriste, en hojas de cálculo"
+            "value" : "Servicios, productos, formación y el historial de los mensajes que abriste, en hojas de cálculo. El historial no incluye el texto de los mensajes."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios, productos, formación y la lista de mensajes que abriste, en hojas de cálculo"
+            "value" : "Servicios, productos, formación y el historial de los mensajes que abriste, en hojas de cálculo. El historial no incluye el texto de los mensajes."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Services, produits, formations et la liste des messages que vous avez ouverts, en tableurs"
+            "value" : "Services, produits, formations et l’historique des messages que vous avez ouverts, en tableurs. L’historique ne contient pas le texte des messages."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेवाएँ, प्रोडक्ट, योग्यताएँ और आपके खोले गए संदेशों की सूची, स्प्रेडशीट के रूप में"
+            "value" : "सेवाएँ, प्रोडक्ट, योग्यताएँ और आपके खोले गए संदेशों का इतिहास, स्प्रेडशीट के रूप में। इतिहास में संदेशों का टेक्स्ट नहीं होता।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layanan, produk, kredensial, dan daftar pesan yang kamu buka, sebagai spreadsheet"
+            "value" : "Layanan, produk, kredensial, dan riwayat pesan yang kamu buka, sebagai spreadsheet. Riwayatnya tidak memuat isi pesan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servizi, prodotti, formazione e l’elenco dei messaggi che hai aperto, in fogli di calcolo"
+            "value" : "Servizi, prodotti, formazione e la cronologia dei messaggi che hai aperto, in fogli di calcolo. La cronologia non contiene il testo dei messaggi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serviços, produtos, formações e a lista das mensagens que você abriu, em planilhas"
+            "value" : "Serviços, produtos, formações e o histórico das mensagens que você abriu, em planilhas. O histórico não inclui o texto das mensagens."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serviços, produtos, formações e a lista das mensagens que abriu, em folhas de cálculo"
+            "value" : "Serviços, produtos, formações e o histórico das mensagens que abriu, em folhas de cálculo. O histórico não inclui o texto das mensagens."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hizmetler, ürünler, belgeler ve açtığınız mesajların listesi, tablo olarak"
+            "value" : "Hizmetler, ürünler, belgeler ve açtığınız mesajların geçmişi, tablo olarak. Geçmişte mesaj metni yer almaz."
           }
         }
       }
@@ -95678,97 +95678,97 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık ve onaylar"
+            "value" : "Sağlık ve onamlar"
           }
         }
       }
     },
     "export.include.health.subtitle" : {
-      "comment" : "Export all, under \"Health and consents\". Signatures and scanned pages are not exported (they stay in the app).",
+      "comment" : "Export all, under \"Health and consents\". Signatures and scanned consent pages are not exported (they stay in the app's vault, as in the one-client export).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الاستمارات الصحية والموافقات واختبارات الحساسية والتفاعلات، في جداول بيانات. تبقى التواقيع في التطبيق."
+            "value" : "الاستمارات الصحية والموافقات واختبارات الحساسية والتفاعلات، في جداول بيانات. تبقى التواقيع والأوراق الموقَّعة في التطبيق."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gesundheitsfragebögen, Einwilligungen, Allergietests und Reaktionen als Tabellen. Unterschriften bleiben in der App."
+            "value" : "Gesundheitsfragebögen, Einwilligungen, Allergietests und Reaktionen als Tabellen. Unterschriften und unterschriebene Papiere bleiben in der App."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Health forms, consents, patch tests and reactions, as spreadsheets. Signatures stay in the app."
+            "value" : "Health forms, consents, patch tests and reactions, as spreadsheets. Signatures and signed papers stay in the app."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Health forms, consents, patch tests and reactions, as spreadsheets. Signatures stay in the app."
+            "value" : "Health forms, consents, patch tests and reactions, as spreadsheets. Signatures and signed papers stay in the app."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas se quedan en la app."
+            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas y los papeles firmados se quedan en la app."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas se quedan en la app."
+            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas y los papeles firmados se quedan en la app."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas se quedan en la app."
+            "value" : "Fichas de salud, consentimientos, pruebas de alergia y reacciones, en hojas de cálculo. Las firmas y los papeles firmados se quedan en la app."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fiches santé, consentements, tests cutanés et réactions, en tableurs. Les signatures restent dans l’app."
+            "value" : "Fiches santé, consentements, tests cutanés et réactions, en tableurs. Les signatures et les papiers signés restent dans l’app."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म, सहमति, एलर्जी टेस्ट और प्रतिक्रियाएँ, स्प्रेडशीट के रूप में। हस्ताक्षर ऐप में ही रहते हैं।"
+            "value" : "स्वास्थ्य फ़ॉर्म, सहमति, एलर्जी टेस्ट और प्रतिक्रियाएँ, स्प्रेडशीट के रूप में। हस्ताक्षर और साइन किए गए कागज़ ऐप में ही रहते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formulir kesehatan, persetujuan, uji alergi, dan reaksi, sebagai spreadsheet. Tanda tangan tetap di aplikasi."
+            "value" : "Formulir kesehatan, persetujuan, uji alergi, dan reaksi, sebagai spreadsheet. Tanda tangan dan kertas bertanda tangan tetap di aplikasi."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schede sanitarie, consensi, patch test e reazioni, in fogli di calcolo. Le firme restano nell’app."
+            "value" : "Schede sanitarie, consensi, patch test e reazioni, in fogli di calcolo. Le firme e i fogli firmati restano nell’app."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de saúde, consentimentos, testes de alergia e reações, em planilhas. As assinaturas ficam no app."
+            "value" : "Fichas de saúde, consentimentos, testes de alergia e reações, em planilhas. As assinaturas e os papéis assinados ficam no app."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fichas de saúde, consentimentos, testes de alergia e reações, em folhas de cálculo. As assinaturas ficam na app."
+            "value" : "Fichas de saúde, consentimentos, testes de alergia e reações, em folhas de cálculo. As assinaturas e os papéis assinados ficam na app."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık formları, onaylar, alerji testleri ve reaksiyonlar, tablo olarak. İmzalar uygulamada kalır."
+            "value" : "Sağlık formları, onamlar, alerji testleri ve reaksiyonlar, tablo olarak. İmzalar ve imzalı kâğıtlar uygulamada kalır."
           }
         }
       }
@@ -97310,7 +97310,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عملاؤك ومواعيدك وسجلاتك والاستمارات الصحية والموافقات وبيانات عملك، للاحتفاظ بها أو نقلها إلى مكان آخر."
+            "value" : "عملاؤك ومواعيدك وسجلات الجلسات والاستمارات الصحية والموافقات وبيانات عملك، للاحتفاظ بها أو نقلها إلى مكان آخر."
           }
         },
         "de" : {
@@ -97334,61 +97334,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes, citas, fichas, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro sitio."
+            "value" : "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro sitio."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes, citas, fichas, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar."
+            "value" : "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus clientes, citas, fichas, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar."
+            "value" : "Tus clientes, citas, registros, fichas de salud, consentimientos y datos del negocio, para guardarlos o llevarlos a otro lugar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos clients, rendez-vous, fiches, fiches santé, consentements et informations d’activité, à garder ou à emporter ailleurs."
+            "value" : "Vos clients, rendez-vous, fiches de soin, fiches santé, consentements et informations d’activité, à garder ou à emporter ailleurs."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके क्लाइंट, विज़िट, रिकॉर्ड, स्वास्थ्य फ़ॉर्म, सहमति और बिज़नेस की जानकारी, रखने या कहीं और ले जाने के लिए।"
+            "value" : "आपके क्लाइंट, विज़िट, ट्रीटमेंट रिकॉर्ड, स्वास्थ्य फ़ॉर्म, सहमति और बिज़नेस की जानकारी, रखने या कहीं और ले जाने के लिए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Klien, janji, catatan, formulir kesehatan, persetujuan, dan data bisnismu, untuk disimpan atau dipindahkan."
+            "value" : "Klien, janji temu, catatan perawatan, formulir kesehatan, persetujuan, dan data bisnismu, untuk disimpan atau dipindahkan."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi clienti, appuntamenti, schede, schede sanitarie, consensi e dati dell’attività, da conservare o portare altrove."
+            "value" : "I tuoi clienti, appuntamenti, schede trattamento, schede sanitarie, consensi e dati dell’attività, da conservare o portare altrove."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seus clientes, atendimentos, fichas, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lugar."
+            "value" : "Seus clientes, atendimentos, registros, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lugar."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus clientes, marcações, fichas, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lado."
+            "value" : "Os seus clientes, marcações, registos, fichas de saúde, consentimentos e dados do negócio, para guardar ou levar para outro lado."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşterileriniz, randevularınız, kayıtlarınız, sağlık formları, onaylar ve işletme bilgileriniz; saklamak veya başka yere taşımak için."
+            "value" : "Müşterileriniz, randevularınız, uygulama kayıtlarınız, sağlık formları, onamlar ve işletme bilgileriniz; saklamak veya başka yere taşımak için."
           }
         }
       }
@@ -121328,7 +121328,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपकी प्रतीक्षा सूची के लिए एक समय खाली हुआ"
+            "value" : "आपकी वेटलिस्ट के लिए एक समय खाली हुआ"
           }
         },
         "id" : {
@@ -121370,85 +121370,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن للمنتظرين أخذه. يمكن عرضه عليهم."
+            "value" : "يمكن عرضه على من يناسبهم."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wartende können ihn nehmen. Biete ihn an."
+            "value" : "Biete ihn den Wartenden an, die kommen können."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "People waiting can take it. Offer it to them."
+            "value" : "Offer it to the people who can come."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "People waiting can take it. Offer it to them."
+            "value" : "Offer it to the people who can come."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quienes esperan pueden cogerla. Ofrécesela."
+            "value" : "Ofrécela a quienes pueden venir."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quienes esperan pueden tomarlo. Ofréceselo."
+            "value" : "Ofrécelo a quienes pueden venir."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quienes esperan pueden tomarlo. Ofréceselo."
+            "value" : "Ofrécelo a quienes pueden venir."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les personnes en attente peuvent le prendre. Proposez-le-leur."
+            "value" : "Proposez-le aux personnes qui peuvent venir."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इंतज़ार कर रहे लोग इसे ले सकते हैं। उन्हें पेशकश करें।"
+            "value" : "जो आ सकते हैं, उन्हें इसकी पेशकश करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yang menunggu bisa mengambilnya. Tawarkan kepada mereka."
+            "value" : "Tawarkan kepada yang bisa datang."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chi è in attesa può prenderlo. Offriglielo."
+            "value" : "Offrilo a chi può venire."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quem está esperando pode vir. Ofereça a eles."
+            "value" : "Ofereça a quem pode vir."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quem está à espera pode vir. Ofereça-lhes o horário."
+            "value" : "Ofereça-o a quem pode vir."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bekleyenler bu saati alabilir. Onlara teklif edin."
+            "value" : "Gelebilecek kişilere teklif edin."
           }
         }
       }
@@ -173096,91 +173096,91 @@
       }
     },
     "onb.welcomeBack.message" : {
-      "comment" : "Setup, About you, welcome back notice: her records stay on the old iPhone and in its backup (iOS restores a backup only while setting the iPhone up). The setup below starts a new, empty workspace.",
+      "comment" : "Setup, About you, welcome back notice (a reinstall, or a new iPhone set up without her backup): her records travel only with an iPhone backup or transfer of the iPhone that had them (iOS restores a backup only while setting the iPhone up). On a reinstall that is an earlier backup of this same iPhone, so the text names no \"other iPhone\". The setup below starts a new, empty workspace.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد سجلات على هذا الـ iPhone بعد. السجلات موجودة على الـ iPhone الآخر وفي نسخته الاحتياطية: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه."
+            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone sind noch keine Daten. Sie liegen auf deinem anderen iPhone und in seinem Backup: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an."
+            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below."
+            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below."
+            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su copia de seguridad: restaura esa copia para traerlos aquí o empieza de nuevo abajo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet iPhone n’a encore aucune fiche. Elles sont sur votre autre iPhone et dans sa sauvegarde : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous."
+            "value" : "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे आपके दूसरे iPhone और उसके बैकअप में हैं: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें।"
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini belum punya catatan. Catatanmu ada di iPhone lamamu dan cadangannya: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah."
+            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo iPhone non ha ancora schede. Sono sull’altro iPhone e nel suo backup: ripristina quel backup per portarle qui, oppure ricomincia qui sotto."
+            "value" : "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem registros. Eles estão no seu outro iPhone e no backup dele: restaure esse backup para trazê-los para cá ou comece de novo abaixo."
+            "value" : "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem registos. Estão no outro iPhone e na respetiva cópia de segurança: restaure essa cópia para os trazer para aqui ou comece de novo abaixo."
+            "value" : "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da henüz kayıt yok. Kayıtlarınız diğer iPhone’unuzda ve onun yedeğinde: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın."
+            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın."
           }
         }
       }
@@ -173192,85 +173192,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا توجد سجلات على هذا الـ iPhone بعد. السجلات موجودة على الـ iPhone الآخر وفي نسخته الاحتياطية: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
+            "value" : "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط المواعيد %@ خاصًا بهذا الحساب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf diesem iPhone sind noch keine Daten. Sie liegen auf deinem anderen iPhone und in seinem Backup: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner."
+            "value" : "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+            "value" : "This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su copia de seguridad: restaura esa copia para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con una copia de seguridad del iPhone donde estaban: restaura esa copia para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+            "value" : "Este iPhone todavía no tiene fichas. Solo vuelven con un respaldo del iPhone donde estaban: restaura ese respaldo para traerlas aquí o empieza de nuevo abajo. Tu enlace de reserva %@ sigue siendo tuyo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cet iPhone n’a encore aucune fiche. Elles sont sur votre autre iPhone et dans sa sauvegarde : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre."
+            "value" : "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे आपके दूसरे iPhone और उसके बैकअप में हैं: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।"
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका अपॉइंटमेंट लिंक %@ आपका ही रहेगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "iPhone ini belum punya catatan. Catatanmu ada di iPhone lamamu dan cadangannya: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan bookingmu %@ tetap milikmu."
+            "value" : "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan janji temumu %@ tetap milikmu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo iPhone non ha ancora schede. Sono sull’altro iPhone e nel suo backup: ripristina quel backup per portarle qui, oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo."
+            "value" : "Questo iPhone non ha ancora schede. Tornano solo con un backup dell’iPhone su cui erano: ripristina quel backup per portarle qui, oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem registros. Eles estão no seu outro iPhone e no backup dele: restaure esse backup para trazê-los para cá ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu."
+            "value" : "Este iPhone ainda não tem fichas. Elas só voltam com um backup do iPhone onde estavam: restaure esse backup para trazê-las para cá ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este iPhone ainda não tem registos. Estão no outro iPhone e na respetiva cópia de segurança: restaure essa cópia para os trazer para aqui ou comece de novo abaixo. O link de marcação %@ continua a ser seu."
+            "value" : "Este iPhone ainda não tem fichas. Só voltam com uma cópia de segurança do iPhone onde estavam: restaure essa cópia para as trazer para aqui ou comece de novo abaixo. O link de marcação %@ continua a ser seu."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu iPhone’da henüz kayıt yok. Kayıtlarınız diğer iPhone’unuzda ve onun yedeğinde: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır."
+            "value" : "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır."
           }
         }
       }
@@ -182552,7 +182552,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ما زالت خطتك تعمل. حدّثي طريقة الدفع في App Store للاحتفاظ بها."
+            "value" : "ما زالت الخطة تعمل. يلزم تحديث طريقة الدفع في App Store للاحتفاظ بها."
           }
         },
         "de" : {
@@ -183182,13 +183182,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "استردّت Apple قيمة هذه الخطة، لذا لم تعد مفعّلة. تبقى السجلات كما هي، ويمكن الاشتراك من جديد أدناه."
+            "value" : "استردّت Apple قيمة هذه الخطة، لذا لم تعد مفعّلة. تبقى سجلات العملاء كما هي، ويمكن الاشتراك من جديد أدناه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple hat dieses Abo erstattet, es ist also nicht mehr aktiv. Deine Daten bleiben, wie sie sind, und du kannst unten neu abonnieren."
+            "value" : "Apple hat dieses Abo erstattet, es ist also nicht mehr aktiv. Deine Akten bleiben, wie sie sind, und du kannst unten neu abonnieren."
           }
         },
         "en" : {
@@ -183206,25 +183206,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple ha reembolsado este plan, así que ya no está activo. Tus registros siguen igual y puedes suscribirte de nuevo abajo."
+            "value" : "Apple ha reembolsado este plan, así que ya no está activo. Tus fichas siguen igual y puedes suscribirte de nuevo abajo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple reembolsó este plan, así que ya no está activo. Tus registros siguen igual y puedes suscribirte de nuevo abajo."
+            "value" : "Apple reembolsó este plan, así que ya no está activo. Tus fichas siguen igual y puedes suscribirte de nuevo abajo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple reembolsó este plan, así que ya no está activo. Tus registros siguen igual y puedes suscribirte de nuevo abajo."
+            "value" : "Apple reembolsó este plan, así que ya no está activo. Tus fichas siguen igual y puedes suscribirte de nuevo abajo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple a remboursé cet abonnement, il n’est donc plus actif. Vos fiches restent telles quelles et vous pouvez vous réabonner ci-dessous."
+            "value" : "Apple a remboursé cet abonnement, il n’est donc plus actif. Vos dossiers restent tels quels et vous pouvez vous réabonner ci-dessous."
           }
         },
         "hi" : {
@@ -183236,7 +183236,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple mengembalikan dana paket ini, jadi paket tidak aktif lagi. Catatanmu tetap seperti semula, dan kamu bisa berlangganan lagi di bawah."
+            "value" : "Apple mengembalikan dana paket ini, jadi paket tidak aktif lagi. Berkas klienmu tetap seperti semula, dan kamu bisa berlangganan lagi di bawah."
           }
         },
         "it" : {
@@ -183248,19 +183248,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Apple reembolsou este plano, então ele não está mais ativo. Seus registros continuam como estão, e você pode assinar de novo abaixo."
+            "value" : "A Apple reembolsou este plano, então ele não está mais ativo. Suas fichas continuam como estão, e você pode assinar de novo abaixo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A Apple reembolsou este plano, por isso já não está ativo. Os seus registos ficam como estão e pode subscrever de novo abaixo."
+            "value" : "A Apple reembolsou este plano, por isso já não está ativo. As suas fichas ficam como estão e pode subscrever de novo abaixo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apple bu planın ücretini iade etti, bu yüzden plan artık etkin değil. Kayıtlarınız olduğu gibi kalır; aşağıdan yeniden abone olabilirsiniz."
+            "value" : "Apple bu planın ücretini iade etti, bu yüzden plan artık etkin değil. Müşteri dosyalarınız olduğu gibi kalır; aşağıdan yeniden abone olabilirsiniz."
           }
         }
       }
@@ -216662,7 +216662,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kamu punya janji lain saat itu"
+            "value" : "Kamu punya janji temu lain saat itu"
           }
         },
         "it" : {
@@ -216776,7 +216776,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Başka bir saat seçin"
+            "value" : "Başka bir saat seç"
           }
         }
       }
@@ -216842,7 +216842,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Janji dibatalkan atau dipindah setelah %@ meminta, jadi tidak ada yang perlu dijawab."
+            "value" : "Janji temu dibatalkan atau dipindah setelah %@ meminta, jadi tidak ada yang perlu dijawab."
           }
         },
         "it" : {
@@ -217202,7 +217202,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sudah dipesan lebih dulu. Janji tetap: pilih waktu lain atau tolak permintaannya."
+            "value" : "Sudah dipesan lebih dulu. Janji temu tetap: pilih waktu lain atau tolak permintaannya."
           }
         },
         "it" : {
@@ -266522,85 +266522,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "هذا الموعد غير متاح وفق قواعدك. يُرجى اختيار موعد آخر."
+            "value" : "هذا الموعد غير متاح في التقويم. يُرجى اختيار موعد آخر."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diese Zeit ist nach deinen Regeln nicht frei. Wähle eine andere."
+            "value" : "Diese Zeit ist in deinem Kalender nicht frei. Wähle eine andere."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "That time is not free by your rules. Choose another one."
+            "value" : "That time is not open in your calendar. Choose another one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "That time is not free by your rules. Choose another one."
+            "value" : "That time is not open in your calendar. Choose another one."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esa hora no está libre según tus reglas. Elige otra."
+            "value" : "Esa hora no está libre en tu agenda. Elige otra."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ese horario no está libre según tus reglas. Elige otro."
+            "value" : "Ese horario no está libre en tu agenda. Elige otro."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ese horario no está libre según tus reglas. Elige otro."
+            "value" : "Ese horario no está libre en tu agenda. Elige otro."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce créneau n'est pas libre selon vos règles. Choisissez-en un autre."
+            "value" : "Ce créneau n'est pas libre dans votre agenda. Choisissez-en un autre."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके नियमों के हिसाब से यह समय खाली नहीं है। दूसरा चुनें।"
+            "value" : "यह समय आपके कैलेंडर में खाली नहीं है। दूसरा चुनें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waktu itu tidak kosong menurut aturanmu. Pilih yang lain."
+            "value" : "Waktu itu tidak kosong di kalendermu. Pilih yang lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quell'orario non è libero secondo le tue regole. Scegline un altro."
+            "value" : "Quell'orario non è libero in agenda. Scegline un altro."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esse horário não está livre pelas suas regras. Escolha outro."
+            "value" : "Esse horário não está livre na sua agenda. Escolha outro."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esse horário não está livre segundo as suas regras. Escolha outro."
+            "value" : "Esse horário não está livre na sua agenda. Escolha outro."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu saat kurallarınıza göre boş değil. Başka bir saat seçin."
+            "value" : "Bu saat takviminizde boş değil. Başka bir saat seçin."
           }
         }
       }
@@ -266894,13 +266894,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Can take %1$@, %2$@"
+            "value" : "Can come %1$@ at %2$@"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Can take %1$@, %2$@"
+            "value" : "Can come %1$@ at %2$@"
           }
         },
         "es" : {
@@ -266948,7 +266948,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pode vir %1$@, %2$@"
+            "value" : "Pode vir %1$@, às %2$@"
           }
         },
         "pt-PT" : {

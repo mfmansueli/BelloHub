@@ -82,18 +82,22 @@ struct MailboxRequestCard: View {
         }
     }
 
-    /// A chat to the number the client typed, with the answer ready (no data in it: the copy is a file she attaches).
+    /// A chat to the number the client typed, with the answer ready (no data in it: a WhatsApp link cannot carry a
+    /// file, so the text says the file follows and she sends it in the same chat).
     private func tellButton(id: String, isDeletion: Bool, name: String, phone: String) -> some View {
         let first = BidiIsolate.wrap(firstName(name))
         return Button {
             let text = isDeletion
                 ? LocalizedStringResource(
                     "clientText.dataRequest.deleted",
-                    defaultValue: "Hi \(first), your data was deleted as you asked."
+                    defaultValue: "Hi \(first), your data has been deleted, as you asked."
                 ).resolved(in: locale)
                 : LocalizedStringResource(
                     "clientText.dataRequest.copy",
-                    defaultValue: "Hi \(first), here is the copy of your data you asked for. The file is attached."
+                    defaultValue: """
+                        Hi \(first), as you asked, I'm sending you a copy of your data. The file comes right after \
+                        this message.
+                        """
                 ).resolved(in: locale)
             guard let url = MessageLinks.whatsApp(phoneE164: phone, text: text) else { return }
             mailbox?.noteDataRequest(.told, itemID: id)

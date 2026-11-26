@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// ENTRY-05, on About you when the server already knows her account: this iPhone has no records, they are on her
-/// other iPhone and in its backup, and her address stays hers if she starts here. The link opens Apple's page on
+/// ENTRY-05, on About you when the server already knows her account: this iPhone has no records, they come back only
+/// from a backup of the iPhone that had them (on a reinstall, an earlier backup of this one, so the text names no
+/// "other iPhone"), and her address stays hers if she starts here. The link opens Apple's page on
 /// restoring a backup (the app cannot do it: iOS restores a backup only while it sets the iPhone up).
 struct WelcomeBackNotice: View {
     /// `bellohub.app/ana`, or nil when the server has no address for her yet.
@@ -39,8 +40,8 @@ struct WelcomeBackNotice: View {
         return LocalizedStringResource(
             "onb.welcomeBack.messageWithLink",
             defaultValue: """
-                This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup \
-                to bring them here, or start again below. Your booking link \(address) stays yours.
+                This iPhone has no records yet. They come back only from a backup of the iPhone that had them: restore \
+                that backup to bring them here, or start again below. Your booking link \(address) stays yours.
                 """
         ).resolved(in: locale)
     }

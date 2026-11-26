@@ -40,7 +40,7 @@ struct WaitlistPersonRow: View {
                 if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
                     Text(LocalizedStringResource(
                         "waitlist.fitsAt",
-                        defaultValue: "Can take \(formatters.weekdayDayMonth(fitsAt)), \(formatters.time(fitsAt))"
+                        defaultValue: "Can come \(formatters.weekdayDayMonth(fitsAt)) at \(formatters.time(fitsAt))"
                     ).localized(in: locale))
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }

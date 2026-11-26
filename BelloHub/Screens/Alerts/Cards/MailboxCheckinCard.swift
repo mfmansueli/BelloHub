@@ -108,11 +108,11 @@ struct MailboxCheckinCard: View {
     /// The option the client tapped, in the check-in page's own words (JOURNEY-12): her words, never a stronger one.
     private func feelingText(_ feeling: MailboxAlerts.Feeling) -> String {
         let resource: LocalizedStringResource = switch feeling {
-        case .good: LocalizedStringResource("alerts.mailbox.checkin.good", defaultValue: "Feeling: “Great”")
-        case .okay: LocalizedStringResource("alerts.mailbox.checkin.okay", defaultValue: "Feeling: “All normal”")
+        case .good: LocalizedStringResource("alerts.mailbox.checkin.good", defaultValue: "Skin: “Great”")
+        case .okay: LocalizedStringResource("alerts.mailbox.checkin.okay", defaultValue: "Skin: “All normal”")
         case .irritated:
-            LocalizedStringResource("alerts.mailbox.checkin.irritated", defaultValue: "Feeling: “A bit irritated”")
-        case .reaction: LocalizedStringResource("alerts.mailbox.checkin.reaction", defaultValue: "Feeling: “Irritated”")
+            LocalizedStringResource("alerts.mailbox.checkin.irritated", defaultValue: "Skin: “A bit irritated”")
+        case .reaction: LocalizedStringResource("alerts.mailbox.checkin.reaction", defaultValue: "Skin: “Irritated”")
         }
         return resource.resolved(in: locale)
     }
