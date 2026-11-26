@@ -330,3 +330,9 @@ Recommended first.
 - Support inbox: the Appolium Labs Gmail (D79).
 - appolium.com /bello pages: only after App Review approval (D80).
 - UK: opens at launch with the booking page, no representative for now; the owner accepts the risk (D81). The legal pass must not name or imply a UK representative.
+
+## Added 2026-11-26 (owner)
+
+| id | item | source | type | size | depends on | round |
+|---|---|---|---|---|---|---|
+| FT-12 | Free-registration counter where she works, with the way to the plan: today "x of 10 free registrations used" shows only in New client, Import, More (Plan row subtitle) and the Plan screen (`Screens/Shared/Registration/RegistrationLimitNote.swift`, `SettingsSubtitles.swift`). Add a compact line at the top of the Clients tab ("7 of 10 free · See the plan") from the first registration, and a card on Home once 3 or fewer are left (dismissible per threshold), both opening Plan; at 10 the card says the free registrations are used and offers the plan. Hidden with a plan. One pure rule (`RegistrationNudge`, thresholds and dismissals with `now`), tests, a UI test with `-uiRegisteredClients`. Copy by the copywriter (honest: deleted clients still count, D42; no pressure words). | owner 2026-11-26 | code + copy | S-M | none | R1 (J-app2) |
