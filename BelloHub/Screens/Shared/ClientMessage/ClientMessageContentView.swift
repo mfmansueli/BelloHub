@@ -11,14 +11,17 @@ struct ClientMessageContentView: View {
     @State private var viewModel: ClientMessageViewModel
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    /// "Start the count again" asks first, as in No-show history.
+    @State private var confirmsLift = false
 
     init(
         request: ClientMessageRequest, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil
+        setup: BookingSetupService, messages: MessageService, links: ClientLinkService? = nil,
+        onlineBooking: (any OnlineBookingSwitching)? = nil
     ) {
         _viewModel = State(initialValue: ClientMessageViewModel(
             request: request, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages, links: links
+            messages: messages, links: links, onlineBooking: onlineBooking
         ))
     }
 
@@ -93,6 +96,7 @@ struct ClientMessageContentView: View {
                     Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
                         .font(Typography.body).foregroundStyle(Palette.ink2)
                         .accessibilityIdentifier("clientMessage.subtitle")
+                    if viewModel.showsPause, let pause = viewModel.pause { pauseNotice(pause, client: client) }
                     if !viewModel.replies.isEmpty { replies }
                     BelloNoteField(
                         title: Text("clientMessage.draft.label"), text: $viewModel.draft,
@@ -128,6 +132,43 @@ struct ClientMessageContentView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientMessage.replies")
+    }
+
+    /// JOURNEY-08: the client cannot book online now, so the text goes without her booking page; one tap starts the
+    /// count again (or turns online booking back on) and the link comes back.
+    private func pauseNotice(_ pause: OnlineBookingPause, client: Client) -> some View {
+        let name = BidiIsolate.wrap(client.firstName)
+        let title = LocalizedStringResource(
+            "clientMessage.paused.title", defaultValue: "\(name) cannot book online right now"
+        ).localized(in: locale)
+        let message: LocalizedStringResource = switch pause {
+        case .stopped: "clientMessage.paused.stopped"
+        case .noShowLimit: "clientMessage.paused.noShows"
+        }
+        return VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(style: .info, title: Text(title), message: Text(message))
+            Button { confirmsLift = true } label: {
+                Text(pause == .noShowLimit ? "noShowHistory.reset.button" : "noShowHistory.reset.title")
+            }
+            .buttonStyle(.belloSecondary)
+            .disabled(viewModel.isWorking)
+            .accessibilityIdentifier("clientMessage.paused.liftButton")
+            .confirmationDialog(
+                Text("noShowHistory.reset.confirmTitle"), isPresented: $confirmsLift, titleVisibility: .visible
+            ) {
+                Button { viewModel.liftPause() } label: { Text("noShowHistory.reset.confirm") }
+                    .accessibilityIdentifier("clientMessage.paused.liftConfirmButton")
+                Button(role: .cancel) {} label: { Text("common.cancel") }
+            } message: {
+                Text("noShowHistory.reset.confirmMessage")
+            }
+            if let error = viewModel.resetErrorMessage {
+                Text(verbatim: error).font(Typography.meta).foregroundStyle(Palette.coralText)
+                    .accessibilityIdentifier("clientMessage.paused.error")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientMessage.paused")
     }
 
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
