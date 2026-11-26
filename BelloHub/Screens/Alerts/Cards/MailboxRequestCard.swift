@@ -5,11 +5,13 @@
 
 import SwiftUI
 
-/// A client asked for a copy of her data or for its deletion (D30) through her link. The card says when it came and
-/// by when the law asks for an answer (D71: `DataRequestDeadline`), and walks the round trip (JOURNEY-01): export her
-/// data, for a deletion delete it here (the same row as on her edit screen, with its own confirmation), then Tell
-/// <name> (a WhatsApp chat to the number the client typed, with the answer ready; it works after the client is
-/// deleted), then Mark as handled, which goes into the answered list on Privacy. Without a client, she chooses her.
+/// A client asked for a copy of her data or for its deletion (D30) through her link. The card says when it came and,
+/// where the deadline is verified, by when the law asks for an answer (D71, D73: `DataRequestDeadline`; elsewhere
+/// "answer as soon as you can"), and walks the round trip (JOURNEY-01): export her data, for a deletion delete it here
+/// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the number
+/// the client typed, with the answer ready; it works after the client is deleted, and for a deletion only once the
+/// server confirmed it, D74: until then the card says it finishes when she is online), then Mark as handled, which
+/// goes into the answered list on Privacy. Without a client, she chooses her.
 struct MailboxRequestCard: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
@@ -29,7 +31,7 @@ struct MailboxRequestCard: View {
                 message: Text(verbatim: lines([
                     requestText(name: name, phone: phone, matched: who != nil || progress.deletedAt != nil),
                     quoted(note), deadlineText(id: id)
-                ] + progressLines(progress))),
+                ] + progressLines(progress, waits: mailbox?.deletionWaits(itemID: id) ?? false))),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -42,7 +44,7 @@ struct MailboxRequestCard: View {
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
                     }
-                    if progress.canTell {
+                    if mailbox?.canTell(itemID: id, isDeletion: isDeletion) == true {
                         tellButton(id: id, isDeletion: isDeletion, name: name, phone: phone)
                     }
                     if who == nil || progress.deletedAt != nil { handledButton(id: id) }
@@ -68,7 +70,7 @@ struct MailboxRequestCard: View {
             ClientDeleteDataRow(
                 clientID: who.clientID, firstName: who.firstName,
                 identifier: "alerts.mailbox.\(id).deleteData",
-                onDeleted: { mailbox?.noteDataRequest(.deleted, itemID: id) }
+                onDeleted: { mailbox?.noteDeletion(itemID: id, serverActions: $0) }
             )
         }
         MailboxButtonPair {
@@ -137,22 +139,28 @@ struct MailboxRequestCard: View {
         ).resolved(in: locale)
     }
 
-    /// "Received Oct 1 · answer by Oct 16", by her business's region (D71).
+    /// "Received Oct 1 · answer by Oct 16" by her business's region (D71); where the deadline is not verified (D73),
+    /// "Received Oct 1 · answer as soon as you can".
     private func deadlineText(id: String) -> String? {
         guard let received = mailbox?.receivedAt(itemID: id) else { return nil }
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = formatters.timeZone
-        let due = DataRequestDeadline.due(
-            receivedAt: received, regionCode: profile?.profile?.regionCode, calendar: calendar
-        )
         let receivedText = formatters.shortDate(received)
+        guard let due = DataRequestDeadline.due(
+            receivedAt: received, regionCode: profile?.profile?.regionCode, calendar: calendar
+        ) else {
+            return LocalizedStringResource(
+                "alerts.mailbox.request.received", defaultValue: "Received \(receivedText) · answer as soon as you can"
+            ).resolved(in: locale)
+        }
         let dueText = formatters.shortDate(due)
         return LocalizedStringResource(
             "alerts.mailbox.request.deadline", defaultValue: "Received \(receivedText) · answer by \(dueText)"
         ).resolved(in: locale)
     }
 
-    private func progressLines(_ progress: DataRequestProgress) -> [String?] {
+    /// `waits`: the server deletion is still queued (D74), so the deletion line says it finishes once she is online.
+    private func progressLines(_ progress: DataRequestProgress, waits: Bool) -> [String?] {
         [
             progress.exportedAt.map { date in
                 let day = formatters.shortDate(date)
@@ -160,6 +168,11 @@ struct MailboxRequestCard: View {
                     .resolved(in: locale)
             },
             progress.deletedAt.map { date in
+                if waits {
+                    return LocalizedStringResource(
+                        "alerts.mailbox.request.deletionWaits", defaultValue: "Deletion finishes once you go online"
+                    ).resolved(in: locale)
+                }
                 let day = formatters.shortDate(date)
                 return LocalizedStringResource("alerts.mailbox.request.deleted", defaultValue: "Data deleted \(day)")
                     .resolved(in: locale)

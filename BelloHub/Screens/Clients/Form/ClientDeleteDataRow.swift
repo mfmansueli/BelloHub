@@ -14,7 +14,8 @@ struct ClientDeleteDataRow: View {
     let firstName: String
     /// Its own identifier where several can show (the data requests in Alerts); the edit screen keeps its own.
     var identifier = "clientEdit.deleteDataRow"
-    let onDeleted: () -> Void
+    /// Called with the ids of the queued server deletions (D74: a data request waits for them).
+    let onDeleted: (_ serverActions: [UUID]) -> Void
 
     @State private var confirms = false
     @State private var failed = false
@@ -48,8 +49,8 @@ struct ClientDeleteDataRow: View {
     private func delete() {
         Task {
             do {
-                try await deletion.deleteClientData(clientID: clientID)
-                onDeleted()
+                let serverActions = try await deletion.deleteClientData(clientID: clientID)
+                onDeleted(serverActions)
             } catch {
                 failed = true
             }

@@ -16,6 +16,24 @@ extension MailboxService {
         persist()
     }
 
+    /// She deleted the client from the request's card; `serverActions` are the queued server deletions (D74).
+    func noteDeletion(itemID: String, serverActions: [UUID]) {
+        var progress = dataRequests[itemID] ?? DataRequestProgress()
+        progress.noteDeletion(at: currentDate(), serverActions: serverActions)
+        dataRequests[itemID] = progress
+        persist()
+    }
+
+    /// D74: deleted on this iPhone, the server deletion still waiting in the outbound queue.
+    func deletionWaits(itemID: String) -> Bool {
+        dataRequests[itemID]?.deletionWaits(pending: pendingWriteIDs) ?? false
+    }
+
+    /// "Tell {name}" is offered: after the export of a copy, or once the server confirmed a deletion (D74).
+    func canTell(itemID: String, isDeletion: Bool) -> Bool {
+        dataRequests[itemID]?.canTell(isDeletion: isDeletion, pending: pendingWriteIDs) ?? false
+    }
+
     /// When the client sent it (her page's time when known, else when the server got it): the deadline counts from it.
     func receivedAt(itemID: String) -> Date? {
         messages.first { $0.id == itemID }.map { $0.submittedAt ?? $0.receivedAt }

@@ -13244,7 +13244,7 @@
       }
     },
     "alerts.mailbox.request.deadline" : {
-      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by (15 days in Brazil, one month elsewhere, D71). A reminder for her.",
+      "comment" : "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by. Shown only where the deadline is verified: 15 days in Brazil, one month in the EU/EEA and the UK (D71, D73). A reminder for her.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13419,6 +13419,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Veriler %@ tarihinde silindi"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.deletionWaits" : {
+      "comment" : "Data request card, one short line in place of \"Data deleted\": the client was deleted on this iPhone, but the request to the server waits until she is online (D74). Until then she cannot tell the client.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يكتمل الحذف عند اتصالك بالإنترنت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Löschen wird abgeschlossen, sobald du online bist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deletion finishes once you go online"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deletion finishes once you go online"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La eliminación termina cuando te conectes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La eliminación termina cuando te conectes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La eliminación termina cuando te conectes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La suppression se termine dès que vous êtes en ligne"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऑनलाइन होते ही डेटा हटाना पूरा होगा"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Penghapusan selesai setelah kamu online"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La cancellazione si completa quando sei online"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A exclusão termina quando você ficar online"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A eliminação termina quando estiver online"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Silme işlemi, çevrimiçi olduğunuzda tamamlanır"
           }
         }
       }
@@ -13693,8 +13783,98 @@
         }
       }
     },
+    "alerts.mailbox.request.received" : {
+      "comment" : "Data request card where the legal deadline is not verified for her business's country (D73: outside Brazil, the EU/EEA and the UK): %@ is the day the client sent it. No date to answer by. A reminder for her, not legal advice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وصل في %@ · يُرجى الرد في أقرب وقت ممكن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eingegangen am %@ · antworte so bald wie möglich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Received %@ · answer as soon as you can"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Received %@ · answer as soon as you can"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde en cuanto puedas"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde en cuanto puedas"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recibida el %@ · responde en cuanto puedas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Reçue le %@ · répondez dès que possible"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को मिला · जितनी जल्दी हो सके जवाब दें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diterima %@ · jawab secepatnya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ricevuta il %@ · rispondi appena puoi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recebido em %@ · responda assim que puder"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Recebido a %@ · responda assim que puder"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tarihinde geldi · en kısa sürede yanıtlayın"
+          }
+        }
+      }
+    },
     "alerts.mailbox.request.tell" : {
-      "comment" : "Data request card, after the export or the deletion: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready.",
+      "comment" : "Data request card: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready. For a copy after the export; for a deletion only once the server confirmed it (D74).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {

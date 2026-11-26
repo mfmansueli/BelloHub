@@ -23,18 +23,20 @@ final class ClientDataDeletionService {
         self.queue = queue
     }
 
-    /// Deletes her on the phone, then queues the server deletion. Throws when the vault could not delete (nothing is
-    /// queued then: the server keeps her as long as the phone does).
-    func deleteClientData(clientID: UUID) async throws {
-        guard !isDeleting else { return }
+    /// Deletes her on the phone, then queues the server deletion and returns the queued actions' ids (empty when the
+    /// server never had her), so a data request can wait for the server's confirmation (D74). Throws when the vault
+    /// could not delete (nothing is queued then: the server keeps her as long as the phone does).
+    @discardableResult
+    func deleteClientData(clientID: UUID) async throws -> [UUID] {
+        guard !isDeleting else { return [] }
         guard let repository = vault.repository else { throw VaultRepositoryError.unavailable }
         isDeleting = true
         defer { isDeleting = false }
         let client = try await repository.client(id: clientID)
         let bookingIDs = try await repository.appointments(for: clientID).compactMap(\.bookingID)
         try await repository.deleteClient(id: clientID)
-        for action in ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs) {
-            queue.enqueue(action)
+        return ClientServerDeletionPlan.actions(phone: client?.phoneE164, bookingIDs: bookingIDs).map { action in
+            queue.enqueue(action).id
         }
     }
 }

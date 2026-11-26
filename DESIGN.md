@@ -1082,9 +1082,12 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Home**: one booking request opens itself; reach-out rows do the queue's main action (chevron and hint); pull to
   refresh also syncs the inbox and the mailbox.
 - **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
-- **Data request card**: "Received … · answer by …" (15 days in Brazil, one month elsewhere), the steps taken (export
-  opened, data deleted, chat opened), "Tell {name}" (`.belloSecondary`, a WhatsApp chat with the answer ready) once
-  something was answered; the card stays after a deletion until Mark as handled. Privacy, Clients' data lists
+- **Data request card**: "Received … · answer by …" only where the deadline is verified (D73: 15 days in Brazil, one
+  month in the EU/EEA and the UK); for any other business country "Received … · answer as soon as you can", no date.
+  The steps taken (export opened, data deleted, chat opened); "Tell {name}" (`.belloSecondary`, a WhatsApp chat with
+  the answer ready) after the export of a copy, and for a deletion only once the server confirmed it (D74): while the
+  server deletion waits in the outbound queue, the deleted line reads "Deletion finishes once you go online". The card
+  stays after a deletion until Mark as handled. Privacy, Clients' data lists
   "Data requests you answered" (kind, received, answered).
 - **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
   products, credentials and messages.

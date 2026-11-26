@@ -7,9 +7,8 @@ import XCTest
 
 /// What clients send reaches its purpose (flow-mailbox), against the in-memory inbox server (`-uiInbox mailbox`):
 /// Helena's check-in reporting a reaction names her and leads to the reaction note, its alert opens the card, her
-/// health form opens her answers, Camila's deletion request leads to the export and then to telling her (JOURNEY-01),
-/// and a form no booking matches goes
-/// into the record she chooses.
+/// health form opens her answers, Camila's deletion request leads to the export, the deletion and, once the server
+/// confirmed it, to telling her (JOURNEY-01, D74), and a form no booking matches goes into the record she chooses.
 @MainActor
 final class MailboxFlowUITests: XCTestCase {
     /// The ids of `UITestInboxFixtures`.
@@ -72,10 +71,20 @@ final class MailboxFlowUITests: XCTestCase {
         XCTAssertTrue(close.waitForExistence(timeout: 10), "the export did not open")
         close.tap()
 
-        // JOURNEY-01: once the export was opened, the card offers to tell the client, and says by when to answer.
+        // JOURNEY-01: the card says by when to answer (D73: a business in Brazil). D74: a deletion request is told only
+        // once the data is deleted and the server confirmed it, never after the export alone.
         let tell = app.buttons["alerts.mailbox.\(Self.deletionID).tell"]
-        XCTAssertTrue(tell.waitForExistence(timeout: 10), "Tell the client is not offered after the export")
         XCTAssertTrue(app.element("alerts.mailbox.\(Self.deletionID)").label.contains("answer by"))
+        XCTAssertFalse(tell.exists, "Tell the client is offered before the data was deleted")
+
+        let delete = app.buttons["alerts.mailbox.\(Self.deletionID).deleteData"]
+        app.bringIntoView(delete)
+        delete.tap()
+        let confirm = app.buttons["clientEdit.deleteDataConfirmButton"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "the deletion was not confirmed")
+        confirm.tap()
+
+        XCTAssertTrue(tell.waitForExistence(timeout: 15), "Tell the client is not offered after the deletion")
     }
 
     func testAFormNoBookingMatchesGoesIntoTheChosenRecord() {

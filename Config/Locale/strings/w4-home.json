@@ -864,7 +864,7 @@
   ],
   [
    "alerts.mailbox.request.deadline",
-   "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by (15 days in Brazil, one month elsewhere, D71). A reminder for her.",
+   "Data request card: %1$@ is the day the client sent it, %2$@ the day the law asks for an answer by. Shown only where the deadline is verified: 15 days in Brazil, one month in the EU/EEA and the UK (D71, D73). A reminder for her.",
    "Received %1$@ · answer by %2$@",
    "Recebido em %1$@ · responda até %2$@",
    "Recebido a %1$@ · responda até %2$@",
@@ -877,6 +877,38 @@
    "Diterima %1$@ · jawab sebelum %2$@",
    "%1$@ को मिला · %2$@ तक जवाब दें",
    "وصل في %1$@ · يُرجى الرد قبل %2$@"
+  ],
+  [
+   "alerts.mailbox.request.received",
+   "Data request card where the legal deadline is not verified for her business's country (D73: outside Brazil, the EU/EEA and the UK): %@ is the day the client sent it. No date to answer by. A reminder for her, not legal advice.",
+   "Received %@ · answer as soon as you can",
+   "Recebido em %@ · responda assim que puder",
+   "Recebido a %@ · responda assim que puder",
+   "Recibida el %@ · responde en cuanto puedas",
+   "Recibida el %@ · responde en cuanto puedas",
+   "Ricevuta il %@ · rispondi appena puoi",
+   "Reçue le %@ · répondez dès que possible",
+   "Eingegangen am %@ · antworte so bald wie möglich",
+   "%@ tarihinde geldi · en kısa sürede yanıtlayın",
+   "Diterima %@ · jawab secepatnya",
+   "%@ को मिला · जितनी जल्दी हो सके जवाब दें",
+   "وصل في %@ · يُرجى الرد في أقرب وقت ممكن"
+  ],
+  [
+   "alerts.mailbox.request.deletionWaits",
+   "Data request card, one short line in place of \"Data deleted\": the client was deleted on this iPhone, but the request to the server waits until she is online (D74). Until then she cannot tell the client.",
+   "Deletion finishes once you go online",
+   "A exclusão termina quando você ficar online",
+   "A eliminação termina quando estiver online",
+   "La eliminación termina cuando te conectes",
+   "La eliminación termina cuando te conectes",
+   "La cancellazione si completa quando sei online",
+   "La suppression se termine dès que vous êtes en ligne",
+   "Das Löschen wird abgeschlossen, sobald du online bist",
+   "Silme işlemi, çevrimiçi olduğunuzda tamamlanır",
+   "Penghapusan selesai setelah kamu online",
+   "ऑनलाइन होते ही डेटा हटाना पूरा होगा",
+   "يكتمل الحذف عند اتصالك بالإنترنت"
   ],
   [
    "alerts.mailbox.request.exported",
@@ -928,7 +960,7 @@
   ],
   [
    "alerts.mailbox.request.tell",
-   "Data request card, after the export or the deletion: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready.",
+   "Data request card: button that opens a WhatsApp chat to the client (%@ is the first name) with the answer ready. For a copy after the export; for a deletion only once the server confirmed it (D74).",
    "Tell %@",
    "Avisar %@",
    "Avisar %@",

@@ -311,6 +311,9 @@ final class MailboxService {
     /// The service's clock, for +DataRequests.
     func currentDate() -> Date { now() }
 
+    /// The server writes still waiting in the queue (observed), for +DataRequests (D74).
+    var pendingWriteIDs: Set<UUID> { Set(queue.pending.map(\.id)) }
+
     /// Kept per user at once; internal so +DataRequests saves its steps the same way.
     func persist() {
         guard let userID else { return }
