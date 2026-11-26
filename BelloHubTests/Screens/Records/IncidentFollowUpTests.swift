@@ -15,6 +15,7 @@ struct IncidentFollowUpTests {
     @MainActor
     private final class Reminders {
         var clients: [UUID] = []
+        var notes: [UUID] = []
     }
 
     private func saveIncident(
@@ -34,7 +35,8 @@ struct IncidentFollowUpTests {
         let reminders = Reminders()
         let model = IncidentViewModel(
             clientID: client.id, appointmentID: nil, vault: world.vault,
-            remind: { reminders.clients.append($0) }, now: { TestClock.now },
+            remind: { client, note in reminders.clients.append(client); reminders.notes.append(note) },
+            now: { TestClock.now },
             resolve: { $0.resolved(in: Locale(identifier: "en")) }
         )
         #expect(model.remindsTomorrow)
@@ -44,6 +46,7 @@ struct IncidentFollowUpTests {
         #expect(reminders.clients == [client.id])
         let saved = try #require(try await world.repository.incidents(for: client.id).first)
         #expect(saved.needsFollowUp)
+        #expect(reminders.notes == [saved.id], "the reminder opens this note (JOURNEY-14)")
     }
 
     @Test("Follow up off: no reminder; without notifications the flag alone is kept")
@@ -54,7 +57,8 @@ struct IncidentFollowUpTests {
         let reminders = Reminders()
         let off = IncidentViewModel(
             clientID: client.id, appointmentID: nil, vault: world.vault,
-            remind: { reminders.clients.append($0) }, now: { TestClock.now },
+            remind: { client, note in reminders.clients.append(client); reminders.notes.append(note) },
+            now: { TestClock.now },
             resolve: { $0.resolved(in: Locale(identifier: "en")) }
         )
         off.draft.followUp = false

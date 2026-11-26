@@ -29,6 +29,9 @@ final class MainNavigation {
     /// A day for Calendar to show, set by a screen of another tab (This week's day rows, WORK-21); Calendar clears it
     /// once it is shown.
     var calendarDay: Date?
+    /// A record sheet for the Clients tab to present over the client it pushed (a reaction note, JOURNEY-14); the tab
+    /// clears it once it is shown.
+    var clientsRecordSheet: RecordSheet?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -40,6 +43,9 @@ final class MainNavigation {
         switch destination.screen {
         case .agenda(let route): path.append(route)
         case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
+        case .incident(let clientID, let incidentID):
+            path.append(ClientsRoute.profile(clientID: clientID))
+            clientsRecordSheet = .incidentDetail(clientID: clientID, incidentID: incidentID)
         case .alertsFocus(let focus): alertsFocus = focus
         case .calendarToday: calendarDay = now
         case nil: break
@@ -80,5 +86,6 @@ final class MainNavigation {
         morePath = []
         alertsFocus = nil
         calendarDay = nil
+        clientsRecordSheet = nil
     }
 }

@@ -111,11 +111,11 @@ final class NotificationService {
     }
 
     /// "Remind me tomorrow": a generic nudge tomorrow morning (business time zone) to check in on this client; a tap
-    /// opens her record. One per client, the newest wins.
-    func remindToCheckIn(clientID: UUID) async {
+    /// opens the reaction note it was set for (`incidentID`), else her record. One per client, the newest wins.
+    func remindToCheckIn(clientID: UUID, incidentID: UUID? = nil) async {
         let moment = now()
         let fireAt = CheckInReminder.tomorrowMorning(after: moment, calendar: businessCalendar)
-        let reminder = CheckInReminder(clientID: clientID, fireAt: fireAt)
+        let reminder = CheckInReminder(clientID: clientID, fireAt: fireAt, incidentID: incidentID)
         checkIns.save(CheckInReminder.adding(reminder, to: checkIns.load(), now: moment))
         await reschedule()
     }
@@ -176,11 +176,12 @@ final class NotificationService {
             let history = choices.followUpsDue
                 ? try await appointments.appointments(in: DateInterval(start: Self.firstDay, end: window.end)) : []
             let services = choices.followUpsDue ? try await repository.services() : []
+            let plans = choices.followUpsDue ? try await repository.allSessionPlans() : []
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
                     now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
                     recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
-                    services: services, recordMarks: choices.followUpsDue ? marks : []
+                    services: services, recordMarks: choices.followUpsDue ? marks : [], plans: plans
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )

@@ -12,6 +12,8 @@ struct NotificationDestination: Equatable, Sendable {
     enum Screen: Equatable, Sendable {
         case agenda(AgendaRoute)
         case client(UUID)
+        /// A reaction note over the client's record (JOURNEY-14).
+        case incident(clientID: UUID, incidentID: UUID)
         /// A place on the Alerts tab's own list (it pushes nothing).
         case alertsFocus(AlertsFocus)
         /// The Calendar tab on today (JOURNEY-05: the tab alone kept the day she left it on).
@@ -59,6 +61,8 @@ struct NotificationDestination: Equatable, Sendable {
             NotificationDestination(tab: .calendar, id)
         case .client(let id):
             NotificationDestination(tab: .clients, screen: .client(id))
+        case .incident(let clientID, let incidentID):
+            NotificationDestination(tab: .clients, screen: .incident(clientID: clientID, incidentID: incidentID))
         case .followUps(let filter):
             NotificationDestination(tab: .home, screen: .agenda(.followUps(filter)))
         case .calendarToday:

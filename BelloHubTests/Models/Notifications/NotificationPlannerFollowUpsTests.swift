@@ -27,14 +27,15 @@ struct NotificationPlannerFollowUpsTests {
 
     private func followUps(
         history: [Appointment], clients: [Client], services: [Service], on: Bool = true,
-        quiet: QuietHoursWindow? = nil, now: Date = TestClock.now, marks: [RecordMark] = []
+        quiet: QuietHoursWindow? = nil, now: Date = TestClock.now, marks: [RecordMark] = [],
+        plans: [SessionPlan] = []
     ) -> [PlannedNotification] {
         var value = prefs(quiet: quiet)
         value.followUpsDue = on
         return NotificationPlanner.plan(
             NotificationPlanner.Input(
                 now: now, calendar: calendar, appointments: [], clients: clients, prefs: value, history: history,
-                services: services, recordMarks: marks
+                services: services, recordMarks: marks, plans: plans
             ),
             texts: texts
         ).filter { $0.kind == .followUpsDue }
@@ -107,5 +108,21 @@ struct NotificationPlannerFollowUpsTests {
         let planned = followUps(history: history, clients: [ana], services: [service], quiet: morning)
 
         #expect(try #require(planned.first).fireDate == TestClock.date("2026-10-03 11:00"))
+    }
+
+    @Test("A treatment plan's next session falls due by the plan's interval, not the service's (FT-02)")
+    func planSessionIsAnnounced() throws {
+        let laser = makeService(name: "Laser", followUpWeeks: nil)
+        let ana = reachable(name: "Ana Costa")
+        let plan = SessionPlan(
+            clientID: ana.id, name: "Legs", serviceID: laser.id, serviceName: laser.name, totalSessions: 6,
+            intervalWeeks: 4, startDate: TestClock.days(-60), remindToRebook: true
+        )
+        // The last session 26 days ago: four weeks after it is Saturday 3 October.
+        let visit = makeAppointment(clientID: ana.id, daysFromNow: -26, serviceID: laser.id, sessionPlanID: plan.id)
+
+        #expect(followUps(history: [visit], clients: [ana], services: [laser]).isEmpty, "no interval without the plan")
+        let planned = followUps(history: [visit], clients: [ana], services: [laser], plans: [plan])
+        #expect(try #require(planned.first).fireDate == TestClock.date("2026-10-03 10:00"))
     }
 }

@@ -8,7 +8,8 @@ import Observation
 
 /// The follow-up queue's own state for the signed-in user (routine-a items 5, 6 and 7): what she decided about each
 /// suggestion (snoozed, dismissed, marked as sent), the visits she is closing in steps (`VisitClosing`), and the chats
-/// opened lately (the vault's `MessageLog`, read so "Conversation opened" survives a relaunch). Decisions and closings
+/// opened lately (the vault's `MessageLog`, read so "Conversation opened" survives a relaunch) and the reaction notes
+/// that still ask for a follow-up. Decisions and closings
 /// are local to this iPhone (`UserDefaults`, per user: ids, dates and flags only, nothing clinical). Created once in
 /// `RootView`; `start(userID:)` when the app is unlocked, `stop()` when it locks or she signs out.
 @MainActor
@@ -17,6 +18,8 @@ final class FollowUpQueueService {
     private(set) var decisions: [String: FollowUpDecision] = [:]
     private(set) var closings: [UUID: VisitClosing] = [:]
     private(set) var messageLogs: [MessageLog] = []
+    /// Reaction notes that still ask for a follow-up (JOURNEY-14), clear part only.
+    private(set) var openFollowUps: [IncidentFollowUpMark] = []
 
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let vault: VaultService
@@ -40,7 +43,7 @@ final class FollowUpQueueService {
         decisions = load([String: FollowUpDecision].self, key: Self.decisionsKey(userID)) ?? [:]
         let stored = load([VisitClosing].self, key: Self.closingsKey(userID)) ?? []
         closings = Dictionary(stored.map { ($0.id, $0) }, uniquingKeysWith: { _, last in last })
-        Task { await refreshLogs() }
+        Task { await refresh() }
     }
 
     /// Forgets everything in memory (what is stored stays for the next unlock).
@@ -49,13 +52,16 @@ final class FollowUpQueueService {
         decisions = [:]
         closings = [:]
         messageLogs = []
+        openFollowUps = []
     }
 
-    /// Reads the chats opened in the last months again (after a message sheet closes, a pull to refresh).
-    func refreshLogs() async {
+    /// Reads again what the vault holds for the queue: the chats opened in the last months and the notes that still
+    /// ask for a follow-up (after a sheet closes, a pull to refresh). A failed read keeps what was there.
+    func refresh() async {
         guard let repository = vault.repository else { return }
         let since = now().addingTimeInterval(-Double(Self.logWindowDays) * 86_400)
         if let logs = try? await repository.messageLogs(since: since) { messageLogs = logs }
+        if let notes = try? await repository.openFollowUps() { openFollowUps = notes }
     }
 
     // MARK: - Decisions

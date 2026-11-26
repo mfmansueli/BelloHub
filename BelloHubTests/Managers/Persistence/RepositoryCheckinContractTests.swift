@@ -50,4 +50,23 @@ struct RepositoryCheckinContractTests {
         #expect(try await repository.checkins(for: ana.id).isEmpty)
         #expect(try await repository.checkins(for: carla.id).map(\.sourceID) == ["ck-b"])
     }
+
+    @Test("Open follow-ups list only the notes still asking for one, from their clear part (JOURNEY-14)",
+          arguments: RepositoryFlavor.allCases)
+    func openFollowUps(flavor: RepositoryFlavor) async throws {
+        let repository = try flavor.make(clock: fixture.clock)
+        let ana = makeClient(name: "Ana Costa")
+        _ = try await repository.save(ana)
+        let open = makeIncident(clientID: ana.id, occurredAt: fixture.clock.now)
+        var closed = makeIncident(clientID: ana.id, occurredAt: fixture.clock.now)
+        closed.needsFollowUp = false
+        try await repository.save(open)
+        try await repository.save(closed)
+
+        let marks = try await repository.openFollowUps()
+
+        #expect(marks == [IncidentFollowUpMark(open)])
+        try await repository.setFollowUp(incidentID: open.id, needsFollowUp: false)
+        #expect(try await repository.openFollowUps().isEmpty)
+    }
 }

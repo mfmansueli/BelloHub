@@ -186,4 +186,25 @@ struct ClientListBuilderTests {
         #expect(phone < .seconds(1), "a phone search took \(phone)")
         #expect(sort < .seconds(1), "sorting took \(sort)")
     }
+
+    @Test("A treatment plan's session due puts the client under Due to return (FT-02)")
+    func planSessionIsDue() {
+        let client = makeListedClient()
+        let laser = makeService(name: "Laser", followUpWeeks: nil)
+        let plan = SessionPlan(
+            clientID: client.id, name: "Legs", serviceID: laser.id, serviceName: laser.name, totalSessions: 6,
+            intervalWeeks: 4, startDate: TestClock.days(-80), remindToRebook: true
+        )
+        let visit = makeAppointment(clientID: client.id, daysFromNow: -30, serviceID: laser.id, sessionPlanID: plan.id)
+
+        let without = ClientListBuilder.build(
+            clients: [client], appointments: [visit], services: [laser], now: TestClock.now, calendar: calendar
+        )
+        let with = ClientListBuilder.build(
+            clients: [client], appointments: [visit], services: [laser], plans: [plan], now: TestClock.now,
+            calendar: calendar
+        )
+        #expect(!without.entries[0].isDueToReturn)
+        #expect(with.entries[0].isDueToReturn)
+    }
 }

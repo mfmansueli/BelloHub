@@ -254,6 +254,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.notify()
     }
 
+    func openFollowUps() -> [IncidentFollowUpMark] {
+        incidentsByID.values.filter(\.needsFollowUp).map(IncidentFollowUpMark.init)
+    }
+
     func photos(for clientID: UUID) -> [Photo] {
         photosByID.values.filter { $0.clientID == clientID }.sorted { $0.takenAt < $1.takenAt }
     }

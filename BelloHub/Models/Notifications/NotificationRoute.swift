@@ -23,6 +23,8 @@ enum NotificationRoute: Equatable, Sendable {
     case appointment(id: UUID)
     /// One client's record ("health form received").
     case client(id: UUID)
+    /// One reaction note of a client, over her record (the check-in reminder, JOURNEY-14).
+    case incident(clientID: UUID, incidentID: UUID)
     /// The follow-up queue on one filter ("reminders ready", birthdays).
     case followUps(FollowUpFilter)
     /// Today's calendar ("daily summary").
@@ -37,6 +39,8 @@ enum NotificationRoute: Equatable, Sendable {
     static let localKindKey = "local"
     static let idKey = "id"
     static let eventKey = "event"
+    /// The reaction note of a check-in reminder, next to the client's id.
+    static let noteIDKey = "noteId"
     /// The local alert of a health form that arrived through the mailbox (`MailboxService`).
     static let healthFormKind = "healthForm"
     /// The local alert of a client's check-in that arrived through the mailbox: a tap opens its card on Alerts.
@@ -49,7 +53,8 @@ enum NotificationRoute: Equatable, Sendable {
         let id = (userInfo[Self.idKey] as? String).flatMap { $0.isEmpty ? nil : $0 }
         if let raw = userInfo[Self.serverKindKey] as? String, let kind = ServerKind(rawValue: raw) {
             self = Self.server(kind, id: id, event: userInfo[Self.eventKey] as? String)
-        } else if let local = userInfo[Self.localKindKey] as? String, let route = Self.local(local, id: id) {
+        } else if let local = userInfo[Self.localKindKey] as? String,
+                  let route = Self.local(local, id: id, noteID: userInfo[Self.noteIDKey] as? String) {
             self = route
         } else {
             return nil
@@ -67,7 +72,7 @@ enum NotificationRoute: Equatable, Sendable {
 
     /// The server's push kinds (the same strings as `PushEvent.Kind`, which Models cannot see).
     private enum ServerKind: String {
-        case booking, bookingLate, bookingConfirmed, rescheduleRequest, waitlist, mailbox
+        case booking, bookingLate, bookingConfirmed, rescheduleRequest, waitlist, mailbox, bookingAttempt
     }
 
     private static func server(_ kind: ServerKind, id: String?, event: String?) -> NotificationRoute {
@@ -81,13 +86,16 @@ enum NotificationRoute: Equatable, Sendable {
             return id.map { .rescheduleRequest(bookingID: $0) } ?? .alerts
         case .waitlist:
             return .waitlist
+        case .bookingAttempt:
+            // JOURNEY-07: a paused client tried to book; the try is a card on Alerts.
+            return .alerts
         case .mailbox:
             // D67: the generic alert of a new sealed item opens its card on Alerts once the phone has opened it.
             return id.map { .mailboxItem(id: $0) } ?? .alerts
         }
     }
 
-    private static func local(_ kind: String, id: String?) -> NotificationRoute? {
+    private static func local(_ kind: String, id: String?, noteID: String?) -> NotificationRoute? {
         if kind == healthFormKind {
             return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
         }
@@ -100,9 +108,16 @@ enum NotificationRoute: Equatable, Sendable {
         case .dailySummary: return .calendarToday
         case .remindersReady: return .followUps(.reminders)
         case .recordsToWrite: return .recordsOwed
-        case .checkInReminder: return id.flatMap(UUID.init(uuidString:)).map { .client(id: $0) } ?? .alerts
+        case .checkInReminder: return checkIn(clientID: id, noteID: noteID)
         case .followUpsDue: return .followUps(.returns)
         case nil: return nil
         }
+    }
+
+    /// The note when the reminder names one, else the client's record; Alerts when even the client is missing.
+    private static func checkIn(clientID: String?, noteID: String?) -> NotificationRoute {
+        guard let client = clientID.flatMap(UUID.init(uuidString:)) else { return .alerts }
+        guard let note = noteID.flatMap(UUID.init(uuidString:)) else { return .client(id: client) }
+        return .incident(clientID: client, incidentID: note)
     }
 }

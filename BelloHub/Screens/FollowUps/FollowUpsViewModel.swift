@@ -58,10 +58,21 @@ final class FollowUpsViewModel {
         return alerts.bookingRequests.count + alerts.reschedules.count
     }
 
+    /// The one request waiting, when there is exactly one, so the line opens it here (FT-11, as Home does); nil sends
+    /// the line to Alerts.
+    func requestRoute(now: Date) -> AgendaRoute? {
+        guard let inbox else { return nil }
+        return InboxAlerts.make(
+            snapshot: inbox.snapshot, answering: inbox.answering, timeZone: settings.timeZone, now: now
+        ).singleRequestRoute
+    }
+
     // MARK: - Loading
 
     func start() {
         source.service.startListening()
+        // The queue's notes and chats may have changed elsewhere (a note's "Follow up" turned off, JOURNEY-14).
+        Task { await queueSource.queue.refresh() }
     }
 
     func retry() {
@@ -70,12 +81,13 @@ final class FollowUpsViewModel {
 
     func refreshAsync() async {
         await source.service.refresh()
-        await queueSource.queue.refreshLogs()
+        await queueSource.queue.refresh()
     }
 
-    /// A chat was opened from one of the sheets: read the log again so the row says "Conversation opened".
+    /// A chat was opened from one of the sheets, or a note closed: read the log and the notes again, so the row says
+    /// "Conversation opened" and a follow-up turned off leaves.
     func chatsChanged() {
-        Task { await queueSource.queue.refreshLogs() }
+        Task { await queueSource.queue.refresh() }
     }
 
     // MARK: - Decisions

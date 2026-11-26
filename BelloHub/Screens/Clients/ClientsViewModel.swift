@@ -35,6 +35,8 @@ final class ClientsViewModel {
     private var services: [Service] = []
     /// Every record's clear mark: walk-ins count as visits, and a chosen "Come back in" sets the return.
     private var marks: [RecordMark] = []
+    /// Her treatment plans, so a plan's session due puts the client under "Due to return" (FT-02).
+    private var plans: [SessionPlan] = []
     private var hasClients = false
     private var hasAppointments = false
     private let listeners = TaskBag()
@@ -195,6 +197,7 @@ final class ClientsViewModel {
             appointments = try await repository.loadAppointments(in: Self.everything)
             services = try await repository.services()
             marks = try await repository.recordMarks()
+            plans = (try? await repository.allSessionPlans()) ?? plans
             hasClients = true
             hasAppointments = true
             await rebuild(reloadingServices: false)
@@ -217,18 +220,19 @@ final class ClientsViewModel {
             if let loaded = try? await repository.services() { services = loaded }
             // The clients stream fires on every vault change: a record just written is read here.
             if let loaded = try? await repository.recordMarks() { marks = loaded }
+            if let loaded = try? await repository.allSessionPlans() { plans = loaded }
         }
         // Wait for both first answers: a list built from clients alone would flash "New" on every client.
         guard hasClients, hasAppointments else { return }
         buildGeneration += 1
         let generation = buildGeneration
-        let (currentClients, currentAppointments, currentServices, currentMarks) =
-            (clients, appointments, services, marks)
+        let (currentClients, currentAppointments, currentServices, currentMarks, currentPlans) =
+            (clients, appointments, services, marks, plans)
         let (moment, businessCalendar) = (now(), calendar)
         let built = await Task.detached(priority: .userInitiated) {
             ClientListBuilder.build(
                 clients: currentClients, appointments: currentAppointments, services: currentServices,
-                marks: currentMarks, now: moment, calendar: businessCalendar
+                marks: currentMarks, plans: currentPlans, now: moment, calendar: businessCalendar
             )
         }.value
         guard generation == buildGeneration else { return }

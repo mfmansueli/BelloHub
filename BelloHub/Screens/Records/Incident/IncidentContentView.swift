@@ -16,7 +16,7 @@ struct IncidentContentView: View {
 
     init(
         clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, prefill: IncidentPrefill? = nil,
-        vault: VaultService, locale: Locale, remind: (@MainActor (UUID) async -> Void)? = nil
+        vault: VaultService, locale: Locale, remind: (@MainActor (UUID, UUID) async -> Void)? = nil
     ) {
         _viewModel = State(initialValue: IncidentViewModel(
             clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill, vault: vault,

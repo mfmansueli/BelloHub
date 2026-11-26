@@ -129,6 +129,8 @@ final class HomeViewModel {
     /// Starts the observation and reads her hours (for the open slots of the week).
     func start() {
         source.service.startListening()
+        // The queue's notes and chats may have changed on another tab (a note's "Follow up" turned off, JOURNEY-14).
+        Task { await queueSource.queue.refresh() }
         Task { await loadHours() }
         Task { await permissions?.refresh() }
     }
@@ -141,7 +143,7 @@ final class HomeViewModel {
     /// her clients' messages (HOME-09), side by side.
     func refreshAsync() async {
         async let calendar: Void = source.service.refresh()
-        async let logs: Void = queueSource.queue.refreshLogs()
+        async let logs: Void = queueSource.queue.refresh()
         async let requests: Void = syncServer()
         _ = await (calendar, logs, requests)
         await loadHours()

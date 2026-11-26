@@ -21,9 +21,11 @@ struct IncidentDetailView: View {
         )
     }
 
-    private var remind: (@MainActor (UUID) async -> Void)? {
+    private var remind: (@MainActor (UUID, UUID) async -> Void)? {
         guard let notifications, permissions?.status(of: .notifications) == .granted else { return nil }
-        return { clientID in await notifications.remindToCheckIn(clientID: clientID) }
+        return { clientID, incidentID in
+            await notifications.remindToCheckIn(clientID: clientID, incidentID: incidentID)
+        }
     }
 
     private var cancelReminder: (@MainActor (UUID) async -> Void)? {

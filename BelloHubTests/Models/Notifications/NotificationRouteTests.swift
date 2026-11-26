@@ -54,4 +54,30 @@ struct NotificationRouteTests {
         let bare = NotificationRoute.userInfo(local: NotificationRoute.checkInKind)
         #expect(NotificationRoute(userInfo: bare) == .alerts)
     }
+
+    @Test("A check-in reminder set from a note opens that note over the client's record (JOURNEY-14)")
+    func checkInReminderOpensTheNote() {
+        let client = UUID(), note = UUID()
+        let planned = PlannedNotification(
+            id: "bello.checkIn", kind: .checkInReminder, fireDate: TestClock.now, title: "", body: "",
+            targetID: client.uuidString, noteID: note.uuidString
+        )
+        #expect(NotificationRoute(userInfo: planned.userInfo) == .incident(clientID: client, incidentID: note))
+        let destination = NotificationDestination.resolve(
+            .incident(clientID: client, incidentID: note), lookup: .init()
+        )
+        #expect(destination.tab == .clients)
+        #expect(destination.screen == .incident(clientID: client, incidentID: note))
+
+        let navigation = MainNavigation()
+        navigation.open(destination)
+        #expect(navigation.selection == .clients && navigation.clientsPath.count == 1)
+        #expect(navigation.clientsRecordSheet == .incidentDetail(clientID: client, incidentID: note))
+    }
+
+    @Test("A paused client's try opens Alerts (JOURNEY-07)")
+    func bookingAttemptOpensAlerts() {
+        #expect(NotificationRoute(userInfo: ["kind": "bookingAttempt", "id": "a1"]) == .alerts)
+        #expect(PushEvent(userInfo: ["kind": "bookingAttempt"], wasOpened: false)?.kind == .bookingAttempt)
+    }
 }

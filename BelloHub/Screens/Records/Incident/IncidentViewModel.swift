@@ -39,12 +39,12 @@ final class IncidentViewModel {
     private let resolve: (LocalizedStringResource) -> String
     /// "Follow up with the client" on: the reminder tomorrow morning (`NotificationService.remindToCheckIn`), nil when
     /// notifications are off. The flag on the note is kept either way, so the record still shows it (WORK-03).
-    private let remind: (@MainActor (UUID) async -> Void)?
+    private let remind: (@MainActor (UUID, UUID) async -> Void)?
 
     init(
         clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, prefill: IncidentPrefill? = nil,
         vault: VaultService,
-        remind: (@MainActor (UUID) async -> Void)? = nil,
+        remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         resolve: @escaping (LocalizedStringResource) -> String = { String(interface: $0) }
@@ -131,7 +131,7 @@ final class IncidentViewModel {
             try await repository.save(incident)
             saveErrorMessage = nil
             phase = .saved
-            if incident.needsFollowUp { await remind?(clientID) }
+            if incident.needsFollowUp { await remind?(clientID, incident.id) }
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
         }

@@ -16,6 +16,7 @@ struct HomeContentView: View {
 
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var recordSheet: RecordSheet?
     @State private var picksClient = false
     @State private var showsQuickAccess = false
     /// "See plans" on the free-registration card (FT-12).
@@ -59,6 +60,9 @@ struct HomeContentView: View {
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
+        .recordSheet(item: $recordSheet)
+        // The note may have turned its follow-up off (JOURNEY-14): read the queue again.
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.retry() } }
         .sheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
         .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
         .sheet(isPresented: $picksClient) {
@@ -214,6 +218,7 @@ struct HomeContentView: View {
         switch action {
         case .sheet(let sheet): agendaSheet = sheet
         case .resumeVisit(let request): visitFlow = request
+        case .record(let sheet): recordSheet = sheet
         }
     }
 

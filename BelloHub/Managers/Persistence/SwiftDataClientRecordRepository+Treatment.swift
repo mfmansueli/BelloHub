@@ -79,6 +79,13 @@ extension SwiftDataClientRecordRepository {
         try commit()
     }
 
+    /// The clear part only, like `recordMarks()`: the queue asks on every change and never needs the note's text.
+    func openFollowUps() throws -> [IncidentFollowUpMark] {
+        try items(kind: .incident)
+            .compactMap { try? VaultCoding.plainPart(IncidentFollowUpMark.self, from: $0.plain) }
+            .filter(\.needsFollowUp)
+    }
+
     func photos(for clientID: UUID) throws -> [Photo] {
         try values(Photo.self, from: items(kind: .photo, ownerID: clientID)).sorted { $0.takenAt < $1.takenAt }
     }

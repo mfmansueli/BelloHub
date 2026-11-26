@@ -12,6 +12,8 @@ enum FollowUpReason: Equatable, Sendable {
     case reminder(visitStart: Date, serviceName: String)
     /// She chose "Finish later" on a visit; these steps are still open.
     case unfinishedVisit(serviceName: String, openSteps: [VisitClosing.Step])
+    /// A reaction note of this day still asks her to follow up with the client (JOURNEY-14).
+    case reactionFollowUp(occurredAt: Date)
     /// A visit of today or yesterday.
     case postVisit(visitStart: Date, serviceName: String)
     /// The follow-up interval of the last visit has passed (the "Come back in" on its record, else the service's) and
