@@ -112,8 +112,10 @@ final class ServicesViewModel {
     /// picker with only "under 18"; the rest of the form still works.
     func loadContraindicationOptions() {
         guard contraindicationGroups.isEmpty else { return }
-        let minorGroup = String(localized: "services.contra.group.client", defaultValue: "About the client")
-        let minorTitle = String(localized: "services.contra.minor", defaultValue: "Under 18")
+        let minorGroup = String(interface: LocalizedStringResource(
+            "services.contra.group.client", defaultValue: "About the client"
+        ))
+        let minorTitle = String(interface: LocalizedStringResource("services.contra.minor", defaultValue: "Under 18"))
         let catalog = try? catalogProvider.catalog(for: AppLocalization(locale: locale))
         contraindicationGroups = catalog.map {
             ContraindicationOptions.groups(in: $0, minorGroupTitle: minorGroup, minorTitle: minorTitle)
@@ -208,16 +210,16 @@ final class ServicesViewModel {
     // MARK: - Messages
 
     private static var loadFailure: String {
-        String(
-            localized: "services.error.load",
+        String(interface: LocalizedStringResource(
+            "services.error.load",
             defaultValue: "We could not read your services. Check that your iPhone is unlocked and try again."
-        )
+        ))
     }
 
     private static var saveFailure: String {
-        String(
-            localized: "services.error.save",
+        String(interface: LocalizedStringResource(
+            "services.error.save",
             defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-        )
+        ))
     }
 }
