@@ -150,6 +150,12 @@ enum BookingImporter {
             visit.bookingID = booking.id
             visit.manualBookingSyncIssue = nil
         }
+        // JOURNEY-18: the server's start moved (the client moved it on her page, or she accepted a request): a reminder
+        // sent for the old time no longer counts, so the visit comes back to Reminders ready, as after her own move.
+        if visit.startsAt != booking.startsAt {
+            visit.reminderSentAt = nil
+            visit.reminderMarkedSentAt = nil
+        }
         visit.startsAt = booking.startsAt
         visit.endsAt = booking.endsAt
         visit.totalMinutes = booking.totalMinutes
