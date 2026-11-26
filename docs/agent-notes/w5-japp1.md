@@ -16,9 +16,16 @@ CP-04 calendar hint line C0 left for this slice). Not pushed, not deployed.
 
 ## Test runs
 
-- Before the merge: `fast` 3043/3043 on 144d2660 (first FT-01 build), zero failures; SwiftLint warnings it showed
-  (three complexity, two body lengths, a line, an unused result) fixed before the FT-01 commit.
-- (running) `fast` on daed268c, then `only` the Calendar, Appointment and TreatmentFlow UI tests.
+- `fast` 3043/3043 on 144d2660 (the first FT-01 build). The SwiftLint warnings it showed (three complexity, two body
+  lengths, a line, an unused result) were fixed before the FT-01 commit.
+- `fast` 3048/3048 on daed268c, zero warnings.
+- `only` Calendar, CalendarAudit, Appointment, AppointmentAudit, TreatmentFlow, TreatmentFlowAudit and TreatmentPlan UI
+  tests on 57099ee2: 27/28. The one failure: `TreatmentFlowAuditUITests.testFlowAtDefaultSize` in German flagged the
+  system compact date picker's own "26.11.2026" as "not human-readable". It is not from this slice (the picker dates
+  from 1f4a3aa6 and the heuristic depends on the day's date). The audit now skips a description issue inside a date
+  picker (fcc284b0), and the test passes in de and en.
+- Merged flow-completeness at af1b34c2 (76bebd43). It brought docs only, with conflicts in three flow/plan rows: both
+  sides kept, FT-01's app fix next to w5-doc's 6b93e761 notes. `fast` 3048/3048 after the merge.
 
 ## Decisions (owner's delegation, small and reversible)
 
