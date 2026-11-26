@@ -21,13 +21,14 @@ struct BookingClose: Hashable, Codable, Sendable {
     }
 
     /// The booking's status after the call, as the server answers it.
-    struct Answer: Decodable, Equatable, Sendable {
-        enum Status: String, Decodable, Sendable {
-            case completed
-            case noShow
-            case confirmed
-        }
+    enum Status: String, Decodable, Sendable {
+        case completed
+        case noShow
+        case confirmed
+    }
 
+    /// The server's answer.
+    struct Answer: Decodable, Equatable, Sendable {
         let status: Status
     }
 

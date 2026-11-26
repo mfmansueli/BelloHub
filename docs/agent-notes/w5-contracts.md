@@ -7,8 +7,8 @@ Branch `flow/w5-contracts` from `flow-completeness`. Contracts only, no handler 
 | Item | Commit | Tests |
 |---|---|---|
 | `closeBookingByOwner` contract (JOURNEY-04): zod schema in `firebase/functions/src/contracts/owner.ts`, stub use case `src/owner/closeBookingByOwner.ts` (answers `TRY_AGAIN`), registry, `index.ts` export, API.md 6.3 + function index, `contracts/schemas.json` regenerated and synced into `BelloHubTests/Resources/ServerContract/` | e1130606 | `test-firebase.sh static` ok, `unit` 1054/1054 (contracts test: API.md, exports, schemas up to date), `sync-server-contract.sh --check` |
-| Swift wire type `BelloHub/Models/Inbox/BookingClose.swift` (request, `Outcome`, `Answer.Status`) | see git log | `BookingCloseTests` (every outcome matches the server schema, only two fields, unknown outcome and extra field refused, every answer read, queue round trip) |
-| Launch-hook names in `SupportFiles/LaunchOptions.swift`: `-uiToastHold`, `-uiBoldText`, `-uiButtonShapes`, `-uiCrossFade`, `-uiDimFlashing`, `-uiDifferentiateWithoutColor` (properties `uiToastHold`, `uiBoldText`, `uiButtonShapes`, `uiCrossFade`, `uiDimFlashing`, `uiDifferentiateWithoutColor`; parsed, read by nothing yet) | see git log | `LaunchOptionsTests` |
+| Swift wire type `BelloHub/Models/Inbox/BookingClose.swift` (request, `Outcome`, `Status`, `Answer`) | 90700b7d (+ lint fix in the close-out commit) | `BookingCloseTests` (every outcome matches the server schema, only two fields, unknown outcome and extra field refused, every answer read, queue round trip) |
+| Launch-hook names in `SupportFiles/LaunchOptions.swift`: `-uiToastHold`, `-uiBoldText`, `-uiButtonShapes`, `-uiCrossFade`, `-uiDimFlashing`, `-uiDifferentiateWithoutColor` (properties `uiToastHold`, `uiBoldText`, `uiButtonShapes`, `uiCrossFade`, `uiDimFlashing`, `uiDifferentiateWithoutColor`; parsed, read by nothing yet) | 90700b7d | `LaunchOptionsTests` |
 
 ## The contract, for J-server (SV-01) and J-app1 (FT-01)
 
@@ -48,9 +48,13 @@ closeBookingByOwner: req { bookingId: string; outcome: "completed" | "noShow" | 
   API.md and `index.ts` to the registry, and the stub keeps all three true without new tooling.
 - Hook properties are named after the flag (`uiToastHold`, ...), like `uiDark` and `uiIncreaseContrast`.
 
-## In progress / left
+## State at the end
 
-- (see the final section below, updated at the end)
+- Merged `flow-completeness` (9f57f333) into the branch; no conflicts. `scripts/test.sh fast` on the merged head:
+  3029/3029, zero warnings (the first run flagged two SwiftLint warnings in this slice's files, fixed: a doubly nested
+  enum and a long comment line). No UI tests: nothing visible changed. Web untouched, so no `test-web.sh`.
+- Left: nothing in CL-02. SV-01 implements the handler (only the `handle` body), FT-01 the app side; R2 (T1, AX-D)
+  gives the six hooks their behaviour. Not deployed, not pushed.
 
 ## Keys for the copywriter
 
