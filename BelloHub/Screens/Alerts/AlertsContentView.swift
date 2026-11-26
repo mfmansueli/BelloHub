@@ -195,6 +195,23 @@ struct AlertsContentView: View {
         if inbox.waitingCount > 0 { waitlistCard(inbox).motionRow() }
     }
 
+    private func requestCard(_ booking: IncomingBooking) -> some View {
+        let who = BidiIsolate.wrap(booking.client.name)
+        let when = whenText(booking.startsAt)
+        return AlertCard(
+            icon: .calendar, tone: booking.pendingReason == .noShowLimit ? .rose : .sage,
+            title: Text("alerts.request.title"),
+            message: Text(LocalizedStringResource(
+                "alerts.request.message", defaultValue: "\(who) asks for \(when)."
+            ).localized(in: locale)),
+            identifier: "alerts.request.\(booking.id)"
+        ) {
+            NavigationLink(value: AgendaRoute.bookingRequest(id: booking.id)) { Text("alerts.request.action") }
+                .buttonStyle(.belloSecondary)
+                .accessibilityIdentifier("alerts.request.\(booking.id).action")
+        }
+    }
+
     private func rescheduleCard(_ request: RescheduleRequest) -> some View {
         let who = BidiIsolate.wrap(request.clientName)
         let when = whenText(request.requestedStart)
