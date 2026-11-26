@@ -30,6 +30,9 @@ final class BookingSyncService: LinkVisitChangeReporting {
     private(set) var slotTaken: Set<String> = []
     /// The last write the server refused for good.
     private(set) var lastFailure: BookingRepositoryError?
+    /// JOURNEY-16: reschedule requests the server would not answer because they were already closed (the visit was
+    /// canceled or moved first). 2.11 says so instead of an error.
+    private(set) var closedRequests: Set<String> = []
     /// Link visits whose last move the server refused (they went back to its time), for the Alerts tab. Set only by
     /// +RefusedMoves.
     var refusedMoves: [Appointment] = []
@@ -129,6 +132,7 @@ final class BookingSyncService: LinkVisitChangeReporting {
         visitIDs = [:]
         answering = []
         slotTaken = []
+        closedRequests = []
         sentNewClientHold = nil
         sentNotificationPrefs = nil
         lastFailure = nil
@@ -311,7 +315,7 @@ extension BookingSyncService {
         case (.respondBookingRequest(let id, _), .failed(let failure)),
              (.respondRescheduleRequest(let id, _), .failed(let failure)):
             answering.remove(id)
-            lastFailure = failure
+            didFailAnswer(action.kind, failure: failure)
         case (.setOnlineBookingStopped(let phone, _), .failed(let failure)),
              (.resetNoShowCount(let phone), .failed(let failure)):
             didFailOnlineBooking(phone: phone, failure: failure)
@@ -335,6 +339,18 @@ extension BookingSyncService {
         default:
             break
         }
+    }
+
+    /// BOOKING_NOT_ACTIVE on a reschedule answer: the request or its visit was closed on the server before her answer
+    /// (JOURNEY-16). 2.11 says so and the card leaves; any other refusal is the screen's error line.
+    private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
+        guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
+            lastFailure = failure
+            return
+        }
+        closedRequests.insert(id)
+        update(request: id) { $0.status = .cancelled }
+        syncNow()
     }
 
     private func didAnswer(booking id: String, _ answer: BookingRequestOutcome) {

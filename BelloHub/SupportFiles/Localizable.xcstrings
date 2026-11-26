@@ -208213,6 +208213,546 @@
         }
       }
     },
+    "rescheduleRequest.calendar.blocked" : {
+      "comment" : "Reschedule request, under the time the client asks for: she blocked that time in her calendar.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا الوقت محجوب في التقويم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du hast diese Zeit blockiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You blocked this time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You blocked this time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Has bloqueado esa hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bloqueaste esa hora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bloqueaste esa hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez bloqué ce créneau"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपने यह समय ब्लॉक किया है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu memblokir waktu ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai bloccato quest'orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você bloqueou esse horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bloqueou esse horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu saati kapattınız"
+          }
+        }
+      }
+    },
+    "rescheduleRequest.calendar.free" : {
+      "comment" : "Reschedule request, under the time the client asks for: her own calendar has nothing else at that time. Not a promise: the server checks again on accept.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا شيء آخر في التقويم في ذلك الوقت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sonst nichts in deinem Kalender zu der Zeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing else in your calendar then"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nothing else in your calendar then"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No tienes nada más en tu agenda a esa hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No tienes nada más en tu agenda a esa hora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No tienes nada más en tu agenda a esa hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rien d'autre dans votre agenda à ce moment-là"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उस समय आपके कैलेंडर में और कुछ नहीं है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tidak ada yang lain di kalendermu saat itu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nient'altro in agenda a quell'ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada mais na sua agenda nesse horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nada mais na sua agenda nesse horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O saatte takviminizde başka bir şey yok"
+          }
+        }
+      }
+    },
+    "rescheduleRequest.calendar.otherVisit" : {
+      "comment" : "Reschedule request, under the time the client asks for: another appointment in her calendar overlaps that time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يوجد موعد آخر في ذلك الوقت"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Du hast zu der Zeit einen anderen Termin"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You have another visit then"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "You have another visit then"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes otra cita a esa hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes otra cita a esa hora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tienes otra cita a esa hora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vous avez un autre rendez-vous à ce moment-là"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उस समय आपकी एक और विज़िट है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kamu punya janji lain saat itu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai un altro appuntamento a quell'ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Você tem outro atendimento nesse horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tem outra marcação nesse horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O saatte başka bir randevunuz var"
+          }
+        }
+      }
+    },
+    "rescheduleRequest.chooseOther" : {
+      "comment" : "Reschedule request, when the asked time was taken: primary button. Opens Reschedule for the visit so she picks another time herself (the client is told).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "اختيار وقت آخر"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Andere Zeit wählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another time"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choose another time"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir otra hora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir otro horario"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elegir otro horario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Choisir un autre horaire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा समय चुनें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pilih waktu lain"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scegli un altro orario"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher outro horário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escolher outro horário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Başka bir saat seçin"
+          }
+        }
+      }
+    },
+    "rescheduleRequest.closed.message" : {
+      "comment" : "Reschedule request, under \"This request is closed\": %@ is the client's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُلغي الموعد أو نُقل بعد طلب %@، فلا يوجد ما يُرَدّ عليه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Termin wurde abgesagt oder verschoben, nachdem %@ gefragt hat. Es gibt nichts mehr zu beantworten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The visit was canceled or moved after %@ asked, so there is nothing to answer."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The visit was cancelled or moved after %@ asked, so there is nothing to answer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La cita se ha cancelado o cambiado después de que %@ lo pidiera, así que no hay nada que responder."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La cita se canceló o se cambió después de que %@ lo pidiera, así que no hay nada que responder."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La cita se canceló o se cambió después de que %@ lo pidiera, así que no hay nada que responder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le rendez-vous a été annulé ou déplacé après la demande de %@ : il n'y a rien à répondre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के अनुरोध के बाद विज़िट रद्द हो गई या उसका समय बदल गया, इसलिए जवाब देने को कुछ नहीं है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Janji dibatalkan atau dipindah setelah %@ meminta, jadi tidak ada yang perlu dijawab."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "L'appuntamento è stato annullato o spostato dopo la richiesta di %@, quindi non c'è nulla da rispondere."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O atendimento foi cancelado ou mudou de horário depois do pedido de %@, então não há o que responder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A marcação foi cancelada ou mudada depois do pedido de %@, por isso não há nada a responder."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ talep ettikten sonra randevu iptal edildi ya da taşındı, yanıtlanacak bir şey kalmadı."
+          }
+        }
+      }
+    },
+    "rescheduleRequest.closed.title" : {
+      "comment" : "Reschedule request: the visit was canceled or moved after the client asked, so the request has ended. Title of the notice.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "أُغلق هذا الطلب"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Anfrage ist abgeschlossen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This request is closed"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This request is closed"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta solicitud está cerrada"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta solicitud está cerrada"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta solicitud está cerrada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette demande est close"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह अनुरोध बंद हो गया है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Permintaan ini sudah ditutup"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questa richiesta è chiusa"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este pedido foi encerrado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este pedido foi encerrado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu talep kapandı"
+          }
+        }
+      }
+    },
     "rescheduleRequest.declined" : {
       "comment" : "2.11 outcome after declining.",
       "extractionState" : "manual",
@@ -208394,91 +208934,91 @@
       }
     },
     "rescheduleRequest.slotTaken.message" : {
-      "comment" : "2.11 notice message under rescheduleRequest.slotTaken.title.",
+      "comment" : "2.11 notice message under rescheduleRequest.slotTaken.title. The buttons under it: Choose another time, Decline (HOME-06).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُجز قبل ذلك. يبقى الموعد في وقته؛ يمكن رفض الطلب."
+            "value" : "حُجز قبل ذلك. يبقى الموعد في وقته؛ يمكن اختيار وقت آخر له أو رفض الطلب."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sie wurde zuerst gebucht. Der Termin bleibt; lehne die Anfrage ab."
+            "value" : "Sie wurde zuerst gebucht. Der Termin bleibt: wähle eine andere Zeit oder lehne die Anfrage ab."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "It was booked first. The visit keeps its time; decline the request."
+            "value" : "It was booked first. The visit keeps its time: choose another time for it, or decline the request."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "It was booked first. The visit keeps its time; decline the request."
+            "value" : "It was booked first. The visit keeps its time: choose another time for it, or decline the request."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se ha reservado antes. La cita mantiene su hora; rechaza la solicitud."
+            "value" : "Se ha reservado antes. La cita mantiene su hora: elige otra hora o rechaza la solicitud."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se reservó antes. La cita mantiene su horario; rechaza la solicitud."
+            "value" : "Se reservó antes. La cita mantiene su horario: elige otro horario o rechaza la solicitud."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se reservó antes. La cita mantiene su horario; rechaza la solicitud."
+            "value" : "Se reservó antes. La cita mantiene su horario: elige otro horario o rechaza la solicitud."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il a été réservé avant. Le rendez-vous garde son horaire ; refusez la demande."
+            "value" : "Il a été réservé avant. Le rendez-vous garde son horaire : choisissez un autre horaire ou refusez la demande."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वह पहले बुक हो गया। विज़िट का समय वही रहेगा; अनुरोध मना करें।"
+            "value" : "वह पहले बुक हो गया। विज़िट का समय वही रहेगा: दूसरा समय चुनें या अनुरोध मना करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sudah dipesan lebih dulu. Janji tetap; tolak permintaannya."
+            "value" : "Sudah dipesan lebih dulu. Janji tetap: pilih waktu lain atau tolak permintaannya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "È stato prenotato prima. L'appuntamento resta all'orario; rifiuta la richiesta."
+            "value" : "È stato prenotato prima. L'appuntamento resta all'orario: scegline un altro o rifiuta la richiesta."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ele foi reservado antes. O atendimento mantém o horário; recuse o pedido."
+            "value" : "Ele foi reservado antes. O atendimento mantém o horário: escolha outro horário ou recuse o pedido."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Foi reservado antes. A marcação mantém o horário; recuse o pedido."
+            "value" : "Foi reservado antes. A marcação mantém o horário: escolha outro horário ou recuse o pedido."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önce başkası aldı. Randevu saatinde kalır; talebi reddedin."
+            "value" : "Önce başkası aldı. Randevu saatinde kalır: başka bir saat seçin ya da talebi reddedin."
           }
         }
       }

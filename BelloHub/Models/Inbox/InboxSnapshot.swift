@@ -23,8 +23,11 @@ struct InboxSnapshot: Equatable, Codable, Sendable {
         bookings.filter(\.isPendingRequest).sorted { $0.createdAt < $1.createdAt }
     }
 
+    /// Waiting for her answer, and still about the visit as it is (JOURNEY-16).
     var pendingReschedules: [RescheduleRequest] {
-        rescheduleRequests.filter(\.isPending).sorted { $0.createdAt < $1.createdAt }
+        rescheduleRequests
+            .filter { $0.isPending && !$0.isOutlived(by: booking(id: $0.bookingId)) }
+            .sorted { $0.createdAt < $1.createdAt }
     }
 
     var waiting: [WaitlistRequest] {

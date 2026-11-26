@@ -62,7 +62,7 @@ struct BookingActivityTests {
     func badge() {
         let snapshot = InboxSnapshot(
             bookings: [makeIncomingBooking(id: "req"), makeChange("bk-1"), makeChange("bk-2", status: .completed)],
-            rescheduleRequests: [makeRescheduleRequest(id: "rr-1")]
+            rescheduleRequests: [makeRescheduleRequest(id: "rr-1", currentStart: makeChange("bk-1").startsAt)]
         )
         #expect(AlertsBadge.count(snapshot: snapshot, refusedMoves: 1, conflicts: 2, now: TestClock.now) == 6)
         #expect(AlertsBadge.count(snapshot: InboxSnapshot(), refusedMoves: 0, conflicts: 0, now: TestClock.now) == 0)

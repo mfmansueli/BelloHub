@@ -11,10 +11,14 @@ struct RescheduleRequestView: View {
     let requestID: String
     @Environment(BookingSyncService.self) private var sync
     @Environment(ProfileService.self) private var profile
+    @Environment(AppointmentService.self) private var appointments
+    @Environment(TimeBlockService.self) private var timeBlocks
 
     var body: some View {
         RescheduleRequestContentView(
-            viewModel: RescheduleRequestViewModel(requestID: requestID, sync: sync),
+            viewModel: RescheduleRequestViewModel(
+                requestID: requestID, sync: sync, appointments: appointments, timeBlocks: timeBlocks
+            ),
             settings: CalendarSettings(profile: profile.profile)
         )
     }
