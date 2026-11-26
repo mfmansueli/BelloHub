@@ -7,7 +7,7 @@ import Contacts
 import Observation
 
 /// The real contact source: it asks the system's contact picker (`CNContactPickerViewController`, in
-/// `ContactPickerSheet`) to run and waits for her answer. The picker returns only the contacts she tapped, so no
+/// `ContactPickerHost`) to run and waits for her answer. The picker returns only the contacts she tapped, so no
 /// Contacts permission is requested and the rest of the address book is never read. The candidates it returns hold
 /// plain values; nothing from them is kept unless it becomes a client.
 @MainActor
@@ -30,6 +30,7 @@ final class SystemContactsImporter: ContactsImporting {
     }
 
     func finishPicking(_ candidates: [ImportCandidate]?) {
+        guard pending != nil else { return }
         isPickerPresented = false
         pending?.resume(returning: candidates ?? [])
         pending = nil

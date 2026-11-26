@@ -281,6 +281,8 @@ Only inside 4.2 / 4.3: chips + "+ New tag" alert (`:35-44`). ✅ works. 💡 no 
 ### 4.6 Import clients  (`Clients/Import/`)
 Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps, Coming soon" is removed before App Review (LP-03, D83, 🔧 69271df9).
 
+Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker closed the whole import, so nothing was ever imported. 🔧 flow/w5-importfix: the picker is presented from a hidden UIKit host (`Managers/Import/ContactPickerHost.swift`), so its own dismissal closes only the picker; Cancel keeps the import open and the picker opens again. `ContactsImportUITests` drives the real picker (the `-uiContacts` fixture never showed it, which is why no test caught it).
+
 ### Hand-off from the client web into the record (Alerts "From your clients", `Alerts/Cards/MailboxAlertCards.swift`)
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
@@ -322,6 +324,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-23 | Clients | Dead code: `HealthConsentRow`, `ClientHealthSummary`, `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader (CH-12) | P3 | 🔧 b90544f1, 96722e98 | clients.md |
 | CLI-24 | Clients | Row swipe / long-press actions (Call, Message, New appointment) with native `swipeActions` / `contextMenu` | P3 | 🔧 17e705ff, f3ac4c15 (Book, Message, Call as swipe actions and long-press menu; archived rows have none) | clients.md |
 | CLI-25 | Clients | Copy for the copywriter: three labels for Edit; "New appointment" vs "Book"; "Report an incident" / "Log a reaction" / "Note an incident"; "Client knowledge"; "her/she" for the client in `clientKnowledge.allergies.footer`, `health.forms.empty`, `health.consent.empty`, `consent.signed.subtitle`, `exportRecord.audience.doctorHint`, `exportRecord.footer`; "Back to profile" from Edit; "Complete information"; `incident.saved.message` vs lock note; "Message" label under "Message Ana"; `clientForm.note.prompt`, `clientForm.error.save`; "Save consent" / "Delete consent" on health forms; `health.section.answers` (CH-16) | P3 | 🔧 w3-work (Edit, New appointment / Book, one "Log a reaction", `incident.saved.message`) + dd5f89b6 (rest: "What you remember", "Complete or correct", "Save form" / "Delete form", `health.section.answers`, `clientForm.note.prompt`, `clientForm.error.save`, Export "Done", `incident.lockNote` for D70; the her/she keys read "the client" / "they"); copywriter pass f86406b0 | clients.md |
+| CLI-26 | Clients | Import from phone contacts did nothing: Done in the system picker closed the whole import sheet (picker embedded as SwiftUI sheet content) | P0 | 🔧 flow/w5-importfix (UIKit host presents the picker; unit + real-picker UI test; device UI run pending "Enable UI Automation") | clients.md |
 
 ## Not covered
 - Import internals (only its endings were re-checked; the audit found it complete).

@@ -5,18 +5,17 @@
 
 import SwiftUI
 
-/// Presents `ContactPickerSheet` while `importer.isPickerPresented` is true. The binding closes the importer's
-/// pending request when she swipes the sheet away, so a waiting `pickContacts()` always returns.
+/// Puts `ContactPickerHost` behind the content, so the system picker opens whenever `importer.isPickerPresented`
+/// is true and its answer (or its cancellation) always reaches `importer.finishPicking`, which ends a waiting
+/// `pickContacts()`.
 struct ContactPickerPresenter: ViewModifier {
     let importer: any ContactsImporting
 
     func body(content: Content) -> some View {
-        content.sheet(isPresented: Binding(
-            get: { importer.isPickerPresented },
-            set: { isPresented in if !isPresented, importer.isPickerPresented { importer.finishPicking(nil) } }
-        )) {
-            ContactPickerSheet { importer.finishPicking($0) }
-                .ignoresSafeArea()
+        content.background {
+            ContactPickerHost(isRequested: importer.isPickerPresented) { importer.finishPicking($0) }
+                .frame(width: 0, height: 0)
+                .accessibilityHidden(true)
         }
     }
 }

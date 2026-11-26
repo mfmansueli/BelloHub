@@ -50,7 +50,8 @@ extension VisitDetailViewModel {
                     id: makeID(), recordID: record.id, createdAt: now(),
                     fieldKey: RecordCurrentValues.performedAtKey,
                     oldValue: values?.performedAt.map(RecordCurrentValues.text(from:)),
-                    newValue: RecordCurrentValues.text(from: day), reason: RecordEditRules.normalized(reason)
+                    newValue: RecordCurrentValues.text(from: day), reason: RecordEditRules.normalized(reason),
+                    visitDay: day
                 ))
             }
             actionErrorMessage = nil

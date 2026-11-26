@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Usage: scripts/test.sh [fast|smoke|ui|full|only <id>...|device [iPhone]] [--no-build] [--repeat N] [--parallel N]   (default: full)
+# Usage: scripts/test.sh [fast|smoke|ui|full|only <id>...|device [iPhone [id...]]] [--no-build] [--repeat N] [--parallel N]   (default: full)
 #   fast   unit tests only (test plan Fast): the everyday run while working
 #   smoke  one UI test per flow (test plan UISmoke): the everyday UI check
 #   ui     every UI test of the Full plan, spread over 2 simulator clones
@@ -10,6 +10,7 @@
 #   device DeviceCheckUITests on a real iPhone (name or UDID; default the first paired one), on her own signed-in
 #          workspace, with a screenshot of every screen in the result bundle; --writes also adds one test client
 #          and one visit. The phone must be unlocked; Face ID opens the app (or turn the lock off for the run).
+#          Test ids after the iPhone run those instead: scripts/test.sh device "<iPhone>" BelloHubUITests/ContactsImportUITests
 # Flags after the mode: --no-build reuses the last build (test-without-building); --repeat N runs until a failure, at
 # most N times (to chase a flaky test); --parallel N spreads the test classes over N clones (1 = one simulator).
 # The clones a run makes are deleted when it ends. ONLY_TESTING=a,b narrows any mode, as before.
@@ -17,7 +18,7 @@
 source "$(dirname "$0")/lib.sh"
 
 usage() {
-    sed -n '2,14p' "$0" >&2
+    sed -n '2,15p' "$0" >&2
     exit 2
 }
 
@@ -90,9 +91,12 @@ fi
 # Assigned on its own line so a missing simulator stops the script (set -e ignores $(...) in arguments).
 if [[ "$mode" == device ]]; then
     udid="$(paired_iphone_udid "${ids[0]:-}")"
+    device_tests=("${ids[@]:1}")
+    [[ ${#device_tests[@]} -gt 0 ]] || device_tests=(BelloHubUITests/DeviceCheckUITests)
     ids=()
     destination="platform=iOS,id=$udid"
-    extra+=(-only-testing:BelloHubUITests/DeviceCheckUITests -allowProvisioningUpdates)
+    for id in "${device_tests[@]}"; do extra+=(-only-testing:"$id"); done
+    extra+=(-allowProvisioningUpdates)
 else
     destination="$(simulator_destination)"
 fi

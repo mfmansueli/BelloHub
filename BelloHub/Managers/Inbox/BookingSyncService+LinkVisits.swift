@@ -22,24 +22,12 @@ extension BookingSyncService {
             queue.enqueue(action)
         case .moved(let bookingID, let startsAt):
             queue.enqueue(.moveBookingByOwner(bookingId: bookingID, startsAt: startsAt))
-        case .noShow(let bookingID, let clientID, let markID, let markedAt, let forgiven):
-            enqueue(bookingID: bookingID, clientID: clientID) { phone in
-                var actions: [OutboundAction.Kind] = [
-                    .markNoShow(bookingId: bookingID, phone: phone, markId: markID, markedAt: markedAt)
-                ]
-                if forgiven { actions.append(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID)) }
-                return actions
-            }
+        case .noShow, .noShowForgiven, .noShowUndone, .noShowCorrected:
+            noShowChanged(change)
         case .clientConfirmed(let bookingID):
             queue.enqueue(.markClientConfirmed(bookingId: bookingID))
-        case .noShowForgiven(let bookingID, let clientID, let markID):
-            enqueue(bookingID: bookingID, clientID: clientID) {
-                [.forgiveNoShow(bookingId: bookingID, phone: $0, markId: markID)]
-            }
-        case .noShowUndone(let bookingID, let clientID, let markID):
-            enqueue(bookingID: bookingID, clientID: clientID) {
-                [.unmarkNoShow(bookingId: bookingID, phone: $0, markId: markID)]
-            }
+        case .closed(let close):
+            queue.enqueue(.closeBookingByOwner(close))
         case .restored(let bookingID):
             queue.enqueue(.restoreBookingByOwner(bookingId: bookingID))
         case .serviceChanged(let change):
@@ -47,19 +35,53 @@ extension BookingSyncService {
         }
     }
 
-    /// Enqueues the no-show actions once the phone they count by is known (`phone(bookingID:clientID:)`).
+    /// The changes that count by phone (`markNoShow`), each followed by the visit's close where it has one.
+    private func noShowChanged(_ change: LinkVisitChange) {
+        switch change {
+        case .noShow(let bookingID, let clientID, let markID, let markedAt, let forgiven):
+            enqueue(bookingID: bookingID, clientID: clientID, thenClose: .noShow) { phone in
+                var actions: [OutboundAction.Kind] = [
+                    .markNoShow(bookingId: bookingID, phone: phone, markId: markID, markedAt: markedAt)
+                ]
+                if forgiven { actions.append(.forgiveNoShow(bookingId: bookingID, phone: phone, markId: markID)) }
+                return actions
+            }
+        case .noShowForgiven(let bookingID, let clientID, let markID):
+            enqueue(bookingID: bookingID, clientID: clientID) {
+                [.forgiveNoShow(bookingId: bookingID, phone: $0, markId: markID)]
+            }
+        case .noShowUndone(let bookingID, let clientID, let markID):
+            enqueue(bookingID: bookingID, clientID: clientID, thenClose: .reopened) {
+                [.unmarkNoShow(bookingId: bookingID, phone: $0, markId: markID)]
+            }
+        case .noShowCorrected(let bookingID, let clientID, let markID):
+            enqueue(bookingID: bookingID, clientID: clientID, thenClose: .completed) {
+                [.unmarkNoShow(bookingId: bookingID, phone: $0, markId: markID)]
+            }
+        default:
+            break
+        }
+    }
+
+    /// Enqueues the no-show actions once the phone they count by is known (`phone(bookingID:clientID:)`), then the
+    /// visit's close (`thenClose`, JOURNEY-04). The close goes even without a phone: the count is per phone, the
+    /// visit's state is not. It goes after the mark, so a server that does not take closes yet (it answers TRY_AGAIN
+    /// and the queue waits) still counts the no-show first.
     private func enqueue(
-        bookingID: String, clientID: UUID, _ actions: @escaping @MainActor (String) -> [OutboundAction.Kind]
+        bookingID: String, clientID: UUID, thenClose outcome: BookingClose.Outcome? = nil,
+        _ actions: @escaping @MainActor (String) -> [OutboundAction.Kind]
     ) {
         Task {
-            guard let phone = await phone(bookingID: bookingID, clientID: clientID) else { return }
-            for action in actions(phone) { queue.enqueue(action) }
+            if let phone = await phone(bookingID: bookingID, clientID: clientID) {
+                for action in actions(phone) { queue.enqueue(action) }
+            }
+            if let outcome { queue.enqueue(.closeBookingByOwner(BookingClose(bookingId: bookingID, outcome: outcome))) }
         }
     }
 
     /// The phone the server counts no-shows by: the booking's, else the one on her client record. Without one the
-    /// server is not told (its count is per phone); her visit still says no-show, and a "confirmed" from the server
-    /// never reopens it.
+    /// count is not sent (it is per phone); the visit's close still is, and a "confirmed" from the server never reopens
+    /// it.
     private func phone(bookingID: String, clientID: UUID) async -> String? {
         if let phone = snapshot.booking(id: bookingID)?.client.phone, !phone.isEmpty { return phone }
         let client = try? await vault.repository?.client(id: clientID)

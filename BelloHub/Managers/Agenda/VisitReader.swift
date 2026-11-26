@@ -5,12 +5,6 @@
 
 import Foundation
 
-/// A visit and the client it belongs to: what every screen about one appointment starts from.
-struct VisitContext: Equatable, Sendable {
-    let appointment: Appointment
-    let client: Client
-}
-
 /// Reads one visit with its client from the vault. A small reader, not a Service: it keeps no state, and it exists so
 /// the eight screens of the visit's flow load the same pair the same way.
 @MainActor
