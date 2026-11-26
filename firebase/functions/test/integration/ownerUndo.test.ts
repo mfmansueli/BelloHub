@@ -81,6 +81,7 @@ describe('restoreBookingByOwner (WORK-06)', () => {
   });
 
   it('JOURNEY-02: undoes a client cancel she recorded, with no e-mail and without its late mark', async () => {
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.lateCancelCounts': true });
     const booked = asBooked(await book(env, pro, { startsAt: START, client: withEmail }));
     env.clock.set(Date.parse(START) - 2 * 60 * MINUTE);
     await env.call(cancelBookingByOwner, { bookingId: booked.bookingId, by: 'client' }, owner());

@@ -184,6 +184,7 @@ describe('cancelBookingByOwner and moveBookingByOwner', () => {
   });
 
   it('JOURNEY-02: records a client\'s cancel as the client\'s, late by the booking\'s policy, with no e-mail', async () => {
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.lateCancelCounts': true });
     const booked = asBooked(await book(env, pro, { client: { ...ANA, email: 'ana@example.com' }, startsAt: START }));
     env.mail.sent.length = 0;
     env.clock.set(Date.parse(START) - 2 * HOUR);
