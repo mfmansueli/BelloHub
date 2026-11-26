@@ -21,20 +21,20 @@ HOME-INBOX-17 the Alerts tab badge (4abd555; mailbox items not counted, HOME-03)
 ### 2.1 Home  (Home/)
 Reached from: the Home tab (the app opens here); the follow-up notifications (they open 2.7 on the Home stack).
 Purpose: today at a glance, and the one thing to do next.
-Next step shown: the next visit card (Before you start / Open / Running late); on a clear day nothing - 🟡 (HOME-01)
+Next step shown: the next visit card (Before you start / Open / Running late); while her page is not online the "Put my page online" card; once live, a clear day shows nothing - 🟡 (HOME-01: 🔧 dddcdb95 did the offline card; left: "Share your link" on a clear day)
 Taps from Home: 0.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | New appointment | 3.1 (`HomeContentView.swift:72`) | yes | ✅ | daily-work.md 3.1 |
 | Register visit | client picker → visit form (`:78`) | yes | 🔧 49baca1 | The hero glow no longer takes the taps |
-| Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | The only way to "Go online" from Home, one level down (HOME-01) |
+| Avatar | Quick access sheet: profile, booking-link card (Copy, Share, Go online, Choose an address), 8 settings rows, Lock now, All settings | yes | ✅ | While the page is not live, the Home card "Put my page online" leads there too (HOME-01, dddcdb95) |
 | Sync banner | what has not reached the server | informs | 🔧 4abd555 | |
 | Time-zone notice | use the phone zone / keep / Language and region | yes | ✅ | 🔧 a13554ed: Language and region opens on the More stack, one Back path (HOME-09) |
 | Next visit card | Before you start / Appointment / Running late | yes | ✅ | daily-work.md 3.2 |
-| Clear day: "Your day is clear / New bookings will show up here." | nothing (`:152`) | no | ⛔ | HOME-01 (HOME-INBOX-18): no "Put your page online" or "Share your link" |
+| Clear day: "Your day is clear / New bookings will show up here." | the "Put my page online" card above it while the page is not live; nothing once live | partly | 🟡 | HOME-01 (HOME-INBOX-18): 🔧 dddcdb95 did "Put my page online" (opens Booking page); left: "Share your link" on a clear day once live |
 | Today: booking requests | one request opens itself, several switch to Alerts | yes | 🔧 a13554ed | HOME-09 |
 | Today: reminders / unfinished visits | 2.7 on its filter | yes | ✅ | |
-| Today: Turn on notifications | system prompt, then reminders planned | yes | 🟡 | Only when a visit is coming (ENTRY-02) |
+| Today: Turn on notifications | system prompt, then reminders planned | yes | 🔧 baabac9a | When a visit is coming or her page is online; the same offer on Booking page and Share your link (ENTRY-02) |
 | Visits to close (No-show, Cancel, Mark completed, See all) | sheets / Alerts | yes | 🔧 a66c7cf | daily-work.md wave-1 list |
 | Records to complete / See all | visit form / Alerts | yes | ✅ | |
 | Rest of today rows | Appointment | yes | ✅ | |
@@ -42,9 +42,9 @@ Taps from Home: 0.
 | To reach out: open | 2.7 All | yes | ✅ | |
 | This week row | 2.6 | yes | ✅ | daily-work.md 2.6 |
 | Pull to refresh | digest, message logs, the inbox and the mailbox | yes | 🔧 a13554ed | HOME-09 |
-States: loading - three skeleton rows; error - Try again (`ScreenStateView`); empty - the clear day (⛔ above);
+States: loading - three skeleton rows; error - Try again (`ScreenStateView`); empty - the clear day (🟡 above: "Share your link" left, HOME-01);
 offline - the sync banner says what waits; done - n/a.
-Friction: on the first day Home has nothing to do and does not say that the page is not online (HOME-01).
+Friction: on the first day Home leads with "Put my page online" (HOME-01, 🔧 dddcdb95); once the page is live a clear day has no action.
 Copy issues: `home.empty.message` promises bookings while the page may be offline.
 
 ## Alerts
@@ -82,9 +82,9 @@ Next step shown: Approve (primary), Decline (secondary) - ✅
 | Reason notice (no-show limit / plan needed / held for plan / new client) + See history | NoShowHistory | yes | 🔧 42b0ed0 | D61 |
 | Not verified badge, release time | information | yes | ✅ | |
 | Reset no-show count switch | sent with the approval | yes | ✅ | |
-| Suggest another time | SuggestTimeSheet: server holds the time, Share link | partly | 🟡 | HOME-05: the link lives in the sheet only |
-| Approve | queued → server → client e-mail; paywall for a new client past the free ten | yes | ✅ | Ends on "Approved..." with no Open visit / Message (HOME-04) |
-| Decline | queued → client e-mail | yes | 🟡 | One tap, no confirmation (HOME-04) |
+| Suggest another time | SuggestTimeSheet: server holds the time, Share link | yes | 🔧 0fbadc6d | The held time stays in the inbox snapshot until it expires: "Send the link again" on the request, a card on Alerts (HOME-05) |
+| Approve | queued → server → client e-mail; paywall for a new client past the free ten | yes | ✅ | After an answer, Open visit and Message <name> (HOME-04, 🔧 4d594f43) |
+| Decline | confirmation (Decline / "Suggest another time instead" / Cancel) → queued → client e-mail | yes | 🔧 4d594f43 | Asks first, since it e-mails the client (HOME-04) |
 States: loading; missing ("answered elsewhere"); sending (offline says so); accepted / declined / withdrawn notices;
 error inline.
 
@@ -94,11 +94,11 @@ Purpose: accept or decline a move the client asked for after her window.
 Next step shown: Accept / Decline - ✅; when the time is taken Choose another time (Reschedule of her visit) with a free/busy line - 🔧 905592a0 HOME-06. A decline is e-mailed (🔧 daa7f55).
 
 ### 2.9 Waitlist  (Inbox/Waitlist/)
-Reached from: the Alerts waitlist card; the "Waitlist update" push.
+Reached from: the Alerts waitlist card; the "Waitlist update" push; the Home "Today" waitlist row (HOME-08, 🔧 789d675d); Cancel and Block time offer the freed time (WORK-09, 🔧 0002ccc6, c6736a2e).
 Purpose: offer a freed time to the people waiting.
-Next step shown: Offer / Offer to everyone, then Send (WhatsApp with the hold link) - ✅ while she stays on the screen.
-Friction: the offer link is lost when she leaves; "Offered" is final (HOME-05); one open time, the cancelled service,
-only Remove for the others (HOME-08); never offered from Cancel or Block time (WORK-09).
+Next step shown: Offer / Offer to everyone, then Send (WhatsApp with the hold link) - ✅; the offer is kept until it expires, also after she leaves (HOME-05, 🔧 0fbadc6d).
+Friction: none for the offer itself (Send again, Offer again: HOME-05, 🔧 0fbadc6d); every open time, each person's own
+service and "Offer a time" for people no open time fits (HOME-08, 🔧 789d675d).
 
 ## Notifications and their taps
 
@@ -107,7 +107,7 @@ Lock-screen texts name the event only (no client name, service or time) and the 
 then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | Notification (en) | Source | Rings when | Tap opens | Status | Note |
 |---|---|---|---|---|---|
-| New booking request awaiting your approval | server push, `booking` + `request` | a request is created | 2.10 (Alerts if not synced yet) | ✅ | Silent on day one if she was never asked for permission (ENTRY-02) |
+| New booking request awaiting your approval | server push, `booking` + `request` | a request is created | 2.10 (Alerts if not synced yet) | ✅ | The permission is offered once her page is online, so day one is not silent (ENTRY-02, 🔧 baabac9a) |
 | New booking confirmed through your page | server push | a confirmed online booking | the visit (Calendar stack) | ✅ | |
 | A client canceled / moved an appointment | server push | client action on the web | the visit | ✅ | Booking activity card too |
 | A client confirmed they're coming | server push | "Will you be there?" yes | the visit | ✅ | |
@@ -115,8 +115,8 @@ then `NotificationDestination` opens the tab and the screen (🔧 7f99c60, T1).
 | New reschedule request | server push | request after the window | 2.11 | ✅ | |
 | Waitlist update | server push | a client cancels and someone on the waitlist could take the time | 2.9 | ✅ | |
 | Something new from a client (mailbox item) | server push, generic (D67), quiet hours hold it | a new check-in (unless "Client check-ins" is off), form or data request (always, D71) | the item on Alerts | 🔧 | HOME-02: 1d99874 server, 515b7dc6 app (no double ring) |
-| Check-in received | local, after the mailbox opens the item | "Client check-ins" on, quiet hours hold it (D66-3) | its card on Alerts | 🟡 | Only when the app was open or recently used (HOME-02) |
-| Health form received | local, after import | always, quiet hours hold it | the client's record | 🟡 | Same delivery limit (HOME-02) |
+| Check-in received | local fallback, after the mailbox opens the item | "Client check-ins" on, quiet hours hold it (D66-3) | its card on Alerts | 🔧 515b7dc6 | Only when the server did not ring; the server's generic alert rings with the app closed (HOME-02, 1d99874) |
+| Health form received | local fallback, after import | always, quiet hours hold it | the client's record | 🔧 515b7dc6 | Same: only when the server did not ring (HOME-02) |
 | Data request received | local fallback, after the mailbox opens the item | always (D71), quiet hours hold it | its card on Alerts | 🔧 | HOME-03 0505a6e5, D71 |
 | Your next visit is about to start | local, planned | before each visit | the Appointment | ✅ | |
 | Your day | local, daily summary switch | once a day | Calendar today | ✅ | |
@@ -132,14 +132,14 @@ depends on iOS budgets and needs a device check.
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| HOME-01 | Home, first day | A clear day says "Your day is clear / New bookings will show up here" with no action (`Home/HomeContentView.swift:152`), and nothing on Home says her page is not online yet: after the setup the first-day goal (a first online booking) has no visible next step; the way is avatar > link card > Go online, or More > Booking page (HOME-INBOX-18). Needs: a Home card while the page is not live, "Put your page online" with what is missing (6.7 readiness, D62-1 WhatsApp for clients); once live and the day is clear, "Share your link" (6.8) | P1 | 🔧 dddcdb95 (Home card "Put your page online" while the page is not live, opens Booking page) | audit home-inbox.md HOME-INBOX-18 |
+| HOME-01 | Home, first day | A clear day says "Your day is clear / New bookings will show up here" with no action (`Home/HomeContentView.swift:152`), and nothing on Home says her page is not online yet: after the setup the first-day goal (a first online booking) has no visible next step; the way is avatar > link card > Go online, or More > Booking page (HOME-INBOX-18). Needs: a Home card while the page is not live, "Put your page online" with what is missing (6.7 readiness, D62-1 WhatsApp for clients); once live and the day is clear, "Share your link" (6.8) | P1 | partly 🔧 dddcdb95 (Home card "Put your page online" while the page is not live, opens Booking page); left: "Share your link" on a clear day once the page is live (the day shows only its empty state; wave 5 AL-02) | audit home-inbox.md HOME-INBOX-18 |
 | HOME-02 | Mailbox alerts | "Check-in received" and "Health form received" are local alerts the app posts after it opens the sealed item, and the server push for a mailbox item is silent (`firebase/functions/src/push/fcmMessage.ts:21`, docs/06 §3.5); PushService listens only while the app is unlocked (`Screens/Main/RootView.swift:169,184`). With the app closed or locked, a reaction check-in waits without a sound until she opens Bello Hub, while D66-3 says every check-in rings. Needs: a visible generic push for a new mailbox item ("Something new from a client", loc-key only, no name, held by quiet hours on the server once w3-server has them), keeping the content sealed | P1 | 🔧 1d99874 (D67, server: visible generic alert `push.mailbox.new`, payload `alerted=1`, held by quiet hours) + 515b7dc6 (app: no local alert for an item the server rang, learned per user; a tap opens the item) | docs/flows/home-and-alerts.md |
 | HOME-03 | Alerts badge, data requests | The Alerts badge counts booking items only (`Alerts/Support/AlertsBadge.swift:11-15`): check-ins, health forms waiting for a client and data requests add nothing. A data request (copy or deletion) never rings either (`Models/Notifications/MailboxNotification.swift` has form and check-in only). Needs: unhandled mailbox items in the badge; a generic local alert "A client asked about their data" while the check-ins switch is on | P2 | 🔧 0505a6e5 (badge counts check-ins, data requests and items to open or match; generic data-request alert while the check-ins switch is on) | docs/flows/home-and-alerts.md |
 | HOME-04 | Booking request | Decline is one tap with no confirmation although it e-mails the client (`Inbox/Components/RequestAnswerBar.swift:19`, HOME-INBOX-12); after Approve the screen ends on "Approved. The visit is in your calendar." with no Open visit or Message (HOME-INBOX-09). Needs: a confirmation with "Suggest another time instead"; after an answer, Open visit and Message <name> | P2 | 🔧 4d594f43 (Decline asks, with "Suggest another time instead"; after an answer Open visit and Message <name>) | audit home-inbox.md HOME-INBOX-09, 12 |
 | HOME-05 | Suggest a time, waitlist offers | The hold key of a suggested time and of a waitlist offer lives only in the screen's memory (`BookingRequestViewModel.suggestion`, `WaitlistViewModel.results`): leaving the screen loses the link, and an "Offered" person can never be offered again (HOME-INBOX-03, 04). Needs: offers in flight kept in the inbox snapshot until they expire, with Send again / Offer again | P2 | 🔧 0fbadc6d (offers and suggested times kept in the inbox snapshot until they expire; Send again, Offer again, Alerts card) | audit home-inbox.md HOME-INBOX-03, 04 |
 | HOME-06 | Reschedule request | When the asked time is taken only Decline is left (`Inbox/RescheduleRequest/RescheduleRequestContentView.swift:70-76`); no Choose another time (Reschedule of the linked visit) and no free/busy line (HOME-INBOX-13) | P2 | 🔧 905592a0 (Choose another time opens Reschedule of her visit; a free/busy line for the asked time; a request the server closed reads closed) | audit home-inbox.md HOME-INBOX-13 |
 | HOME-07 | Booking activity | Activity cards offer Open only (`Alerts/Cards/BookingActivityCards.swift:46-55`): "is running late" has no Reply, "cancelled" no Offer the time to the waitlist (HOME-INBOX-10 rest, WORK-09) | P2 | 🔧 41c4c131 (late → Reply; cancelled → Offer the time when the waitlist fits it, else Message) | audit home-inbox.md HOME-INBOX-10 |
-| HOME-08 | Waitlist | The board shows one open time (the earliest cancellation) and offers the cancelled service, not the person's own; people without an open time have only Remove; reachable only from Alerts (HOME-INBOX-14) | P2 | 🔧 789d675d (every open time, the person's own service, Offer a time for the others, Home row; tests not run yet) | audit home-inbox.md HOME-INBOX-14 |
+| HOME-08 | Waitlist | The board shows one open time (the earliest cancellation) and offers the cancelled service, not the person's own; people without an open time have only Remove; reachable only from Alerts (HOME-INBOX-14) | P2 | 🔧 789d675d (every open time, the person's own service, Offer a time for the others, Home row; unit tests green, 48927d12) | audit home-inbox.md HOME-INBOX-14 |
 | HOME-09 | Home small hand-offs | "Booking requests" row only switches to Alerts (one request could open itself); reach-out preview rows are inert; pull to refresh on Home does not sync the inbox and mailbox; Language and region opens with two different Back paths (HOME-INBOX-19, 20, 15 part, 21) | P3 | 🔧 a13554ed (one request opens itself; reach-out rows act; pull to refresh syncs inbox and mailbox; Language and region opens from More; Not verified and expiry on the card) | audit home-inbox.md HOME-INBOX-15, 19-21 |
 
 Linked, tracked elsewhere: WORK-09 (Cancel and Block time hand off to the waitlist), CLI-10 (data request card; done

@@ -14,7 +14,9 @@ Status: ✅ done (how it was checked, and when) · 🤖 Claude Code can do it (a
 
 Standing decisions this list respects: `bello-hub` is the DEV project and App Check enforcement stays off (D43); legal
 texts are Claude's and nobody reviews the languages (D40, D41); no company yet, so no WhatsApp API and no SMS: e-mail
-through Resend is the only automatic channel (D57); the 12-word recovery key is leaving the everyday path (2026-11-25).
+through Resend is the only automatic channel (D57), on the free plan until there are customers (D77); the 12-word recovery
+key is out of the everyday path (D63, 94d512bf); everything stays on `bello-hub` until the owner sends the production
+project (D78); support stays the Appolium Labs Gmail (D79). Wave 5 (`docs/plans/wave-5.md`) orders what is left.
 
 ---
 
@@ -107,16 +109,16 @@ Everything else is either done or Claude Code's job (list at the end).
 | H11 | Legal review per market | after sales (D40) | — |
 | H12 | Fonts | ✅ | done |
 | H13 | WhatsApp Business (Meta) | post-v1, needs a company | — |
-| H14 | App Store Connect: app record, subscriptions, privacy labels, TestFlight | 👤 app record + API key + App Privacy · 🤖 the rest | before TestFlight |
+| H14 | App Store Connect: app record, subscriptions, privacy labels, TestFlight | ✅ app record (6820558484), API key, Pro plans and prices · 👤 App Privacy · 🤖 the rest | before TestFlight |
 | H15 | Open markets | 👤 decision (D40: every market possible) | at your discretion |
 | H16 | Agreements, tax, bank, EU trader, seller name, release Xcode | 👤 · ✅ release Xcode | before subscriptions / EU |
 | H17 | GitHub CLI and push access | ✅ | done |
 | H17-operator | Operator name, address and contact for the legal texts | ✅ | done |
 | H18 | Breach plan duties | 👤 | before the first real professional |
 | H19 | Release-candidate checks on a real iPhone | 👤 | before external TestFlight |
-| H20 | Phone sign-in decision | ✅ decided: Apple only in v1 · 👤 say yes to turning the Phone provider off | now |
+| H20 | Phone sign-in decision | ✅ decided: Apple only in v1 · ✅ Phone provider off (2026-11-25) | done |
 | H21 | Automated WhatsApp and SMS | post-v1, needs a company | — |
-| H22 | Sign in with Apple key (.p8) | 👤 (5 min) then 🤖 | before the first real professional |
+| H22 | Sign in with Apple key (.p8) | ✅ key A4PZ46U4AZ stored, functions deployed (2026-11-25) | done |
 
 ---
 
@@ -145,7 +147,7 @@ login; the console page shows it. **Expected:** a line in `PROGRESS.md` with the
 👤 Two iPhones (iOS 26+, ideally one with Apple Intelligence) signed into the **same Apple ID** with iCloud Drive and
 Keychain on. Follow `docs/spikes/SPIKE-swiftdata-cloudkit.md`: create client + record + photos on A, see them on B; edit
 offline on both; fill the iCloud quota; restore on a fresh install (iCloud Keychain brings the keys back). The 12-word
-recovery key is leaving the everyday path (2026-11-25): test it only as the rescue path, once that change has landed.
+recovery key is out of the everyday path (D63, 94d512bf): test it only as the rescue path.
 Voice is unavailable in v1 (D53); when it ships, run transcription in Portuguese (Brazil) first and record results in
 `docs/spikes/VOICE-LANGUAGE-MATRIX.md`.
 
@@ -191,7 +193,8 @@ published, SPF and return path on `send.mail.bellohub.app`, DMARC `v=DMARC1; p=n
 `EMAIL_API_KEY` exists (version 2, 2026-10-11); `EMAIL_FROM = Bello Hub <agenda@mail.bellohub.app>` in
 `firebase/functions/.env.bello-hub` (commit `2b47bb8`). Real e-mails went out: commit `dc5ffdb` (2026-10-11) changed the
 format after Outlook scored a code e-mail SCL 5 while SPF, DKIM and DMARC passed. Resend's free plan allows 100 e-mails a
-day and 3,000 a month (the reminder the day before, D62, counts too); above that about US$20 a month.
+day and 3,000 a month (the reminder the day before, D62, counts too); above that about US$20 a month. The owner keeps
+the free plan until there are paying customers (D77); monitoring watches the daily send count.
 > **Critical for production (D57):** the e-mail code is the only client verification and e-mail the only automatic channel.
 
 Left:
@@ -274,7 +277,9 @@ apps) and the **API key** (item 3). 👤 or Claude Code in your browser: the **A
 - screenshots per language (from `LocalizationScreenshotUITests`);
 - archive, upload, the internal TestFlight group with you and Mateus, and later the external group.
 Since D59 the plan is verified on the iPhone: no Apple root certificates, no App Store Server Notifications URL and no
-`APPLE_APP_ID` / `APPLE_ENVIRONMENT` are needed. ❓ Whether an app record already exists: the API key settles it.
+`APPLE_APP_ID` / `APPLE_ENVIRONMENT` are needed. ✅ The app record exists (Apple ID 6820558484, primary language English
+(U.S.), SKU com.bellohub; items 2 and 3); the Pro plans, prices, grace period, categories, content rights and age rating
+were created with the API key (`docs/store/README.md`).
 **Expected:** product ids match `Config/App.xcconfig`; `PrivacyInfo.xcprivacy` matches the App Privacy answers.
 
 ### H15 · Open markets
@@ -329,8 +334,8 @@ repository), and keep a short e-mail for professionals ready (facts, data affect
 ### H20 · Phone sign-in
 ✅ **Decided:** v1 is Apple only (no SMS until a company exists, D57). The app shows "Continue with phone" only where the
 provider can send codes (the development provider), so nothing changes in the app.
-👤 One word: Firebase Auth still has the **Phone provider enabled** with a 19-region SMS allow-list (checked 2026-11-25).
-Nothing in v1 uses it, and an enabled provider can be abused for paid SMS. Say "turn it off" and Claude Code does it.
+✅ **Phone provider off:** the owner turned it off in the Firebase console on 2026-11-25 (item 11), so no paid SMS can be
+abused.
 
 ### H21 · Automated WhatsApp and SMS (post-v1, needs a company)
 Meta onboarding requires a **registered business**. Options, cheapest first: (1) **reverse verification**: the page shows
@@ -341,10 +346,10 @@ as in H13); (3) **SMS** (Firebase phone verification or a vendor behind a protoc
 a country allow-list and a budget alert are mandatory). Until then e-mail is the only channel.
 
 ### H22 · Sign in with Apple key
-👤 then 🤖 (item 6). Checked 2026-11-25: `APPLE_SIGNIN_KEY_ID` is empty in `firebase/functions/.env.bello-hub` and the
-secret `APPLE_SIGNIN_PRIVATE_KEY` has only version 1 from 2026-10-09, created with the other placeholders, so it is still
-`unset`. The Apple provider in Firebase Auth is already on. **Expected:** Claude Code stores the key, sets the key id and
-redeploys; deleting an account then revokes the Apple token (D44).
+✅ **Done 2026-11-25 (item 6):** key `A4PZ46U4AZ`; the private key is in Secret Manager `APPLE_SIGNIN_PRIVATE_KEY` of
+`bello-hub`, `APPLE_SIGNIN_KEY_ID` is set in `firebase/functions/.env.bello-hub` (checked 2026-11-26: not empty) and the
+functions were redeployed, so deleting an account revokes the Apple token (D44). The live revoke is a device check
+(wave 5 DV-02). The production project needs the same secret (wave 5 LP-07).
 
 ---
 
@@ -353,18 +358,18 @@ redeploys; deleting an account then revokes the Apple token (D44).
 - **Store URLs that do not exist:** `docs/store/*.md` link `https://bellohub.app/legal/terms` and `/legal/privacy`; the site
   has `/privacy` only, `legal` is a reserved word and `/terms` is not a page. Publish `/terms` (from `legal/terms-dpa`)
   and a `/help` support page (App Store Connect requires a support URL), then fix the store texts.
-- **Headings on the live privacy page** render as text ("## 1. Who we are"): `web/scripts/build-legal.ts` keeps `##` lines
-  as paragraphs.
+- ✅ **Headings on the live privacy page:** `web/scripts/build-legal.ts` renders `##` lines as section headings since
+  w3-legal (cbe3c5a8), and the app's `LegalTextRenderer` does the same.
 - **Storage lifecycle** on `bello-hub.firebasestorage.app` (H4).
 - **Universal links** entitlement `applinks:bellohub.app` (H1), if you want links to open the app.
 - **Stale markers:** `firebase/functions/src/app/createDeps.ts` still says `TODO(HUMAN-H14)` for root certificates (gone since
-  D59) and `TODO(HUMAN-H17)` for the Apple key (it is H22); `docs/store/README.md` still lists root certificates, the
-  preview address and "e-mail confirmations are off until H7"; the "Before the first real client" block in
-  `docs/PROGRESS.md` repeats the old order.
+  D59), `TODO(HUMAN-H17)` for the Apple key (it is H22, done) and `TODO(HUMAN-H7)` (done for dev): wave 5 SV-04.
+  `docs/store/README.md` and the "Before the first real client" block of `docs/PROGRESS.md` were brought up to date
+  in wave 5 (DC-03).
 - With the **API key** (H14): every App Store Connect step except the agreements, the trader declaration and App Privacy.
 - With the **Cloudflare token** (item 5): a bellohub.app mailbox for support and `Reply-To` (D64), DMARC reports, `www`
   redirect.
-- With your **yes**: Phone provider off (H20), PITR and delete protection in production (H4), HSTS preload submission (H6).
+- With your **yes**: PITR and delete protection in production (H4), HSTS preload submission (H6). (Phone provider: off, H20.)
 - Legal texts in every language stay Claude Code's (D41); screenshots come from the UI-test screenshot plan.
 
 ---
