@@ -49,6 +49,7 @@ wide screen.
 | F2-15 | Treatment flow (the visit form, review, photos, voice) | Below the 56 pt glove size this flow is held to: the answer chips (44 pt tall), Take photo and Library (44), the voice button (44), the review card's Keep, Edit and Drop (60-68 x 44), the profession section toggle and the service picker (34) | default, all five | `Screens/TreatmentFlow`: a 56 pt minimum on the flow's controls (a `controlSize` or a `ReachSize.glove` frame in the flow's chip style) |
 | F2-16 | Settings, onboarding and record forms | Menu pickers drawn as the system's 34 pt capsule: add-on minutes, break "applies to", buffer, day-off kind, import column mapping, app language, lock after, service duration and patch-test hours, country | default, all five | `.controlSize(.large)` on the menus, or the menu as the whole row's label (as F2-09) |
 | F2-17 | Import from Contacts, choose contacts | "Select all" answers in 38 x 44 pt | default, en and de | `frame(minWidth: Spacing.touchTarget)` |
+| F2-19 | Plan (More, Subscribe) | Terms of Use and Privacy Policy under the plans are 19 pt text buttons (hit-region audit, reach, and Dynamic Type "partially unsupported"); seen in Arabic, where they sit above the tab bar in the run, the same in every language | default, ar (all) | the plan screen's legal row: `frame(minHeight: Spacing.touchTarget)`, the text font from `Typography` |
 | F2-18 | Import, column mapping | Each column menu's label ("Name, Name") does not contain the column title it shows (Voice Control) | default, all five | the menu's label: the field name then the chosen column as shown |
 
 ## D: Design System components (AX-D)
@@ -72,6 +73,13 @@ list names is therefore named for VoiceOver; whether its visible title is missin
 
 - Record suite at AX5: the record's actions menu is taller than the screen, so Export was not in the tree;
   `chooseRecordMenuItem` now scrolls the menu (AX-A, Support).
+- Clients suite and S12 walk at AX5: the cards above the lazy client list push every row out of the tree;
+  `waitForClientRow` scrolls until one is there.
+- Import suite: Ready's import shortcut is scrolled into view before the tap (back from an import it opened below
+  the fold).
+- Health suite at AX5 in Arabic: the new consent row is below the fold; the walk scrolls to it.
+- Still flaky, not changed: More at AX5, the record-field sheet after the "add field" row leaves the tree while the
+  audit re-lays the lazy list out (run 4; passed in run 2; the suite already retries).
 
 ## Runs
 
@@ -80,4 +88,5 @@ list names is therefore named for VoiceOver; whether its visible title is missin
 | 1 | Onboarding, Home, Calendar, Clients, Record, Health, Inbox, Appointment, TreatmentFlow (stopped before Clients AX5 and TreatmentFlow) | five, both | test-Full-20261126-162834 |
 | 2 | Clients, TreatmentFlow, Account, BookingSetup, Import, More, Services, Design catalog, S12 walk (stopped in the catalog at AX5) | five, both (S12 in en) | test-Full-20261126-173426 (staged output) |
 | 3 | Onboarding, Home, Calendar, Clients, Record, Appointment, Design catalog, LargerText, CommonTasks (`-uiDark`), with the sweep's refinements | en, de, ar, both | test-Full-20261126-193830 |
+| 4 | TreatmentFlow, More, BookingSetup, Import, Services, Account, Health, Inbox, time-zone notice, S12 walk | en, de, ar, both | test-Full-20261126-204036 |
 

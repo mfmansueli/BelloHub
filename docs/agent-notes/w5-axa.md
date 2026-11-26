@@ -16,7 +16,7 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 | `CommonTasksAccessibilityUITests` | done | second commit | run 3 with `-uiDark`: 4 of 5 green; T7 passes on "iPhone 17e" (and ClientsUITests with it) but not on "iPhone 18 Pro", where no second text field ever takes focus: a simulator state, not the test (see below) |
 | `scripts/check-accessibility.sh` in `test.sh fast`, `check-warnings.sh`; baseline `scripts/accessibility-baseline.txt` | done | second commit | `--self-test` |
 | `scripts/accessibility-report.py` (groups the `A11Y-FINDING` lines of a bundle, or of a stopped run's staged output) | done | | |
-| Findings list for F1 and F2: docs/plans/accessibility-findings.md (F1-02, F1-03; F2-01..05, F2-08..18; D-01; four withdrawn), the same ids in `AccessibilityFindings.known` | done | | report runs 1 and 2 (all 17 suites, five localizations, both sizes) |
+| Findings list for F1 and F2: docs/plans/accessibility-findings.md (F1-02, F1-03; F2-01..05, F2-08..19; D-01; four withdrawn), the same ids in `AccessibilityFindings.known` | done | | report runs 1 and 2 (all 17 suites, five localizations, both sizes) |
 
 ## Decisions
 

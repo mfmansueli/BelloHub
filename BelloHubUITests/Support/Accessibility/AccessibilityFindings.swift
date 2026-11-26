@@ -56,7 +56,8 @@ enum AccessibilityFindings {
                 + "|workplace.countryPicker"
         ),
         KnownFinding(id: "F2-17", screen: "choose contacts", rule: "reach", element: "importClients.selectAllButton"),
-        KnownFinding(id: "F2-18", screen: "mapping", rule: "label.labelInName", element: "importClients.mapping.")
+        KnownFinding(id: "F2-18", screen: "mapping", rule: "label.labelInName", element: "importClients.mapping."),
+        KnownFinding(id: "F2-19", screen: "plan", rule: "hitRegion|reach|dynamicType", element: "plan.legal.")
     ]
 
     /// D: the Design System's own components, in the catalog.
