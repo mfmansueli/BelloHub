@@ -6,13 +6,15 @@
 import SwiftUI
 
 /// Where her data lives (this iPhone, her iCloud, the booking server), the lock and its timing, photos, lock-screen
-/// names, the export, retention, the optional backup key (an advanced item with no status or warning, D63), the legal
-/// texts and the no-analytics promise.
+/// names, the export, retention, Advanced (the optional backup key with no status or warning, D63, and Replace form key,
+/// `PrivacyAdvancedSection`), the legal texts and the no-analytics promise.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel
     /// The key id of her booking-form key (docs/06 section 3.2): the page shows the same code in its footer, so she
     /// can check that her clients seal their forms to this iPhone's key. Nil while the vault is locked.
     private let inboxKeyID: String?
+    /// For "Replace form key"; nil in previews without a booking server.
+    private let publishing: PublishingService?
 
     @Environment(\.locale) private var locale
     /// Optional so previews without the tab router still build; the app always provides one.
@@ -24,9 +26,10 @@ struct PrivacyContentView: View {
 
     init(
         lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
-        inboxKeyID: String? = nil
+        inboxKeyID: String? = nil, publishing: PublishingService? = nil
     ) {
         self.inboxKeyID = inboxKeyID
+        self.publishing = publishing
         _viewModel = State(initialValue: PrivacyViewModel(
             lock: lock, notifications: notifications, localization: localization
         ))
@@ -42,7 +45,7 @@ struct PrivacyContentView: View {
                 lockSection
                 photosAndNames
                 clientData
-                advanced
+                PrivacyAdvancedSection(publishing: publishing, showsReplace: inboxKeyID != nil)
                 legal
             }
             .padding(.horizontal, Spacing.gutter)
@@ -94,23 +97,6 @@ struct PrivacyContentView: View {
             Form key \(keyID). Your booking form shows the same code at the bottom.
             """
         ).localized(in: locale)
-    }
-
-    /// The 12 words, out of the everyday path (D63): her key is in her iCloud Keychain, so they matter only on an
-    /// iPhone that cannot get it from there. No status and no warning, just what it is for.
-    private var advanced: some View {
-        SettingsSection(title: "privacy.section.advanced") {
-            ListCard(dividerInset: 72) {
-                NavigationLink(value: MoreRoute.recoveryKey) {
-                    MoreRow(
-                        icon: .key, tint: .neutral, title: Text("privacy.recoveryKey"),
-                        subtitle: Text("privacy.recoveryKey.subtitle"), showsChevron: true
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("privacy.recoveryKeyRow")
-            }
-        }
     }
 
     private var lockSection: some View {

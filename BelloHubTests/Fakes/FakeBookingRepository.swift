@@ -22,6 +22,8 @@ actor FakeBookingRepository: BookingRepository {
     private(set) var profiles: [PublishProfileRequest] = []
     private(set) var availabilities: [PublishAvailabilityRequest] = []
     private(set) var inboxKeys: [InboxPublicKey] = []
+    /// The `compromised` flag of each `updateInboxKey`, in order.
+    private(set) var compromisedFlags: [Bool] = []
     private var delay: Duration?
     private var servedKeyOverride: InboxPublicKey?
     private(set) var servedKeyReads = 0
@@ -80,6 +82,7 @@ actor FakeBookingRepository: BookingRepository {
     func updateInboxKey(_ key: InboxPublicKey, compromised: Bool) async throws {
         try await enter("updateInboxKey", key.keyId)
         inboxKeys.append(key)
+        compromisedFlags.append(compromised)
     }
 
     /// What the page serves: the last published key, or `servedKeyOverride` (a server that swapped it). Not recorded

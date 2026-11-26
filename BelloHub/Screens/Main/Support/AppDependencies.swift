@@ -104,7 +104,8 @@ struct AppDependencies {
             treatmentTools: TreatmentTools.make(),
             publishing: PublishingService(
                 repository: RemoteBookingRepository(client: client),
-                source: publishingSource(vault: vault, keys: keyManager, session: session), defaults: defaults
+                source: publishingSource(vault: vault, keys: keyManager, session: session), keys: keyManager,
+                defaults: defaults
             ),
             subscription: subscription,
             recoveryKey: RecoveryKeyService(keyManager: keyManager),
@@ -212,7 +213,8 @@ struct AppDependencies {
             treatmentTools: TreatmentTools.make(),
             publishing: PublishingService(
                 repository: uiTestBookingServer(options: options),
-                source: publishingSource(vault: vault, keys: keyManager, session: session), defaults: defaults,
+                source: publishingSource(vault: vault, keys: keyManager, session: session), keys: keyManager,
+                defaults: defaults,
                 debounce: .milliseconds(300), retryDelays: [.seconds(2)]
             ),
             subscription: subscription,
