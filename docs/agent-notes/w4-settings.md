@@ -1,6 +1,6 @@
 # w4-settings: agent notes
 
-Branch `flow/w4-settings` (from `flow-completeness`, merged back in at 3f00a08d before the final run). Area: business
+Branch `flow/w4-settings` (from `flow-completeness`, merged back in at 3f00a08d and again at 20a9c208 before the final run). Area: business
 settings (docs/flows/business-settings.md), plus JOURNEY-07 and the settings line of JOURNEY-20.
 
 ## Items
@@ -74,7 +74,18 @@ Reused without change: `clientForm.discard.{title,confirm,keep}`, `registration.
 
 ## Tests
 
-TEST_RESULTS_PLACEHOLDER
+Final run, 2026-11-26, after merging flow-completeness (20a9c208) and the test fix 2d69794e:
+
+- `scripts/test.sh fast`: 2850 passed, 0 failed.
+- `scripts/test.sh only` AccountUITests/testHelpAnswersOpenTheirScreens, AccountUITests/testPlanScreenAndPaywall,
+  MoreUITests/testTrimmingQuickAnswersAndCancellingAnEditorWithChanges: 3 passed.
+- `scripts/check-strings.sh --final`: passed (2836 keys, 14 localizations).
+- `scripts/test-firebase.sh unit`: 1041 passed (redirect contract, 9062ec43; nothing in firebase/ changed after it).
+
+2d69794e fixed what the first run after the merge caught: the two no-show lines expected the old JOURNEY-07 wording;
+the Availability test compared whole appointments while the save stamps `updatedAt` (now by id); the Help test looked
+for a tab identifier the system tab bar does not expose (now `app.tab(1)`); the restore row sits below the answers in
+a medium sheet (now scrolled into view first).
 
 ## Left
 
