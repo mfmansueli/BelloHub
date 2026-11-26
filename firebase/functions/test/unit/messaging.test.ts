@@ -281,10 +281,32 @@ describe('push payloads (docs/11 section 7)', () => {
       data: { kind: 'booking', id: 'abc', event: 'new' },
       apns: {
         headers: { 'apns-push-type': 'alert', 'apns-priority': '5' },
-        payload: { aps: { alert: { locKey: 'push.booking.new' }, sound: 'default' } }
+        payload: { aps: { alert: { locKey: 'push.booking.new' }, sound: 'default', contentAvailable: true } }
       }
     });
     expect(JSON.stringify(message)).not.toMatch(/loc-?args|title|body/i);
+  });
+
+  it('wakes the app for a booking made, moved or cancelled, and not for a request or the other kinds (JOURNEY-03)', () => {
+    for (const event of ['new', 'moved', 'cancelled'] as const) {
+      const message = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event });
+      expect(message.apns?.payload?.aps.contentAvailable).toBe(true);
+      expect(message.apns?.headers?.['apns-push-type']).toBe('alert');
+      expect(message.data?.alerted).toBeUndefined();
+    }
+    for (const input of [
+      { kind: 'booking', id: 'b1', event: 'request' },
+      { kind: 'bookingLate', id: 'b1' },
+      { kind: 'bookingConfirmed', id: 'b1' },
+      { kind: 'rescheduleRequest', id: 'r1' },
+      { kind: 'waitlist', id: '' }
+    ] satisfies PushMessage[]) {
+      expect(buildFcmMessage('token-123', input).apns?.payload?.aps.contentAvailable).toBeUndefined();
+    }
+    const quiet = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event: 'cancelled', passive: true });
+    expect(quiet.apns?.payload?.aps).toEqual({
+      alert: { locKey: 'push.booking.cancelled' }, contentAvailable: true, 'interruption-level': 'passive'
+    });
   });
 
   it('makes a wake-up only mailbox push silent: background, no alert, no sound', () => {

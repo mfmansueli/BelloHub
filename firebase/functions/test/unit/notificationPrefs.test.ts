@@ -112,7 +112,8 @@ describe('passive, urgent and mailbox push payloads', () => {
   it('sends a passive alert with no sound and the passive interruption level', () => {
     const aps = buildFcmMessage('token-123', { kind: 'booking', id: 'b1', event: 'new', passive: true }).apns?.payload?.aps;
 
-    expect(aps).toEqual({ alert: { locKey: 'push.booking.new' }, 'interruption-level': 'passive' });
+    // A new booking also wakes the app (JOURNEY-03); passive changes only how it rings.
+    expect(aps).toEqual({ alert: { locKey: 'push.booking.new' }, contentAvailable: true, 'interruption-level': 'passive' });
   });
 
   it('puts the time-sensitive level on the aps dictionary itself, never passive', () => {

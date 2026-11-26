@@ -53,6 +53,23 @@ struct NotificationPlannerTests {
         #expect(notification.kind == .nextVisit)
         #expect(notification.fireDate == TestClock.date("2026-10-01 14:45"))
         #expect(notification.id == "bello.nextVisit.\(visit.id.uuidString)")
+        #expect(notification.userInfo[PlannedNotification.bookingIDKey] == nil, "a visit she booked has no booking id")
+    }
+
+    @Test("An online booking's next-visit alert carries its booking id, so a move or a cancel can find it (JOURNEY-03)")
+    func nextVisitCarriesTheBooking() throws {
+        var visit = makeVisit(start: TestClock.date("2026-10-01 15:00"))
+        visit.bookingID = "bk-7"
+        let notification = try #require(plan(visits: [visit], prefs: prefs()).first)
+        #expect(notification.userInfo[PlannedNotification.bookingIDKey] == "bk-7")
+
+        let pending = [
+            OutdatedVisitAlerts.Pending(identifier: notification.id, bookingID: "bk-7"),
+            OutdatedVisitAlerts.Pending(identifier: "bello.nextVisit.other", bookingID: "bk-8"),
+            OutdatedVisitAlerts.Pending(identifier: "bello.dailySummary.2026-10-01", bookingID: "bk-7"),
+            OutdatedVisitAlerts.Pending(identifier: "other.app.thing", bookingID: "bk-7")
+        ]
+        #expect(OutdatedVisitAlerts.identifiers(bookingID: "bk-7", pending: pending) == [notification.id])
     }
 
     @Test("Visits that do not hold time, are over, or start inside the lead are not announced",
