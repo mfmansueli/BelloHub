@@ -170,6 +170,14 @@ Create a subfolder only when there is a file for it. A small feature can be just
 - Release must also compile: debug/preview data sits behind `#if DEBUG`.
 - Parallel sessions each use their own git worktree. Never create simulators or DerivedData folders outside the repo; clean up temp files when a session ends.
 
+### Disk space (don't fill the Mac)
+
+Sessions filled this Mac's disk on 2026-11-26 (one `build/` of several GB per worktree, about 35 worktrees). The same rules as Cue Studio:
+- Never call `xcodebuild` directly or create DerivedData outside the checkout's `build/DerivedData`: always `scripts/build.sh` / `scripts/test.sh`.
+- Never create simulators or download iOS runtimes. Parallel UI tests make at most 2 clones and the script deletes them; outside the script, finish with `xcrun simctl --set testing delete all`.
+- **At the end of every round** (and whenever free space is low) run `scripts/clean-worktrees.sh`: it removes only worktrees whose branch is fully merged and clean (the branch stays), the simulator test clones, and logs/results older than a day; anything unmerged is kept and listed.
+- At the end of a session, delete what you created outside the repo (temp folders, captures, big logs).
+
 ## 8. Definition of done (checklist for every feature)
 
 - [ ] `Screens/<Feature>/` with View (+ ViewModel if there is state or IO)
