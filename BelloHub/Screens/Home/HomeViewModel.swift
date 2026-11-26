@@ -25,13 +25,27 @@ final class HomeViewModel {
     private let publishing: PublishingService?
     /// Her clients' messages, synced with the inbox on pull to refresh (HOME-09); nil in tests of the local part.
     private let mailbox: MailboxService?
+    /// The free-registration count and the plan, for the card once 3 or fewer are left (FT-12); nil in tests of the
+    /// agenda part.
+    private let registration: ClientRegistrationService?
+    private let subscription: (any SubscriptionStatusProviding)?
+    private let nudges: any RegistrationNudgeStoring
+    /// When she put the registration card away, per count left.
+    private(set) var nudgeDismissals: [RegistrationNudge.Dismissal]
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, inbox: BookingSyncService? = nil, permissions: PermissionService? = nil,
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
-        mailbox: MailboxService? = nil, prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
+        mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
+        subscription: (any SubscriptionStatusProviding)? = nil,
+        nudges: any RegistrationNudgeStoring = DefaultsRegistrationNudgeStore(),
+        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
     ) {
+        self.registration = registration
+        self.subscription = subscription
+        self.nudges = nudges
+        nudgeDismissals = nudges.load()
         self.settings = settings
         self.bookingSetup = bookingSetup
         self.inbox = inbox
@@ -75,6 +89,18 @@ final class HomeViewModel {
     var showsPageOffer: Bool {
         publishing.map { HomePageOffer.shows($0.state) } ?? false
     }
+
+    /// The free-registration card (`RegistrationNudge.homeCard`), or nil: with a plan, before the plan is known, with
+    /// more than 3 free registrations left, or put away for this count.
+    func registrationCard(now: Date) -> RegistrationNudge.Card? {
+        guard let registration, let subscription else { return nil }
+        return RegistrationNudge.homeCard(
+            registration.usage, planKnown: subscription.knowsPlan, dismissals: nudgeDismissals, now: now
+        )
+    }
+
+    /// How many registrations are free, for the card's "Your 10 free registrations are used".
+    var registrationLimit: Int { registration?.usage.limit ?? RegistrationQuota.freeLimit }
 
     /// Records still owed: completed bookings with nothing written, and drafts (`RecordPending`).
     func records(now: Date) -> RecordPending {
@@ -128,6 +154,12 @@ final class HomeViewModel {
 
     /// The system dialog, asked now that a visit is coming or her page is online; when she agrees, the visit reminders
     /// are scheduled at once.
+    /// "Not now" on the registration card: away until fewer are left (or, once all are used, for a while).
+    func dismissRegistrationCard(_ card: RegistrationNudge.Card, now: Date) {
+        nudgeDismissals = RegistrationNudge.dismissing(card, in: nudgeDismissals, now: now)
+        nudges.save(nudgeDismissals)
+    }
+
     func turnOnNotifications() {
         Task {
             guard await permissions?.request(.notifications) == .granted else { return }
