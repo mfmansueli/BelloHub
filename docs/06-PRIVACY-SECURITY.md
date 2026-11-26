@@ -120,7 +120,7 @@ entropy E (128 bits, SecRandomCopyBytes)  ──▶  12-word BIP-39 phrase (Engl
 | New iPhone, iCloud Keychain **off** or Apple ID changed | Records are encrypted and unreadable until she types the 12 words in the restore screen; then everything decrypts. Without the words the data is **unrecoverable by design**. |
 | Lost phone, recovery key saved | Restore as above. Pending envelopes still decrypt (inbox key regenerated from the same seed). |
 | No words saved and no key from iCloud Keychain | Unrecoverable. Bello cannot help; said plainly but calmly on the Backup key screen and in Help ("Bello Hub never sees this key and cannot recover it"), never as a warning in the everyday path (D61). |
-| She rotates the inbox key (v1: model and tests only, no UI) | New generation `g+1` becomes current; old generations stay for pending items. |
+| She rotates the inbox key (Privacy > Advanced > Replace form key, marked as a compromise, D51) | New generation `g+1` becomes current after the server took it; the generation number is a second Keychain item next to the seed (`seed.v1.inboxGeneration`, same sync), so a new iPhone publishes the same key; old generations stay for pending items; a page serving a later generation of hers is adopted before the first publish. |
 | Advanced Data Protection on/off | Works either way; recommend ADP in `Privacy` help text as optional. |
 
 ### 4.4 At-rest protections on the device

@@ -1,7 +1,7 @@
 rules_version = '2';
 
-// The real rules (dev target; tested on the emulators only, never deployed to the existing project `bello-hub`,
-// whose rules are firebase/rules/prod/firestore.rules: deny all).
+// The real rules: tested on the emulators, deployed to the dev project `bello-hub` with `--project dev` (D43, D78).
+// firebase/rules/prod/firestore.rules is the deny-all set a new production project starts with (H4).
 //
 // Principle (docs/06-PRIVACY-SECURITY.md section 7, docs/11-BACKEND-FIREBASE.md section 5):
 //   * deny by default; the Admin SDK in Cloud Functions bypasses these rules and does every write;
