@@ -6,6 +6,7 @@
 //
 // It refuses to run against anything but the local emulators. Idempotent: running it again changes nothing.
 import { createPrivateKey, createPublicKey } from 'node:crypto';
+import { writeFileSync } from 'node:fs';
 
 import { getAuth } from 'firebase-admin/auth';
 
@@ -103,6 +104,11 @@ await call('publishAvailability', mariaAvailability(), idToken);
 // on them). The token is any string of 20+ characters: the emulator never talks to FCM.
 const deviceToken = process.env.SEED_DEVICE_TOKEN;
 if (deviceToken) await call('registerDevice', { fcmToken: deviceToken, platform: 'ios', locale: 'pt-BR' }, idToken);
+// SV-05: the e2e-local story plays her side of a waiting-list offer (offerWaitlistSlot) with her emulator ID token. The
+// file lives in the repository's build/ folder and scripts/e2e-local.sh deletes it on exit; the token only opens the
+// local emulators (project demo-bellohub).
+const ownerTokenFile = process.env.SEED_OWNER_TOKEN_FILE;
+if (ownerTokenFile) writeFileSync(ownerTokenFile, idToken, { mode: 0o600 });
 
 process.stdout.write(
   [
