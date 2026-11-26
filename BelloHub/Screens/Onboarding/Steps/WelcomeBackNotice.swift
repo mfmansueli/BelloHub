@@ -1,0 +1,46 @@
+//
+//  WelcomeBackNotice.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// ENTRY-05, on About you when the server already knows her account: this iPhone has no records, they are on her
+/// other iPhone and in its backup, and her address stays hers if she starts here. The link opens Apple's page on
+/// restoring a backup (the app cannot do it: iOS restores a backup only while it sets the iPhone up).
+struct WelcomeBackNotice: View {
+    /// `bellohub.app/ana`, or nil when the server has no address for her yet.
+    let link: String?
+
+    @Environment(\.locale) private var locale
+
+    /// Apple's article "Restore your iPhone from a backup"; it opens in the reader's language.
+    private static let restoreHelpURL = URL(string: "https://support.apple.com/118105")
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            InlineNotice(style: .info, title: Text("onb.welcomeBack.title"), message: Text(message))
+            if let url = Self.restoreHelpURL {
+                Link(destination: url) { Text("onb.welcomeBack.restore") }
+                    .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                    .frame(minHeight: Spacing.touchTarget)
+                    .accessibilityIdentifier("onboarding.welcomeBack.restoreLink")
+            }
+        }
+        .accessibilityIdentifier("onboarding.welcomeBack")
+    }
+
+    private var message: String {
+        guard let link else {
+            return String(localized: LocalizedStringResource("onb.welcomeBack.message", locale: locale))
+        }
+        let address = BidiIsolate.wrapLeftToRight(link)
+        return LocalizedStringResource(
+            "onb.welcomeBack.messageWithLink",
+            defaultValue: """
+                This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup \
+                to bring them here, or start again below. Your booking link \(address) stays yours.
+                """
+        ).resolved(in: locale)
+    }
+}

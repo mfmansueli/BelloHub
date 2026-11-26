@@ -169837,6 +169837,366 @@
         }
       }
     },
+    "onb.welcomeBack.message" : {
+      "comment" : "Setup, About you, welcome back notice: her records stay on the old iPhone and in its backup (iOS restores a backup only while setting the iPhone up). The setup below starts a new, empty workspace.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد سجلات على هذا الـ iPhone بعد. السجلات موجودة على الـ iPhone الآخر وفي نسخته الاحتياطية: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem iPhone sind noch keine Daten. Sie liegen auf deinem anderen iPhone und in seinem Backup: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su copia de seguridad: restaura esa copia para traerlos aquí o empieza de nuevo abajo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone n’a encore aucune fiche. Elles sont sur votre autre iPhone et dans sa sauvegarde : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे आपके दूसरे iPhone और उसके बैकअप में हैं: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone ini belum punya catatan. Catatanmu ada di iPhone lamamu dan cadangannya: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone non ha ancora schede. Sono sull’altro iPhone e nel suo backup: ripristina quel backup per portarle qui, oppure ricomincia qui sotto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem registros. Eles estão no seu outro iPhone e no backup dele: restaure esse backup para trazê-los para cá ou comece de novo abaixo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem registos. Estão no outro iPhone e na respetiva cópia de segurança: restaure essa cópia para os trazer para aqui ou comece de novo abaixo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone’da henüz kayıt yok. Kayıtlarınız diğer iPhone’unuzda ve onun yedeğinde: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın."
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.messageWithLink" : {
+      "comment" : "Setup, About you, welcome back notice, when the server has her address: %@ is the link as she reads it (bellohub.app/maria).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا توجد سجلات على هذا الـ iPhone بعد. السجلات موجودة على الـ iPhone الآخر وفي نسخته الاحتياطية: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Auf diesem iPhone sind noch keine Daten. Sie liegen auf deinem anderen iPhone und in seinem Backup: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This iPhone has no records yet. They are on your other iPhone and in its backup: restore that backup to bring them here, or start again below. Your booking link %@ stays yours."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su copia de seguridad: restaura esa copia para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone todavía no tiene registros. Están en tu otro iPhone y en su respaldo: restaura ese respaldo para traerlos aquí o empieza de nuevo abajo. Tu enlace de reservas %@ sigue siendo tuyo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cet iPhone n’a encore aucune fiche. Elles sont sur votre autre iPhone et dans sa sauvegarde : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे आपके दूसरे iPhone और उसके बैकअप में हैं: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iPhone ini belum punya catatan. Catatanmu ada di iPhone lamamu dan cadangannya: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan bookingmu %@ tetap milikmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo iPhone non ha ancora schede. Sono sull’altro iPhone e nel suo backup: ripristina quel backup per portarle qui, oppure ricomincia qui sotto. Il tuo link di prenotazione %@ resta tuo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem registros. Eles estão no seu outro iPhone e no backup dele: restaure esse backup para trazê-los para cá ou comece de novo abaixo. Seu link de agendamento %@ continua sendo seu."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este iPhone ainda não tem registos. Estão no outro iPhone e na respetiva cópia de segurança: restaure essa cópia para os trazer para aqui ou comece de novo abaixo. O link de marcação %@ continua a ser seu."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu iPhone’da henüz kayıt yok. Kayıtlarınız diğer iPhone’unuzda ve onun yedeğinde: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır."
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.restore" : {
+      "comment" : "Setup, welcome back notice: link to Apple's support article on restoring an iPhone from a backup.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "طريقة استعادة نسخة احتياطية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "So stellst du ein Backup wieder her"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to restore a backup"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "How to restore a backup"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo restaurar una copia de seguridad"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo restaurar un respaldo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cómo restaurar un respaldo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Comment restaurer une sauvegarde"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप कैसे रिस्टोर करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cara memulihkan cadangan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Come ripristinare un backup"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como restaurar um backup"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Como restaurar uma cópia de segurança"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yedek nasıl geri yüklenir"
+          }
+        }
+      }
+    },
+    "onb.welcomeBack.title" : {
+      "comment" : "Setup, About you: notice title when the server already knows this account (a reinstall or a new iPhone without her backup). Gender-neutral.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا بالعودة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Willkommen zurück"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcome back"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Welcome back"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Qué bien verte de nuevo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Qué bueno verte de nuevo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Qué bueno verte de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bon retour"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर से स्वागत है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Selamat datang kembali"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Che bello rivederti"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Que bom ter você de volta"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá de novo"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekrar hoş geldiniz"
+          }
+        }
+      }
+    },
     "onlineBooking.status.failed" : {
       "comment" : "Client edit / no-show history: the booking server refused her online-booking change for this client; a Try again button follows.",
       "extractionState" : "manual",

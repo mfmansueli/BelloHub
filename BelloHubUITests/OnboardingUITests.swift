@@ -125,4 +125,23 @@ final class OnboardingUITests: XCTestCase {
         second.tapButton("locked.unlockButton")
         XCTAssertTrue(second.staticTexts["home.greeting"].waitForExistence(timeout: 5))
     }
+
+    /// ENTRY-05: the server already knows the account (`-uiOnline returning`), so About you says welcome back, where
+    /// her records are, and that her address stays hers; a first day (`-uiOnline fake`) says nothing.
+    func testAReturningProfessionalIsWelcomedBack() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning"])
+        app.createAccount()
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+
+        let notice = app.element("onboarding.welcomeBack")
+        XCTAssertTrue(notice.waitForExistence(timeout: 10), "no welcome back for a known account")
+        XCTAssertTrue(app.links["onboarding.welcomeBack.restoreLink"].exists, "no way to read how to restore")
+
+        let first = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "fake"])
+        first.createAccount()
+        XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        XCTAssertFalse(
+            first.element("onboarding.welcomeBack").waitForExistence(timeout: 3), "a first day is welcomed back"
+        )
+    }
 }

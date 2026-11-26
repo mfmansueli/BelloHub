@@ -69,7 +69,8 @@ struct LaunchOptions: Equatable {
     /// `scripted` replaces the camera with one that "takes" a generated picture (a simulator has no camera).
     var uiCamera: String?
     /// `fake` makes the booking server an in-memory fake, so a UI test can go online and see the real states without
-    /// network. Without it a UI-test launch has no server at all (publishing says "not online").
+    /// network. Without it a UI-test launch has no server at all (publishing says "not online"). `returning` is the
+    /// same fake for an account the server already knows (her address `maria`, ENTRY-05).
     var uiOnline: String?
     /// `fixtures` fills the in-memory inbox server (`UITestInboxRepository`) with a booking request, a new booking, a
     /// reschedule request, a waitlist and a sealed health form addressed to the test key, so the inbox screens can be

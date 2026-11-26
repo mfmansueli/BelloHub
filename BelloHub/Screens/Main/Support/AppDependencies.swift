@@ -240,7 +240,11 @@ struct AppDependencies {
 
     /// No network in a UI test: either the in-memory fake server (`-uiOnline fake`) or none at all.
     private static func uiTestBookingServer(options: LaunchOptions) -> any BookingRepository {
-        options.uiOnline == "fake" ? UITestBookingRepository() : OfflineBookingRepository()
+        switch options.uiOnline {
+        case "fake": UITestBookingRepository()
+        case "returning": UITestBookingRepository(slug: "maria")
+        default: OfflineBookingRepository()
+        }
     }
 
     /// The inbox of a UI-test launch: the in-memory inbox server when `-uiInbox` names a scenario, none otherwise.
