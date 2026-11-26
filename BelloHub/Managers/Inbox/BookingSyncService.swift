@@ -292,24 +292,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
         persist()
     }
 
-    /// She looked at a booking's last change: it leaves the "new" list.
-    func markSeen(bookingID: String) {
-        guard let booking = snapshot.booking(id: bookingID) else { return }
-        snapshot.seenUpdates[bookingID] = booking.updatedAt
-        persist()
-    }
-
-    func markAllSeen() {
-        for booking in snapshot.bookings { snapshot.seenUpdates[booking.id] = booking.updatedAt }
-        persist()
-    }
-
-    /// She looked at a paused client's try (JOURNEY-07): it leaves Alerts until the client tries again.
-    func markAttemptSeen(id: String) {
-        guard let attempt = snapshot.attempts.first(where: { $0.id == id }) else { return }
-        snapshot.seenUpdates[InboxSnapshot.attemptSeenKey(id)] = attempt.lastAt
-        persist()
-    }
 }
 
 // MARK: - Outcomes

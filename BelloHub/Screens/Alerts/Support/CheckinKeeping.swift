@@ -34,8 +34,8 @@ enum CheckinKeeping {
         let trimmed = note?.trimmingCharacters(in: .whitespacesAndNewlines)
         return ClientCheckin(
             id: id, clientID: placement.clientID, appointmentID: placement.appointmentID,
-            recordID: placement.recordID, sentAt: sentAt(message), photoID: placement.photoID, sourceID: message.id, feeling: CheckinFeeling(rawValue: feeling) ?? .fallback,
-            note: trimmed?.isEmpty == false ? trimmed : nil
+            recordID: placement.recordID, sentAt: sentAt(message), photoID: placement.photoID, sourceID: message.id,
+            feeling: CheckinFeeling(rawValue: feeling) ?? .fallback, note: trimmed?.isEmpty == false ? trimmed : nil
         )
     }
 

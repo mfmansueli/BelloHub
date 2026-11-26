@@ -39,8 +39,21 @@ final class MainNavigation {
 
     /// Selects the destination's tab and shows its screen on top of that tab's root.
     func open(_ destination: NotificationDestination, now: Date = Date()) {
+        let path = path(for: destination.screen, now: now)
+        switch destination.tab {
+        case .home: homePath = path
+        case .clients: clientsPath = path
+        case .calendar: calendarPath = path
+        case .alerts: alertsPath = path
+        case .more: morePath = []
+        }
+        selection = destination.tab
+    }
+
+    /// The screens pushed for a destination; a focus, a day or a sheet over the profile is set on the way.
+    private func path(for screen: NotificationDestination.Screen?, now: Date) -> NavigationPath {
         var path = NavigationPath()
-        switch destination.screen {
+        switch screen {
         case .agenda(let route): path.append(route)
         case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
         case .incident(let clientID, let incidentID):
@@ -50,14 +63,7 @@ final class MainNavigation {
         case .calendarToday: calendarDay = now
         case nil: break
         }
-        switch destination.tab {
-        case .home: homePath = path
-        case .clients: clientsPath = path
-        case .calendar: calendarPath = path
-        case .alerts: alertsPath = path
-        case .more: morePath = []
-        }
-        selection = destination.tab
+        return path
     }
 
     /// Shows `day` in the Calendar tab, on its day view, with nothing pushed above it.

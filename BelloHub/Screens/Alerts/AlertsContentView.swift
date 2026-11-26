@@ -106,19 +106,7 @@ struct AlertsContentView: View {
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
-            if !activity.isEmpty {
-                BookingActivityCards(
-                    activity: activity, formatters: formatters, hasWaitlist: inbox.hasOpenTime,
-                    onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
-                    onMessage: { agendaSheet = .message(appointmentID: $0) }
-                )
-            }
-            if !attempts.isEmpty {
-                BookingAttemptCards(
-                    alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
-                    onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
-                )
-            }
+            bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime)
             if !mailbox.isEmpty {
                 MailboxAlertCards(alerts: mailbox, formatters: formatters, onAction: handle)
             }
@@ -152,6 +140,25 @@ struct AlertsContentView: View {
             list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
             attention: attention, activity: activity, attempts: attempts
         ))
+    }
+
+    /// What happened to her bookings online: the clients' own changes, then paused clients' tries (JOURNEY-07).
+    @ViewBuilder
+    private func bookingNews(activity: BookingActivity, attempts: [BookingAttemptAlert], hasWaitlist: Bool)
+        -> some View {
+        if !activity.isEmpty {
+            BookingActivityCards(
+                activity: activity, formatters: formatters, hasWaitlist: hasWaitlist,
+                onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
+                onMessage: { agendaSheet = .message(appointmentID: $0) }
+            )
+        }
+        if !attempts.isEmpty {
+            BookingAttemptCards(
+                alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
+                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
+            )
+        }
     }
 
     // MARK: - From your clients
