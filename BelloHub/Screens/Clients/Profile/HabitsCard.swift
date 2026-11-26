@@ -6,10 +6,12 @@
 import SwiftUI
 
 /// "Habits": what the professional's own history says about this client, in neutral words (D13). Private to her, and
-/// labelled so. Every number comes from `HabitsCalculator`; a row whose value is not known yet is left out.
+/// labelled so. Every number comes from `HabitsCalculator`; a row whose value is not known yet is left out. With
+/// no-shows, that row opens their history (4.11, CLI-07).
 struct HabitsCard: View {
     let habits: ClientHabits
     let source: ClientSource
+    var clientID: UUID?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
@@ -17,7 +19,23 @@ struct HabitsCard: View {
         ListCard(dividerInset: Spacing.md) {
             row("clientProfile.habits.visits", value: Text(verbatim: habits.visits.formatted(.number.locale(locale))))
             row("clientProfile.habits.cancelled", value: count(habits.cancelled))
-            row("clientProfile.habits.noShows", value: count(habits.noShows))
+            if let clientID, habits.noShows > 0 {
+                NavigationLink(value: AgendaRoute.noShowHistory(clientID: clientID)) {
+                    HStack(spacing: Spacing.sm) {
+                        row("clientProfile.habits.noShows", value: count(habits.noShows))
+                        Image(icon: .forward)
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Palette.ink2)
+                            .padding(.trailing, Spacing.md)
+                            .accessibilityHidden(true)
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("clientProfile.habits.noShowsLink")
+            } else {
+                row("clientProfile.habits.noShows", value: count(habits.noShows))
+            }
             row("clientProfile.habits.lateCancellations", value: count(habits.lateCancellations))
             if let weeks = habits.returnsEveryWeeks {
                 row("clientProfile.habits.comesBack", value: Text(LocalizedStringResource(

@@ -5,8 +5,9 @@
 
 import SwiftUI
 
-/// Where she is in a series of sessions ("Skin barrier repair, session 3 of 6, every 4 weeks"). Informational: the
-/// session plan screen (4.8) is the calendar stage's, so there is no chevron and no tap until it exists.
+/// Where she is in a series of sessions ("Skin barrier repair, session 3 of 6, every 4 weeks"). The record wraps it in
+/// a
+/// link to the session plan screen (4.8), so it carries the chevron (CLI-07).
 struct SessionPlanCard: View {
     let plan: ClientProfileSnapshot.ActivePlan
     let formatters: Formatters
@@ -25,12 +26,14 @@ struct SessionPlanCard: View {
                     .font(Typography.meta)
             }
             Spacer(minLength: 0)
+            Image(icon: .forward)
+                .font(.system(size: 13, weight: .semibold))
+                .accessibilityHidden(true)
         }
         .foregroundStyle(Palette.sageText)
         .padding(Spacing.md)
         .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("clientProfile.plan")
     }
 
     private var progress: LocalizedStringResource {

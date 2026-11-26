@@ -17,6 +17,8 @@ struct ClientProfileSnapshot: Equatable, Sendable {
     let habits: ClientHabits
     let lastVisit: Appointment?
     let nextAppointment: Appointment?
+    /// Her visit today, booked, under way or just done: the day the record's next step is to write it (CLI-20).
+    var todayAppointment: Appointment?
     let plan: ActivePlan?
     /// Her consent notes and health forms, newest first, for the record's "Documents" section.
     var consents: [ConsentRecord] = []

@@ -25,6 +25,11 @@ enum ClientProfileBuilder {
             habits: HabitsCalculator.habits(for: client.id, appointments: own, now: now, calendar: calendar),
             lastVisit: own.filter { $0.status == .completed }.max { $0.startsAt < $1.startsAt },
             nextAppointment: own.filter { $0.status.holdsTime && $0.startsAt >= now }.min { $0.startsAt < $1.startsAt },
+            todayAppointment: own
+                .filter {
+                    ($0.status.holdsTime || $0.status == .completed) && calendar.isDate($0.startsAt, inSameDayAs: now)
+                }
+                .min { $0.startsAt < $1.startsAt },
             plan: activePlan(plans: input.plans, appointments: own, calendar: calendar),
             consents: input.consents.sorted { $0.effectiveDate > $1.effectiveDate },
             forms: input.forms.sorted { ($0.signedAt ?? .distantPast) > ($1.signedAt ?? .distantPast) }

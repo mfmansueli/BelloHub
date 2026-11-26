@@ -29,13 +29,18 @@ struct ClientsTabView: View {
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var sheet: Sheet?
+    /// "Save and book": New appointment opens for this client once the new-client sheet is gone (one sheet at a time).
+    @State private var booksNext: UUID?
     // Why here: the phone normalizer needs the region table, and this is the one place that reads it for the tab.
     @State private var regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
 
     var body: some View {
         NavigationStack(path: pathBinding) {
             ClientsView(
-                vault: vault, profile: profile, onAdd: { sheet = .newClient }, onImport: { sheet = .importClients }
+                vault: vault, profile: profile, onAdd: { sheet = .newClient }, onImport: { sheet = .importClients },
+                onOpenWinBack: { path.append(AgendaRoute.winBack) },
+                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) },
+                onBook: { agendaSheet = .newAppointment(clientID: $0, startsAt: nil) }
             )
             .navigationDestination(for: ClientsRoute.self) { destination($0) }
             .recordDestinations()
@@ -44,7 +49,7 @@ struct ClientsTabView: View {
         .recordSheet(item: $recordSheet)
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
-        .sheet(item: $sheet) { sheet in
+        .sheet(item: $sheet, onDismiss: openPendingBooking) { sheet in
             switch sheet {
             case .newClient: newClient
             case .importClients: ImportClientsView(onViewClients: { self.sheet = nil })
@@ -84,8 +89,8 @@ struct ClientsTabView: View {
             ClientKnowledgeView(
                 clientID: clientID, vault: vault, registrar: registration, onFinish: { path.removeLast() }
             )
-        case .health(let clientID):
-            ClientHealthView(clientID: clientID)
+        case .health(let clientID, let formID):
+            ClientHealthView(clientID: clientID, formID: formID)
         }
     }
 
@@ -97,8 +102,19 @@ struct ClientsTabView: View {
                 sheet = nil
                 path.append(ClientsRoute.profile(clientID: existingID))
             },
-            onViewClients: { sheet = nil }
+            onViewClients: { sheet = nil },
+            onSaveAndBook: { clientID in
+                booksNext = clientID
+                sheet = nil
+                path.append(ClientsRoute.profile(clientID: clientID))
+            }
         )
+    }
+
+    private func openPendingBooking() {
+        guard let clientID = booksNext else { return }
+        booksNext = nil
+        agendaSheet = .newAppointment(clientID: clientID, startsAt: nil)
     }
 
     // MARK: - Where each ending goes

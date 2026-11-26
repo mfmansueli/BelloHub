@@ -104,6 +104,34 @@ final class ClientsUITests: XCTestCase {
         XCTAssertEqual(name.label, "Bia Souza")
     }
 
+    /// CLI-18, CLI-20, CLI-24: "Save and book" saves the client and opens New appointment for her; her record, with
+    /// nothing booked, leads with Book next visit; her row in the list books with a swipe.
+    func testSaveAndBookOpensNewAppointmentForTheNewClient() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.openClientsTab()
+        app.tapButton("clients.addButton")
+        app.type("Bia Souza", intoField: "newClient.nameField")
+        app.type("11981234410", intoField: "newClient.phoneField")
+        app.type("11981234410", intoField: "newClient.confirmPhoneField")
+        app.tapButton("newClient.saveAndBookButton")
+
+        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10), "no New appointment")
+        app.tapButton("newAppointment.cancelButton")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 10), "her profile is behind it")
+        XCTAssertTrue(app.buttons["clientRecord.next.bookButton"].exists, "nothing booked: Book leads")
+        XCTAssertTrue(app.buttons["clientRecord.registerButton"].exists, "Register visit stays at hand")
+
+        app.goBack()
+        let row = app.clientRows.firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        row.swipeLeft()
+        let book = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'clients.row.book.'")).firstMatch
+        XCTAssertTrue(book.waitForExistence(timeout: 5), "no Book on the row")
+        book.tap()
+        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10))
+    }
+
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
