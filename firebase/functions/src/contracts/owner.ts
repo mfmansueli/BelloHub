@@ -161,6 +161,20 @@ export const updateBookingByOwner = {
   output: z.strictObject({ endsAt: Instant })
 };
 
+/**
+ * JOURNEY-04: her close of a visit that came from her link reaches the server: Mark completed, a close in Visits to close,
+ * a no-show (`completed`, `noShow`), or her undo of that close right after it (`reopened`). The server stores only the
+ * booking's `status` (and `updatedAt`): never what was done in the visit, a note, a record, a reason or anything from her
+ * client's file (docs/06). A `noShow` here is the visit's state only; the client's count stays with `markNoShow`, per phone.
+ */
+export const closeBookingByOwner = {
+  input: z.strictObject({
+    bookingId: DocId,
+    outcome: z.enum(['completed', 'noShow', 'reopened'])
+  }),
+  output: z.strictObject({ status: z.enum(['completed', 'noShow', 'confirmed']) })
+};
+
 /** D62-8: she marks that the client confirmed she is coming. */
 export const markClientConfirmed = {
   input: z.strictObject({ bookingId: DocId }),

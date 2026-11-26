@@ -145,6 +145,50 @@
       "additionalProperties": false
     }
   },
+  "closeBookingByOwner": {
+    "access": "owner",
+    "input": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "bookingId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "noShow",
+            "reopened"
+          ]
+        }
+      },
+      "required": [
+        "bookingId",
+        "outcome"
+      ],
+      "additionalProperties": false
+    },
+    "output": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "completed",
+            "noShow",
+            "confirmed"
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
   "confirmPresence": {
     "access": "token",
     "input": {
