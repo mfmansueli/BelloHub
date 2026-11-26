@@ -132,11 +132,17 @@ describe('a paused client tries to book (SV-03)', () => {
   });
 
   it('leaves nothing for a try with no proof (Confirm on WhatsApp) or a page paused for everyone', async () => {
+    // D82: a WhatsApp request proves no phone, so the page answers as for anyone (a request she confirms); her app sees
+    // the limit on the request.
     const hash = await anaAtTheLimit();
     await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
     await refs(env.deps.db).profile(pro.slug).update({ whatsappE164: '+5511900000000' });
     const unproven = await book(env, pro, { startsAt: '2026-10-02T17:00:00.000Z', verification: { method: 'whatsapp' }, client: { ...ANA, email: 'ana@example.com' } });
-    expect(unproven.status).toBe('paused');
+    expect(unproven.status).toBe('pendingApproval');
+    expect(unproven).not.toHaveProperty('cause');
+    const request = await bookingDoc(env, asBooked(unproven).bookingId);
+    expect(request.noShowLimitReached).toBe(true);
+    expect(request.phoneUnproven).toBe(true);
     expect(await attempt(hash)).toBeUndefined();
 
     await refs(env.deps.db).profile(pro.slug).update({ 'booking.acceptingBookings': false });

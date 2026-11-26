@@ -13,7 +13,9 @@ import { deviceTokenHash } from '../lib/trustedDevices.js';
  * JOURNEY-08 (SV-02): a returning browser learns a per-client pause before it spends the e-mail code. The answer is about
  * the client the trusted-device token was issued to (its phone hash), never about a number the caller typed, so it
  * cannot be used to test whether a phone is paused. An unknown, expired or foreign token answers `{ paused: false }`, as
- * if nothing were known: the page goes on to the usual code, and createBooking still decides (5.8).
+ * if nothing were known: the page goes on to the usual code, and createBooking still decides (5.8). D82: the token's
+ * phone is the one typed when it was issued, so the answer speaks of that client only when the token's address is one
+ * proven for her (`emailHashes`); otherwise it is `{ paused: false }` too.
  */
 export const checkBookingGate = defineUseCase({
   name: 'checkBookingGate',
@@ -33,6 +35,7 @@ export const checkBookingGate = defineUseCase({
     ]);
     const policy = dataOf<AvailabilityDoc>(availabilitySnap)?.noShow;
     const contact = dataOf<ContactDoc>(contactSnap);
+    if (!(contact?.emailHashes ?? []).includes(device.emailHash)) return { paused: false };
     const stopped = contact?.onlineBookingStopped ?? false;
     const paused =
       policy !== undefined &&

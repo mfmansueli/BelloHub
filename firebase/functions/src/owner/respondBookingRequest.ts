@@ -7,7 +7,7 @@ import { ensureAccountExists } from '../lib/account.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bumpCalendarLock, readCalendarLock } from '../lib/calendar.js';
-import { writeContact, writeRegistration } from '../lib/contacts.js';
+import { withEmailHash, writeContact, writeRegistration } from '../lib/contacts.js';
 import type { AccountDoc, ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
 import { profileFor } from '../lib/movedSlug.js';
@@ -72,7 +72,15 @@ export const respondBookingRequest = defineUseCase({
         uid,
         booking.data.phoneHash,
         contact,
-        { registered: true, ...(registrationId ? { registrationId } : {}), bookingCount: (contact?.bookingCount ?? 0) + 1 },
+        {
+          registered: true,
+          ...(registrationId ? { registrationId } : {}),
+          bookingCount: (contact?.bookingCount ?? 0) + 1,
+          // D82: her approval says who this is, so an address the client proved (by code or device) joins her record.
+          ...(booking.data.emailHash && booking.data.verification !== 'whatsapp'
+            ? { emailHashes: withEmailHash(contact?.emailHashes, booking.data.emailHash) }
+            : {})
+        },
         now
       );
       const unverified = booking.data.verification === 'whatsapp';

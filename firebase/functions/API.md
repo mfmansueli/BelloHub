@@ -396,6 +396,16 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   client only (her limit with "Pause online booking", or "Stop online booking") to a call with a proof (code, device,
   personal link) leaves a note in `bookingAttempts` and pushes `bookingAttempt` (section 7); the answer to the page does
   not change.
+- **A typed phone is a hint, never an identity (D82, SEC-05).** The page acts on what the server knows about the phone
+  (one of her clients, her no-show limit, a stop) only when the call proves it is that client: a `phone` (SMS) token, a
+  personal link of a booking whose phone was proven, or an `email` proof / `device` token for an address already proven
+  for that client (`contacts.emailHashes`: the address of the booking that made her the client, of a booking with an SMS
+  code, or of a request she approved; at most 3). Otherwise the visitor is answered as a new client whatever the phone
+  is (no `paused`, no `personal`), so no answer reveals anything about the person behind a number. Such a booking is
+  stored with `phoneUnproven: true` (section 8): the app asks her before filing it under a client with that number. It
+  still carries `noShowLimitReached` when the phone is at her limit, a phone already registered is never counted again
+  (it waits as `newClient`, never behind the plan), and the no-show marks keep counting per phone. A `whatsapp` request
+  proves nothing, so it is always answered this way.
 Errors: `INVALID_ARGUMENT`, `NOT_FOUND`, `NOT_ALLOWED` (`whatsapp` without her number), `VERIFICATION_FAILED`,
 `VERIFICATION_REQUIRED` (`device` only), `CONFLICT` (idempotency key reused with a different request), `RATE_LIMITED`.
 
@@ -458,7 +468,8 @@ Errors: `NOT_FOUND`, `TOKEN_EXPIRED`. Limits: 60/min per token, 120/min per IP.
 
 ### 5.12 `confirmPresence`, `reportLate`, `cancelBooking`, `rescheduleBooking`, `requestReschedule`  (token)
 ```ts
-confirmPresence:    req { token }                                     res { clientConfirmedAt: Instant }
+confirmPresence:    req { token; client?: { email?; phone? } }       res { clientConfirmedAt: Instant; email?; phone? }
+                    // D82: `client` only fills in an address or phone the booking lacks; it never replaces one
 reportLate:         req { token; minutes: 10 | 15 | 20 | 30 }         res { lateByMinutes: number; reportedAt: Instant }
 cancelBooking:      req { token; reason?: string /* <= 200 */; acceptLateWarning?: boolean }
                     res { status: "cancelled"; isLateCancellation: boolean }
@@ -484,7 +495,8 @@ req: { token: Token; serviceId?: Uuid; addOnIds?: Uuid[]; startsAt: Instant; ide
 res: same as createBooking
 ```
 The client is a known one (the token proves it): no new verification, no "new client" approval. A pause, the no-show
-action and a stopped client still apply. If the request repeats the original service and add-ons, its guest count is
+action and a stopped client still apply. D82: a link of a booking stored with `phoneUnproven` proves no more than that
+booking did (it is answered as 5.8 answers an unproven phone). If the request repeats the original service and add-ons, its guest count is
 preserved; changing the offer resets guests to zero.
 
 ### 5.14 `getFormContext`  (token)  -> Cl-4, Cl-5, Cl-7
@@ -558,7 +570,8 @@ Limits: 20/hour per IP.
 Before the e-mail code, a browser holding a trusted-device token for this page (5.8) asks whether online booking is
 paused for the client that token was issued to: the no-show limit with "Pause online booking", or booking she stopped
 for that client by hand. Only that client is answered (the token's phone hash), never a typed number, so the call
-cannot test phones. A page paused for everyone is already on `getPublicPage` and is not repeated here.
+cannot test phones. D82: and only when the token's address is one proven for that client (`contacts.emailHashes`);
+otherwise `{ paused: false }`. A page paused for everyone is already on `getPublicPage` and is not repeated here.
 ```ts
 req: { slug: Slug, device: { token: Token, email: Email } }
 res: { paused: boolean, cause?: "noShows" }   // cause only when the no-show limit is the reason (as 5.8 paused)
@@ -938,7 +951,7 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
-| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `createdAt`, `updatedAt`, `purgeAt` |
+| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `createdAt`, `updatedAt`, `purgeAt` |
 | `inbox/{uid}/items/{itemId}` | owner | `kind`, `bookingId`, `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |

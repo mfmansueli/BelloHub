@@ -19,6 +19,7 @@ interface Identity {
   serviceId: string;
   addOnIds: string[];
   guests: number;
+  phoneUnproven?: boolean;
 }
 
 /**
@@ -51,7 +52,7 @@ export const rebook = defineUseCase({
       client: identity.client,
       idempotencyKey: input.idempotencyKey,
       origin: 'rebook',
-      proof: { kind: 'token' },
+      proof: { kind: 'token', ...(identity.phoneUnproven ? { phoneUnproven: true } : {}) },
       ipHash: ctx.ipHash
     });
   }
@@ -77,6 +78,8 @@ async function identify(deps: Deps, token: string, now: number): Promise<Identit
     client: booking.data.client,
     serviceId: booking.data.serviceId,
     addOnIds: booking.data.addOns.map((addOn) => addOn.id),
-    guests: booking.data.guestCount
+    guests: booking.data.guestCount,
+    // D82: a link of a booking whose phone nobody proved proves no more than that booking did.
+    ...(booking.data.phoneUnproven ? { phoneUnproven: true } : {})
   };
 }

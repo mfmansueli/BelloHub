@@ -285,6 +285,11 @@ export interface BookingDoc extends TimingFields {
    */
   verification?: 'whatsapp';
   reference?: string;
+  /**
+   * D82: nothing proved the phone is the client's (no SMS code, and no e-mail already proven for that phone): the app
+   * asks her before filing the visit under a client with that number. Absent: proven.
+   */
+  phoneUnproven?: true;
   /** SEC-06: an unverified request only, the keyed hash of the caller's address (/64 for IPv6); one waits per address. */
   requestIpHash?: string;
   pendingExpiresAt?: Timestamp;
@@ -411,6 +416,12 @@ export interface ContactDoc {
   registered: boolean;
   registrationId?: string;
   bookingCount: number;
+  /**
+   * D82: keyed hashes of the addresses proven for this client (an e-mail code or trusted device on a booking that made
+   * her the client, a booking with an SMS code, or a request she approved). Only these let the page treat a visitor
+   * who typed this phone as this client.
+   */
+  emailHashes?: string[];
   lastIntakeAt?: Timestamp;
   marks: { id: string; at: Timestamp; kind: NoShowMark['kind'] }[];
   noShowResetAt?: Timestamp;
