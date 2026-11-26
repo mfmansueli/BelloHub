@@ -66,6 +66,7 @@
   "bk2.pickError": "Choose a service first.",
   "bk2.title": "Choose a service",
   "bk2.with": "with {name}",
+  "bk4.hold": "We keep the time you pick for a few minutes while you finish. If someone else books it first, you will see the next free times, and what you typed stays.",
   "bk4.noTimesEnd": "No free times left. Bookings are open until {date}.",
   "bk4.noTimesMonth": "No free times this month. Try the next one.",
   "bk4.offer.gone.text": "The time {name} kept for you has expired or was booked by someone else. You can still choose another free time.",

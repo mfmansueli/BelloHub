@@ -223,7 +223,10 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         canNext={canNext}
       />
 
-      <div aria-live="polite" aria-busy={load.status === 'loading' ? 'true' : 'false'}>
+      {/* Not a live region: a screen reader read the whole list of times as one run-together line every time it
+          loaded (found by the Guidepup test, screen-reader.test.tsx). The calendar's status line says it is looking,
+          an error is an alert, and "no free times" is a status of its own. */}
+      <div aria-busy={load.status === 'loading' ? 'true' : 'false'}>
         {load.status === 'error' ? (
           <div class="stack">
             <ErrorNotice error={load.error} />
@@ -234,7 +237,7 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
         ) : load.status === 'loading' ? (
           <div class="skeleton skeleton-block" />
         ) : noneThisMonth ? (
-          <p class="lead" data-testid="no-times">
+          <p class="lead" role="status" data-testid="no-times">
             {canNext ? t('bk4.noTimesMonth') : t('bk4.noTimesEnd', { date: format.longDateOf(horizonEnd) })}
           </p>
         ) : day === null ? null : (
@@ -244,6 +247,13 @@ export function TimeStep({ profile }: { profile: PublicProfile }): JSX.Element |
           </div>
         )}
       </div>
+
+      {/* No countdown (2.2.1): one calm line that the time is kept and nothing she typed is lost if it goes. */}
+      {load.status === 'ready' && !noneThisMonth ? (
+        <p class="foot-note" data-testid="hold-note">
+          {t('bk4.hold')}
+        </p>
+      ) : null}
 
       <p class="foot-note" data-testid="zone-note">
         {t('bk4.zone', { place })}

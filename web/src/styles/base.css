@@ -53,6 +53,9 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   background: var(--bg);
+  /* WCAG 2.4.11: a field that takes focus near the bottom scrolls clear of the sticky action bar. Screen measures the
+     bar and keeps --bar-block-size current (Layout.tsx); without a bar it is 0. */
+  scroll-padding-block-end: calc(var(--bar-block-size, 0px) + var(--space-sm));
 }
 
 body {

@@ -63,6 +63,7 @@
   "bk2.pickError": "Pilih layanan terlebih dahulu.",
   "bk2.title": "Pilih layanan",
   "bk2.with": "bersama {name}",
+  "bk4.hold": "Kami menyimpan waktu yang Anda pilih selama beberapa menit selagi Anda menyelesaikan. Jika orang lain memesannya lebih dulu, Anda akan melihat waktu kosong berikutnya, dan yang sudah Anda ketik tetap ada.",
   "bk4.noTimesEnd": "Tidak ada lagi jam kosong. Pemesanan dibuka sampai {date}.",
   "bk4.noTimesMonth": "Tidak ada jam kosong bulan ini. Lihat bulan berikutnya.",
   "bk4.offer.gone.text": "Waktu yang disimpan {name} untuk Anda sudah habis atau sudah dipesan orang lain. Anda masih bisa memilih waktu kosong lainnya.",
