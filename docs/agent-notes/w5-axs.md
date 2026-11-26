@@ -15,7 +15,9 @@ docs/plans/accessibility-excellence.md §2.9, §4 (human pass), §5 slice S and 
 | H23 in docs/14 | done | docs commit | n/a |
 | Section-6 decisions as D-rows (docs/02 D85 to D94) and this slice's D95, D96 | done | docs commit | n/a |
 
-Merge of `flow-completeness`: nothing new on it since 8d6efa86 (the branch already contains it), so fast stands.
+Merge of `flow-completeness` (w5-axw, 4fa78e40) in 3c98bb66: one conflict, the wave-5 rows AX-W and AX-S, both kept.
+After the merge: fast 3158/3158, `test-web.sh quick` green (after `npm ci` for AX-W's new Guidepup dependency),
+`info-pages.spec.ts` + axe "public pages" 18/18, `check-strings --final` green.
 Also green: `scripts/test-web.sh quick` after every web change, `scripts/test-firebase.sh unit` (1067), `check-strings --final`.
 
 ## Files outside AX-S ownership touched (one line each)
