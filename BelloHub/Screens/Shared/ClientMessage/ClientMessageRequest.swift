@@ -20,7 +20,7 @@ struct ClientMessageRequest: Hashable, Sendable {
         /// "Send health form" (D62-6): the client's own link opened on the health form, carried by a visit booked on
         /// her booking page (`appointmentID` when sent from that visit, else the client's next one).
         case healthForm(appointmentID: UUID?)
-        /// "Send your booking link" on the record of a client never seen yet (CLI-18): her booking page, to book herself.
+        /// "Send your booking link" on the record of a never-seen client (CLI-18): her booking page, to book herself.
         case bookingLink
     }
 
