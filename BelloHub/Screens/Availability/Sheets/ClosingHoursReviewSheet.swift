@@ -84,6 +84,8 @@ struct ClosingHoursReviewSheet: View {
         }
         .frame(minHeight: 56)
         .listRowBackground(Palette.surface)
+        // A container of its own, so the row's id does not cover the Move button's (found by the UI test).
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("availability.review.visit.\(visit.id.uuidString)")
     }
 

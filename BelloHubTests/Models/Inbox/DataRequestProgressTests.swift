@@ -109,4 +109,14 @@ struct DataRequestProgressTests {
         #expect(progress.deletion(pending: [id]) == .waiting)
         #expect(progress.deletion(pending: []) == .confirmed)
     }
+
+    @Test("SEC-04: whether the typed number was hers on file is kept with the deletion and survives a relaunch")
+    func typedPhoneOnFileIsKept() throws {
+        var progress = DataRequestProgress()
+        progress.noteDeletion(at: now, serverActions: [], typedPhoneOnFile: true)
+        let read = try JSONDecoder().decode(DataRequestProgress.self, from: try JSONEncoder().encode(progress))
+        #expect(read.typedPhoneOnFile == true)
+        let older = try JSONDecoder().decode(DataRequestProgress.self, from: Data("{}".utf8))
+        #expect(older.typedPhoneOnFile == nil, "a progress saved before reads, with no Tell to the typed number")
+    }
 }

@@ -17,10 +17,12 @@ struct ClientHistorySection: View {
     let onOrganizePhotos: () -> Void
     /// Opens a reaction note (WORK-03).
     var onOpenIncident: (Incident) -> Void = { _ in }
+    /// The check-ins she kept from the client (FT-10), newest first.
+    var checkins: [ClientCheckin] = []
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
-            if timeline.entries.isEmpty, timeline.unlinkedPhotos.isEmpty {
+            if timeline.entries.isEmpty, timeline.unlinkedPhotos.isEmpty, checkins.isEmpty {
                 EmptyState(
                     icon: .document, title: "clientRecord.history.empty.title",
                     message: "clientRecord.history.empty.message"
@@ -51,6 +53,7 @@ struct ClientHistorySection: View {
                     ForEach(rest) { entry in row(entry) }
                 }
             }
+            if !checkins.isEmpty { ClientCheckinsCard(checkins: checkins, formatters: formatters) }
         }
         // A container, so the identifier names the section and leaves the cards inside it their own: without it the
         // last visit's card was renamed "clientRecord.history" and the UI tests could not find it.

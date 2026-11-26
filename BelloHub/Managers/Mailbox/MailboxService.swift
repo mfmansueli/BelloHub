@@ -190,7 +190,7 @@ final class MailboxService {
             guard var message = MailboxMessage.decode(
                 plaintext, kind: kind, id: item.id, bookingId: item.bookingId, receivedAt: item.createdAt
             ) else { return record(item, .badPayload) }
-            message.match = try? await resolver.match(for: message)
+            if let finding = try? await resolver.find(for: message) { message.apply(finding) }
             messages.append(message)
             forget(item.id)
             await announce(message)
@@ -210,15 +210,17 @@ final class MailboxService {
         }
     }
 
-    /// The booking the form answers names the client; a schema-1 form from a booking the phone no longer has may
-    /// still match by the name it carried.
+    /// SEC-03: filed by itself only through her own visit of the booking the server tied to the item (`item.bookingId`;
+    /// another id inside the envelope leaves it unmatched). Who it only looks like waits for her to confirm (D82).
     private func processIntake(_ plaintext: Data, item: MailboxItem) async {
         guard let payload = try? IntakePayload.decode(plaintext) else { return record(item, .badPayload) }
         guard vault.repository != nil else { return }
+        guard payload.bookingId.isEmpty || payload.bookingId == item.bookingId else { return record(item, .unmatched) }
         do {
-            let bookingID = payload.bookingId.isEmpty ? item.bookingId : payload.bookingId
-            guard let clientID = try await resolver.match(bookingID: bookingID, name: payload.clientName)?.clientID
-            else { return record(item, .unmatched) }
+            let finding = try await resolver.find(bookingID: item.bookingId, name: payload.clientName)
+            guard let clientID = finding.match?.clientID else {
+                return record(item, .unmatched, likely: finding.likely?.clientID)
+            }
             await importIntake(payload, item: item, clientID: clientID)
         } catch {
             errorMessage = BookingSyncService.text(for: error)
@@ -261,9 +263,9 @@ final class MailboxService {
     /// Messages that arrived before their visit or client was on the phone are matched again on every sync.
     private func matchMessages() async {
         for message in messages where message.match == nil {
-            guard let found = try? await resolver.match(for: message),
+            guard let found = try? await resolver.find(for: message),
                   let index = messages.firstIndex(where: { $0.id == message.id }) else { continue }
-            messages[index].match = found
+            messages[index].apply(found)
         }
     }
 
@@ -300,9 +302,10 @@ final class MailboxService {
         if !deliveredAlerts.isEmpty { serverDidAlert() }
     }
 
-    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason) {
+    private func record(_ item: MailboxItem, _ reason: UndecryptableItem.Reason, likely: UUID? = nil) {
         undecryptable.removeAll { $0.id == item.id }
-        undecryptable.append(UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now()))
+        let entry = UndecryptableItem(id: item.id, kind: item.kind, reason: reason, at: now(), likelyClientID: likely)
+        undecryptable.append(entry)
         persist()
     }
 
@@ -370,11 +373,10 @@ extension MailboxService {
         persist()
     }
 
-    /// Nothing named the client of a check-in or a request, and she chose her: the card now opens that record. In
-    /// memory, like the message.
+    /// She chose the client of a check-in or a request (or confirmed who it looked like, D82). In memory.
     func assign(messageID: String, to clientID: UUID) {
         guard let index = messages.firstIndex(where: { $0.id == messageID }) else { return }
-        messages[index].match = MailboxClientMatch(clientID: clientID)
+        messages[index].apply(MailboxClientFinding(match: MailboxClientMatch(clientID: clientID)))
     }
 
     /// A health form that matched no client: she chose the client, so it is opened again and imported into that

@@ -12,6 +12,33 @@ final class ClientsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
+    /// FT-12: with 8 of the 10 free registrations used, Home's card says 2 are left and opens Plan, and "Not now" puts
+    /// it away; the Clients list starts with the counter, which opens Plan too.
+    func testTheFreeRegistrationCounterOnHomeAndClientsOpensPlan() {
+        let app = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"]
+        )
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        let card = app.element("home.registrationCard")
+        XCTAssertTrue(card.waitForExistence(timeout: 8), "no registration card with 2 left")
+        XCTAssertTrue(app.element("home.registrationCard.title").label.contains("2 free registrations left"))
+        app.bringIntoView(app.buttons["home.registrationCard.plansButton"])
+        app.tapButton("home.registrationCard.plansButton")
+        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5), "Plan did not open")
+        app.tapButton("paywall.closeButton")
+        app.bringIntoView(app.buttons["home.registrationCard.dismissButton"])
+        app.tapButton("home.registrationCard.dismissButton")
+        XCTAssertTrue(app.waitUntilGone(card), "Not now left the card")
+
+        app.openClientsTab()
+        let counter = app.element("clients.registrationLine.counter")
+        XCTAssertTrue(counter.waitForExistence(timeout: 5), "no counter on the Clients list")
+        XCTAssertTrue(counter.label.contains("8 of 10 free registrations used"), counter.label)
+        app.tapButton("clients.registrationLine.plansButton")
+        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5), "Plan did not open from Clients")
+        app.tapButton("paywall.closeButton")
+    }
+
     func testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile() {
         let app = XCUIApplication.launchedOnHome()
         app.openClientsTab()

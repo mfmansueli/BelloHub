@@ -5,7 +5,8 @@
 
 import Foundation
 
-/// The one follow-up queue (routine-a item 5): visit reminders, unfinished visits, check-ins after a visit, returns
+/// The one follow-up queue (routine-a item 5): visit reminders, unfinished visits, reaction notes she wants to follow
+/// up (JOURNEY-14), check-ins after a visit, returns
 /// due, clients who did not come back and birthdays, in one list grouped by client. Every reason of a client stays on
 /// her row (nothing is lost by grouping); the row's main action is its most urgent reason. Suggestions she snoozed,
 /// dismissed or marked as sent leave the active list and wait in `setAside`. Booking requests are not here: they need
@@ -31,6 +32,8 @@ struct FollowUpQueue: Equatable, Sendable {
         var closings: [VisitClosing]
         var now: Date
         var calendar: Calendar
+        /// Reaction notes with "Follow up" on (JOURNEY-14).
+        var followUpNotes: [IncidentFollowUpMark] = []
     }
 
     /// How far back a completed visit still suggests a check-in: today and yesterday.
@@ -61,7 +64,8 @@ struct FollowUpQueue: Equatable, Sendable {
         // Not back replaces Return due for the same client (JOURNEY-09): one reason, one message, not two lines that
         // both say "come back soon" and stay "Ready to send" after the win-back went.
         let awayIDs = Set(away.map(\.clientID))
-        let items = reminders(input) + unfinished(input) + postVisits(input, clients: byID)
+        let items = reminders(input) + unfinished(input) + reactions(input, clients: byID)
+            + postVisits(input, clients: byID)
             + returns(input).filter { !awayIDs.contains($0.clientID) } + away + birthdays(input)
         let delivered = items.map { withDelivery($0, input: input) }
         var active: [FollowUpItem] = []
@@ -104,6 +108,19 @@ struct FollowUpQueue: Equatable, Sendable {
             item.recordID = closing.id
             item.appointmentID = closing.appointmentID
             item.serviceName = closing.serviceName
+            return item
+        }
+    }
+
+    /// Each note that still asks for a follow-up, until she turns it off in the note; an archived client is left out.
+    private static func reactions(_ input: Input, clients: [UUID: Client]) -> [FollowUpItem] {
+        input.followUpNotes.filter(\.needsFollowUp).compactMap { note -> FollowUpItem? in
+            guard let client = clients[note.clientID], !client.isArchived else { return nil }
+            var item = FollowUpItem(
+                kind: .reactionFollowUp, clientID: client.id, occurrence: "reaction:\(note.id)", due: note.occurredAt,
+                reason: .reactionFollowUp(occurredAt: note.occurredAt)
+            )
+            item.incidentID = note.id
             return item
         }
     }

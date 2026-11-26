@@ -13,6 +13,8 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var bookings: [IncomingBooking]
     private(set) var requests: [RescheduleRequest]
     private(set) var waitlist: [WaitlistRequest]
+    /// JOURNEY-07: the tries of paused clients the server keeps.
+    private(set) var attempts: [BookingAttempt] = []
     /// Every write fails with this until set back to nil (reads keep working, like a flaky write path).
     private var writeFailure: BookingRepositoryError?
     private var approvalOutcome: BookingRequestOutcome = .confirmed
@@ -43,6 +45,10 @@ actor FakeInboxRepository: InboxRepository {
 
     func setWriteFailure(_ error: BookingRepositoryError?) {
         writeFailure = error
+    }
+
+    func setAttempts(_ attempts: [BookingAttempt]) {
+        self.attempts = attempts
     }
 
     /// What approving a booking request answers (`.needsSubscription` for D42).
@@ -88,6 +94,8 @@ actor FakeInboxRepository: InboxRepository {
 
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest] { requests }
     func waitlist(uid: String) async throws -> [WaitlistRequest] { waitlist }
+
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt] { attempts }
 
     func mailboxItems(uid: String) async throws -> [MailboxItem] {
         try read("mailboxItems")

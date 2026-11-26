@@ -47,6 +47,8 @@ struct ClientsTabView: View {
             .agendaDestinations()
         }
         .recordSheet(item: $recordSheet)
+        .onAppear(perform: showRequestedRecordSheet)
+        .onChange(of: navigation?.clientsRecordSheet) { showRequestedRecordSheet() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
         .sheet(item: $sheet, onDismiss: openPendingBooking) { sheet in
@@ -111,6 +113,13 @@ struct ClientsTabView: View {
                 path.append(ClientsRoute.profile(clientID: clientID))
             }
         )
+    }
+
+    /// A tapped reminder asked for a note over the client it pushed (JOURNEY-14): shown here, then cleared.
+    private func showRequestedRecordSheet() {
+        guard let requested = navigation?.clientsRecordSheet else { return }
+        navigation?.clientsRecordSheet = nil
+        recordSheet = requested
     }
 
     private func openPendingBooking() {

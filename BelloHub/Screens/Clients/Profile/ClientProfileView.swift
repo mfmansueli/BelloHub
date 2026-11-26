@@ -28,6 +28,7 @@ struct ClientProfileView: View {
     /// Whether she has a booking link, for "Send your booking link"; nil in previews.
     @Environment(BookingSetupService.self) private var bookingSetup: BookingSetupService?
     @Environment(\.locale) private var locale
+    @Environment(\.dismiss) private var dismiss
 
     init(
         clientID: UUID, vault: VaultService, profile: ProfileService, onOpen: @escaping (ClientsRoute) -> Void,
@@ -73,8 +74,10 @@ struct ClientProfileView: View {
         if let snapshot = viewModel.snapshot {
             overview(snapshot)
         } else if viewModel.isMissing {
+            // A deleted or merged client leaves nothing to do here: the one step is back where she came from (FT-11).
             EmptyState(
-                icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message")
+                icon: .user, title: Text("clientProfile.missing.title"), message: Text("clientProfile.missing.message"),
+                actionTitle: "clientProfile.missing.back", action: { dismiss() }
             )
             .accessibilityIdentifier("clientProfile.missing")
             .frame(maxHeight: .infinity)
@@ -202,7 +205,8 @@ struct ClientProfileView: View {
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
                 onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
                 onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
-                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) }
+                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
+                checkins: viewModel.snapshot?.checkins ?? []
             )
         case .photos:
             ClientPhotosSection(

@@ -28,6 +28,35 @@ struct BookingActivityTests {
         #expect(BookingActivity.kind(of: makeChange("e") { $0.lateByMinutes = 10 }) == .late)
     }
 
+    @Test("A move then a confirmation reads confirmed; a confirmation then a move reads moved (JOURNEY-19)")
+    func lastChangeWins() {
+        let confirmedAfter = makeChange("a") {
+            $0.rescheduleCount = 1
+            $0.clientConfirmedAt = $0.updatedAt.addingTimeInterval(-1)
+        }
+        let movedAfter = makeChange("b") {
+            $0.rescheduleCount = 1
+            $0.clientConfirmedAt = $0.updatedAt.addingTimeInterval(-3_600)
+        }
+        #expect(BookingActivity.kind(of: confirmedAfter) == .confirmed)
+        #expect(BookingActivity.kind(of: movedAfter) == .moved)
+    }
+
+    @Test("A booking at her no-show limit says so and offers her client's no-show history (JOURNEY-07)")
+    func atNoShowLimit() throws {
+        let clientID = UUID()
+        let booking = makeChange("a") { $0.noShowLimitReached = true }
+        let activity = BookingActivity.make(
+            changes: [booking], visitIDs: [:], clientIDs: [booking.client.phone: clientID], now: TestClock.now
+        )
+        let item = try #require(activity.items.first)
+        #expect(item.atNoShowLimit && item.clientID == clientID)
+        #expect(BookingActivity.followUp(for: item, hasWaitlist: true) == .noShowLimit(clientID: clientID))
+        let plain = try #require(BookingActivity.make(changes: [makeChange("b")], visitIDs: [:], now: TestClock.now)
+            .items.first)
+        #expect(!plain.atNoShowLimit && BookingActivity.followUp(for: plain, hasWaitlist: false) == nil)
+    }
+
     @Test("Her own cancel, a visit she added and a finished visit are not news from a client")
     func notHers() {
         #expect(BookingActivity.kind(of: makeChange("a", status: .cancelledByPro)) == nil)

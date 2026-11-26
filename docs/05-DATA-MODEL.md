@@ -30,6 +30,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 | `TreatmentRecord` | `notes`, `technique`, `productsUsed`, `result` detail text, `reaction`, `aftercare`, `nextSessionSuggestion`, `nextVisitReminder`, `fieldEntries` |
 | `RecordCorrection` | `oldValue`, `newValue`, `reason` |
 | `Incident` | `symptoms`, `actionTaken`, `followUp` |
+| `ClientCheckin` | `feeling`, `note` |
 | `Client` | `importantNote`, `allergies`, `sensitivities`, `preferences`, `recurringRequests`, `stopReason` |
 | `Photo` | `image`, `thumbnail` (encrypted file bytes in `externalStorage`) |
 | `Appointment` | `privateNote` (if present), `cancellationReason` (her private reason for a cancel, WORK-09) |
@@ -39,7 +40,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 
 **Not encrypted** (needed for sorting, queries, notifications, search): names, phone numbers, dates, service names, statuses, tags, counts. Free-text clinical search works by decrypting in memory over the working set (fine to a few thousand records) and is limited to what the professional has loaded; document the limit.
 
-**Deleting** a client deletes her appointments, records, corrections, incidents, photos and consents locally (CloudKit propagates) and asks the server to delete any `bookings`, `portal` and `inbox` items tied to her.
+**Deleting** a client deletes her appointments, records, corrections, incidents, check-ins, photos and consents locally (CloudKit propagates) and asks the server to delete any `bookings`, `portal` and `inbox` items tied to her.
 
 ### Profile and business
 - **ProfessionalProfile** (one): `displayName`, `businessName`, `slug`, `city`, `countryCode`, `timeZoneID`, `currencyCode`, `appLocaleID`, `bookingLocaleIDs`, `whatsappE164`, `bio`, `photo`, `professions: [String]`, `clientTerm`, `inboxKeyID`.
@@ -81,6 +82,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
   - **One record per appointment**: a new record for an appointment first looks for a record with that `appointmentID` and opens it instead (`RecordForAppointment`).
 - **RecordCorrection**: `record`, `createdAt`, `fieldKey`, encrypted old/new/reason, `visitDay?` (wave 5 FT-03: a visit-day correction's new day in the clear, like the record's own `performedAt`, so the record marks read on Home, Alerts and the reminders follow it; nil on other fields and on older corrections). Never deleted.
 - **Incident**: `client`, `record?`, `occurredAt`, `severity`, encrypted text; locks like a record.
+- **ClientCheckin** (FT-10): what a client sent through the check-in page, kept in the record when she marks it handled: `client`, `appointment?`, `record?`, `sentAt`, `photo?` (a `Photo` of the visit), the mailbox item id (kept once), encrypted `feeling` and `note`. Deleted with the client, moved by a merge.
 - **Photo**: `client`, `record?`, `takenAt`, `kind` (`before`, `after`, `progress`), `visibility` (`professionalOnly`, `shareWithClient`, `portfolio`), encrypted `image` and `thumbnail`.
 - **Voice**: audio is **not stored** after review (default); the transcript is a draft the professional reviews, then the structured result is saved and the draft is deleted.
 

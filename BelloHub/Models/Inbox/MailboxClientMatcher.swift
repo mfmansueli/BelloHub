@@ -6,62 +6,76 @@
 import Foundation
 
 /// The one rule that names the client of a sealed item (a health form, a check-in, a copy or deletion request), so the
-/// inbox can open her record. Strongest first:
-/// 1. the visit on the phone that came from the item's booking (a check-in also names that visit);
-/// 2. the booking the server sent, by its phone; a booking that is still a request has no client yet, and then only
-///    the phone the client typed can still name her;
-/// 3. the phone the client typed (a data request): the same digits, or, when one of them was typed without the
-///    country code, the only client whose number ends with the other (at least `minimumSuffixDigits`);
-/// 4. for an older health form only, the name it carried, when exactly one client has it.
-/// Nil when nothing is sure: the inbox then asks her to choose. Pure.
+/// inbox can open her record. A phone number or a name typed on a page is a hint, never an identity (D82, SEC-03,
+/// SEC-04):
+/// - **sure** (`match`): her own visit of the item's booking, by the booking id the server tied to the item (never one
+///   written inside the envelope); a check-in also names that visit. Not while that booking's phone is unproven and
+///   she has not said whose it is (`unconfirmed`, `UnprovenBookings`): then the visit's client is only likely;
+/// - **likely** (`likely`): the client whose phone is the booking's (the booking she has from the server, still a
+///   request or not yet on her calendar), or, for an older form whose booking is gone from the phone, the only client
+///   with its name. The card says "Looks like {name}" and nothing is filed until she confirms;
+/// - a data request's typed phone counts only when it is the found client's number on file or the booking's own, the
+///   same digits (never by its ending): otherwise the request names nobody and its card offers no answer.
+/// Pure.
 enum MailboxClientMatcher {
-    /// A shorter number than this is never matched by its ending.
-    static let minimumSuffixDigits = 8
-
-    static func match(
+    /// Everything the inbox needs to know about one item. `typedPhone` is a data request's; `name` an older form's;
+    /// `unconfirmed`: the booking's phone is unproven and she has not answered whose it is (D82).
+    static func find(
         bookingID: String, typedPhone: String? = nil, name: String? = nil, booking: IncomingBooking?,
-        appointments: [Appointment], clients: [Client]
-    ) -> MailboxClientMatch? {
+        appointments: [Appointment], clients: [Client], unconfirmed: Bool = false
+    ) -> MailboxClientFinding {
+        let visit = match(bookingID: bookingID, appointments: appointments, clients: clients)
+        let sure = unconfirmed ? nil : visit
+        let likely = sure == nil ? (visit ?? likely(name: name, booking: booking, clients: clients)) : nil
+        guard let typedPhone, let found = sure ?? likely else {
+            return MailboxClientFinding(match: sure, likely: likely)
+        }
+        let client = clients.first { $0.id == found.clientID }
+        guard numberAgrees(typedPhone, client: client, booking: booking) else {
+            return MailboxClientFinding(numberMismatch: true)
+        }
+        return MailboxClientFinding(match: sure, likely: likely)
+    }
+
+    /// Sure: the newest of her visits that came from `bookingID`, of a client still on the phone.
+    static func match(bookingID: String, appointments: [Appointment], clients: [Client]) -> MailboxClientMatch? {
+        guard !bookingID.isEmpty else { return nil }
         let known = Set(clients.map(\.id))
-        if !bookingID.isEmpty,
-           let visit = appointments.filter({ $0.bookingID == bookingID && known.contains($0.clientID) })
-               .max(by: { $0.startsAt < $1.startsAt }) {
-            return MailboxClientMatch(visit: visit)
+        return appointments.filter { $0.bookingID == bookingID && known.contains($0.clientID) }
+            .max { $0.startsAt < $1.startsAt }
+            .map(MailboxClientMatch.init(visit:))
+    }
+
+    /// Likely, for her to confirm: the one client with the booking's phone; with no booking on the phone, the one
+    /// client with `name` (ignoring case and accents). A booking whose phone is no client never falls back to the name.
+    static func likely(name: String?, booking: IncomingBooking?, clients: [Client]) -> MailboxClientMatch? {
+        if let booking {
+            let wanted = digits(booking.client.phone)
+            guard !wanted.isEmpty else { return nil }
+            let same = clients.filter { digits($0.phoneE164) == wanted }
+            return same.count == 1 ? MailboxClientMatch(clientID: same[0].id) : nil
         }
-        if let booking, let client = byPhone(booking.client.phone, in: clients, allowsSuffix: false) {
-            return MailboxClientMatch(clientID: client.id)
-        }
-        if let typedPhone, let client = byPhone(typedPhone, in: clients, allowsSuffix: true) {
-            return MailboxClientMatch(clientID: client.id)
-        }
-        guard booking == nil, let name = name?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return nil }
+        guard let name = name?.trimmingCharacters(in: .whitespaces), !name.isEmpty else { return nil }
         let named = clients.filter {
             $0.name.compare(name, options: [.caseInsensitive, .diacriticInsensitive]) == .orderedSame
         }
         return named.count == 1 ? MailboxClientMatch(clientID: named[0].id) : nil
     }
 
+    /// SEC-04: a typed phone counts only when it is the client's number on file or the booking's own.
+    static func numberAgrees(_ typed: String, client: Client?, booking: IncomingBooking?) -> Bool {
+        samePhone(typed, client?.phoneE164) || samePhone(typed, booking?.client.phone)
+    }
+
+    /// The same digits, both present. Never an ending: a missing country code is a different number here.
+    static func samePhone(_ first: String?, _ second: String?) -> Bool {
+        let wanted = digits(first)
+        return !wanted.isEmpty && wanted == digits(second)
+    }
+
     /// The only digits of a phone number, as it was typed or stored.
     static func digits(_ phone: String?) -> String {
         String((phone ?? "").filter(\.isASCIIDigit))
-    }
-
-    // MARK: - Private
-
-    private static func byPhone(_ phone: String, in clients: [Client], allowsSuffix: Bool) -> Client? {
-        let wanted = digits(phone)
-        guard !wanted.isEmpty else { return nil }
-        let exact = clients.filter { digits($0.phoneE164) == wanted }
-        if exact.count == 1 { return exact[0] }
-        guard exact.isEmpty, allowsSuffix else { return nil }
-        let ending = clients.filter { client in
-            let own = digits(client.phoneE164)
-            guard !own.isEmpty else { return false }
-            let shorter = own.count < wanted.count ? own : wanted
-            let longer = own.count < wanted.count ? wanted : own
-            return shorter.count >= minimumSuffixDigits && longer.hasSuffix(shorter)
-        }
-        return ending.count == 1 ? ending[0] : nil
     }
 }
 

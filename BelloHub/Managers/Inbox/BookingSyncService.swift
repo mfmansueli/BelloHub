@@ -188,11 +188,15 @@ final class BookingSyncService: LinkVisitChangeReporting {
             async let bookings = repository.bookings(uid: userID, since: since)
             async let requests = repository.rescheduleRequests(uid: userID)
             async let waiting = repository.waitlist(uid: userID)
+            // Best effort (JOURNEY-07): a server without the collection yet must not stop the rest of the read.
+            async let tried = try? repository.bookingAttempts(uid: userID)
             let (fetchedBookings, fetchedRequests, fetchedWaitlist) = try await (bookings, requests, waiting)
+            let fetchedAttempts = await tried
             guard self.userID == userID else { return }
-            snapshot.bookings = fetchedBookings
+            snapshot.replaceBookings(with: fetchedBookings)
             snapshot.rescheduleRequests = fetchedRequests
             snapshot.waitlist = fetchedWaitlist
+            if let fetchedAttempts { snapshot.attempts = fetchedAttempts }
             snapshot.dropExpiredOffers(now: now())
             snapshot.syncedAt = now()
             answering = answering.filter { id in
@@ -288,17 +292,6 @@ final class BookingSyncService: LinkVisitChangeReporting {
         persist()
     }
 
-    /// She looked at a booking's last change: it leaves the "new" list.
-    func markSeen(bookingID: String) {
-        guard let booking = snapshot.booking(id: bookingID) else { return }
-        snapshot.seenUpdates[bookingID] = booking.updatedAt
-        persist()
-    }
-
-    func markAllSeen() {
-        for booking in snapshot.bookings { snapshot.seenUpdates[booking.id] = booking.updatedAt }
-        persist()
-    }
 }
 
 // MARK: - Outcomes

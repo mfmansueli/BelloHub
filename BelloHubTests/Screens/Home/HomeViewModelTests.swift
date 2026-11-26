@@ -113,4 +113,35 @@ struct HomeViewModelTests {
         #expect(model.pending(digest: day, now: TestClock.now).items.contains(.notifications))
         digest.stopListening()
     }
+
+    @Test("The registration card shows with 2 free registrations left and stays away once put away (FT-12)")
+    func registrationCard() async throws {
+        let world = try await CalendarWorld.make()
+        let digest = AgendaDigestService(
+            appointments: world.appointments, timeBlocks: world.timeBlocks, vault: world.vault, now: { TestClock.now }
+        )
+        let queue = FollowUpQueueService(
+            defaults: UserDefaults(suiteName: "home-nudge-\(UUID().uuidString)") ?? .standard, vault: world.vault,
+            now: { TestClock.now }
+        )
+        let status = FakeSubscriptionStatus()
+        let registration = ClientRegistrationService(
+            vault: world.vault, subscription: status, allowance: FakeRegistrationAllowanceStore(count: 8)
+        )
+        await registration.refreshUsage()
+        let store = FakeRegistrationNudgeStore()
+        let model = HomeViewModel(
+            settings: settings, digest: digest, bookingSetup: world.bookingSetup, queue: queue,
+            registration: registration, subscription: status, nudges: store, prefs: FixedNotificationPrefsStore()
+        )
+
+        #expect(model.registrationCard(now: TestClock.now) == .fewLeft(remaining: 2))
+        model.dismissRegistrationCard(.fewLeft(remaining: 2), now: TestClock.now)
+
+        #expect(model.registrationCard(now: TestClock.now) == nil)
+        #expect(store.stored == [RegistrationNudge.Dismissal(remaining: 2, at: TestClock.now)])
+        status.hasActivePlan = true
+        await registration.refreshUsage()
+        #expect(model.registrationCard(now: TestClock.now) == nil)
+    }
 }

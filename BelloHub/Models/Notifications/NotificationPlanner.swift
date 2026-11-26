@@ -34,6 +34,8 @@ enum NotificationPlanner {
         /// The records' clear marks (JOURNEY-09): a walk-in she recorded counts as a last visit, and "Come back in N
         /// weeks" times the return, as in Follow-ups, so the alert rings on the day the Returns list has her.
         var recordMarks: [RecordMark] = []
+        /// Her treatment plans (FT-02): a plan's next session falls due by the plan's own interval, as in Returns.
+        var plans: [SessionPlan] = []
     }
 
     /// Minutes before a visit that the professional is told.
@@ -174,7 +176,8 @@ enum NotificationPlanner {
         )]
     }
 
-    /// Each reminder she asked for, at its time (or when quiet hours end); a tap opens the client's record.
+    /// Each reminder she asked for, at its time (or when quiet hours end); a tap opens the note it was set for, else
+    /// the client's record.
     private static func checkIns(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
         input.checkIns.compactMap { reminder in
             guard reminder.fireAt > input.now,
@@ -185,7 +188,7 @@ enum NotificationPlanner {
             return PlannedNotification(
                 id: "\(PlannedNotification.identifierPrefix)checkIn.\(reminder.clientID.uuidString)",
                 kind: .checkInReminder, fireDate: delivery, title: texts.checkInTitle, body: texts.checkInBody,
-                targetID: reminder.clientID.uuidString
+                targetID: reminder.clientID.uuidString, noteID: reminder.incidentID?.uuidString
             )
         }
     }
@@ -201,7 +204,7 @@ enum NotificationPlanner {
         // with a visit booked from today on is left out (the rule itself would only look past the horizon).
         let due = FollowUpPlanner.dueFollowUps(
             clients: input.clients, appointments: input.history, services: input.services, marks: input.recordMarks,
-            now: horizon, calendar: input.calendar
+            plans: input.plans, now: horizon, calendar: input.calendar
         )
         .filter { !booked.contains($0.clientID) && $0.dueSince >= today && $0.dueSince < horizon }
         let byDay = Dictionary(grouping: due) { input.calendar.startOfDay(for: $0.dueSince) }

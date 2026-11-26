@@ -17,7 +17,7 @@ enum HomeBlockIDs {
 
     static func make(
         digest: AgendaDigest, pending: HomePending, records: RecordPending = .empty, reachOut: HomeReachOut,
-        toClose: [Appointment] = [], showsPageOffer: Bool = false
+        toClose: [Appointment] = [], showsPageOffer: Bool = false, registrationCard: RegistrationNudge.Card? = nil
     ) -> [String] {
         var ids: [String] = []
         if showsPageOffer { ids.append("pageOffline") }
@@ -27,6 +27,7 @@ enum HomeBlockIDs {
         ids += toClose.prefix(HomeBlockIDs.toCloseShown).map { "toClose.\($0.id.uuidString)" }
         ids += records.items.prefix(HomeBlockIDs.recordsShown).map { "records.\($0.id)" }
         ids += digest.restOfToday.map { "rest.\($0.id.uuidString)" }
+        if let registrationCard { ids.append("registration.\(registrationCard.remaining)") }
         ids += reachOut.preview.map { "reachOut.\($0.client.id.uuidString)" }
         return ids
     }

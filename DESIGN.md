@@ -1206,3 +1206,47 @@ states, Personalization has an empty line per list and an error alert for a dupl
   with no clipped text, checks Arabic mirroring (first tab and back button on the right) and runs a double-length
   pseudolanguage; with `TEST_RUNNER_SCREENSHOT_DIR` it saves `<localization>-<screen>.png` for native readers.
 - Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text.
+
+### Clients, Home, Alerts and settings, wave 5 (w5-japp2, 2026-11-26, `docs/agent-notes/w5-japp2.md`)
+
+- **Free registrations (FT-12)**: a compact line at the top of Clients ("7 of 10 free registrations used" with "See
+  plans", `.belloTertiary`; `clients.registrationLine`) from the first registration until there is a plan; a Home card
+  (`HomeRegistrationCard`, `home.registrationCard`) when 3 or fewer are left ("2 free registrations left") and when
+  all are used, with See plans (`.belloSecondary`) and Not now. Not now puts it away for that count; the used-up card
+  comes back after 30 days. Both open Plan as a sheet. Nothing shows with a plan or before the plan is known.
+- **Check-ins (FT-10)**: Mark as handled asks first (confirmation dialog): Keep in the record, Delete without keeping
+  (destructive) or Cancel; with no client, Delete. Kept, the check-in is listed in the record's History
+  (`ClientCheckinsCard`, `clientRecord.history.checkins`) with its date, feeling and the client's words; the photo is
+  a private photo of the visit. Log a reaction opens the reaction note with the client's words and the time they were
+  sent. A failed keep is an alert; the card stays.
+- **Message sheet (FT-05)**: for a client who cannot book online (stopped, or the no-show limit under Pause online
+  booking) an info notice "{name} cannot book online right now" with the reason, and "Start the count again" (or
+  "Allow online booking again", `.belloSecondary`) behind the No-show history confirmation; the text goes without the
+  booking page until then (`clientMessage.paused`).
+- **To reach out (FT-06)**: a reaction note with Follow up on is a row ("Reaction note of {day}. You asked to follow up
+  with the client.") under After visits, with "Open the note" (no message line, no Later). The check-in reminder opens
+  that note over the client's record.
+- **Booking activity (FT-07, FT-08)**: a client's move reads "{old day, time} → {new}" when the iPhone knew the old
+  start; a move then a confirmation reads Confirmed. A booking made at the no-show limit reads "{name} booked online at
+  your no-show limit" (peach) with Start the count again (No-show history). A new section **Tried to book**
+  (`BookingAttemptCards`, `alerts.attempt.<id>`): a paused client's try with the service and time wanted, the reason
+  and the tries; Message, Start the count again / Allow online booking again, Done.
+- **Services (FT-09)**: the delete dialog also says how many people on the waitlist asked for the service.
+  **Availability**: a new break over a booked visit opens the closing-hours review like a shorter day.
+- **Follow-ups (FT-11)**: Check in after a visit opens the message with Aftercare picked; the requests line opens the
+  one request itself. A missing client record offers Go back.
+- **Export all (FT-02)**: the archive has `treatment_plans.csv` (client, plan, service, sessions done, sessions,
+  every, started, how it ended, end date, notes), after `reactions.csv`.
+- **From your clients, D82 (SEC-03, SEC-04)**: a health form, check-in or data request that matches a client only by
+  the booking's phone or an older form's name says "Looks like {name}. Only the phone number or the name matches:
+  check it's the right client first." with **It's {name}** (`.belloSecondary`, `alerts.mailbox.<id>.confirmClient`) and
+  Choose the client (`.belloTertiary`) side by side (`MailboxLikelyClient`); nothing is filed before. A data request
+  whose typed number is neither the client's nor the booking's reads "This number is not the one on the booking, so
+  nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
+- **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
+  already had is a peach card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
+  "{typed name} booked {service}, {day, time}, with the phone number of {client} but did not prove it. Until you
+  answer, nothing from this booking goes into that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
+  **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
+  is an alert. Not counted in the badge.
+- No new tokens or components.

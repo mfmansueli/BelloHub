@@ -22,6 +22,8 @@ struct ExportSnapshot: Sendable {
     var consents: [ConsentRecord] = []
     var patchTests: [PatchTest] = []
     var incidents: [Incident] = []
+    /// Her treatment plans, ended ones too (FT-02).
+    var plans: [SessionPlan] = []
     var products: [Product] = []
     var credentials: [Credential] = []
     /// Which chats she opened with a message ready (kind and date, never the text).

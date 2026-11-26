@@ -27,6 +27,8 @@ struct ClientProfileSnapshot: Equatable, Sendable {
     /// Her consent notes and health forms, newest first, for the record's "Documents" section.
     var consents: [ConsentRecord] = []
     var forms: [HealthForm] = []
+    /// What the client sent through check-ins and she kept (FT-10), newest first.
+    var checkins: [ClientCheckin] = []
 
     /// The plans shown as cards: running, or with every session done and not yet marked finished.
     var currentPlans: [PlanEntry] { plans.filter { $0.status == .active || $0.status == .allDone } }

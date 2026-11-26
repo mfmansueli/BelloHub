@@ -8,11 +8,14 @@ import SwiftUI
 /// A client asked for a copy of her data or for its deletion (D30) through her link. The card says when it came and,
 /// where the deadline is verified, by when the law asks for an answer (D71, D73: `DataRequestDeadline`; elsewhere
 /// "answer as soon as you can"), and walks the round trip (JOURNEY-01): export her data, for a deletion delete it here
-/// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the number
-/// the client typed, with the answer ready; it works after the client is deleted, and for a deletion only once the
+/// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the client's
+/// number on file, never only the one typed on the page, SEC-04, with the answer ready; after a deletion it uses the
+/// typed number only when it was her number on file, and for a deletion it waits until the
 /// server confirmed it, D74: until then the card says it finishes when she is online, or, if the server refused it for
 /// good, that the booking server could not delete it, with Try again), then Mark as handled, which
-/// goes into the answered list on Privacy. Without a client, she chooses her.
+/// goes into the answered list on Privacy. Without a client, she chooses her; a client it only looks like (the
+/// booking's phone) she confirms first (D82). A typed number that is neither the client's nor the booking's leaves the
+/// card with no answer at all: only Mark as handled.
 struct MailboxRequestCard: View {
     let item: MailboxAlerts.Item
     let formatters: Formatters
@@ -24,32 +27,32 @@ struct MailboxRequestCard: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        if case .dataRequest(let id, let isDeletion, let name, let phone, let note, let who) = item {
+        if case .dataRequest(let id, let isDeletion, let name, let phone, let note, let who, let likely, let mismatch)
+            = item {
             let progress = mailbox?.dataRequests[id] ?? DataRequestProgress()
+            let tellPhone = who?.phoneE164 ?? (progress.typedPhoneOnFile == true ? phone : nil)
             AlertCard(
                 icon: .shield, tone: .peach,
                 title: Text(isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title"),
                 message: Text(verbatim: lines([
-                    requestText(name: name, phone: phone, matched: who != nil || progress.deletedAt != nil),
+                    requestText(
+                        name: name, phone: phone, matched: who != nil || progress.deletedAt != nil,
+                        mismatch: mismatch, looksLike: likely != nil
+                    ),
+                    likely.map { MailboxLikelyClient.line($0, locale: locale) },
                     quoted(note), deadlineText(id: id)
                 ] + progressLines(progress, deletion: mailbox?.deletion(itemID: id) ?? .notDeleted))),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
-                    if let who, progress.deletedAt == nil {
-                        answers(id: id, isDeletion: isDeletion, who: who)
-                    } else if progress.deletedAt == nil {
-                        Button { onAction(.chooseClient(itemID: id, isForm: false)) } label: {
-                            Text("alerts.mailbox.chooseClient")
-                        }
-                        .buttonStyle(.belloSecondary)
-                        .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
+                    if mismatch {
+                        handledButton(id: id)
+                    } else {
+                        actions(Request(
+                            id: id, isDeletion: isDeletion, name: name, phone: phone, who: who, likely: likely,
+                            tellPhone: tellPhone, progress: progress
+                        ))
                     }
-                    if mailbox?.deletion(itemID: id) == .failed { retryButton(id: id) }
-                    if mailbox?.canTell(itemID: id, isDeletion: isDeletion) == true {
-                        tellButton(id: id, isDeletion: isDeletion, name: name, phone: phone)
-                    }
-                    if who == nil || progress.deletedAt != nil { handledButton(id: id) }
                 }
             }
         }
@@ -57,8 +60,42 @@ struct MailboxRequestCard: View {
 
     // MARK: - Actions
 
+    /// One request as the card reads it.
+    private struct Request {
+        let id: String
+        let isDeletion: Bool
+        let name: String
+        let phone: String
+        let who: MailboxAlerts.Who?
+        let likely: MailboxAlerts.Who?
+        let tellPhone: String?
+        let progress: DataRequestProgress
+    }
+
+    /// What she can do: answer for a sure client; confirm or choose one first; then Try again, Tell and Handled.
     @ViewBuilder
-    private func answers(id: String, isDeletion: Bool, who: MailboxAlerts.Who) -> some View {
+    private func actions(_ request: Request) -> some View {
+        let id = request.id, isDeletion = request.isDeletion, who = request.who, progress = request.progress
+        if let who, progress.deletedAt == nil {
+            answers(id: id, isDeletion: isDeletion, who: who, typedPhone: request.phone)
+        } else if let likely = request.likely, progress.deletedAt == nil {
+            MailboxLikelyClient(itemID: id, likely: likely, isForm: false, onAction: onAction)
+        } else if progress.deletedAt == nil {
+            Button { onAction(.chooseClient(itemID: id, isForm: false)) } label: {
+                Text("alerts.mailbox.chooseClient")
+            }
+            .buttonStyle(.belloSecondary)
+            .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
+        }
+        if mailbox?.deletion(itemID: id) == .failed { retryButton(id: id) }
+        if let tellPhone = request.tellPhone, mailbox?.canTell(itemID: id, isDeletion: isDeletion) == true {
+            tellButton(id: id, isDeletion: isDeletion, name: request.name, phone: tellPhone)
+        }
+        if who == nil || progress.deletedAt != nil { handledButton(id: id) }
+    }
+
+    @ViewBuilder
+    private func answers(id: String, isDeletion: Bool, who: MailboxAlerts.Who, typedPhone: String) -> some View {
         Button {
             mailbox?.noteDataRequest(.exported, itemID: id)
             onAction(.exportData(clientID: who.clientID))
@@ -72,7 +109,12 @@ struct MailboxRequestCard: View {
             ClientDeleteDataRow(
                 clientID: who.clientID, firstName: who.firstName,
                 identifier: "alerts.mailbox.\(id).deleteData",
-                onDeleted: { mailbox?.noteDeletion(itemID: id, serverActions: $0) }
+                onDeleted: {
+                    mailbox?.noteDeletion(
+                        itemID: id, serverActions: $0,
+                        typedPhoneOnFile: MailboxClientMatcher.samePhone(typedPhone, who.phoneE164)
+                    )
+                }
             )
         }
         MailboxButtonPair {
@@ -86,8 +128,8 @@ struct MailboxRequestCard: View {
         }
     }
 
-    /// A chat to the number the client typed, with the answer ready (no data in it: a WhatsApp link cannot carry a
-    /// file, so the text says the file follows and she sends it in the same chat).
+    /// A chat to the client's number on file (`phone`), with the answer ready (no data in it: a WhatsApp link cannot
+    /// carry a file, so the text says the file follows and she sends it in the same chat).
     private func tellButton(id: String, isDeletion: Bool, name: String, phone: String) -> some View {
         let first = BidiIsolate.wrap(firstName(name))
         return Button {
@@ -135,19 +177,32 @@ struct MailboxRequestCard: View {
     // MARK: - Words
 
     /// The name and phone she typed, and what is left to do.
-    private func requestText(name: String, phone: String, matched: Bool) -> String {
+    private func requestText(name: String, phone: String, matched: Bool, mismatch: Bool, looksLike: Bool) -> String {
         let who = BidiIsolate.wrap(name)
         let number = BidiIsolate.wrapLeftToRight(phone)
+        if mismatch, !matched {
+            return LocalizedStringResource(
+                "alerts.mailbox.request.numberMismatch",
+                defaultValue: """
+                    From \(who), \(number). This number is not the one on the booking, so nothing can be sent or \
+                    deleted from here.
+                    """
+            ).resolved(in: locale)
+        }
         if matched {
             return LocalizedStringResource(
                 "alerts.mailbox.request.matched",
                 defaultValue: "From \(who), \(number). Answer here, then mark this as handled."
             ).resolved(in: locale)
         }
+        if looksLike {
+            return LocalizedStringResource("alerts.mailbox.request.from", defaultValue: "From \(who), \(number).")
+                .resolved(in: locale)
+        }
         return LocalizedStringResource(
-            "alerts.mailbox.request.unmatched",
+            "alerts.mailbox.request.noClient",
             defaultValue: """
-                From \(who), \(number). No client on this iPhone has this number: choose the client to answer.
+                From \(who), \(number). No visit on this iPhone names the client: choose the client to answer.
                 """
         ).resolved(in: locale)
     }

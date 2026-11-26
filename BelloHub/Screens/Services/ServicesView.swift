@@ -10,12 +10,16 @@ import SwiftUI
 struct ServicesView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(\.locale) private var locale
 
     init() {}
 
     var body: some View {
-        ServicesContentView(repository: vault.repository, profile: profile, locale: locale)
+        ServicesContentView(
+            repository: vault.repository, profile: profile, locale: locale,
+            waitlist: { [inbox] in inbox?.snapshot.waitlist ?? [] }
+        )
     }
 }
 

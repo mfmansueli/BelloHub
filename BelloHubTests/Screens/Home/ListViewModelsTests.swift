@@ -101,7 +101,7 @@ struct ListViewModelsTests {
         await messages.send(
             text: "Hi", to: world.ana.id, phoneE164: "+5511981234410", template: "winBack", now: TestClock.now
         )
-        await queue.refreshLogs()
+        await queue.refresh()
 
         let item = try #require(model.queue(now: TestClock.now).rows(.notBack).first?.primary)
         #expect(item.delivery == .conversationOpened(at: TestClock.now))

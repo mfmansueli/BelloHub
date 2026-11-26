@@ -22,6 +22,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     var recordsByID: [UUID: TreatmentRecord] = [:]
     var correctionsByID: [UUID: RecordCorrection] = [:]
     var incidentsByID: [UUID: Incident] = [:]
+    var checkinsByID: [UUID: ClientCheckin] = [:]
     var photosByID: [UUID: Photo] = [:]
     var photoDataByID: [UUID: PhotoData] = [:]
     var healthFormsByID: [UUID: HealthForm] = [:]
@@ -74,6 +75,7 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         recordsByID = recordsByID.filter { $0.value.clientID != id }
         appointmentsByID = appointmentsByID.filter { $0.value.clientID != id }
         incidentsByID = incidentsByID.filter { $0.value.clientID != id }
+        checkinsByID = checkinsByID.filter { $0.value.clientID != id }
         let photoIDs = photosByID.values.filter { $0.clientID == id }.map(\.id)
         photoIDs.forEach { photoDataByID[$0] = nil }
         photosByID = photosByID.filter { $0.value.clientID != id }
@@ -254,6 +256,10 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
         changes.notify()
     }
 
+    func openFollowUps() -> [IncidentFollowUpMark] {
+        incidentsByID.values.filter(\.needsFollowUp).map(IncidentFollowUpMark.init)
+    }
+
     func photos(for clientID: UUID) -> [Photo] {
         photosByID.values.filter { $0.clientID == clientID }.sorted { $0.takenAt < $1.takenAt }
     }
@@ -357,6 +363,7 @@ extension InMemoryClientRecordRepository {
         appointmentsByID = reassigned(appointmentsByID, from: mergedID, to: keptID, owner: \.clientID)
         recordsByID = reassigned(recordsByID, from: mergedID, to: keptID, owner: \.clientID)
         incidentsByID = reassigned(incidentsByID, from: mergedID, to: keptID, owner: \.clientID)
+        checkinsByID = reassigned(checkinsByID, from: mergedID, to: keptID, owner: \.clientID)
         photosByID = reassigned(photosByID, from: mergedID, to: keptID, owner: \.clientID)
         healthFormsByID = reassigned(healthFormsByID, from: mergedID, to: keptID, owner: \.clientID)
         consentsByID = reassigned(consentsByID, from: mergedID, to: keptID, owner: \.clientID)

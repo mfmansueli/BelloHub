@@ -21,6 +21,8 @@ struct PlannedNotification: Equatable, Identifiable, Sendable {
     /// The online booking of a "next visit" alert (JOURNEY-03): when the client moves or cancels it, the booking push
     /// finds this alert by it and removes it, even while the app is closed and the vault locked. An opaque id.
     var bookingID: String?
+    /// The reaction note a check-in reminder opens (JOURNEY-14), by its opaque id.
+    var noteID: String?
 
     static let bookingIDKey = "bookingId"
 
@@ -28,6 +30,7 @@ struct PlannedNotification: Equatable, Identifiable, Sendable {
     var userInfo: [String: String] {
         var info = NotificationRoute.userInfo(local: kind.rawValue, id: targetID)
         if let bookingID { info[Self.bookingIDKey] = bookingID }
+        if let noteID { info[NotificationRoute.noteIDKey] = noteID }
         return info
     }
 }

@@ -34,13 +34,13 @@ final class IncidentDetailViewModel {
     private(set) var isSaving = false
 
     private let vault: VaultService
-    private let remind: (@MainActor (UUID) async -> Void)?
+    private let remind: (@MainActor (UUID, UUID) async -> Void)?
     private let cancelReminder: (@MainActor (UUID) async -> Void)?
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, incidentID: UUID, vault: VaultService,
-        remind: (@MainActor (UUID) async -> Void)? = nil,
+        remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         cancelReminder: (@MainActor (UUID) async -> Void)? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
@@ -119,7 +119,7 @@ final class IncidentDetailViewModel {
             return
         }
         if isOn {
-            await remind?(clientID)
+            await remind?(clientID, incidentID)
         } else {
             // The reminder is one per client: it stays while another note of hers still asks for a follow-up.
             let others = (try? await repository.incidents(for: clientID)) ?? []

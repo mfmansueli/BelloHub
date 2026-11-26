@@ -18,13 +18,16 @@ struct AlertsView: View {
     @Environment(BookingSyncService.self) private var inbox
     @Environment(MailboxService.self) private var mailbox
     @Environment(FollowUpQueueService.self) private var queue
+    @Environment(VaultService.self) private var vault
+    @Environment(\.photoProcessing) private var photos
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
         AlertsContentView(
             viewModel: AlertsViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, permissions: permissions,
-                notifications: notifications, inbox: inbox, mailbox: mailbox, queue: queue
+                notifications: notifications, inbox: inbox, mailbox: mailbox, queue: queue,
+                vault: vault, photos: photos
             )
         )
         // Her zone and week start are only known once her profile is read: new ones build a new ViewModel.

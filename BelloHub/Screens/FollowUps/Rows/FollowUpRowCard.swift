@@ -51,7 +51,8 @@ struct FollowUpRowCard: View {
                 .font(Typography.meta).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("followUps.reason.\(item.occurrence)")
-            if item.kind != .unfinishedVisit {
+            // A reason that opens no chat has no message to report.
+            if !item.kind.messageTemplates.isEmpty {
                 Label { Text(verbatim: text.delivery(item.delivery)) } icon: { Image(icon: deliveryIcon(item)) }
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)

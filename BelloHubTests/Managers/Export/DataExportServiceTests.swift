@@ -82,6 +82,10 @@ struct DataExportServiceTests {
         ))
         try await repository.save(Product(name: "Sentinel-PRODUCT"))
         try await repository.save(Credential(title: "Sentinel-CREDENTIAL"))
+        try await repository.save(SessionPlan(
+            clientID: ana.id, name: "Legs", totalSessions: 6, intervalWeeks: 4, startDate: TestClock.days(-30),
+            remindToRebook: true, notes: "Sentinel-PLAN"
+        ))
         try await repository.save(MessageLog(
             id: UUID(), clientID: ana.id, channel: .whatsapp, template: "winBack", openedAt: TestClock.now
         ))
@@ -91,12 +95,12 @@ struct DataExportServiceTests {
         ))
         defer { service.discard() }
         let text = String(bytes: try Data(contentsOf: file.url), encoding: .isoLatin1) ?? ""
-        for name in ["health_forms.csv", "consents.csv", "patch_tests.csv", "reactions.csv", "services.csv",
-                     "products.csv", "credentials.csv", "messages.csv"] {
+        for name in ["health_forms.csv", "consents.csv", "patch_tests.csv", "reactions.csv", "treatment_plans.csv",
+                     "services.csv", "products.csv", "credentials.csv", "messages.csv"] {
             #expect(text.contains(name), "\(name) is in the archive")
         }
         for sentinel in ["Sentinel-ANSWER", "Sentinel-CONSENT", "Sentinel-PATCH", "Sentinel-REACTION",
-                         "Sentinel-PRODUCT", "Sentinel-CREDENTIAL", "winBack"] {
+                         "Sentinel-PRODUCT", "Sentinel-CREDENTIAL", "Sentinel-PLAN", "winBack"] {
             #expect(text.contains(sentinel), "\(sentinel) is exported")
         }
     }

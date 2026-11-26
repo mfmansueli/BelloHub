@@ -31,7 +31,8 @@ struct IncidentEditTests {
     ) -> IncidentDetailViewModel {
         IncidentDetailViewModel(
             clientID: client.id, incidentID: incident.id, vault: world.vault,
-            remind: { reminders.set.append($0) }, cancelReminder: { reminders.canceled.append($0) }, now: { now }
+            remind: { client, _ in reminders.set.append(client) }, cancelReminder: { reminders.canceled.append($0) },
+            now: { now }
         )
     }
 

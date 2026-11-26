@@ -17,6 +17,8 @@ protocol InboxRepository: Sendable {
     func bookings(uid: String, since: Date) async throws -> [IncomingBooking]
     func rescheduleRequests(uid: String) async throws -> [RescheduleRequest]
     func waitlist(uid: String) async throws -> [WaitlistRequest]
+    /// JOURNEY-07: clients she paused who tried to book (`bookingAttempts`, owner-read, server-written).
+    func bookingAttempts(uid: String) async throws -> [BookingAttempt]
     /// One of her bookings by id, wherever its time is; nil when the server no longer has it (purged, deleted). The
     /// sync asks for a visit whose booking left the list it reads, so no visit stays stale out of sight.
     func booking(uid: String, id: String) async throws -> IncomingBooking?

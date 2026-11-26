@@ -31,17 +31,20 @@ final class IncidentViewModel {
     private let appointmentID: UUID?
     /// The visit she came from, when she opened the note from a visit's details.
     private let recordID: UUID?
+    /// Started from a client's check-in (FT-10): the client's words in the notes, dated when the client sent it.
+    private let prefill: IncidentPrefill?
     private let vault: VaultService
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private let resolve: (LocalizedStringResource) -> String
     /// "Follow up with the client" on: the reminder tomorrow morning (`NotificationService.remindToCheckIn`), nil when
     /// notifications are off. The flag on the note is kept either way, so the record still shows it (WORK-03).
-    private let remind: (@MainActor (UUID) async -> Void)?
+    private let remind: (@MainActor (UUID, UUID) async -> Void)?
 
     init(
-        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, vault: VaultService,
-        remind: (@MainActor (UUID) async -> Void)? = nil,
+        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, prefill: IncidentPrefill? = nil,
+        vault: VaultService,
+        remind: (@MainActor (UUID, UUID) async -> Void)? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         resolve: @escaping (LocalizedStringResource) -> String = { String(interface: $0) }
@@ -49,6 +52,7 @@ final class IncidentViewModel {
         self.clientID = clientID
         self.appointmentID = appointmentID
         self.recordID = recordID
+        self.prefill = prefill
         self.vault = vault
         self.now = now
         self.makeID = makeID
@@ -94,6 +98,7 @@ final class IncidentViewModel {
                 // The visit she came from is already chosen; she can change it or clear it.
                 draft.recordID = visits.first { $0.id == recordID }?.id
                     ?? visits.first { appointmentID != nil && $0.appointmentID == appointmentID }?.id
+                if let prefill, draft.notes.isEmpty { draft.notes = prefill.notes }
                 phase = .form
             }
         } catch {
@@ -117,14 +122,16 @@ final class IncidentViewModel {
         guard canSave, let repository = vault.repository else { return }
         isWorking = true
         defer { isWorking = false }
-        let incident = IncidentRules.incident(
+        var incident = IncidentRules.incident(
             from: draft, clientID: clientID, id: makeID(), now: now(), resolve: resolve
         )
+        // From a check-in it happened when the client said so; it still locks 24 hours after she wrote it.
+        if let prefill { incident.occurredAt = min(prefill.occurredAt, incident.occurredAt) }
         do {
             try await repository.save(incident)
             saveErrorMessage = nil
             phase = .saved
-            if incident.needsFollowUp { await remind?(clientID) }
+            if incident.needsFollowUp { await remind?(clientID, incident.id) }
         } catch {
             saveErrorMessage = String(interface: LocalizedStringResource("incident.error.save"))
         }

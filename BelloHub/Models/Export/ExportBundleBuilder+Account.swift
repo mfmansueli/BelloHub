@@ -6,7 +6,8 @@
 import Foundation
 
 /// PRIV-04: the rest of her account in Export all, beside clients, visits and records: health forms (one row per
-/// answer), consents (kind and date; signatures stay in the vault), patch tests, reactions, services, products,
+/// answer), consents (kind and date; signatures stay in the vault), patch tests, reactions, treatment plans (+Plans),
+/// services, products,
 /// credentials and the log of chats she opened (kind and date, never the text). Pure, like the builder.
 extension ExportBundleBuilder {
     func healthFormsTable(_ snapshot: ExportSnapshot) -> CSVTable {
@@ -136,6 +137,7 @@ extension ExportBundleBuilder {
             ExportEntry(name: "consents.csv", data: consentsTable(snapshot).data),
             ExportEntry(name: "patch_tests.csv", data: patchTestsTable(snapshot).data),
             ExportEntry(name: "reactions.csv", data: incidentsTable(snapshot).data),
+            ExportEntry(name: "treatment_plans.csv", data: plansTable(snapshot).data),
             ExportEntry(name: "services.csv", data: servicesTable(snapshot).data),
             ExportEntry(name: "products.csv", data: productsTable(snapshot).data),
             ExportEntry(name: "credentials.csv", data: credentialsTable(snapshot).data),

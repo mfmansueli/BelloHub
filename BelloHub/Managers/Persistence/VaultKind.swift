@@ -45,4 +45,6 @@ enum VaultKind: String, CaseIterable, Sendable {
     case messageLog
     /// A word she saved to reuse in one list (a technique, a preference). The name is sealed.
     case savedOption
+    /// What a client sent through the check-in page, kept in the record (FT-10). Feeling and note are sealed.
+    case checkin
 }

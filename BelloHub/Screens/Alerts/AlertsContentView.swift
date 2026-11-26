@@ -56,6 +56,9 @@ struct AlertsContentView: View {
         .alert(Text("alerts.mailbox.attach.error"), isPresented: attachFailed) {
             Button(role: .cancel) { viewModel.dismissAttachFailure() } label: { Text("common.close") }
         }
+        .alert(Text("alerts.mailbox.checkin.keep.error"), isPresented: keepFailed) {
+            Button(role: .cancel) { viewModel.dismissKeepFailure() } label: { Text("common.close") }
+        }
     }
 
     private var list: some View {
@@ -97,18 +100,13 @@ struct AlertsContentView: View {
         let toClose = viewModel.toClose(now: now)
         let attention = viewModel.attentionAlerts
         let activity = viewModel.activity(now: now)
+        let attempts = viewModel.attempts
         // A request that is answered, a check-in that is handled: the card leaves where she can see it. The first
         // list and a load never animate (`motionRows`).
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
-            if !activity.isEmpty {
-                BookingActivityCards(
-                    activity: activity, formatters: formatters, hasWaitlist: inbox.hasOpenTime,
-                    onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
-                    onMessage: { agendaSheet = .message(appointmentID: $0) }
-                )
-            }
+            bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
             if !mailbox.isEmpty {
                 MailboxAlertCards(alerts: mailbox, formatters: formatters, onAction: handle)
             }
@@ -140,7 +138,8 @@ struct AlertsContentView: View {
         }
         .motionRows(ids: AlertBlockIDs.make(
             list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
-            attention: attention, activity: activity
+            attention: attention, activity: activity, attempts: attempts,
+            identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
     }
 
@@ -150,17 +149,21 @@ struct AlertsContentView: View {
         switch action {
         case .resolve(let item): viewModel.resolve(item)
         case .importSeen(let id): viewModel.markImportSeen(id: id)
-        case .logReaction(let clientID, let appointmentID):
-            recordSheet = .incident(clientID: clientID, appointmentID: appointmentID)
+        case .logReaction(let clientID, let appointmentID, let checkinID):
+            recordSheet = .incident(
+                clientID: clientID, appointmentID: appointmentID,
+                prefill: viewModel.incidentPrefill(checkinID: checkinID, locale: locale)
+            )
+        case .keepCheckin(let item): viewModel.keep(item)
         case .bookCheckVisit(let clientID, let serviceID):
             agendaSheet = .newAppointment(
                 clientID: clientID, startsAt: nil,
                 prefill: NewAppointmentPrefill(serviceID: serviceID, visitType: .reactionCheck)
             )
-        case .message(let clientID):
-            agendaSheet = .clientMessage(ClientMessageRequest(clientID: clientID, kind: .general))
+        case let .message(id): agendaSheet = .clientMessage(ClientMessageRequest(clientID: id, kind: .general))
         case .exportData(let clientID): recordSheet = .exportRecord(clientID: clientID)
         case .chooseClient(let itemID, let isForm): clientChoice = ClientChoice(itemID: itemID, isForm: isForm)
+        case let .confirmClient(id, client, isForm): viewModel.choose(clientID: client, for: id, isForm: isForm)
         }
     }
 
@@ -181,6 +184,10 @@ struct AlertsContentView: View {
 
     private var attachFailed: Binding<Bool> {
         Binding(get: { viewModel.attachFailed }, set: { if !$0 { viewModel.dismissAttachFailure() } })
+    }
+
+    private var keepFailed: Binding<Bool> {
+        Binding(get: { viewModel.keepFailed }, set: { if !$0 { viewModel.dismissKeepFailure() } })
     }
 
     // MARK: - Inbox (S8)
@@ -269,6 +276,33 @@ struct AlertsContentView: View {
             NavigationLink(value: AgendaRoute.followUps(.all)) { Text("home.reachOut.open") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("alerts.reachOut.action")
+        }
+    }
+}
+
+// MARK: - Booking news
+
+private extension AlertsContentView {
+    /// What happened to her bookings online: "Is this {client}?" for a phone nobody proved (D82), the clients' own
+    /// changes, then paused clients' tries (JOURNEY-07). Outside the type's body: it is long enough.
+    @ViewBuilder
+    func bookingNews(
+        activity: BookingActivity, attempts: [BookingAttemptAlert], hasWaitlist: Bool, now: Date
+    ) -> some View {
+        let identities = viewModel.identityQuestions(now: now)
+        if !identities.isEmpty { UnprovenBookingCards(questions: identities, formatters: formatters) }
+        if !activity.isEmpty {
+            BookingActivityCards(
+                activity: activity, formatters: formatters, hasWaitlist: hasWaitlist,
+                onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
+                onMessage: { agendaSheet = .message(appointmentID: $0) }
+            )
+        }
+        if !attempts.isEmpty {
+            BookingAttemptCards(
+                alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
+                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
+            )
         }
     }
 }

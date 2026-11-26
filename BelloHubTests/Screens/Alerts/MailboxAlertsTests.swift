@@ -21,7 +21,9 @@ struct MailboxAlertsTests {
         )
     }
 
-    private func makeAlerts(vault: VaultService, mailbox: MailboxService) -> AlertsViewModel {
+    private func makeAlerts(
+        vault: VaultService, mailbox: MailboxService, photos: any PhotoProcessing = FakePhotoProcessing()
+    ) -> AlertsViewModel {
         let permissions = PermissionService(provider: FakePermissionStatusProvider(status: .granted))
         let appointments = AppointmentService(vault: vault)
         let notifications = NotificationService(
@@ -34,7 +36,7 @@ struct MailboxAlertsTests {
                 appointments: appointments, timeBlocks: TimeBlockService(vault: vault), vault: vault
             ),
             bookingSetup: BookingSetupService(vault: vault), permissions: permissions, notifications: notifications,
-            prefs: FixedNotificationPrefsStore(), mailbox: mailbox
+            prefs: FixedNotificationPrefsStore(), mailbox: mailbox, vault: vault, photos: photos
         )
     }
 
@@ -97,6 +99,41 @@ struct MailboxAlertsTests {
         #expect(who.firstName == "Ana")
     }
 
+    @Test("D82, SEC-04: a likely client is offered apart from a sure one; a number that does not agree names nobody")
+    func likelyAndMismatch() {
+        let ana = UUID()
+        var looksLike = checkin("ck-1", minutesAgo: 5)
+        looksLike.likely = MailboxClientMatch(clientID: ana)
+        var request = MailboxMessage(
+            id: "dr-1", bookingId: "bk-2",
+            content: .dataRequest(request: "copy", name: "Ana", phone: "+5511900000000", note: nil),
+            receivedAt: TestClock.now, submittedAt: nil
+        )
+        request.numberMismatch = true
+        var sure = request
+        sure = MailboxMessage(
+            id: "dr-2", bookingId: "bk-1", content: request.content, receivedAt: TestClock.now, submittedAt: nil
+        )
+        sure.match = MailboxClientMatch(clientID: ana)
+
+        let alerts = MailboxAlerts.make(
+            messages: [looksLike, request, sure], undecryptable: [], imports: [], clientNames: [ana: "Ana Costa"],
+            clientPhones: [ana: "+5511981234410"]
+        )
+
+        let who = MailboxAlerts.Who(clientID: ana, name: "Ana Costa", phoneE164: "+5511981234410")
+        #expect(alerts.items[0] == .checkin(
+            id: "ck-1", feeling: .irritated, note: "Red", photo: nil, who: nil, likely: who
+        ))
+        #expect(alerts.items.contains(.dataRequest(
+            id: "dr-1", isDeletion: false, name: "Ana", phone: "+5511900000000", note: nil, who: nil,
+            numberMismatch: true
+        )))
+        #expect(alerts.items.contains(.dataRequest(
+            id: "dr-2", isDeletion: false, name: "Ana", phone: "+5511900000000", note: nil, who: who
+        )), "Tell writes to her number on file, not the typed one")
+    }
+
     @Test("Each imported form is its own card with the client's name, oldest first")
     func importedForms() {
         let ana = UUID()
@@ -153,5 +190,68 @@ struct MailboxAlertsTests {
             let writes = await repository.writes
             return writes.contains("acknowledgeMailboxItem:dr-1") && writes.contains("acknowledgeMailboxItem:u-1")
         })
+    }
+
+    @Test("Keeping a check-in puts the note and the photo in the record, then acknowledges it (FT-10)")
+    func keepPutsItInTheRecord() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = [
+            "schema": 1, "bookingId": MailboxRig.bookingID, "feeling": "irritated", "note": "A bit red",
+            "photoJpeg": Data([1, 2, 3]).base64EncodedString(), "submittedAt": "2026-10-01T11:00:00.000Z"
+        ]
+        let envelope = try rig.keys.seal(payload, kind: .checkin, itemId: "ck-1")
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .checkin, id: "ck-1")])
+        await rig.start()
+        let viewModel = makeAlerts(vault: rig.inbox.vault, mailbox: rig.mailbox)
+        viewModel.start()
+        await Wait.untilMain {
+            if case .checkin(_, _, _, _, let who, _)? = viewModel.mailboxAlerts.items.first { return who != nil }
+            return false
+        }
+        let item = try #require(viewModel.mailboxAlerts.items.first)
+
+        await viewModel.keepAsync(item)
+
+        let repository = try rig.vaultRepository()
+        let kept = try #require(try await repository.checkins(for: rig.clientID).first)
+        #expect(kept.feeling == .irritated)
+        #expect(kept.note == "A bit red")
+        #expect(kept.sourceID == "ck-1")
+        let photo = try #require(try await repository.photos(for: rig.clientID).first)
+        #expect(kept.photoID == photo.id)
+        #expect(photo.visibility == .professionalOnly)
+        #expect(viewModel.mailboxAlerts.isEmpty)
+        let inbox = rig.repository
+        #expect(await Wait.until { await inbox.writes.contains("acknowledgeMailboxItem:ck-1") })
+    }
+
+    @Test("A check-in that cannot be kept stays on Alerts and on the server")
+    func keepFailureKeepsTheItem() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = [
+            "schema": 1, "bookingId": MailboxRig.bookingID, "feeling": "good",
+            "photoJpeg": Data([1, 2, 3]).base64EncodedString(), "submittedAt": "2026-10-01T11:00:00.000Z"
+        ]
+        let envelope = try rig.keys.seal(payload, kind: .checkin, itemId: "ck-1")
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .checkin, id: "ck-1")])
+        await rig.start()
+        let viewModel = makeAlerts(
+            vault: rig.inbox.vault, mailbox: rig.mailbox, photos: FakePhotoProcessing(fails: true)
+        )
+        viewModel.start()
+        await Wait.untilMain {
+            if case .checkin(_, _, _, _, let who, _)? = viewModel.mailboxAlerts.items.first { return who != nil }
+            return false
+        }
+        let item = try #require(viewModel.mailboxAlerts.items.first)
+
+        await viewModel.keepAsync(item)
+
+        #expect(viewModel.keepFailed)
+        #expect(viewModel.mailboxAlerts.items.map(\.id) == ["ck-1"])
+        #expect(try await rig.vaultRepository().checkins(for: rig.clientID).isEmpty)
+        #expect(await rig.repository.writes.isEmpty)
     }
 }

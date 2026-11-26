@@ -29,6 +29,9 @@ final class MainNavigation {
     /// A day for Calendar to show, set by a screen of another tab (This week's day rows, WORK-21); Calendar clears it
     /// once it is shown.
     var calendarDay: Date?
+    /// A record sheet for the Clients tab to present over the client it pushed (a reaction note, JOURNEY-14); the tab
+    /// clears it once it is shown.
+    var clientsRecordSheet: RecordSheet?
 
     init(selection: MainTab = .home) {
         self.selection = selection
@@ -36,14 +39,7 @@ final class MainNavigation {
 
     /// Selects the destination's tab and shows its screen on top of that tab's root.
     func open(_ destination: NotificationDestination, now: Date = Date()) {
-        var path = NavigationPath()
-        switch destination.screen {
-        case .agenda(let route): path.append(route)
-        case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
-        case .alertsFocus(let focus): alertsFocus = focus
-        case .calendarToday: calendarDay = now
-        case nil: break
-        }
+        let path = path(for: destination.screen, now: now)
         switch destination.tab {
         case .home: homePath = path
         case .clients: clientsPath = path
@@ -52,6 +48,22 @@ final class MainNavigation {
         case .more: morePath = []
         }
         selection = destination.tab
+    }
+
+    /// The screens pushed for a destination; a focus, a day or a sheet over the profile is set on the way.
+    private func path(for screen: NotificationDestination.Screen?, now: Date) -> NavigationPath {
+        var path = NavigationPath()
+        switch screen {
+        case .agenda(let route): path.append(route)
+        case .client(let clientID): path.append(ClientsRoute.profile(clientID: clientID))
+        case .incident(let clientID, let incidentID):
+            path.append(ClientsRoute.profile(clientID: clientID))
+            clientsRecordSheet = .incidentDetail(clientID: clientID, incidentID: incidentID)
+        case .alertsFocus(let focus): alertsFocus = focus
+        case .calendarToday: calendarDay = now
+        case nil: break
+        }
+        return path
     }
 
     /// Shows `day` in the Calendar tab, on its day view, with nothing pushed above it.
@@ -80,5 +92,6 @@ final class MainNavigation {
         morePath = []
         alertsFocus = nil
         calendarDay = nil
+        clientsRecordSheet = nil
     }
 }

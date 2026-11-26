@@ -31,8 +31,8 @@ extension View {
     func recordSheet(item: Binding<RecordSheet?>) -> some View {
         sheet(item: item) { sheet in
             switch sheet {
-            case .incident(let clientID, let appointmentID, let recordID):
-                IncidentView(clientID: clientID, appointmentID: appointmentID, recordID: recordID)
+            case .incident(let clientID, let appointmentID, let recordID, let prefill):
+                IncidentView(clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill)
             case .incidentDetail(let clientID, let incidentID):
                 IncidentDetailView(clientID: clientID, incidentID: incidentID)
             case .exportRecord(let clientID): ExportRecordView(clientID: clientID)

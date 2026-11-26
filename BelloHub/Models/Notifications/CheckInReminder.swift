@@ -13,6 +13,9 @@ struct CheckInReminder: Codable, Hashable, Sendable {
 
     let clientID: UUID
     let fireAt: Date
+    /// The reaction note it was set for, so a tap opens that note (JOURNEY-14); nil for one set after a visit, or one
+    /// stored before this existed, which opens the client's record.
+    var incidentID: UUID?
 
     /// Tomorrow at 10:00 in `calendar`'s zone.
     static func tomorrowMorning(after now: Date, calendar: Calendar) -> Date {

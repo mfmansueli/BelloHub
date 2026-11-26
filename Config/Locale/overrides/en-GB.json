@@ -40,6 +40,10 @@
  "registration.limit.explainer": "Your first 10 client registrations are free. Deleted clients still count towards this limit.",
  "reuseVisit.intro": "Choose what to copy into the new visit. You review everything before finalising it.",
  "services.contra.pickerHint": "Tick everything that should warn you when you book this service.",
+ "services.delete.waitlist": {
+  "one": "%lld person on your waiting list asked for it and stays on the list.",
+  "other": "%lld people on your waiting list asked for it and stay on the list."
+ },
  "services.timing.example": "Example: a 75-minute colour with 30 minutes of processing lets you fit a 20-minute fringe cut inside it.",
  "services.timing.processingHint": "You’re free while it works, like colour developing. Another client can be seen then.",
  "sessionPlan.subtitle": "A series of sessions towards one goal. No prices, just the rhythm.",

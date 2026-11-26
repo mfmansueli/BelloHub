@@ -84,7 +84,10 @@ struct ServiceEditorSheet: View {
                 ).localized(in: locale))
             },
             message: { service in
-                ServiceDeletionText.message(upcoming: viewModel.upcomingVisitCount(for: service), locale: locale)
+                ServiceDeletionText.message(
+                    upcoming: viewModel.upcomingVisitCount(for: service),
+                    waiting: viewModel.waitingCount(for: service), locale: locale
+                )
             },
             confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "serviceEditor.deleteConfirmButton"),
             onConfirm: delete

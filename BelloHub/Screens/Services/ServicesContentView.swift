@@ -16,9 +16,12 @@ struct ServicesContentView: View {
     @Environment(\.locale) private var locale
     private let profile: ProfileService
 
-    init(repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale) {
+    init(
+        repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale,
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }
+    ) {
         self.profile = profile
-        _viewModel = State(initialValue: ServicesViewModel(repository: repository, locale: locale))
+        _viewModel = State(initialValue: ServicesViewModel(repository: repository, locale: locale, waitlist: waitlist))
     }
 
     var body: some View {
@@ -39,7 +42,10 @@ struct ServicesContentView: View {
                     ).localized(in: locale))
                 },
                 message: { service in
-                    ServiceDeletionText.message(upcoming: viewModel.upcomingVisitCount(for: service), locale: locale)
+                    ServiceDeletionText.message(
+                        upcoming: viewModel.upcomingVisitCount(for: service),
+                        waiting: viewModel.waitingCount(for: service), locale: locale
+                    )
                 },
                 confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),
                 onConfirm: { service in Task { await viewModel.delete(service) } }

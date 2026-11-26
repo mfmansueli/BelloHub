@@ -24,16 +24,21 @@ final class ServicesViewModel {
     private(set) var contraindicationGroups: [ContraindicationGroup] = []
     /// How many visits still to come use each service, read with the list, so deleting one says it (SET-14).
     private(set) var upcomingVisits: [UUID: Int] = [:]
+    /// How many people on her waitlist asked for each service, read with the list, so deleting one says it (SET-14).
+    private(set) var waitingPeople: [UUID: Int] = [:]
 
     private let repository: (any ServicesRepository)?
     private let catalogProvider: any HealthFormCatalogProviding
     private let locale: Locale
     private let makeID: @Sendable () -> UUID
     private let now: @Sendable () -> Date
+    /// Her waitlist as the server last sent it (`BookingSyncService.snapshot`); empty without a booking server.
+    private let waitlist: @MainActor () -> [WaitlistRequest]
 
     init(
         repository: (any ServicesRepository)?,
         locale: Locale = .current,
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] },
         catalogProvider: any HealthFormCatalogProviding = BundleHealthFormCatalogProvider(),
         makeID: @escaping @Sendable () -> UUID = { UUID() },
         now: @escaping @Sendable () -> Date = { Date() }
@@ -43,11 +48,17 @@ final class ServicesViewModel {
         self.catalogProvider = catalogProvider
         self.makeID = makeID
         self.now = now
+        self.waitlist = waitlist
     }
 
     /// The visits still to come that use `service`: they stay booked, with its name, if she deletes it.
     func upcomingVisitCount(for service: Service) -> Int {
         upcomingVisits[service.id] ?? 0
+    }
+
+    /// The people on her waitlist who asked for `service`: they stay on the list if she deletes it.
+    func waitingCount(for service: Service) -> Int {
+        waitingPeople[service.id] ?? 0
     }
 
     // MARK: - Reading
@@ -103,6 +114,7 @@ final class ServicesViewModel {
             let moment = now()
             let ahead = (try? await repository.loadAppointments(in: DateInterval(start: moment, end: .distantFuture)))
             upcomingVisits = ServiceRules.upcomingVisits(in: ahead ?? [], now: moment)
+            waitingPeople = ServiceRules.waitingPeople(in: waitlist())
         } catch {
             errorMessage = Self.loadFailure
         }

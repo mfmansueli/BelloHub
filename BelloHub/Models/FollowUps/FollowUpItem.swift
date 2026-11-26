@@ -18,6 +18,8 @@ struct FollowUpItem: Identifiable, Equatable, Sendable {
     let reason: FollowUpReason
     var appointmentID: UUID?
     var recordID: UUID?
+    /// The reaction note a follow-up is about; "Open the note" opens it.
+    var incidentID: UUID?
     var serviceName: String?
     /// The service "Book" starts with: the one a return or a "not back" is about (WORK-16), or a plan's service.
     var serviceID: UUID?

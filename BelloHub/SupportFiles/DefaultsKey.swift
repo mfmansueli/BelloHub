@@ -33,6 +33,9 @@ enum DefaultsKey {
     static let notificationPrefs = "notifications.prefs"
     /// The check-in reminders she asked for after a visit (`[CheckInReminder]` as JSON: client ids and times).
     static let checkInReminders = "notifications.checkInReminders"
+    /// When she put Home's free-registration card away, per count left (`[RegistrationNudge.Dismissal]` as JSON,
+    /// FT-12).
+    static let registrationNudgeDismissals = "registration.nudgeDismissals"
     /// "Hide names in Apple Calendar" (PRIV-02): mirrored events say "Bello Hub appointment" instead of the client's
     /// name. Notifications never carry names, whatever this says. Default on; the stored name is older than the label.
     static let hideNamesOnLockScreen = "notifications.hideNames"
@@ -54,7 +57,8 @@ enum DefaultsKey {
     static let clearedOnAccountDeletion = [
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
-        publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt
+        publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt,
+        registrationNudgeDismissals
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

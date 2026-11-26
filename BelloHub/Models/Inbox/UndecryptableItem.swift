@@ -28,4 +28,7 @@ struct UndecryptableItem: Identifiable, Hashable, Codable, Sendable {
     let kind: MailboxKind
     let reason: Reason
     let at: Date
+    /// D82: an unmatched health form that looks like this client (the booking's phone, or an older form's name): the
+    /// card asks her to confirm before it is filed. An id only; nil in an entry saved before.
+    var likelyClientID: UUID?
 }

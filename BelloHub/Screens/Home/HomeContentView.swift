@@ -16,8 +16,11 @@ struct HomeContentView: View {
 
     @State private var agendaSheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
+    @State private var recordSheet: RecordSheet?
     @State private var picksClient = false
     @State private var showsQuickAccess = false
+    /// "See plans" on the free-registration card (FT-12).
+    @State private var showsPlan = false
     @Environment(ProfileService.self) private var profile
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
@@ -57,7 +60,11 @@ struct HomeContentView: View {
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)
         .treatmentFlow(item: $visitFlow)
+        .recordSheet(item: $recordSheet)
+        // The note may have turned its follow-up off (JOURNEY-14): read the queue again.
+        .onChange(of: recordSheet) { _, sheet in if sheet == nil { viewModel.retry() } }
         .sheet(isPresented: $showsQuickAccess) { QuickAccessSheet() }
+        .sheet(isPresented: $showsPlan) { PaywallSheet(mode: .plan) }
         .sheet(isPresented: $picksClient) {
             ClientPickerSheet { client in visitFlow = TreatmentFlowRequest(clientID: client.id) }
         }
@@ -146,6 +153,7 @@ struct HomeContentView: View {
         let toClose = viewModel.toClose(now: now)
         let reachOut = viewModel.reachOut(now: now)
         let showsPageOffer = viewModel.showsPageOffer
+        let registrationCard = viewModel.registrationCard(now: now)
         // One container for the blocks that come and go, so a visit that is confirmed, moved or cancelled enters or
         // leaves where she can see it (docs/09-MOTION.md section 3.10). The loading and the first list never animate.
         VStack(alignment: .leading, spacing: Spacing.lg) {
@@ -178,6 +186,13 @@ struct HomeContentView: View {
                 .motionRow()
             }
             if !digest.restOfToday.isEmpty { restOfToday(digest).motionRow() }
+            if let registrationCard {
+                HomeRegistrationCard(
+                    card: registrationCard, limit: viewModel.registrationLimit, onSeePlans: { showsPlan = true },
+                    onDismiss: { viewModel.dismissRegistrationCard(registrationCard, now: now) }
+                )
+                .motionRow()
+            }
             if !reachOut.isEmpty {
                 HomeReachOutCard(reachOut: reachOut, formatters: formatters, onAction: perform).motionRow()
             }
@@ -185,7 +200,7 @@ struct HomeContentView: View {
         }
         .motionRows(ids: HomeBlockIDs.make(
             digest: digest, pending: pending, records: records, reachOut: reachOut, toClose: toClose,
-            showsPageOffer: showsPageOffer
+            showsPageOffer: showsPageOffer, registrationCard: registrationCard
         ))
     }
 
@@ -203,6 +218,7 @@ struct HomeContentView: View {
         switch action {
         case .sheet(let sheet): agendaSheet = sheet
         case .resumeVisit(let request): visitFlow = request
+        case .record(let sheet): recordSheet = sheet
         }
     }
 

@@ -12,12 +12,15 @@ import SwiftUI
 /// (SET-07), so the presenter's `onDismiss` carries on with what she was doing: the new client is saved, the rest
 /// of the import goes in, the request is approved.
 struct PaywallSheet: View {
+    /// `.plan` when she opened it herself (FT-12: "See plans" on Clients or Home), `.paywall` from the gate.
+    var mode: PlanViewModel.Mode = .paywall
+
     @Environment(\.dismiss) private var dismiss
     @Environment(SubscriptionService.self) private var subscription
 
     var body: some View {
         NavigationStack {
-            PlanView(mode: .paywall)
+            PlanView(mode: mode)
                 .toolbar {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }

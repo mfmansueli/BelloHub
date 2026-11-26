@@ -144,6 +144,11 @@ struct ClientsView: View {
                         .listRowBackground(Color.clear)
                         .listRowSeparator(.hidden)
                 }
+                // The free-registration counter (FT-12); no row at all while it does not show.
+                RegistrationCounterLine()
+                    .listRowInsets(EdgeInsets())
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 ClientFilterChips(
                     chips: viewModel.chips, selected: viewModel.filter, tagsByID: viewModel.tagsByID,
                     onSelect: viewModel.select

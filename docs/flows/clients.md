@@ -17,7 +17,7 @@ Paths are relative to `BelloHub/Screens/` unless they start with another top fol
 | An appointment | client name | 1 |
 | A tapped "health form received" notification | `NotificationRoute` healthForm → client (7f99c60) | 1 |
 | Alerts, booking request | "No-show history" only (`Inbox/BookingRequest/BookingRequestContentView.swift:141`), not the record | ⛔ for the record |
-| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxFormCards.swift`, `MailboxCheckinCard.swift`, `MailboxRequestCard.swift`) | 1 🔧 b509ce8f |
+| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxImportedCard.swift`, `MailboxCheckinCard.swift`, `MailboxRequestCard.swift`) | 1 🔧 b509ce8f |
 
 ---
 
@@ -62,7 +62,7 @@ Taps from Home / appointment / client: 2 / 1 / 0
 | (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
 | (missing) Session plan, No-show history, Health and consents in the menu | - | - | 💡 | Health folder is only behind Documents → bottom button |
 | Pull to refresh (`:129`) | reload | yes | ✅ | |
-States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with no button (`:69-74`) 🟡: no "Back to clients", and after a merge the kept profile is not linked · empty sections - each has its own line (below) ✅ · offline - n/a.
+States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with Go back (🔧 cd6e9e02, wave 5 FT-11) 🟡: after a merge the kept profile is not linked (nothing records which profile kept the merged one) · empty sections - each has its own line (below) ✅ · offline - n/a.
 Friction: Allergy editing 3 taps deep; the booking action in a menu; Health folder 2 taps deep (Documents → Manage).
 Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "New appointment" (menu) vs "Book" (Info) for one action; "Report an incident" (menu) vs "Log a reaction" (the sheet title, `incident.title`) vs "Note an incident" (visit details) for one sheet; `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader; "Client knowledge" is an internal name for "What you know about her".
 
@@ -287,10 +287,10 @@ Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening her Health and consents (`MailboxFormCards.swift:10-43`); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
+| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening her Health and consents (`MailboxImportedCard.swift`); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
 | Check-in (feeling, note, photo; "reports a reaction") | Alerts card naming the client and visit, with Log a reaction and Book a check visit for a reaction, Message, Open record and Handled (`MailboxCheckinCard.swift`) | partly | ⛔ | 🔧 b509ce8f did the client name, Log a reaction, Message and Open record; left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled drops it and its photo without asking (wave 5 FT-10) (CLI-01) |
 | Copy / deletion request | Alerts card naming the matched client, with Export, Delete data, Open record, Tell and Mark as handled (`MailboxRequestCard.swift`) | yes | 🔧 b509ce8f | Leads to the matched client's Export or Delete; without a match she chooses the client (CLI-10) |
-| Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxFormCards.swift:47-86`) |
+| Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxUnmatchedCard.swift`); one that only looks like a client (the booking's phone, an older form's name) says "Looks like {name}" with It's {name} (D82, SEC-03, 🔧 35038773) |
 
 ---
 
@@ -299,7 +299,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Cards/MailboxAlertCards.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking (wave 5 FT-10) | clients.md |
+| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Cards/MailboxAlertCards.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking (wave 5 FT-10); 🔧 8d71c4e1 (wave 5 FT-10: Mark as handled asks Keep in the record or Delete; kept, the feeling and note are sealed in the vault (`ClientCheckin`) and the photo is a private photo of the visit, before the server copy goes; Log a reaction starts from the client's words and the time they were sent; History lists kept check-ins) | clients.md |
 | CLI-02 | Clients | New client requires phone AND e-mail, while the field says "Optional" and the rule's doc comment says optional (`Clients/Support/ClientFormRules.swift:11-14,56-78`, `clientForm.email.prompt`). The confirm-phone / confirm-e-mail double entry stays on purpose. Decide whether e-mail is required (CH-07) | P1 | 🔧 7228e03 (D62-2: e-mail optional, confirmed when typed) | clients.md |
 | CLI-03 | Clients | Merge drops the merged profile's phone: she ends up with one client and one number fewer (CH-17) | P1 | 🔧 e93ecbd (asks only on a real conflict) | clients.md |
 | CLI-04 | Clients | "Open existing client" from a duplicate warning opened from another tab only pops back, it never opens the other client (`Shared/ClientRecord/ClientRecordScreen.swift:46`, CH-13) | P1 | 🔧 09bbc339 (Open existing client opens her record from any tab) | clients.md |

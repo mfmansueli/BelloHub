@@ -265,7 +265,7 @@ Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (me
 | Book session n | New appointment with service, plan and day (a past day opens today) | yes | 🔧 | 15bdb651 |
 | ... menu: Mark as finished / Stop plan (confirmation) / Resume plan | stores the ending (`SessionPlanRules.ended/resumed`) | yes | 🔧 | 15bdb651: an ended plan sends no reminder and is not offered when booking; its visits stay |
 States: loading / error - `VisitStateView` with Try again; missing plan - "Plan not found"; save error - inline with Dismiss; saved - "Saved" until the next edit; all done / ended - info notice with its one action.
-Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) has no plans yet (FT-02 rest, Managers/Export: J-app2's files).
+Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) lists the plans in `treatment_plans.csv` (🔧 w5-japp2 8d064a75, FT-02 rest), and the "due" filter and the returns-due alert read plans (cd6e9e02).
 Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; tr and ar titles without a clinical word); copywriter review pending (docs/agent-notes/w4-plans.md).
 
 ## Visit record flow
@@ -359,7 +359,7 @@ Taps from Home / appointment / client: 1 / - / -
 | Booking requests line | Alerts tab (`FollowUpsContentView.swift:96`) | yes | ✅ | |
 | Filter chips (All, Reminders, After visits, Returns, Not back, Birthdays) | filter (`:112`) | yes | ✅ | |
 | Reminder: Send reminder | 3.6 Message for the visit (`FollowUpAction.swift:17-18`) | yes | ✅ | |
-| After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🟡 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; left: the label and the preselected reply (wave 5 FT-11) |
+| After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🔧 cd6e9e02 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; cd6e9e02 the queue's Check in opens with the aftercare reply picked (wave 5 FT-11) |
 | Unfinished visit: Continue | visit form of the draft (`FollowUpAction.swift:19-23`) | yes | ✅ | |
 | Return due / Not back: Message | client message sheet, follow-up or win-back (`:24-30`) | yes | ✅ | |
 | Return due / Not back: Book | 3.1 with the client only (`FollowUpsContentView.swift:128`) | partly | 🔧 c3720f4b | the service that is due is known (`item.serviceName`) but not passed; she picks it again (w4-work: the service of the last visit is chosen) |
