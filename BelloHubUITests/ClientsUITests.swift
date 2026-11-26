@@ -126,10 +126,24 @@ final class ClientsUITests: XCTestCase {
         let row = app.clientRows.firstMatch
         XCTAssertTrue(row.waitForExistence(timeout: 5))
         row.swipeLeft()
-        let book = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'clients.row.book.'")).firstMatch
+        let book = app.buttons
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "clients.row.book.")).firstMatch
         XCTAssertTrue(book.waitForExistence(timeout: 5), "no Book on the row")
         book.tap()
         XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10))
+    }
+
+    /// CLI-19: a first-time walk-in is added inside Register visit's client picker, and saving her opens her visit form.
+    func testNewClientFromTheRegisterVisitPickerOpensHerVisitForm() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        app.tapButton("home.quick.registerVisit")
+        app.tapButton("clientPicker.newClientButton")
+        app.type("Carla Dias", intoField: "newClient.nameField")
+        app.type("11981234411", intoField: "newClient.phoneField")
+        app.type("11981234411", intoField: "newClient.confirmPhoneField")
+        app.tapButton("newClient.saveButton")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "no visit form for her")
     }
 
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
