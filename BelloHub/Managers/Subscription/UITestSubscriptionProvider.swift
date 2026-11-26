@@ -31,7 +31,7 @@ final class UITestSubscriptionProvider: SubscriptionProviding, Sendable {
     private let products: PlanProducts
     private let locale: Locale
 
-    init(hasPlan: Bool, products: PlanProducts = .current, locale: Locale = .current) {
+    convenience init(hasPlan: Bool, products: PlanProducts = .current, locale: Locale = .current) {
         self.init(scenario: hasPlan ? .active : .noPlan, products: products, locale: locale)
     }
 
