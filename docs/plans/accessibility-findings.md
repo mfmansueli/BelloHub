@@ -1,0 +1,92 @@
+# Accessibility findings for F1 and F2 (wave 5 R4)
+
+Written by AX-A (docs/agent-notes/w5-axa.md) from the audit report runs: every audit suite in report mode
+(`TEST_RUNNER_AUDIT_REPORT=1`), five localizations (en, pt-BR, de, ar, hi), default size and AX5, on "iPhone 18 Pro".
+Each row is an entry of `AccessibilityFindings.known` (BelloHubUITests/Support/Accessibility/AccessibilityFindings.swift)
+with the same id: the suites stay green while the row waits, and the slice that fixes it deletes the entry in the
+same change, so the suite proves the fix. A finding that is not in this list fails its suite.
+
+To see the current findings: run the suites with `TEST_RUNNER_AUDIT_REPORT=1` (nothing fails, every finding is
+printed) and group them with `scripts/accessibility-report.py build/results/<bundle>.xcresult`.
+
+Not listed here, on purpose:
+
+- **"·" and the isolate marks in composed labels** (`label.separator`, `label.isolateMarks`, about 1,000 lines a run):
+  reported as `A11Y-DEFERRED`, fixed for every screen at once when AX-V adopts `SpokenLabel` (R4).
+- **Drag-only reorder and swipe-only actions**: `scripts/check-accessibility.sh` and its baseline
+  (`scripts/accessibility-baseline.txt`, 15 lines), owned by AX-M.
+- **Contrast**: measured by the palette tests, not by the Xcode audit (`.all` minus `.contrast`).
+- What the system draws and sizes: tab bar, status bar, bar items, segments, switches, fields, compact date and time
+  pickers, the sheet grabber, the reorder grip (`AuditSnapshot`, `LabelSweep.isSystemDrawnShape`). The hit-region
+  audit still measures them.
+
+Sizes: "default" is the default text size, "AX5" the largest accessibility size. Frames are in points on a 402 pt
+wide screen.
+
+## F1: Home, Calendar, Alerts and the visit screens they open
+
+| Id | Screen | Issue | Size | Where to fix |
+|---|---|---|---|---|
+| F1-02 | Calendar, Week grid | A visit block is 22 pt wide (under the 24 pt minimum of WCAG 2.5.8 the grid is held to) | default, all five | the week grid's column width, or a minimum block width with the overlap rule |
+| F1-03 | Running late (from a visit, and after Block time) | "Tell her" is a 119 x 19 pt text link: the hit-region audit and the 44 pt reach both fail | default, all five | `RunningLateContentView.swift:138`, `BlockTimeDoneView.swift:80`: `frame(minHeight: Spacing.touchTarget)` and `contentShape` |
+
+## F2: Clients, the client record, More and onboarding
+
+| Id | Screen | Issue | Size | Where to fix |
+|---|---|---|---|---|
+| F2-01 | Client profile, timeline | The timeline rows' texts ("Aug 13 · Glow Facial", "Record pending", "Canceled booking") and their "Fill in" chips: Dynamic Type "partially unsupported" | default, all five | `Profile/History/TimelineBookingRow.swift` (its icon is `.system(size: 15)`, the only fixed font in the row); check the row's layout at AX sizes |
+| F2-02 | Client knowledge sheet | The footnote ("Shown as a warning on the client's profile, before each visit…"): Dynamic Type "partially unsupported" | default, all five | `Screens/Clients/Knowledge` footnote font |
+| F2-03 | Clients list | The registrations line ("3 of 10 free…") and its Plans button in Hindi: Dynamic Type "partially unsupported" | default, hi | `Cards/RegistrationCounterLine.swift` (a fixed width or line limit that Hindi's taller line breaks) |
+| F2-04 | Sign in, code step | The wordmark's "hub" is read as its own text with a fixed size at AX5 (the lockup on the other steps is one image, "Bello Hub") | AX5, all five | the code step's header: use `BrandLockup` (one image element), or hide the loose wordmark |
+| F2-05 | Client edit | The birthday's clear button answers in 38 x 19 pt (hit-region audit and reach) | default, all five | `Form/BirthdayField.swift:31`: 44 pt frame and `contentShape` |
+| F2-08 | Client record, Information | "Edit" (28 x 44), "Edit details" (28 x 44) and "Book" (36 x 44): text buttons narrower than 44 pt | default, en and ar (short words) | `Profile/Info/ClientInfoSection.swift:121`: `frame(minWidth: Spacing.touchTarget)` beside the existing `minHeight` |
+| F2-09 | Incident, history correction, onboarding first service | Menu pickers drawn as 34 pt pills: "Visit", "Field", "Service", "Duration" | default, all five | a full-width row (`LabeledContent` with the menu) so the row answers, or `controlSize(.large)` |
+| F2-10 | Onboarding, About you | The region menu and its choices start with a flag emoji: VoiceOver reads "flag: Brazil, Brasil · BRL" | default, AX5, all five | hide the flag from the label (`accessibilityLabel` without it) |
+| F2-11 | Settings lists (Services, Add-ons, Products, Credentials, Quick replies, Availability, Record fields), the booking page's stop confirmation, the recovery key words, the profile timeline, the knowledge footnote | Dynamic Type "partially unsupported", at the default size only: the last "Add …" row of each list (338 x 56), section footers, the recovery key's words. Probably the audit's heuristic: the S12 walk measured the Services add row growing (56 pt to 62.7 pt at AX5) and the same elements are not reported at AX5. Check each by eye at AX3 and AX5; delete the entry, or fix the row that does not grow | default, all five | the shared add row and footers in `Screens/More`; `Screens/Account` recovery key grid |
+| F2-12 | Booking page, "Stop taking bookings" confirmation | No heading on the screen (the headings rotor finds nothing) | default, en and ar | its title: `.accessibilityAddTraits(.isHeader)` |
+| F2-13 | Treatment flow, camera | The flash toggle answers in 16 x 22 pt (hit-region audit) | default, all five | the camera overlay's flash button: 56 pt like the shutter (glove size) |
+| F2-14 | Client tags sheet and record field sheet | Three 134 x 44 pt buttons with no name in a row (the colour or kind choices) | default, AX5, all five | label each choice with its name |
+| F2-15 | Treatment flow (the visit form, review, photos, voice) | Below the 56 pt glove size this flow is held to: the answer chips (44 pt tall), Take photo and Library (44), the voice button (44), the review card's Keep, Edit and Drop (60-68 x 44), the profession section toggle and the service picker (34) | default, all five | `Screens/TreatmentFlow`: a 56 pt minimum on the flow's controls (a `controlSize` or a `ReachSize.glove` frame in the flow's chip style) |
+| F2-16 | Settings, onboarding and record forms | Menu pickers drawn as the system's 34 pt capsule: add-on minutes, break "applies to", buffer, day-off kind, import column mapping, app language, lock after, service duration and patch-test hours, country | default, all five | `.controlSize(.large)` on the menus, or the menu as the whole row's label (as F2-09) |
+| F2-17 | Import from Contacts, choose contacts | "Select all" answers in 38 x 44 pt | default, en and de | `frame(minWidth: Spacing.touchTarget)` |
+| F2-18 | Import, column mapping | Each column menu's label ("Name, Name") does not contain the column title it shows (Voice Control) | default, all five | the menu's label: the field name then the chosen column as shown |
+| F2-19 | Plan (More, Subscribe) | Terms of Use and Privacy Policy under the plans are 19 pt text buttons (hit-region audit, reach, and Dynamic Type "partially unsupported"); seen in Arabic, where they sit above the tab bar in the run, the same in every language | default, ar (all) | the plan screen's legal row: `frame(minHeight: Spacing.touchTarget)`, the text font from `Typography` |
+
+## D: Design System components (AX-D)
+
+| Id | Screen | Issue | Size | Where to fix |
+|---|---|---|---|---|
+| D-01 | Design catalog, components | The "2 left" count button answers in 37 x 44 pt (41 x 44 in Hindi) | default, AX5, en and hi | the component's minimum width (`Spacing.touchTarget`) |
+
+The catalog's Dynamic Type audit is off: the catalog sets its own text size (its size switch), so every sample reads
+as "unsupported"; the screens' own audits measure Dynamic Type.
+
+## Withdrawn
+
+F1-01 (two calendar toolbar items with no name), F1-04 (unnamed 44 pt elements in the follow-up queue), F2-06
+(three unnamed buttons on the client form) and F2-07 (two unnamed profile toolbar items) came from the first run,
+before the sweep knew that a part inside a named control (the image of a labelled button, a toolbar item's inner
+button) needs no name of its own; the third run no longer finds them. The calendar's sparkle item that the wave-5
+list names is therefore named for VoiceOver; whether its visible title is missing is F1's call.
+
+## Test walks the runs fixed
+
+- Record suite at AX5: the record's actions menu is taller than the screen, so Export was not in the tree;
+  `chooseRecordMenuItem` now scrolls the menu (AX-A, Support).
+- Clients suite and S12 walk at AX5: the cards above the lazy client list push every row out of the tree;
+  `waitForClientRow` scrolls until one is there.
+- Import suite: Ready's import shortcut is scrolled into view before the tap (back from an import it opened below
+  the fold).
+- Health suite at AX5 in Arabic: the new consent row is below the fold; the walk scrolls to it.
+- Still flaky, not changed: More at AX5, the record-field sheet after the "add field" row leaves the tree while the
+  audit re-lays the lazy list out (run 4; passed in run 2; the suite already retries).
+
+## Runs
+
+| Run | Suites | Localizations, sizes | Bundle |
+|---|---|---|---|
+| 1 | Onboarding, Home, Calendar, Clients, Record, Health, Inbox, Appointment, TreatmentFlow (stopped before Clients AX5 and TreatmentFlow) | five, both | test-Full-20261126-162834 |
+| 2 | Clients, TreatmentFlow, Account, BookingSetup, Import, More, Services, Design catalog, S12 walk (stopped in the catalog at AX5) | five, both (S12 in en) | test-Full-20261126-173426 (staged output) |
+| 3 | Onboarding, Home, Calendar, Clients, Record, Appointment, Design catalog, LargerText, CommonTasks (`-uiDark`), with the sweep's refinements | en, de, ar, both | test-Full-20261126-193830 |
+| 4 | TreatmentFlow, More, BookingSetup, Import, Services, Account, Health, Inbox, time-zone notice, S12 walk | en, de, ar, both | test-Full-20261126-204036 |
+

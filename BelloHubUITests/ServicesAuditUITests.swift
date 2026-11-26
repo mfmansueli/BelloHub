@@ -12,10 +12,7 @@ import XCTest
 @MainActor
 final class ServicesAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "pt-BR", "de", "ar", "hi"]
-    }()
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -142,51 +139,14 @@ final class ServicesAuditUITests: XCTestCase {
 
     // MARK: - Audit
 
-    /// Clipped text and missing descriptions only, as in the other audits: contrast is measured exactly by the unit
-    /// tests (`CatalogContrastTests`, `PaletteContrastTests`), not by sampling pixels (CLAUDE.md section 5). The same
-    /// false positives are ignored, each checked by eye on the simulator:
-    /// - Devanagari and Arabic text, whose fallback fonts the "may be clipped at larger Dynamic Type sizes" heuristic
-    ///   measures with Latin metrics, though the screens scroll and nothing is cut;
-    /// - an issue with no element, or an element with no frame and no label, which is not on screen;
-    /// - the text fields of the forms, which the same heuristic flags in some languages although they grow with their
-    ///   text and the form scrolls;
-    /// - the keyboard's own buttons and prediction cells, which are the system's, not the app's;
-    /// - a product name in the product list (see below).
+    /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`). Also left: a
+    /// product name in the product list, which the heuristic flags on one row (the third, in `en` and in `ar`)
+    /// although screenshots of both show it whole and on one line, and no other row or screen.
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            let systemKeyboard = ["TUIPredictionViewCell", "UIAlternativeCandidatesButton", "UIScriptSwitcherButton"]
-            if systemKeyboard.contains(where: { issue.detailedDescription.contains($0) }) { return true }
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element) { return true }
-            // A product name in the product list: the heuristic flags the name of one row (the third, in `en` and in
-            // `ar`) although screenshots of both show it whole and on one line, and no other row or screen.
-            if issue.auditType == .textClipped, screen.contains("products"), element?.elementType == .staticText {
-                return true
-            }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            XCTFail(
-                "[\(screen)] \(issue.compactDescription): \(names.joined(separator: " | ")) \(frame) -- " +
-                    issue.detailedDescription
-            )
-            return true // reported above; keep auditing the rest of the screen
+        var options = AuditOptions()
+        if screen.contains("products") {
+            options.exceptions.custom = { kind, element in kind == .clipped && element.type == .staticText }
         }
-    }
-
-    private static let formFields = [
-        "serviceEditor.nameField", "serviceEditor.priceField", "serviceEditor.categoryField",
-        "serviceEditor.aftercareField", "addOnEditor.nameField", "addOnEditor.priceField", "productEditor.nameField",
-        "productEditor.brandField", "productEditor.noteField", "credentialEditor.titleField",
-        "credentialEditor.institutionField", "credentialEditor.yearField", "credentials.registrationField"
-    ]
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?) -> Bool {
-        // An issue with no element, or one with no frame and no label, is not on screen: it cannot be clipped.
-        guard let element, !element.frame.isEmpty || !element.label.isEmpty else { return true }
-        if formFields.contains(element.identifier) { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
+        try app.auditAccessibility(screen, options)
     }
 }

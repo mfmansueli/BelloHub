@@ -20,6 +20,19 @@ extension XCUIApplication {
         descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'clients.row.'"))
     }
 
+    /// Waits for a client row, scrolling the list when none is in the tree. At AX5 the cards above the list (the
+    /// registrations line, the win-back card) fill the screen, and the list is lazy: its rows are only in the tree
+    /// once they are scrolled near the screen.
+    @MainActor
+    func waitForClientRow(timeout: TimeInterval = 5) -> Bool {
+        if clientRows.firstMatch.waitForExistence(timeout: timeout) { return true }
+        for _ in 0..<4 {
+            swipeUp()
+            if clientRows.firstMatch.waitForExistence(timeout: 2) { return true }
+        }
+        return false
+    }
+
     /// Replaces what is in a text field: puts the cursor at its end and deletes every character before typing.
     @MainActor
     func replaceText(

@@ -5,13 +5,14 @@
 
 import XCTest
 
-/// Accessibility audit of the Design Catalog in several localizations, at the default size and at AX5
+/// Accessibility audit of the Design Catalog (every audit type but pixel contrast, and the sweeps) in the audit
+/// localizations, at the default size and at AX5
 /// (the largest Dynamic Type size). Slow, so it runs in the Full plan and is skipped by UISmoke.
 /// Exit criterion of stage S1: the catalog renders without clipped text at AX5 and in `ar` and `hi`.
 @MainActor
 final class DesignCatalogAuditUITests: XCTestCase {
     private static let sections = ["typography", "buttons", "components"]
-    private static let locales = ["en", "pt-BR", "de", "ar", "hi"]
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -40,10 +41,14 @@ final class DesignCatalogAuditUITests: XCTestCase {
                 )
                 XCTAssertTrue(app.otherElements["catalog.root"].waitForExistence(timeout: 5),
                               "\(locale) \(section) did not render")
-                try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-                    XCTFail("[\(locale), \(section), largest=\(largestText)] \(issue.compactDescription)")
-                    return true // reported above; keep auditing the rest of the screen
-                }
+                let tag = AuditRun.tag(locale: locale, largestText: largestText)
+                // The catalog is one long sample page under a debug launch flag, with no screen heading of its own.
+                // It sets its own text size (its size switch, `DesignCatalogView` `.dynamicTypeSize`), so the Dynamic
+                // Type audit reads every sample as "unsupported"; the screens' own audits measure Dynamic Type.
+                var options = AuditOptions()
+                options.needsHeader = false
+                options.exceptions.custom = { kind, _ in kind == .dynamicType }
+                try app.auditAccessibility("\(tag) catalog \(section)", options)
                 app.terminate()
             }
         }

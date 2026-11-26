@@ -26,6 +26,21 @@ Fixtures come from the prototype demo data (`design/PROTOTYPE-NOTES.md`). Fake s
 ## 3. Accessibility
 
 - `try app.performAccessibilityAudit()` on the main screens in light and dark, default size and AX5, as part of `Full`.
+  Since wave 5 (AX-A) every audit suite calls one helper, `app.auditAccessibility("<locale>[ AX5] <screen>")`
+  (`BelloHubUITests/Support/Accessibility/`): Xcode's audit with every type but pixel contrast, one filter for what the
+  system draws and the heuristics' known mistakes (`AuditIssueFilter`; Arabic and Devanagari are audited, only the
+  Latin-metrics forecast is left, `TallScript`), then a label sweep (no empty label on a control, no identifier or key
+  read aloud, no "·", isolate marks, ISO date or emoji, a button's label starts with its visible text), a reach check
+  (44 pt, 24 pt on the week grid, 56 pt in the treatment flow) and a header check over one snapshot of the screen.
+  Every suite walks `en`, `pt-BR`, `de`, `ar`, `hi` (`AuditRun`). A finding fails unless
+  `AccessibilityFindings` lists it with its row of `docs/plans/accessibility-findings.md`;
+  `TEST_RUNNER_AUDIT_REPORT=1` prints every finding as an `A11Y-FINDING` line and fails nothing;
+  `scripts/accessibility-report.py <bundle>` groups them by screen, rule and element.
+  `LargerTextUITests` (main action in reach at AX5, text at least doubles) and `CommonTasksAccessibilityUITests` (T3,
+  T4, T5, T7, T9 under every display hook, taps and menus only) run in `Full`; `AccessibilityAuditRulesTests` proves
+  the rules without launching the app. `scripts/check-accessibility.sh` (in `test.sh fast` and `check-warnings.sh`)
+  fails on drag-only reorder, swipe actions with no twin, a custom toggle style, a sound with no visual twin, text
+  opacity and a "·" in a verbatim label; `scripts/accessibility-baseline.txt` lists the files written before it.
 - Manual list (S12): VoiceOver reads every screen in a sensible order with meaningful labels; the Calendar week grid has the day list alternative; custom controls expose adjustable values; Switch Control and Voice Control labels match visible text; Reduce Motion, Reduce Transparency, Bold Text, Increase Contrast, Smart Invert do not break layouts.
 - Contrast tests (`PaletteContrastTests`) cover every text/background pair in `08-DESIGN-SYSTEM.md`, light/dark/increased.
 

@@ -11,10 +11,8 @@ import XCTest
 @MainActor
 final class TreatmentFlowAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar` narrows the run to some localizations while iterating.
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "pt-BR", "de", "ar", "hi"]
-    }()
+    /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -81,41 +79,12 @@ final class TreatmentFlowAuditUITests: XCTestCase {
 
     // MARK: - Audit
 
-    /// The same false positives as the other audits: Devanagari and Arabic text, which the "may be clipped" heuristic
-    /// measures with Latin metrics, the system's own navigation title, and nodes with neither label nor frame. Also the
-    /// compact date picker's own date text: in German it is "26.11.2026", which the "not human-readable" heuristic
-    /// flags; the system writes and speaks it, so there is nothing of ours to describe.
+    /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`), with the glove
+    /// size: the treatment flow and the camera are used with gloves on, so every control answers in 56 pt
+    /// (`ReachSize.glove`, accessibility-excellence.md 2.5.5).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element, in: app) { return true }
-            let describes = issue.auditType == .sufficientElementDescription
-            if describes, Self.isInsideDatePicker(element, in: app) { return true }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            XCTFail(
-                "[\(screen)] \(issue.compactDescription): \(names.joined(separator: " | ")) \(frame) -- "
-                    + issue.detailedDescription
-            )
-            return true
-        }
-    }
-
-    private static func isInsideDatePicker(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
-        guard let frame = element?.frame, !frame.isEmpty else { return false }
-        let center = CGPoint(x: frame.midX, y: frame.midY)
-        return app.datePickers.allElementsBoundByIndex.contains { $0.frame.contains(center) }
-    }
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
-        guard let element else { return true }
-        if element.label.isEmpty, element.frame == .zero { return true }
-        let bar = app.navigationBars.firstMatch.frame
-        let center = CGPoint(x: element.frame.midX, y: element.frame.midY)
-        if element.elementType == .staticText, !bar.isEmpty, bar.contains(center) { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
+        var options = AuditOptions()
+        options.reach = .glove
+        try app.auditAccessibility(screen, options)
     }
 }

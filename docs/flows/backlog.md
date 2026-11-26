@@ -104,3 +104,14 @@ Four read-only reviews (owner callables; public and token callables with the rat
 | SEC-34 | Dependencies, web | `npm audit` web: 7 moderate, all dev-only (typescript-eslint <= 8.72.2 through minimatch GHSA-g3hv-75wg-m249; fix is 8.74.0, a minor bump, not taken by the patch-only rule); vitest 4.1.12 patch taken (398c3a0c). The web has no audit step (`scripts/test-web.sh` none, hosting predeploy `npm ci --no-audit`). Needs: typescript-eslint 8.74 with a lint run; `npm audit --omit=dev --audit-level=high` in `test-web.sh quick` | P3 | partly 🔧 398c3a0c | w5-sec SC-02 |
 | SEC-35 | Dependencies, iOS | firebase-ios-sdk 13.0.1 (Core, Auth, Messaging); latest 13.2.0 is a minor bump, not taken. Every linked module ships its privacy manifest; built from source by SPM, so the binary-SDK signature rule does not apply. Needs: bump with a full run before the release candidate (R6) | P3 | open (coordinator, R6) | w5-sec SC-02 |
 | SEC-36 | Dependencies, Node | One run of the functions on Node 22 (engines): this Mac has Node 26 only. Needs: Node 22 installed (or CI, wave-5 §6 item 19) and `scripts/test-firebase.sh` once on it | P3 | open (owner tool / coordinator) | w5-sec SC-02 |
+
+## Accessibility findings (wave 5 AX-A, 2026-11-26, docs/plans/accessibility-findings.md)
+
+One row per slice; the findings themselves, with screen, issue, size and where to fix, are in the plan, and each is an
+entry of `AccessibilityFindings.known` that the fixing slice deletes.
+
+| Id | Area | Item | Priority | Status | Source |
+|---|---|---|---|---|---|
+| A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | open (AX-F1, R4) | docs/plans/accessibility-findings.md |
+| A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | open (AX-F2, R4) | docs/plans/accessibility-findings.md |
+| A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
