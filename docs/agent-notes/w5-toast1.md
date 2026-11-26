@@ -22,14 +22,25 @@ rule). Not wired into any feature (T2 to T6 in R3); the only live use is the Des
     ToastMotionTests, ToastContrastTests; UI ToastCatalogUITests (5; UISmoke takes it by default, the plan only lists
     skipped classes).
 
-## In progress
+## Tests
 
-- Tests: fast, then only ToastCatalogUITests and DesignCatalogUITests.
+- cb8edbf2 + bb60c529: `scripts/test.sh only BelloHubTests BelloHubUITests/ToastCatalogUITests
+  BelloHubUITests/DesignCatalogUITests` (one xcodebuild for both, the Mac's queue was hours long): 3198 passed, 2
+  failed, both ToastStringsTests reading the source catalog (the simulator may not read the checkout, TCC); fixed in
+  the next commit by reading the compiled catalog in the app bundle. ToastCatalogUITests 5/5 and DesignCatalogUITests
+  green. `check-strings --final` green after the merge of the batch.
+- 050c0a74: merged flow-completeness (441c72b5: w5-axw, w5-axs) with no conflict; merge-strings and
+  `check-strings --final` green (3095 keys). Final `scripts/test.sh fast` and a Release build run on the merged head.
+
+## Done (docs)
+
+- d3993f58: DESIGN.md (principles, ToastPalette, Radius.toast, motion, components, catalog, accessibility), TS-01 row
+  in docs/plans/wave-5.md, T1 in docs/flows/plan.md, toasts.md status line.
 
 ## Left
 
-- DESIGN.md sections (tokens, components, motion, accessibility) and the inventory rows: after the tests.
-- Copywriter and translator passes on the keys below (R2 end).
+- Copywriter and translator passes on the keys below (R2 end, coordinator).
+- T2 to T7 (R3): wiring into the screens, `ScreenChanged` for result steps, the seal cleanup.
 
 ## Decisions (small, reversible; D66 rule)
 
