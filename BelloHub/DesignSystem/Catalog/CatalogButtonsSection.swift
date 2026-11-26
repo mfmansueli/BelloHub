@@ -22,6 +22,17 @@ struct CatalogButtonsSection: View {
                     .localized(in: locale))
             }
             .buttonStyle(.belloTertiary)
+            // A plain text link as screens build them: Button Shapes outlines it (`buttonShapeOutline()`).
+            Button {} label: {
+                Text("catalog.sample.emptyAction")
+                    .font(Typography.metaStrong)
+                    .foregroundStyle(Palette.roseText)
+                    .padding(.horizontal, Spacing.row)
+                    .frame(minHeight: Spacing.touchTarget)
+            }
+            .buttonStyle(.plain)
+            .buttonShapeOutline()
+            .accessibilityIdentifier("catalog.button.plainLink")
             Button {} label: { Text("catalog.sample.destructive") }.buttonStyle(.belloDestructive)
             Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloPrimary).disabled(true)
             ScrollView(.horizontal, showsIndicators: false) {
@@ -36,6 +47,7 @@ struct CatalogButtonsSection: View {
                 StatusChip(label: "catalog.sample.pending", style: StatusPalette.pending)
             }
             HStack(spacing: Spacing.sm) {
+                UnreadDot()
                 StatusChip(label: "catalog.sample.nextUp", style: StatusPalette.nextUp)
                 StatusChip(label: "catalog.sample.completed", style: StatusPalette.completed)
                 StatusChip(label: "catalog.sample.attention", style: StatusPalette.attention)

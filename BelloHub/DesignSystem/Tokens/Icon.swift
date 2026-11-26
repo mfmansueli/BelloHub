@@ -73,6 +73,8 @@ enum Icon: String, CaseIterable {
     case compare = "rectangle.split.2x1"
     case paperclip = "paperclip"
     case checkCircle = "checkmark.circle"
+    /// "Next up" with Differentiate Without Color (`StatusPalette.nextUp`); mirrors in right-to-left languages.
+    case nextUp = "arrow.forward.circle"
     case ellipsis = "ellipsis"
 
     var symbolName: String { rawValue }
