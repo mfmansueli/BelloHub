@@ -322,3 +322,11 @@ Recommended first.
    closed until the residency opinion); yes to publishing the Nutrition Labels.
 7. **Money, optional:** GitHub Actions macOS minutes for CI; incentives for the external TestFlight testers; paid
    sessions with disabled testers after launch (excellence §6 Q3).
+
+## Owner answers (2026-11-26)
+
+- Resend: free plan at launch, paid once there are customers (D77). Monitoring watches the daily send count.
+- Firebase: everything stays on dev `bello-hub` until the owner sends the production project; then one switch in code (D78). R5's production item waits for it and blocks nothing else.
+- Support inbox: the Appolium Labs Gmail (D79).
+- appolium.com /bello pages: only after App Review approval (D80).
+- UK representative: explained to the owner, decision pending.
