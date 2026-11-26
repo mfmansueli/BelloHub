@@ -103,7 +103,7 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertTrue(LabelSweep.problems(of: button).isEmpty)
         button.label = "Store the visit"
         XCTAssertEqual(LabelSweep.problems(of: button), [.labelInName])
-        button.label = "Julia Mendes, Deep Cleansing, ⁨10:30–11:45⁩"
+        button.label = "Julia Mendes, Deep Cleansing, 10:30–11:45"
         button.childTexts = ["Deep Cleansing."]
         XCTAssertTrue(LabelSweep.problems(of: button).isEmpty, "contains is enough (WCAG 2.5.3)")
         var avatar = makeElement(type: .button, label: "Quick access")
@@ -178,6 +178,18 @@ final class AccessibilityAuditRulesTests: XCTestCase {
             screen: AuditScreen("de home"), rule: .audit(.hitRegion), element: element, detail: ""
         )
         XCTAssertFalse(known.matches(otherRule))
+    }
+
+    func testAKnownFindingTakesAlternativesAndASize() {
+        let known = KnownFinding(
+            id: "F1-01", screen: "day|week", rule: "label.emptyLabel", sizes: [CGSize(width: 38, height: 36)]
+        )
+        let item = makeElement(type: .button, label: "", frame: CGRect(x: 290, y: 66, width: 38.4, height: 36))
+        let onWeek = AuditFinding(screen: AuditScreen("ar week"), rule: .label(.emptyLabel), element: item, detail: "")
+        XCTAssertTrue(known.matches(onWeek))
+        let bigger = makeElement(type: .button, label: "", frame: CGRect(x: 0, y: 0, width: 44, height: 44))
+        let other = AuditFinding(screen: AuditScreen("day"), rule: .label(.emptyLabel), element: bigger, detail: "")
+        XCTAssertFalse(known.matches(other), "another unnamed button on the same screen still fails")
     }
 
     // MARK: - Helpers
