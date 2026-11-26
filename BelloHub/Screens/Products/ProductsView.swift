@@ -23,5 +23,6 @@ struct ProductsView: View {
     let vault = VaultService(repository: InMemoryClientRecordRepository())
     return NavigationStack { ProductsView() }
         .environment(vault)
+        .environment(ToastService())
 }
 #endif

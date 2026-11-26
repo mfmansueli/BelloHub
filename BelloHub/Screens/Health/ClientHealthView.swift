@@ -42,6 +42,7 @@ struct ClientHealthView: View {
     return NavigationStack { ClientHealthView(clientID: client.id) }
         .environment(vault)
         .environment(ProfileService(vault: vault))
+        .environment(ToastService())
         .task { _ = await repository.save(client) }
 }
 #endif
