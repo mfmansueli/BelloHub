@@ -39,15 +39,17 @@ final class PlanViewModel {
     private let subscription: SubscriptionService
     private let legal: any LegalNoticeLibrary
     private let localization: AppLocalization
+    private let toasts: ToastService?
 
     init(
         subscription: SubscriptionService, mode: Mode, legal: any LegalNoticeLibrary = BundleLegalNoticeLibrary(),
-        localization: AppLocalization = InterfaceLocale.localization
+        localization: AppLocalization = InterfaceLocale.localization, toasts: ToastService? = nil
     ) {
         self.subscription = subscription
         self.mode = mode
         self.legal = legal
         self.localization = localization
+        self.toasts = toasts
         choice = PlanPresentation(offers: subscription.offers, state: subscription.state).defaultChoice
     }
 
@@ -119,7 +121,13 @@ final class PlanViewModel {
     }
 
     func manage() {
-        Task { await subscription.manageSubscription() }
+        Task { await manageAsync() }
+    }
+
+    /// The App Store's sheet is the result; when it cannot open, nothing on screen would say so (toasts.md S44).
+    func manageAsync() async {
+        guard !(await subscription.manageSubscription()) else { return }
+        toasts?.show(Self.manageFailedText, kind: .problem)
     }
 
     func dismissNotice() {
@@ -153,8 +161,35 @@ final class PlanViewModel {
         defer { isBusy = false }
         do {
             notice = try await action()
+            announce(notice)
         } catch {
             notice = .failed
         }
+    }
+
+    /// The notice is in place; VoiceOver hears the result and the success haptic plays (toasts.md S43).
+    private func announce(_ notice: Notice?) {
+        switch notice {
+        case .purchased: toasts?.announce(Self.activeText, haptic: true)
+        case .restored: toasts?.announce(Self.restoredText, haptic: true)
+        case .nothingToRestore, .pending, .failed, nil:
+            break
+        }
+    }
+
+    // MARK: - Texts
+
+    static var activeText: String {
+        String(interface: LocalizedStringResource("toast.plan.active", defaultValue: "Plan active"))
+    }
+
+    static var restoredText: String {
+        String(interface: LocalizedStringResource("toast.plan.restored", defaultValue: "Purchases restored"))
+    }
+
+    static var manageFailedText: String {
+        String(interface: LocalizedStringResource(
+            "toast.plan.manageFailed", defaultValue: "Couldn't open your subscriptions"
+        ))
     }
 }

@@ -24,16 +24,18 @@ final class LanguageRegionViewModel {
 
     private let profile: ProfileService
     private let bookingSetup: BookingSetupService
+    private let toasts: ToastService?
     private let now: @Sendable () -> Date
 
     init(
         profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog,
-        phoneZoneID: String = TimeZone.current.identifier,
+        phoneZoneID: String = TimeZone.current.identifier, toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.phoneZoneID = phoneZoneID
         self.profile = profile
         self.bookingSetup = bookingSetup
+        self.toasts = toasts
         self.regions = regions
         self.now = now
         let stored = profile.profile
@@ -139,9 +141,13 @@ final class LanguageRegionViewModel {
         do {
             try await profile.saveProfile(draft.applied(to: stored))
             saved = true
-            if draft.timeZoneID != stored.timeZoneID, let zone = TimeZone(identifier: draft.timeZoneID) {
-                await bookingSetup.alignAvailability(to: zone)
+            if draft.timeZoneID != stored.timeZoneID, let zone = TimeZone(identifier: draft.timeZoneID),
+               !(await bookingSetup.alignAvailability(to: zone)) {
+                showHoursNotMoved(to: zone)
+                return
             }
+            // The "Saved" notice is in view; VoiceOver hears it and the success haptic plays (toasts.md S37).
+            toasts?.announce(SettingsToastText.saved, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "languageRegion.error.save",
@@ -152,5 +158,32 @@ final class LanguageRegionViewModel {
 
     func dismissSaved() {
         saved = false
+    }
+
+    // MARK: - Hours in the new zone
+
+    /// The profile is saved, but her hours are still stored in the old zone: "Saved" alone would be a false success.
+    /// Try again moves them once more (the move is safe to repeat).
+    private func showHoursNotMoved(to zone: TimeZone) {
+        toasts?.show(
+            Self.hoursNotMovedText, kind: .problem, feedback: .needsAttention,
+            action: ToastAction(.tryAgain) { [weak self] in
+                Task { await self?.retryMovingHours(to: zone) }
+            }
+        )
+    }
+
+    func retryMovingHours(to zone: TimeZone) async {
+        if await bookingSetup.alignAvailability(to: zone) {
+            toasts?.show(SettingsToastText.saved)
+        } else {
+            showHoursNotMoved(to: zone)
+        }
+    }
+
+    static var hoursNotMovedText: String {
+        String(interface: LocalizedStringResource(
+            "toast.languageRegion.hoursNotMoved", defaultValue: "Hours didn't move to the new time zone"
+        ))
     }
 }

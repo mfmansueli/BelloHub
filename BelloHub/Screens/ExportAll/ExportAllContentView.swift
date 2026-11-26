@@ -14,8 +14,8 @@ struct ExportAllContentView: View {
 
     @Environment(\.locale) private var locale
 
-    init(export: DataExportService, profile: ProfileService) {
-        _viewModel = State(initialValue: ExportAllViewModel(export: export, profile: profile))
+    init(export: DataExportService, profile: ProfileService, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: ExportAllViewModel(export: export, profile: profile, toasts: toasts))
     }
 
     // MARK: - Body

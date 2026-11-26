@@ -10,9 +10,10 @@ import SwiftUI
 struct ExportAllView: View {
     @Environment(DataExportService.self) private var export
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        ExportAllContentView(export: export, profile: profile)
+        ExportAllContentView(export: export, profile: profile, toasts: toasts)
     }
 }
 
@@ -21,4 +22,5 @@ struct ExportAllView: View {
     NavigationStack { ExportAllView() }
         .environment(DataExportService(vault: vault))
         .environment(ProfileService(vault: vault))
+        .environment(ToastService())
 }

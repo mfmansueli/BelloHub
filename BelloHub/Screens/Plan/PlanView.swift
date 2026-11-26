@@ -12,9 +12,10 @@ struct PlanView: View {
 
     @Environment(SubscriptionService.self) private var subscription
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        PlanContentView(subscription: subscription, mode: mode, registrations: registration?.usage)
+        PlanContentView(subscription: subscription, mode: mode, registrations: registration?.usage, toasts: toasts)
             .task { await registration?.refreshUsage() }
     }
 }
@@ -23,10 +24,12 @@ struct PlanView: View {
 #Preview("Plan") {
     NavigationStack { PlanView(mode: .plan) }
         .environment(SubscriptionService.preview())
+        .environment(ToastService())
 }
 
 #Preview("Paywall") {
     NavigationStack { PlanView(mode: .paywall) }
         .environment(SubscriptionService.preview())
+        .environment(ToastService())
 }
 #endif

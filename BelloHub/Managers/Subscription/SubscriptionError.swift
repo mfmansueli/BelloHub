@@ -9,4 +9,6 @@ enum SubscriptionError: Error, Equatable {
     case productUnavailable
     /// Apple's signature on the transaction did not check out: nothing is unlocked.
     case unverified
+    /// The "Manage subscription" sheet could not be shown (no window scene to show it in).
+    case manageUnavailable
 }

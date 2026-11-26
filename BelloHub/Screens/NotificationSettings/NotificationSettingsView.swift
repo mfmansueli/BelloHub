@@ -9,13 +9,15 @@ import SwiftUI
 /// `NotificationSettingsContentView`, which owns the ViewModel.
 struct NotificationSettingsView: View {
     @Environment(NotificationSettingsService.self) private var service
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        NotificationSettingsContentView(service: service)
+        NotificationSettingsContentView(service: service, toasts: toasts)
     }
 }
 
 #Preview {
     NavigationStack { NotificationSettingsView() }
         .environment(NotificationSettingsService(permissions: PermissionService()))
+        .environment(ToastService())
 }

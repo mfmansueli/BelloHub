@@ -13,8 +13,8 @@ struct NotificationSettingsContentView: View {
     @State private var viewModel: NotificationSettingsViewModel
     @Environment(\.locale) private var locale
 
-    init(service: NotificationSettingsService) {
-        _viewModel = State(initialValue: NotificationSettingsViewModel(service: service))
+    init(service: NotificationSettingsService, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: NotificationSettingsViewModel(service: service, toasts: toasts))
     }
 
     // MARK: - Body

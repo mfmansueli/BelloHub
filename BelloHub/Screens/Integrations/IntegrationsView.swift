@@ -10,11 +10,12 @@ import SwiftUI
 struct IntegrationsView: View {
     @Environment(CalendarIntegrationService.self) private var calendar
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         let channel = profile.profile.flatMap { try? RegionCatalog.loadBundled().preset(for: $0.regionCode) }?
             .messagingChannel
-        IntegrationsContentView(calendar: calendar, messagingChannel: channel)
+        IntegrationsContentView(calendar: calendar, messagingChannel: channel, toasts: toasts)
     }
 }
 
@@ -24,4 +25,5 @@ struct IntegrationsView: View {
         .environment(CalendarIntegrationService())
         .environment(ProfileService(vault: vault))
         .environment(ClientRegistrationService(vault: vault))
+        .environment(ToastService())
 }
