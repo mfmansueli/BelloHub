@@ -20870,7 +20870,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%@: tutte le sessioni fatte"
+            "value" : "%@: tutte le sedute fatte"
           }
         },
         "pt-BR" : {
@@ -21050,7 +21050,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@, sessione %2$lld di %3$lld"
+            "value" : "%1$@, seduta %2$lld di %3$lld"
           }
         },
         "pt-BR" : {
@@ -72362,7 +72362,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اكتملت الجلسات الـ%lld كلها"
+            "value" : "اكتملت كل الجلسات (%lld)"
           }
         },
         "de" : {
@@ -72602,7 +72602,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessione %1$lld di %2$lld · ogni %3$@"
+            "value" : "Seduta %1$lld di %2$lld · ogni %3$@"
           }
         },
         "pt-BR" : {
@@ -90068,7 +90068,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगला सत्र"
+            "value" : "अगला सेशन"
           }
         },
         "id" : {
@@ -95960,7 +95960,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$lld من %2$lld جلسات مكتملة · كل %3$@"
+            "value" : "الجلسات المكتملة: %1$lld من %2$lld · كل %3$@"
           }
         },
         "de" : {
@@ -104102,7 +104102,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ : la séance %2$lld sur %3$lld est due, et rien n'est réservé."
+            "value" : "%1$@ : c'est le moment de la séance %2$lld sur %3$lld, et rien n'est réservé."
           }
         },
         "hi" : {
@@ -104138,7 +104138,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@: %2$lld / %3$lld seansın zamanı geldi ve randevu yok."
+            "value" : "%1$@: seans %2$lld / %3$lld için zaman geldi ve randevu yok."
           }
         }
       }
@@ -145790,85 +145790,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خارج أي خطة"
+            "value" : "بلا خطة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Plan"
+            "value" : "Kein Plan"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not part of a plan"
+            "value" : "No plan"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not part of a plan"
+            "value" : "No plan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hors plan"
+            "value" : "Aucun plan"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी प्लान में नहीं"
+            "value" : "कोई प्लान नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di luar rencana"
+            "value" : "Tanpa rencana"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuori da un piano"
+            "value" : "Nessun piano"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora de um plano"
+            "value" : "Sem plano"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora de um plano"
+            "value" : "Sem plano"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan dışı"
+            "value" : "Plan yok"
           }
         }
       }
@@ -199010,7 +199010,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगला सत्र"
+            "value" : "अगला सेशन"
           }
         },
         "id" : {
@@ -199022,7 +199022,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prossima sessione"
+            "value" : "Prossima seduta"
           }
         },
         "pt-BR" : {
@@ -225440,7 +225440,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن وضع علامة الانتهاء على الخطة، أو إضافة جلسات إن كانت مستمرة."
+            "value" : "يمكن تعليم الخطة كمنتهية، أو إضافة جلسات إن كانت مستمرة."
           }
         },
         "de" : {
@@ -225626,37 +225626,37 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schon gemachte Sitzungen"
+            "value" : "Bereits erledigte Sitzungen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sessions done before"
+            "value" : "Sessions already done"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessions done before"
+            "value" : "Sessions already done"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas antes"
+            "value" : "Sesiones ya hechas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas antes"
+            "value" : "Sesiones ya hechas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sesiones hechas antes"
+            "value" : "Sesiones ya hechas"
           }
         },
         "fr" : {
@@ -225680,25 +225680,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sedute fatte prima"
+            "value" : "Sedute già fatte"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões feitas antes"
+            "value" : "Sessões já feitas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessões feitas antes"
+            "value" : "Sessões já feitas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Önceden yapılan seanslar"
+            "value" : "Daha önce yapılan seanslar"
           }
         }
       }
@@ -225716,19 +225716,19 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sitzungen von vor dem Plan in der App. Sie zählen als erledigt."
+            "value" : "Sitzungen, bevor du den Plan hier angelegt hast. Sie zählen als erledigt."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sessions from before you wrote the plan here. They count as done."
+            "value" : "Sessions from before you added the plan here. They count as done."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessions from before you wrote the plan here. They count as done."
+            "value" : "Sessions from before you added the plan here. They count as done."
           }
         },
         "es" : {
@@ -225878,7 +225878,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%lld. seansı planla"
+            "value" : "%lld. seans için randevu ver"
           }
         }
       }
@@ -226070,85 +226070,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا تذكيرات، ولا تظهر عند حجز مواعيد جديدة. تبقى زياراتها في سجل العميل."
+            "value" : "لا تظهر في قائمة «للتواصل» ولا عند حجز زيارة أو تسجيلها. تبقى الزيارات المنجزة والمحجوزة كما هي."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Erinnerungen, und neue Termine bieten ihn nicht an. Die Besuche bleiben in der Akte."
+            "value" : "Er erscheint weder in der Liste Zum Melden noch beim Buchen oder Eintragen eines Besuchs. Erledigte und gebuchte Besuche bleiben, wie sie sind."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No reminders, and new appointments don't offer it. Its visits stay on the record."
+            "value" : "It's not in To reach out and isn't offered when you book or record a visit. Visits done or booked stay as they are."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No reminders, and new appointments don't offer it. Its visits stay on the record."
+            "value" : "It's not in To reach out and isn't offered when you book or record a visit. Visits done or booked stay as they are."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin recordatorios, y las nuevas citas no lo ofrecen. Sus visitas siguen en la ficha."
+            "value" : "No aparece en Para contactar ni al reservar o registrar una visita. Las visitas hechas o reservadas se quedan como están."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin recordatorios, y las nuevas citas no lo ofrecen. Sus visitas siguen en la ficha."
+            "value" : "No aparece en Para contactar ni al agendar o registrar una visita. Las visitas hechas o agendadas se quedan como están."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sin recordatorios, y las nuevas citas no lo ofrecen. Sus visitas siguen en la ficha."
+            "value" : "No aparece en Para contactar ni al agendar o registrar una visita. Las visitas hechas o agendadas se quedan como están."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun rappel, et les nouveaux rendez-vous ne le proposent pas. Ses visites restent dans le dossier."
+            "value" : "Il n'apparaît ni dans la liste À recontacter, ni quand vous réservez ou enregistrez une visite. Les visites faites ou réservées restent telles quelles."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई रिमाइंडर नहीं, और नए अपॉइंटमेंट में यह नहीं दिखता। इसकी विज़िट क्लाइंट के रिकॉर्ड में रहती हैं।"
+            "value" : "यह ‘संपर्क करने के लिए’ सूची में नहीं दिखता, न ही विज़िट बुक या दर्ज करते समय। हो चुकी या बुक की गई विज़िट वैसी ही रहती हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tanpa pengingat, dan janji temu baru tidak menawarkannya. Kunjungannya tetap ada di berkas klien."
+            "value" : "Rencana ini tidak ada di daftar Untuk dihubungi dan tidak ditawarkan saat kamu menjadwalkan atau mencatat kunjungan. Kunjungan yang sudah dilakukan atau dijadwalkan tetap seperti semula."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessun promemoria, e i nuovi appuntamenti non lo propongono. Le visite restano nella scheda cliente."
+            "value" : "Non compare in Da contattare, né quando prenoti o registri una visita. Le visite fatte o prenotate restano come sono."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem lembretes, e os novos agendamentos não o oferecem. As visitas continuam na ficha."
+            "value" : "Ele não aparece em Para contatar nem ao agendar ou registrar uma visita. As visitas feitas ou agendadas continuam como estão."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sem lembretes, e as novas marcações não o oferecem. As visitas ficam na ficha."
+            "value" : "Não aparece em Para contactar nem ao marcar ou registar uma visita. As visitas feitas ou marcadas ficam como estão."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hatırlatma yok ve yeni randevularda sunulmaz. Ziyaretler müşteri dosyasında kalır."
+            "value" : "İletişime geçilecekler listesinde yer almaz; randevu verirken ya da ziyaret kaydederken sunulmaz. Yapılan ve randevusu verilen ziyaretler olduğu gibi kalır."
           }
         }
       }
@@ -226226,13 +226226,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encerrado em %@"
+            "value" : "Interrompido em %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminado a %@"
+            "value" : "Interrompido a %@"
           }
         },
         "tr" : {
@@ -226406,13 +226406,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encerrado"
+            "value" : "Interrompido"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminado"
+            "value" : "Interrompido"
           }
         },
         "tr" : {
@@ -226610,7 +226610,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "وضع علامة الانتهاء"
+            "value" : "تعليم كمنتهية"
           }
         },
         "de" : {
@@ -227606,7 +227606,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "An neue Buchung erinnern"
+            "value" : "An die nächste Sitzung erinnern"
           }
         },
         "en" : {
@@ -227624,7 +227624,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recordarme pedir otra cita"
+            "value" : "Recordarme dar la siguiente cita"
           }
         },
         "es-419" : {
@@ -227666,19 +227666,19 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Me lembrar de reagendar"
+            "value" : "Lembrar de agendar a próxima sessão"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Lembrar-me de remarcar"
+            "value" : "Lembrar-me de marcar a próxima sessão"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yeni randevuyu hatırlat"
+            "value" : "Sıradaki seansı hatırlat"
           }
         }
       }
@@ -227690,13 +227690,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "عندما يحين موعد جلسة ولا يوجد حجز، تظهر في للتواصل."
+            "value" : "عندما يحين موعد جلسة ولا يوجد حجز لها، تظهر في قائمة «للتواصل»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Wenn eine Sitzung fällig ist und nichts gebucht ist, erscheint sie unter Zum Melden."
+            "value" : "Wenn eine Sitzung fällig ist und nichts gebucht ist, erscheint sie in der Liste Zum Melden."
           }
         },
         "en" : {
@@ -227732,19 +227732,19 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quand une séance arrive et que rien n'est réservé, elle apparaît dans À recontacter."
+            "value" : "Quand une séance arrive et que rien n'est réservé, elle apparaît dans la liste À recontacter."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जब किसी सेशन का समय हो जाए और कुछ बुक न हो, तो वह संपर्क करने के लिए में दिखता है।"
+            "value" : "जब किसी सेशन का समय हो जाए और कुछ बुक न हो, तो वह ‘संपर्क करने के लिए’ सूची में दिखता है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Saat sesi sudah waktunya dan belum ada janji temu, sesi muncul di Untuk dihubungi."
+            "value" : "Saat sesi sudah waktunya dan belum ada janji temu, sesi muncul di daftar Untuk dihubungi."
           }
         },
         "it" : {
@@ -227768,7 +227768,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir seansın zamanı geldiğinde ve randevu yoksa İletişime geçilecekler'de görünür."
+            "value" : "Bir seansın zamanı geldiğinde randevu yoksa İletişime geçilecekler listesinde görünür."
           }
         }
       }
@@ -229196,13 +229196,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encerrar plano"
+            "value" : "Interromper plano"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminar plano"
+            "value" : "Interromper plano"
           }
         },
         "tr" : {
@@ -229220,85 +229220,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لن تصل تذكيرات بها، ولن تظهر عند حجز مواعيد جديدة. تبقى زياراتها في سجل العميل. يمكن استئنافها في أي وقت."
+            "value" : "تخرج من قائمة «للتواصل» ولا تظهر عند حجز زيارة أو تسجيلها. تبقى الزيارات المنجزة والمحجوزة كما هي. يمكن استئنافها في أي وقت."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Erinnerungen mehr, und neue Termine bieten ihn nicht mehr an. Die Besuche bleiben in der Akte. Du kannst ihn jederzeit fortsetzen."
+            "value" : "Er verschwindet aus der Liste Zum Melden und wird beim Buchen oder Eintragen eines Besuchs nicht mehr angeboten. Erledigte und gebuchte Besuche bleiben, wie sie sind. Du kannst ihn jederzeit fortsetzen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No more reminders for it, and new appointments won't offer it. Its visits stay on the record. You can resume it anytime."
+            "value" : "It leaves To reach out and won't be offered when you book or record a visit. Visits done or booked stay as they are. You can resume it anytime."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No more reminders for it, and new appointments won't offer it. Its visits stay on the record. You can resume it anytime."
+            "value" : "It leaves To reach out and won't be offered when you book or record a visit. Visits done or booked stay as they are. You can resume it anytime."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no habrá recordatorios de este plan y las nuevas citas no lo ofrecerán. Sus visitas siguen en la ficha. Puedes retomarlo cuando quieras."
+            "value" : "Sale de Para contactar y ya no aparece al reservar o registrar una visita. Las visitas hechas o reservadas se quedan como están. Puedes retomarlo cuando quieras."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no habrá recordatorios de este plan y las nuevas citas no lo ofrecerán. Sus visitas siguen en la ficha. Puedes retomarlo cuando quieras."
+            "value" : "Sale de Para contactar y ya no aparece al agendar o registrar una visita. Las visitas hechas o agendadas se quedan como están. Puedes retomarlo cuando quieras."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ya no habrá recordatorios de este plan y las nuevas citas no lo ofrecerán. Sus visitas siguen en la ficha. Puedes retomarlo cuando quieras."
+            "value" : "Sale de Para contactar y ya no aparece al agendar o registrar una visita. Las visitas hechas o agendadas se quedan como están. Puedes retomarlo cuando quieras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plus aucun rappel et les nouveaux rendez-vous ne le proposeront plus. Ses visites restent dans le dossier. Vous pouvez le reprendre à tout moment."
+            "value" : "Il sort de la liste À recontacter et n'est plus proposé quand vous réservez ou enregistrez une visite. Les visites faites ou réservées restent telles quelles. Vous pouvez le reprendre à tout moment."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसके लिए अब कोई रिमाइंडर नहीं आएगा और नए अपॉइंटमेंट में यह नहीं दिखेगा। इसकी विज़िट क्लाइंट के रिकॉर्ड में रहती हैं। आप इसे कभी भी फिर से शुरू कर सकते हैं।"
+            "value" : "यह ‘संपर्क करने के लिए’ सूची से हट जाता है और विज़िट बुक या दर्ज करते समय नहीं दिखता। हो चुकी या बुक की गई विज़िट वैसी ही रहती हैं। आप इसे कभी भी फिर से शुरू कर सकते हैं।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada pengingat lagi dan janji temu baru tidak akan menawarkannya. Kunjungannya tetap ada di berkas klien. Kamu bisa melanjutkannya kapan saja."
+            "value" : "Rencana ini keluar dari daftar Untuk dihubungi dan tidak ditawarkan lagi saat kamu menjadwalkan atau mencatat kunjungan. Kunjungan yang sudah dilakukan atau dijadwalkan tetap seperti semula. Kamu bisa melanjutkannya kapan saja."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Niente più promemoria e i nuovi appuntamenti non lo proporranno. Le visite restano nella scheda cliente. Puoi riprenderlo quando vuoi."
+            "value" : "Non compare più in Da contattare, né quando prenoti o registri una visita. Le visite fatte o prenotate restano come sono. Puoi riprenderlo quando vuoi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não haverá mais lembretes dele, e os novos agendamentos não vão oferecê-lo. As visitas continuam na ficha. Você pode retomá-lo quando quiser."
+            "value" : "Ele sai de Para contatar e não aparece mais ao agendar ou registrar uma visita. As visitas feitas ou agendadas continuam como estão. Você pode retomá-lo quando quiser."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deixa de haver lembretes dele e as novas marcações deixam de o oferecer. As visitas ficam na ficha. Pode retomá-lo quando quiser."
+            "value" : "Sai de Para contactar e deixa de aparecer ao marcar ou registar uma visita. As visitas feitas ou marcadas ficam como estão. Pode retomá-lo quando quiser."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Artık hatırlatma olmaz ve yeni randevularda sunulmaz. Ziyaretler müşteri dosyasında kalır. İstediğiniz zaman devam ettirebilirsiniz."
+            "value" : "İletişime geçilecekler listesinden çıkar; randevu verirken ya da ziyaret kaydederken artık sunulmaz. Yapılan ve randevusu verilen ziyaretler olduğu gibi kalır. İstediğiniz zaman devam ettirebilirsiniz."
           }
         }
       }
@@ -229376,13 +229376,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Encerrar este plano?"
+            "value" : "Interromper este plano?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Terminar este plano?"
+            "value" : "Interromper este plano?"
           }
         },
         "tr" : {
@@ -229400,19 +229400,19 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "سلسلة جلسات والمدة بين كل جلسة وأخرى، وفق ما يُخطَّط لها. بلا أسعار، الإيقاع فقط."
+            "value" : "عدد الجلسات والمدة بينها، والقرار لك. بلا أسعار، الإيقاع فقط."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine Reihe von Sitzungen und der Abstand dazwischen, so wie du es planst. Keine Preise, nur der Rhythmus."
+            "value" : "Wie viele Sitzungen und in welchem Abstand, so wie du es entscheidest. Keine Preise, nur der Rhythmus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A series of sessions and the time between them, as you plan it. No prices, just the rhythm."
+            "value" : "How many sessions and how far apart, as you decide. No prices, just the rhythm."
           }
         },
         "en-GB" : {
@@ -229424,61 +229424,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una serie de sesiones y el tiempo entre ellas, como tú lo planees. Sin precios, solo el ritmo."
+            "value" : "Cuántas sesiones y cada cuánto, como tú decidas. Sin precios, solo el ritmo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una serie de sesiones y el tiempo entre ellas, como tú lo planees. Sin precios, solo el ritmo."
+            "value" : "Cuántas sesiones y cada cuánto, como tú decidas. Sin precios, solo el ritmo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una serie de sesiones y el tiempo entre ellas, como tú lo planees. Sin precios, solo el ritmo."
+            "value" : "Cuántas sesiones y cada cuánto, como tú decidas. Sin precios, solo el ritmo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une série de séances et le délai entre elles, comme vous le prévoyez. Pas de prix, juste le rythme."
+            "value" : "Combien de séances et à quel intervalle, comme vous le décidez. Pas de prix, juste le rythme."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेशनों की एक श्रृंखला और उनके बीच का समय, जैसा आप तय करते हैं। कीमत नहीं, सिर्फ़ लय।"
+            "value" : "कितने सेशन और कितने अंतर पर, यह आप तय करते हैं। कीमत नहीं, सिर्फ़ लय।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serangkaian sesi dan jarak antarsesi, sesuai rencanamu. Tanpa harga, hanya ritmenya."
+            "value" : "Berapa sesi dan seberapa jauh jaraknya, sesuai keputusanmu. Tanpa harga, hanya ritmenya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una serie di sedute e il tempo tra l'una e l'altra, come le pianifichi tu. Niente prezzi, solo il ritmo."
+            "value" : "Quante sedute e a che distanza, come decidi tu. Niente prezzi, solo il ritmo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma série de sessões e o intervalo entre elas, do jeito que você planejar. Sem preços, só o ritmo."
+            "value" : "Quantas sessões e com que intervalo, do jeito que você decidir. Sem preços, só o ritmo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma série de sessões e o intervalo entre elas, tal como as planeia. Sem preços, só o ritmo."
+            "value" : "Quantas sessões e com que intervalo, como entender. Sem preços, só o ritmo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bir seans serisi ve seanslar arasındaki süre, sizin planladığınız gibi. Fiyat yok, yalnızca ritim."
+            "value" : "Kaç seans ve hangi aralıkla, sizin kararınızla. Fiyat yok, yalnızca ritim."
           }
         }
       }
@@ -256490,7 +256490,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह सत्र"
+            "value" : "यह सेशन"
           }
         },
         "id" : {
@@ -262382,85 +262382,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "خارج أي خطة"
+            "value" : "بلا خطة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Plan"
+            "value" : "Kein Plan"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Not part of a plan"
+            "value" : "No plan"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Not part of a plan"
+            "value" : "No plan"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuera de un plan"
+            "value" : "Sin plan"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hors plan"
+            "value" : "Aucun plan"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "किसी प्लान में नहीं"
+            "value" : "कोई प्लान नहीं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di luar rencana"
+            "value" : "Tanpa rencana"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fuori da un piano"
+            "value" : "Nessun piano"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora de um plano"
+            "value" : "Sem plano"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fora de um plano"
+            "value" : "Sem plano"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan dışı"
+            "value" : "Plan yok"
           }
         }
       }

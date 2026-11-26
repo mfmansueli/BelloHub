@@ -1015,7 +1015,7 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   (`clientRecord.menu.newPlan`) or a plan card. A new plan is its form, then the timeline the numbers would give; a
   stored plan shows the timeline first, then "Details" and the form. Fields: Service (native menu picker with "No
   service", `sessionPlan.servicePicker`), Plan name (optional, prompt "Legs, spring"), steppers for Number of
-  sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions done before (counted as done, "Before the
+  sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions already done (counted as done, "Before the
   plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). One primary per
   state in the bottom bar: "Save plan" / "Save changes" while editing, "Book session n" (`sessionPlan.bookButton`)
   when the saved plan runs. Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu

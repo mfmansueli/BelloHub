@@ -52,9 +52,10 @@ tappable" part is fixed by 15bdb651 (noted in the row).
 - The plan's name is sealed (it can name what is treated).
 - Ended plans can be resumed; all-done plans stay as cards until she marks them finished.
 - tr title "Seans planı" and ar "خطة الجلسات" instead of *tedavi* / *العلاج* (clinical words; organizer, not clinic).
-- it uses *seduta* in the new keys (the trade word); the older `clientProfile.plan.progress` (s4-clients-ui.json)
-  and `appointment.plan.progress` (s6-appointment.json) still say *sessione*: left for the copywriter / translator
-  pass, since those batches belong to other slices.
+- it uses *seduta* (the trade word) everywhere a session of a series is meant: the copywriter pass moved
+  `clientProfile.plan.progress`, `appointment.plan.progress`, `appointment.plan.finished` and `record.field.nextSession`
+  from *sessione* to *seduta*; hi says सेशन (not सत्र) in `record.field.nextSession`, `export.csv.nextSession`,
+  `treatmentFlow.saved.session` and the web `cl2.next`. Glossary rows "treatment plan" and "session" added.
 - The plan name prompt is "Legs, spring" (an area and a season), not a goal ("Skin barrier repair").
 
 ## Strings (for the bellohub-copywriter review)
@@ -74,7 +75,7 @@ Unchanged keys the feature reads from other batches: appointment.plan.progress, 
 2. The local "returns due" notification and the client list's "due" filter do not read plans yet (the queue, Home's
    count and Alerts do).
 3. Edit appointment cannot link a visit to a plan (New appointment and the visit form can).
-4. Copywriter review of the keys above; translator pass on it *seduta* / *sessione*.
+4. Copywriter review: done (see the copywriter commit); it *seduta* / hi सेशन settled.
 
 No open money, legal or account questions.
 

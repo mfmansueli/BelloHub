@@ -6,7 +6,7 @@
 import SwiftUI
 
 /// "Part of a plan" on New appointment (D62-9): shown only when the chosen client has a treatment plan running. A
-/// native menu picker with "Not part of a plan" first; each plan says which session this visit would be.
+/// native menu picker with "No plan" first; each plan says which session this visit would be.
 struct NewAppointmentPlanSection: View {
     @Bindable var viewModel: NewAppointmentViewModel
     @Environment(\.locale) private var locale
