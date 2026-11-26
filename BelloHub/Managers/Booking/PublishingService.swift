@@ -326,8 +326,36 @@ final class PublishingService {
         keyVerified = true
     }
 
-    // MARK: - Form key
+    private func fail(with failure: PublishFailure) {
+        if failure == .keyMismatch { keyMismatch = true }
+        state = .error(failure, wasOnline: isLive)
+        if failure == .addressTaken { claimedSlug = nil }
+        guard failure.isRetryable, wantsOnline else { return }
+        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
+        attempt += 1
+        retryTask = Task { [weak self, sleeper] in
+            try? await sleeper(delay)
+            guard !Task.isCancelled else { return }
+            Task { await self?.syncNow() }
+        }
+    }
 
+    /// She took this page offline from this phone, and has not gone online since.
+    private var wasStopped: Bool {
+        guard let userID else { return false }
+        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
+    }
+
+    private func forgetWanting() {
+        wantsOnline = false
+        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+    }
+}
+
+// MARK: - Form key
+
+/// In the same file so it reaches the publisher's private state (what was published and verified this session).
+extension PublishingService {
     /// Replaces her form key when she thinks someone else has it (docs/BREACH-PLAN.md section 4, D51): the next
     /// generation's key goes to the server marked as a compromise, so the old key stops accepting forms at once, and
     /// becomes current here only after the server took it. Forms sealed to the old key still open on this iPhone.
@@ -359,30 +387,5 @@ final class PublishingService {
         try keys.adoptInboxGeneration(generation)
         lastProfile = nil
         return true
-    }
-
-    private func fail(with failure: PublishFailure) {
-        if failure == .keyMismatch { keyMismatch = true }
-        state = .error(failure, wasOnline: isLive)
-        if failure == .addressTaken { claimedSlug = nil }
-        guard failure.isRetryable, wantsOnline else { return }
-        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
-        attempt += 1
-        retryTask = Task { [weak self, sleeper] in
-            try? await sleeper(delay)
-            guard !Task.isCancelled else { return }
-            Task { await self?.syncNow() }
-        }
-    }
-
-    /// She took this page offline from this phone, and has not gone online since.
-    private var wasStopped: Bool {
-        guard let userID else { return false }
-        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
-    }
-
-    private func forgetWanting() {
-        wantsOnline = false
-        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
     }
 }

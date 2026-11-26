@@ -17,7 +17,8 @@ extension KeyManager: InboxKeyOpening {
     /// replaced the key before its new generation reached this one through the Keychain.
     static let inboxGenerationLookahead = 3
 
-    /// Every generation up to the current one still opens (an envelope sealed before a replacement), plus the lookahead.
+    /// Every generation up to the current one still opens (an envelope sealed before a replacement), and the
+    /// lookahead.
     var searchedInboxGenerations: ClosedRange<Int> {
         KeyRotationPlan.firstGeneration...(inboxGeneration + Self.inboxGenerationLookahead)
     }

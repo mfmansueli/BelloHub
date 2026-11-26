@@ -6,8 +6,8 @@
 import SwiftUI
 
 /// Where her data lives (this iPhone, her iCloud, the booking server), the lock and its timing, photos, lock-screen
-/// names, the export, retention, Advanced (the optional backup key with no status or warning, D63, and Replace form key,
-/// `PrivacyAdvancedSection`), the legal texts and the no-analytics promise.
+/// names, the export, retention, Advanced (the optional backup key with no status or warning, D63, and Replace form
+/// key, `PrivacyAdvancedSection`), the legal texts and the no-analytics promise.
 struct PrivacyContentView: View {
     @State private var viewModel: PrivacyViewModel
     /// The key id of her booking-form key (docs/06 section 3.2): the page shows the same code in its footer, so she

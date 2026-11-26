@@ -102,9 +102,8 @@ struct AppDependencies {
                 prefs: DefaultsNotificationPrefsStore(defaults: defaults)
             ),
             treatmentTools: TreatmentTools.make(),
-            publishing: PublishingService(
-                repository: RemoteBookingRepository(client: client),
-                source: publishingSource(vault: vault, keys: keyManager, session: session), keys: keyManager,
+            publishing: makePublishing(
+                repository: RemoteBookingRepository(client: client), vault: vault, keys: keyManager, session: session,
                 defaults: defaults
             ),
             subscription: subscription,
@@ -152,10 +151,22 @@ struct AppDependencies {
     }
 
     /// What the page is published from; her sign-in phone stands in for her clients' WhatsApp (D62-1).
-    private static func publishingSource(
-        vault: VaultService, keys: KeyManager, session: SessionService
-    ) -> VaultPublishingSource {
-        VaultPublishingSource(vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 })
+    /// Her booking page publisher. The page's source and the form key replacement read the same `KeyManager`, so both
+    /// see one inbox key generation. `tuning` shortens the debounce and the retries for UI-test launches.
+    private static func makePublishing(
+        repository: any BookingRepository, vault: VaultService, keys: KeyManager, session: SessionService,
+        defaults: UserDefaults, tuning: (debounce: Duration, retryDelays: [Duration])? = nil
+    ) -> PublishingService {
+        let source = VaultPublishingSource(
+            vault: vault, keys: keys, signInPhone: { [weak session] in session?.user?.phoneE164 }
+        )
+        guard let tuning else {
+            return PublishingService(repository: repository, source: source, keys: keys, defaults: defaults)
+        }
+        return PublishingService(
+            repository: repository, source: source, keys: keys, defaults: defaults,
+            debounce: tuning.debounce, retryDelays: tuning.retryDelays
+        )
     }
 
     /// The Firebase Messaging token source, also handed to `PushBridge` because the AppDelegate (outside the view
@@ -211,11 +222,9 @@ struct AppDependencies {
                 prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: UITestNotificationScheduler()
             ),
             treatmentTools: TreatmentTools.make(),
-            publishing: PublishingService(
-                repository: uiTestBookingServer(options: options),
-                source: publishingSource(vault: vault, keys: keyManager, session: session), keys: keyManager,
-                defaults: defaults,
-                debounce: .milliseconds(300), retryDelays: [.seconds(2)]
+            publishing: makePublishing(
+                repository: uiTestBookingServer(options: options), vault: vault, keys: keyManager, session: session,
+                defaults: defaults, tuning: (debounce: .milliseconds(300), retryDelays: [.seconds(2)])
             ),
             subscription: subscription,
             recoveryKey: RecoveryKeyService(keyManager: keyManager, biometrics: biometrics),

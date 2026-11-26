@@ -8,8 +8,8 @@ import CryptoKit
 import Foundation
 import Testing
 
-/// Replacing the form key (docs/BREACH-PLAN.md section 4, docs/06 section 4.3): the current generation is stored next to
-/// the seed, the replacement is the next generation, and every earlier generation still opens its envelopes.
+/// Replacing the form key (docs/BREACH-PLAN.md section 4, docs/06 section 4.3): the current generation is stored next
+/// to the seed, the replacement is the next generation, and every earlier generation still opens its envelopes.
 @MainActor
 @Suite("KeyManager: inbox key generations")
 struct InboxKeyGenerationTests {
