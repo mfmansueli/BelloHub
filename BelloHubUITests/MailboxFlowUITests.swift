@@ -8,7 +8,8 @@ import XCTest
 /// What clients send reaches its purpose (flow-mailbox), against the in-memory inbox server (`-uiInbox mailbox`):
 /// Helena's check-in reporting a reaction names her and leads to the reaction note, its alert opens the card, her
 /// health form opens her answers, Camila's deletion request leads to the export, the deletion and, once the server
-/// confirmed it, to telling her (JOURNEY-01, D74), and a form no booking matches goes into the record she chooses.
+/// confirmed it, to telling her (JOURNEY-01, D74), a deletion the server refuses offers Try again before Tell
+/// (`-uiInbox mailboxRefusesDeletion`, D74), and a form no booking matches goes into the record she chooses.
 @MainActor
 final class MailboxFlowUITests: XCTestCase {
     /// The ids of `UITestInboxFixtures`.
@@ -87,6 +88,31 @@ final class MailboxFlowUITests: XCTestCase {
         XCTAssertTrue(tell.waitForExistence(timeout: 15), "Tell the client is not offered after the deletion")
     }
 
+    /// D74: the server refuses the deletion for good: the card says so, offers Try again and no Tell; once the second
+    /// try went through, Tell is offered.
+    func testARefusedDeletionCanBeTriedAgain() {
+        let app = launch(inbox: "mailboxRefusesDeletion")
+        app.openAlertsTab()
+        let delete = app.buttons["alerts.mailbox.\(Self.deletionID).deleteData"]
+        XCTAssertTrue(delete.waitForExistence(timeout: 30), "the request was not matched to Camila")
+
+        app.bringIntoView(delete)
+        delete.tap()
+        let confirm = app.buttons["clientEdit.deleteDataConfirmButton"].firstMatch
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "the deletion was not confirmed")
+        confirm.tap()
+
+        let retry = app.buttons["alerts.mailbox.\(Self.deletionID).retryDeletion"]
+        let tell = app.buttons["alerts.mailbox.\(Self.deletionID).tell"]
+        XCTAssertTrue(retry.waitForExistence(timeout: 15), "the refused deletion offers no Try again")
+        XCTAssertFalse(tell.exists, "Tell the client is offered although the server kept the data")
+
+        app.bringIntoView(retry)
+        retry.tap()
+        XCTAssertTrue(tell.waitForExistence(timeout: 15), "Tell the client is not offered after the second try")
+        XCTAssertFalse(retry.exists)
+    }
+
     func testAFormNoBookingMatchesGoesIntoTheChosenRecord() {
         let app = launch()
         app.openAlertsTab()
@@ -110,7 +136,7 @@ final class MailboxFlowUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    private func launch(extra: [String] = []) -> XCUIApplication {
-        XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "mailbox"] + extra)
+    private func launch(inbox: String = "mailbox", extra: [String] = []) -> XCUIApplication {
+        XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", inbox] + extra)
     }
 }

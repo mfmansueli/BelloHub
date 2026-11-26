@@ -13423,6 +13423,96 @@
         }
       }
     },
+    "alerts.mailbox.request.deletionFailed" : {
+      "comment" : "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the booking server refused to delete its copy for good (it will not retry by itself) (D74). A \"Try again\" button (alerts.mailbox.request.retryDeletion) shows under it, and \"Tell {name}\" stays hidden. Must not say the data is deleted everywhere, and must not blame her connection.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حُذفت البيانات من هذا iPhone · لم يحذفها الخادم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Daten von diesem iPhone gelöscht · der Server hat sie nicht gelöscht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Data deleted from this iPhone · the server did not delete it"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data deleted from this iPhone · the server did not delete it"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor no los ha eliminado"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor no los eliminó"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Datos eliminados de este iPhone · el servidor no los eliminó"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Données supprimées de cet iPhone · le serveur ne les a pas supprimées"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस iPhone से डेटा हटा दिया गया · सर्वर ने इसे नहीं हटाया"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Data dihapus dari iPhone ini · server tidak menghapusnya"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dati cancellati da questo iPhone · il server non li ha cancellati"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados excluídos deste iPhone · o servidor não os excluiu"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dados eliminados deste iPhone · o servidor não os eliminou"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Veriler bu iPhone’dan silindi · sunucu bunları silmedi"
+          }
+        }
+      }
+    },
     "alerts.mailbox.request.deletionWaits" : {
       "comment" : "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the server deletion still waits in the outbound queue (offline, or the server away; it retries by itself) (D74). Until it is done, \"Tell {name}\" is hidden. \"Back online\" is the internet connection, as in syncNotice.offline, never \"Go online\" (putting the booking page live).",
       "extractionState" : "manual",
@@ -13869,6 +13959,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ tarihinde geldi · en kısa sürede yanıtlayın"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.retryDeletion" : {
+      "comment" : "Data request card, button under \"the server did not delete it\" (alerts.mailbox.request.deletionFailed): sends the deletion to the booking server again (D74). Short, a verb.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إعادة المحاولة"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Try again"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentar de nuevo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentar de nuevo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Intentar de nuevo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réessayer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर से कोशिश करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coba lagi"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Riprova"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tentar de novo"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tentar novamente"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tekrar dene"
           }
         }
       }

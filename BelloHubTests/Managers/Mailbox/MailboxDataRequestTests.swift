@@ -76,4 +76,61 @@ struct MailboxDataRequestTests {
         #expect(!mailbox.deletionWaits(itemID: "dr-1"))
         #expect(mailbox.canTell(itemID: "dr-1", isDeletion: true))
     }
+
+    @Test("D74: a refused deletion stays failed across a relaunch; Try again resends it, then Tell is offered")
+    func refusedDeletionIsTriedAgain() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = ["request": "delete", "name": "Ana Costa", "phone": "+5511981234410"]
+        let envelope = try rig.keys.seal(payload, kind: .datarequest, itemId: "dr-1")
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .datarequest, id: "dr-1")])
+        await rig.start()
+        await rig.repository.setWriteFailure(.rejected)
+        let deletion = ClientDataDeletionService(vault: rig.inbox.vault, queue: rig.queue)
+
+        let serverActions = try await deletion.deleteClientData(clientID: rig.clientID)
+        rig.mailbox.noteDeletion(itemID: "dr-1", serverActions: serverActions)
+
+        let queue = rig.queue
+        let mailbox = rig.mailbox
+        #expect(await Wait.untilMain { mailbox.deletion(itemID: "dr-1") == .failed })
+        #expect(queue.pending.isEmpty, "a refusal for good leaves the queue")
+        #expect(queue.refused.map(\.id) == serverActions, "the refused deletion is kept for a retry")
+        #expect(!mailbox.canTell(itemID: "dr-1", isDeletion: true))
+        #expect(await rig.repository.writes.contains("deleteClientServerData:-:bk-1") == false)
+
+        rig.mailbox.stopListening()
+        rig.mailbox.startListening(userId: InboxRig.userID)
+        #expect(await Wait.untilMain { !mailbox.messages.isEmpty })
+        #expect(mailbox.deletion(itemID: "dr-1") == .failed, "the refusal survives a relaunch")
+
+        await rig.repository.setWriteFailure(nil)
+        mailbox.retryDeletion(itemID: "dr-1")
+
+        #expect(await Wait.untilMain { queue.pending.isEmpty && !queue.isFlushing })
+        #expect(await rig.repository.writes.contains("deleteClientServerData:-:bk-1"))
+        #expect(queue.refused.isEmpty)
+        #expect(mailbox.deletion(itemID: "dr-1") == .confirmed)
+        #expect(mailbox.canTell(itemID: "dr-1", isDeletion: true))
+    }
+
+    @Test("D74: handling a request whose deletion was refused lets the kept deletion go")
+    func handledLetsTheRefusedDeletionGo() async throws {
+        let rig = try await MailboxRig.make()
+        defer { rig.cleanUp() }
+        let payload: [String: Any] = ["request": "delete", "name": "Ana Costa", "phone": "+5511981234410"]
+        let envelope = try rig.keys.seal(payload, kind: .datarequest, itemId: "dr-1")
+        await rig.repository.setMailbox([MailboxRig.item(envelope, kind: .datarequest, id: "dr-1")])
+        await rig.start()
+        await rig.repository.setWriteFailure(.rejected)
+        let deletion = ClientDataDeletionService(vault: rig.inbox.vault, queue: rig.queue)
+        let serverActions = try await deletion.deleteClientData(clientID: rig.clientID)
+        rig.mailbox.noteDeletion(itemID: "dr-1", serverActions: serverActions)
+        let queue = rig.queue
+        #expect(await Wait.untilMain { !queue.refused.isEmpty })
+
+        rig.mailbox.markHandled(messageID: "dr-1")
+
+        #expect(queue.refused.isEmpty)
+    }
 }

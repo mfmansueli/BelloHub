@@ -8,7 +8,7 @@ import Foundation
 import Testing
 
 /// JOURNEY-01 / D74: when the client can be told. A copy once the export was opened; a deletion only once none of its
-/// server deletions is left in the outbound queue.
+/// server deletions is left in the outbound queue or was refused by the server.
 @Suite("DataRequestProgress")
 struct DataRequestProgressTests {
     private let now = Date(timeIntervalSince1970: 1_790_000_000)
@@ -50,11 +50,63 @@ struct DataRequestProgressTests {
         #expect(progress.canTell(isDeletion: true, pending: [UUID()]))
     }
 
+    @Test("A deletion the server refused is failed, not told, until tried again and confirmed")
+    func failedRetriedConfirmed() {
+        let first = UUID()
+        let second = UUID()
+        var progress = DataRequestProgress()
+        progress.noteDeletion(at: now, serverActions: [first, second])
+        #expect(progress.deletion(pending: [first, second]) == .waiting)
+
+        // The first went through; the second was refused for good (it leaves the queue).
+        let noted = progress.noteDeletionFailed(second)
+        let other = progress.noteDeletionFailed(UUID())
+        #expect(noted)
+        #expect(!other, "an action of another request is not this one's")
+        #expect(progress.deletion(pending: []) == .failed)
+        #expect(!progress.canTell(isDeletion: true, pending: []))
+        #expect(!progress.deletionWaits(pending: []))
+
+        // Try again: it is back in the queue with the same id.
+        progress.noteRetried([second])
+        #expect(progress.failedDeletionIDs == nil)
+        #expect(progress.deletion(pending: [second]) == .waiting)
+        #expect(!progress.canTell(isDeletion: true, pending: [second]))
+
+        // The server took it.
+        #expect(progress.deletion(pending: []) == .confirmed)
+        #expect(progress.canTell(isDeletion: true, pending: []))
+    }
+
+    @Test("A refusal outweighs a wait, and a new deletion starts with none refused")
+    func refusalOutweighsWait() {
+        let first = UUID()
+        let second = UUID()
+        var progress = DataRequestProgress()
+        progress.noteDeletion(at: now, serverActions: [first, second])
+        progress.noteDeletionFailed(first)
+        #expect(progress.deletion(pending: [second]) == .failed)
+
+        progress.noteDeletion(at: now, serverActions: [])
+        #expect(progress.failedDeletionIDs == nil)
+        #expect(progress.deletion(pending: []) == .confirmed)
+    }
+
     @Test("A progress saved before D74 still reads, with nothing to wait for")
     func oldProgressReads() throws {
         let data = Data(#"{"deletedAt": 800000000}"#.utf8)
         let progress = try JSONDecoder().decode(DataRequestProgress.self, from: data)
         #expect(progress.deletedAt != nil && progress.serverDeletionIDs == nil)
         #expect(progress.canTell(isDeletion: true, pending: [UUID()]))
+    }
+
+    @Test("A progress saved before the refusals were kept still reads, with none refused")
+    func progressWithoutFailuresReads() throws {
+        let id = UUID()
+        let data = Data(#"{"deletedAt": 800000000, "serverDeletionIDs": ["\#(id.uuidString)"]}"#.utf8)
+        let progress = try JSONDecoder().decode(DataRequestProgress.self, from: data)
+        #expect(progress.failedDeletionIDs == nil)
+        #expect(progress.deletion(pending: [id]) == .waiting)
+        #expect(progress.deletion(pending: []) == .confirmed)
     }
 }

@@ -10,7 +10,8 @@ import SwiftUI
 /// "answer as soon as you can"), and walks the round trip (JOURNEY-01): export her data, for a deletion delete it here
 /// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the number
 /// the client typed, with the answer ready; it works after the client is deleted, and for a deletion only once the
-/// server confirmed it, D74: until then the card says it finishes when she is online), then Mark as handled, which
+/// server confirmed it, D74: until then the card says it finishes when she is online, or, if the server refused it for
+/// good, that the server did not delete it, with Try again), then Mark as handled, which
 /// goes into the answered list on Privacy. Without a client, she chooses her.
 struct MailboxRequestCard: View {
     let item: MailboxAlerts.Item
@@ -31,7 +32,7 @@ struct MailboxRequestCard: View {
                 message: Text(verbatim: lines([
                     requestText(name: name, phone: phone, matched: who != nil || progress.deletedAt != nil),
                     quoted(note), deadlineText(id: id)
-                ] + progressLines(progress, waits: mailbox?.deletionWaits(itemID: id) ?? false))),
+                ] + progressLines(progress, deletion: mailbox?.deletion(itemID: id) ?? .notDeleted))),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
@@ -44,6 +45,7 @@ struct MailboxRequestCard: View {
                         .buttonStyle(.belloSecondary)
                         .accessibilityIdentifier("alerts.mailbox.\(id).chooseClient")
                     }
+                    if mailbox?.deletion(itemID: id) == .failed { retryButton(id: id) }
                     if mailbox?.canTell(itemID: id, isDeletion: isDeletion) == true {
                         tellButton(id: id, isDeletion: isDeletion, name: name, phone: phone)
                     }
@@ -113,6 +115,17 @@ struct MailboxRequestCard: View {
         .accessibilityIdentifier("alerts.mailbox.\(id).tell")
     }
 
+    /// D74: the server refused the deletion for good; this sends it again (the same server calls), and the card waits
+    /// for the server once more.
+    private func retryButton(id: String) -> some View {
+        Button { mailbox?.retryDeletion(itemID: id) } label: {
+            Text(LocalizedStringResource("alerts.mailbox.request.retryDeletion", defaultValue: "Try again")
+                .localized(in: locale))
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("alerts.mailbox.\(id).retryDeletion")
+    }
+
     private func handledButton(id: String) -> some View {
         Button { onAction(.resolve(item)) } label: { Text("alerts.mailbox.handled") }
             .buttonStyle(.belloTertiary)
@@ -159,8 +172,9 @@ struct MailboxRequestCard: View {
         ).resolved(in: locale)
     }
 
-    /// `waits`: the server deletion is still queued (D74), so the deletion line says it finishes back online.
-    private func progressLines(_ progress: DataRequestProgress, waits: Bool) -> [String?] {
+    /// `deletion` (D74): while the server deletion is queued the line says it finishes back online; once the server
+    /// refused it, that the server kept her data (with Try again under it).
+    private func progressLines(_ progress: DataRequestProgress, deletion: DataRequestProgress.Deletion) -> [String?] {
         [
             progress.exportedAt.map { date in
                 let day = formatters.shortDate(date)
@@ -168,7 +182,13 @@ struct MailboxRequestCard: View {
                     .resolved(in: locale)
             },
             progress.deletedAt.map { date in
-                if waits {
+                if deletion == .failed {
+                    return LocalizedStringResource(
+                        "alerts.mailbox.request.deletionFailed",
+                        defaultValue: "Data deleted from this iPhone · the server did not delete it"
+                    ).resolved(in: locale)
+                }
+                if deletion == .waiting {
                     return LocalizedStringResource(
                         "alerts.mailbox.request.deletionWaits",
                         defaultValue: "Data deleted from this iPhone · deletion finishes when you're back online"

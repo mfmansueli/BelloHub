@@ -1197,6 +1197,38 @@
    "Pembayaran gagal",
    "भुगतान नहीं हो पाया",
    "تعذّر الدفع"
+  ],
+  [
+   "alerts.mailbox.request.deletionFailed",
+   "Data request card, one line in place of \"Data deleted {day}\": the client's data is gone from this iPhone, but the booking server refused to delete its copy for good (it will not retry by itself) (D74). A \"Try again\" button (alerts.mailbox.request.retryDeletion) shows under it, and \"Tell {name}\" stays hidden. Must not say the data is deleted everywhere, and must not blame her connection.",
+   "Data deleted from this iPhone · the server did not delete it",
+   "Dados excluídos deste iPhone · o servidor não os excluiu",
+   "Dados eliminados deste iPhone · o servidor não os eliminou",
+   "Datos eliminados de este iPhone · el servidor no los eliminó",
+   "Datos eliminados de este iPhone · el servidor no los ha eliminado",
+   "Dati cancellati da questo iPhone · il server non li ha cancellati",
+   "Données supprimées de cet iPhone · le serveur ne les a pas supprimées",
+   "Daten von diesem iPhone gelöscht · der Server hat sie nicht gelöscht",
+   "Veriler bu iPhone’dan silindi · sunucu bunları silmedi",
+   "Data dihapus dari iPhone ini · server tidak menghapusnya",
+   "इस iPhone से डेटा हटा दिया गया · सर्वर ने इसे नहीं हटाया",
+   "حُذفت البيانات من هذا iPhone · لم يحذفها الخادم"
+  ],
+  [
+   "alerts.mailbox.request.retryDeletion",
+   "Data request card, button under \"the server did not delete it\" (alerts.mailbox.request.deletionFailed): sends the deletion to the booking server again (D74). Short, a verb.",
+   "Try again",
+   "Tentar de novo",
+   "Tentar novamente",
+   "Intentar de nuevo",
+   "Intentar de nuevo",
+   "Riprova",
+   "Réessayer",
+   "Erneut versuchen",
+   "Tekrar dene",
+   "Coba lagi",
+   "फिर से कोशिश करें",
+   "إعادة المحاولة"
   ]
  ]
 }
