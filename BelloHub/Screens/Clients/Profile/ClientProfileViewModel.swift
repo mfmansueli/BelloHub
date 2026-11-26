@@ -202,7 +202,8 @@ final class ClientProfileViewModel {
                 plans: try await repository.sessionPlans(for: clientID),
                 marks: records.map(RecordMark.init),
                 forms: try await repository.healthForms(for: clientID),
-                consents: try await repository.consents(for: clientID)
+                consents: try await repository.consents(for: clientID),
+                checkins: try await repository.checkins(for: clientID)
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)

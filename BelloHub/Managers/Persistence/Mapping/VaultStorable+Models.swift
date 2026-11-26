@@ -69,6 +69,15 @@ extension Incident: VaultStorable {
     }
 }
 
+extension ClientCheckin: VaultStorable {
+    static var kind: VaultKind { .checkin }
+    static var sensitiveKeys: Set<String> { ["feeling", "note"] }
+
+    var index: VaultIndex {
+        VaultIndex(ownerID: clientID, secondaryID: recordID, dateA: sentAt, textKey: sourceID)
+    }
+}
+
 extension Photo: VaultStorable {
     static var kind: VaultKind { .photo }
 

@@ -33,6 +33,9 @@ final class AlertsViewModel {
     private let permissions: PermissionService
     private let notifications: NotificationService
     private let settingsOpener: any SettingsOpening
+    /// Where a check-in is kept when she marks it handled (FT-10); nil in tests that only check the rest.
+    private let vault: VaultService?
+    private let photos: any PhotoProcessing
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -41,8 +44,12 @@ final class AlertsViewModel {
         prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
         inbox: BookingSyncService? = nil,
         mailbox: MailboxService? = nil,
-        queue: FollowUpQueueService? = nil
+        queue: FollowUpQueueService? = nil,
+        vault: VaultService? = nil,
+        photos: any PhotoProcessing = ImageIOPhotoProcessing()
     ) {
+        self.vault = vault
+        self.photos = photos
         self.settings = settings
         self.inbox = inbox
         self.mailbox = mailbox
@@ -114,6 +121,10 @@ final class AlertsViewModel {
 
     /// A health form that matched no client could not be put into the record she chose.
     private(set) var attachFailed = false
+    /// A check-in could not be kept in the record: it stays on Alerts (and on the server) to try again.
+    private(set) var keepFailed = false
+    /// The check-in being kept, so the button does not save it twice.
+    private(set) var keepingID: String?
 
     func phase(now: Date) -> ScreenPhase {
         source.phase(
@@ -162,6 +173,50 @@ final class AlertsViewModel {
         } else {
             mailbox?.dismissUndecryptable(id: item.id)
         }
+    }
+
+    /// "Log a reaction" from a check-in: the client's words in the notes, dated when the client sent them (FT-10).
+    func incidentPrefill(checkinID: String, locale: Locale) -> IncidentPrefill? {
+        guard let message = mailbox?.messages.first(where: { $0.id == checkinID }) else { return nil }
+        return CheckinKeeping.prefill(message) { $0.title.resolved(in: locale) }
+    }
+
+    /// "Keep in the record" (FT-10): the check-in goes into the client's record, sealed in the vault, with the photo
+    /// as a photo of the visit; only then is it marked handled, so the server copy goes after the kept one exists.
+    func keep(_ item: MailboxAlerts.Item) {
+        Task { await keepAsync(item) }
+    }
+
+    func keepAsync(_ item: MailboxAlerts.Item) async {
+        guard keepingID == nil, case .checkin(let id, _, _, let photo, let match) = item, let who = match,
+              let message = mailbox?.messages.first(where: { $0.id == id }), let repository = vault?.repository
+        else { return }
+        keepingID = id
+        defer { keepingID = nil }
+        do {
+            let records = try await repository.records(for: who.clientID)
+            let recordID = CheckinKeeping.recordID(appointmentID: who.appointmentID, in: records)
+            let sentAt = CheckinKeeping.sentAt(message)
+            var photoID: UUID?
+            if let photo {
+                let kept = CheckinKeeping.photo(id: UUID(), clientID: who.clientID, recordID: recordID, takenAt: sentAt)
+                try await repository.save(kept, data: try await photos.process(photo))
+                photoID = kept.id
+            }
+            let placement = CheckinKeeping.Placement(
+                clientID: who.clientID, appointmentID: who.appointmentID, recordID: recordID, photoID: photoID
+            )
+            guard let checkin = CheckinKeeping.checkin(from: message, placement: placement, id: UUID()) else { return }
+            try await repository.save(checkin)
+            mailbox?.markHandled(messageID: id)
+            keepFailed = false
+        } catch {
+            keepFailed = true
+        }
+    }
+
+    func dismissKeepFailure() {
+        keepFailed = false
     }
 
     /// She opened (or dismissed) one change: it leaves "Booking activity".

@@ -202,7 +202,8 @@ struct ClientProfileView: View {
                 loadThumbnail: viewModel.thumbnail(for:), onOpenVisit: openVisit,
                 onFillPending: { onVisitFlow(viewModel.pendingRecordRequest(for: $0)) },
                 onOrganizePhotos: { onRecordSheet(.organizePhotos(clientID: clientID)) },
-                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) }
+                onOpenIncident: { onRecordSheet(.incidentDetail(clientID: clientID, incidentID: $0.id)) },
+                checkins: viewModel.snapshot?.checkins ?? []
             )
         case .photos:
             ClientPhotosSection(

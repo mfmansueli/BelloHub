@@ -15,11 +15,12 @@ struct IncidentContentView: View {
     @Environment(\.locale) private var locale
 
     init(
-        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, vault: VaultService, locale: Locale,
-        remind: (@MainActor (UUID) async -> Void)? = nil
+        clientID: UUID, appointmentID: UUID?, recordID: UUID? = nil, prefill: IncidentPrefill? = nil,
+        vault: VaultService, locale: Locale, remind: (@MainActor (UUID) async -> Void)? = nil
     ) {
         _viewModel = State(initialValue: IncidentViewModel(
-            clientID: clientID, appointmentID: appointmentID, recordID: recordID, vault: vault, remind: remind,
+            clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill, vault: vault,
+            remind: remind,
             resolve: { $0.resolved(in: locale) }
         ))
     }

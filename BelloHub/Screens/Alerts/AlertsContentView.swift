@@ -56,6 +56,9 @@ struct AlertsContentView: View {
         .alert(Text("alerts.mailbox.attach.error"), isPresented: attachFailed) {
             Button(role: .cancel) { viewModel.dismissAttachFailure() } label: { Text("common.close") }
         }
+        .alert(Text("alerts.mailbox.checkin.keep.error"), isPresented: keepFailed) {
+            Button(role: .cancel) { viewModel.dismissKeepFailure() } label: { Text("common.close") }
+        }
     }
 
     private var list: some View {
@@ -150,8 +153,12 @@ struct AlertsContentView: View {
         switch action {
         case .resolve(let item): viewModel.resolve(item)
         case .importSeen(let id): viewModel.markImportSeen(id: id)
-        case .logReaction(let clientID, let appointmentID):
-            recordSheet = .incident(clientID: clientID, appointmentID: appointmentID)
+        case .logReaction(let clientID, let appointmentID, let checkinID):
+            recordSheet = .incident(
+                clientID: clientID, appointmentID: appointmentID,
+                prefill: viewModel.incidentPrefill(checkinID: checkinID, locale: locale)
+            )
+        case .keepCheckin(let item): viewModel.keep(item)
         case .bookCheckVisit(let clientID, let serviceID):
             agendaSheet = .newAppointment(
                 clientID: clientID, startsAt: nil,
@@ -181,6 +188,10 @@ struct AlertsContentView: View {
 
     private var attachFailed: Binding<Bool> {
         Binding(get: { viewModel.attachFailed }, set: { if !$0 { viewModel.dismissAttachFailure() } })
+    }
+
+    private var keepFailed: Binding<Bool> {
+        Binding(get: { viewModel.keepFailed }, set: { if !$0 { viewModel.dismissKeepFailure() } })
     }
 
     // MARK: - Inbox (S8)

@@ -49,13 +49,8 @@ struct MailboxAlerts: Equatable, Sendable {
         }
     }
 
-    /// How she feels after the visit, as the page sends it; anything unknown reads as "okay".
-    enum Feeling: String, Sendable {
-        case good, okay, irritated, reaction
-
-        /// Something she may want to act on: the card leads to the reaction note and a check visit.
-        var needsAttention: Bool { self == .irritated || self == .reaction }
-    }
+    /// How the client feels after the visit, as the page sends it; anything unknown reads as "okay".
+    typealias Feeling = CheckinFeeling
 
     /// A health form added to a client's record and not seen yet.
     struct Imported: Identifiable, Equatable, Sendable {
