@@ -194,7 +194,7 @@ struct IncidentContentView: View {
                     .accessibilityIdentifier("incident.saved.title")
                 Text(LocalizedStringResource(
                     "incident.saved.message",
-                    defaultValue: "\(name)'s record now has this entry with today's date and time. It cannot be edited."
+                    defaultValue: "\(name)'s record now has this note, with today's date and time."
                 ).localized(in: locale))
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 Button {

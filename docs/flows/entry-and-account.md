@@ -19,7 +19,7 @@ Audit findings of this area verified as fixed in the current code (not re-report
 - 🔧 ENTRY-ACCOUNT-09 deleting the account ends the session at once; the done sheet shows over Welcome (26d24ed).
 - 🔧 ENTRY-ACCOUNT-10 the server ending the session brings "Sign in again" over the app (ce4dbaa).
 - 🔧 ENTRY-ACCOUNT-04 / 14 no text claims an iCloud copy (347e904); the reminder was removed by D63 (e220fc8). The wording
-  about the iPhone backup is still uneven: PRIV-01.
+  about the iPhone backup now says the backup carries the sealed records: PRIV-01 (🔧 5de8acde).
 - 🔧 ENTRY-ACCOUNT-05 / 13 notification switches and quiet-hours copy (b07b872, SET-02).
 - 🔧 D61 the free allowance applies to online clients; Approve opens the paywall and approves by itself after a plan
   (602639f server, 42b0ed0 app).
@@ -39,7 +39,7 @@ over Welcome.
 | Cold launch, set-up workspace | Locked, Face ID by itself (`RootViewModel.start`, `AppLockService.prepareForLaunch`) | yes | ✅ | |
 | Cold launch, setup not finished | keys prepared again; Setup resumes at its step (`OnboardingProgressStore`) | yes | 🔧 e89f868 | Missing key + clients: Locked with restore |
 | Back after the grace period | Locked (`sceneDidReturn`) | yes | ✅ | Never during the setup (57df4ae) |
-| Vault cannot open | 1.12 Storage unavailable | no | 🟡 | ENTRY-08: no action on that screen |
+| Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) |
 | Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | |
 | Another Apple ID signs in | Other workspace | yes | 🔧 d28d767 | |
 | Reinstall, or new iPhone without a backup | Setup from zero; About you says welcome back when the server knows the account, where her records are and how to restore; her address is kept | yes | 🔧 451219dd | ENTRY-05; two-iPhone case: device check |
@@ -62,7 +62,7 @@ Friction: none. Copy issues: none found.
 Reached from: the first sign-in of an Apple ID on this iPhone (or a resumed setup).
 Purpose: a workspace that works today: her name, region, profession and one service, then Home.
 Next step shown: Continue on each step; "Go to Home" on Ready (`Onboarding/Steps/ReadyStepView.swift:20`) - ✅ for the
-setup, 🟡 for the goal (nothing leads to the booking page)
+setup; for the goal the booking-link card says what is left and Home shows "Put my page online" until the page is live (ENTRY-01 🔧 450fa13, HOME-01 🔧 dddcdb95)
 Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she keeps the suggestions.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -78,7 +78,7 @@ Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she
 States: saving (button busy), save error inline (`onb.ready.saveError`); catalog missing → Storage unavailable.
 Friction: none in the steps. The setup never asks for the WhatsApp for clients (D62-1 wants it in Business setup;
 w3-settings slice) nor offers notifications (ENTRY-02).
-Copy issues: `onb.ready.title` ends with a full stop (ENTRY-09).
+Copy issues: none. `onb.ready.title` has no full stop (ENTRY-09, 🔧 5de8acde).
 
 ### 1.11 Locked  (Locked/LockedView.swift)
 Reached from: cold launch, return after the grace period, More "Lock now", a missing key (`requireRestore`), a Keychain error.
@@ -87,11 +87,11 @@ Next step shown: Unlock with Face ID (also asked by itself once per appearance) 
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Unlock with Face ID / Touch ID / passcode | `AppLockService.unlock` | yes | ✅ | |
-| Use passcode | the same `unlock` call (`LockedView.swift:129-133`) | partly | 🟡 | ENTRY-06 (ENTRY-ACCOUNT-17) |
+| Use passcode | removed: the system Face ID sheet offers the passcode | yes | 🔧 e6adb46c | One button, one action (ENTRY-06, ENTRY-ACCOUNT-17) |
 | No key: note + "Use my 12-word backup key" | Restore sheet → unlock | yes | 🔧 e220fc8 | Unlock stays the main action (key usually arrives by iCloud Keychain, D63) |
 | Can't open it? → Write to support / Sign out | mailto (address also in the text) / sign out keeping the vault | yes | 🔧 fa7993e | |
 States: not recognized → info notice; key missing → warning + restore. No client data on screen.
-Friction: none. Copy issues: `locked.title` "Bello Hub is locked." full stop as a title (ENTRY-09).
+Friction: none. Copy issues: none. `locked.title` "Bello Hub is locked" has no full stop (ENTRY-09, 🔧 5de8acde).
 
 ### Other workspace  (OtherWorkspace/)
 Reached from: sign-in with an Apple ID that is not the owner of this iPhone's workspace (D-B).
@@ -103,7 +103,7 @@ shares the old 12 words; per-user seeds stay the full fix (noted, not a flow dea
 ### 1.12 Storage unavailable  (Main/StorageUnavailableView.swift)
 Reached from: the vault cannot open (also when the profession catalog cannot load in Setup).
 Purpose: say nothing was deleted and how to get back.
-Next step shown: none ("Close the app and open it again") - 🟡 ENTRY-08.
+Next step shown: Try again (reopens the vault) and Write to support with the address - 🔧 31d284c2 ENTRY-08.
 
 ### 7.11 Sign in again  (Main/Support/SessionExpiredSheet.swift)
 Reached from: the server refusing her token (401) or a refresh that fails for a non-network reason.
@@ -128,7 +128,7 @@ Taps from Home: More, Account, Delete account, Continue to delete, Apple button 
 | Continue to delete | final confirmation | yes | ✅ | Pure state machine: nothing is touched before the confirmation |
 | Apple button / Delete my account | server deletion (token revoked) → wipe → sign-out → done sheet | yes | 🔧 26d24ed | Swipe blocked while deleting and done |
 | Plan | with a plan: "Bello Hub Pro is billed by Apple" + Manage subscription | yes | 🔧 831fdfa | ENTRY-03 |
-| Her clients' upcoming online visits | deleted on the server, no e-mail | no | ⛔ | ENTRY-04 (CROSS-SYSTEM-10) |
+| Her clients' upcoming online visits | the offer step says how many are canceled; the server cancels them and e-mails each client before the cascade | yes | 🔧 21bd4ef + 08969775 | ENTRY-04 (CROSS-SYSTEM-10) |
 States: deleting (progress, swipe blocked); error inline with the buttons still there ("Check your connection"); Apple
 refusal inline; done outcomes: deleted / deleted without Apple revocation (with the Settings path) / device only (DEBUG
 without a server).
@@ -157,22 +157,22 @@ Next step shown: none by design (a settings page) - ✅
 Taps from Home: 2 (More, Privacy).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Where your data lives: On this iPhone | information | yes | 🟡 | Lists "recordings", which v1 does not make (PRIV-05) |
-| Where your data lives: Not in iCloud | information | partly | 🟡 | True for Bello Hub (CloudKit off, wave 5), but her iPhone backup carries the sealed records: PRIV-01 |
+| Where your data lives: On this iPhone | information | yes | 🔧 5de8acde | "Records, notes and photos, locked with Face ID" (PRIV-05) |
+| Where your data lives: No Bello Hub copy in iCloud | information | yes | 🔧 5de8acde | Says her iPhone backup carries the records, sealed, with the key in her iCloud Keychain (PRIV-01) |
 | On Bello Hub servers / Nowhere else | information | yes | ✅ | Matches docs/06 §2 |
 | Booking form key (only while unlocked) | information, compare with the page footer | yes | ✅ | |
 | Face ID lock switch | `AppLockService.setEnabled` | yes | ✅ | Off without Face ID: reversible, so no confirmation (ruler 4) |
 | Lock after (Immediately ... 15 minutes) | grace period | yes | ✅ | Default 5 min |
 | Photos stay in Bello Hub | information | yes | ✅ | |
-| Hide names on the lock screen | Apple Calendar event titles only | no | 🟡 | PRIV-02 (ENTRY-ACCOUNT-16): notifications are always generic |
+| Hide names in Apple Calendar | Apple Calendar event titles | yes | 🔧 5de8acde | Named after its only reader (PRIV-02, ENTRY-ACCOUNT-16) |
 | Export all my data | 7.8 Export all | yes | 🔧 e5f0d567 | PRIV-04 |
-| Export or delete one client's data | static text "From the client's profile, under Edit" | no | 🟡 | PRIV-03 |
+| Export or delete one client's data | client picker → that client's Edit (Export data / Delete data) | yes | 🔧 81bfa079 | PRIV-03 |
 | How long records are kept | static text | informs | ✅ | |
 | Advanced: Backup key (optional) | 7.9 Backup key | yes | 🔧 e220fc8 | D63 |
 | Advanced: Replace form key (only while unlocked) | confirmation, then `updateInboxKey(compromised)`; the Form key row shows the new code | yes | 🔧 e53ae9dd | SC-03 (BREACH-PLAN §4); offline and failure lines, nothing changes on a failure |
 | Legal: Privacy policy, Terms | `LegalNoticeSheet` | yes | ✅ | Texts are being rewritten by w3-legal (2026-11 version) |
 States: legal text missing → inline error. Lock now lives in More (and the Home quick access footer): instant, ✅.
-Copy issues: PRIV-01, PRIV-02, PRIV-05.
+Copy issues: none. PRIV-01, PRIV-02 and PRIV-05 fixed (🔧 5de8acde).
 
 ### 7.9 Backup key  (RecoveryKey/)
 Reached from: Privacy, Advanced. Purpose: an optional copy of the key for an iPhone that cannot get it from iCloud Keychain.

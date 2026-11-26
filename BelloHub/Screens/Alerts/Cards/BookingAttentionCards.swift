@@ -26,7 +26,9 @@ struct BookingAttentionCards: View {
             icon: .calendar, tone: .rose, title: Text("alerts.overlap.title"),
             message: Text(LocalizedStringResource(
                 "alerts.overlap.message",
-                defaultValue: "\(who) booked \(when) online, at the same time as a visit you added. Move one of them."
+                defaultValue: """
+                \(who) booked \(when) online, at the same time as a visit you added. Reschedule one of them.
+                """
             ).localized(in: locale)),
             identifier: "alerts.overlap.\(overlap.id)"
         ) {
@@ -42,7 +44,8 @@ struct BookingAttentionCards: View {
         return AlertCard(
             icon: .alert, tone: .rose, title: Text("alerts.moveRefused.title"),
             message: Text(LocalizedStringResource(
-                "alerts.moveRefused.message", defaultValue: "\(who): the move to \(when) was not accepted online."
+                "alerts.moveRefused.message",
+                defaultValue: "\(who): your booking page did not accept the move to \(when)."
             ).localized(in: locale)),
             identifier: "alerts.moveRefused.\(move.id.uuidString)"
         ) {

@@ -541,17 +541,19 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   the paywall sheet, and once a plan is active (bought or restored there) the approval goes out by itself and the
   screen shows it accepted. A request the server held for the free registrations that she can approve now (a plan
   since, or a client she already has) shows the sage "Waiting for your yes" notice. A paying professional is never
-  sent to the paywall. **"Suggest another time" is not built**:
-  the server has no counter-offer call; she can decline and message the client.
+  sent to the paywall. "Suggest another time" is built (HOME-04, HOME-05): see "2.10 BookingRequest, Suggest another
+  time" and "Suggested times and waitlist offers" below.
 - **2.11 RescheduleRequest**: "Now" (struck through while the request is open) and "Asks for"; the primary button
   says "Move the visit" (not the weekday name, which needs grammar per language); the timing notice says how long
   before the visit the client asked and her free-change rule, shown only when the request came inside the window;
-  a time taken in the meantime leaves Decline only. "Suggest another time" is not built (same reason).
-- **2.9 Waitlist**: the hero is the earliest future cancellation nobody re-booked ("Freed by", time, day and service,
+  a time taken in the meantime makes "Choose another time" the primary (Reschedule of her visit, HOME-06; see
+  "Reschedule request" below).
+- **2.9 Waitlist** (first version; HOME-08 later lists every open time, see "Suggested times and waitlist offers"
+  below): the hero is the earliest future cancellation nobody re-booked ("Freed by", time, day and service,
   length and end); "Waiting for this day" lists people whose days cover it, each with Offer (chip style) or "Offered
   until"; "Also waiting" lists the rest; "Offer to everyone" (primary, bottom bar) offers in order and stops when
   the time is taken. Remove is in the row's context menu and VoiceOver actions (no swipe inside a card). The
-  prototype's "Cancels often" chip is not built (no cancellation history on the server's waitlist entry).
+  "Cancels often" chip is built from her own clients and visits (`CancelsOftenBadge`, see below).
 - **States**: requests show a skeleton until the first sync, an empty state when the request is gone, "Sending your
   answer…" (or "Saved. It is sent as soon as you are online.") while queued, and an outcome notice after; the waitlist
   has a skeleton, an empty state, an offer error (offers are never queued) and a taken-time notice.
@@ -976,7 +978,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   once, so a new professional is never stuck.
 - **Closed visits** (WORK-06): a cancelled or missed visit leads with "Book a new time" (New appointment for the same
   client and service). For 15 minutes after she closes a visit, a text link "Undo completion" / "Undo no-show" / "Undo
-  cancellation" reopens it (no undo for a cancelled link visit: the client was already told).
+  cancellation" reopens it; for a cancelled link visit the undo restores the booking on the server
+  (`restoreBookingByOwner`) and e-mails the client "bookingRestored".
 - **Hand-offs into New appointment** carry a `NewAppointmentPrefill`: "Book return" on the Saved step opens on the
   visit's service at the suggested day, rounded to the quarter hour; the incident's "Book a check visit" opens a
   reaction check for the incident's visit service.

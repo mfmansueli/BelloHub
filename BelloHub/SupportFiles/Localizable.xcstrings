@@ -7844,7 +7844,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اختاري ما يملؤه المساعد"
+            "value" : "اختيار ما يملؤه المساعد"
           }
         },
         "de" : {
@@ -8654,7 +8654,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "راجعي المسودة دائمًا أولًا"
+            "value" : "مراجعة المسودة دائمًا أولًا"
           }
         },
         "de" : {
@@ -14600,7 +14600,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "اطلب من العميل إرسالها مرة أخرى من رابط المواعيد."
+            "value" : "يُرجى الطلب من العميل إرسالها مرة أخرى من رابط المواعيد."
           }
         },
         "de" : {
@@ -77395,96 +77395,6 @@
         }
       }
     },
-    "clientRecord.documents.sharing.counts" : {
-      "comment" : "Client record Documents: photo counts by who can see them; %1$lld shared with the client, %2$lld portfolio, %3$lld private",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "مع العميل: %1$lld · ملف الأعمال: %2$lld · خاصة: %3$lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Mit der Person: %1$lld · Portfolio: %2$lld · Privat: %3$lld"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Shared with the client: %1$lld · Portfolio: %2$lld · Private: %3$lld"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Shared with the client: %1$lld · Portfolio: %2$lld · Private: %3$lld"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Con el cliente: %1$lld · Portfolio: %2$lld · Privadas: %3$lld"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Con el cliente: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Con el cliente: %1$lld · Portafolio: %2$lld · Privadas: %3$lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Avec le client : %1$lld · Portfolio : %2$lld · Privées : %3$lld"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "क्लाइंट के साथ: %1$lld · पोर्टफ़ोलियो: %2$lld · निजी: %3$lld"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Dengan klien: %1$lld · Portofolio: %2$lld · Pribadi: %3$lld"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Con il cliente: %1$lld · Portfolio: %2$lld · Private: %3$lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Com o cliente: %1$lld · Portfólio: %2$lld · Privadas: %3$lld"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Com o cliente: %1$lld · Portefólio: %2$lld · Privadas: %3$lld"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Müşteriyle: %1$lld · Portfolyo: %2$lld · Gizli: %3$lld"
-          }
-        }
-      }
-    },
     "clientRecord.documents.sharing.private" : {
       "comment" : "Client record Documents: no signed photo consent, so every photo stays private",
       "extractionState" : "manual",
@@ -100568,7 +100478,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "For a health professional she authorises. Choose carefully what to include."
+            "value" : "For a health professional the client authorises. Choose carefully what to include."
           }
         },
         "es" : {
@@ -103538,7 +103448,7 @@
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Share only with the client or a health professional she authorises."
+            "value" : "Share only with the client or a health professional they authorise."
           }
         },
         "es" : {
@@ -191126,91 +191036,91 @@
       }
     },
     "preVisit.contra.warning" : {
-      "comment" : "Check line: answers on the client's health form match points she chose to be alerted about for this service. %1$@ the service name, %2$@ the matching answers. States what the form says and what she flagged; never a verdict (no 'not suitable', no instruction). Warns, never blocks (D16).",
+      "comment" : "Check line: answers on the client's health form match points the professional chose to be alerted about for this service. %1$@ the matching answers, %2$@ the service name. States what the form says and what was flagged; never a verdict (no 'not suitable', no instruction). Warns, never blocks (D16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الاستمارة الصحية: %2$@. هذا ضمن التنبيهات التي حدّدتها لـ %1$@."
+            "value" : "في الاستمارة الصحية: %1$@. هذا ضمن التنبيهات التي حدّدتها لـ %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Im Gesundheitsfragebogen: %2$@. Du hast das für %1$@ als Hinweis markiert."
+            "value" : "Im Gesundheitsfragebogen: %1$@. Du hast das für %2$@ als Hinweis markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the health form: %2$@. You flagged this for %1$@."
+            "value" : "On the health form: %1$@. You flagged this for %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On the health form: %2$@. You flagged this for %1$@."
+            "value" : "On the health form: %1$@. You flagged this for %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como aviso para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como aviso para %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como alerta para %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como alerta para %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche santé : %2$@. Vous l'avez signalé comme alerte pour %1$@."
+            "value" : "Dans la fiche santé : %1$@. Vous l'avez signalé comme alerte pour %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म में: %2$@। आपने इसे %1$@ के लिए अलर्ट के रूप में चुना है।"
+            "value" : "स्वास्थ्य फ़ॉर्म में: %1$@। आपने इसे %2$@ के लिए अलर्ट के रूप में चुना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di formulir kesehatan: %2$@. Kamu menandainya sebagai peringatan untuk %1$@."
+            "value" : "Di formulir kesehatan: %1$@. Kamu menandainya sebagai peringatan untuk %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella scheda sanitaria: %2$@. L'hai segnato come avviso per %1$@."
+            "value" : "Nella scheda sanitaria: %1$@. L'hai segnato come avviso per %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha de saúde: %2$@. Você marcou isso como alerta para %1$@."
+            "value" : "Na ficha de saúde: %1$@. Você marcou isso como alerta para %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha de saúde: %2$@. Assinalou isto como alerta para %1$@."
+            "value" : "Na ficha de saúde: %1$@. Assinalou isto como alerta para %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık formunda: %2$@. Bunu %1$@ için uyarı olarak işaretlediniz."
+            "value" : "Sağlık formunda: %1$@. Bunu %2$@ için uyarı olarak işaretlediniz."
           }
         }
       }
@@ -226592,91 +226502,91 @@
       }
     },
     "scheduling.warning.contraindication.message" : {
-      "comment" : "Warning message under the flagged-answer title. %1$@ is the service, %2$@ the matching answers of the health form (for example 'Pregnancy, Allergies: Latex').",
+      "comment" : "Warning message under the flagged-answer title. %1$@ is the matching answers of the health form (for example 'Pregnancy, Allergies: Latex'), %2$@ the service.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الاستمارة: %2$@. ضمن تنبيهات %1$@."
+            "value" : "في الاستمارة: %1$@. ضمن تنبيهات %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Im Fragebogen: %2$@. Als Hinweis markiert für %1$@."
+            "value" : "Im Fragebogen: %1$@. Als Hinweis markiert für %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the form: %2$@. Flagged for %1$@."
+            "value" : "On the form: %1$@. Flagged for %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On the form: %2$@. Flagged for %1$@."
+            "value" : "On the form: %1$@. Flagged for %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Aviso marcado para %1$@."
+            "value" : "En la ficha: %1$@. Aviso marcado para %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
+            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
+            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche santé : %2$@. Alerte choisie pour %1$@."
+            "value" : "Dans la fiche santé : %1$@. Alerte choisie pour %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में: %2$@। %1$@ के लिए अलर्ट के रूप में चुना गया।"
+            "value" : "फ़ॉर्म में: %1$@। %2$@ के लिए अलर्ट के रूप में चुना गया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di formulir: %2$@. Ditandai sebagai peringatan untuk %1$@."
+            "value" : "Di formulir: %1$@. Ditandai sebagai peringatan untuk %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella scheda: %2$@. Avviso segnato per %1$@."
+            "value" : "Nella scheda: %1$@. Avviso segnato per %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %2$@. Alerta marcado para %1$@."
+            "value" : "Na ficha: %1$@. Alerta marcado para %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %2$@. Alerta assinalado para %1$@."
+            "value" : "Na ficha: %1$@. Alerta assinalado para %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formda: %2$@. %1$@ için uyarı olarak işaretli."
+            "value" : "Formda: %1$@. %2$@ için uyarı olarak işaretli."
           }
         }
       }
@@ -257335,186 +257245,6 @@
         }
       }
     },
-    "treatmentFlow.lock.message" : {
-      "comment" : "Notice under the save button: the 24-hour lock",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "يمكنك تعديل هذا السجل خلال 24 ساعة. بعدها يُقفل، وتبقى أي تصحيحات ظاهرة في سجل التعديلات."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Du kannst diesen Eintrag 24 Stunden lang ändern. Danach wird er gesperrt, und jede Korrektur bleibt in einem Änderungsverlauf sichtbar."
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "You can change this record for 24 hours. After that it locks, and any correction stays visible in an edit trail."
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "You can change this record for 24 hours. After that it locks, and any correction stays visible in an edit trail."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puedes cambiar este registro durante 24 horas. Después se bloquea y cualquier corrección queda visible en un historial de ediciones."
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puedes cambiar este registro durante 24 horas. Después se bloquea y cualquier corrección queda visible en un historial de ediciones."
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puedes cambiar este registro durante 24 horas. Después se bloquea y cualquier corrección queda visible en un historial de ediciones."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Vous pouvez modifier cette fiche pendant 24 heures. Ensuite elle se verrouille, et toute correction reste visible dans un historique des modifications."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आप इस रिकॉर्ड को 24 घंटे तक बदल सकते हैं। उसके बाद यह लॉक हो जाता है, और हर सुधार संपादन इतिहास में दिखता रहता है।"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Kamu bisa mengubah catatan ini selama 24 jam. Setelah itu terkunci, dan setiap koreksi tetap terlihat di riwayat perubahan."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Puoi modificare questa scheda trattamento per 24 ore. Poi si blocca e ogni correzione resta visibile in uno storico delle modifiche."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Você pode alterar este registro por 24 horas. Depois ele é travado, e qualquer correção fica visível em um histórico de edições."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Pode alterar este registo durante 24 horas. Depois fica bloqueado, e qualquer correção fica visível num histórico de edições."
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bu kaydı 24 saat boyunca değiştirebilirsiniz. Sonra kilitlenir ve her düzeltme bir düzenleme geçmişinde görünür kalır."
-          }
-        }
-      }
-    },
-    "treatmentFlow.lock.title" : {
-      "comment" : "Notice under the save button: title",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "قابل للتعديل لمدة 24 ساعة"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "24 Stunden lang bearbeitbar"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Editable for 24 hours"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editable for 24 hours"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editable durante 24 horas"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editable durante 24 horas"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editable durante 24 horas"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modifiable pendant 24 heures"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "24 घंटे तक संपादन योग्य"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Bisa diubah selama 24 jam"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Modificabile per 24 ore"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editável por 24 horas"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Editável durante 24 horas"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "24 saat boyunca düzenlenebilir"
-          }
-        }
-      }
-    },
     "treatmentFlow.missing.close" : {
       "comment" : "Client missing: close",
       "extractionState" : "manual",
@@ -264711,96 +264441,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Forma aktar"
-          }
-        }
-      }
-    },
-    "treatmentFlow.save" : {
-      "comment" : "Save button. %@ is the client's first name",
-      "extractionState" : "manual",
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "حفظ في سجل %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Im Verlauf von %@ speichern"
-          }
-        },
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Save to %@’s history"
-          }
-        },
-        "en-GB" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Save to %@’s history"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar en el historial de %@"
-          }
-        },
-        "es-419" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar en el historial de %@"
-          }
-        },
-        "es-MX" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar en el historial de %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Enregistrer dans l’historique de %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ के इतिहास में सहेजें"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Simpan ke riwayat %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salva nello storico di %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Salvar no histórico de %@"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Guardar no histórico de %@"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%@ geçmişine kaydet"
           }
         }
       }

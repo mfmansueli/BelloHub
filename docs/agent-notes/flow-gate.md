@@ -63,8 +63,8 @@ Branch `flow/gate` from `flow-completeness` (55af7f0). Follow-up of the flow aud
 
 - **Deploy** the functions (`setHoldNewClients`, createBooking change) to dev; an app that sends the flag to a server
   without the callable gets NOT_FOUND-like refusals, dropped silently and re-sent next session.
-- **D59 has no row in docs/02-DECISIONS.md** (only referenced from D33/D42 and agent notes); D61 was added after D60.
+- ✅ **D59 has no row in docs/02-DECISIONS.md**: restored in wave 5 (w5-doc, DC-04).
 - Known limit (written in D61): bookings that arrive before her iPhone has synced the 10th registration (app closed)
   are confirmed; the server does not count by itself.
-- The audit summary row T2 in docs/review/flow-audit-2026-11-25.md can be marked done.
+- ✅ The audit summary row T2 in docs/review/flow-audit-2026-11-25.md is marked done (w5-doc, DC-04).
 - npm audit advisories (above).

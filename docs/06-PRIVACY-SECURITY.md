@@ -10,7 +10,7 @@ This is the most important document after the product rules. Privacy here is **a
 
 | Class | Examples | Where it may live | Rule |
 |---|---|---|---|
-| **S · Sensitive** | health answers, consent records (status and the photo of the signed paper), treatment notes, allergies, sensitivities, incident details, photos, audio, transcripts, client habits, private notes | iPhone vault + her iCloud (encrypted by the app, D26). In transit from a client: **sealed envelope** only | Never readable by any server, log, analytics, notification, email, WhatsApp text, crash report or third party |
+| **S · Sensitive** | health answers, consent records (status and the photo of the signed paper), treatment notes, allergies, sensitivities, incident details, photos, audio, transcripts, client habits, private notes | iPhone vault, encrypted by the app (D26), and her iPhone backup (a computer or iCloud Backup), which carries the vault sealed; no CloudKit copy while iCloud sync is off (D2: built, not switched on). In transit from a client: **sealed envelope** only | Never readable by any server, log, analytics, notification, email, WhatsApp text, crash report or third party |
 | **O · Operational** | client name, phone, optional email, service, time, status, policy values, availability, busy blocks, push tokens | Firestore/Functions (D3), iPhone | Minimum necessary; deleted per D30; no PII in logs |
 | **P · Public** | business name, bio, photo, city, public credentials, services the professional chose to publish, rules text, inbox **public** key | Firestore `publicProfiles`, the web page | Only what she publishes |
 
@@ -20,7 +20,7 @@ If you are unsure which class a field is, treat it as S.
 
 | | Professional | Client | Bello servers | Apple (iCloud) | Third parties |
 |---|---|---|---|---|---|
-| Her records, photos, health, notes | ✔ | only what she shares (portal) | ✘ never | encrypted blobs only (keys not held by Apple's side of the app layer) | ✘ |
+| Her records, photos, health, notes | ✔ | only what she sends (an export when the client asks); the portal is hidden in v1 (D62-5) | ✘ never | only inside her iPhone backup when it is iCloud Backup, sealed by the app; no CloudKit copy while sync is off (D2) | ✘ |
 | Client's health form (while in transit) | after import | ✔ (her own input) | opaque envelope, size and timing | ✘ | ✘ |
 | Booking facts (name, phone, time, service) | ✔ | ✔ own | ✔ (operational need) | ✘ | email/SMS provider sees the code/message content they deliver (no clinical content) |
 | Voice and transcript | ✔ | ✘ | ✘ | ✘ (audio discarded) | ✘ (on-device AI) |
@@ -145,7 +145,7 @@ The honest limit: **the server serves the code that encrypts.** A compromised or
 ## 7. Server hardening
 
 - Firestore rules deny by default; owner-scoped reads; **no client writes** to `bookings`, `inbox`, `portal`, `rescheduleRequests`, `waitlist` (Functions only). `publicProfiles` writes only by the owner and validated by shape.
-- **App Check** enforced (App Attest on iOS; reCAPTCHA Enterprise on web) for Firestore, Functions and Storage.
+- **App Check:** enforcement is **off** by decision (D43; the web page sends no App Check token by design, D46); the providers are post-v1 (docs/14 H5). Until then the e-mail code, the per-token and per-IP rate limits and approval mode are the protection (wave 5 SC-01 checks the limits against launch traffic).
 - Functions: schema validation (e.g. `zod`) on every input, per-token and per-IP rate limits, generic errors, **no PII or payloads in logs**, secrets in Secret Manager, minimum IAM roles, one service account per concern.
 - Backups/PITR contain operational PII: keep PITR short, document it in the privacy policy, and make sure delete cascades also remove it within the stated window.
 - Emails: transactional provider with a DPA; content is booking facts only (what, when, link, rules). No clinical content, ever.
@@ -186,11 +186,11 @@ Cross-cutting engineering requirements that follow:
 | Replay or swap of envelopes | AAD binds kind, item id, key id; item ids are single-use. |
 | Attacker with the client's link | Link grants only her own booking; no health data is ever returned by the server; token expiry; rate limits; "Find my appointment" needs a code. |
 | Stolen iPhone | Data protection + Face ID/passcode lock + app lock + blur; Find My; vault keys cleared on lock. |
-| iCloud account takeover | Records are encrypted with a vault key that is not in CloudKit; Keychain access also needs the attacker to compromise iCloud Keychain. Recommend ADP. |
+| iCloud account takeover | No CloudKit copy exists while sync is off; an iCloud Backup holds the vault sealed by the app, and the key (seed) is in her iCloud Keychain, so an attacker needs the Apple Account, its second factor and the Keychain (her iPhone passcode on a new device). Recommend Advanced Data Protection. |
 | Lost phone with no recovery key | The seed comes back with iCloud Keychain on a new iPhone with the same Apple ID; without Keychain and without the words it is unrecoverable by design, said on the Backup key screen and in Help (D61). |
-| Modified app bypasses the free limit or the plan (D59) | Accepted by the owner: the plan and the free allowance are decided on the iPhone (StoreKit 2 verified transactions; a Keychain count on this device only plus the iCloud vault ledger). Only revenue is at stake; no data of anyone else is exposed. |
+| Modified app bypasses the free limit or the plan (D59) | Accepted by the owner: the plan and the free allowance are decided on the iPhone (StoreKit 2 verified transactions; a Keychain count on this device only plus the vault ledger). Only revenue is at stake; no data of anyone else is exposed. |
 | Malicious browser extension or compromised client device | Out of scope; limit exposure (answers only in memory). |
-| Spam bookings | App Check, verification code, rate limits, approval mode, no-show protection. |
+| Spam bookings | Verification code, rate limits, approval mode, no-show protection (App Check enforcement off, D43). |
 | Insider misuse of logs | No PII in logs. |
 
 ## 11. Privacy and security tests (must exist)
@@ -206,4 +206,4 @@ Cross-cutting engineering requirements that follow:
 
 ## 12. Copy rules
 
-Allowed: "Your records stay on your iPhone and in your iCloud." "Bello Hub can't read your clients' health forms." "Sealed in your browser, only <Name> can read it." Forbidden: any claim of absolute security, any claim that Apple or the professional's iCloud provider cannot ever access data (say "encrypted"), any claim of legal compliance ("GDPR compliant") before review (O8). All privacy-relevant strings are in the glossary and reviewed in S11.
+Allowed: "Your records stay on your iPhone." (and "in your iPhone backup"; "in your iCloud" only once iCloud sync ships, D2, and never while it is off) "Bello Hub can't read your clients' health forms." "Sealed in your browser, only <Name> can read it." Forbidden: any claim of absolute security, any claim that Apple or the professional's iCloud provider cannot ever access data (say "encrypted"), any claim of legal compliance ("GDPR compliant") before review (O8). All privacy-relevant strings are in the glossary and reviewed in S11.

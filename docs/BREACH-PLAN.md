@@ -12,7 +12,7 @@ help her with facts.
 |---|---|---|
 | Firebase (Firestore, Storage, Functions logs) | Operational data (class O): client name, phone, optional email, service, time, status, policies, availability, push tokens, account ids, registration counters; sealed envelopes | Names and phones and booking facts of clients; **no health data in readable form**: envelopes are HPKE-sealed to the professional's key and the server never had the key |
 | Public pages (`publicProfiles`) | What she chose to publish (class P) | Already public |
-| Her iPhone and her iCloud | Records, photos, health forms, notes (class S), encrypted by the app (D26) | Only a lost or unlocked phone, or her Apple Account taken over **and** her recovery words: the server side cannot leak it |
+| Her iPhone and its backup (a computer, or iCloud Backup) | Records, photos, health forms, notes (class S), encrypted by the app (D26); no CloudKit copy while iCloud sync is off (D2) | Only a lost and unlocked phone, or her Apple Account taken over together with its iCloud Keychain (where the vault key lives, D63) and an iCloud Backup: the server side cannot leak it |
 | Email provider (Resend) | Booking emails: what, when, link, rules | Booking facts and client email addresses |
 | App Store / Apple | Subscription status | Apple's own process |
 
@@ -46,7 +46,9 @@ help her with facts.
 - **Delete a client's server data** ("Delete data" in the client's edit screen) or **her whole account** (More >
   Account > Delete account): both reach the server through the functions and are idempotent.
 - **Sign out on every device** by deleting the Firebase Auth user's refresh tokens (console), then she signs in again.
-- A lost iPhone: Find My and erase; her records stay encrypted in iCloud and come back with her recovery words.
+- A lost iPhone: Find My and erase; her records come back on a new iPhone from her last iPhone backup, and the vault key
+  arrives with iCloud Keychain on the same Apple Account; the backup words are needed only when Keychain is off or the
+  Apple Account changed (D63). Without a backup the records of the lost iPhone are gone (no CloudKit copy while sync is off).
 
 ## 5. Afterwards
 

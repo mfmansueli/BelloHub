@@ -146,7 +146,7 @@ struct SchedulingWarningText {
                                                  defaultValue: "The health form mentions something you flagged."),
                          LocalizedStringResource(
                              "scheduling.warning.contraindication.message",
-                             defaultValue: "Flagged for \(service). On the form: \(matchNames(matches))."))
+                             defaultValue: "On the form: \(matchNames(matches)). Flagged for \(service)."))
         case .noHealthForm:
             return entry(warning, .info, "noHealthForm",
                          LocalizedStringResource("scheduling.warning.noForm.title",

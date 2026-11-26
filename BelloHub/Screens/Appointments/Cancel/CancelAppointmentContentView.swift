@@ -105,7 +105,7 @@ struct CancelAppointmentContentView: View {
                 isSelected: viewModel.cancelledBy == .professional, identifier: "cancelAppointment.who.professional"
             ) { viewModel.cancelledBy = .professional }
             ChoiceCard(
-                title: LocalizedStringResource("cancelAppointment.who.client", defaultValue: "\(name) is cancelling")
+                title: LocalizedStringResource("cancelAppointment.who.client", defaultValue: "\(name) is canceling")
                     .resolved(in: locale),
                 subtitle: LocalizedStringResource("cancelAppointment.who.client.detail").resolved(in: locale),
                 isSelected: viewModel.cancelledBy == .client, identifier: "cancelAppointment.who.client"
@@ -121,14 +121,14 @@ struct CancelAppointmentContentView: View {
         case .byProfessional:
             InlineNotice(style: .info, title: Text(LocalizedStringResource(
                 "cancelAppointment.notice.professional",
-                defaultValue: "Cancelled by you, so it does not count against \(name)."
+                defaultValue: "Canceled by you, so it does not count against \(name)."
             ).localized(in: locale)))
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientInTime(let hours):
             let window = formatters.hours(hours)
             InlineNotice(style: .info, title: Text(LocalizedStringResource(
                 "cancelAppointment.notice.inTime",
-                defaultValue: "\(name) is cancelling in time (free up to \(window) before). Nothing is noted."
+                defaultValue: "\(name) is canceling in time (free up to \(window) before). Nothing is noted."
             ).localized(in: locale)))
             .accessibilityIdentifier("cancelAppointment.notice")
         case .clientLate(let hours, let counts):
@@ -147,7 +147,7 @@ struct CancelAppointmentContentView: View {
             return Text(LocalizedStringResource(
                 "cancelAppointment.notice.lateCounts",
                 defaultValue: """
-                This is inside the free window (\(window)). It is saved as a late cancellation and counts \
+                This is less than \(window) before the visit. It is saved as a late cancellation and counts \
                 toward \(name)'s limit.
                 """
             ).localized(in: locale))
@@ -155,8 +155,8 @@ struct CancelAppointmentContentView: View {
         return Text(LocalizedStringResource(
             "cancelAppointment.notice.late",
             defaultValue: """
-            This is inside the free window (\(window)). It is saved as a late cancellation, and your rule does \
-            not count it toward \(name)'s limit.
+            This is less than \(window) before the visit. It is saved as a late cancellation, and your rule \
+            does not count it toward \(name)'s limit.
             """
         ).localized(in: locale))
     }
