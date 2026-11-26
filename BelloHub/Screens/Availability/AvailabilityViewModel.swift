@@ -131,7 +131,7 @@ final class AvailabilityViewModel {
         }
     }
 
-    /// Deletes a break from its sheet, which asks nothing first: the toast offers Undo, which puts it back in its place.
+    /// Deletes a break from its sheet, which asks nothing first; the toast's Undo puts it back in its place.
     func deleteBreak(at index: Int) async {
         guard settings.breaks.indices.contains(index) else { return }
         let removed = settings.breaks[index]
