@@ -11,7 +11,7 @@ import SwiftUI
 /// (the same row as on her edit screen, with its own confirmation), then Tell <name> (a WhatsApp chat to the number
 /// the client typed, with the answer ready; it works after the client is deleted, and for a deletion only once the
 /// server confirmed it, D74: until then the card says it finishes when she is online, or, if the server refused it for
-/// good, that the server did not delete it, with Try again), then Mark as handled, which
+/// good, that the booking server could not delete it, with Try again), then Mark as handled, which
 /// goes into the answered list on Privacy. Without a client, she chooses her.
 struct MailboxRequestCard: View {
     let item: MailboxAlerts.Item
@@ -185,7 +185,7 @@ struct MailboxRequestCard: View {
                 if deletion == .failed {
                     return LocalizedStringResource(
                         "alerts.mailbox.request.deletionFailed",
-                        defaultValue: "Data deleted from this iPhone · the server did not delete it"
+                        defaultValue: "Data deleted from this iPhone · the booking server could not delete it"
                     ).resolved(in: locale)
                 }
                 if deletion == .waiting {

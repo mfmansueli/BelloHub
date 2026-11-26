@@ -13430,85 +13430,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "حُذفت البيانات من هذا iPhone · لم يحذفها الخادم"
+            "value" : "حُذفت البيانات من هذا iPhone · تعذّر على خادم الحجز حذفها"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Daten von diesem iPhone gelöscht · der Server hat sie nicht gelöscht"
+            "value" : "Daten von diesem iPhone gelöscht · der Buchungsserver konnte sie nicht löschen"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Data deleted from this iPhone · the server did not delete it"
+            "value" : "Data deleted from this iPhone · the booking server could not delete it"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Data deleted from this iPhone · the server did not delete it"
+            "value" : "Data deleted from this iPhone · the booking server could not delete it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datos eliminados de este iPhone · el servidor no los ha eliminado"
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no ha podido eliminarlos"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datos eliminados de este iPhone · el servidor no los eliminó"
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no pudo eliminarlos"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Datos eliminados de este iPhone · el servidor no los eliminó"
+            "value" : "Datos eliminados de este iPhone · el servidor de reservas no pudo eliminarlos"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Données supprimées de cet iPhone · le serveur ne les a pas supprimées"
+            "value" : "Données supprimées de cet iPhone · le serveur de réservation n'a pas pu les supprimer"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस iPhone से डेटा हटा दिया गया · सर्वर ने इसे नहीं हटाया"
+            "value" : "इस iPhone से डेटा हटा दिया गया · बुकिंग सर्वर इसे नहीं हटा सका"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Data dihapus dari iPhone ini · server tidak menghapusnya"
+            "value" : "Data dihapus dari iPhone ini · server pemesanan tidak bisa menghapusnya"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dati cancellati da questo iPhone · il server non li ha cancellati"
+            "value" : "Dati cancellati da questo iPhone · il server delle prenotazioni non è riuscito a cancellarli"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dados excluídos deste iPhone · o servidor não os excluiu"
+            "value" : "Dados excluídos deste iPhone · o servidor de agendamento não conseguiu excluí-los"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dados eliminados deste iPhone · o servidor não os eliminou"
+            "value" : "Dados eliminados deste iPhone · o servidor de marcações não conseguiu eliminá-los"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Veriler bu iPhone’dan silindi · sunucu bunları silmedi"
+            "value" : "Veriler bu iPhone’dan silindi · randevu sunucusu bunları silemedi"
           }
         }
       }
@@ -13964,7 +13964,7 @@
       }
     },
     "alerts.mailbox.request.retryDeletion" : {
-      "comment" : "Data request card, button under \"the server did not delete it\" (alerts.mailbox.request.deletionFailed): sends the deletion to the booking server again (D74). Short, a verb.",
+      "comment" : "Data request card, button under \"the booking server could not delete it\" (alerts.mailbox.request.deletionFailed): sends the deletion to the booking server again (D74). Short, a verb.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -13994,7 +13994,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intentar de nuevo"
+            "value" : "Intentarlo de nuevo"
           }
         },
         "es-419" : {
@@ -14018,7 +14018,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फिर से कोशिश करें"
+            "value" : "फिर कोशिश करें"
           }
         },
         "id" : {

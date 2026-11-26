@@ -177,7 +177,7 @@ Merged `flow-completeness` (w4-web, w4-clients) at 21de4005: conflict in `Client
 
 | Item | Commit | Tests |
 |---|---|---|
-| A refused server deletion stays tracked: "Data deleted from this iPhone · the server did not delete it" + Try again; Tell only once every deletion is confirmed | see git log (D74 failure) | `DataRequestProgressTests` (failedRetriedConfirmed, refusalOutweighsWait, progressWithoutFailuresReads), `MailboxDataRequestTests` (refusedDeletionIsTriedAgain: fake server refuses, relaunch, retry, confirmed; handledLetsTheRefusedDeletionGo), `MailboxFlowUITests.testARefusedDeletionCanBeTriedAgain` (`-uiInbox mailboxRefusesDeletion`) |
+| A refused server deletion stays tracked: "Data deleted from this iPhone · the booking server could not delete it" + Try again; Tell only once every deletion is confirmed | see git log (D74 failure) | `DataRequestProgressTests` (failedRetriedConfirmed, refusalOutweighsWait, progressWithoutFailuresReads), `MailboxDataRequestTests` (refusedDeletionIsTriedAgain: fake server refuses, relaunch, retry, confirmed; handledLetsTheRefusedDeletionGo), `MailboxFlowUITests.testARefusedDeletionCanBeTriedAgain` (`-uiInbox mailboxRefusesDeletion`) |
 
 How it works: `MailboxService` observes the queue's outcomes while listening (started right after
 `BookingSyncService` starts the queue, so no outcome is missed). A `.failed` `deleteClientServerData` whose id is in a
@@ -193,7 +193,7 @@ screen (no request) is not kept: nothing would show it.
 ## Keys for the copywriter (D74 failure)
 
 New in w4-home.json (English plus the 12 hand-written localizations; merged, check-strings --final passed):
-`alerts.mailbox.request.deletionFailed` ("Data deleted from this iPhone · the server did not delete it", in place of
+`alerts.mailbox.request.deletionFailed` ("Data deleted from this iPhone · the booking server could not delete it", in place of
 "Data deleted {day}" once the server refused for good; must not blame her connection), `alerts.mailbox.request.retryDeletion`
 ("Try again", the button under it).
 

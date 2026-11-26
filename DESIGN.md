@@ -1134,8 +1134,8 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   The steps taken (export opened, data deleted, chat opened); "Tell {name}" (`.belloSecondary`, a WhatsApp chat with
   the answer ready) after the export of a copy, and for a deletion only once the server confirmed it (D74): while the
   server deletion waits in the outbound queue, the deleted line reads "Data deleted from this iPhone · deletion
-  finishes when you're back online"; if the server refused it for good, "Data deleted from this iPhone · the server
-  did not delete it" with Try again (`.belloSecondary`, `alerts.mailbox.<id>.retryDeletion`) under it. The card
+  finishes when you're back online"; if the server refused it for good, "Data deleted from this iPhone · the booking
+  server could not delete it" with Try again (`.belloSecondary`, `alerts.mailbox.<id>.retryDeletion`) under it. The card
   stays after a deletion until Mark as handled. Privacy, Clients' data lists
   "Data requests you answered" (kind, received, answered).
 - **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
