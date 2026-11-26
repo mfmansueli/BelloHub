@@ -19,7 +19,7 @@ import { CalendarSheet } from '../../components/CalendarSheet';
 import { ErrorNotice, Notice, StatusChip, type StatusKind } from '../../components/Feedback';
 import { Chip } from '../../components/Choices';
 import { Icon } from '../../components/Icon';
-import { Footer, Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
+import { Screen, Title, TopBar, Avatar, useDocumentTitle } from '../../components/Layout';
 import { PlaceCard } from '../../components/PlaceCard';
 import { BookingRules } from '../../components/BookingRules';
 import { PhoneField, TextField } from '../../components/Field';
@@ -259,8 +259,22 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
     return <button type="button" class={klass} onClick={content.onClick} data-testid={options.testId}>{inner}</button>;
   };
 
+  // "Questions? Message her" is this page's help, so it sits in the one help slot (Layout.tsx, WCAG 3.2.6).
+  const helloUrl = message('wa.hello');
+  const questions =
+    helloUrl === null ? undefined : (
+      <ExternalLink href={helloUrl} class="card list-row" testId="message-pro">
+        <Avatar name={pro.displayName} photo={pro.photo} />
+        <span class="grow">
+          <b class="strong">{t('bk9.questions', { name: pro.firstName })}</b>
+          <span class="sub">{t('bk9.messageWa')}</span>
+        </span>
+        <Icon name="chevron" class="icon-quiet" />
+      </ExternalLink>
+    );
+
   return (
-    <Screen top={<TopBar back={slugRoute(pro.slug)} backLabel={t('bk11.page', { name: pro.displayName })} />}>
+    <Screen top={<TopBar back={slugRoute(pro.slug)} backLabel={t('bk11.page', { name: pro.displayName })} />} help={questions} footer>
       <div class="stack-sm">
         <Title>{t('bk9.title')}</Title>
         <div>
@@ -507,27 +521,12 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
 
       {active ? <BookingRules policy={policy} professionalFirstName={pro.firstName} /> : null}
 
-      {(() => {
-        const url = message('wa.hello');
-        return url === null ? null : (
-          <ExternalLink href={url} class="card list-row" testId="message-pro">
-            <Avatar name={pro.displayName} photo={pro.photo} />
-            <span class="grow">
-              <b class="strong">{t('bk9.questions', { name: pro.firstName })}</b>
-              <span class="sub">{t('bk9.messageWa')}</span>
-            </span>
-            <Icon name="chevron" class="icon-quiet" />
-          </ExternalLink>
-        );
-      })()}
-
       <p class="center">
         <Link to={manageRoute(token, 'data')} class="link-button" testId="my-data">
           {t('bk9.myData')}
         </Link>
       </p>
       <ForgetDevice slug={booking.slug} />
-      <Footer />
       <CalendarSheet
         open={calendarOpen}
         onClose={() => { setCalendarOpen(false); }}

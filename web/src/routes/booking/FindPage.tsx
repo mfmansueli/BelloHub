@@ -27,8 +27,11 @@ export function FindPage({ profile }: { profile: PublicProfile }): JSX.Element {
   const { t } = useI18n();
   const [step, setStep] = useState<Step>({ name: 'email' });
   useDocumentTitle(t('bk11.title'));
+  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
+  // The way to her once the search is done, in the one help slot (Layout.tsx, WCAG 3.2.6).
+  const help = step.name === 'list' ? <MessageButton url={message} name={profile.firstName} variant="secondary" /> : undefined;
   return (
-    <Screen top={<TopBar back={slugRoute(profile.slug)} backLabel={t('bk11.page', { name: profile.displayName })} />}>
+    <Screen top={<TopBar back={slugRoute(profile.slug)} backLabel={t('bk11.page', { name: profile.displayName })} />} help={help}>
       {step.name === 'email' ? <EmailStep onSend={(email) => { setStep({ name: 'code', email }); }} /> : null}
       {step.name === 'code' ? <CodeStep profile={profile} email={step.email} onFound={(bookings) => { setStep({ name: 'list', bookings }); }} /> : null}
       {step.name === 'list' ? <ListStep profile={profile} bookings={step.bookings} /> : null}
@@ -121,7 +124,6 @@ function CodeStep({ profile, email, onFound }: { profile: PublicProfile; email: 
 function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: FoundBooking[] }): JSX.Element {
   const { t } = useI18n();
   const format = useFormatter();
-  const message = whatsAppUrl(profile.whatsappE164, t('wa.hello', { name: profile.firstName }));
   return (
     <>
       <div class="stack">
@@ -164,7 +166,6 @@ function ListStep({ profile, bookings }: { profile: PublicProfile; bookings: Fou
         </Link>
       ) : null}
       <p class="foot-note">{t('bk11.notExpected', { name: profile.firstName })}</p>
-      <MessageButton url={message} name={profile.firstName} variant="secondary" />
       <LinkBack profile={profile} />
     </>
   );

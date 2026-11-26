@@ -15,7 +15,7 @@ import { servicePrice } from '../../app/booking/summary';
 import { Button, Link } from '../../components/Button';
 import { Icon } from '../../components/Icon';
 import { PlaceCard } from '../../components/PlaceCard';
-import { Avatar, Footer, Screen, useDocumentTitle } from '../../components/Layout';
+import { Avatar, Screen, useDocumentTitle } from '../../components/Layout';
 import { Notice } from '../../components/Feedback';
 import { LanguageChooser } from '../../components/LanguageSheet';
 import { LegalDocumentView } from '../../components/Legal';
@@ -58,6 +58,8 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
       : t('bk1.paused.back', { date: format.longDate(profile.booking.pausedUntil), name: profile.firstName });
   const message = whatsAppUrl(profile.whatsappE164, t(pausedForYou ? 'wa.blocked' : 'wa.hello', { name: profile.firstName }));
 
+  // When she cannot book here and there is no number to message, the calm line sits in the one help slot.
+  const noNumber = message === null && (!accepting || pausedForYou);
   const bar = bookable && !pausedForYou ? (
     <Link to={slugRoute(profile.slug, 'service')} class="btn btn-primary" testId="book">
       {t('bk1.book')}
@@ -67,7 +69,7 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
   );
 
   return (
-    <Screen bar={bar}>
+    <Screen bar={bar} help={noNumber ? <NoMessageNumber name={profile.firstName} /> : undefined} footer>
       <LanguageChooser offered={profile.locales} />
 
       <div class="hero-head">
@@ -92,13 +94,11 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
           {pauseText}
         </Notice>
       )}
-      {accepting || message !== null ? null : <NoMessageNumber name={profile.firstName} />}
       {pausedForYou ? (
         <Notice kind="warning" title={t('bk10.blocked.title')} live="polite" testId="paused-for-you">
           {t('bk10.blocked.text', { name: profile.firstName })}
         </Notice>
       ) : null}
-      {pausedForYou && message === null ? <NoMessageNumber name={profile.firstName} /> : null}
       {pausedForYou ? (
         <Link to={slugRoute(profile.slug, 'service')} class="list-row well" testId="book-someone-else">
           <span class="grow strong">{t('bk1.someoneElse')}</span>
@@ -178,7 +178,6 @@ export function BookingHome({ profile }: { profile: PublicProfile }): JSX.Elemen
           {t('legal.noticeLink')}
         </Button>
       </p>
-      <Footer />
 
       <Sheet open={credentialsOpen} onClose={() => { setCredentialsOpen(false); }} title={t('bk1.credentials')} testId="credentials-sheet">
         <ul class="card card-flush list mt-sm">

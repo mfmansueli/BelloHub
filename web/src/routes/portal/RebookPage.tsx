@@ -141,7 +141,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
 
   if (info.offerState !== 'ready') {
     return (
-      <Screen top={<TopBar back={info.back} backLabel={t('cl3.back')} />}>
+      <Screen top={<TopBar back={info.back} backLabel={t('cl3.back')} />} help={<MessageButton url={message} name={pro.firstName} variant="secondary" />} footer>
         <div class="stack">
           <Title>{info.firstName === undefined ? t('cl3.titleAnon') : t('cl3.title', { name: info.firstName })}</Title>
           <Notice kind="warning" testId="offer-unavailable">
@@ -151,8 +151,6 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
         <LinkButton to={{ kind: 'slug', slug: pro.slug, step: 'home' }} testId="choose-current-service">
           {t('bk1.book')}
         </LinkButton>
-        <MessageButton url={message} name={pro.firstName} variant="secondary" />
-        <Footer />
       </Screen>
     );
   }
@@ -202,15 +200,15 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
     return (
       <Screen
         bar={sent || message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}
+        help={sent || message !== null ? undefined : <NoMessageNumber name={pro.firstName} />}
+        footer
       >
         <div class="stack">
           <Seal tone="amber" />
           <Title>{sent ? t('cl3.sentTitle') : t('bk10.blocked.title')}</Title>
           <p class="lead" data-testid="done-text">{sent ? t('cl3.sentText', { name: pro.firstName, service: info.service.name }) : t('cl3.pausedGate', { name: pro.firstName })}</p>
         </div>
-        {sent || message !== null ? null : <NoMessageNumber name={pro.firstName} />}
         <LinkButton to={info.back} variant="secondary">{t('cl3.back')}</LinkButton>
-        <Footer />
       </Screen>
     );
   }
@@ -224,6 +222,7 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           {pick === null ? t('cl3.pickFirst') : t('cl3.rebook', { when })}
         </Button>
       }
+      help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>
         <Title>{info.firstName === undefined ? t('cl3.titleAnon') : t('cl3.title', { name: info.firstName })}</Title>
@@ -246,11 +245,8 @@ function Rebook({ token, info }: { token: string; info: RebookInfo }): JSX.Eleme
           <Button variant="secondary" inline onClick={() => { setAttempt((value) => value + 1); }}>{t('common.retry')}</Button>
         </div>
       ) : load.status === 'ready' && freeDays.size === 0 ? (
-        // WEB-20: "message {name}" comes with the button (or the calm line), as on Cl-9.
-        <div class="stack-sm">
-          <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
-          <MessagePro url={message} name={pro.firstName} variant="secondary" />
-        </div>
+        // WEB-20: "message {name}" comes with it (the button or the calm line), in the help slot as on Cl-9.
+        <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
       ) : (
         <>
           <FreeDaysCalendar
