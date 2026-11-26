@@ -9,7 +9,7 @@ import SwiftUI
 /// her hours, a policy, the address, WhatsApp) republishes her booking page a moment later. When that publish fails,
 /// only Booking settings and Share your link used to say it, so on every other screen the page silently kept the old
 /// version. This observer says it once, wherever she is, with Try again; it stays quiet for a background republish
-/// (`PublishingService.changeFailureID` is set only for a publish that carried her change) and on the two screens
+/// (`PublishChangeFailures` counts only a publish that carried her change) and on the two screens
 /// that already show the failure in place (`publishFailureShownInPlace()`).
 ///
 /// A screen-level observer, not a service call: a toast answers her own action, and services never raise one.
@@ -18,8 +18,8 @@ struct PublishFailureToaster: ViewModifier {
     @Environment(ToastService.self) private var toasts
 
     func body(content: Content) -> some View {
-        content.onChange(of: publishing?.changeFailureID) { _, id in
-            guard id != nil, let publishing, publishing.inPlaceFailureViewers == 0 else { return }
+        content.onChange(of: publishing?.changeFailures.latestID) { _, id in
+            guard id != nil, let publishing, publishing.changeFailures.inPlaceViewers == 0 else { return }
             // A result of work that ran in the background: it waits behind a toast with a button instead of taking
             // its place (an Undo she may still want).
             toasts.showResult(
@@ -42,8 +42,8 @@ private struct PublishFailureShownInPlace: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .onAppear { publishing?.failureShownInPlace(true) }
-            .onDisappear { publishing?.failureShownInPlace(false) }
+            .onAppear { publishing?.changeFailures.shownInPlace(true) }
+            .onDisappear { publishing?.changeFailures.shownInPlace(false) }
     }
 }
 

@@ -7,7 +7,7 @@
 import Foundation
 import Testing
 
-/// S69: `PublishingService.changeFailureID`, which the publish-failure toaster reads, is set only when a publish that
+/// S69: `PublishChangeFailures.latestID`, which the publish-failure toaster reads, is set only when a publish that
 /// carried her change failed: never for the resume at launch nor for the automatic retries of the same payload.
 @Suite("PublishFailureToaster")
 @MainActor
@@ -31,21 +31,21 @@ struct PublishFailureToasterTests {
         defer { service.clear() }
         service.start(userID: userID)
         await service.goOnlineAsync()
-        #expect(service.state == .online && service.changeFailureID == nil)
+        #expect(service.state == .online && service.changeFailures.latestID == nil)
 
         await rig.repository.setFailure(.unreachable)
         rig.source.update { $0.availability.bufferMinutes = 20 }
         await service.syncNow()
-        let first = service.changeFailureID
+        let first = service.changeFailures.latestID
         #expect(first != nil)
 
         // The same payload again (what the automatic retry sends): quiet.
         await service.syncNow()
-        #expect(service.changeFailureID == first)
+        #expect(service.changeFailures.latestID == first)
 
         // She taps Try again: she hears it again if it still fails.
         await service.retryAsync()
-        #expect(service.changeFailureID != first)
+        #expect(service.changeFailures.latestID != first)
     }
 
     @Test("The first publish of a session (the resume at launch) failing is not her change")
@@ -62,7 +62,7 @@ struct PublishFailureToasterTests {
         service.start(userID: userID)
         await service.syncNow()
         #expect(service.state == .error(.offline, wasOnline: true))
-        #expect(service.changeFailureID == nil)
+        #expect(service.changeFailures.latestID == nil)
     }
 
     @Test("A success after a failure lets the next failure of a new change be reported")
@@ -76,7 +76,7 @@ struct PublishFailureToasterTests {
         await rig.repository.setFailure(.unreachable)
         rig.source.update { $0.availability.bufferMinutes = 20 }
         await service.syncNow()
-        let first = service.changeFailureID
+        let first = service.changeFailures.latestID
 
         await rig.repository.setFailure(nil)
         await service.syncNow()
@@ -84,19 +84,19 @@ struct PublishFailureToasterTests {
         await rig.repository.setFailure(.unreachable)
         rig.source.update { $0.availability.bufferMinutes = 30 }
         await service.syncNow()
-        #expect(service.changeFailureID != nil && service.changeFailureID != first)
+        #expect(service.changeFailures.latestID != nil && service.changeFailures.latestID != first)
     }
 
     @Test("Screens that show the failure in place are counted, never below zero")
     func inPlaceViewers() {
         let rig = PublishingRig()
         defer { rig.cleanUp() }
-        rig.service.failureShownInPlace(true)
-        rig.service.failureShownInPlace(true)
-        rig.service.failureShownInPlace(false)
-        #expect(rig.service.inPlaceFailureViewers == 1)
-        rig.service.failureShownInPlace(false)
-        rig.service.failureShownInPlace(false)
-        #expect(rig.service.inPlaceFailureViewers == 0)
+        rig.service.changeFailures.shownInPlace(true)
+        rig.service.changeFailures.shownInPlace(true)
+        rig.service.changeFailures.shownInPlace(false)
+        #expect(rig.service.changeFailures.inPlaceViewers == 1)
+        rig.service.changeFailures.shownInPlace(false)
+        rig.service.changeFailures.shownInPlace(false)
+        #expect(rig.service.changeFailures.inPlaceViewers == 0)
     }
 }

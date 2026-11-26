@@ -1291,7 +1291,7 @@ of a list she may have scrolled away from. Previews and tests without a toast se
 - **Publish failures (S69, `Screens/Shared/Toast/PublishFailureToaster`)**: when a publish that carried her change
   fails, "Your booking page didn't update" with Try again shows wherever she is (`showResult`, so it waits behind an
   Undo). Never for the resume at launch or the automatic retries of the same payload
-  (`PublishingService.changeFailureID`), and not on Booking page and Share your link, which show it in place
+  (`PublishChangeFailures`), and not on Booking page and Share your link, which show it in place
   (`.publishFailureShownInPlace()`).
 
 ## Empty, loading and error states

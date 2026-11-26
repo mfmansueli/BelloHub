@@ -12,7 +12,7 @@ same worktree (no builds or commits of their own; one build and one test run for
 | Availability S06-S13, S15 (Undo for a break and a day off deleted from their sheet; failed review save keeps the sheet; unreadable agenda blocks the save) | fc624b9a, 6924651d |
 | Services and add-ons S58-S62, S59 (unknown visit count in the delete dialog) | d8760525 |
 | Account S01-S03 (Saved and Link copied announced; unknown online visits on the delete step; Manage that cannot open) | eae8411c, 6b9bf428 |
-| Publish-failure toaster S69 (`PublishingService.changeFailureID`, `.publishFailureShownInPlace()` on Booking page and Share your link) | eae8411c, dfe9bf34 |
+| Publish-failure toaster S69 (`PublishChangeFailures`, owned by `PublishingService`, `.publishFailureShownInPlace()` on Booking page and Share your link) | eae8411c, dfe9bf34 |
 | Booking page, policies, Where you work, WhatsApp, Share your link, Credentials S16-S30 (S19 pause Undo, S26 load error) | dfe9bf34 |
 | Export all, Help, Integrations, Language and region, Notifications, Personalization, Plan S31-S44 (S31 export fails on an unreadable catalog, S37 time-zone move reports, S44) | 0f60bdd2 |
 | Quick replies, Record fields, Backup key, Tags, Locked, Other workspace S48-S67 (S51 services read error, S64 discard question, S67 in RootView) | 5c4f064d, 1c7a1681 |
@@ -58,7 +58,7 @@ fast: running (queued behind another checkout's xcodebuild).
 
 ## Touched outside my folders (one line each)
 
-- Managers/Booking/PublishingService.swift: `changeFailureID`, `failureShownInPlace` (S69).
+- Managers/Booking/PublishingService.swift: owns `changeFailures` (`PublishChangeFailures`, new file), S69.
 - Managers/Subscription/*: `showManageSubscriptions` throws, `manageSubscription` returns Bool (S44).
 - Managers/Export/DataExportService.swift, Managers/Calendar/CalendarIntegrationService.swift,
   Managers/Booking/BookingSetupService.swift (`alignAvailability` returns Bool): the S31, S35, S37 silent failures.
