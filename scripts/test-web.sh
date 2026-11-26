@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Usage: scripts/test-web.sh [quick|full]   (default: full)
-#   quick = install if needed, lint, typecheck, i18n, contrast, privacy, unit tests, build with the size budget
+#   quick = install if needed, lint, typecheck, i18n, contrast, privacy, readability (report), unit tests, build with the size budget
 #   full  = quick, then the Playwright suite (Chromium, WebKit and the throttled low-end project)
 #
 # The client web app (web/) has its own toolchain (npm); this wrapper gives it the rules of the other scripts:
@@ -90,6 +90,8 @@ step "typecheck" npm run typecheck || status=1
 step "i18n" npm run i18n || status=1
 step "contrast" npm run contrast || status=1
 step "privacy" npm run privacy || status=1
+# Report only (accessibility-excellence.md §2.5): the reading level of the client copy, for the copywriter.
+step "readability" npm run readability || status=1
 step "unit tests" npm test || status=1
 step "build and size budget" npm run build || status=1
 
@@ -112,7 +114,7 @@ if [[ "$mode" == "full" && "$status" == 0 ]]; then
 fi
 
 # The measured numbers, so a passing run still says how far it is from the budgets (docs/10 section 1, S9 exit).
-grep -E '^(ok|FAIL) +initial JavaScript|^lighthouse /' "$LOG" | sed 's/^/  /' || true
+grep -E '^(ok|FAIL) +initial JavaScript|^lighthouse /|^(ok  |over) (pages|e-mails) ' "$LOG" | sed 's/^/  /' || true
 
 if [[ "$status" == 0 ]]; then
     echo "** WEB TESTS SUCCEEDED ($mode) **"

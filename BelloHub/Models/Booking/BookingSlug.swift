@@ -15,7 +15,7 @@ enum BookingSlug {
     /// Routes of the web app and words nobody may own (docs/10-WEB-BOOKING.md section 2), as the server lists them.
     static let reserved: Set<String> = [
         "m", "p", "api", "admin", "app", "www", "help", "support", "static", "assets", "login", "auth", "bookings",
-        "book", "status", "privacy", "terms", "legal", "about"
+        "book", "status", "privacy", "terms", "legal", "about", "accessibility"
     ]
 
     // MARK: - Validation

@@ -175,6 +175,17 @@ function isWebKitSelectQuirk(violation: CspViolation, browserName: string): bool
   return browserName === 'webkit' && violation.selects > 0 && violation.directive === 'style-src-attr' && violation.blockedURI === 'inline' && violation.sample === '';
 }
 
+/**
+ * The style Playwright itself adds to the page to hide the caret when it takes the screenshot of a FAILED test
+ * (`screenshot: 'only-on-failure'`): WebKit reports it as `style-src-elem inline` with no source file, from line 5 of
+ * its injected sheet. It is the consequence of a failure, never its cause, so in a test that already failed it is
+ * not reported again; that line used to be the visible error of the rare WebKit timeout on the code step and hid the
+ * real one (w3-webcal.md:82, w4-web.md:87). In a passing test the same violation still fails the test.
+ */
+function isFailureScreenshotStyle(violation: CspViolation, failed: boolean): boolean {
+  return failed && violation.directive === 'style-src-elem' && violation.blockedURI === 'inline' && violation.source.startsWith(':');
+}
+
 const SILENT_SCHEMES = /^(data|blob|about):/;
 
 export const test = base.extend<Fixtures & Options>({
@@ -209,9 +220,10 @@ export const test = base.extend<Fixtures & Options>({
   },
 
   guard: [
-    async ({ context, baseURL, browserName }, use) => {
+    async ({ context, baseURL, browserName }, use, testInfo) => {
       const requests: SeenRequest[] = [];
       const problems: string[] = [];
+      const violations: CspViolation[] = [];
       let quirks = 0;
       // The language, the booking draft (session) and a trusted-device token per page (API.md 5.8 `device`).
       const storageAllowed: RegExp[] = [/^bh\.lang$/, /^bh\.draft\./, /^bh\.device\./];
@@ -220,7 +232,7 @@ export const test = base.extend<Fixtures & Options>({
       // Every violation of every page and navigation reaches the test at once (a page that navigated away keeps nothing).
       await context.exposeBinding('__cspReport', (_source, violation: CspViolation) => {
         if (isWebKitSelectQuirk(violation, browserName)) quirks += 1;
-        else problems.push(`CSP violation: ${violation.directive} ${violation.blockedURI} ${violation.sample} ${violation.source}`);
+        else violations.push(violation);
       });
       await context.addInitScript(() => {
         document.addEventListener('securitypolicyviolation', (event) => {
@@ -248,6 +260,13 @@ export const test = base.extend<Fixtures & Options>({
       };
       await use(guard);
 
+      const failed = testInfo.status === 'failed' || testInfo.status === 'timedOut';
+      let screenshotStyles = 0;
+      for (const violation of violations) {
+        if (isFailureScreenshotStyle(violation, failed)) screenshotStyles += 1;
+        else problems.push(`CSP violation: ${violation.directive} ${violation.blockedURI} ${violation.sample} ${violation.source}`);
+      }
+
       for (const page of context.pages()) {
         if (page.isClosed() || !page.url().startsWith('http')) continue;
         try {
@@ -266,7 +285,7 @@ export const test = base.extend<Fixtures & Options>({
       }
       // The console line that accompanies the quirk ("Refused to apply a stylesheet...") is excused once per quirk;
       // a real refused style keeps its console line as a problem.
-      let excused = quirks;
+      let excused = quirks + screenshotStyles;
       for (const report of consoleReports) {
         if (excused > 0 && /refused to apply a stylesheet/i.test(report)) excused -= 1;
         else problems.push(report);

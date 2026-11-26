@@ -49,8 +49,8 @@ Bello Hub ödeme almaz ve fatura kesmez. Fiyat, hizmetleriniz için isteğe bağ
 BELLO HUB PRO
 İlk 10 müşteriniz ücretsizdir. Daha fazlasını kaydetmek için aylık veya yıllık Bello Hub Pro'yu seçin. Ödeme, satın almayı onayladığınızda Apple Hesabınızdan alınır. Abonelik, mevcut dönemin bitiminden en az 24 saat önce otomatik yenilemeyi kapatmadığınız sürece otomatik olarak yenilenir. Aboneliği App Store hesap ayarlarınızdan yönetebilir veya iptal edebilirsiniz.
 
-Kullanım Koşulları: https://bellohub.app/legal/terms
-Gizlilik Politikası: https://bellohub.app/legal/privacy
+Kullanım Koşulları: https://bellohub.app/terms
+Gizlilik Politikası: https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (193 / 4000)

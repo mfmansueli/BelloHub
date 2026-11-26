@@ -53,7 +53,7 @@ export function Icon({ name, class: className }: IconProps): JSX.Element {
 /** The Bello Hub mark, drawn (never an image). */
 export function BrandMark(): JSX.Element {
   return (
-    <svg viewBox="0 0 28 28" width="18" height="18" aria-hidden="true" focusable="false">
+    <svg class="brand-mark" viewBox="0 0 28 28" width="18" height="18" aria-hidden="true" focusable="false">
       <rect class="bm-bg" width="28" height="28" rx="9" />
       <path class="bm-fg" d="M10 6.5v15" stroke-width="2.2" stroke-linecap="round" />
       <circle class="bm-fg" cx="15.2" cy="16" r="4.6" stroke-width="2.2" fill="none" />

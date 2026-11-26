@@ -10,7 +10,7 @@ import { britishSpelling } from '../../src/messaging/britishSpelling.js';
 import { EMAIL_TEMPLATE_IDS, emailLabelsFor, emailTextsFor } from '../../src/messaging/emailTemplates.js';
 import { ProviderClientMessenger } from '../../src/messaging/ProviderClientMessenger.js';
 import { fillTemplate, formatWhen, isolate } from '../../src/messaging/render.js';
-import { EMAIL_COLORS, emailHtml } from '../../src/messaging/emailHtml.js';
+import { EMAIL_COLORS, EMAIL_DARK_COLORS, emailHtml } from '../../src/messaging/emailHtml.js';
 import { ResendEmailProvider } from '../../src/messaging/ResendEmailProvider.js';
 import { WhatsAppCloudProvider } from '../../src/messaging/WhatsAppCloudProvider.js';
 import { WHATSAPP_LANGUAGE, WHATSAPP_TEMPLATES, whatsAppTemplateName } from '../../src/messaging/whatsAppTemplates.js';
@@ -164,9 +164,11 @@ describe('ClientMessenger', () => {
       `Onde\nRua Augusta 1200\nSão Paulo 01304-001\n2º andar\nMapas da Apple:\n${place.maps.apple}\nGoogle Maps:\n${place.maps.google}`
     );
     expect(sent?.text).toContain(`\n${link}\n`);
-    expect(sent?.html).toContain(`<a href="${place.maps.apple}"`);
+    expect(sent?.html).toContain(`href="${place.maps.apple}"`);
     expect(sent?.html).toContain('>Remarcar ou cancelar</a>');
-    expect(sent?.html?.indexOf('Remarcar ou cancelar</a>')).toBeGreaterThan(sent?.html?.indexOf(`>${link}</a>`) ?? Infinity);
+    // The address is the button's target, never its text (accessibility-excellence.md §2.8); the text part keeps it.
+    expect(sent?.html).toContain(`href="${link}"`);
+    expect(sent?.html).not.toContain(`>${link}<`);
   });
 
   it('sends no place and no button when there is none to send', async () => {
@@ -177,6 +179,8 @@ describe('ClientMessenger', () => {
 
     expect(provider.sent[0]?.text).not.toMatch(/Where|Maps/);
     expect(provider.sent[0]?.html).not.toContain('Change or cancel');
+    expect(provider.sent[0]?.html).toContain('>Choose a time</a>');
+    expect(provider.sent[0]?.html).not.toContain('>https://');
   });
 
   it.each(LOCALES)('%s has the place heading, both map names and the button label', (locale) => {
@@ -378,14 +382,14 @@ describe('emailHtml (the HTML part of every email)', () => {
 
   it('links a bare address without its trailing punctuation, and keeps line breaks', () => {
     const html = emailHtml('Visit', 'Friday 10:00.\nOpen https://bellohub.app/m/abc123.');
-    expect(html).toContain('<a href="https://bellohub.app/m/abc123"');
-    expect(html).toContain('</a>.');
+    expect(html).toContain('href="https://bellohub.app/m/abc123"');
+    expect(html).toContain('>bellohub.app</a>.');
     expect(html).toContain('Friday 10:00.<br>Open');
   });
 
   it('keeps bidi isolates and marks out of the link (Arabic text puts one right after it)', () => {
     const html = emailHtml('موعد', 'رابطك:\n\u2068https://bellohub.app/m/abc\u2069\u200f');
-    expect(html).toContain('<a href="https://bellohub.app/m/abc"');
+    expect(html).toContain('href="https://bellohub.app/m/abc"');
     expect(html).not.toMatch(/href="[^"]*[\u200e\u200f\u2066-\u2069]/);
   });
 
@@ -504,7 +508,7 @@ describe('ResendEmailProvider (mocked vendor, H7)', () => {
   });
 });
 
-// WCAG 2.2 AA on the colors of the HTML part (the web tokens): text 4.5:1 on the page and on the place box.
+// WCAG 2.2 AA on the colors of the HTML part (the web tokens): text 4.5:1 on the page and on the place box, light and dark.
 describe('email colors', () => {
   const luminance = (hex: string): number => {
     const channels = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255);
@@ -523,7 +527,15 @@ describe('email colors', () => {
     ['secondary text on the place box', EMAIL_COLORS.ink2, EMAIL_COLORS.surface],
     ['links on the page', EMAIL_COLORS.link, EMAIL_COLORS.page],
     ['links on the place box', EMAIL_COLORS.link, EMAIL_COLORS.surface],
-    ['the button label on the button', EMAIL_COLORS.onAction, EMAIL_COLORS.action]
+    ['the button label on the button', EMAIL_COLORS.onAction, EMAIL_COLORS.action],
+    // Dark mode (the `prefers-color-scheme: dark` block): the same roles from the web dark tokens.
+    ['dark: ink on the page', EMAIL_DARK_COLORS.ink, EMAIL_DARK_COLORS.page],
+    ['dark: ink on the place box', EMAIL_DARK_COLORS.ink, EMAIL_DARK_COLORS.surface],
+    ['dark: secondary text on the page', EMAIL_DARK_COLORS.ink2, EMAIL_DARK_COLORS.page],
+    ['dark: secondary text on the place box', EMAIL_DARK_COLORS.ink2, EMAIL_DARK_COLORS.surface],
+    ['dark: links on the page', EMAIL_DARK_COLORS.link, EMAIL_DARK_COLORS.page],
+    ['dark: links on the place box', EMAIL_DARK_COLORS.link, EMAIL_DARK_COLORS.surface],
+    ['dark: the button label on the button', EMAIL_DARK_COLORS.onAction, EMAIL_DARK_COLORS.action]
   ])('%s is at least 4.5:1', (_name, foreground, background) => {
     expect(ratio(foreground, background)).toBeGreaterThanOrEqual(4.5);
   });

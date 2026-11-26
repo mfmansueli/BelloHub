@@ -182,6 +182,10 @@ fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
 /* Sheet: the native dialog, so focus is trapped, Escape closes and the page behind is inert */
 dialog.sheet { inline-size: min(100%, var(--column)); max-inline-size: var(--column); margin: auto auto 0; padding: 10px var(--space-gutter) max(34px, env(safe-area-inset-bottom)); border: 0; border-radius: 30px 30px 0 0; background: var(--surface); color: var(--ink); box-shadow: var(--sheet); max-block-size: 88dvh; overflow-y: auto; }
 dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+/* Reduce Transparency: no blur, and a scrim dark enough that the page behind reads as gone, not as a haze to decode. */
+@media (prefers-reduced-transparency: reduce) {
+  dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.72); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
 .sheet-handle { inline-size: 36px; block-size: 5px; border-radius: 3px; background: var(--field-border); margin: 0 auto 14px; }
 .sheet h2 { font-size: var(--fs-section); font-weight: 600; }
 .sheet-list { margin-block-start: 12px; border: 1px solid var(--hairline); border-radius: var(--radius-tile-small); overflow: hidden; }
@@ -206,6 +210,8 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 .hero { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-hero); padding: 20px; color: var(--hero-ink); background: linear-gradient(160deg, var(--hero-gradient-start), var(--hero-gradient-end)); box-shadow: var(--e2); }
 .hero::before { content: ''; position: absolute; inset: -25%; z-index: -1; pointer-events: none; background: radial-gradient(40% 36% at 74% 18%, rgba(201, 143, 159, 0.3), transparent 70%), radial-gradient(38% 34% at 16% 86%, rgba(169, 181, 161, 0.22), transparent 70%); }
 .hero .meta, .hero .sub { color: var(--hero-ink-2); }
+/* The focus ring on graphite: rose-text is 2.8:1 there (2.0:1 with Increase Contrast), the hero ink is 15:1 (2.4.13). */
+.hero { --focus: var(--hero-ink); }
 
 /* Skeleton and states */
 .skeleton { background: var(--sunken); border-radius: var(--radius-control); block-size: 18px; }
@@ -257,3 +263,36 @@ dialog.sheet::backdrop { background: rgba(46, 51, 41, 0.38); -webkit-backdrop-fi
 /* Where she works: the two map links, each a 44 px target, wrapping under each other on a narrow screen. */
 .place-links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .place-links > .link-button { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+/* Windows contrast themes (forced colours): the browser repaints every colour with the theme's few system colours and
+   drops backgrounds and shadows, which is where the selected chip, slot, day, option and segment kept their state.
+   Here the state is said again in system colours only: a border on every choice, Highlight and HighlightText on the
+   chosen one. `forced-color-adjust: none` only where the colours set are system colours (they follow the theme) and
+   on the brand mark, which is a logo. */
+@media (forced-colors: active) {
+  .option, .slot, .chip, .tab, .segmented span, .cal-day, .card, .question, .well, .notice, .status, .pill, .lang-button {
+    border: 1px solid CanvasText;
+  }
+  .option:has(input:checked),
+  .slot[aria-pressed='true'],
+  .chip[aria-pressed='true'], .chip[aria-checked='true'],
+  [role='gridcell'][aria-selected='true'] > .cal-day,
+  .segmented input:checked + span,
+  .tab[aria-selected='true'] {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+    border: 2px solid HighlightText;
+    outline: 2px solid Highlight;
+    outline-offset: 0;
+  }
+  .option:has(input:checked) .body span, .option:has(input:checked) .price { color: HighlightText; }
+  .option input[type='radio']:checked ~ .mark, .option input[type='checkbox']:checked ~ .mark { forced-color-adjust: none; background: HighlightText; border-color: HighlightText; color: Highlight; }
+  .option input[type='checkbox']:checked ~ .mark .icon { color: Highlight; }
+  .slot[aria-disabled='true'], .cal-day[aria-disabled='true'], .btn:disabled, .btn[aria-disabled='true'] { color: GrayText; border-color: GrayText; opacity: 1; }
+  .progress i { border: 1px solid CanvasText; }
+  .progress i.on { forced-color-adjust: none; background: CanvasText; }
+  .btn-primary, .btn-hero { border: 2px solid ButtonText; }
+  :focus-visible, .option:has(input:focus-visible), .segmented input:focus-visible + span { outline-color: Highlight; }
+  .brand-mark { forced-color-adjust: none; }
+}

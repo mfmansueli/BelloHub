@@ -16,6 +16,7 @@
     "i18n": "python3 scripts/derive-locales.py --check && tsx scripts/check-i18n.ts --quiet",
     "contrast": "tsx scripts/check-contrast.ts",
     "privacy": "tsx scripts/check-privacy.ts",
+    "readability": "tsx scripts/check-readability.ts",
     "typecheck": "npm run gen && tsc -p tsconfig.json && tsc -p tsconfig.node.json",
     "lint": "npm run gen && eslint . --max-warnings 0",
     "test": "npm run gen && vitest run",
@@ -34,6 +35,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
     "@eslint/js": "9.39.5",
+    "@guidepup/virtual-screen-reader": "0.33.0",
     "@playwright/test": "1.64.0",
     "@preact/preset-vite": "2.10.6",
     "@types/node": "22.20.5",
