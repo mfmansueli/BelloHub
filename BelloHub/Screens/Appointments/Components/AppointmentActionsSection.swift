@@ -32,7 +32,7 @@ struct AppointmentActionsSection: View {
             ForEach(layout.quick, id: \.self) { action in
                 Button { onAction(action) } label: {
                     VStack(spacing: Spacing.xs) {
-                        Image(icon: icon(of: action)).font(.system(size: 18, weight: .medium))
+                        Image(icon: icon(of: action)).iconFont(18, weight: .medium)
                         Text(title(of: action)).font(Typography.metaStrong).multilineTextAlignment(.center)
                     }
                     .foregroundStyle(Palette.ink)

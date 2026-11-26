@@ -124,7 +124,7 @@ struct ReadyStepView: View {
                 .multilineTextAlignment(.leading)
                 Spacer(minLength: 0)
                 Image(icon: .forward)
-                    .font(.system(size: 14, weight: .semibold))
+                    .iconFont(14, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)

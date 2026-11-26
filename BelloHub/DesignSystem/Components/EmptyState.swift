@@ -60,7 +60,7 @@ struct EmptyState: View {
             RoundedRectangle(cornerRadius: Radius.tile, style: .continuous)
                 .fill(Palette.peachFill).frame(width: 56, height: 56).directionalOffset(x: 4, y: 20)
             Image(icon: icon)
-                .font(.system(size: 26, weight: .medium))
+                .iconFont(26, weight: .medium)
                 .foregroundStyle(Palette.roseDeepText)
         }
         .frame(height: 110)

@@ -63,7 +63,7 @@ struct SignInView: View {
         HStack {
             Button(action: viewModel.step == .code ? viewModel.useDifferentNumber : onBack) {
                 Image(icon: .back)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .flipsForRightToLeftLayoutDirection(true)

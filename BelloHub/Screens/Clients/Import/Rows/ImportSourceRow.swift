@@ -43,9 +43,9 @@ struct ImportSourceRow: View {
     private var content: some View {
         HStack(spacing: Spacing.row) {
             Image(icon: icon)
-                .font(.system(size: 20, weight: .medium))
+                .iconFont(20, weight: .medium)
                 .foregroundStyle(tone.symbol)
-                .frame(width: 44, height: 44)
+                .iconFrame(44)
                 .background(tone.fill, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -55,7 +55,7 @@ struct ImportSourceRow: View {
             .multilineTextAlignment(.leading)
             Spacer(minLength: Spacing.sm)
             Image(icon: .forward)
-                .font(.system(size: 14, weight: .semibold))
+                .iconFont(14, weight: .semibold)
                 .foregroundStyle(Palette.ink3)
                 .flipsForRightToLeftLayoutDirection(true)
                 .accessibilityHidden(true)

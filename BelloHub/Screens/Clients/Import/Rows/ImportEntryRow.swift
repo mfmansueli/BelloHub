@@ -60,7 +60,7 @@ struct ImportEntryRow: View {
             Circle().strokeBorder(isSelected ? Palette.action : Palette.fieldBorder, lineWidth: 1.5)
             if isSelected {
                 Image(icon: .check)
-                    .font(.system(size: 12, weight: .bold))
+                    .iconFont(12, weight: .bold)
                     .foregroundStyle(Palette.onAction)
             }
         }

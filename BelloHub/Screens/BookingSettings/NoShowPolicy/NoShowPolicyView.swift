@@ -142,7 +142,7 @@ struct NoShowPolicyView: View {
             Text("noShowPolicy.counts.late.link")
                 .font(Typography.bodyStrong).foregroundStyle(Palette.roseText)
             Spacer(minLength: 0)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, Spacing.md)

@@ -46,7 +46,7 @@ struct ContraindicationPickerView: View {
                 Spacer(minLength: 0)
                 if isOn {
                     Image(icon: .check)
-                        .font(.system(size: 15, weight: .semibold))
+                        .iconFont(15, weight: .semibold)
                         .foregroundStyle(Palette.roseText)
                         .accessibilityHidden(true)
                 }

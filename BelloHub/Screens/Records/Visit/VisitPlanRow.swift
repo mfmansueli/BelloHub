@@ -13,10 +13,10 @@ struct VisitPlanRow: View {
     var body: some View {
         NavigationLink { SessionPlanView(clientID: session.clientID, planID: session.planID) } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium)).accessibilityHidden(true)
+                Image(icon: .repeatArrows).iconFont(17, weight: .medium).accessibilityHidden(true)
                 Text(verbatim: text).font(Typography.bodyStrong).multilineTextAlignment(.leading)
                 Spacer(minLength: Spacing.sm)
-                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                Image(icon: .forward).iconFont(13, weight: .semibold)
                     .flipsForRightToLeftLayoutDirection(true).accessibilityHidden(true)
             }
             .foregroundStyle(Palette.sageText)

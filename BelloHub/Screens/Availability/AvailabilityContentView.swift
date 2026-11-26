@@ -254,7 +254,7 @@ extension AvailabilityContentView {
                 Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: 0)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .frame(minHeight: 56)

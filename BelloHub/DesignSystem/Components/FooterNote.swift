@@ -13,7 +13,7 @@ struct FooterNote: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
             Image(icon: icon)
-                .font(.system(size: 13, weight: .medium))
+                .iconFont(13, weight: .medium)
                 .foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
             Text(text)

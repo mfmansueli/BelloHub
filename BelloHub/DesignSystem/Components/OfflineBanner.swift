@@ -16,7 +16,7 @@ struct OfflineBanner: View {
     var body: some View {
         HStack(spacing: Spacing.sm) {
             Image(icon: icon)
-                .font(.system(size: 14, weight: .semibold))
+                .iconFont(14, weight: .semibold)
                 .accessibilityHidden(true)
             Text(message).font(Typography.footnoteStrong)
             Spacer(minLength: 0)

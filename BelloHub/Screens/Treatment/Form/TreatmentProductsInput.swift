@@ -44,7 +44,7 @@ struct TreatmentProductsInput: View {
                 Button { value = TreatmentAnswerFormat.join(items.filter { $0 != item }) } label: {
                     HStack(spacing: Spacing.xs) {
                         Text(verbatim: item)
-                        Image(icon: .close).font(.system(size: 11, weight: .bold)).accessibilityHidden(true)
+                        Image(icon: .close).iconFont(11, weight: .bold).accessibilityHidden(true)
                     }
                 }
                 .buttonStyle(.belloChip(selected: true))
@@ -77,7 +77,7 @@ struct TreatmentProductsInput: View {
             .accessibilityIdentifier("\(idPrefix).input")
             Button(action: add) {
                 Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.onAction)
                     .frame(width: Spacing.touchTarget + 8, height: Spacing.touchTarget + 8)
                     .background(Palette.action, in: Circle())

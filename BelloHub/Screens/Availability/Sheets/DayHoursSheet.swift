@@ -95,7 +95,7 @@ struct DayHoursSheet: View {
             drafts.append(StretchDraft(startMinutes: start, endMinutes: min(start + 120, 24 * 60)))
         } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .plus).font(.system(size: 17, weight: .semibold)).accessibilityHidden(true)
+                Image(icon: .plus).iconFont(17, weight: .semibold).accessibilityHidden(true)
                 Text("availability.stretch.add").font(Typography.bodyStrong)
                 Spacer(minLength: 0)
             }

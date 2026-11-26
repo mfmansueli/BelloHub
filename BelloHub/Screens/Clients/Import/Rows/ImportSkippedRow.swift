@@ -13,9 +13,9 @@ struct ImportSkippedRow: View {
     var body: some View {
         HStack(alignment: .top, spacing: Spacing.row) {
             Image(icon: .alert)
-                .font(.system(size: 15, weight: .semibold))
+                .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.coralText)
-                .frame(width: 24, height: 24)
+                .iconFrame(24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 title

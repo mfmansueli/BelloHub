@@ -120,7 +120,7 @@ struct VisitFieldsCard: View {
                     .foregroundStyle(Palette.ink2)
                 if row.isPrivate {
                     Image(icon: .lock)
-                        .font(.system(size: 11, weight: .semibold))
+                        .iconFont(11, weight: .semibold)
                         .foregroundStyle(Palette.ink2)
                         .accessibilityLabel(Text("visitDetail.privateField"))
                 }

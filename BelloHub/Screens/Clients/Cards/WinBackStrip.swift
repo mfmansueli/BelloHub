@@ -32,7 +32,7 @@ struct WinBackStrip: View {
     private var label: some View {
         layout {
             Image(icon: .repeatArrows)
-                .font(.system(size: 17, weight: .medium))
+                .iconFont(17, weight: .medium)
                 .foregroundStyle(Palette.peachText)
                 .accessibilityHidden(true)
             Text(LocalizedStringResource(
@@ -44,7 +44,7 @@ struct WinBackStrip: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             if !typeSize.isAccessibilitySize {
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.peachText)
                     .accessibilityHidden(true)
             }

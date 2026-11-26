@@ -56,9 +56,9 @@ struct PreVisitChecksCard: View {
                 }
                 HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
                     Image(icon: line.tone.icon)
-                        .font(.system(size: 14, weight: .semibold))
+                        .iconFont(14, weight: .semibold)
                         .foregroundStyle(line.tone.foreground)
-                        .frame(width: 20)
+                        .iconFrame(width: 20)
                         .accessibilityHidden(true)
                     line.text
                         .font(Typography.meta)

@@ -24,7 +24,7 @@ struct HabitsCard: View {
                     HStack(spacing: Spacing.sm) {
                         row("clientProfile.habits.noShows", value: count(habits.noShows))
                         Image(icon: .forward)
-                            .font(.system(size: 13, weight: .semibold))
+                            .iconFont(13, weight: .semibold)
                             .foregroundStyle(Palette.ink2)
                             .padding(.trailing, Spacing.md)
                             .accessibilityHidden(true)

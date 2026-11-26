@@ -41,7 +41,7 @@ struct NewAppointmentGuestsSection: View {
                 .accessibilityIdentifier("newAppointment.guests.nameField.\(index)")
             Button { onRemove(index) } label: {
                 Image(icon: .close)
-                    .font(.system(size: 15, weight: .semibold)).foregroundStyle(Palette.ink)
+                    .iconFont(15, weight: .semibold).foregroundStyle(Palette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
             }
             .accessibilityLabel(Text("newAppointment.guests.remove"))

@@ -190,7 +190,7 @@ struct BeforeYouStartContentView: View {
         let every = formatters.weeks(plan.intervalWeeks)
         return NavigationLink { SessionPlanView(clientID: clientID, planID: plan.planID) } label: {
             HStack(spacing: Spacing.row) {
-                Image(icon: .repeatArrows).font(.system(size: 17, weight: .medium))
+                Image(icon: .repeatArrows).iconFont(17, weight: .medium)
                     .foregroundStyle(Palette.sageText).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: plan.name).font(Typography.bodyStrong).foregroundStyle(Palette.sageText)
@@ -200,7 +200,7 @@ struct BeforeYouStartContentView: View {
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
                 }
                 Spacer(minLength: Spacing.sm)
-                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                Image(icon: .forward).iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.sageText).flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
             }

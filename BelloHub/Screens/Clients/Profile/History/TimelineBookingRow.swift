@@ -20,9 +20,9 @@ struct TimelineBookingRow: View {
     var body: some View {
         HStack(alignment: .center, spacing: Spacing.row) {
             Image(icon: icon)
-                .font(.system(size: 15, weight: .medium))
+                .iconFont(15, weight: .medium)
                 .foregroundStyle(iconColor)
-                .frame(width: 28)
+                .iconFrame(width: 28)
                 .accessibilityHidden(true)
             // At accessibility sizes the fill-in chip goes under the text, so neither is squeezed; otherwise the chip
             // keeps its own width and the day and service wrap beside it.

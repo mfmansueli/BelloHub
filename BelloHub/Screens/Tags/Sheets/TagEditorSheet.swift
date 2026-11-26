@@ -93,9 +93,9 @@ struct TagEditorSheet: View {
                 Spacer(minLength: 0)
                 // Kept in place when off: a choice never changes the button's width, so the grid stays put.
                 Image(icon: .check)
-                    .font(.system(size: 13, weight: .bold))
+                    .iconFont(13, weight: .bold)
                     .foregroundStyle(Palette.onAction)
-                    .frame(width: 28, height: 28)
+                    .iconFrame(28)
                     .background(Palette.action, in: Circle())
                     .opacity(isSelected ? 1 : 0)
                     .accessibilityHidden(true)

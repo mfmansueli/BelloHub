@@ -49,9 +49,9 @@ struct SessionPlanTimelineCard: View {
     private func row(_ step: SessionPlanProgress.Step) -> some View {
         HStack(spacing: Spacing.row) {
             Image(icon: icon(of: step.state))
-                .font(.system(size: 14, weight: .semibold))
+                .iconFont(14, weight: .semibold)
                 .foregroundStyle(color(of: step.state))
-                .frame(width: 24)
+                .iconFrame(width: 24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(LocalizedStringResource(

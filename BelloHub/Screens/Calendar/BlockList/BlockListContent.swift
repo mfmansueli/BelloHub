@@ -90,7 +90,7 @@ struct BlockListContent: View {
                     Text(verbatim: detail(block)).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 Spacer(minLength: Spacing.sm)
-                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                Image(icon: .forward).iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink3).flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
             }

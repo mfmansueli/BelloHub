@@ -87,7 +87,7 @@ struct CalendarHeader: View {
     private func stepButton(forward: Bool) -> some View {
         Button { onStep(forward) } label: {
             Image(icon: forward ? .forward : .back)
-                .font(.system(size: 15, weight: .semibold)).foregroundStyle(Palette.ink)
+                .iconFont(15, weight: .semibold).foregroundStyle(Palette.ink)
                 .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                 .background(Palette.sunken, in: Circle())
         }
