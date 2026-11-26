@@ -121,6 +121,13 @@ extension TreatmentFlowViewModel {
 
     func retryAutosave() { Task { await autosaveNow() } }
 
+    /// Saves before she leaves Bello Hub (camera permission in Settings: iOS may restart the app). False when the save
+    /// did not happen, for example a finalized record with a needed field cleared: she stays and sees what to fix.
+    func saveBeforeLeaving() async -> Bool {
+        await autosaveNow()
+        return autosave != .failed
+    }
+
     // MARK: - Finalizing
 
     /// "Finalize record": the draft becomes the record, its 24-hour lock starts, and the compact confirmation shows.

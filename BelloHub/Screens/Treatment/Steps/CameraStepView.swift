@@ -234,10 +234,14 @@ struct CameraStepView: View {
     }
 
     /// The visit is saved first: iOS may restart Bello Hub when she changes the camera permission, and the draft is
-    /// what she comes back to.
+    /// what she comes back to. When the save fails (a finalized record with a needed field cleared) Settings does not
+    /// open: the camera step closes so the marked fields show, and the "saved before Settings opens" promise holds.
     private func openSettings() {
         Task {
-            await viewModel.autosaveNow()
+            guard await viewModel.saveBeforeLeaving() else {
+                dismiss()
+                return
+            }
             settings.openSettings()
         }
     }
