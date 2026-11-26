@@ -9,14 +9,15 @@ w4-web.md:87 (WebKit CSP flake).
 
 | # | Item | Status | Commit | Tests |
 |---|---|---|---|---|
-| 1 | E-mails: wrapper roles, preheader, dark mode, descriptive links, 14 px, axe on every template in 14 languages | done | (see git log: "AX-W e-mails") | firebase static, unit 1091 (new emailAccessibility.test.ts: 16 templates x 14 locales x 2 variants through axe-core in jsdom) |
-| 2 | Web CSS: forced colours, Reduce Transparency scrim, scroll padding under the sticky bar | left | | |
-| 3 | Focus ring contrast (3:1 on page, card, well; light, dark, increased) | left | | |
-| 4 | One help slot (Message the professional at the end of main) | left | | |
-| 5 | Hold line on the time step + the 11-minute test | left | | |
-| 6 | Guidepup virtual screen reader on the booking flow | left | | |
-| 7 | Readability report (en, en-GB FK grade; pt-BR Flesch) | left | | |
-| 8 | WebKit `style-src-elem` CSP timeout on the code step | left | | |
+| 1 | E-mails: wrapper roles, preheader, dark mode, descriptive links, 14 px, axe on every template in 14 languages | done | 48aaf0ed | firebase static, unit 1091 (new emailAccessibility.test.ts: 16 templates x 14 locales x 2 variants through axe-core in jsdom, plus a sanity test that a broken e-mail fails) |
+| 2 | Web CSS: forced colours, Reduce Transparency scrim, scroll padding under the sticky bar (2.4.11) | done | b0980fa7 | display-settings.spec.ts (forced colours + axe, Reduce Transparency via CDP), focus-obscured.spec.ts (fails without the padding) |
+| 3 | Focus ring contrast (3:1 on page, card, well, tints; light, dark, increased; hero ink on the hero) | done | b0980fa7 | focus-ring.test.ts (34) |
+| 4 | One help slot at the end of main (3.2.6) | done | 5dd1b4d6 | help-slot.spec.ts (Bk-9, paused, Bk-11 list, paused page with the message in the bar); full Playwright 333 passed |
+| 5 | Hold line on the time step + the 11-minute test | done | d77db7b8 | hold.spec.ts (chromium + webkit, 6 passed: no timer role; after 11 min a free time books, a taken one offers the next with name, phone, e-mail kept) |
+| 6 | Guidepup virtual screen reader on the booking flow | done | 5e15c3f5 | screen-reader.test.tsx (fails with the old live region) |
+| 7 | Readability report (en, en-GB FK grade; pt-BR Flesch; pages and e-mails) | done (report only) | 3f73d8aa | readability.test.ts (14); test-web quick prints: pages en 2.9, en-GB 2.9, pt-BR ease 52; e-mails en 5.3, pt-BR 52 |
+| 8 | WebKit `style-src-elem` CSP timeout on the code step | done | b0980fa7 | screen-focus.test.tsx (3, fail with useEffect); WebKit booking + interaction + verify-fallback x8: 376 passed, 0 failed (was 4 timeouts in 304) |
+| 9 | SEC-23 hosting sync and SEC-25 Trusted Types + browsing-topics (backlog rows marked AX-W) | done | fc008eb4 | hostingConfig.test.ts (6, both blocks equal), security.spec.ts Trusted Types (fails without the header); full Playwright with the new CSP 339 passed |
 
 ## Decisions
 
@@ -34,9 +35,42 @@ w4-web.md:87 (WebKit CSP flake).
   page-has-heading-one): the message is one article inside the mail app's own page. Colour contrast is not measurable in
   jsdom; the palettes are measured directly instead.
 
+- WebKit CSP flake, root cause: Screen moved focus to the step heading in a deferred `useEffect`; on a slow WebKit run it
+  ran after Playwright had started filling the code field, so the field lost its value, Verify stayed disabled and the
+  test timed out. The CSP line was a symptom: Playwright's failure screenshot injects a caret style. Fix: focus in
+  `useLayoutEffect`, and skip when focus is already inside main; the guard excuses that one screenshot style only in
+  a test that already failed.
+- Help slot rule: messaging her stays in the bar when it is the page's primary action (paused page, no-times with her
+  number); a secondary "Message {name}", the Questions row and the calm "no number" line go to one `help-slot` at the
+  end of main, the same place on every page. Error remedies (seal failed, try again) stay next to the error.
+- Reduce Transparency: the sheet backdrop becomes an opaque-enough scrim rgba(46,51,41,0.72) with no blur.
+- Focus ring: one --focus token measured at 3:1 on every surface; on the hero gradient it is the hero ink.
+- Hold line: one sentence, no countdown, no timer role (2.2.1); after the hold ends a taken time is handled by the
+  existing slot-taken notice and the draft is kept.
+- Focus-obscured test is Chromium only: Playwright's WebKit does not scroll the focused element into view on Tab
+  (measured), so the test would prove nothing there.
+- Readability is report only (no gate): the targets (grade <= 8, Martins ease >= 50) pass today; `--gate` exists for
+  when the copywriter wants it to fail the build. pt-BR outliers are printed for the copywriter.
+- Time list on Bk-4 is no longer `aria-live`: the Guidepup test showed every load read the whole list as one
+  run-together line. The calendar's status line, the error alert and a `role=status` "no free times" carry the news.
+- Trusted Types: `trusted-types 'none'` (no policy may be created) since the page has no HTML sink; the full suite runs
+  clean under it. No CSP report endpoint (SEC-25's other half): it would need a new public function; left.
+
 ## Files outside AX-W's set (one line each)
 
+- web/src/routes/** (BookingHome, ManagePage, FindPage, RebookPage, ReschedulePage, CancelPage, ReviewStep): props move to `help`/`footer` of Screen; no logic change (owner in R2: none; J-server not in these lines).
+- web/src/routes/booking/TimeStep.tsx: the hold line and the live region removed.
+- web/src/i18n/*.json: `bk4.hold` in 14 localizations (allowed by the brief).
+- web/scripts/check-readability.ts, web/scripts/lib/readability.ts, web/package.json (script, Guidepup dev dependency), scripts/test-web.sh (report step).
+- web/hosting.json, firebase/firebase.json, firebase/functions/test/unit/hostingConfig.test.ts: SEC-23 and SEC-25 (backlog rows assigned to AX-W).
+- firebase/functions/package.json: axe-core, jsdom, @types/jsdom dev dependencies for the e-mail axe test.
+- DESIGN.md (client web bullet), docs/flows/backlog.md (SEC-23, SEC-25), docs/plans/wave-5.md (AX-W row).
+
 ## Keys for the copywriter
+
+- Web `bk4.hold` (web/src/i18n, all 14; en-GB and es-419 derived): en "We keep the time you pick for a few minutes
+  while you finish. If someone else books it first, you will see the next free times, and what you typed stays." Draft,
+  for the copywriter and the translator.
 
 - E-mail label `chooseTime` (firebase/functions/src/messaging/emailTemplates.ts, EMAIL_LABELS), new, 12 written +
   en-GB by britishSpelling: en "Choose a time"; pt-BR/pt-PT "Escolher um horário"; es-MX "Elegir un horario"; es "Elegir
@@ -44,3 +78,9 @@ w4-web.md:87 (WebKit CSP flake).
   "समय चुनें"; ar "اختيار موعد" (verbal noun, no gendered command). The button to the booking page in the HTML part.
 - E-mail preheaders: optional `preheader` per template, none written (the first paragraph is used). Copywriter's call
   whether any template deserves its own line.
+
+## Left
+
+- `scripts/test-firebase.sh emulator` and the merge of flow-completeness: see the final report.
+- Optional: a nightly real VoiceOver run (Guidepup with the macOS driver); a CSP report endpoint (SEC-25); turning the
+  readability `--gate` on for the e-mails.
