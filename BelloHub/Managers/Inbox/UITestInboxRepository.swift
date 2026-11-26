@@ -259,6 +259,19 @@ actor UITestInboxRepository: InboxRepository {
         bookings[index].updatedAt = Date()
     }
 
+    /// The server's rule (API.md 6.3): a confirmed, completed or not-attended booking takes a close or its undo.
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        let closable: Set<IncomingBookingStatus> = [.confirmed, .completed, .noShow]
+        guard let index = bookings.firstIndex(where: { $0.id == close.bookingId }),
+              closable.contains(bookings[index].status) else { throw BookingRepositoryError.rejected }
+        switch close.outcome {
+        case .completed: bookings[index].status = .completed
+        case .noShow: bookings[index].status = .noShow
+        case .reopened: bookings[index].status = .confirmed
+        }
+        bookings[index].updatedAt = Date()
+    }
+
     func restoreBookingByOwner(id: String) async throws {
         guard let index = bookings.firstIndex(where: { $0.id == id }) else { throw BookingRepositoryError.rejected }
         guard bookings[index].status != .confirmed else { return }

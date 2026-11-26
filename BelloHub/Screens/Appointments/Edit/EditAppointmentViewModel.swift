@@ -7,8 +7,9 @@ import Foundation
 import Observation
 
 /// State and actions of the Edit appointment sheet (D62-7, WORK-07): the service, the add-ons and the guests (on a
-/// visit the booking site knows they reach it through `updateBookingByOwner`) and her private note. The rules are
-/// `AppointmentEditRules`; the time is changed in Reschedule.
+/// visit the booking site knows they reach it through `updateBookingByOwner`), the treatment plan it is a session of
+/// (FT-02, on the iPhone only) and her private note. The rules are `AppointmentEditRules`; the time is changed in
+/// Reschedule.
 @MainActor
 @Observable
 final class EditAppointmentViewModel {
@@ -32,6 +33,12 @@ final class EditAppointmentViewModel {
     private(set) var addOnIDs: Set<UUID> = []
     /// One field per guest; a name is optional (D48).
     private(set) var guestNames: [String] = []
+    /// The client's running plans, plus the one the visit is in (`SessionPlanChoice.choices`); empty hides the picker.
+    private(set) var planChoices: [SessionPlanChoice] = []
+    /// The plan chosen; nil is "No plan".
+    var sessionPlanID: UUID?
+    /// What the picker started on, so only her own choice is stored.
+    private var loadedPlanID: UUID?
     private(set) var isSaving = false
     private(set) var didSave = false
     private(set) var errorMessage: String?
@@ -80,7 +87,8 @@ final class EditAppointmentViewModel {
     private var change: AppointmentEditRules.Change {
         AppointmentEditRules.Change(
             service: chosenService, addOns: availableAddOns.filter { addOnIDs.contains($0.addOnID) },
-            guests: guestNames, note: note
+            guests: guestNames, note: note,
+            plan: sessionPlanID == loadedPlanID ? .keep : .set(sessionPlanID)
         )
     }
 
@@ -135,6 +143,7 @@ final class EditAppointmentViewModel {
             }
             addOnIDs = Set(found.addOns.map(\.addOnID))
             guestNames = AppointmentEditRules.guestFields(of: found)
+            await loadPlans(of: found)
             let day: TimeInterval = 86_400
             nearby = (try? await appointments.appointments(
                 in: DateInterval(start: found.startsAt.addingTimeInterval(-day), duration: 3 * day)
@@ -209,5 +218,31 @@ final class EditAppointmentViewModel {
     func removeGuest(at index: Int) {
         guard canChangeExtras, guestNames.indices.contains(index) else { return }
         guestNames.remove(at: index)
+    }
+
+    // MARK: - Plan
+
+    /// The session this visit is in `choice`: its own place when it already counts there, else the next one.
+    func session(in choice: SessionPlanChoice) -> Int {
+        choice.progress.sessionNumber(ofAppointment: appointmentID) ?? choice.nextSession
+    }
+
+    /// Reads the client's plans. A plan that cannot be read hides the picker; the edit never depends on it.
+    private func loadPlans(of visit: Appointment) async {
+        guard let repository = vault.repository,
+              let plans = try? await repository.sessionPlans(for: visit.clientID), !plans.isEmpty else {
+            planChoices = []
+            return
+        }
+        let visits = (try? await repository.appointments(for: visit.clientID)) ?? [visit]
+        let marks = ((try? await repository.recordMarks()) ?? []).filter { $0.clientID == visit.clientID }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        planChoices = SessionPlanChoice.choices(
+            plans: plans, appointments: visits, marks: marks, keeping: visit.sessionPlanID, calendar: calendar
+        )
+        let linked = planChoices.contains { $0.id == visit.sessionPlanID } ? visit.sessionPlanID : nil
+        sessionPlanID = linked
+        loadedPlanID = linked
     }
 }

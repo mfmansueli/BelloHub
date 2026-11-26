@@ -44,6 +44,10 @@ protocol InboxRepository: Sendable {
     func restoreBookingByOwner(id: String) async throws
     /// WORK-07 (`updateBookingByOwner`): the new service of a visit the server knows; the start stays.
     func updateBookingByOwner(_ change: BookingServiceChange) async throws
+    /// JOURNEY-04 (`closeBookingByOwner`): her close of a link visit (completed, not attended) or her undo of it; the
+    /// server keeps only the booking's status. `rejected` when the booking no longer holds a visit there (cancelled,
+    /// declined, purged), `conflict` when a reopened visit's time was taken meanwhile.
+    func closeBookingByOwner(_ close: BookingClose) async throws
 
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome
     func respondRescheduleRequest(id: String, accept: Bool) async throws -> RescheduleOutcome

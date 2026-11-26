@@ -32,6 +32,8 @@ actor FakeInboxRepository: InboxRepository {
     private(set) var reads: [String] = []
     /// Every read fails with this until set back to nil (offline).
     private var readFailure: BookingRepositoryError?
+    /// `closeBookingByOwner` fails with this until set back to nil (the CL-02 stub answers TRY_AGAIN).
+    private var closeFailure: BookingRepositoryError?
 
     init(
         bookings: [IncomingBooking] = [], requests: [RescheduleRequest] = [], waitlist: [WaitlistRequest] = []
@@ -318,6 +320,25 @@ actor FakeInboxRepository: InboxRepository {
 }
 
 extension FakeInboxRepository {
+    func setCloseFailure(_ error: BookingRepositoryError?) {
+        closeFailure = error
+    }
+
+    /// The server's rule (API.md 6.3): a confirmed, completed or not-attended booking takes a close or its undo.
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        if let closeFailure { throw closeFailure }
+        try write("closeBookingByOwner:\(close.bookingId):\(close.outcome.rawValue)")
+        let closable: Set<IncomingBookingStatus> = [.confirmed, .completed, .noShow]
+        guard let index = bookings.firstIndex(where: { $0.id == close.bookingId }),
+              closable.contains(bookings[index].status) else { throw BookingRepositoryError.rejected }
+        switch close.outcome {
+        case .completed: bookings[index].status = .completed
+        case .noShow: bookings[index].status = .noShow
+        case .reopened: bookings[index].status = .confirmed
+        }
+        bookings[index].updatedAt = TestClock.now
+    }
+
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {
         try write("registerManualBooking:\(registration.appointmentId)")
         let token = String(("Link" + registration.appointmentId + String(repeating: "0", count: 22)).prefix(22))

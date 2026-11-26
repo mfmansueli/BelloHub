@@ -37,10 +37,6 @@ final class CalendarUITests: XCTestCase {
         // She sees the booking confirmation view with details and action buttons, then taps Done:
         XCTAssertTrue(app.element("newAppointment.booked.title").waitForExistence(timeout: 5))
         app.swipeUp()
-        let confirmationScreenshot = app.screenshot()
-        let artifactDir = "/Users/iagoxavierdelima/.gemini/antigravity-cli/brain/4e7df6b6-10ad-47cd-bed1-92ccb7f1c743"
-        let screenshotURL = URL(fileURLWithPath: artifactDir).appendingPathComponent("ios_booking_confirmation.png")
-        try? confirmationScreenshot.pngRepresentation.write(to: screenshotURL)
         XCTAssertTrue(app.buttons["newAppointment.booked.whatsAppButton"].exists)
         XCTAssertTrue(app.buttons["newAppointment.booked.smsButton"].exists)
         app.tapButton("newAppointment.booked.doneButton")
@@ -51,6 +47,9 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(visit.waitForExistence(timeout: 5), "the booked appointment is not in the calendar")
         let bookedLabel = visit.label
         XCTAssertFalse(bookedLabel.isEmpty, "the appointment has no spoken description")
+        // CP-04: today has a visit now, so the empty-day line gives way to the free-hour hint.
+        XCTAssertTrue(app.element("calendar.day.freeHourHint").waitForExistence(timeout: 5), "no free-hour hint")
+        XCTAssertFalse(app.element("calendar.day.empty").exists)
 
         // Move it from its menu: pick the last free time offered.
         app.chooseVisitMenuItem("calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: visit)

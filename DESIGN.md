@@ -1156,6 +1156,26 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Plan / paywall**: "Payment failed" (billing retry) with "Update payment" as the primary and no plan cards;
   "Plan refunded" with the cards again; a pending purchase keeps its notice when Plan opens again.
 
+### Daily work and records, wave 5 (w5-japp1, 2026-11-26, `docs/agent-notes/w5-japp1.md`)
+
+- **Edit appointment, Treatment plan** (FT-02): a native picker section between Guests and the time, the same as New
+  appointment's ("No plan" first; "Legs, spring · session 3 of 6"). Shown when the client has a running plan or the
+  visit is in one (an ended plan stays offered while the visit is in it). Choosing a plan does not change the booked
+  service; the link stays on the iPhone and the booking page never hears of it.
+- **Calendar, day**: a day with visits that is open and not over shows "Tap a free hour to book it." (meta, `ink2`)
+  above the timeline; an empty day keeps its own line and Add button. Not shown in the accessibility-size list, which
+  has its own Add button.
+- **Camera denied**: the text says what she wrote stays saved as a draft even if Bello Hub restarts (iOS may restart
+  the app when the camera permission changes); Open Settings saves the visit first, and the permission is read again
+  when she comes back, so an allowed camera opens without a relaunch.
+- **Before you start / pre-visit checks**: "{service} does not ask for a patch test." is neutral (`ink2`, info icon),
+  like the contraindication "nothing matches" line: a fact of her catalog, never a green clearance.
+- **Record fields, "Ask this field for…"**: a switched-off service the field is set for stays listed (checked, with
+  "Switched off" under its name) and named in the row's summary, so saving the sheet keeps it; the visit form does not
+  ask the field at other services meanwhile. A deleted service still stops narrowing the field.
+- **Visits to close, Mark completed, No-show and their Undo** look the same; for a visit from her link they now reach
+  the booking page too (`closeBookingByOwner`, JOURNEY-04), through the outbound queue like her other link changes.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty

@@ -177,6 +177,9 @@ final class OutboundQueue {
         case .registerManualBooking(let id, let timeZoneID, let locale):
             guard let registerManualBooking else { throw BookingRepositoryError.notPublishedYet }
             try await registerManualBooking(id, timeZoneID, locale)
+        case .closeBookingByOwner(let close):
+            // JOURNEY-04. Until SV-01 is deployed the server's stub answers TRY_AGAIN: the close waits here.
+            try await repository.closeBookingByOwner(close)
         case .cancelBookingByOwner, .cancelBookingForClient, .moveBookingByOwner, .markNoShow, .forgiveNoShow,
              .markClientConfirmed, .unmarkNoShow, .restoreBookingByOwner, .updateBookingByOwner:
             try await performLinkChange(action.kind)

@@ -188,6 +188,25 @@ struct RemoteInboxRepositoryTests {
         #expect(calls[0].object["bookingId"] as? String == "bk-1")
     }
 
+    @Test("Her close of a link visit matches the server's schema, and its stub's TRY_AGAIN waits (JOURNEY-04)")
+    func closeMatchesContract() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("closeBookingByOwner", with: #"{"status":"completed"}"#)
+
+        try await repository.closeBookingByOwner(BookingClose(bookingId: "bk-1", outcome: .completed))
+
+        let call = try #require(client.calls.first)
+        #expect(call.function == "closeBookingByOwner")
+        #expect(call.object["outcome"] as? String == "completed")
+        #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+
+        client.fail("closeBookingByOwner", with: .unavailable)
+        await #expect(throws: BookingRepositoryError.busy) {
+            try await repository.closeBookingByOwner(BookingClose(bookingId: "bk-1", outcome: .noShow))
+        }
+    }
+
     @Test("A booking that no longer holds time is refused for good, so the queue drops the change")
     func refusedCancel() async {
         let rig = Rig()

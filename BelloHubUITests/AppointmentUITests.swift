@@ -59,6 +59,34 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(shown.label.contains("Bring the serum"), "the visit says: \(shown.label)")
     }
 
+    /// FT-02: Edit appointment shows the plan the visit is a session of, and takes it out of the plan.
+    func testEditTakesAVisitOutOfItsPlan() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        let planRow = app.element("appointment.sessionPlanRow")
+        for _ in 0 ..< 4 where !planRow.exists { app.swipeUp() }
+        XCTAssertTrue(planRow.waitForExistence(timeout: 20), "Ana's visit is not in her plan")
+        XCTAssertTrue(planRow.label.contains("session 3 of 6"), "the visit says: \(planRow.label)")
+
+        app.swipeDown()
+        app.tapButton("appointment.editButton")
+        let picker = app.buttons["appointmentEdit.planPicker"].firstMatch
+        for _ in 0 ..< 4 where !picker.exists { app.swipeUp() }
+        XCTAssertTrue(picker.waitForExistence(timeout: 8), "Edit has no plan picker")
+        XCTAssertTrue(picker.label.contains("Skin barrier repair"), "the picker says: \(picker.label)")
+        picker.tap()
+        app.menuItem("appointmentEdit.plan.none", englishLabel: "No plan").tap()
+        app.tapButton("appointmentEdit.saveButton")
+
+        for _ in 0 ..< 4 where !planRow.exists { app.swipeUp() }
+        XCTAssertTrue(planRow.waitForExistence(timeout: 8))
+        let outOfPlan = NSPredicate(format: "label CONTAINS 'next is session'")
+        XCTAssertEqual(
+            XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: outOfPlan, object: planRow)], timeout: 8),
+            .completed, "the visit still counts in the plan: \(planRow.label)"
+        )
+    }
+
     /// WORK-07: a guest is added to a booked visit she made herself; the length follows and the name is kept.
     /// WORK-24: a long delay offers Reschedule on each client's row, over the running-late sheet.
     func testRunningLateOffersReschedule() {

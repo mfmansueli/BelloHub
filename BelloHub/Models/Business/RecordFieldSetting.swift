@@ -50,9 +50,11 @@ struct RecordFieldSetting: Identifiable, Hashable, Codable, Sendable {
     var isCustom: Bool { customName != nil }
 
     /// Whether the visit form asks this field for a visit of `serviceID`. A visit with no service known yet asks
-    /// every field, so nothing is hidden before she says what was done. With `existing` (her active services), a
-    /// service that was switched off or deleted no longer narrows the field: when none of its services exists, it is
-    /// asked at every service again, as the template screen then shows it.
+    /// every field, so nothing is hidden before she says what was done. With `existing` (every service she still has,
+    /// on or off), a deleted service no longer narrows the field: when all of its services are deleted, it is asked at
+    /// every service again, as the template screen then shows it. A switched-off service still narrows it (FT-03): a
+    /// lash field set for a lash service she paused is not asked at a facial meanwhile, and is back when she switches
+    /// the service on.
     func applies(toService serviceID: UUID?, existing: Set<UUID>? = nil) -> Bool {
         let narrowed = existing.map { known in serviceIDs.filter(known.contains) } ?? serviceIDs
         guard let serviceID, !narrowed.isEmpty else { return true }
