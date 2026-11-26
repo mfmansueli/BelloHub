@@ -110,6 +110,7 @@ final class DataExportService {
         snapshot.products = try await repository.products()
         snapshot.credentials = try await repository.credentials()
         snapshot.messageLogs = try await repository.messageLogs(since: .distantPast)
+        snapshot.plans = try await repository.allSessionPlans()
         for client in snapshot.clients {
             snapshot.records += try await repository.records(for: client.id)
             snapshot.healthForms += try await repository.healthForms(for: client.id)

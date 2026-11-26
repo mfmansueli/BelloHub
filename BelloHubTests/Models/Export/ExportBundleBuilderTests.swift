@@ -89,7 +89,8 @@ struct ExportBundleBuilderTests {
         // PRIV-04: the account's tables follow the summary, each with its header even when empty.
         #expect(entries.map(\.name) == [
             "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "health_forms.csv", "consents.csv",
-            "patch_tests.csv", "reactions.csv", "services.csv", "products.csv", "credentials.csv", "messages.csv"
+            "patch_tests.csv", "reactions.csv", "treatment_plans.csv", "services.csv", "products.csv",
+            "credentials.csv", "messages.csv"
         ])
         #expect(entries[3].data == pdf)
         #expect(builder.archiveName().hasPrefix("bellohub-export-20"))
