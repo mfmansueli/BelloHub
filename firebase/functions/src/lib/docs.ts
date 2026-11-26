@@ -34,6 +34,8 @@ export const C = {
   audit: 'audit',
   /** WEB-05: a personal link whose booking was purged, kept only to lead the client back to her booking page. */
   lapsedLinks: 'lapsedLinks',
+  /** JOURNEY-07 (SV-03): a client she paused tried to book; one document per client and professional. */
+  bookingAttempts: 'bookingAttempts',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -286,6 +288,11 @@ export interface BookingDoc extends TimingFields {
   pendingExpiresAt?: Timestamp;
   /** Set by the cleanup job when an unverified request was released unanswered (status becomes `declined`). */
   expiredAt?: Timestamp;
+  /**
+   * JOURNEY-07 (SV-03): the client had reached her no-show limit when this booking was made (her policy on, any action),
+   * so the app can tell her. Written once at creation, never `false` (absent otherwise).
+   */
+  noShowLimitReached?: true;
   /** The last thing the CLIENT did (set only by client-initiated updates). The booking trigger pushes on a change of it. */
   lastClientAction?: { kind: 'rescheduled' | 'confirmed' | 'late' | 'cancelled'; at: Timestamp };
   createdAt: Timestamp;
@@ -365,6 +372,31 @@ export interface WaitlistDoc {
   status: 'waiting' | 'offered' | 'booked';
   createdAt: Timestamp;
   offeredAt?: Timestamp;
+  expiresAt: Timestamp;
+}
+
+/**
+ * JOURNEY-07 (SV-03): a client she paused (her no-show limit with "Pause online booking", or "Stop online booking" on
+ * the client) tried to book with a proof (e-mail code, trusted device, personal link). One per client and professional
+ * (`bookingAttemptId`), so a second try updates it. The app reads it (owner-read rule) to offer Message and Start the
+ * count again; the server removes it when she does, when she deletes the client or the account, and after
+ * `BOOKING_ATTEMPT_DAYS` without a new try.
+ */
+export interface BookingAttemptDoc {
+  ownerUid: string;
+  /** As the client typed it on the page: the app matches it to her client by the phone. */
+  client: { name: string; phone: string };
+  phoneHash: string;
+  cause: 'noShows' | 'stopped';
+  serviceName: string;
+  /** The time the client wanted. */
+  startsAt: Timestamp;
+  attempts: number;
+  firstAt: Timestamp;
+  lastAt: Timestamp;
+  /** When the last push for it went out (at most one a day). */
+  notifiedAt?: Timestamp;
+  /** `lastAt` + `BOOKING_ATTEMPT_DAYS`; the cleanup job and a TTL policy remove it then. */
   expiresAt: Timestamp;
 }
 

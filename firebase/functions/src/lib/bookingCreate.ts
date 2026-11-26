@@ -9,13 +9,15 @@ import type { Deps } from '../app/Deps.js';
 import { MAX_PENDING_UNVERIFIED_PER_CONTACT, RATE } from '../config/limits.js';
 import type { LocaleId } from '../contracts/common.js';
 import { iso } from '../contracts/common.js';
+import { notifyOwner } from '../push/notifyOwner.js';
 import { tokenHash, withNewTokenHash } from './bookingAccess.js';
+import { bookingAttemptId, writeAttempt } from './bookingAttempts.js';
 import { sendBookingEmail } from './bookingEmails.js';
 import type { OfferInput } from './calendar.js';
 import { bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock, resolveOffer, timingFields } from './calendar.js';
 import { noShowState, writeContact, writeRegistration } from './contacts.js';
 import { sha256Hex } from './crypto.js';
-import type { BookingDoc, ContactDoc, IdempotencyDoc, WaitlistDoc } from './docs.js';
+import type { BookingAttemptDoc, BookingDoc, ContactDoc, IdempotencyDoc, WaitlistDoc } from './docs.js';
 import { ACTIVE_BOOKING_STATUSES } from './docs.js';
 import { emailHashOf, peekEmailProof, phoneHashOf, proofHash, useEmailProof } from './emailProof.js';
 import { AppError } from './errors.js';
@@ -81,7 +83,7 @@ export type BookingOutcome =
   | { status: 'paused'; pausedUntil?: string; cause?: 'noShows' };
 
 type TxResult =
-  | { kind: 'done'; outcome: BookingOutcome }
+  | { kind: 'done'; outcome: BookingOutcome; attempt?: { id: string; pushes: boolean } }
   | { kind: 'created'; booking: BookingDoc; bookingId: string; professionalName: string; replay: boolean };
 
 const NO_NO_SHOW_POLICY: NoShowPolicy = { isOn: false, limit: 3, action: 'tell', lateCancelCounts: false, countingMonths: 12 };
@@ -181,13 +183,33 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       // JOURNEY-20: the page explains missed appointments only when they are the cause; a client she stopped by hand
       // (or a page paused for everyone) is never told about missed visits.
       const noShows = !pagePaused && !(contact?.onlineBookingStopped ?? false);
+      // JOURNEY-07 (SV-03): a client she paused tried; she gets a note of it (one per client) when the try carries a
+      // proof. A WhatsApp try proves nothing, so a stranger cannot fill her list; a page paused for everyone is hers.
+      const clientPaused = !pagePaused && proof.kind !== 'whatsapp';
+      const attempt = clientPaused
+        ? writeAttempt(
+            tx,
+            deps,
+            dataOf<BookingAttemptDoc>(await reader.doc(r.bookingAttempt(bookingAttemptId(ownerUid, phoneHash)))),
+            {
+              ownerUid,
+              phoneHash,
+              client: { name: request.client.name, phone: request.client.phone },
+              cause: noShows ? 'noShows' : 'stopped',
+              serviceName: offer.serviceName,
+              startsAt: request.startsAt
+            },
+            now
+          )
+        : undefined;
       return {
         kind: 'done',
         outcome: {
           status: 'paused',
           ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}),
           ...(noShows ? { cause: 'noShows' as const } : {})
-        }
+        },
+        ...(attempt ? { attempt } : {})
       };
     }
 
@@ -257,6 +279,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       policy: profile.policy,
       rulesText: profile.rulesText,
       noShowPolicy: { isOn: noShowPolicy.isOn, limit: noShowPolicy.limit, lateCancelCounts: noShowPolicy.lateCancelCounts },
+      // JOURNEY-07 (SV-03): the app tells her that a client at her limit booked (whatever the limit's action).
+      ...(noShowPolicy.isOn && noShow.limitReached ? { noShowLimitReached: true as const } : {}),
       rescheduleCount: 0,
       createdAt: ts(now),
       updatedAt: ts(now),
@@ -312,7 +336,10 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     return { kind: 'created', booking, bookingId: bookingRef.id, professionalName: profile.displayName, replay: false };
   });
 
-  if (result.kind === 'done') return result.outcome;
+  if (result.kind === 'done') {
+    if (result.attempt?.pushes) await notifyOwner(deps, ownerUid, { kind: 'bookingAttempt', id: result.attempt.id });
+    return result.outcome;
+  }
   const { booking, bookingId } = result;
   // A replay was already emailed the first time. An unverified request is not emailed at all: the address is not
   // proven, and the server must not mail a stranger on anyone's word. She gets the link when it is approved.

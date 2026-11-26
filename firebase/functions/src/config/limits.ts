@@ -80,6 +80,10 @@ export const LAPSED_LINK_DAYS = 180;
  * in the address-change warning: contracts/limits.json carries the same number for both sides (sharedLimits.test.ts).
  */
 export const MOVED_SLUG_DAYS = 365;
+/** JOURNEY-07 (SV-03): a paused client's try to book stays for her this long after the last one (BookingAttemptDoc). */
+export const BOOKING_ATTEMPT_DAYS = 30;
+/** At most one push per paused client per this many hours, however often she tries. */
+export const BOOKING_ATTEMPT_PUSH_HOURS = 24;
 /** Unverified requests one phone or one e-mail may have waiting with one professional at the same time. */
 export const MAX_PENDING_UNVERIFIED_PER_CONTACT = 2;
 /** A trusted-device token (returning clients skip the code) lives this long and is never renewed. */

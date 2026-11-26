@@ -377,6 +377,11 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   no-show limit, the answer is `VERIFICATION_REQUIRED` and the page asks for the code. A pause still answers `paused`.
   Revocation: 5.18 `forgetDevice`, a client data delete (6.7) and an account delete remove it; it is never issued for
   `whatsapp`, `device` or `phone` bookings.
+- **The no-show signal (JOURNEY-07, SV-03).** A booking made while the client is at her no-show limit (policy on, any
+  action) is stored with `noShowLimitReached: true` (section 8), so her app can tell her. A `paused` answer about this
+  client only (her limit with "Pause online booking", or "Stop online booking") to a call with a proof (code, device,
+  personal link) leaves a note in `bookingAttempts` and pushes `bookingAttempt` (section 7); the answer to the page does
+  not change.
 Errors: `INVALID_ARGUMENT`, `NOT_FOUND`, `NOT_ALLOWED` (`whatsapp` without her number), `VERIFICATION_FAILED`,
 `VERIFICATION_REQUIRED` (`device` only), `CONFLICT` (idempotency key reused with a different request), `RATE_LIMITED`.
 
@@ -845,7 +850,11 @@ e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when the
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
 `deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
-entries, portal and the stored contact row for the phone (her no-show marks, last form date, "stopped" flag).
+entries, portal, a note of a paused try (`bookingAttempts`, 8) and the stored contact row for the phone (her no-show
+marks, last form date, "stopped" flag). Before that, the client is e-mailed about each visit that disappears with the
+data while it is still ahead (J4 step 6): a confirmed visit gets `bookingCancelled`, a request still waiting for her
+`bookingDeclined`, both with her booking page (the personal link stops working); an unverified WhatsApp request, a
+visit that has started and a client with no e-mail get nothing. Best effort: a failed e-mail never blocks the deletion.
 **It does not touch the registration counter or ledger** (deleting never returns a free slot).
 `deleteAccount`: marks `deletion.requestedAt`, removes everything under her uid (bookings, holds, sealed items and Storage
 objects, portals, requests, waitlist, contacts, devices, availability, public page, slug, registrations, account) and the
@@ -874,6 +883,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `bookingConfirmed` | none | booking id | `push.booking.clientConfirmed` | a client confirmed she is coming |
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
+| `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
 | `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
@@ -900,10 +910,11 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
-| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `createdAt`, `updatedAt`, `purgeAt` |
+| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `createdAt`, `updatedAt`, `purgeAt` |
 | `inbox/{uid}/items/{itemId}` | owner | `kind`, `bookingId`, `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
+| `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |
 | `devices/{uid}/tokens/{id}` | owner, **and she may write** | `fcmToken`, `platform`, `locale`, `lastSeenAt` |
 
 Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readable: `availability`, `holds`, `portal`,
@@ -921,6 +932,7 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | Trusted-device token (hash) | 90 days, or "Forget this device", or with her data |
 | Waitlist entry | 7 days after its last day |
 | Reschedule request | with its booking |
+| A paused client's try (`bookingAttempts`) | 30 days after the last try, or when she starts the count again, opens booking to the client again, or deletes the client |
 | Portal | revoked, or 180 days without use |
 | Rate counters | when their window ends |
 | Audit events (no personal data) | 400 days |

@@ -41,7 +41,9 @@ export function refs(db: Firestore) {
     idempotency: (keyHash: string) => db.collection(C.idempotency).doc(keyHash),
     rate: (key: string) => db.collection(C.rate).doc(key),
     audits: () => db.collection(C.audit),
-    lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash)
+    lapsedLink: (tokenHash: string) => db.collection(C.lapsedLinks).doc(tokenHash),
+    bookingAttempts: () => db.collection(C.bookingAttempts),
+    bookingAttempt: (id: string) => db.collection(C.bookingAttempts).doc(id)
   };
 }
 

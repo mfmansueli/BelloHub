@@ -27,12 +27,14 @@ writes only):
      startsAt: Timestamp;               // the time she wanted
      attempts: number;                  // tries so far (1, 2, ...)
      firstAt: Timestamp; lastAt: Timestamp;
-     purgeAt: Timestamp;                // lastAt + 30 days; the cleanup job deletes it then
+     phoneHash: string;                 // server-side key, ignore in the app
+     notifiedAt?: Timestamp;            // the last push for it (at most one a day)
+     expiresAt: Timestamp;              // lastAt + 30 days; the cleanup job (and a TTL policy) delete it then
    }
    ```
    Written only for a try with a proof (e-mail code, trusted device, her personal link); a "Confirm on WhatsApp" try
    with no proof writes nothing (a stranger could fill her list). A page paused for everyone writes nothing.
-   Push: new kind `bookingAttempt` (id = the document id), loc-key `push.bookingAttempt.new` (generic, D67: no name),
+   Push: new kind `bookingAttempt` (id = the document id), loc-key `push.booking.attempt` (generic, D67: no name),
    only for the first try and then at most once a day per client. The app string is added by this slice
    (Config/Locale/strings/w5-jserver.json) because the iOS test checks the catalog against `contracts/push-keys.json`.
    Cleared by the server when she starts the count again (`markNoShow` `reset` for that phone), turns online booking

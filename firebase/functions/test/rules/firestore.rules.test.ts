@@ -69,6 +69,8 @@ beforeEach(async () => {
     await setDoc(doc(db, 'rescheduleRequests', 'req-bob'), { ownerUid: BOB, bookingId: 'booking-bob' });
     await setDoc(doc(db, 'waitlist', 'wait-alice'), { ownerUid: ALICE, name: 'Carla' });
     await setDoc(doc(db, 'waitlist', 'wait-bob'), { ownerUid: BOB, name: 'Dora' });
+    await setDoc(doc(db, 'bookingAttempts', 'try-alice'), { ownerUid: ALICE, client: { name: 'Ana', phone: '+5511900000001' } });
+    await setDoc(doc(db, 'bookingAttempts', 'try-bob'), { ownerUid: BOB, client: { name: 'Bia', phone: '+5511900000002' } });
     await setDoc(doc(db, 'devices', ALICE, 'tokens', 'token-1'), {
       fcmToken: 'a'.repeat(40),
       platform: 'ios',
@@ -151,6 +153,14 @@ describe('professionals cannot read each other', () => {
     await assertFails(getDoc(doc(anonymous(), 'waitlist', 'wait-alice')));
   });
 
+  it('lets a professional read the tries of clients she paused (SV-03), never another professional\'s', async () => {
+    await assertSucceeds(getDoc(doc(alice(), 'bookingAttempts', 'try-alice')));
+    await assertSucceeds(getDocs(query(collection(alice(), 'bookingAttempts'), where('ownerUid', '==', ALICE))));
+    await assertFails(getDoc(doc(alice(), 'bookingAttempts', 'try-bob')));
+    await assertFails(getDocs(collection(alice(), 'bookingAttempts')));
+    await assertFails(getDoc(doc(anonymous(), 'bookingAttempts', 'try-alice')));
+  });
+
   it('lets a professional read her registration ledger and not another one', async () => {
     await assertSucceeds(getDoc(doc(alice(), 'accounts', ALICE, 'registrations', 'client-1')));
     await assertSucceeds(getDocs(collection(alice(), 'accounts', ALICE, 'registrations')));
@@ -190,6 +200,9 @@ describe('no direct client writes to bookings, inbox and the other function-only
     await assertFails(setDoc(doc(alice(), 'waitlist', 'x'), { ownerUid: ALICE }));
     await assertFails(updateDoc(doc(alice(), 'waitlist', 'wait-alice'), { status: 'offered' }));
     await assertFails(deleteDoc(doc(anonymous(), 'waitlist', 'wait-alice')));
+    await assertFails(setDoc(doc(alice(), 'bookingAttempts', 'x'), { ownerUid: ALICE }));
+    await assertFails(updateDoc(doc(alice(), 'bookingAttempts', 'try-alice'), { attempts: 0 }));
+    await assertFails(deleteDoc(doc(alice(), 'bookingAttempts', 'try-alice')));
   });
 
   it('refuses every write to the registration ledger, including deleting an entry to win a free slot back', async () => {

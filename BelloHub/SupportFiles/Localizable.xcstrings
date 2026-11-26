@@ -201655,6 +201655,96 @@
         }
       }
     },
+    "push.booking.attempt" : {
+      "comment" : "Lock-screen push alert sent by the server (loc-key, no arguments, no name; D67). Short. A client whose online booking she paused (the no-show limit with 'Pause online booking', or 'Stop online booking' on the client) tried to book on her page; the alert never says who.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حاول عميل موقوف مؤقتًا الحجز"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Buchungsversuch trotz Pause"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A client tried to book while paused"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A client tried to book while paused"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente en pausa ha intentado reservar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente en pausa intentó agendar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente en pausa intentó agendar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un client en pause a essayé de réserver"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रोके गए एक क्लाइंट ने बुक करने की कोशिश की"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien yang dijeda mencoba memesan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un cliente in pausa ha provato a prenotare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um cliente pausado tentou agendar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Um cliente em pausa tentou marcar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Duraklatılmış bir müşteri randevu almaya çalıştı"
+          }
+        }
+      }
+    },
     "push.booking.cancelled" : {
       "comment" : "Lock-screen push alert sent by the server (loc-key, no arguments, no name). Short. A client cancelled one of their appointments through their link.",
       "extractionState" : "manual",

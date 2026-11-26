@@ -8,6 +8,7 @@ import type { DocumentReference, Query } from 'firebase-admin/firestore';
 
 import type { Deps } from '../app/Deps.js';
 import { recordAudit } from './audit.js';
+import { clearAttempt } from './bookingAttempts.js';
 import { sendBookingEmail } from './bookingEmails.js';
 import type { AccountDoc, BookingDoc, InboxItemDoc, PublicProfileDoc } from './docs.js';
 import { C } from './docs.js';
@@ -45,31 +46,34 @@ export interface ClientDataCounts {
 
 /**
  * Removes what the server holds about one client of one professional: her bookings, the sealed items tied to them,
- * reschedule requests, waitlist entries, portal and the contact row. Owner-scoped: ids that are not hers are ignored.
+ * reschedule requests, waitlist entries, portal, a note of a paused try and the contact row. A visit still to come is
+ * e-mailed to the client first (`deletionNotice`, J4 step 6). Owner-scoped: ids that are not hers are ignored.
  */
 export async function deleteClientData(deps: Deps, ownerUid: string, target: ClientDataTarget): Promise<ClientDataCounts> {
   const r = refs(deps.db);
   const counts: ClientDataCounts = { bookings: 0, mailboxItems: 0, requests: 0, waitlist: 0, portals: 0, contacts: 0 };
 
-  const bookingIds = new Set<string>();
+  const bookings = new Map<string, BookingDoc>();
   // Her trusted devices (verify-fallback) go too: by the e-mail of any booking removed here, and by her phone.
   const emailHashes = new Set<string>();
   if (target.phoneHash) {
     const found = await r.bookings().where('ownerUid', '==', ownerUid).where('phoneHash', '==', target.phoneHash).get();
     found.docs.forEach((doc) => {
-      bookingIds.add(doc.id);
-      const emailHash = (doc.data() as BookingDoc).emailHash;
-      if (emailHash) emailHashes.add(emailHash);
+      const data = doc.data() as BookingDoc;
+      bookings.set(doc.id, data);
+      if (data.emailHash) emailHashes.add(data.emailHash);
     });
   }
   for (const id of target.bookingIds ?? []) {
     const doc = await r.booking(id).get();
     const data = doc.data() as BookingDoc | undefined;
     if (doc.exists && data?.ownerUid === ownerUid) {
-      bookingIds.add(id);
+      bookings.set(id, data);
       if (data.emailHash) emailHashes.add(data.emailHash);
     }
   }
+  await tellClientOfDeletedVisits(deps, [...bookings.values()]);
+  const bookingIds = new Set(bookings.keys());
   const devices = r.trustedDevices().where('ownerUid', '==', ownerUid);
   for (const emailHash of emailHashes) {
     await deleteRefs(deps, await refsOf(devices.where('emailHash', '==', emailHash)));
@@ -99,6 +103,8 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
       deps,
       await refsOf(r.waitlist().where('ownerUid', '==', ownerUid).where('phoneHash', '==', target.phoneHash))
     );
+    // JOURNEY-07 (SV-03): a note that this client tried to book while paused goes with her.
+    await clearAttempt(deps, ownerUid, target.phoneHash);
     const contact = r.contact(ownerUid, target.phoneHash);
     if ((await contact.get()).exists) {
       await contact.delete();
@@ -120,6 +126,40 @@ export async function deleteClientData(deps: Deps, ownerUid: string, target: Cli
  * Removes everything under one professional's uid, the account last, and her Auth user. The account document carries
  * `deletion.requestedAt` from the first step, so an interrupted run is found and finished by the cleanup job.
  */
+/**
+ * J4 step 6 (SV-04): which deleted visits the client is told about, and how: a confirmed visit still to come is
+ * cancelled ("bookingCancelled", with her booking page), a request still waiting for her is declined
+ * ("bookingDeclined"). An unverified request (WhatsApp, D58) was never e-mailed, so it is not now either; a visit that
+ * has started, or one already cancelled, declined or closed, needs no word. Pure: `now` is a parameter.
+ */
+export function deletionNotice(
+  booking: Pick<BookingDoc, 'status' | 'startsAt' | 'verification'> & { client: { email?: string } },
+  now: number
+): 'bookingCancelled' | 'bookingDeclined' | null {
+  if (!booking.client.email || booking.startsAt.toMillis() <= now) return null;
+  if (booking.status === 'confirmed') return 'bookingCancelled';
+  if (booking.status === 'pendingApproval' && booking.verification !== 'whatsapp') return 'bookingDeclined';
+  return null;
+}
+
+/**
+ * She deleted a client (`deleteClientServerData`): every visit of that client still to come disappears with the data,
+ * so the client is told before it does (J4 step 6), with her booking page instead of a link that is about to stop
+ * working. Best effort per e-mail, like every booking e-mail: a failed send never blocks the deletion she asked for.
+ */
+async function tellClientOfDeletedVisits(deps: Deps, bookings: readonly BookingDoc[]): Promise<void> {
+  const now = deps.now();
+  const names = new Map<string, string>();
+  for (const booking of bookings) {
+    const template = deletionNotice(booking, now);
+    if (template === null) continue;
+    if (!names.has(booking.slug)) {
+      names.set(booking.slug, dataOf<PublicProfileDoc>(await refs(deps.db).profile(booking.slug).get())?.displayName ?? '');
+    }
+    await sendBookingEmail(deps, { template, booking, professionalName: names.get(booking.slug) ?? '', linkToPage: true });
+  }
+}
+
 /** ENTRY-04: a visit the account deletion cancels for a client: confirmed and not started yet. */
 export function cancelledByDeletion(booking: Pick<BookingDoc, 'status' | 'startsAt'>, now: number): boolean {
   return booking.status === 'confirmed' && booking.startsAt.toMillis() > now;
@@ -184,7 +224,7 @@ export async function cascadeDeleteAccount(deps: Deps, uid: string): Promise<voi
     page = listed.next;
   } while (page);
 
-  for (const collection of ['bookings', 'holds', 'portal', 'rescheduleRequests', 'waitlist', 'contacts', 'idempotency', 'trustedDevices', 'lapsedLinks']) {
+  for (const collection of ['bookings', 'holds', 'portal', 'rescheduleRequests', 'waitlist', 'contacts', 'idempotency', 'trustedDevices', 'lapsedLinks', 'bookingAttempts']) {
     await deleteRefs(deps, await refsOf(byOwner(collection)));
   }
   await deleteRefs(deps, [r.availability(uid), r.intakeForm(uid), r.businessLocation(uid), r.calendarLock(uid)]);
