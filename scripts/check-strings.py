@@ -34,7 +34,7 @@ HARD_CODED_TEXT = re.compile(r'\bText\(\s*"([^"\\]*)"\s*\)')
 # Strings a client reads (messages she sends, rules on the booking page, the QR card and share texts). They keep
 # the polite address (de Sie, id Anda, tr siz) while the app speaks to the professional informally.
 CLIENT_FACING = re.compile(r"^(policy\.rule\.|quickReplies\.default\.\w+\.text(\.v[12])?$|appointment\.message\.|"
-                           r"clientMessage\.(birthday|general|healthForm)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
+                           r"clientMessage\.(birthday|general|healthForm|bookingLink)$|shareLink\.(card\.|instagram\.text$|whatsapp\.text$|message$)|"
                            r"waitlist\.offerMessage$|clientText\.)")
 # COPY-01 / COPY-02 values still waiting for the copy pass because another slice was editing their batch file when the
 # rules arrived (docs/agent-notes/flow-copy2.md lists them). Empty this set as they are rewritten; never add new keys.

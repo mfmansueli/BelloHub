@@ -93,8 +93,10 @@ struct ClientMessageContentView: View {
                     Text(viewModel.hasNumber ? "clientMessage.subtitle" : "clientMessage.subtitle.noNumber")
                         .font(Typography.body).foregroundStyle(Palette.ink2)
                         .accessibilityIdentifier("clientMessage.subtitle")
+                    if !viewModel.replies.isEmpty { replies }
                     BelloNoteField(
-                        title: Text("messageClient.replies"), text: $viewModel.draft, identifier: "clientMessage.draft"
+                        title: Text("clientMessage.draft.label"), text: $viewModel.draft,
+                        identifier: "clientMessage.draft"
                     )
                     outcome
                 }
@@ -107,6 +109,25 @@ struct ClientMessageContentView: View {
         .safeAreaInset(edge: .bottom) {
             if !viewModel.hasNoFormLink { openButton }
         }
+    }
+
+    /// Her quick replies that need no visit, as chips: one tap puts the reply, filled in, in the text (CLI-21).
+    private var replies: some View {
+        VStack(alignment: .leading, spacing: Spacing.sm) {
+            Text("clientMessage.replies.title")
+                .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
+                .accessibilityAddTraits(.isHeader)
+            FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
+                ForEach(viewModel.replies) { reply in
+                    Button { viewModel.select(reply) } label: { Text(verbatim: reply.title) }
+                        .buttonStyle(.belloChip(selected: reply.id == viewModel.selectedReplyID))
+                        .accessibilityAddTraits(reply.id == viewModel.selectedReplyID ? .isSelected : [])
+                        .accessibilityIdentifier("clientMessage.reply.\(reply.id.uuidString)")
+                }
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("clientMessage.replies")
     }
 
     /// No link of the client's own can carry the form (D62-6): never her booking page instead. The next step is the
