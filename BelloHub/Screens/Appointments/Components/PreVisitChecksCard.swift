@@ -74,6 +74,9 @@ struct PreVisitChecksCard: View {
         .padding(.horizontal, Spacing.md)
         .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
         .overlay { RoundedRectangle(cornerRadius: Radius.tile, style: .continuous).strokeBorder(Palette.hairline) }
+        // A container: without it the card's identifier replaces each line's and each button's own (WORK-15's
+        // "Add consent" answered as preVisit.checks).
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("preVisit.checks")
     }
 
