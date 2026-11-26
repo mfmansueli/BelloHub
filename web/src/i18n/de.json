@@ -8,6 +8,7 @@
   },
   "bk1.find": "Schon gebucht? Termin wiederfinden",
   "bk1.messageWa": "{name} per WhatsApp schreiben",
+  "bk1.noServices": "{name} hat noch keine Leistungen zum Online-Buchen.",
   "bk1.paused.back": "{name} ist ab dem {date} wieder da. Schreiben Sie eine Nachricht, Sie bekommen eine Antwort.",
   "bk1.paused.title": "{name} nimmt im Moment keine neuen Termine an.",
   "bk1.paused.unsure": "Schreiben Sie eine Nachricht, Sie bekommen so bald wie möglich eine Antwort.",

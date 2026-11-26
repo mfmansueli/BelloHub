@@ -8,6 +8,7 @@
   },
   "bk1.find": "Já agendou? Encontre seu horário",
   "bk1.messageWa": "Falar com {name} no WhatsApp",
+  "bk1.noServices": "{name} ainda não tem serviços para agendar online.",
   "bk1.paused.back": "{name} volta em {date}. Envie uma mensagem e você recebe uma resposta.",
   "bk1.paused.title": "{name} não está aceitando novos agendamentos agora.",
   "bk1.paused.unsure": "Envie uma mensagem e você recebe uma resposta assim que possível.",

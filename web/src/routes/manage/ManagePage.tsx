@@ -195,6 +195,8 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
   };
 
   const reportLate = async (minutes: number): Promise<void> => {
+    // WEB-19: one report at a time, and the time she already sent is not sent again.
+    if (busy || minutes === late) return;
     setBusy(true);
     setFailure(null);
     try {
@@ -430,7 +432,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
           </p>
           <div class="chips" role="group" aria-label={t('bk9.late.title')}>
             {LATE_MINUTES.map((minutes) => (
-              <Chip key={minutes} pressed={late === minutes} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
+              <Chip key={minutes} pressed={late === minutes} disabled={busy} testId={`late-${minutes}`} onToggle={() => { void reportLate(minutes); }}>
                 {format.minutes(minutes)}
               </Chip>
             ))}

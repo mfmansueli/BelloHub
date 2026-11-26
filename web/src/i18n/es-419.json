@@ -8,6 +8,7 @@
   },
   "bk1.find": "¿Ya reservaste? Encuentra tu cita",
   "bk1.messageWa": "Escribir a {name} por WhatsApp",
+  "bk1.noServices": "{name} todavía no tiene servicios para reservar en línea.",
   "bk1.paused.back": "{name} regresa el {date}. Envía un mensaje y tendrás respuesta.",
   "bk1.paused.title": "{name} no está aceptando citas nuevas por ahora.",
   "bk1.paused.unsure": "Envía un mensaje y tendrás respuesta en cuanto sea posible.",

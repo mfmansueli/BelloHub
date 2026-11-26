@@ -288,6 +288,27 @@ test.describe('her key changed while the page was open (WEB-09)', () => {
     expect(onlyItem(await mock.inbox(slug)).payload).toMatchObject({ request: 'copy', name: NAME });
   });
 
+  test('"Request sent" stays after a reload and Back then Forward, and nothing personal is kept (WEB-19)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });
+    await open(page, `/m/${token}/data`);
+    await page.getByTestId('ask-copy').click();
+    await page.getByTestId('request-name').fill(NAME);
+    await page.getByTestId('request-phone').fill('11 98765 4321');
+    await page.getByTestId('send-request').click();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await page.reload();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+    await expect(page.getByTestId('ask-delete')).toBeEnabled();
+    const kept = await page.evaluate(() => JSON.stringify(window.history.state));
+    expect(kept).not.toContain(NAME);
+    expect(kept).not.toMatch(/98765/);
+    expect(await page.evaluate(() => window.sessionStorage.length + window.localStorage.length)).toBe(0);
+    await page.goBack();
+    await page.goForward();
+    await expect(page.getByTestId('ask-copy')).toBeDisabled();
+  });
+
   test('when her new key cannot be read yet, the answers stay and the next try goes through', async ({ page, mock, guard, slugFor }) => {
     const slug = slugFor('maria');
     const { token } = await mock.seed({ slug, startsInMinutes: 50 * HOUR });

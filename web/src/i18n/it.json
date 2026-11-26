@@ -8,6 +8,7 @@
   },
   "bk1.find": "Hai già prenotato? Trova il tuo appuntamento",
   "bk1.messageWa": "Scrivi a {name} su WhatsApp",
+  "bk1.noServices": "{name} non ha ancora servizi prenotabili online.",
   "bk1.paused.back": "{name} torna il {date}. Manda un messaggio e riceverai una risposta.",
   "bk1.paused.title": "{name} al momento non accetta nuove prenotazioni.",
   "bk1.paused.unsure": "Manda un messaggio e riceverai una risposta appena possibile.",

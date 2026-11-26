@@ -136,6 +136,13 @@ export function scenarios(): Scenario[] {
       noShow: { '+5511900000001': 'approveNewBookings', '+5511900000002': 'pauseOnline', '+5511900000003': 'stopped' },
     },
     {
+      // WEB-19: a page with nothing to book online yet.
+      slug: 'maria-noservices',
+      profile: (key) => base('maria-noservices', key, { services: [], addOns: [] }),
+      knownClients: known,
+      noShow: {},
+    },
+    {
       slug: 'maria-paused',
       profile: (key) => base('maria-paused', key, { booking: { acceptingBookings: false, pausedUntil: '2026-12-12T12:00:00.000Z', requiresApproval: false, maxGuests: 0, maxDaysAhead: 60 } }),
       knownClients: known,

@@ -8,6 +8,7 @@
   },
   "bk1.find": "Already booked? Find my appointment",
   "bk1.messageWa": "Message {name} on WhatsApp",
+  "bk1.noServices": "{name} has no services to book online yet.",
   "bk1.paused.back": "{name} is back on {date}. Send a message and you will get an answer.",
   "bk1.paused.title": "{name} is not taking new bookings right now.",
   "bk1.paused.unsure": "Send a message and you will get an answer as soon as possible.",

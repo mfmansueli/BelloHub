@@ -8,6 +8,7 @@
   },
   "bk1.find": "Vous avez déjà réservé ? Retrouvez votre rendez-vous",
   "bk1.messageWa": "Écrire à {name} sur WhatsApp",
+  "bk1.noServices": "{name} n'a pas encore de prestation à réserver en ligne.",
   "bk1.paused.back": "{name} revient le {date}. Envoyez un message et vous aurez une réponse.",
   "bk1.paused.title": "{name} n'accepte pas de nouveaux rendez-vous pour le moment.",
   "bk1.paused.unsure": "Envoyez un message et vous aurez une réponse dès que possible.",

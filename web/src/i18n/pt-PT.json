@@ -8,6 +8,7 @@
   },
   "bk1.find": "Já marcou? Encontre a sua marcação",
   "bk1.messageWa": "Enviar mensagem a {name} no WhatsApp",
+  "bk1.noServices": "{name} ainda não tem serviços para marcar online.",
   "bk1.paused.back": "{name} regressa a {date}. Envie uma mensagem e obterá resposta.",
   "bk1.paused.title": "{name} não está a aceitar novas marcações neste momento.",
   "bk1.paused.unsure": "Envie uma mensagem e obterá resposta assim que possível.",

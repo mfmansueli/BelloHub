@@ -8,6 +8,7 @@
   },
   "bk1.find": "Zaten randevu aldınız mı? Randevunuzu bulun",
   "bk1.messageWa": "{name} ile WhatsApp'tan yazışın",
+  "bk1.noServices": "{name} adlı uzmanın henüz online randevu alınabilecek bir hizmeti yok.",
   "bk1.paused.back": "{name} {date} tarihinde dönüyor. Mesaj gönderin, yanıt alırsınız.",
   "bk1.paused.title": "{name} şu anda yeni randevu kabul etmiyor.",
   "bk1.paused.unsure": "Mesaj gönderin, en kısa sürede yanıt alırsınız.",

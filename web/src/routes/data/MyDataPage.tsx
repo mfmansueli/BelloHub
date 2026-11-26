@@ -36,11 +36,35 @@ export function MyDataPage({ token }: { token: string }): JSX.Element {
 
 type Request = 'copy' | 'delete';
 
+// WEB-19: "Request sent" survives a reload and Back then Forward. The kinds she sent are kept on this history entry
+// (`history.state`, like the answer of Bk-8, app/booking/recall.ts), never in Web Storage, and hold no name, phone or
+// content: only "copy" and/or "delete".
+const SENT_KEY = 'bhDataSent';
+
+function sentOnThisEntry(): ReadonlySet<Request> {
+  try {
+    const state = window.history.state as Record<string, unknown> | null;
+    const value = state?.[SENT_KEY];
+    return new Set(Array.isArray(value) ? value.filter((kind): kind is Request => kind === 'copy' || kind === 'delete') : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function keepSent(sent: ReadonlySet<Request>): void {
+  try {
+    const state = (window.history.state ?? {}) as Record<string, unknown>;
+    window.history.replaceState({ ...state, [SENT_KEY]: [...sent] }, '', window.location.href);
+  } catch {
+    // A browser that refuses the state forgets it on reload, as before.
+  }
+}
+
 function MyData({ token, context }: { token: string; context: FormContext }): JSX.Element {
   const { t } = useI18n();
   const pro = context.professional;
   const [open, setOpen] = useState<Request | null>(null);
-  const [sent, setSent] = useState<ReadonlySet<Request>>(new Set());
+  const [sent, setSent] = useState<ReadonlySet<Request>>(sentOnThisEntry);
   useDocumentTitle(t('cl7.title'));
 
   const rows: readonly { icon: IconName; title: string; sub: string }[] = [
@@ -113,7 +137,12 @@ function MyData({ token, context }: { token: string; context: FormContext }): JS
           token={token}
           context={context}
           onClose={() => { setOpen(null); }}
-          onSent={() => { setSent((current) => new Set([...current, open])); setOpen(null); }}
+          onSent={() => {
+            const next = new Set([...sent, open]);
+            setSent(next);
+            keepSent(next);
+            setOpen(null);
+          }}
         />
       )}
     </Screen>

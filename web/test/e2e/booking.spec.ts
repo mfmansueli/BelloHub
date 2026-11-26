@@ -307,6 +307,36 @@ test.describe('finding a booking again (Bk-11)', () => {
     await page.getByTestId('found-booking').first().click();
     await expect(page.getByTestId('actions')).toBeVisible();
   });
+
+  test('a request still waiting shows its chip, and nothing found offers to book (WEB-19)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    await mock.seed({ slug, startsInMinutes: 60 * 50, email: 'helena@example.com', status: 'pendingApproval' });
+    await open(page, `/${slug}/find`);
+    await page.getByTestId('email').fill('helena@example.com');
+    await page.getByTestId('send-code').click();
+    await page.getByTestId('code').fill(EMAIL_CODE);
+    await page.getByTestId('find').click();
+    await expect(page.getByTestId('found-pending')).toHaveText('Waiting for approval');
+    await expect(page.getByTestId('find-book')).toHaveCount(0);
+
+    await open(page, `/${slug}/find`);
+    await page.getByTestId('email').fill('nobody@example.com');
+    await page.getByTestId('send-code').click();
+    await page.getByTestId('code').fill(EMAIL_CODE);
+    await page.getByTestId('find').click();
+    await expect(page.getByTestId('found-booking')).toHaveCount(0);
+    await page.getByTestId('find-book').click();
+    await expect(page).toHaveURL(new RegExp(`/${slug}/service$`));
+  });
+});
+
+test.describe('a page with no services (WEB-19)', () => {
+  test('says so calmly, offers no Book button and keeps the way to message her', async ({ page, slugFor }) => {
+    await open(page, `/${slugFor('maria-noservices')}`);
+    await expect(page.getByTestId('no-services')).toBeVisible();
+    await expect(page.getByTestId('book')).toHaveCount(0);
+    await expect(page.getByTestId('services')).toBeHidden();
+  });
 });
 
 test.describe('a dimmed Continue says what is missing (WEB-17)', () => {

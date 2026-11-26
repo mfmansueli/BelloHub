@@ -1,6 +1,7 @@
 {
   "bk1.book": "Reservar cita",
   "bk1.find": "¿Ya reservaste? Encuentra tu cita",
+  "bk1.noServices": "{name} todavía no tiene servicios para reservar en línea.",
   "bk10.reason.newClient": "{name} confirma personalmente la primera cita de cada cliente. Suele tardar unas horas. Después podrás reservar con libertad.",
   "bk11.none": "No encontramos una cita próxima con este correo. Revisa que sea el mismo con el que reservaste.",
   "bk11.notExpected": "¿No es la cita que esperabas? Revisa que sea el mismo correo con el que reservaste o escribe a {name}.",

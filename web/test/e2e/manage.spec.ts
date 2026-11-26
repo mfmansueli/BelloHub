@@ -86,6 +86,22 @@ test.describe('managing a booking from its link (Bk-9)', () => {
     await expect.poll(async () => (await mock.bookings(slug))[0]?.lateByMinutes).toBe(10);
   });
 
+  test('a running-late time is sent once: chips wait while it is on its way, and the same time is not sent again (WEB-19)', async ({ page, mock, slugFor }) => {
+    const slug = slugFor('maria');
+    const { token } = await mock.seed({ slug, startsInMinutes: 1 * HOUR });
+    let reports = 0;
+    page.on('request', (request) => {
+      if (request.method() === 'POST' && request.url().includes('reportLate')) reports += 1;
+    });
+    await open(page, `/m/${token}`);
+    await page.getByTestId('late-10').click();
+    await expect(page.getByTestId('late-10')).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.getByTestId('late-10')).toBeEnabled();
+    await page.getByTestId('late-10').click();
+    await expect.poll(async () => (await mock.bookings(slug))[0]?.lateByMinutes).toBe(10);
+    expect(reports).toBe(1);
+  });
+
   test('an unknown link names nobody, and a malformed path is not found', async ({ page }) => {
     // A guessed token must not tell the guesser whether it ever existed.
     await open(page, '/m/AAAAAAAAAAAAAAAAAAAAAA');
