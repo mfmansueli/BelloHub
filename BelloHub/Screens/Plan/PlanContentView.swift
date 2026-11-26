@@ -27,7 +27,7 @@ struct PlanContentView: View {
                 intro
                 notices
                 hero
-                if !viewModel.state.hasActivePlan { choice }
+                if viewModel.presentation.showsChoice { choice }
                 features
                 actions
                 FooterNote(text: "plan.footer", icon: .info)
@@ -74,7 +74,7 @@ struct PlanContentView: View {
             ErrorNotice(message: message, actionTitle: "plan.retry", action: viewModel.retry)
                 .accessibilityIdentifier("plan.error")
         }
-        if let notice = viewModel.notice {
+        if let notice = viewModel.displayedNotice {
             InlineNotice(style: notice == .failed ? .warning : .info, title: noticeTitle(notice))
                 .accessibilityIdentifier("plan.notice")
         }
@@ -142,10 +142,13 @@ struct PlanContentView: View {
 
     private var actions: some View {
         VStack(spacing: Spacing.sm) {
-            if viewModel.state.hasActivePlan {
-                Button(action: viewModel.manage) { Text("plan.manage") }
-                    .buttonStyle(.belloPrimary)
-                    .accessibilityIdentifier("plan.manageButton")
+            if viewModel.presentation.managesSubscription {
+                // A payment issue is fixed in her Apple Account (Manage subscription), not by buying again.
+                Button(action: viewModel.manage) {
+                    Text(viewModel.state == .paymentIssue ? "plan.updatePayment" : "plan.manage")
+                }
+                .buttonStyle(.belloPrimary)
+                .accessibilityIdentifier("plan.manageButton")
             } else {
                 Button(action: viewModel.buy) {
                     if viewModel.isBusy {
@@ -173,6 +176,8 @@ struct PlanContentView: View {
         case .none: "plan.status.none"
         case .active: "plan.status.active"
         case .inGracePeriod: "plan.status.grace"
+        case .paymentIssue: "plan.status.paymentIssue"
+        case .revoked: "plan.status.revoked"
         }
     }
 
@@ -193,6 +198,8 @@ struct PlanContentView: View {
                     "plan.status.endsOn", defaultValue: "\(periodName) · ends on \(day)"
                 ).localized(in: locale))
         case .inGracePeriod: return String(interface: LocalizedStringResource("plan.status.grace.subtitle"))
+        case .paymentIssue: return String(interface: LocalizedStringResource("plan.status.paymentIssue.subtitle"))
+        case .revoked: return String(interface: LocalizedStringResource("plan.status.revoked.subtitle"))
         }
     }
 

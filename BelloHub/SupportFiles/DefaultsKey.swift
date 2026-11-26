@@ -36,6 +36,9 @@ enum DefaultsKey {
     /// "Hide names in Apple Calendar" (PRIV-02): mirrored events say "Bello Hub appointment" instead of the client's
     /// name. Notifications never carry names, whatever this says. Default on; the stored name is older than the label.
     static let hideNamesOnLockScreen = "notifications.hideNames"
+    /// When a plan purchase came back pending (Ask to Buy, the bank's check), so Plan keeps saying so after a relaunch
+    /// (`SubscriptionService`, `PendingPurchase`). A date only.
+    static let planPendingPurchaseAt = "plan.pendingPurchaseAt"
     /// Apple Calendar write-through switched on.
     static let appleCalendarEnabled = "integrations.appleCalendar"
     /// The language of the interface she chose in Language and region (`InterfaceLanguage.storageValue`): `"system"`
@@ -51,7 +54,7 @@ enum DefaultsKey {
     static let clearedOnAccountDeletion = [
         setupCompletedUserID, workspaceOwnerUserID, localDevUser, notificationPrefs, hideNamesOnLockScreen,
         appleCalendarEnabled, aiPreferences, publishingOnlineUserID,
-        publishingStoppedUserID, accountDeletionConfirmed, checkInReminders
+        publishingStoppedUserID, accountDeletionConfirmed, checkInReminders, planPendingPurchaseAt
     ]
     /// Per-user keys (`<prefix>.<userID>`) that go with the account: the setup in progress and the follow-up queue's
     /// decisions and visit closings (they name clients by id).

@@ -91,6 +91,34 @@ struct SubscriptionServiceTests {
         #expect(!pending.hasActivePlan)
     }
 
+    @Test("A pending purchase is remembered across a relaunch for a day, then let go")
+    func pendingSurvivesARelaunch() async throws {
+        let suite = "pending-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let provider = FakeSubscriptionProvider(purchaseOutcome: .pending)
+        let first = SubscriptionService(
+            provider: provider, verifier: DeviceSubscriptionVerifier(
+                products: FakeSubscriptionProvider.products, store: FakeSubscriptionSnapshotStore()
+            ),
+            now: { TestClock.now }, defaults: defaults
+        )
+        _ = try await first.purchase(.yearly)
+        #expect(first.isPurchasePending)
+
+        let relaunched = SubscriptionService(
+            provider: provider, verifier: DeviceSubscriptionVerifier(
+                products: FakeSubscriptionProvider.products, store: FakeSubscriptionSnapshotStore()
+            ),
+            now: { TestClock.now.addingTimeInterval(3600) }, defaults: defaults
+        )
+        await relaunched.refreshState()
+        #expect(relaunched.isPurchasePending)
+        #expect(!PendingPurchase.isWaiting(
+            since: TestClock.now, now: TestClock.now.addingTimeInterval(PendingPurchase.lifetime), state: .none
+        ), "Apple lets the request expire after a day")
+    }
+
     @Test("Offers come from the store, monthly first; an empty or failing store gives a message")
     func offers() async {
         let provider = FakeSubscriptionProvider()

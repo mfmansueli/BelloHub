@@ -29,6 +29,13 @@ struct PlanPresentation: Equatable, Sendable {
 
     var isActive: Bool { state.hasActivePlan }
 
+    /// The monthly and yearly cards: while she can subscribe, and while the store has not answered yet.
+    var showsChoice: Bool { state.canSubscribe || state == .unknown }
+
+    /// The main action is Manage subscription: a plan runs, or Apple retries her payment (fixed in her Apple Account,
+    /// not by buying again).
+    var managesSubscription: Bool { state.hasActivePlan || state == .paymentIssue }
+
     /// The features every plan includes (D33: identical on both periods), in display order.
     static let features: [String] = [
         "plan.feature.unlimited", "plan.feature.booking", "plan.feature.followUps", "plan.feature.photos",

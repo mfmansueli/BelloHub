@@ -134,7 +134,8 @@ struct AppDependencies {
     private static func makeLiveSubscription(defaults: UserDefaults) -> SubscriptionService {
         SubscriptionService(
             provider: StoreKitSubscriptionProvider(),
-            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults))
+            verifier: DeviceSubscriptionVerifier(store: DefaultsSubscriptionSnapshotStore(defaults: defaults)),
+            defaults: defaults
         )
     }
 
@@ -185,7 +186,7 @@ struct AppDependencies {
         let appointments = AppointmentService(vault: vault)
         let timeBlocks = TimeBlockService(vault: vault)
         let biometrics = UITestBiometrics(mode: options.biometricsMode.flatMap(UITestBiometrics.Mode.init) ?? .success)
-        let subscription = SubscriptionService.preview(hasPlan: options.uiPlan == "active")
+        let subscription = SubscriptionService.preview(scenario: options.uiPlan)
         let inbox = makeUITestInbox(
             options: options, keyManager: keyManager, vault: vault, appointments: appointments, defaults: defaults
         )

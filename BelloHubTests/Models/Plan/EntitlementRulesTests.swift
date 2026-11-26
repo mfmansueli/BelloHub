@@ -35,11 +35,12 @@ struct EntitlementRulesTests {
         #expect(state([]) == .none)
     }
 
-    @Test("A refund or a revocation wins over everything")
+    @Test("A refund or a revocation wins over everything and says so")
     func revoked() {
-        #expect(state([entitlement(revoked: true)]) == .none)
-        #expect(state([entitlement(.monthly, .revoked)]) == .none)
-        #expect(state([entitlement(.monthly, .gracePeriod, expires: -2, revoked: true, grace: 5)]) == .none)
+        #expect(state([entitlement(revoked: true)]) == .revoked)
+        #expect(state([entitlement(.monthly, .revoked)]) == .revoked)
+        #expect(state([entitlement(.monthly, .gracePeriod, expires: -2, revoked: true, grace: 5)]) == .revoked)
+        #expect(!SubscriptionState.revoked.hasActivePlan && SubscriptionState.revoked.canSubscribe)
     }
 
     @Test("The grace period keeps the plan until its signed end; billing retry without grace and expired do not")
@@ -47,8 +48,19 @@ struct EntitlementRulesTests {
         #expect(state([entitlement(.monthly, .gracePeriod, expires: -2, grace: 5)])
             == .inGracePeriod(period: .monthly, expiresAt: TestClock.days(5)))
         #expect(state([entitlement(.monthly, .gracePeriod, expires: -20, grace: -1)]) == .none, "grace over")
-        #expect(state([entitlement(.monthly, .billingRetry, expires: -2)]) == .none)
+        #expect(state([entitlement(.monthly, .billingRetry, expires: -2)]) == .paymentIssue)
         #expect(state([entitlement(.monthly, .expired, expires: -2)]) == .none)
+    }
+
+    @Test("Billing retry is a payment issue: no plan, and not something to buy again; a plan elsewhere still wins")
+    func paymentIssue() {
+        #expect(!SubscriptionState.paymentIssue.hasActivePlan && !SubscriptionState.paymentIssue.canSubscribe)
+        #expect(state([entitlement(.monthly, .billingRetry, expires: -2), entitlement(.yearly, revoked: true)])
+            == .paymentIssue, "the reason she can act on comes first")
+        #expect(state([entitlement(.monthly, .billingRetry, expires: -2), entitlement(.yearly, expires: 30)])
+            .hasActivePlan)
+        let foreign = StoreEntitlement(productID: "com.other.pro", renewal: .billingRetry, expiresAt: nil)
+        #expect(state([foreign]) == .none, "another product's payment is not hers")
     }
 
     @Test("Other apps' or unknown products are ignored; an active plan wins over grace, then the longer one")

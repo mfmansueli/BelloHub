@@ -21,8 +21,9 @@ struct SettingsSubtitles {
         guard let state = subscription?.state else { return nil }
         switch state {
         case .unknown: return nil
-        case .none: return Text("more.row.plan.none")
+        case .none, .revoked: return Text("more.row.plan.none")
         case .active, .inGracePeriod: return Text("more.row.plan.active")
+        case .paymentIssue: return Text("more.row.plan.paymentIssue")
         }
     }
 
