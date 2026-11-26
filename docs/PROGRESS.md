@@ -3,12 +3,22 @@
 This file is the memory across context resets. Read it first in every session; update it at the end of every stage and whenever something notable happens. Humans read it to see what happened while they were away.
 
 ## Open questions for humans (top = most urgent)
+Updated 2026-11-26 (wave 5, DC-03). The owner's list of what only he can do is `docs/14-HUMAN-TASKS.md` ("What is
+left for you"); the launch questions and his answers of 2026-11-26 are in `docs/plans/wave-5.md` §7 (D77-D81).
 Nothing here blocks the build; each item has a safe default in use.
 
-1. **Only one Firebase project exists, not three; the owner decided (D43) that `bello-hub` is the dev environment.** **Done by the owner on 2026-10-08:** Blaze billing linked, default Storage bucket created (EU location, production-mode rules), Auth Phone provider enabled with the SMS region allow-list for the ten wave-1 countries (BR, PT, ES, IT, FR, DE, AT, CH, GB, IE), budget alert created, APNs authentication key uploaded to Firebase Cloud Messaging (the owner reported it; a real push test waits for the S8 iOS integration). **Still open (not blocking):** the Cloud Functions API turns on at the first deploy, later a custom domain (the site is served at `bello-hub.web.app` meanwhile), an email-provider key, and a separate `prod` project before launch. Original note: **Only one Firebase project exists, not three.** `firebase projects:list` (logged in as the owner's account) shows a single project, `bello-hub` (number 73917800030), with one iOS app (`com.bellohub`). The brief expects `dev`, `staging` and `prod`. What I did: created the `(default)` Firestore database in `eur3` in `bello-hub` and deployed deny-all rules there, nothing else, because I cannot tell which environment it is meant to be. What I need: either create `dev` and `staging` (H4) or tell me `bello-hub` is dev. Until then every backend test runs on the emulators and nothing but deny-all rules is deployed (ASSUMPTION-1).
-2. **Default Storage bucket: created by the owner on 2026-10-08.** (Was: not created.) Needs the Firebase console (Blaze plan) or `gcloud`, which is not installed on this Mac. `storage.rules` is committed (deny all). H4.
-3. **Crashlytics removed (FYI, ASSUMPTION-2).** `docs/04-ARCHITECTURE.md` section 8 says no Analytics and no Crashlytics in v1, so I removed the Crashlytics product, its dSYM build phase, the crash-policy code and tests, and the README section the scaffold had. If Mateus wants crash reports, the proposal is MetricKit (S12) rather than a third-party SDK that can carry log text.
-4. **`gh` is not logged in** and `origin` is `git@github.com:mfmansueli/BelloHub.git`. Pushing branches works only if this Mac's SSH key has access; opening pull requests needs `gh auth login` (H17).
+1. **Production Firebase: waits for the owner (D78).** Everything stays on the dev project `bello-hub` (D43) until he
+   sends the production project; then one switch in code (wave 5 LP-01, LP-07). Blocks only the submission.
+2. **Resend plan: free at launch (D77).** Paid once there are customers; monitoring watches the daily send count. Still
+   open: his own booking with a Gmail and an Outlook address, and the Resend DPA (docs/14 item 12, wave 5 OW-01).
+3. **iCloud sync of the vault (D2): not decided for v1.** CloudKit is off (`AppDependencies`); every text says the
+   records stay on the iPhone and its backup. Ship it in v1 (wave 5 LP-08) or in the first update.
+4. **Export compliance** (sealed mailbox, HPKE): keep "no non-exempt encryption" or declare exempt encryption (wave 5 §7
+   question 4).
+
+Closed since S0: one Firebase project, declared dev (D43); the Storage bucket (created 2026-10-08); `gh` logged in with
+push access (H17); Crashlytics removed for good (docs/04 §8), crash visibility through MetricKit is wave 5 LP-04; the
+support inbox stays the Appolium Labs Gmail (D79); the UK opens with the booking page and no UK representative (D81).
 
 ## Owner decisions made during the build
 | Date | Decision | Effect on the work |
@@ -21,7 +31,8 @@ Nothing here blocks the build; each item has a safe default in use.
 | 2026-10-10 | **D56 Smart slots** (owner's request "se a profissional tem serviços com tempos variados… fazer melhor", spec `docs/tasks/smart-slots.md`): anchored start times, per-service prep/clean-up/processing time, a slot interval setting and "Keep my day compact" with an honest fallback. | Built on `build/v1` after S9 (notes `docs/agent-notes/smart-slots.md`); deployed to dev. |
 | 2026-10-12 | **Device-test feedback (owner on his iPhone 15 Pro):** (1) no word may break in the middle in any language; (2) the visit form specialized per niche with quick answers to tap, free text kept; (3) **D60** health forms are her own papers: 4.5 becomes a folder, the in-app questionnaire is removed; (4) the Home avatar opens a quick access sheet. | `FittingRow`/`FittingGrid` replace the accessibility-size stacking; catalog `tags`, `reactionTags`, `aftercareTags` in all 14 catalogs (research in `docs/agent-notes/record-fields-by-niche.md`); health-form records reuse the consent record (D55); `QuickAccessSheet` opens the More screens. Built without a compiler: the owner builds on his Mac. |
 
-**Plan item L (legal drafting pass), right after S2, done 2026-10-08 (98 drafts, see the stage log):** for every market, the terms and data processing agreement, privacy policy, client notice, health-form consent, photo consent, guardian consent and data-subject-request wording, written as carefully as possible in the language of each region set (`docs/07-LOCALIZATION.md` section 8), versioned under `legal/<doc>/<localization>/<version>.md`, with `legal/STATUS.md` and `scripts/check-legal-status.sh`. Refined in S11 once the screens that show them exist. Marked `LEGAL-REVIEW` in the headers, never claiming compliance (`docs/06` section 12).
+**Plan item L (legal drafting pass), right after S2, done 2026-10-08 (98 drafts, see the stage log):** for every market, the terms and data processing agreement, privacy policy, client notice, health-form consent, photo consent, guardian consent (no longer produced since D55: the
+consents are the professional's own) and data-subject-request wording, written as carefully as possible in the language of each region set (`docs/07-LOCALIZATION.md` section 8), versioned under `legal/<doc>/<localization>/<version>.md`, with `legal/STATUS.md` and `scripts/check-legal-status.sh`. Refined in S11 once the screens that show them exist. Marked `LEGAL-REVIEW` in the headers, never claiming compliance (`docs/06` section 12).
 
 ## Risk register (what opening before legal review leaves open; owner accepted under D40)
 | Risk | Where | Mitigation already in the design | Still open |
@@ -34,43 +45,47 @@ Nothing here blocks the build; each item has a safe default in use.
 | German and Austrian legal notice (Impressum) | `DE`, `AT` | An optional "legal notice" text on the public page is planned as a design addition | The professional must fill it in |
 | Minors | All | Guardian flow (D17) and per-country wording in the drafts | Age thresholds differ per country |
 | WhatsApp automation and SMS | All | Manual-first sending, SMS allow-list (D31, D37) | Meta onboarding (H13) if automation is wanted |
+| UK GDPR Art. 27 representative | `GB` | The operator is in the EU; the UK opens with the booking page | None appointed; the owner accepts the risk and appoints one if the app grows there (D81) |
 
 ## Market readiness (keep current; mirrors `legal/STATUS.md`)
+Waves follow D65 (English first, then Brazil, then the rest; `regions.json` `wave`, docs/16 §1). Updated 2026-11-26.
+
 | Wave | Market | Language(s) | Strings read by a native | Legal texts reviewed | Open in App Store Connect |
 |---|---|---|---|---|---|
-| 1 | Brazil | pt-BR | no | no | no |
-| 1 | Portugal | pt-PT | no | no | no |
-| 1 | Spain | es | no | no | no |
-| 1 | Italy | it | no | no | no |
-| 1 | France | fr | no | no | no |
-| 1 | Germany, Austria, Switzerland | de | no | no | no |
-| 1 | United Kingdom, Ireland | en-GB | no | no | no |
-| 2 | Mexico | es-MX | no | no | no |
-| 2 | United States | en | no | no | no |
-| 2 | Latin America (AR, CO, CL, PE...) | es-419 | no | no | no |
-| 2 | Australia, New Zealand, South Africa | en-GB | no | no | no |
+| 1 | United States | en | no | no | no |
+| 1 | United Kingdom, Ireland | en-GB | no | no | no (the UK opens at launch with no UK representative, D81) |
+| 1 | Australia, New Zealand, South Africa | en-GB | no | no | no |
+| 2 | Brazil | pt-BR | no | no | no |
+| 3 | Portugal | pt-PT | no | no | no |
+| 3 | Spain | es | no | no | no |
+| 3 | Italy | it | no | no | no |
+| 3 | France | fr | no | no | no |
+| 3 | Germany, Austria, Switzerland | de | no | no | no |
+| 3 | Mexico | es-MX | no | no | no |
+| 3 | Latin America (AR, CO, CL, PE...) | es-419 | no | no | no |
 | 3 | India | hi, en-GB | no | no | no |
 | 3 | Turkey | tr | no | no | no |
 | 3 | Indonesia | id | no | no | no |
-| 4 | Saudi Arabia | ar | no | no | no |
-| 4 | United Arab Emirates | ar | no | no | no |
+| 4 | Saudi Arabia | ar | no | no | no (closed until the residency opinion) |
+| 4 | United Arab Emirates | ar | no | no | no (closed until the residency opinion) |
 
 Under D40 and D41 the first two columns are not gates: the owner opens markets by his own judgement (H15). They stay `no` because it is true.
 
 ### Market readiness by localization (S11, 2026-10-10)
+The counts are those of S11; the wave column follows D65 (updated 2026-11-26). Later waves added keys: `scripts/check-strings.sh --final` gives today's numbers.
 Strings: all 2,232 app keys + 5 permission texts + 401 booking-page keys present, style-checked and `needs_review` (no native reader, D41). Templates: 16 message kinds (`docs/strings/message-templates.json`) and 7 emails. Professions: 9 per catalog, `check-professions.sh` green. Legal: `2026-10-2` drafts of terms+DPA, privacy policy, client notice, data requests (`draft`, not reviewed). Screenshots: `LocalizationScreenshotUITests` (15 key screens per localization, 213 PNGs in `build/screenshots/s11/`, not committed; green on 2026-10-10 in 33 min, plus Arabic mirroring and the double-length pseudolanguage; navigation titles measured by `NavigationTitleFitTests`).
 
 | Localization | Wave | Strings | Templates | Professions | Legal set | Review doc | Screenshots |
 |---|---|---|---|---|---|---|---|
-| `pt-BR` | 1 | complete, needs native read | 16 + 7 emails | 9 | LGPD set | `docs/review/pt-BR.md` | 15 screens, no clipped text |
-| `pt-PT` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + PT annex | `docs/review/pt-PT.md` | 15 screens, no clipped text |
-| `es` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + ES annex | `docs/review/es.md` | 15 screens, no clipped text |
-| `it` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + IT annex | `docs/review/it.md` | 15 screens, no clipped text |
-| `fr` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + FR annex | `docs/review/fr.md` | 15 screens, no clipped text |
-| `de` | 1 | complete, needs native read | 16 + 7 | 9 | GDPR core + DE annex (AT, CH notes) | `docs/review/de.md` | 15 screens, no clipped text |
+| `pt-BR` | 2 | complete, needs native read | 16 + 7 emails | 9 | LGPD set | `docs/review/pt-BR.md` | 15 screens, no clipped text |
+| `pt-PT` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + PT annex | `docs/review/pt-PT.md` | 15 screens, no clipped text |
+| `es` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + ES annex | `docs/review/es.md` | 15 screens, no clipped text |
+| `it` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + IT annex | `docs/review/it.md` | 15 screens, no clipped text |
+| `fr` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + FR annex | `docs/review/fr.md` | 15 screens, no clipped text |
+| `de` | 3 | complete, needs native read | 16 + 7 | 9 | GDPR core + DE annex (AT, CH notes) | `docs/review/de.md` | 15 screens, no clipped text |
 | `en-GB` | 1 | derived from en + 34 overrides | 16 + 7 | 9 | GDPR core + UK annex (IE, AU, NZ, ZA notes) | `docs/review/en-GB.md` | 15 screens, no clipped text |
-| `en` | 1/2 | source language | 16 + 7 | 9 | US set | `docs/review/en.md` | 15 screens, no clipped text |
-| `es-MX` | 2 | complete, needs native read | 16 + 7 | 9 | LFPDPPP set | not yet (wave 2) | 15 screens, no clipped text |
+| `en` | 1 | source language | 16 + 7 | 9 | US set | `docs/review/en.md` | 15 screens, no clipped text |
+| `es-MX` | 3 | complete, needs native read | 16 + 7 | 9 | LFPDPPP set | not yet (wave 2) | 15 screens, no clipped text |
 | `es-419` | 2 | derived from es-MX + overrides | 16 + 7 | 9 | Latin America set | not yet | 15 screens, no clipped text |
 | `tr` | 3 | complete, needs native read | 16 + 7 | 9 | KVKK set | not yet | 15 screens, no clipped text |
 | `id` | 3 | complete, needs native read | 16 + 7 | 9 | PDP set | not yet | 15 screens, no clipped text |
@@ -139,7 +154,11 @@ Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs
 - Wave 5 = launch readiness, wave 6 = AI after launch (D69).
 
 ## Current stage
-**v1 is complete (S12 done 2026-10-11, tags `stage-S12` and `v1.0.0-rc1`).** Every stage S0 to S12 is tagged. What is left is human work only (RESUME HERE, "v1 complete", and `docs/14-HUMAN-TASKS.md`).
+**2026-11-26: wave 5 (launch readiness) is running on `flow-completeness`** (plan `docs/plans/wave-5.md`, rounds R0 to
+R6; RESUME HERE above). v1 itself was complete at S12 (2026-10-11, tags `stage-S12`, `v1.0.0-rc1`); the flow waves 1
+to 4 (2026-11-25 to 11-26) finished the journeys the flow maps found broken (`docs/flows/`). What is left before App
+Review: wave 5 rounds R1 to R6, the owner's items in `docs/14-HUMAN-TASKS.md`, and the production Firebase project
+when the owner sends it (D78). The paragraphs below are the October history.
 
 **Owner rule 2026-10-09 (later): at most 2 agents at a time, only `model: fable` at `medium` effort** (replaces the 3 sonnet + 1 fable split). Order: s8-publish and s6-home first, then s7-record, s10-account, D55, S8 inbox. Worktree dirs under `.claude/worktrees/`: s6-home = `agent-a9c2564560a1e27e2`, s7-record = `agent-af16371e7560af324`, s8-publish = `agent-ae6aa117cf4712fe2`, s10-account = `agent-a498cf63dedef1f7d`.
 
@@ -269,24 +288,13 @@ the six files in `PENDING_ROUTINE_B` of `scripts/check-localization-sources.py`.
 
 **2026-10-12: fix-booking-status, with the motion work (`build/v1`, tags `motion-done`).** (fix-booking-status, notes `docs/agent-notes/fix-booking-status.md`.) Two causes of "booking states do not match": (A) the sync found mirrored visits only near the bookings' new times, so a booking the client moved and then cancelled stayed confirmed at its old time (a move alone added a duplicate); (B) cancel, move and no-show of a link visit in the app never reached the server (`cancelBookingByOwner`, `moveBookingByOwner` and `markNoShow` were never called) and the next sync put the server's "confirmed" back, also over a closed visit. Visits are now found by booking id, a visit whose booking left the list is read by id, duplicates are merged, booking reads page past 500, her changes go through the outbound queue and a stale read can no longer undo them. No server or web change; the app must be reinstalled (it repairs stale visits on its first sync). Gates on the merged head: fast 2450 tests, zero warnings, functions 1005 unit / 67 rules / 332 use cases / 19 transport, 15 UI tests. Known gap: no-shows on visits booked by hand never reach the server. Motion 1 to 5 (notes `docs/agent-notes/motion-1-5.md`): numbers that flow, rows that enter and leave, confirmations with seal and haptic, camera flash, calendar day slide; no regression on the 2,000-client list; no drag-to-move because the calendar has no such gesture.
 
-**Before the first real client** (full steps: top of `docs/14-HUMAN-TASKS.md`, "Minimum to run v1 in production"):
-1. Domain (H6) → `BELLO_WEB_BASE_URL`, store URLs. 2. **E-mail sender, critical (H7)**: Resend EU account, DPA, SPF/DKIM/DMARC at
-the registrar, `EMAIL_API_KEY` + `EMAIL_FROM`; without it no client can book (the e-mail code is the only verification,
-D46/D57). 3. App Store Connect (H14, H16). 4. Apple root certificates and the App Store Server Notifications URL (H14).
-5. Sign in with Apple key (H22). 6. Firebase production project or promotion (H4). 7. Real-iPhone checks (H3, H8, H19).
-
-**Open items, all HUMAN** (H-number in `docs/14-HUMAN-TASKS.md`):
-- H1 add Mateus to the Apple team; H2 CloudKit schema to Production; H3 two-iPhone checks (sync, recovery key restore,
-  voice matrix when voice ships); H4 `prod` project (or promote `bello-hub`), TTL policies; H5 App Check providers and
-  enforcement (not for v1, before scaling); H6 domain; H7 e-mail provider (critical); H8 in-app browser tests;
-  H9 Google Calendar (optional); H10 native readers (D41, optional); H11 legal review (after sales, D40);
-  H12 fonts (done unless offline); H13 WhatsApp Cloud API (post-v1: the provider is built and tested but **not wired** in
-  `createDeps`, which always uses `DisabledWhatsAppProvider`, so automation also needs a small code change: a phone
-  number id parameter and an access token secret); H14 App Store Connect, products, privacy labels, root certificates;
-  H15 open markets; H16 trader status, seller name, release Xcode; H17 `gh auth login`; H18 breach-plan duties;
-  H19 release-candidate checks on a real iPhone (VoiceOver pass, hitches, cold start, Apple Calendar, camera, Face ID);
-  H20 phone sign-in decision (v1 shows Apple only); H21 automated WhatsApp and SMS (post-v1, D57: v1 keeps manual
-  `wa.me` and the e-mail code; Meta onboarding needs a registered business); H22 Sign in with Apple key.
+**Before the first real client** (updated 2026-11-26; the owner's steps are `docs/14-HUMAN-TASKS.md` "What is left for
+you", the build's are `docs/plans/wave-5.md`): done: the domain (H6), the Resend sender for dev (H7), the App Store
+Connect record, API key and Pro plans (H14), the agreements (H16), the Sign in with Apple key (H22), the Phone provider
+off (H20). Apple root certificates and the App Store Server Notifications URL are no longer needed (D59). Left: his own
+booking with Gmail and Outlook and the Resend DPA (item 12), the production Firebase project (H4, D78), App Privacy
+answers (item 8), the CloudKit schema if iCloud sync ships (H2), the real-iPhone checks (H3, H8, H19, H23 in wave 5), the
+breach-plan duties (H18).
 
 **2026-10-10 17:45: S12 started on `build/v1` (single agent).** Step 0 done: the `s8-leftovers` merge (`cf9d249`) is green (fast 2179 / 309 suites, check-warnings zero, firebase and web full green) and functions (`suggestBookingTime`) and Hosting are deployed to dev (stage log "S8 leftovers + S12 prep"). Next in S12: calendar past-hour tap, per-client export under Edit, "Created by " on the record-history route, missing `NSCalendarsFullAccessUsageDescription` and the Apple Calendar write-through (the switch promised it, nothing wrote events), audits, performance, security table, final regression, tags `stage-S12` and `v1.0.0-rc1`.
 

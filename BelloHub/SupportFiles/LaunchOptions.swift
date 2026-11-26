@@ -91,6 +91,25 @@ struct LaunchOptions: Equatable {
     /// provider never expires by itself).
     var expiresSession = false
 
+    // MARK: - Wave 5 hooks (names only, CL-02)
+    // Committed before the slices that give them behaviour, so the toast and accessibility slices (R2) and their UI
+    // tests share one spelling. `View+UITesting.swift` (AX-D) and the toast host (T1) read them; until then, nothing
+    // does.
+
+    /// `-uiToastHold`: every toast stays 60 s, so a UI test can read it and tap its button (docs/plans/toasts.md 1.18).
+    var uiToastHold = false
+    /// `-uiBoldText`: runs the app as with Bold Text on (`legibilityWeight = .bold`), for the custom fonts (D34).
+    var uiBoldText = false
+    /// `-uiButtonShapes`: runs the app as with Button Shapes on (accessibility-excellence.md, "Button Shapes").
+    var uiButtonShapes = false
+    /// `-uiCrossFade`: runs the app as with Prefer Cross-Fade Transitions on, so travel becomes a fade.
+    var uiCrossFade = false
+    /// `-uiDimFlashing`: runs the app as with Dim Flashing Lights on (the capture flash is skipped).
+    var uiDimFlashing = false
+    /// `-uiDifferentiateWithoutColor`: runs the app as with Differentiate Without Color on, so state never rides on
+    /// color alone (accessibility-parity.md row 3).
+    var uiDifferentiateWithoutColor = false
+
     init() {}
 
     init(arguments: [String]) {
@@ -122,6 +141,12 @@ struct LaunchOptions: Equatable {
         showsTimeZoneNotice = arguments.contains("-uiTimeZoneNotice")
         notificationTap = Self.value(after: "-uiNotificationTap", in: arguments)
         expiresSession = arguments.contains("-uiSessionExpired")
+        uiToastHold = arguments.contains("-uiToastHold")
+        uiBoldText = arguments.contains("-uiBoldText")
+        uiButtonShapes = arguments.contains("-uiButtonShapes")
+        uiCrossFade = arguments.contains("-uiCrossFade")
+        uiDimFlashing = arguments.contains("-uiDimFlashing")
+        uiDifferentiateWithoutColor = arguments.contains("-uiDifferentiateWithoutColor")
     }
 
     private static func value(after flag: String, in arguments: [String]) -> String? {

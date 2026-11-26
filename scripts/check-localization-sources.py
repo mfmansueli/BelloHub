@@ -28,18 +28,6 @@ DEVICE_LOCALE_ALLOWED = {
     "Screens/Clients/Import/ImportClientsView.swift": "the device region for phone numbers, not text",
 }
 
-# Agent B of the routine-simplification task owns these screens on its own branch (routine-b), so agent A left their
-# String(localized:) calls untouched to avoid conflicts. After the merge, convert them (String(interface:) outside
-# views, .resolved(in: locale) inside) and empty this list.
-PENDING_ROUTINE_B = {
-    "Screens/Availability/AvailabilityViewModel.swift",
-    "Screens/Availability/Sheets/BreakSheet.swift",
-    "Screens/BookingSettings/BookingSettingsViewModel.swift",
-    "Screens/BookingSettings/Support/BookingSetupEditor.swift",
-    "Screens/Services/AddOns/AddOnsViewModel.swift",
-    "Screens/Services/ServicesViewModel.swift",
-}
-
 RULES = [
     ("literal-key", re.compile(r'String\(\s*localized:\s*"'),
      "a catalog key resolved with String(localized:) stays in the launch language; "
@@ -67,8 +55,6 @@ def problems(relative, text):
         if name == "device-locale" and relative in DEVICE_LOCALE_ALLOWED:
             continue
         if name == "sentence-literal" and not relative.startswith("Screens/"):
-            continue
-        if name == "literal-key" and relative in PENDING_ROUTINE_B:
             continue
         for match in pattern.finditer(code):
             line = code.count("\n", 0, match.start()) + 1

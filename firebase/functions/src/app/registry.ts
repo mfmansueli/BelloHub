@@ -4,6 +4,7 @@
 import { acknowledgeMailboxItem } from '../owner/acknowledgeMailboxItem.js';
 import { cancelBookingByOwner } from '../owner/cancelBookingByOwner.js';
 import { claimSlug } from '../owner/claimSlug.js';
+import { closeBookingByOwner } from '../owner/closeBookingByOwner.js';
 import { deleteAccount } from '../owner/deleteAccount.js';
 import { previewAccountDeletion } from '../owner/previewAccountDeletion.js';
 import { deleteClientServerData } from '../owner/deleteClientServerData.js';
@@ -64,7 +65,7 @@ export const USE_CASES: readonly AnyUseCase[] = [
   // owner (the iPhone app)
   ensureAccount, reserveRegistration, reserveRegistrations, syncPlan, isSlugAvailable, claimSlug, publishProfile,
   publishAvailability, updateInboxKey, respondBookingRequest, respondRescheduleRequest, cancelBookingByOwner,
-  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
+  moveBookingByOwner, restoreBookingByOwner, updateBookingByOwner, closeBookingByOwner, markClientConfirmed, suggestBookingTime, mintManageLink, registerManualBooking, offerWaitlistSlot, removeWaitlistEntry, markNoShow,
   setOnlineBookingStopped, setHoldNewClients, publishPortal,
   getMailboxItem, acknowledgeMailboxItem, registerDevice, unregisterDevice, setNotificationPrefs, deleteClientServerData,
   previewAccountDeletion, deleteAccount

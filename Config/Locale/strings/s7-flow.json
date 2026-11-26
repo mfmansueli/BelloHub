@@ -639,38 +639,6 @@
    "جارٍ فتح السجل"
   ],
   [
-   "treatmentFlow.lock.message",
-   "Notice under the save button: the 24-hour lock",
-   "You can change this record for 24 hours. After that it locks, and any correction stays visible in an edit trail.",
-   "Você pode alterar este registro por 24 horas. Depois ele é travado, e qualquer correção fica visível em um histórico de edições.",
-   "Pode alterar este registo durante 24 horas. Depois fica bloqueado, e qualquer correção fica visível num histórico de edições.",
-   "Puedes cambiar este registro durante 24 horas. Después se bloquea y cualquier corrección queda visible en un historial de ediciones.",
-   "Puedes cambiar este registro durante 24 horas. Después se bloquea y cualquier corrección queda visible en un historial de ediciones.",
-   "Puoi modificare questa scheda trattamento per 24 ore. Poi si blocca e ogni correzione resta visibile in uno storico delle modifiche.",
-   "Vous pouvez modifier cette fiche pendant 24 heures. Ensuite elle se verrouille, et toute correction reste visible dans un historique des modifications.",
-   "Du kannst diesen Eintrag 24 Stunden lang ändern. Danach wird er gesperrt, und jede Korrektur bleibt in einem Änderungsverlauf sichtbar.",
-   "Bu kaydı 24 saat boyunca değiştirebilirsiniz. Sonra kilitlenir ve her düzeltme bir düzenleme geçmişinde görünür kalır.",
-   "Kamu bisa mengubah catatan ini selama 24 jam. Setelah itu terkunci, dan setiap koreksi tetap terlihat di riwayat perubahan.",
-   "आप इस रिकॉर्ड को 24 घंटे तक बदल सकते हैं। उसके बाद यह लॉक हो जाता है, और हर सुधार संपादन इतिहास में दिखता रहता है।",
-   "يمكنك تعديل هذا السجل خلال 24 ساعة. بعدها يُقفل، وتبقى أي تصحيحات ظاهرة في سجل التعديلات."
-  ],
-  [
-   "treatmentFlow.lock.title",
-   "Notice under the save button: title",
-   "Editable for 24 hours",
-   "Editável por 24 horas",
-   "Editável durante 24 horas",
-   "Editable durante 24 horas",
-   "Editable durante 24 horas",
-   "Modificabile per 24 ore",
-   "Modifiable pendant 24 heures",
-   "24 Stunden lang bearbeitbar",
-   "24 saat boyunca düzenlenebilir",
-   "Bisa diubah selama 24 jam",
-   "24 घंटे तक संपादन योग्य",
-   "قابل للتعديل لمدة 24 ساعة"
-  ],
-  [
    "treatmentFlow.missing.close",
    "Client missing: close",
    "Close",
@@ -1917,22 +1885,6 @@
    "Periksa apa yang saya pahami",
    "देखें मैंने क्या समझा",
    "مراجعة ما فهمته"
-  ],
-  [
-   "treatmentFlow.save",
-   "Save button. %@ is the client's first name",
-   "Save to %@’s history",
-   "Salvar no histórico de %@",
-   "Guardar no histórico de %@",
-   "Guardar en el historial de %@",
-   "Guardar en el historial de %@",
-   "Salva nello storico di %@",
-   "Enregistrer dans l’historique de %@",
-   "Im Verlauf von %@ speichern",
-   "%@ geçmişine kaydet",
-   "Simpan ke riwayat %@",
-   "%@ के इतिहास में सहेजें",
-   "حفظ في سجل %@"
   ],
   [
    "treatmentFlow.saved.aftercare",

@@ -87,10 +87,10 @@ final class AvailabilityViewModel {
             try await service.load(timeZoneID: timeZoneID)
             adoptService()
         } catch {
-            errorMessage = String(
-                localized: "availability.error.load",
+            errorMessage = String(interface: LocalizedStringResource(
+                "availability.error.load",
                 defaultValue: "We could not read your availability. Check that your iPhone is unlocked and try again."
-            )
+            ))
         }
     }
 
@@ -189,10 +189,10 @@ final class AvailabilityViewModel {
             try await service.saveAvailability(updated)
         } catch {
             adoptService()
-            saveErrorMessage = String(
-                localized: "bookingSetup.error.save",
+            saveErrorMessage = String(interface: LocalizedStringResource(
+                "bookingSetup.error.save",
                 defaultValue: "We could not save this change. Check that your iPhone has space and try again."
-            )
+            ))
         }
     }
 

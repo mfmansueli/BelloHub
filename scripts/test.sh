@@ -67,6 +67,7 @@ fi
 # The cheap gates (strings, privacy, legal drafts, their bundled copies, profession and health form catalogs) run
 # before the simulator does (docs/13-TESTING-QUALITY.md).
 if [[ "$mode" == fast || "$mode" == full ]]; then
+    "$ROOT/scripts/check-strings.sh" --self-test > /dev/null
     "$ROOT/scripts/check-strings.sh" --final > /dev/null
     "$ROOT/scripts/check-localization-sources.sh" --self-test > /dev/null
     "$ROOT/scripts/check-localization-sources.sh" > /dev/null

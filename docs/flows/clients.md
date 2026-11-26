@@ -17,7 +17,7 @@ Paths are relative to `BelloHub/Screens/` unless they start with another top fol
 | An appointment | client name | 1 |
 | A tapped "health form received" notification | `NotificationRoute` healthForm → client (7f99c60) | 1 |
 | Alerts, booking request | "No-show history" only (`Inbox/BookingRequest/BookingRequestContentView.swift:141`), not the record | ⛔ for the record |
-| Alerts, mailbox cards (form, check-in, data request) | no link to the client (see 4.x Mailbox hand-off) | ⛔ |
+| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxFormCards.swift`, `MailboxCheckinCard.swift`, `MailboxRequestCard.swift`) | 1 🔧 b509ce8f |
 
 ---
 
@@ -30,36 +30,36 @@ Taps from Home / appointment / client: 1 / - / -
 |---|---|---|---|---|
 | Toolbar Add (`ClientsView.swift:193-198`) | 4.2 NewClient sheet (`ClientsTabView.swift:49`) | yes | ✅ | |
 | Toolbar Import (`ClientsView.swift:187-192`) | 4.6 Import sheet (`ClientsTabView.swift:50`) | yes | ✅ | Two text buttons side by side in the toolbar; Import is the rarer one and could live in a menu next to Add |
-| Search (`ClientsView.swift:150`) | `ClientSearch` by name, tag, phone | yes | 🟡 | On "All" archived clients never match and nothing says so (`ClientListFilter.swift:33`); CH-17 still open |
+| Search (`ClientsView.swift:183`) | `ClientSearch` by name, tag, phone | yes | 🔧 b90544f1 | Archived clients still stay out of "All", but an empty search offers "Look in Archived" when they match, and Clear search (CLI-22) |
 | Filter chips All / Due to return / Cancels often / New / one per tag / Archived (`ClientListFilter.swift:38-42`) | narrow the list | yes | ✅ | Archived chip only while someone is archived: the way back to a restored client |
-| "Not back in 2+ months: N" strip (`Cards/WinBackStrip.swift:8-10`, `ClientsView.swift:123-128`) | nothing (plain text) | no | ⛔ | `AgendaRoute.winBack` exists and is registered on this stack (`ClientsTabView.swift:42`, `Shared/Agenda/AgendaDestinations.swift:16`); the comment's reason ("arrives with the calendar stage") is out of date. CH-11 open |
+| "Not back in 2+ months: N" strip (`Cards/WinBackStrip.swift`, `ClientsView.swift:154-161`) | Win back (`AgendaRoute.winBack`, `ClientsTabView.swift:41`) | yes | 🔧 f3ac4c15 | The strip is a button to Win back, where each client has a message ready (CLI-07) |
 | Row (`ClientsView.swift:154-163`) | 4.1 record | yes | ✅ | Row shows last visit or "Booked for …" and one badge |
-| Row swipe / long press | none | - | 💡 | Call, Message, New appointment from the row would save opening the record for the most common jobs; native `swipeActions` / `contextMenu` |
+| Row swipe / long press (`ClientsView.swift:195-202`, `Rows/ClientRowActions.swift`) | Book, Message, Call | yes | 🔧 17e705ff | Native `swipeActions` and `contextMenu` with Book, Message and Call; archived rows have none (CLI-24) |
 | Pull to refresh (`ClientsView.swift:149`) | `refreshAsync` | yes | ✅ | |
-States: loading - six skeleton rows (`ClientsView.swift:54-72`) ✅ · empty - "No clients yet" + Add + Import (`:74-92`) ✅, but no "Share your booking link" although new clients also come from the link (CH-14 open) 🟡 · error with nothing loaded - "Try again" (`:94-103`) 🟡: Retry calls `refresh()` but the vault watch is never restarted after a failed first start (`ClientsViewModel.swift:94-96`, CH-17 open) · error with data - inline warning above the list (`:110-115`) ✅ · no matches - one line, no "Clear search" / "Show all" (`:174-181`) 🟡 · offline - not relevant (vault is local) ✅.
+States: loading - six skeleton rows ✅ · empty - "No clients yet" + Add + Import + "Share your booking link" when she has a link (`ClientsView.swift:97-123`) 🔧 f3ac4c15 (CLI-18) · error with nothing loaded - "Try again" (`:125-134`) restarts the vault watch 🔧 8087b878 (CLI-16) · error with data - inline warning above the list ✅ · no matches - "Look in Archived", "Clear search" or "Show all" (`:223-248`) 🔧 b90544f1 (CLI-22) · offline - not relevant (vault is local) ✅.
 Friction: none on the main path.
 Copy issues: "Due to return" chip and "Not back in 2+ months" strip name the same idea twice in different words; "No one fits this filter." gives no next step.
 
 ### 4.1 Client record  (`Clients/Profile/ClientProfileView.swift`, `ClientProfileHero.swift`, `ClientProfileViewModel.swift`; from other tabs `Shared/ClientRecord/ClientRecordScreen.swift`)
 Reached from: 2.2 row, an appointment's client name, Home, a notification, New client saved.
 Purpose: everything about one client at hand, and the next job (register the visit, book, message).
-Next step shown: "Register visit" (`belloPrimary`, `ClientProfileView.swift:113-117`) - ✅ for a visit day; 🟡 on any other day, when the job is "book her next one" or "message her" (the primary never changes with context: no upcoming booking, due to return, a pending record).
+Next step shown: the primary follows the day (`Clients/Support/ClientRecordNextStep.swift`, `ClientProfileView.swift:137-150`): "Register visit" on her visit day, "Message about next visit" with one ahead, "Book next visit" otherwise, with "Register visit" always beside it - 🔧 f3ac4c15 (CLI-20).
 Taps from Home / appointment / client: 2 / 1 / 0
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Hero Message (`ClientProfileHero.swift:67-70`) | `AgendaSheet.clientMessage(.general)` (`ClientProfileView.swift:106`) | yes | ✅ | Hidden without a phone |
 | Hero Call (`:71-74`) | `PhoneLauncher`; failure alert (`ClientProfileView.swift:56-60`) | yes | ✅ | |
 | Hero Edit (`:75-76`) | 4.3 push | yes | ✅ | Same as menu "Edit details" and Info "Edit": three doors, three labels |
-| Hero chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`:105-139`) | nothing | partly | ⛔ | "N no-shows" should open `AgendaRoute.noShowHistory` (4.11, exists, `AgendaDestinations.swift:18`); "Online booking stopped" should open the toggle in 4.3; "Archived" should offer Restore. CH-11 open |
+| Hero chips: tags, Cancels often, N no-shows, Online booking stopped, Archived (`ClientProfileHero.swift:66-82`) | N no-shows → No-show history (`AgendaRoute.noShowHistory`); Online booking stopped / Archived → 4.3 Edit | yes | 🔧 f3ac4c15 | The chips that lead somewhere are buttons; tags and Cancels often stay labels (CLI-07) |
 | Important to know card (`ImportantNoteCard.swift`, shown when note, allergies or sensitivities, `ClientProfileView.swift:109-112`) | nothing | partly | 🟡 | Allergies now writable (🔧 a1f7c48, CH-01) but the card is not tappable: editing them is Info tab → Client knowledge "Edit" (3 taps from the record). Tapping the card should open 4.4 |
 | Register visit (`:113-117`) | visit form, no booking (`ClientProfileViewModel.swift:76-78`), links itself to today's booking (🔧 f9afbbf) | yes | ✅ | |
-| Session plan card (`Clients/Profile/SessionPlanCard.swift:8-10`) | nothing | no | ⛔ | Comment says 4.8 does not exist yet; it does (`AgendaRoute.sessionPlan`, reached only from an appointment, `Appointments/AppointmentContentView.swift:277`). No way to start a plan for a client without an appointment. CH-11 open |
+| Session plan cards (`Clients/Profile/ClientPlansSection.swift`, `SessionPlanCard.swift`) | the plan (4.8, `ClientsRoute.sessionPlan`) | yes | 🔧 15bdb651 | Each plan card opens its plan, past plans fold under "Past plans", and the record menu has "New treatment plan" for a client with no appointment (CLI-07) |
 | Section picker History / Photos / Info / Documents (`ClientRecordSectionPicker.swift`) | switches the section | yes | ✅ | Menu at accessibility sizes |
 | Menu "Edit details" (`:169-172`) | 4.3 | yes | ✅ | |
-| Menu "New appointment" (`:173-176`) | 3.1 sheet with the client | yes | 🟡 | The most frequent action after a visit sits in the ⋯ menu; Info tab has it as "Book" |
+| Menu "New appointment" (`ClientProfileView.swift:240-243`) | 3.1 sheet with the client | yes | 🔧 f3ac4c15 | On a day with no visit "Book next visit" is now the record's primary action, so booking no longer hides in the ⋯ menu (CLI-20) |
 | Menu "Log a reaction" (`:177-180`, was "Report an incident") | 4.9 sheet, no visit | yes | ✅ | |
 | Menu "Export record" (`:181-184`) | 4.10 sheet | yes | ✅ | Same sheet as 4.3 "Export data" |
-| (missing) Record history 4.7 | - | - | ⛔ | `RecordRoute.history` is never built outside DEBUG (`Health/Support/HealthDebugRoute.swift`); its full-size photo viewer `PhotoDetailSheet` is reachable only there (`Records/History/RecordHistoryContentView.swift:27`). CH-05 open |
+| (missing) Record history 4.7 | - | - | ⛔ | 🔧 cf18835d did the full-size photo viewer from the record (CLI-09); left: `RecordRoute.history` is still built only on a DEBUG route (`Health/Support/HealthDebugRoute.swift`) (wave 5 AL-02) |
 | (missing) Session plan, No-show history, Health and consents in the menu | - | - | 💡 | Health folder is only behind Documents → bottom button |
 | Pull to refresh (`:129`) | reload | yes | ✅ | |
 States: loading - skeleton (`:83-93`) ✅ · error - "Try again" (`:75-81`) ✅ · missing (merged or deleted while open) - "This profile is no longer here / It may have been merged into another profile." with no button (`:69-74`) 🟡: no "Back to clients", and after a merge the kept profile is not linked · empty sections - each has its own line (below) ✅ · offline - n/a.
@@ -73,7 +73,7 @@ Copy issues: three labels for one Edit ("Edit", "Edit details", Info "Edit"); "N
 | Earlier visit cards (`:66-68`) | Visit details | yes | ✅ | A draft card opens the details, not the form: continuing a draft is one more tap (Visit details → Complete); `ClientProfileViewModel.continueRequest` (`:87-90`) has no caller |
 | Record pending row + "Fill in" (`TimelineBookingRow.swift:35-39`) | visit form for that booking | yes | ✅ | Only the chip is a button; the row itself is not |
 | Cancelled / No-show row (`:72-73`) | nothing | partly | 🟡 | No way to the appointment (rebook, message about the no-show) |
-| Incident row (`:74-76`, `Records/Components/IncidentRow.swift`) | nothing | partly | 🟡 | Incidents cannot be opened, followed up or closed from the timeline |
+| Incident row (`ClientHistorySection.swift:79-81`, `Records/Components/IncidentRow.swift`) | Incident detail sheet (`RecordSheet.incidentDetail`) | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | Photos without a visit card → Organize photos (`UnlinkedPhotosCard.swift:27-31`) | Organize sheet | yes | ✅ | |
 States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit sits right above).
 
@@ -83,7 +83,7 @@ States: empty - "No visits yet" with no action (`:21-27`) ✅ (Register visit si
 | Kind filter chips (`:51-68`) | narrow | yes | ✅ | |
 | Compare → pick two (`:71-92`, `:166-182`) | `PhotoCompareSheet` | yes | ✅ | |
 | Group header (`:105-118`) | Visit details | yes | ✅ | |
-| Photo tile (`:127-157`, tap `:166-169`) | the visit's details; nothing for a photo without a visit | no | ⛔ | No single-photo full-screen viewer (zoom, show the client, change visibility). CH-05 open |
+| Photo tile (`ClientPhotosSection.swift:130-161`, tap `:170-173`) | photo viewer (`Records/PhotoViewer/`), paging through the photos shown | yes | 🔧 cf18835d | Full screen with swipe and zoom, who can see it and Share with a consent, for photos with or without a visit (CLI-09) |
 States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 
 #### 4.1c Info section  (`Clients/Profile/Info/ClientInfoSection.swift`)
@@ -92,20 +92,20 @@ States: empty - "No photos yet" (`:29-32`) ✅ · none of a kind - one line ✅.
 | Details "Edit" (`:22-23`) | 4.3 | yes | ✅ | |
 | Phone / e-mail rows (`:44-49`) | selectable text only | partly | 🟡 | Not tappable to call, message or mail; the hero has Message and Call |
 | Next "Book" (`:25-26`) | 3.1 sheet with the client | yes | ✅ | |
-| Next tile (`:58-79`, `VisitTile.swift`) | nothing | no | ⛔ | Cannot open the upcoming appointment (reschedule, message, cancel). CH-11 open |
+| Next tile (`ClientInfoSection.swift:58-69`, `VisitTile.swift`) | the appointment (`AgendaRoute.appointment`) | yes | 🔧 f3ac4c15 | Opens the upcoming appointment (reschedule, message, cancel); "Nothing booked" stays a label (CLI-07) |
 | Client knowledge "Edit" (`:28-29`) | 4.4 | yes | ✅ | The only door to allergies editing |
 | Knowledge summary (`KnowledgeSummaryCard.swift`) | nothing | - | 🟡 | Tapping it should open 4.4 too |
-| Habits (`HabitsCard.swift`) | nothing | partly | 🟡 | "No-shows" row should open 4.11 |
+| Habits (`HabitsCard.swift`) | "No-shows" row → No-show history (4.11) | yes | 🔧 f3ac4c15 | The no-shows row opens their history when there is one (CLI-07) |
 States: no next booking - "Nothing booked" next to Book ✅.
 
 #### 4.1d Documents section  (`Clients/Profile/Documents/ClientDocumentsSection.swift`)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Consent row (`:50-54`) | 4.5 folder top, not that record (`onOpenHealth`) | partly | 🟡 | Should open its own record sheet |
-| Health form row (`:119-138`) | nothing | no | ⛔ | The answers she must read before a first visit are 2 more taps away (Manage → 4.5) and only the latest form shows there. CH-03 open (profile part) |
+| Health form row (`ClientDocumentsSection.swift:121-126`) | 4.5 on that form's answers (`ClientsRoute.health(formID:)`) | yes | 🔧 841d513a | Opens Health and consents on that form; with several, a menu there picks the one to read (CLI-08) |
 | Sharing card, Portfolio card (`:79-106`) | counts only | partly | 🟡 | No way to see or change which photos are shared or in the portfolio |
-| "Manage health and consents" (`:32-37`) | 4.5 push | yes | 🟡 | The only door to 4.5, at the bottom of the fourth section |
-| (dead code) `Profile/HealthConsentRow.swift` + `Support/ClientHealthSummary.swift`, `ClientProfileSnapshot.health` | never rendered | - | 💡 | Render it under the Important card as the visible door to 4.5, or delete it. CH-12 open |
+| "Manage health and consents" (`ClientDocumentsSection.swift:34-39`) | 4.5 push | yes | 🟡 | 🔧 841d513a made the form rows open 4.5 too (CLI-08); left: every door to 4.5 is still inside Documents, none in the record menu (wave 5 AL-02) |
+| (dead code) `HealthConsentRow`, `ClientHealthSummary`, `ClientProfileSnapshot.health` | removed | - | 🔧 b90544f1, 96722e98 | The unused row, summary and snapshot field are deleted (CLI-23) |
 States: each part has an empty line ✅.
 
 ### 4.2 New client  (`Clients/Form/NewClientView.swift`, `ClientFormFields.swift`, `ClientFormViewModel.swift`, `Support/ClientFormRules.swift`)
@@ -118,14 +118,14 @@ Taps from Home: 2 (Clients, Add) + typing.
 | "Import many at once" row (`:43-47`) | 4.6 Import sheet over this sheet | yes | ✅ | |
 | Name (`ClientFormFields.swift:19-25`) | - | yes | ✅ | |
 | WhatsApp + Confirm WhatsApp (`:26-38`) | normalized with the business region (`ClientFormRules.swift:183-188`) | yes | ✅ | Double entry kept on purpose (ruler 4). No country picker: a foreign client must be typed with +code, nothing says so |
-| E-mail + Confirm e-mail (`:42-60`) | - | yes | 🟡 | Required for a new client (`ClientFormRules.swift:69-72`), so a walk-in with no e-mail cannot be added by hand; the field prompt still says "Optional" and the type's doc comment says both are optional (`:11-14`). CH-07 open; ❓ owner (keep the double entry, but is e-mail required?) |
+| E-mail + Confirm e-mail (`ClientFormFields.swift`) | - | yes | 🔧 7228e03 | E-mail is optional for a new client and is confirmed only when typed (D62-2) (CLI-02) |
 | Duplicate notice → "Open existing profile" (`:86-94`) | 2.2: pushes the existing record (`ClientsTabView.swift:96-99`); 3.1: selects her (`NewAppointmentContent.swift:293-296`) | yes | ✅ | |
 | Tags + New tag (`ClientTagPicker.swift`) | saves a tag in the setup | yes | ✅ | |
-| Important to know note (`ClientNoteField.swift`) | - | yes | 🟡 | Prompt says "Sensitivities, preferences, …" while those now have their own lists in 4.4; allergies cannot be typed here at all, only after saving (ASSUMPTION-1 of flow-visit) |
+| Important to know note (`ClientNoteField.swift`) | - | yes | 🟡 | 🔧 dd5f89b6 rewrote the prompt to "Anything to keep in mind before each visit" (CLI-25); left: allergies can only be added after the first save (wave 5 AL-02) |
 | Free registrations note (`Shared/Registration/RegistrationLimitNote.swift`) | - | yes | ✅ | "x of 10 used" |
-| Save → paywall (`NewClientView.swift:74`) | `PaywallSheet` | partly | 🟡 | No `onDismiss`: after buying she must tap Save again, and nothing tells her (CH-15 open; import does it right) |
+| Save → paywall (`NewClientView.swift:80`) | `PaywallSheet`, `onDismiss` → `paywallClosed` | yes | 🔧 0b3c3a16 | A plan bought on the paywall continues the save by itself (CLI-13) |
 | Cancel (`:64-67`, `:130-132`) | discard dialog when dirty | yes | ✅ | |
-| (missing) "Save and book", "Send my booking link" | - | - | 💡 | Header comment (`:10-11`) says they wait for S6/S8; both exist now. CH-14 open |
+| "Save and book" (`NewClientView.swift:137-147`) | saves, then New appointment for her | yes | 🔧 f3ac4c15 | Offered when New client opens from the Clients tab; the booking link is shared from the empty list and a never-seen client's record (CLI-18) |
 | (missing) "From Contacts" for one client | - | - | 💡 | `CNContactPickerViewController` (already used by Import) fills name and number in one tap |
 States: saving - button disabled ✅ · error - alert "Nothing was saved. Check that your iPhone has space…" ✅ · validation - next to each field after the first Save ✅.
 Friction: five text fields before Save on the smallest path (name, phone ×2, e-mail ×2); birthday is not offered here (only in 4.3).
@@ -141,11 +141,11 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Fields, Birthday, Tags (`:143-151`) | - | yes | ✅ | |
 | "Stop online booking for Ana" toggle + reason (`ClientEditBookingSection.swift:24-48`) | saved, then sent to the server through the outbound queue | yes | 🔧 7a0ba0c | CH-02 fixed: `OnlineBookingStatusNote` shows waiting / failed with retry / "no phone, only in the app" (`:49-53`) |
 | Reminders and follow-ups toggle (`:54-61`) | saved | yes | ✅ | |
-| Archive / Restore (`ClientEditView.swift:164-176`) | confirm, save with the form, back to the list | partly | 🟡 | Silent no-op when another field is invalid (`ClientFormViewModel.swift:213-214`, `clientToSave` returns nil): the dialog closes and nothing happens. CH-17 open |
+| Archive / Restore (`ClientEditView.swift`) | confirm, save with the form, back to the list | yes | 🔧 0b3c3a16 | With another field invalid it now says "Fix the fields marked above" instead of doing nothing (`ClientFormViewModel.swift:229-236`) (CLI-11) |
 | Merge with a duplicate (`:177-180`) | Merge sheet (below) | yes | ✅ | |
-| Export data (`:181-185`) | 4.10 sheet | yes | 🟡 | Content gaps, see 4.10 (CH-09) |
-| Delete data (`ClientDeleteDataRow.swift`) | confirm, `ClientDataDeletionService` (vault cascade + server) | yes | 🟡 | Upcoming appointments are deleted too and the dialog does not say so; the client is not told her bookings are gone (CH-10 open) |
-| "Open existing profile" on a number clash | 2.2: pushes the other record (`ClientsTabView.swift:80`) · from another tab: pops back to the profile being edited (`ClientRecordScreen.swift:46`) | partly | 🟡 | CH-13 open |
+| Export data | 4.10 sheet | yes | 🔧 b509ce8f | The export now holds every health form with its answers, the patch tests and her preferences (D62-3) (CLI-06) |
+| Delete data (`ClientDeleteDataRow.swift`) | confirm, `ClientDataDeletionService` (vault cascade + server) | yes | 🟡 | 🔧 700eb84f: the dialog names how many appointments are still to come and the next, and says to cancel them first to tell her (CLI-12); left: the client is not e-mailed when her online bookings go (wave 5 SV-04) |
+| "Open existing profile" on a number clash | 2.2: pushes the other record · from another tab: opens the other record (`ClientRecordScreen.swift`) | yes | 🔧 09bbc339 | Opens the other client's record from any tab (CLI-04) |
 | Cancel (`:60-63`, `:232-234`) | discard dialog when dirty | yes | ✅ | |
 States: loading - skeleton ✅ · error - Try again ✅ · missing - text only (`:111-116`) 🟡 · save error - alert ✅.
 Friction: the destructive and rare actions (archive, merge, export, delete) sit under the everyday fields; fine. Editing the phone requires typing it twice again (on purpose).
@@ -155,7 +155,7 @@ Copy issues: "Export data" (here) vs "Export record" (record menu) for the same 
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Search + row (`:82-102`) | confirmation dialog | yes | ✅ | Candidates are all other clients alphabetically; likely duplicates (same name, same phone) are not put first |
-| "Merge profiles" (`:41`) | `mergeClient`, closes sheet and edit (`ClientsTabView.swift:81`) | yes | 🟡 | The merged profile's phone is dropped, so the next web booking from that number makes the duplicate again (CH-17 open) |
+| "Merge profiles" (`ClientMergeSheet.swift`) | "Choose what to keep" only on a real conflict, then `mergeClient` | yes | 🔧 e93ecbd | A phone, e-mail or birthday only one profile has is always kept; she chooses only when both differ (`Models/Client/ClientMerger.swift`) (CLI-03) |
 States: loading ✅ · empty "No other profiles" ✅ · error Try again ✅ · merge error alert ✅.
 
 ### 4.4 Client knowledge  (`Clients/Knowledge/ClientKnowledgeView.swift`, `ClientKnowledgeViewModel.swift`)
@@ -169,7 +169,7 @@ Taps from Home / appointment / client: 4 / 3 / 2 (Info, Edit)
 | Allergies list (first) with saved options and "+ Add" (`:128-141`) | rose chips on the record, appointment notice, Before you start, export | yes | 🔧 a1f7c48 | CH-01 fixed. "Add to allergies" from a web health-form answer is not done (optional) |
 | Sensitivities / Preferences / Recurring requests lists | same | yes | ✅ | |
 | Swipe delete / reorder (edit mode always on, `:146`) | - | yes | ✅ | |
-| Tap an entry to fix a typo | nothing | no | 🟡 | Delete and add again (CH-17 open) |
+| Tap an entry to fix a typo | the entry is a text field | yes | 🔧 8529f6f1 | Each entry is edited in place; an emptied entry drops on Done (CLI-17) |
 | Saved option chips / "+ Add" option sheet (`:192-203`, `:53-59`) | `OptionAddSheet` | yes | ✅ | |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |
 States: loading spinner ✅ · error Try again ✅ · missing text ✅ · save error alert ✅.
@@ -185,11 +185,11 @@ Taps from Home / appointment / client: 5 / 4 / 2 (Documents, Manage)
 | Health forms: "Add health form" (`ConsentsCard.swift:101-115`, `ClientHealthContentView.swift:105-117`) | record sheet as kind health form | yes | ✅ | |
 | Review line (`Components/HealthReviewLine.swift`) | text only | partly | 🟡 | "Review due" has no action next to it (add a new form) |
 | Health form / consent row (`Rows/ConsentRecordRow.swift`) | record sheet in edit mode | yes | ✅ | |
-| Answers section (`Cards/HealthHistoryCard.swift`) | latest client-sent or pre-D60 form, read-only | partly | 🟡 | Older forms unreachable (`ClientHealthViewModel.swift:117`); no "Add allergy" from an answer (CH-03 profile side, CH-01 optional part); heading "Answers recorded in the app" also for forms sent from the web (CH-16 open) |
+| Answers section (`Cards/HealthHistoryCard.swift`) | the form asked for, else the latest, read-only; a menu picks among several | partly | 🟡 | 🔧 841d513a made every form readable (CLI-08) and dd5f89b6 renamed the heading "Health form answers" (CLI-25); left: no "Add allergy" from an answer (wave 5 AL-02) |
 | Minor notice (`HealthHistoryCard.swift:18-21`) | text: "Note their consent in the Consents list" | partly | 🟡 | No button to add the guardian consent right there |
 | Consents: "Add consent" (`ClientHealthContentView.swift:127-132`) | record sheet, kind treatment | yes | ✅ | |
 | Patch test log: "Record patch test" (`Cards/PatchTestCard.swift:63-77`) | Patch test sheet | yes | ✅ | |
-| Patch test row (`Rows/PatchTestRow.swift`) | nothing | no | ⛔ | Cannot edit, delete or record the result 48 h later; default result is "No reaction" (`Support/PatchTestDraft.swift:14`), so a test written before the reading is recorded as clear. CH-08 open |
+| Patch test row (`Rows/PatchTestRow.swift`) | Patch test sheet in edit mode | yes | 🔧 30a3fdc, 8006723 | A saved test opens to be changed, for example the result read 48 h later, and a new one starts with no result chosen; there is no delete (CLI-05) |
 | "Send health form" (record menu, D62-6) | client message sheet, the client's own form link (`ClientLinkService.formLink`) | yes | ✅ | 🔧 6346e625; with no link from a booking-page visit the sheet says so and sends nothing |
 States: loading skeleton ✅ · load error with Try again (`:79-99`) ✅ · empty lines per folder ✅ · sheet error kept above the content ✅.
 Friction: buried two levels deep; no primary action.
@@ -200,17 +200,17 @@ Copy issues: `health.forms.empty`, `health.consent.empty`, `consent.signed.subti
 |---|---|---|---|---|
 | Kind chips (`:83-95`) | kind | yes | ✅ | |
 | Label, Signed + date, Note (`:29-37`, `:98-114`) | - | yes | ✅ | |
-| "Add photo" (`:136-140`) | `PhotosPicker`, library only | partly | ⛔ | No camera and no document scan: to keep a signed paper she first photographs it with the system Camera, so the clinical paper sits in her personal (often iCloud) photo library, against docs/06. `VNDocumentCameraViewController` behind a Manager. CH-06 open |
+| "Scan paper" / "Add photo" (`ConsentRecordSheet.swift:162-169`) | VisionKit document camera (`Managers/Documents/`), or `PhotosPicker` | yes | 🔧 9eb4d628 | The signed paper is scanned straight into the record, one page as a photo, several as a PDF, never through her photo library (CLI-15) |
 | "Choose file" (`:141-145`) | `fileImporter` | yes | ✅ | |
 | Document preview (`Components/ConsentDocumentPreview.swift`) | inline only | partly | 🟡 | No full screen, zoom or share |
 | Visit picker (`:152-172`) | links the paper to a visit | yes | ✅ | |
 | Delete (`:180-186`, dialog `:62-68`) | deletes | yes | ✅ | |
-| Close (`:22-26`) | dismiss, unsaved changes lost silently | partly | 🟡 | CH-17 open; other forms ask "Discard?" |
+| Close | asks "Discard?" when the sheet has changes | yes | 🔧 9eb4d628 | Close on a filled sheet asks first, like the other forms (CLI-15) |
 | Save (`:197-202`) | saves, closes | yes | ✅ | |
 Copy issues: the Save button reads "Save consent" and the delete button "Delete consent" even when the kind is "Health form" (`consent.save`, `consent.delete`); the title already follows the kind.
 
 #### 4.5b Patch test sheet  (`Health/Sheets/PatchTestSheet.swift`, `PatchTestViewModel.swift`)
-Create only (`PatchTestViewModel.swift`): product, area, date, hours watched, result chips, notes, Save. 🟡: no "waiting for the result" state, no edit (CH-08). Close discards silently.
+Create and edit (`PatchTestViewModel.swift`): product, area, date, hours watched, result chips, notes, Save. 🔧 30a3fdc, 8006723: the result starts unchosen and a saved test reopens here to be changed (CLI-05). 🟡 left: Close discards silently.
 
 ### Visit details  (`Records/Visit/VisitDetailContentView.swift`, `VisitPhotosCard.swift`, `VisitFieldsCard.swift`, `VisitLinksCard.swift`, `VisitDetailViewModel*.swift`)
 Reached from: History cards, Photos group headers and tiles, and the visit form's Saved step.
@@ -222,9 +222,9 @@ Taps from Home / appointment / client: 3 / 2 / 1
 | Header "Set visit day" (`VisitDetailHeader.swift`, menu `:189-191`) | Visit day sheet | yes | ✅ | |
 | Add photo (`VisitPhotosCard.swift:35-39`) | the whole visit form (`openFlow`) | yes | 🟡 | Opens the full form for one photo |
 | Compare before and after (`:40-46`) | compare sheet | yes | ✅ | |
-| Photo tile (`:57-72`) | nothing | no | ⛔ | No full-size viewer, no visibility change (share with client / portfolio) on a locked visit. CH-05 open |
+| Photo tile (`VisitPhotosCard.swift:59-64`) | photo viewer | yes | 🔧 cf18835d | Full-size viewer with zoom, who can see it and Share with a consent, also on a locked visit (CLI-09) |
 | Fields card (`VisitFieldsCard.swift`) | read | yes | ✅ | |
-| Incident row (`VisitLinksCard.swift:28-30`) | nothing | partly | 🟡 | |
+| Incident row (`VisitLinksCard.swift:31-33`) | Incident detail sheet | yes | 🔧 d7eba0d | Opens the note read only, with its follow-up switch, Message and Book a check visit (CLI-14) |
 | "Log a reaction" (`:36-40`, was "Note an incident") | 4.9 tied to this visit | yes | ✅ | |
 | Document row (`:57-77`) | nothing | no | 🟡 | The signed paper of this visit cannot be opened from here |
 | Complete information (`:143-149`, `:237-243`) | the form (draft/open) or a logged correction (locked) | yes | ✅ | |
@@ -241,7 +241,7 @@ Reached from: record menu and Visit details, both "Log a reaction" (CLI-25).
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | What happened, area, severity, what you did, notes | - | yes | ✅ | |
-| "Follow up with the client · Reminds you to check in tomorrow" (`:157-162`) | stored as `Incident.needsFollowUp` | no | ⛔ | Nothing reads `needsFollowUp` (only `Support/IncidentRules.swift:26` writes it): no reminder, no follow-up queue item. The switch promises something that never happens (records-treatment audit; still open) |
+| "Follow up with the client" (`IncidentContentView.swift:160-166`) | stored as `Incident.needsFollowUp`, generic reminder tomorrow | yes | 🔧 d7eba0d | Saving with it on asks the check-in reminder for tomorrow when alerts are allowed, and the row shows "To follow up" (CLI-14) |
 | Saved → "Book a check visit" | 3.1 with a reaction-check prefill (🔧 d7cbba0) | yes | ✅ | |
 | Saved → Done | closes | yes | ✅ | |
 Copy issues: title "Log a reaction" while the entry points say "incident"; `incident.saved.message` "…It cannot be edited." while `incident.lockNote` says it locks after 24 hours: one of them is wrong.
@@ -254,7 +254,7 @@ Taps from client: 2 (menu, Export record) + Export + Share.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Copy for: client / health professional (`:101-114`) | options | yes | ✅ | |
-| Include: health, consent, treatments, photos, internal notes (`:146-189`) | options | partly | 🟡 | The PDF has no health forms she or the client filled in (answers), no patch tests, no preferences or recurring requests (`RecordExportContent.swift:10-34`); for a data request (GDPR copy) the client's own submitted form is missing. CH-09 open; ❓ owner (legal content of a client copy) |
+| Include: health, consent, treatments, photos, internal notes | options | yes | 🔧 b509ce8f | The PDF now holds every health form with its answers, the patch tests, preferences and recurring requests (`Records/Support/RecordExportContent.swift`, D62-3) (CLI-06) |
 | Period chips (`:87-91`) | options | yes | ✅ | |
 | Share (`:228-232`) | system share sheet; file deleted after | yes | ✅ | |
 | "Back to profile" (`:233-235`, `:250-252`) | dismiss | yes | ✅ | |
@@ -268,10 +268,10 @@ Next step shown: "Open WhatsApp" / "Share message" (`:124-138`) - ✅
 Taps from client: 1 + typing + 1.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Text field (`:93-95`) | prefilled "Hi {name}! " for `.general` (`ClientMessageComposer.swift:26-28`) | partly | 🟡 | From the record she cannot pick one of her quick replies (3.6 can, `Appointments/Message/MessageClientViewModel.swift`); she types every message from scratch. The general message never carries her booking link or the client's own link |
+| Text field | prefilled "Hi {name}! " for `.general`, or one of her quick replies | yes | 🔧 52be3f6b | Her quick replies that need no visit sit above the text as chips, filled in for this client with her booking link (CLI-21) |
 | Open WhatsApp (`:124-138`) | `MessageService.send` → wa.me / sms / share | yes | ✅ | |
 | Opened / share fallback (`:106-122`) | confirmation line, `ShareFallbackCard` | yes | ✅ | Sheet stays open after WhatsApp opened; Close is the only way out (fine) |
-| Hero "Message" hidden without a phone (`ClientProfileViewModel.swift:71-73`) | - | partly | 🟡 | The sheet itself supports "Share message" without a number, but the record hides the button |
+| Hero "Message" (`ClientProfileViewModel.swift:70-73`) | client message sheet, also without a phone | yes | 🔧 52be3f6b | The button always shows; without a number the sheet shares the text another way (CLI-21) |
 States: loading ✅ · missing ✅ · error Try again ✅.
 Copy issues: the field label is "Message" (`messageClient.replies`) right under the title "Message Ana".
 
@@ -287,10 +287,10 @@ Phone contacts (owner bug 2026-11-26, CLI-26): tapping Done in the system picker
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Health form sent | stored on the client (`MailboxService`); Alerts card "Added to your clients' records: N" + Done (`:25-38`); a notification tap opens the client (🔧 7f99c60) | partly | 🟡 | The card names no client and links to nobody although `HealthFormImport` has the client id; on the record the form row is not tappable (4.1d). CH-03 open |
-| Check-in (feeling, note, photo; "reports a reaction") | Alerts card with only "Handled" (`:43-54`) | no | ⛔ | No client name, no "Open record", no "Log a reaction" with the note and photo, no "Message"; the photo lives in memory and is gone after Handled (`:75-87`). CH-04 open |
-| Copy / deletion request | Alerts card "Export or delete the data from the client's profile, then mark this as handled" (`:107-115`) | partly | 🟡 | No button to the matched client's Export / Delete; she searches by hand. CH-04 open |
-| Unmatched / unopened | Dismiss only | partly | 🟡 | "Dismiss" on an unmatched form deletes it (home-inbox audit) |
+| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening her Health and consents (`MailboxFormCards.swift:10-43`); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
+| Check-in (feeling, note, photo; "reports a reaction") | Alerts card naming the client and visit, with Log a reaction and Book a check visit for a reaction, Message, Open record and Handled (`MailboxCheckinCard.swift`) | partly | ⛔ | 🔧 b509ce8f did the client name, Log a reaction, Message and Open record; left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled drops it and its photo without asking (wave 5 FT-10) (CLI-01) |
+| Copy / deletion request | Alerts card naming the matched client, with Export, Delete data, Open record, Tell and Mark as handled (`MailboxRequestCard.swift`) | yes | 🔧 b509ce8f | Leads to the matched client's Export or Delete; without a match she chooses the client (CLI-10) |
+| Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxFormCards.swift:47-86`) |
 
 ---
 
@@ -299,7 +299,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Cards/MailboxAlertCards.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left (wave 5 sweep, docs/plans/wave-5.md): what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking | clients.md |
+| CLI-01 | Clients | Check-in from the web lands as an Alerts card with only "Handled": no client name, no "Open record", no "Log a reaction" prefilled with her note, and the photo is gone after Handled (`Alerts/Cards/MailboxAlertCards.swift:43-54,75-87`). What the client sent never reaches the record (CH-04) | P1 | 🟡 the card names the client and offers Log a reaction and Open record (b509ce8f); left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled deletes it and its photo without asking (wave 5 FT-10) | clients.md |
 | CLI-02 | Clients | New client requires phone AND e-mail, while the field says "Optional" and the rule's doc comment says optional (`Clients/Support/ClientFormRules.swift:11-14,56-78`, `clientForm.email.prompt`). The confirm-phone / confirm-e-mail double entry stays on purpose. Decide whether e-mail is required (CH-07) | P1 | 🔧 7228e03 (D62-2: e-mail optional, confirmed when typed) | clients.md |
 | CLI-03 | Clients | Merge drops the merged profile's phone: she ends up with one client and one number fewer (CH-17) | P1 | 🔧 e93ecbd (asks only on a real conflict) | clients.md |
 | CLI-04 | Clients | "Open existing client" from a duplicate warning opened from another tab only pops back, it never opens the other client (`Shared/ClientRecord/ClientRecordScreen.swift:46`, CH-13) | P1 | 🔧 09bbc339 (Open existing client opens her record from any tab) | clients.md |
@@ -310,7 +310,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-09 | Clients | No photo viewer: photo tiles open the visit or nothing (`ClientPhotosSection.swift:166-169`, `VisitPhotosCard`); `PhotoDetailSheet` only exists inside `RecordRoute.history`, which no screen builds (CH-05) | P2 | 🔧 cf18835d (photo viewer: full screen, swipe, zoom, who can see it, Share with a consent, never the camera roll) | clients.md |
 | CLI-10 | Clients | Data request card in Alerts has no button to the matched client's Export or Delete: she searches by hand (`MailboxAlertCards.swift:107-115`, CH-04) | P2 | 🔧 b509ce8 (flow-mailbox: the data request card names the matched client and leads to their Export or Delete) | clients.md |
 | CLI-11 | Clients | Archive is a silent no-op when another field of the form is invalid (`Clients/Form/ClientFormViewModel.swift:213-214`, CH-17) | P2 | 🔧 0b3c3a16 | clients.md |
-| CLI-12 | Clients | "Delete her data" does not say she still has upcoming appointments, nor what happens to them (CH-10) | P2 | 🔧 700eb84f (names how many are still to come and the next; they are deleted with her data without telling her, so cancel them first to let her know) | clients.md |
+| CLI-12 | Clients | "Delete her data" does not say she still has upcoming appointments, nor what happens to them (CH-10) | P2 | partly 🔧 700eb84f (names how many are still to come and the next; they are deleted with her data without telling her, so cancel them first to let her know); left: the server deletes her clients' future online bookings with no e-mail to the client (wave 5 SV-04, journeys J4 step 6) | clients.md |
 | CLI-13 | Clients | Paywall on the 11th client: dismissing after buying does not retry the save; she must tap Save again and does not know (`Clients/Form/NewClientView.swift:74`, CH-15) | P2 | 🔧 0b3c3a16 (a plan bought on the paywall continues the save) | clients.md |
 | CLI-14 | Clients | Incident "Follow up" toggle is stored and never read anywhere (`Records/Incident/IncidentContentView.swift:157-162`, only written in `IncidentRules.swift:26`): no reminder, no list, no badge | P2 | 🔧 d7eba0d (Follow up: chip on the row, Incident detail toggle, generic reminder tomorrow 10:00) | clients.md |
 | CLI-15 | Clients | Consent / paper form sheet: photo library only, no camera or document scan (`ConsentRecordSheet.swift:136-146`, CH-06); Close discards a filled sheet without asking | P2 | 🔧 9eb4d628 (Scan paper with the document camera, one page a photo, several a PDF; Close asks first) | clients.md |
@@ -323,7 +323,7 @@ Wave 1 already fixed, not repeated below: allergies kept and shown everywhere (C
 | CLI-22 | Clients | Search on "All" never finds archived clients and says nothing (`ClientListFilter.swift:33`); "no matches" has no "Clear search" | P3 | 🔧 b90544f1 | clients.md |
 | CLI-23 | Clients | Dead code: `HealthConsentRow`, `ClientHealthSummary`, `clientProfile.record.*.detail` and `clientProfile.record.history*` keys have no reader (CH-12) | P3 | 🔧 b90544f1, 96722e98 | clients.md |
 | CLI-24 | Clients | Row swipe / long-press actions (Call, Message, New appointment) with native `swipeActions` / `contextMenu` | P3 | 🔧 17e705ff, f3ac4c15 (Book, Message, Call as swipe actions and long-press menu; archived rows have none) | clients.md |
-| CLI-25 | Clients | Copy for the copywriter: three labels for Edit; "New appointment" vs "Book"; "Report an incident" / "Log a reaction" / "Note an incident"; "Client knowledge"; "her/she" for the client in `clientKnowledge.allergies.footer`, `health.forms.empty`, `health.consent.empty`, `consent.signed.subtitle`, `exportRecord.audience.doctorHint`, `exportRecord.footer`; "Back to profile" from Edit; "Complete information"; `incident.saved.message` vs lock note; "Message" label under "Message Ana"; `clientForm.note.prompt`, `clientForm.error.save`; "Save consent" / "Delete consent" on health forms; `health.section.answers` (CH-16) | P3 | partly done in w3-work (Edit, New appointment / Book, one "Log a reaction", `incident.saved.message`); 🔧 dd5f89b6 (rest: "What you remember", "Complete or correct", "Save form" / "Delete form", `health.section.answers`, `clientForm.note.prompt`, `clientForm.error.save`, Export "Done", `incident.lockNote` for D70; the her/she keys already read "the client" / "they"); copywriter review pending | clients.md |
+| CLI-25 | Clients | Copy for the copywriter: three labels for Edit; "New appointment" vs "Book"; "Report an incident" / "Log a reaction" / "Note an incident"; "Client knowledge"; "her/she" for the client in `clientKnowledge.allergies.footer`, `health.forms.empty`, `health.consent.empty`, `consent.signed.subtitle`, `exportRecord.audience.doctorHint`, `exportRecord.footer`; "Back to profile" from Edit; "Complete information"; `incident.saved.message` vs lock note; "Message" label under "Message Ana"; `clientForm.note.prompt`, `clientForm.error.save`; "Save consent" / "Delete consent" on health forms; `health.section.answers` (CH-16) | P3 | 🔧 w3-work (Edit, New appointment / Book, one "Log a reaction", `incident.saved.message`) + dd5f89b6 (rest: "What you remember", "Complete or correct", "Save form" / "Delete form", `health.section.answers`, `clientForm.note.prompt`, `clientForm.error.save`, Export "Done", `incident.lockNote` for D70; the her/she keys read "the client" / "they"); copywriter pass f86406b0 | clients.md |
 | CLI-26 | Clients | Import from phone contacts did nothing: Done in the system picker closed the whole import sheet (picker embedded as SwiftUI sheet content) | P0 | 🔧 flow/w5-importfix (UIKit host presents the picker; unit + real-picker UI test; device UI run pending "Enable UI Automation") | clients.md |
 
 ## Not covered

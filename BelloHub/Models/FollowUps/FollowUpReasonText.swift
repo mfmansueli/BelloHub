@@ -23,7 +23,7 @@ struct FollowUpReasonText {
             let open = formatters.list(steps.map(stepName))
             return text(LocalizedStringResource(
                 "followUpQueue.reason.unfinished",
-                defaultValue: "\(BidiIsolate.wrap(service)): you chose Finish later. Still open: \(open)."
+                defaultValue: "\(BidiIsolate.wrap(service)): the record is unfinished. Still open: \(open)."
             ))
         case let .postVisit(start, service):
             let day = formatters.weekdayDayMonth(start)

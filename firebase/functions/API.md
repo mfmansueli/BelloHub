@@ -656,6 +656,8 @@ cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */;
                           res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
 markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
+closeBookingByOwner:      req { bookingId: string; outcome: "completed" | "noShow" | "reopened" }
+                          res { status: "completed" | "noShow" | "confirmed" }
 restoreBookingByOwner:    req { bookingId: string }                                       res { status: "confirmed" }
 updateBookingByOwner:     req { bookingId: string; serviceName: string; serviceId?: UUID; serviceMinutes: number;
                                 addOns?: { id: UUID; name: string; minutes: number }[]; guestCount?: number;
@@ -684,6 +686,22 @@ confirmed"): the client said yes to her and she marks it in the app; the booking
 `confirmedBy: "professional"`) as if the client had confirmed on her page, so Bk-9 shows "You will be there". Only a
 `confirmed` booking of hers that has not ended (`BOOKING_NOT_ACTIVE` otherwise); idempotent (the first instant stays);
 `lastClientAction` is untouched, so no push goes back to her.
+
+`closeBookingByOwner` (JOURNEY-04): her close of a link visit reaches the server, so the client's page says what she
+decided instead of reading "completed" from the clock. `completed` (Mark completed, a close in Visits to close) and
+`noShow` (she marked the client did not come) set the booking's `status` to that value; `reopened` (her undo, right after
+it) puts a `completed` or `noShow` booking back to `confirmed`. **Stored: `status` and `updatedAt`, nothing else**: no
+reason, note, record, product, photo or anything from her client's file (docs/06); the call carries only the booking id
+and the outcome. Rules: only her own booking (`NOT_FOUND` otherwise, also after `purgeAt`); `completed` and `noShow`
+take a `confirmed`, `completed` or `noShow` booking at any time (she knows whether the visit happened; she may correct
+one into the other), and `reopened` a `completed`, `noShow` or already `confirmed` one; a `pendingApproval`,
+cancelled or declined booking is `BOOKING_NOT_ACTIVE`. A `reopened` visit that has not ended yet is checked against her
+calendar as `restoreBookingByOwner` does (`CONFLICT` when its time was taken meanwhile). Idempotent: the same outcome
+again answers the same `status` (a replay from the app's queue). A `noShow` here is the visit's state only: the
+client's count stays with `markNoShow` (per phone; its `mark` with `bookingId` also sets `noShow`, for older apps) and
+`reopened` never removes a mark (`markNoShow` `unmark` does). No e-mail, no push to her (`lastClientAction` is
+untouched); limit `ownerCalls`; logs the uid, the booking id and the outcome; no audit document. Until SV-01 ships the
+rules, the deployed call answers `TRY_AGAIN` (the contract was committed first, wave 5 CL-02).
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
@@ -920,7 +938,7 @@ Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` 
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`
-`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
+`cancelBookingByOwner` `moveBookingByOwner` `restoreBookingByOwner` `updateBookingByOwner` `closeBookingByOwner` `markClientConfirmed` `suggestBookingTime` `mintManageLink` `offerWaitlistSlot` `removeWaitlistEntry` `markNoShow`
 `registerManualBooking` `setOnlineBookingStopped` `setHoldNewClients` `publishPortal` `getMailboxItem` `acknowledgeMailboxItem` `registerDevice` `unregisterDevice`
 `setNotificationPrefs` `deleteClientServerData` `previewAccountDeletion` `deleteAccount`
 

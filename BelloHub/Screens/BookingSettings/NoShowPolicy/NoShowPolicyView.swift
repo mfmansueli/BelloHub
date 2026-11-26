@@ -112,7 +112,7 @@ struct NoShowPolicyView: View {
                 ToggleRow(
                     title: LocalizedStringResource(
                         "noShowPolicy.counts.late.title",
-                        defaultValue: "Cancelled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
+                        defaultValue: "Canceled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
                     ).resolved(in: locale),
                     subtitle: text("noShowPolicy.counts.late.subtitle"),
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),

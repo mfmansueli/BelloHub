@@ -117,7 +117,7 @@ struct PreVisitChecksCard: View {
             let list = formatters.list(matches.map(matchText))
             return Line(id: "contraindications", tone: .warning, text: text(
                 "preVisit.contra.warning",
-                "You flagged this for \(service). On the health form: \(list)."
+                "On the health form: \(list). You flagged this for \(service)."
             ))
         }
     }
@@ -129,10 +129,10 @@ struct PreVisitChecksCard: View {
         let date = formatters.recentDate(signed, now: now)
         if checklist.healthFormReviewDue {
             return Line(id: "healthForm", tone: .warning, text: text(
-                "preVisit.form.due", "Health form signed \(date). It is time to ask her to review it."
+                "preVisit.form.due", "Health form filled in \(date). It is time to ask for a review."
             ))
         }
-        return Line(id: "healthForm", tone: .good, text: text("preVisit.form.signed", "Health form signed \(date)."))
+        return Line(id: "healthForm", tone: .good, text: text("preVisit.form.signed", "Health form filled in \(date)."))
     }
 
     private var consentLine: Line {
@@ -140,7 +140,7 @@ struct PreVisitChecksCard: View {
             return Line(id: "consent", tone: .neutral, text: Text("preVisit.consent.none"), action: .consent)
         }
         let date = formatters.recentDate(signed, now: now)
-        return Line(id: "consent", tone: .good, text: text("preVisit.consent.signed", "ConsentRecord signed \(date)."))
+        return Line(id: "consent", tone: .good, text: text("preVisit.consent.signed", "Consent signed \(date)."))
     }
 
     private var patchTestLine: Line {

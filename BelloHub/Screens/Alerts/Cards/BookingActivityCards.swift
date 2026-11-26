@@ -109,8 +109,8 @@ struct BookingActivityCards: View {
         switch item.kind {
         case .booked: return LocalizedStringResource("alerts.activity.booked", defaultValue: "\(who) booked online")
         case .cancelled:
-            return LocalizedStringResource("alerts.activity.cancelled", defaultValue: "\(who) cancelled")
-        case .moved: return LocalizedStringResource("alerts.activity.moved", defaultValue: "\(who) moved the visit")
+            return LocalizedStringResource("alerts.activity.cancelled", defaultValue: "\(who) canceled")
+        case .moved: return LocalizedStringResource("alerts.activity.moved", defaultValue: "\(who) rescheduled")
         case .confirmed:
             return LocalizedStringResource("alerts.activity.confirmed", defaultValue: "\(who) confirmed")
         case .late: return LocalizedStringResource("alerts.activity.late", defaultValue: "\(who) is running late")
