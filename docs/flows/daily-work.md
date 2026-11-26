@@ -109,7 +109,7 @@ Taps from Home / appointment / client: 1 + choices / - / 2 (profile menu > Book)
 | Cancel | dismisses, no "discard?" (`:73`) | yes | 💡 | a half-filled appointment is lost on a swipe |
 | Confirmation: WhatsApp / iMessage-SMS / Share message / Done | opens the chat with the confirmation, logs it (`BookingConfirmationView.swift:173-241`) | yes | ✅ | Share is not logged as a sent message |
 States: loading - nothing until loaded (no skeleton); error - "We could not read your clients and services..." with Try again (`NewAppointmentContent.swift:89`); empty clients - "No clients yet. Add the first one." plus New client (`NewAppointmentClientCard.swift:25`); no free time - "No free times this day..." / "No free days in the coming weeks." (`SchedulingTimeSection.swift:47, 82`); incomplete health context - info notice (`:232`); save error - inline (`:246`); done - confirmation screen; offline - saved locally, registration queued (`NewAppointmentViewModel.swift:251`).
-Friction: no "Repeat" for a series ("every 4 weeks, 6 times"): each session is booked one by one, and nothing links the visits to a treatment plan (CA-02, see 4.8). No private note field although the appointment shows a "Private note" card (CA-10 open, `Appointments/Components/AppointmentExtrasCard.swift:27`). Order of sections puts the visit type before the service; for most visits she only needs client, service, time.
+Friction: no "Repeat" for a series ("every 4 weeks, 6 times"): decided as treatment plans (WORK-18), each session booked from its plan with the day prefilled; "Treatment plan" (menu picker) puts the visit in one of the client's running plans (🔧 15bdb651, see 4.8). No private note field although the appointment shows a "Private note" card (CA-10 open, `Appointments/Components/AppointmentExtrasCard.swift:27`). Order of sections puts the visit type before the service; for most visits she only needs client, service, time.
 Copy issues: visit type "New treatment" is the default even for a regular client's usual visit; "Check after a reaction" wording to review (organizer tone); `newAppointment.booked.title` default value says "Appointment booked!" while the catalog says "Appointment booked." (`BookingConfirmationView.swift:37`).
 
 ## Appointment and its sheets
@@ -128,7 +128,7 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Pre-visit checks card | lines only (`Components/PreVisitChecksCard.swift:65`) | informs | 🟡 | "No health form on record yet" / "No consent on record yet" / "No patch test on record" offer no step (send the form link, record consent, record a patch test) |
 | Reminder: "I sent it" / "Remind again" | marks / 3.6 Message (`:244, 253`) | partly | 🟡 | CA-13 open: no "She confirmed" for a WhatsApp yes; the visit says "No answer from the client yet" forever |
 | Previous visit card | Visit details (`:102-106`) | yes | ✅ | |
-| Treatment plan row | 4.8 (`:275-280`) | only if a plan exists | ⛔ | CA-02: no way to create a plan anywhere |
+| Treatment plan row | 4.8 (`AppointmentContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): "Legs, session 3 of 6" for a visit in a plan; for a visit in none while the client has a plan running, "next is session n of N"; opens the plan |
 | No-show history row | 4.11 (`:281-286`) | yes | ✅ | shown after a no-show or when something counts |
 | Primary / quick tiles / text links | Before you start, Mark completed, Message, Running late, Reschedule, No-show, Cancel, Register / Continue / Open record (`:328-342`) | yes | 🔧 | 07eb910: Register from 60 min before (CA-05) |
 | Mark completed | completes, then "Register this visit now?" Register now / Later (`:40-49`, `AppointmentViewModel.swift:138-152`) | yes | 🟡 | no undo of a mistaken Mark completed (CA-12) |
@@ -148,7 +148,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Important (allergies, note, sensitivities, preferences) | informs (`:122-155`) | yes | ✅ | not tappable to edit (Client knowledge is two screens away) |
-| Plan row | 4.8 (`:157-184`) | only if a plan exists | ⛔ | CA-02 |
+| Plan row | 4.8 (`BeforeYouStartContentView.swift` plan row) | yes | 🔧 | 15bdb651 (w4-plans): the visit's own session, or the next one of the running plan |
 | Last visit (with photos) / last booking | Visit details (`:89-98`) | yes | ✅ | |
 | Checks card | lines only (`:99`) | informs | 🟡 | same as 3.2 |
 | Open health and consent | 4.5 push (`:102`) | yes | ✅ | |
@@ -253,19 +253,20 @@ Friction: none beyond the missing reschedule.
 Copy issues: none.
 
 ### 4.8 Treatment plan  (Appointments/SessionPlan/)
-Reached from: Appointment and Before you start rows, only when a plan already exists (`AppointmentContentView.swift:275`, `BeforeYouStartContentView.swift:88`).
-Purpose: follow a series of sessions toward one goal.
-Next step shown: "Save plan" (`SessionPlanContentView.swift:169`) - ⛔ unreachable to create
-Taps from Home / appointment / client: - / 1 (only with a plan) / none (the profile card is not tappable, `Clients/Profile/SessionPlanCard.swift:8-9`)
+Reached from: the client record's menu "New treatment plan" and its plan cards (`Clients/Profile/ClientPlansSection.swift`), the Appointment and Before you start plan rows, the visit details plan row (`Records/Visit/VisitPlanRow.swift`); routes `ClientsRoute.sessionPlan` / `AgendaRoute.sessionPlan(clientID:planID:)` - 🔧 15bdb651 (w4-plans, WORK-01)
+Purpose: keep a series of sessions of one service with a client (how many, how far apart, her notes) and book the next one; an organizer, never a protocol (D62-9).
+Next step shown: a new plan - "Save plan"; a running plan with the form saved - "Book session n" (New appointment with the plan's service, the plan and the day its interval gives); every session done - "Mark as finished"; ended - "Resume plan" - 🔧 15bdb651
+Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (menu > New treatment plan)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Name, sessions stepper, interval stepper | draft (`:54-93`) | yes | ✅ | |
-| Remind me to rebook | stored, read by nothing (`SessionPlan.swift:16`, no reader) | no | ⛔ | CA-02 |
-| Timeline | progress counts completed visits with `sessionPlanID`, which production code never sets (`BelloHub/Models/Agenda/SessionPlanProgress.swift:37`) | no | ⛔ | stays at session 1 forever |
-| Start a new plan | resets the draft (`:67`) | yes | ✅ | |
-States: load and save errors - inline; saved - button reads "Saved".
-Friction: the feature cannot start: CA-02 open (P1). Needs an entry on the client profile and on New appointment ("part of plan X"), and the link from visits to the plan.
-Copy issues: "Treatment plan" (screen) vs "session plan" (code and specs); `sessionPlan.name.prompt` "Skin barrier repair" is aesthetic-health specific for a lash or nail professional.
+| Service (menu picker, "No service"), name (optional), sessions, time between sessions, sessions done before, notes (sealed), Remind me to rebook | draft (`SessionPlanFormFields.swift`) | yes | 🔧 | 15bdb651: the weeks start at the service's own follow-up interval when it has one; the app proposes no number of its own |
+| Remind me to rebook | a due session with nothing booked becomes the client's return in To reach out (`SessionPlanRebook`, `FollowUpPlanner`, reason `planSessionDue`), "Book" opens New appointment in the plan | yes | 🔧 | 15bdb651; Home's queue count and Alerts read the same queue; the local "returns due" notification and the client list's "due" filter do not read plans yet |
+| Timeline | done (completed bookings and finalized records linked to the plan, one visit once), booked, next, later ("Around 12 May") (`SessionPlanTimelineCard.swift`) | yes | 🔧 | 15bdb651: sessions done before the plan count first, with no date |
+| Book session n | New appointment with service, plan and day (a past day opens today) | yes | 🔧 | 15bdb651 |
+| ... menu: Mark as finished / Stop plan (confirmation) / Resume plan | stores the ending (`SessionPlanRules.ended/resumed`) | yes | 🔧 | 15bdb651: an ended plan sends no reminder and is not offered when booking; its visits stay |
+States: loading / error - `VisitStateView` with Try again; missing plan - "Plan not found"; save error - inline with Dismiss; saved - "Saved" until the next edit; all done / ended - info notice with its one action.
+Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can); Export all (PRIV-04) has no plans yet.
+Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; tr and ar titles without a clinical word); copywriter review pending (docs/agent-notes/w4-plans.md).
 
 ## Visit record flow
 
@@ -368,14 +369,14 @@ Taps from Home / appointment / client: 1 / - / -
 | Set aside: Bring back | restores (`FollowUpRowCard.swift:61`) | yes | ✅ | |
 | Pull to refresh | (`:54`) | yes | ✅ | |
 States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - inline (`:71`).
-Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.
+Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02, 🔧 15bdb651: a plan's session due is a return); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.
 Copy issues: `followUps.empty.message` speaks only of return dates although the queue also holds reminders and birthdays; `followUpQueue.reason.unfinished` "you chose Finish later" (no such button); "To reach out" (title) vs "follow-ups" (empty state).
 
 ## Backlog items
 
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
-| WORK-01 | Treatment plan | A treatment plan cannot be created anywhere, visits never link to it, progress stays at session 1 and "Remind me to rebook" is read by nothing (CA-02); add Create plan on the client and "part of plan" on New appointment | P1 | open | docs/flows/daily-work.md |
+| WORK-01 | Treatment plan | A treatment plan cannot be created anywhere, visits never link to it, progress stays at session 1 and "Remind me to rebook" is read by nothing (CA-02); add Create plan on the client and "part of plan" on New appointment | P1 | 🔧 15bdb651 (w4-plans: create from the record, link on New appointment and the visit form, progress, Book session n, rebook reminder in the queue, finish / stop / resume, one-client export) | docs/flows/daily-work.md |
 | WORK-02 | Visit form, queue | "Come back in N weeks" is stored as text and feeds nothing; walk-in records never count as a last visit (RT-04) | P1 | 🔧 f6d1bdc | docs/flows/daily-work.md |
 | WORK-03 | Incident | "Follow up with the client - Reminds you to check in tomorrow" does nothing; incident rows cannot be opened; chips start prefilled with symptoms (RT-07) | P1 | 🔧 30a3fdc, d7eba0d (follow-up reminder and toggle, incident rows open Incident detail) | docs/flows/daily-work.md |
 | WORK-04 | Saved step | No "Send aftercare" after finalizing (RT-03), the service aftercare text never reaches a message (BS-06), and a reaction offers neither Log a reaction nor Book a check visit (RT-14) | P1 | open | docs/flows/daily-work.md |
@@ -392,7 +393,7 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | WORK-15 | Pre-visit checks | "No health form", "No consent", "No patch test" lines (Appointment, Before you start, New appointment warnings) are text only: add Send the form / Record consent / Message her (CA-12) | P2 | 🟡 6346e625 (Send health form under the checks when there is no form or a review is due); consent and patch-test lines still text | docs/flows/daily-work.md |
 | WORK-16 | Queue | "Book" from a return due or not back drops the service that is due | P2 | open | docs/flows/daily-work.md |
 | WORK-17 | Before you start | The service's "Remind me to take before and after photos" never shows (BS-05) | P2 | open | docs/flows/daily-work.md |
-| WORK-18 | New appointment | No repeat for a series ("every 4 weeks, 6 times"); each session booked one by one | P2 | ❓ decision (repeat, or only through treatment plans) | docs/flows/daily-work.md |
+| WORK-18 | New appointment | No repeat for a series ("every 4 weeks, 6 times"); each session booked one by one | P2 | decided: only through treatment plans (D62-9, no repeat engine); 🔧 15bdb651 ("Book session n" from the plan with its day prefilled, and the rebook reminder) | docs/flows/daily-work.md |
 | WORK-19 | Visit form | Saving a quick answer or product for reuse fails silently (RT-12) | P2 | open | docs/flows/daily-work.md |
 | WORK-20 | Calendar | A visit with a sync problem or a refused move has no badge on its block (CA-08 rest) | P3 | open | docs/flows/daily-work.md |
 | WORK-21 | This week | Day rows and tiles are inert, the numbers do not reload after booking, only the current week, no waitlist tile (CA-12) | P3 | open | docs/flows/daily-work.md |

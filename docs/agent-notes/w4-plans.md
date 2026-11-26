@@ -1,90 +1,78 @@
-# w4-plans: treatment plans (wave 4, 2026-11-26) - STOPPED EARLY (usage limit)
+# w4-plans: treatment plans (wave 4, 2026-11-26)
 
-Branch `flow/w4-plans` (worktree `.claude/worktrees/w4-plans`), from flow-completeness 5de48fc0.
-No app code is committed. The whole work in progress is saved as one patch, **docs/agent-notes/w4-plans.patch**
-(`git apply docs/agent-notes/w4-plans.patch` on this branch; checked with `git apply --check` on 5de48fc0). It was
-never built as a whole: the first half (models, rules, repository, digest, queue, New appointment) built clean
-(two SwiftLint warnings, both fixed in the patch); the second build waited on another worktree's xcodebuild and was
-stopped. No unit or UI tests were written yet, no strings batch, no DESIGN.md / daily-work.md rows.
+Branch `flow/w4-plans` (worktree `.claude/worktrees/w4-plans`), from flow-completeness. The first session stopped at the
+usage limit and saved its work as `docs/agent-notes/w4-plans.patch`; this session merged flow-completeness (b3c76d73),
+applied the patch cleanly, built it, fixed the five SwiftLint warnings, wrote the tests, the strings batch and the docs.
 
-## Row check
+## Items
 
-- WORK-01 is not stale: before this slice no screen creates a plan, `Appointment.sessionPlanID` is never set by
-  production code, `remindToRebook` has no reader (CA-02). Open.
-- WORK-18: decided by D62-9 ("session plans, no repeat engine"); mark "decided: only through treatment plans" when
-  WORK-01 lands. CLI-07 (clients.md) includes "session plan card not tappable": the patch makes it tappable (say so).
+| Item | Commit | Tests |
+|---|---|---|
+| Treatment plans (WORK-01, D62-9): plan on the client (service, sessions, interval, sessions done before, sealed notes, reminder), visits linked from New appointment and the visit form (record + booking), session n of N on the record, the appointment, Before you start and the visit details, "Book session n" with the plan's day, rebook reminder in To reach out, finish / stop / resume, plans in the one-client export | 15bdb651 | SessionPlanProgressTests, SessionPlanRebookTests, SessionPlanChoiceTests, SessionPlanCodingTests, SessionPlanRulesTests, SessionPlanViewModelTests, FollowUpPlannerPlansTests, FollowUpQueuePlanTests, FollowUpReasonTextTests, ClientProfileBuilderTests, RecordExportPlansTests, TreatmentRecordBuilderTests, TreatmentRecordDecodingTests, NewAppointmentPlanTests; UI TreatmentPlanUITests |
+| Strings: sessionPlan.* moved to Config/Locale/strings/w4-plans.json, new keys in every localization | 37aa3b1d | check-strings --final, NavigationTitleFitTests (sessionPlan.newTitle inline) |
+| Unit and UI tests | see the commit list below | scripts/test.sh fast: running |
+| DESIGN.md "Treatment plans, wave 4", daily-work.md WORK-01 / WORK-18 / 3.2 / 3.3 / 4.8 / queue rows, clients.md CLI-07 note | see the commit list below | - |
 
-## Design (what the patch does)
+Row check: WORK-01 was not stale (no screen created a plan, `Appointment.sessionPlanID` was never set). WORK-18 is a
+decision (D62-9): "only through treatment plans", marked with 15bdb651. CLI-07 stays open; its "session plan card not
+tappable" part is fixed by 15bdb651 (noted in the row).
 
-Model (shared files, small changes):
-- `SessionPlan`: + `serviceID?`, `serviceName?` (copied), `sessionsBefore?` (done before the plan was written in the
-  app, counted as done with no date), `notes?`, `endedAt?`, `ending?` (`SessionPlanEnding` finished/stopped, unknown
-  raw reads as stopped); `title` = her name else the service's. Explicit init, all new fields optional (old plans
-  decode). Sealed keys `name`, `notes` (index textKey = serviceName, statusRaw = ending); docs/05 table + entity line.
-- `TreatmentRecord.sessionPlanID?` and `RecordMark.sessionPlanID?` (clear, like returnWeeks).
-- `SessionStepState` + `.booked`. `SessionPlanProgress.make(plan:appointments:marks:calendar:)`: done = completed
-  bookings with the plan id + finalized records with it (one visit counts once, keyed by appointment id); booked =
-  linked bookings that hold time; rest suggested at interval after the last dated session (first = startDate). Adds
-  `bookedSessions`, `sessionToBook`, `sessionNumber(ofAppointment:)`, `sessionNumber(ofRecord:)`; steps carry ids.
-- New pure types: `SessionPlanStatus` (active/allDone/finished/stopped), `SessionPlanChoice` (plans offered when
-  booking or recording: running ones + the linked one), `SessionPlanRebook` (due: reminder on, not ended, nothing
-  booked, no upcoming visit of the plan's service, suggested day reached).
-- `ClientRepository.allSessionPlans()` (SwiftData, in-memory, FlakyHealthRepository fake).
+## Design (what 15bdb651 does)
 
-Rebook reminder (reuses the queue): `AgendaDigestService.sessionPlans` (loaded with the record marks) ->
-`AgendaDigest.Input.plans` -> `FollowUpPlanner.dueFollowUps(plans:)`: a due plan session becomes the client's
-FollowUp (`FollowUp.PlanSession`); the single-visit return stays quiet when the last visit belongs to a running plan
-with its reminder on. Queue: `FollowUpReason.planSessionDue`, occurrence `planSession:<plan>:<n>`, item carries
-serviceID / sessionPlanID / suggestedDay; `FollowUpAction.booking(for:)`; `FollowUpRowCard.onBook` now passes the
-item (w4-work's WORK-16 only needs to set `item.serviceID` for plain returns). Notifications and the client list's
-"due" filter do not read plans yet (left).
+- Model (shared files, small): `SessionPlan` + `serviceID?`, `serviceName?` (copied), `sessionsBefore?`, `notes?`,
+  `endedAt?`, `ending?` (`SessionPlanEnding` finished/stopped; an unknown raw value reads as stopped); `title` = her
+  name else the service's; all new fields optional, older plans decode. Sealed keys `name`, `notes` (index textKey =
+  serviceName, statusRaw = ending); docs/05 updated. `TreatmentRecord.sessionPlanID?` and `RecordMark.sessionPlanID?`
+  (clear, like returnWeeks). `SessionStepState.booked`.
+- Pure rules: `SessionPlanProgress` (done = completed linked bookings + finalized linked records, one visit once;
+  booked = linked bookings that hold time; the rest suggested at the interval), `SessionPlanStatus`,
+  `SessionPlanChoice` (one owner for which plans are offered), `SessionPlanRebook` (due: reminder on, not ended,
+  nothing booked, no upcoming visit of the plan's service, day reached), `SessionPlanRules` (form), `VisitPlanSession`.
+- Shared services touched (small): `ClientRepository.allSessionPlans()` (SwiftData, in-memory, FlakyHealthRepository
+  fake), `AgendaDigestService.sessionPlans`, `AgendaDigest.Input.plans`, `FollowUpPlanner.dueFollowUps(plans:)`,
+  `FollowUpReason.planSessionDue`, `FollowUpItem.serviceID/sessionPlanID/suggestedDay`, `FollowUpAction.booking(for:)`
+  (FollowUpRowCard.onBook now passes the item: w4-work's WORK-16 only has to set `item.serviceID` for plain returns),
+  `AppointmentService.setSessionPlan`, `NewAppointmentPrefill.sessionPlanID/day`, `AppointmentBuilder.Choice.sessionPlanID`,
+  `ClientsRoute.sessionPlan`, `AgendaRoute.sessionPlan(clientID:planID:)`. The confirmation-message extension of
+  NewAppointmentViewModel moved to `NewAppointmentViewModel+Messages` (file length).
+- Screens: 4.8 rebuilt (SessionPlanContentView, SessionPlanFormFields, SessionPlanTimelineCard), ClientPlansSection +
+  "New treatment plan" in the record menu, NewAppointmentPlanSection, VisitPlanCard, VisitPlanRow; DESIGN.md has the
+  paragraph.
+- Lint fixes in this session: `VisitPlanSession.make` reads the record's booking from the client's appointments (5
+  parameters); the plan screen's timeline is `SessionPlanRules.plan` + `SessionPlanProgress.make` in the view model
+  (`SessionPlanRules.timeline` removed); `TreatmentFlowViewModel.issue(forNumberField:)` moved to +Draft (type body).
 
-Screens:
-- 4.8 plan screen rebuilt: `AgendaRoute.sessionPlan(clientID:planID: = nil)`, `ClientsRoute.sessionPlan` (mapped in
-  ClientsTabView and ClientRecordScreen); `SessionPlanViewModel(clientID:planID:)` with service picker, optional
-  name, sessions / weeks / done-before steppers, sealed notes, reminder toggle, timeline, "Book session n" (opens New
-  appointment with service, plan and suggested day), finish / stop (confirmation) / resume in a toolbar menu,
-  listens to vault changes. Files: SessionPlanContentView, SessionPlanFormFields, SessionPlanTimelineCard, Rules,
-  Draft. Ranges 2...30 sessions, 1...26 weeks.
-- Client record: `ClientPlansSection` (tappable cards for running/all-done plans, "Past plans (n)" DisclosureGroup),
-  menu item "New treatment plan"; snapshot `plans: [PlanEntry]`, builder takes marks.
-- New appointment: `NewAppointmentPrefill.sessionPlanID/day`, `NewAppointmentViewModel+Plan`,
-  `NewAppointmentPlanSection` (menu picker), `AppointmentBuilder.Choice.sessionPlanID`. The confirmation message
-  extension moved to `NewAppointmentViewModel+Messages` to stay under 400 lines.
-- Visit form: `TreatmentFlowViewModel+Plan`, `VisitPlanCard` (picker, "Session n of N"; preselects the booking's
-  plan, else the one running plan of the service); record stores the link, `AppointmentService.setSessionPlan` keeps
-  the booking in step (local only).
-- Appointment / Before you start: `PreVisitChecklist.Plan` with planID, this visit's session; new key for an unlinked
-  visit ("next is session n of N"). Visit details: `VisitPlanSession` + `VisitPlanRow`.
-- One-client export: `RecordExportSource.plans/appointments`, `RecordExportContent.Plan`, selector (with treatments;
-  notes only where internal notes are allowed), builder "Treatment plans" section.
+## Decisions (small, reversible; decided)
 
-## Decisions (small, reversible)
 - A plan needs a service or her own name; the steppers' start values are not advice: the weeks take the service's
   own follow-up interval when it has one. No app-proposed numbers anywhere.
 - "Sessions done before" exists so a series begun before the app is not lost; locked old records are not relinked.
 - An upcoming visit of the plan's service counts as booked for the reminder, even unlinked.
-- Plan name sealed (it can name what is treated).
+- The plan's name is sealed (it can name what is treated).
 - Ended plans can be resumed; all-done plans stay as cards until she marks them finished.
+- tr title "Seans planı" and ar "خطة الجلسات" instead of *tedavi* / *العلاج* (clinical words; organizer, not clinic).
+- it uses *seduta* in the new keys (the trade word); the older `clientProfile.plan.progress` (s4-clients-ui.json)
+  and `appointment.plan.progress` (s6-appointment.json) still say *sessione*: left for the copywriter / translator
+  pass, since those batches belong to other slices.
+- The plan name prompt is "Legs, spring" (an area and a season), not a goal ("Skin barrier repair").
 
-## Left (in order)
-1. Apply the patch, build, fix compile errors (second half unbuilt), SwiftLint clean.
-2. Unit tests: SessionPlanProgress (booked, records, sessionsBefore, numbers), SessionPlanRebook, FollowUpPlanner plans,
-   FollowUpQueue plan item + FollowUpAction.booking, SessionPlanRules, SessionPlanViewModel (rewrite: startNewPlan /
-   isFinished are gone; canSave now needs changes), ClientProfileBuilder (plans/currentPlans), export selector/builder,
-   TreatmentRecordBuilder + RecordMark sessionPlanID, SessionPlan old-JSON decode and sensitive keys, NewAppointment
-   booking with a plan. UI test: create a plan from the record menu, book session 1 from it.
-3. Strings batch Config/Locale/strings/w4-plans.json (move sessionPlan.* rows out of s6-appointment.json, change
-   subtitle, name/prompt, remind.detail); new keys: sessionPlan.newTitle, .service, .service.none, .service.empty,
-   .before, .before.detail, .notes, .notes.prompt, .saveChanges, .book, .state.booked, .step.before, .step.around,
-   .progress, .details, .menu.label, .finish, .stop, .stop.confirm.title/.message, .resume, .ended.finished/.stopped,
-   .ended.message, .allDone.title/.message, .missing.title/.message, .ending.finished/.stopped; clientProfile.plan.allDone,
-   .plan.openHint, .plans.past, .plans.pastLine; clientRecord.menu.newPlan; appointment.plan.next;
-   newAppointment.section.plan, .plan.none, .plan.option; visitForm.plan.title, .plan.none, .plan.session;
-   visitDetail.plan.session, .plan.partOf; followUpQueue.reason.planSession; exportRecord.doc.plans,
-   .plan.progress, .plan.started. Then merge-strings, check-strings --final, copywriter review.
-4. DESIGN.md "Treatment plans, wave 4 (w4-plans)", daily-work.md WORK-01 / WORK-18 / 4.8 rows, clients.md CLI-07 note.
-5. Not done here: Export all (PRIV-04) has no plans; notifications "returns due" and the client list "due" filter
-   do not read plans; Edit appointment cannot link a visit to a plan.
+## Strings (for the bellohub-copywriter review)
+
+Batch: Config/Locale/strings/w4-plans.json (65 keys, all 12 authored languages; es-419 and en-GB derived).
+Moved from s6-appointment.json (unchanged unless said): sessionPlan.title (tr, ar changed), .subtitle (changed),
+.name (changed: optional), .name.prompt (changed), .sessions, .interval, .timeline, .step, .state.done, .state.current,
+.state.upcoming, .remind (ar changed to a verbal noun, pt-BR "reagendar"), .remind.detail (changed), .save, .saved,
+.error.load, .error.save. Removed: sessionPlan.startNew (no reader; pruned from the catalog).
+New: sessionPlan.newTitle, sessionPlan.service, sessionPlan.service.none, sessionPlan.service.empty, sessionPlan.before, sessionPlan.before.detail, sessionPlan.notes, sessionPlan.notes.prompt, sessionPlan.progress, sessionPlan.step.before, sessionPlan.step.around, sessionPlan.state.booked, sessionPlan.details, sessionPlan.saveChanges, sessionPlan.book, sessionPlan.menu.label, sessionPlan.finish, sessionPlan.stop, sessionPlan.stop.confirm.title, sessionPlan.stop.confirm.message, sessionPlan.resume, sessionPlan.ended.finished, sessionPlan.ended.stopped, sessionPlan.ended.message, sessionPlan.allDone.title, sessionPlan.allDone.message, sessionPlan.missing.title, sessionPlan.missing.message, sessionPlan.ending.finished, sessionPlan.ending.stopped, clientProfile.plan.allDone, clientProfile.plan.openHint, clientProfile.plans.past, clientProfile.plans.pastLine, clientRecord.menu.newPlan, appointment.plan.next, newAppointment.section.plan, newAppointment.plan.none, newAppointment.plan.option, visitForm.plan.title, visitForm.plan.none, visitForm.plan.session, visitDetail.plan.session, visitDetail.plan.partOf, followUpQueue.reason.planSession, exportRecord.doc.plans, exportRecord.doc.plan.progress, exportRecord.doc.plan.started.
+Unchanged keys the feature reads from other batches: appointment.plan.progress, appointment.plan.finished
+(s6-appointment.json), clientProfile.plan.progress (s4-clients-ui.json).
+
+## Left
+
+1. Export all (PRIV-04) has no plans.
+2. The local "returns due" notification and the client list's "due" filter do not read plans yet (the queue, Home's
+   count and Alerts do).
+3. Edit appointment cannot link a visit to a plan (New appointment and the visit form can).
+4. Copywriter review of the keys above; translator pass on it *seduta* / *sessione*.
 
 No open money, legal or account questions.

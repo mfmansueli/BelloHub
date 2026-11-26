@@ -1009,6 +1009,37 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
 
+### Treatment plans, wave 4 (2026-11-26, `docs/agent-notes/w4-plans.md`)
+
+- **4.8 Treatment plan** (D62-9, WORK-01), pushed from the client record: "New treatment plan" in the record's menu
+  (`clientRecord.menu.newPlan`) or a plan card. A new plan is its form, then the timeline the numbers would give; a
+  stored plan shows the timeline first, then "Details" and the form. Fields: Service (native menu picker with "No
+  service", `sessionPlan.servicePicker`), Plan name (optional, prompt "Legs, spring"), steppers for Number of
+  sessions (2 to 30), Time between sessions (1 to 26 weeks) and Sessions done before (counted as done, "Before the
+  plan" in the timeline), Notes (sealed, `BelloNoteField`), Remind me to rebook (`ToggleRow`). One primary per
+  state in the bottom bar: "Save plan" / "Save changes" while editing, "Book session n" (`sessionPlan.bookButton`)
+  when the saved plan runs. Finish, Stop (confirmation dialog) and Resume live in the toolbar's ellipsis menu
+  (`sessionPlan.menu`); an all-done plan shows an info notice with "Mark as finished", an ended one an info notice
+  with "Resume plan". Timeline rows (`sessionPlan.step.<n>`, one VoiceOver element each): done (sage check, the
+  visit's day), booked (sage calendar, day and time), next (rose clock, "Around <day>"), later (ink2). The app
+  suggests no number of its own: the weeks start at the service's follow-up interval when it has one.
+- **Client record**: `ClientPlansSection` replaces the single card: a tappable sage card per running or all-done plan
+  (`clientProfile.plan.<id>`, hint "Opens the plan"), and finished or stopped plans folded in a native
+  DisclosureGroup "Past plans (n)" with one row each ("Finished · 4 of 6 done").
+- **New appointment**: a "Treatment plan" section with a native menu picker (`newAppointment.planPicker`, "Not part of
+  a plan" first, each plan as "Legs · session 3 of 6"), only when the client has a plan running; choosing a plan
+  takes its service. Opened from "Book session n" or a plan's queue row it starts on the plan, its service and the
+  plan's day (a past day opens today).
+- **Visit form**: `VisitPlanCard` above the fields when the client has a plan: picker and "Session n of N" in sage;
+  read only once the record is locked. Visit details: a sage row "Legs · session 3 of 6" (`visitDetail.plan`) that
+  opens the plan. Appointment and Before you start: the plan row says the visit's session, or "next is session n of
+  N" for a visit in no plan.
+- **To reach out**: a plan's session due with nothing booked is a return row ("Legs: session 3 of 6 is due, and
+  nothing is booked for it."); its Book opens New appointment in the plan.
+- **One-client export**: a "Treatment plans" section (with the treatments): name and service, "4 of 6 sessions done ·
+  every 4 weeks", start, how it ended; her notes only where internal notes are allowed.
+- No new tokens or components.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty
