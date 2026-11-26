@@ -47,7 +47,7 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
 States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
 Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid.
-Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance; `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title.
+Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance; `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title. Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
 
 ### 2.6 This week  (Calendar/WeekGlance/)
 Reached from: Calendar toolbar sparkle; Home (`AgendaRoute.weekGlance`).
@@ -64,7 +64,7 @@ Taps from Home / appointment / client: 1-2 / - / -
 | Pull to refresh | reload (`:47`) | yes | ✅ | |
 States: loading - skeletons (`:61`); error - notice with Try again (`:28`); empty slots - "No open slots left this week." (`:132`); done after booking - the numbers do not reload when New appointment closes (no onChange on `agendaSheet`, `:49`) - CA-12 open.
 Friction: only the current week (`WeekGlanceViewModel.swift:41`); on Saturday the screen is almost empty and there is no "next week". No waitlist tile (spec 2.6), so a free slot cannot be offered to people waiting from here.
-Copy issues: tile labels are lower-case fragments ("left today", "haven't returned") read as a sentence with the number; check in all locales.
+Copy issues: tile labels are lower-case fragments ("left today", "haven't returned") read as a sentence with the number; check in all locales. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 6.6 Block time  (Calendar/BlockTime/)
 Reached from: Calendar toolbar ... > Block time (`CalendarContentView.swift:227`); New appointment "Block time instead" (`NewAppointment/NewAppointmentContent.swift:266`).
@@ -138,7 +138,7 @@ Taps from Home / appointment / client: 1 / - / 2 (profile > timeline row)
 | Pull to refresh | reload (`:123`) | yes | ✅ | |
 States: loading - skeletons (`Components/VisitStateView.swift:31`); missing - "This appointment is gone" with no button (`:17`; the nav bar back works); error - "We could not open this appointment." with Try again (`:23`); action error - alert "Not saved" (`AppointmentContentView.swift:50`); offline - all local; manual sync and refused move shown inline.
 Friction: before the visit the primary is Before you start, which is a summary; Register is a quick tile only from 60 minutes before. Two places hold the health facts (Appointment card and Before you start card), same component.
-Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb.
+Copy issues: `appointment.manualSync.failed.message` "Check your account, then try again before promising an online link" is engineer talk and says "booking site" (glossary: booking page); `appointment.register.message` "it stays pending on the client's record" is long for a dialog; "Register visit" (button), "Register now" (dialog), "Record" (glossary) - one verb. Status 2026-11-26 (w5-c0): manualSync message already rewritten in the catalog (fixed); register message and the one verb drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 3.3 Before you start  (Appointments/BeforeYouStart/)
 Reached from: Appointment primary before the visit, quick tile during it (`AppointmentActionRules.swift:39, 43`).
@@ -157,7 +157,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | Close | dismiss (`:33`) | yes | ✅ | |
 States: loading / missing / error - `VisitStateView` (`:66`); save error - inline with Dismiss (`:81`); more than 60 min ahead - no bottom bar at all (`:202`), the sheet has no action.
 Friction: the service's "Remind me to take before and after photos" switch never shows here (BS-05 open, `BelloHub/Models/Business/Service.swift:19` has no reader outside Services).
-Copy issues: "Client knowledge · noted by you" lock label; "Open health and consent" vs the screen name "Health and consents".
+Copy issues: "Client knowledge · noted by you" lock label; "Open health and consent" vs the screen name "Health and consents". Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 3.4 Reschedule  (Calendar/Reschedule/)
 Reached from: Appointment link; Calendar long-press; Move refused notice.
@@ -190,7 +190,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | Done: Done | dismiss (`:215`) | yes | 🔧 0002ccc6 | CA-09 open: no "Offer the time to the waitlist", no "Find her a new time" (w4-work: done offers the freed time to the waitlist; Reschedule instead and a private reason before confirming) |
 States: loading / missing / error - `VisitStateView`; closed - "This appointment can no longer be cancelled." (`:80`); save error - inline; done - seal + "WhatsApp is open..." or share fallback.
 Friction: a client who asks to move often lands here first; there is no "Reschedule instead" link. No private reason (CA-09).
-Copy issues: `cancelAppointment.notice.late` / `.lateCounts` "This is inside the free window (24 h)" says the opposite of what it means (it is inside the late window, after the free one); `cancelAppointment.message.detail` "a note offering new times" while the default text asks her which time suits.
+Copy issues: `cancelAppointment.notice.late` / `.lateCounts` "This is inside the free window (24 h)" says the opposite of what it means (it is inside the late window, after the free one); `cancelAppointment.message.detail` "a note offering new times" while the default text asks her which time suits. Status 2026-11-26 (w5-c0): the catalog already says "This is less than 24 h before the visit" and the Swift drafts now match it (3df5d844); the message.detail point is open.
 
 ### 3.6 Message client  (Appointments/Message/)
 Reached from: Appointment tile; Reminder "Remind again"; Reschedule and Block time done screens; Move refused notice.
@@ -205,7 +205,7 @@ Taps from Home / appointment / client: 2 / 1 / -
 | Open WhatsApp / Share | chat opened, logged; reminder marked (`:202`) | yes | ✅ | no iMessage/SMS choice here, while the booking confirmation offers it |
 States: loading / missing / error - `VisitStateView`; preparing link - spinner (`:129`); opened - "WhatsApp is open..."; no WhatsApp - share fallback card.
 Friction: no number: "share it another way" but no "Add her number" link to the client form.
-Copy issues: section header "Message" over the list of messages reads as a verb; "What will open" header.
+Copy issues: section header "Message" over the list of messages reads as a verb; "What will open" header. Status 2026-11-26: drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ### 3.7 No-show  (Appointments/NoShow/NoShowMark*)
 Reached from: Appointment links during/after the visit; To close card.
@@ -370,7 +370,7 @@ Taps from Home / appointment / client: 1 / - / -
 | Pull to refresh | (`:54`) | yes | ✅ | |
 States: loading / error - `ScreenStateView` with retry (`:36`); empty - "No follow-ups due" (`:39`); filter empty - "Nobody here right now." (`:75`); save error - inline (`:71`).
 Friction and gaps (what never reaches the queue): the record's "Come back in N weeks" (RT-04); visits written without a booking (walk-ins) never count as a last visit (`FollowUpPlanner.swift:71-73` reads completed bookings only); incident follow-ups (RT-07); treatment plan "Remind me to rebook" (CA-02, 🔧 15bdb651: a plan's session due is a return); "Not back" is a fixed 60 days for every service (`FollowUpPlanner.swift:12`), so a 12-week service shows as "Not back" before its return is due.
-Copy issues: `followUps.empty.message` speaks only of return dates although the queue also holds reminders and birthdays; `followUpQueue.reason.unfinished` "you chose Finish later" (no such button); "To reach out" (title) vs "follow-ups" (empty state).
+Copy issues: `followUps.empty.message` speaks only of return dates although the queue also holds reminders and birthdays; `followUpQueue.reason.unfinished` "you chose Finish later" (no such button); "To reach out" (title) vs "follow-ups" (empty state). Status 2026-11-26 (w5-c0): reason.unfinished fixed ("the record is unfinished", 3df5d844); the empty state is drafted for the copywriter (docs/agent-notes/w5-c0.md CP-04).
 
 ## Backlog items
 
