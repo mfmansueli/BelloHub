@@ -108,7 +108,9 @@ None added, changed or removed: the new UI is symbols, shapes and weights; spoke
   then the Bold Text hook fix (3a471846, `legibilityWeight` set at the root does not cross hosting controllers) and
   30 of 30 with the unit suites.
 - `scripts/test-web.sh quick` green; `check-contrast.ts` 152/152 enhanced; `scripts/check-strings.sh --final` passed.
-- After merging flow-completeness (toasts, AX-S, AX-W): see the merge commit.
+- After merging flow-completeness (6bed1ec6: toasts, AX-S, AX-W) and the toast palette fix (b391f3ce): every unit test
+  plus AccessibilitySettingsUITests, ToastCatalogUITests and DesignCatalogUITests, 3254 passed, no warnings;
+  `scripts/test-web.sh quick` green (after `npm ci` for AX-W's Guidepup dev dependency); strings check passed.
 
 ## Left
 
