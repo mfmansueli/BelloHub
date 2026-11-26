@@ -279,7 +279,7 @@ Copy issues: the field label is "Message" (`messageClient.replies`) right under 
 Only inside 4.2 / 4.3: chips + "+ New tag" alert (`:35-44`). ✅ works. 💡 no way to tag from the record hero (chips are not tappable) or several clients at once from the list; the tag chip on the list filters (✅).
 
 ### 4.6 Import clients  (`Clients/Import/`)
-Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps" is an honest "Coming soon" text ✅.
+Re-checked only for the endings (the audit found it complete): result "View clients" closes both sheets (`ClientsTabView.swift:50`, `NewClientView.swift:76-79`) ✅; paywall in the middle resumes with "Import the rest" ✅; "Send my booking link" after an import is still missing (CH-14, 💡); "Other booking apps, Coming soon" is removed before App Review (LP-03, D83, 🔧 69271df9).
 
 ### Hand-off from the client web into the record (Alerts "From your clients", `Alerts/Cards/MailboxAlertCards.swift`)
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:

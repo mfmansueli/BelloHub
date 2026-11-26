@@ -40,7 +40,7 @@ Taps from Home / appointment / client: 1 (tab).
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
 | Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
-| AI assistant (84) | 7.5 | yes | 🔧 3500a6b | The switches nothing read are hidden (SET-09, D62-11) |
+| AI assistant (84) | 7.5 | n/a | 🔧 69271df9 | Row hidden before App Review (LP-03, D83): it only said "Not available yet"; the screen stays for wave 6 (D69). Earlier: the switches nothing read are hidden (SET-09, D62-11) |
 | Integrations (92) | 7.6 | yes | ✅ | Also the only path to Import contacts from More |
 | Privacy (95), Lock now (198) | out of scope | | | |
 | Help (101) | 7.10 | yes | ✅ | |
@@ -447,7 +447,7 @@ Friction: switches that look the same behave differently (four inert, three loca
 Copy issues: `notificationSettings.reminders` "Reminders sent to clients", `.subtitle` "By WhatsApp, before each appointment" and `.reminders.time` "Sent the day before at" read as automatic sending; it is a list she sends from. `notificationSettings.quietHours.urgent` promises server behaviour that does not exist.
 
 ### 7.5 AI assistant  (AISettings/)
-Reached from: More, AI assistant.
+Reached from: nowhere in v1 (More row hidden, LP-03, D83, 69271df9); DEBUG `-uiRoute aiSettings`.
 Purpose: where the assistant runs, what it does, and her switches.
 Next step shown: none - 🟡
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -467,7 +467,7 @@ Purpose: Apple Calendar mirror, how messages open, the Instagram link, importing
 Next step shown: Apple Calendar switch (Integrations/IntegrationsContentView.swift:78) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Google Calendar (51) | none | no | ✅ | Honest "Coming soon" (H9) |
+| Google Calendar (51) | none | n/a | 🔧 69271df9 | Row removed before App Review (LP-03, D83); comes back when it is built (H9) |
 | Apple Calendar switch (78) | "Bello Hub" calendar mirror | yes | ✅ | Managers/Calendar/CalendarIntegrationService.swift: writes, removes on off or sign-out |
 | Apple Calendar denied (65) | iPhone Settings | yes | ✅ | |
 | WhatsApp row (93) | info | n/a | ✅ | Static; says where messages open |
@@ -484,6 +484,7 @@ Next step shown: questions, then "Write to support" - ✅
 |---|---|---|---|---|
 | Question rows (Help/HelpView.swift) | answer expands, with a link to the screen it names | yes | 🔧 2adf1fb | An answer that names a screen opens it (SET-20) |
 | Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app an alert gives the address to copy (SET-20) |
+| Send problem reports (only when MetricKit left a report) | share sheet with `BelloHub-problem-reports.json` | yes | 🔧 a41bae41 | LP-04: crash and hang reports kept on the iPhone, sanitized; she picks where they go |
 States: n/a.
 Copy issues: `help.topic.whereData.answer` 🔧 c55d1bb. `help.topic.deleteClient.answer` matches the client edit screen (Export data, Delete data) ✅.
 
