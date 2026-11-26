@@ -108,3 +108,17 @@ B together (the flagship: no typing, and paper records migrate in minutes, which
 iOS 27 is common and the Small Business Program membership is confirmed; G and I last. Each feature: a protocol in
 `Managers/AI/` with a fake for tests, an Evaluations-framework check of grounding (iOS 27), the copywriter for every
 text, and a store screenshot only for what every supported iPhone can do.
+
+### Availability by iOS version and device (owner, 2026-11-26)
+
+The deployment target stays **iOS 26** for wave 6 (D39). The owner asked for this to be the rule when AI is built. Each AI feature checks at runtime and shows itself only where it works: there is no error, no empty state about missing AI, and nothing else in the app changes.
+
+| Capability | Needs | On iOS 26 |
+|---|---|---|
+| Siri and Shortcuts (App Intents), Translation of a foreign client's message | iOS 26 | works on every iPhone |
+| On-device Foundation Models (brief before the visit, message drafts, voice record, scanning) | iOS 26 **and** an Apple Intelligence iPhone (15 Pro or newer), Apple Intelligence on, a supported language (`SystemLanguageModel.default.availability`, §8) | works on those iPhones; hidden elsewhere |
+| Private Cloud Compute (only her business's public texts, never client data, D69) | iOS 27 (`if #available(iOS 27, *)`) | hidden |
+
+- The app builds with the newest SDK (27.x on this Mac), so iOS 27 code is written now behind `#available`.
+- Raising the minimum to iOS 27 is not planned. Revisit after launch only if App Store Connect shows most users already on iOS 27 and an iOS 27-only feature becomes central.
+- Tests cover each branch with fakes: model available, unavailable (device not eligible, Apple Intelligence off, model not ready, language not supported) and iOS 26 without PCC. The UI tests check that the entry point is hidden, not disabled.
