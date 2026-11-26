@@ -49,8 +49,8 @@ Bello Hub takes no payments and keeps no invoices. Prices are optional informati
 BELLO HUB PRO
 Your first 10 clients are free. To register more, choose Bello Hub Pro, monthly or yearly. Payment is charged to your Apple Account when you confirm the purchase. The subscription renews automatically unless you turn it off at least 24 hours before the end of the current period. Manage or cancel it in your App Store account settings.
 
-Terms of Use: https://bellohub.app/legal/terms
-Privacy Policy: https://bellohub.app/legal/privacy
+Terms of Use: https://bellohub.app/terms
+Privacy Policy: https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (176 / 4000)

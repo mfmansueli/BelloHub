@@ -293,6 +293,16 @@ Next step shown: "Ask {name} for a copy of my data" / "Ask {name} to delete my d
 States: key failure - sealed again to her current key (WEB-09, 🔧 a5d844ca) ✅ · network error ✅.
 Friction: none left: in the app the request card leads to that client's Export or Delete (CLI-10), and the export holds health forms and patch tests (CLI-06), 🔧 b509ce8f.
 
+### Bello Hub's own pages  (`routes/info/`: `/help`, `/privacy`, `/terms`, `/accessibility`; wave 5 AX-S, D95, D96)
+| Element | Leads to | Reaches purpose? | Status | Note |
+|---|---|---|---|---|
+| `/help` "Write to support" | Mail to the operator address (D79) with a subject only | yes | 🔧 bfcc9d79 | The App Store support URL; a client section and five professional questions |
+| `/terms` | `legal/terms-dpa` in the page language, to read | yes | 🔧 bfcc9d79 | She accepts the terms in the app, never here |
+| `/accessibility` | the statement (`legal/accessibility-statement`) with the support address | yes | 🔧 bfcc9d79 | Known limits listed; re-checked each release |
+| `/legal/terms`, `/legal/privacy` | the terms and the privacy policy | yes | 🔧 bfcc9d79 | The first store drafts' addresses keep working |
+| Links between the pages (`info-links`), also on the landing page | the other three pages | yes | 🔧 bfcc9d79 | e2e `info-pages.spec.ts` (axe en and ar, 320 px, links) |
+| Booking pages' footer | no link to `/accessibility` yet | partly | 🟡 | The footer is AX-W's (`components/Layout.tsx`); left for AX-W or the coordinator |
+
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |
 |---|---|---|---|

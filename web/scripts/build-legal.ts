@@ -19,9 +19,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const legalRoot = resolve(here, '../../legal');
 const outRoot = resolve(here, '../src/legal/generated');
 
-/** The documents the web shows (privacy policy for the /privacy page, the two notices inside the flows). D55: no
- * consent, agreement, photo or guardian text exists on the web; consents are the professional's own business. */
-export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy'] as const;
+/** The documents the web shows: the privacy policy, the terms and the accessibility statement for Bello Hub's own pages
+ * (/privacy, /terms, /accessibility; wave 5 AX-S) and the two notices inside the flows. D55: no consent, photo or
+ * guardian text exists on the web; consents are the professional's own business. The terms are shown to read, never
+ * to accept: the professional accepts them in the app. */
+export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy', 'terms-dpa', 'accessibility-statement'] as const;
 export type LegalDocument = (typeof DOCUMENTS)[number];
 
 export const LOCALIZATIONS = ['pt-BR', 'pt-PT', 'es-MX', 'es-419', 'es', 'en', 'en-GB', 'it', 'fr', 'de', 'tr', 'id', 'hi', 'ar'] as const;
@@ -177,6 +179,8 @@ function main(): void {
       files += 1;
     }
   }
+  // The support address for the /help page, from the same single source as the texts (D64, D79).
+  writeFileSync(join(outRoot, 'operator.json'), JSON.stringify({ name: values.name, email: values.email }));
   const note = missing.length === 0 ? '' : ` (operator values missing: ${missing.join(', ')}; the privacy policy shows them in brackets)`;
   process.stdout.write(`legal: ${files} files embedded${note}\n`);
   if (missing.length > 0 && process.env['BELLO_STRICT_LEGAL'] === '1') {

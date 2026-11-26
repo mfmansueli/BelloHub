@@ -54,6 +54,8 @@ enum Icon: String, CaseIterable {
     case star = "star"
     case bolt = "bolt"
     case help = "questionmark.circle"
+    /// Help's "Accessibility feedback" row (wave 5 AX-S).
+    case accessibility = "accessibility"
     case pencil = "pencil"
     case box = "shippingbox"
     case scissors = "scissors"
