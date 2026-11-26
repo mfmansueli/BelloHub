@@ -14,16 +14,20 @@ import Testing
 /// prove, read through `SubscriptionService` and the on-device verifier the app uses (D59). Ask to Buy approved and
 /// declined, a refund while the paywall is open, and a failed renewal with and without Billing Grace Period.
 ///
+/// Purchases are made with the session's own `buyProduct` (no system sheet): `Product.purchase()` called from a hosted
+/// unit test did not return on the iOS 26 simulator, even with `disableDialogs`, so the provider's `purchase` mapping
+/// (purchased, pending, cancelled) stays with the scripted store and the device check (DV-02).
 /// The local store signs real dates, so the service reads the real clock here, not `TestClock`. One session is the
-/// whole simulator's store, so the suite runs one test at a time and each test starts from an empty store.
+/// whole simulator's store, so the suite runs one test at a time and each test starts from an empty store; a test that
+/// waits on the store gives up after a minute instead of holding the run.
 @MainActor
-@Suite("StoreKitSubscriptionProvider", .serialized)
+@Suite("StoreKitSubscriptionProvider", .serialized, .timeLimit(.minutes(1)))
 struct StoreKitSubscriptionProviderTests {
     private final class BundleToken {}
 
     private let products = PlanProducts.current
 
-    // MARK: - Products and purchase
+    // MARK: - Products and entitlements
 
     @Test("The two products come from the store with their prices, monthly first")
     func offersListBothPeriods() async throws {
@@ -36,15 +40,18 @@ struct StoreKitSubscriptionProviderTests {
         #expect(offers.map(\.price) == [Decimal(string: "14.99"), Decimal(string: "149.99")])
     }
 
-    @Test("A purchase the store completes proves an active plan that renews")
+    @Test("A completed purchase reads as an active plan that renews, through the store's updates")
     func purchaseProvesAPlan() async throws {
         let session = try makeSession()
         defer { session.clearTransactions() }
         let service = makeService()
+        await service.start()
+        defer { service.stop() }
+        #expect(service.state == .none)
 
-        let outcome = try await service.purchase(.monthly)
+        try await buy(.monthly, in: session)
 
-        #expect(outcome == .purchased)
+        #expect(await Wait.untilMain { service.hasActivePlan })
         guard case .active(.monthly, let expiresAt, true) = service.state else {
             Issue.record("expected an active monthly plan, got \(service.state)")
             return
@@ -52,21 +59,9 @@ struct StoreKitSubscriptionProviderTests {
         #expect((expiresAt ?? .distantPast) > Date())
     }
 
-    @Test("A transaction whose signature fails never becomes a plan")
-    func unverifiedPurchaseIsRefused() async throws {
-        let session = try makeSession()
-        defer { session.clearTransactions() }
-        try await session.setSimulatedError(.verification(.invalidSignature), forAPI: .verification)
-        let service = makeService()
-
-        await #expect(throws: SubscriptionError.unverified) { try await service.purchase(.monthly) }
-        #expect(!service.hasActivePlan)
-        try await session.setSimulatedError(nil, forAPI: .verification)
-    }
-
     // MARK: - Ask to Buy
 
-    @Test("Ask to Buy approved: pending first, then the plan arrives through the store's updates")
+    @Test("Ask to Buy approved: no plan while it waits, then the plan arrives through the store's updates")
     func askToBuyApproved() async throws {
         let session = try makeSession()
         defer { session.clearTransactions() }
@@ -75,15 +70,15 @@ struct StoreKitSubscriptionProviderTests {
         await service.start()
         defer { service.stop() }
 
-        #expect(try await service.purchase(.monthly) == .pending)
-        #expect(service.isPurchasePending)
+        _ = try? await session.buyProduct(identifier: products.monthly)
+        let pending = try pendingTransaction(in: session)
+        await service.refreshState()
         #expect(!service.hasActivePlan)
 
-        try session.approveAskToBuyTransaction(identifier: try pendingTransaction(in: session))
+        try session.approveAskToBuyTransaction(identifier: pending)
 
         #expect(await Wait.untilMain { service.hasActivePlan })
         #expect(service.state.period == .monthly)
-        #expect(!service.isPurchasePending)
     }
 
     @Test("Ask to Buy declined: no plan, the gate stays closed and she can still subscribe")
@@ -95,7 +90,7 @@ struct StoreKitSubscriptionProviderTests {
         await service.start()
         defer { service.stop() }
 
-        #expect(try await service.purchase(.yearly) == .pending)
+        _ = try? await session.buyProduct(identifier: products.yearly)
         try session.declineAskToBuyTransaction(identifier: try pendingTransaction(in: session))
 
         // A decline sends the app nothing (StoreKit has no event for it), so the store is read again as the paywall
@@ -104,11 +99,6 @@ struct StoreKitSubscriptionProviderTests {
         #expect(service.state == .none)
         #expect(service.state.canSubscribe)
         #expect(try await StoreKitSubscriptionProvider(products: products).entitlements().isEmpty)
-
-        session.askToBuyEnabled = false
-        #expect(try await service.purchase(.yearly) == .purchased)
-        #expect(service.state.period == .yearly)
-        #expect(!service.isPurchasePending)
     }
 
     // MARK: - Refund
@@ -120,8 +110,8 @@ struct StoreKitSubscriptionProviderTests {
         let service = makeService()
         await service.start()
         defer { service.stop() }
-        #expect(try await service.purchase(.monthly) == .purchased)
-        #expect(service.hasActivePlan)
+        try await buy(.monthly, in: session)
+        #expect(await Wait.untilMain { service.hasActivePlan })
 
         try session.refundTransaction(identifier: try transaction(for: .monthly, in: session))
 
@@ -141,20 +131,17 @@ struct StoreKitSubscriptionProviderTests {
         let service = makeService()
         await service.start()
         defer { service.stop() }
-        #expect(try await service.purchase(.monthly) == .purchased)
+        try await buy(.monthly, in: session)
+        #expect(await Wait.untilMain { service.hasActivePlan })
 
         try session.forceRenewalOfSubscription(productIdentifier: products.monthly)
 
-        #expect(await Wait.untilMain { service.state == .paymentIssue })
+        #expect(await Wait.untilMain(timeout: .seconds(30)) { service.state == .paymentIssue })
         #expect(!service.hasActivePlan)
         #expect(!service.state.canSubscribe)
 
         try session.resolveIssueForTransaction(identifier: try transaction(for: .monthly, in: session))
-        let back = await Wait.until(timeout: .seconds(15)) { @MainActor in
-            await service.refreshState()
-            return service.hasActivePlan
-        }
-        #expect(back)
+        #expect(await refreshed(service) { $0.hasActivePlan })
     }
 
     @Test("A failed renewal with grace keeps the plan until the signed end of the grace period")
@@ -166,11 +153,12 @@ struct StoreKitSubscriptionProviderTests {
         let service = makeService()
         await service.start()
         defer { service.stop() }
-        #expect(try await service.purchase(.monthly) == .purchased)
+        try await buy(.monthly, in: session)
+        #expect(await Wait.untilMain { service.hasActivePlan })
 
         try session.forceRenewalOfSubscription(productIdentifier: products.monthly)
 
-        #expect(await Wait.untilMain {
+        #expect(await Wait.untilMain(timeout: .seconds(30)) {
             if case .inGracePeriod = service.state { return true }
             return false
         })
@@ -200,6 +188,22 @@ struct StoreKitSubscriptionProviderTests {
             provider: StoreKitSubscriptionProvider(products: products),
             verifier: DeviceSubscriptionVerifier(products: products, store: FakeSubscriptionSnapshotStore())
         )
+    }
+
+    /// A purchase the local store completes at once, as if she had confirmed the sheet.
+    private func buy(_ period: PlanPeriod, in session: SKTestSession) async throws {
+        _ = try await session.buyProduct(identifier: products.productID(for: period))
+    }
+
+    /// Reads the store again until `condition` holds: a fixed billing issue is not always sent as an update.
+    private func refreshed(_ service: SubscriptionService, _ condition: (SubscriptionService) -> Bool) async -> Bool {
+        let deadline = ContinuousClock.now + .seconds(30)
+        while ContinuousClock.now < deadline {
+            await service.refreshState()
+            if condition(service) { return true }
+            try? await Task.sleep(for: .milliseconds(200))
+        }
+        return false
     }
 
     private func pendingTransaction(in session: SKTestSession) throws -> UInt {

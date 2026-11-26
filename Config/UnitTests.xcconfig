@@ -13,3 +13,9 @@ GENERATE_INFOPLIST_FILE = YES
 LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks @loader_path/Frameworks
 TEST_HOST = $(BUILT_PRODUCTS_DIR)/BelloHub.app/BelloHub
 BUNDLE_LOADER = $(TEST_HOST)
+
+// StoreKitTest's own header (SKTestTransaction.h) declares a property of a type Apple deprecated in iOS 18
+// (SKPaymentTransactionState), so importing the framework for the SKTestSession tests warns in Apple's code, not
+// ours. Only the Clang side of this target is quieted; Swift deprecations still warn. Remove when the SDK header no
+// longer uses the type.
+OTHER_SWIFT_FLAGS = $(inherited) -Xcc -Wno-deprecated-declarations

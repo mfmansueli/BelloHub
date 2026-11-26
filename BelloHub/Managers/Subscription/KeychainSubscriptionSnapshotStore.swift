@@ -47,7 +47,9 @@ struct KeychainSubscriptionSnapshotStore: SubscriptionSnapshotStoring {
         let status = SecItemAdd(attributes as CFDictionary, nil)
         if status == errSecDuplicateItem {
             let update = SecItemUpdate(baseQuery() as CFDictionary, [kSecValueData as String: data] as CFDictionary)
-            if update != errSecSuccess { logger.error("plan snapshot update failed status=\(update, privacy: .public)") }
+            if update != errSecSuccess {
+                logger.error("plan snapshot update failed status=\(update, privacy: .public)")
+            }
         } else if status != errSecSuccess {
             logger.error("plan snapshot save failed status=\(status, privacy: .public)")
         }
