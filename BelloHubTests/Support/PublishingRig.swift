@@ -18,13 +18,13 @@ struct PublishingRig {
 
     static let userID = "user-1"
 
-    init(inputs: PublishInputs = makePublishInputs()) {
+    init(inputs: PublishInputs = makePublishInputs(), keys: (any InboxKeyRotating)? = nil) {
         suite = "test.publishing.\(UUID().uuidString)"
         defaults = UserDefaults(suiteName: suite) ?? .standard
         repository = FakeBookingRepository()
         source = FakePublishingSource(inputs)
         service = PublishingService(
-            repository: repository, source: source, defaults: defaults, now: { TestClock.now },
+            repository: repository, source: source, keys: keys, defaults: defaults, now: { TestClock.now },
             debounce: .zero, retryDelays: [.zero], sleeper: { _ in }
         )
     }

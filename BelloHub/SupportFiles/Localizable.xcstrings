@@ -192475,6 +192475,816 @@
         }
       }
     },
+    "privacy.inboxKey.replace" : {
+      "comment" : "Privacy > Advanced row title: replaces the key the booking form seals health forms to (docs/BREACH-PLAN.md section 4). 'Form key' is the same term as privacy.inboxKey.title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استبدال مفتاح النموذج"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bogen-Schlüssel ersetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace form key"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Replace form key"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar la clave del formulario"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar la llave del formulario"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar la llave del formulario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remplacer la clé du formulaire"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म कुंजी बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ganti kunci formulir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostituisci la chiave del modulo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar a chave do formulário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Substituir a chave do formulário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form anahtarını değiştir"
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.confirm.button" : {
+      "comment" : "Destructive button of the confirmation dialog: replaces the form key.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استبدال المفتاح"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schlüssel ersetzen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace key"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Replace key"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar clave"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar llave"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar llave"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remplacer la clé"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुंजी बदलें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ganti kunci"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostituisci chiave"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar chave"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Substituir chave"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anahtarı değiştir"
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.confirm.message" : {
+      "comment" : "Message of the confirmation dialog: the old key stops accepting forms at once (it is treated as exposed), so a client with the form open must send it again. Buttons: Replace key, Cancel.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ينتقل نموذج الحجز الآن إلى مفتاح جديد. يلزم العميل الذي يفتح النموذج حاليًا إرساله مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Buchungsformular wechselt jetzt zu einem neuen Schlüssel. Wer das Formular gerade offen hat, muss es noch einmal senden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your booking form switches to a new key now. A client who has the form open will need to send it again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your booking form switches to a new key now. A client who has the form open will need to send it again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu formulario de reserva pasa ahora a una clave nueva. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu formulario de reserva cambia a una llave nueva ahora mismo. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu formulario de reserva cambia a una llave nueva ahora mismo. Quien tenga el formulario abierto tendrá que enviarlo de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre formulaire de réservation passe tout de suite à une nouvelle clé. Un client qui a le formulaire ouvert devra le renvoyer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका बुकिंग फ़ॉर्म अभी नई कुंजी पर चला जाएगा। जिस क्लाइंट का फ़ॉर्म अभी खुला है, उन्हें उसे दोबारा भेजना होगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Formulir pemesananmu langsung beralih ke kunci baru. Klien yang sedang membuka formulir perlu mengirimnya lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il tuo modulo di prenotazione passa subito a una nuova chiave. Chi ha il modulo aperto dovrà inviarlo di nuovo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seu formulário de agendamento passa a usar uma chave nova agora. Quem estiver com o formulário aberto vai precisar enviá-lo de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O seu formulário de marcação passa já a usar uma chave nova. Quem tiver o formulário aberto terá de o enviar outra vez."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu formunuz hemen yeni bir anahtara geçer. Formu şu anda açık olan bir müşterinin formu yeniden göndermesi gerekir."
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.confirm.title" : {
+      "comment" : "Title of the confirmation dialog before the form key is replaced (it cannot be undone).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "استبدال مفتاح النموذج؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bogen-Schlüssel ersetzen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replace the form key?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Replace the form key?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la clave del formulario?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la llave del formulario?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Cambiar la llave del formulario?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remplacer la clé du formulaire ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म कुंजी बदलें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ganti kunci formulir?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostituire la chiave del modulo?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar a chave do formulário?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Substituir a chave do formulário?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form anahtarı değiştirilsin mi?"
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.failed" : {
+      "comment" : "Error under Advanced for any other failure (server refused, signed out, busy): nothing changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر استبدال مفتاح النموذج، وبقي كما هو. يُرجى المحاولة مرة أخرى بعد قليل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Bogen-Schlüssel konnte nicht ersetzt werden und bleibt gleich. Versuch es gleich noch einmal."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your form key could not be replaced and did not change. Try again in a moment."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your form key could not be replaced and did not change. Try again in a moment."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido cambiar la clave del formulario y sigue siendo la misma. Inténtalo de nuevo en un momento."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo cambiar la llave del formulario y sigue siendo la misma. Inténtalo de nuevo en un momento."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo cambiar la llave del formulario y sigue siendo la misma. Inténtalo de nuevo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La clé du formulaire n'a pas pu être remplacée et reste la même. Réessayez dans un instant."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म कुंजी नहीं बदली जा सकी और पहले जैसी ही है। थोड़ी देर में फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunci formulir tidak bisa diganti dan tetap sama. Coba lagi sebentar lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è stato possibile sostituire la chiave del modulo, che resta la stessa. Riprova tra poco."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível trocar a chave do formulário, e ela continua a mesma. Tente de novo daqui a pouco."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível substituir a chave do formulário, que continua a mesma. Tente outra vez daqui a pouco."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form anahtarı değiştirilemedi ve aynı kaldı. Birazdan yeniden deneyin."
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.offline" : {
+      "comment" : "Error under Advanced when the booking server could not be reached: nothing changed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الوصول إلى خادم الحجز، لذا لم يتغيّر مفتاح النموذج. يُرجى المحاولة مرة أخرى عند عودة الاتصال."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Buchungsserver war nicht erreichbar, der Bogen-Schlüssel ist also unverändert. Versuch es noch einmal, sobald du wieder online bist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn't reach the booking server, so your form key did not change. Try again when you're online."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Couldn't reach the booking server, so your form key did not change. Try again when you're online."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido conectar con el servidor de reservas, así que la clave del formulario no ha cambiado. Inténtalo de nuevo cuando tengas conexión."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo conectar con el servidor de reservas, así que la llave del formulario no cambió. Inténtalo de nuevo cuando tengas conexión."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo conectar con el servidor de reservas, así que la llave del formulario no cambió. Inténtalo de nuevo cuando tengas conexión."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de joindre le serveur de réservation : la clé du formulaire n'a pas changé. Réessayez une fois la connexion revenue."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग सर्वर से संपर्क नहीं हो सका, इसलिए फ़ॉर्म कुंजी नहीं बदली। इंटरनेट वापस आने पर फिर कोशिश करें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Server pemesanan tidak bisa dihubungi, jadi kunci formulir tidak berubah. Coba lagi saat kamu kembali online."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossibile raggiungere il server delle prenotazioni, quindi la chiave del modulo non è cambiata. Riprova quando torna la connessione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível falar com o servidor de agendamento, então a chave do formulário não mudou. Tente de novo quando a conexão voltar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível contactar o servidor de marcações, por isso a chave do formulário não mudou. Tente outra vez quando a ligação voltar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Randevu sunucusuna ulaşılamadı, bu yüzden form anahtarı değişmedi. Bağlantı geri geldiğinde yeniden deneyin."
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replace.subtitle" : {
+      "comment" : "Subtitle of Replace form key: when to use it, and that forms already received still open on this iPhone. No warning tone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "فقط عند الاشتباه في أن شخصًا آخر يملكه. تبقى النماذج المستلمة سابقًا قابلة للقراءة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nur, wenn du glaubst, dass jemand anderes ihn hat. Bereits erhaltene Formulare bleiben lesbar."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only if you think someone else has it. Forms you already received stay readable."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Only if you think someone else has it. Forms you already received stay readable."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya has recibido se siguen pudiendo leer."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se siguen pudiendo leer."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se siguen pudiendo leer."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seulement si vous pensez que quelqu'un d'autre l'a. Les formulaires déjà reçus restent lisibles."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ तब, जब आपको लगे कि यह किसी और के पास है। पहले मिले फ़ॉर्म खुलते रहेंगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hanya jika kamu merasa orang lain memilikinya. Formulir yang sudah kamu terima tetap bisa dibaca."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Solo se pensi che qualcun altro ce l'abbia. I moduli già ricevuti restano leggibili."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Só se você achar que outra pessoa tem essa chave. Os formulários já recebidos continuam legíveis."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Só se achar que outra pessoa tem esta chave. Os formulários que já recebeu continuam legíveis."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Yalnızca başka birinin bu anahtara sahip olduğunu düşünüyorsanız. Daha önce gelen formlar okunabilir kalır."
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replaced" : {
+      "comment" : "Line under Advanced after the server took the new form key. %@ is the new key's code (11 letters and digits), the same code the booking form prints at the bottom.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم استبدال مفتاح النموذج. يعرض نموذج الحجز الآن %@ في الأسفل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bogen-Schlüssel ersetzt. Dein Buchungsformular zeigt jetzt unten %@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Form key replaced. Your booking form now shows %@ at the bottom."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form key replaced. Your booking form now shows %@ at the bottom."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clave cambiada. Tu formulario de reserva ahora muestra %@ al final."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llave cambiada. Tu formulario de reserva ahora muestra %@ al final."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Llave cambiada. Tu formulario de reserva ahora muestra %@ al final."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clé remplacée. Votre formulaire de réservation affiche maintenant %@ en bas."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म कुंजी बदल दी गई। आपके बुकिंग फ़ॉर्म में नीचे अब %@ दिखता है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kunci formulir sudah diganti. Formulir pemesananmu sekarang menampilkan %@ di bagian bawah."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiave sostituita. Il tuo modulo di prenotazione ora mostra %@ in fondo."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chave trocada. Seu formulário de agendamento agora mostra %@ no rodapé."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chave substituída. O seu formulário de marcação mostra agora %@ no rodapé."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form anahtarı değiştirildi. Randevu formunuzun altında artık %@ görünür."
+          }
+        }
+      }
+    },
+    "privacy.inboxKey.replacing" : {
+      "comment" : "VoiceOver label of the spinner on the Replace form key row while the server takes the new key.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "جارٍ استبدال مفتاح النموذج"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bogen-Schlüssel wird ersetzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Replacing the form key"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Replacing the form key"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiando la clave del formulario"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiando la llave del formulario"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiando la llave del formulario"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Remplacement de la clé du formulaire en cours"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ॉर्म कुंजी बदली जा रही है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mengganti kunci formulir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sostituzione della chiave del modulo in corso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocando a chave do formulário"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A substituir a chave do formulário"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form anahtarı değiştiriliyor"
+          }
+        }
+      }
+    },
     "privacy.inboxKey.subtitle" : {
       "comment" : "Privacy screen: %@ is the key id; the web form footer shows the same code.",
       "extractionState" : "manual",

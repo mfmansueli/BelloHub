@@ -12,6 +12,8 @@ struct PrivacyView: View {
     @Environment(NotificationSettingsService.self) private var notifications
     @Environment(ProfileService.self) private var profile
     @Environment(KeyManager.self) private var keys
+    /// Optional so previews without a booking server still build; the app always provides one.
+    @Environment(PublishingService.self) private var publishing: PublishingService?
     @Environment(\.locale) private var locale
 
     var body: some View {
@@ -19,7 +21,7 @@ struct PrivacyView: View {
             lock: lock, notifications: notifications,
             // The terms and the privacy policy she reads: the interface language.
             localization: AppLocalization(resolving: locale),
-            inboxKeyID: (try? keys.currentInboxPublicKey())?.keyId
+            inboxKeyID: (try? keys.currentInboxPublicKey())?.keyId, publishing: publishing
         )
     }
 }
@@ -32,4 +34,5 @@ struct PrivacyView: View {
         .environment(NotificationSettingsService(permissions: PermissionService()))
         .environment(ProfileService(vault: VaultService(repository: nil)))
         .environment(keys)
+        .environment(PublishingService.preview)
 }

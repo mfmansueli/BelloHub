@@ -95,7 +95,9 @@ const FUNCTION_ONLY = [
   'idempotency/key-1',
   'rate/rate-1',
   'audit/audit-1',
-  'lapsedLinks/link-1'
+  'lapsedLinks/link-1',
+  'trustedDevices/device-1',
+  'emulatorOutbox/mail-1'
 ];
 
 describe('professionals cannot read each other', () => {
@@ -220,10 +222,11 @@ describe('no direct client writes to bookings, inbox and the other function-only
   });
 });
 
-describe('public reads are limited to published profiles', () => {
-  it('lets anyone, signed in or not, fetch one profile by its slug', async () => {
-    await assertSucceeds(getDoc(doc(anonymous(), 'publicProfiles', 'alice')));
-    await assertSucceeds(getDoc(doc(bob(), 'publicProfiles', 'alice')));
+describe('published profiles are read only through getPublicPage', () => {
+  it('refuses a direct read of a profile by its slug, signed in or not, even by its owner', async () => {
+    await assertFails(getDoc(doc(anonymous(), 'publicProfiles', 'alice')));
+    await assertFails(getDoc(doc(bob(), 'publicProfiles', 'alice')));
+    await assertFails(getDoc(doc(alice(), 'publicProfiles', 'alice')));
   });
 
   it('refuses listing profiles, so professionals cannot be enumerated', async () => {

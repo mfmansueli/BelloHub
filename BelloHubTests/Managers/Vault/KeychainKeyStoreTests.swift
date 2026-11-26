@@ -40,6 +40,20 @@ struct KeychainKeyStoreTests {
         #expect(try store.loadSeed() == Data(repeating: 2, count: 16))
     }
 
+    @Test("The inbox generation is saved, replaced and removed with the seed")
+    func inboxGeneration() throws {
+        let store = makeStore()
+        defer { try? store.deleteSeed() }
+
+        #expect(try store.loadInboxGeneration() == nil)
+        try store.saveInboxGeneration(2)
+        try store.saveInboxGeneration(3)
+        #expect(try store.loadInboxGeneration() == 3)
+        try store.saveSeed(VaultVectors.entropy)
+        try store.deleteSeed()
+        #expect(try store.loadInboxGeneration() == nil)
+    }
+
     @Test("Deleting a seed that is not there is not an error")
     func deleteMissing() throws {
         try makeStore().deleteSeed()
