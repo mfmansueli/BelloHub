@@ -95,7 +95,7 @@
     },
     {
      "key": "esthetician.firstVisit",
-     "name": "Prima visita",
+     "name": "Prima volta",
      "color": "rose",
      "selected": false
     }
@@ -898,7 +898,7 @@
     },
     {
      "key": "nail.firstVisit",
-     "name": "Prima visita",
+     "name": "Prima volta",
      "color": "rose",
      "selected": false
     }
@@ -1873,7 +1873,7 @@
     },
     {
      "key": "massage.firstVisit",
-     "name": "Prima visita",
+     "name": "Prima volta",
      "color": "rose",
      "selected": false
     },
@@ -2102,7 +2102,7 @@
     },
     {
      "key": "other.firstVisit",
-     "name": "Prima visita",
+     "name": "Prima volta",
      "color": "rose",
      "selected": false
     }

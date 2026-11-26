@@ -52,7 +52,7 @@ final class InboxKeyViewModel {
             String(interface: LocalizedStringResource(
                 "privacy.inboxKey.replace.offline",
                 defaultValue: """
-                Couldn't reach the booking server, so your form key did not change. Try again when you're online.
+                Couldn't connect, so your form key did not change. Try again when you're online.
                 """
             ))
         default:

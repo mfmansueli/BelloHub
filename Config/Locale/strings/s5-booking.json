@@ -2499,7 +2499,7 @@
    "Adresse speichern",
    "Adresi kaydet",
    "Simpan alamat",
-   "पता सेव करें",
+   "पता सहेजें",
    "حفظ العنوان"
   ],
   [
@@ -2515,7 +2515,7 @@
    "Gespeichert",
    "Kaydedildi",
    "Tersimpan",
-   "सेव हो गया",
+   "सहेज लिया गया",
    "تم الحفظ"
   ],
   [
@@ -3418,7 +3418,7 @@
    "Änderungen werden automatisch gespeichert. Bereits getätigte Buchungen behalten die Regeln, unter denen sie erstellt wurden.",
    "Değişiklikler otomatik kaydedilir. Daha önce yapılmış randevular, yapıldıkları andaki kuralları korur.",
    "Perubahan tersimpan otomatis. Pemesanan yang sudah dibuat tetap memakai aturan saat dibuat.",
-   "बदलाव अपने आप सेव हो जाते हैं। पहले से की गई बुकिंग उन्हीं नियमों पर रहती हैं जिनके साथ वे की गई थीं।",
+   "बदलाव अपने आप सहेज लिए जाते हैं। पहले से की गई बुकिंग उन्हीं नियमों पर रहती हैं जिनके साथ वे की गई थीं।",
    "تُحفظ التغييرات تلقائيًا. تحتفظ الحجوزات التي تمت بالفعل بالقواعد التي أُجريت بها."
   ],
   [
@@ -3937,7 +3937,7 @@
    "Änderungen werden automatisch gespeichert. Der Zähler liegt auf diesem iPhone und auf deiner Buchungsseite, die deine Regel anwendet. Es wird nur deine eigene Kundschaft gezählt: Nichts wird mit anderen Fachkräften geteilt.",
    "Değişiklikler otomatik kaydedilir. Sayım bu iPhone'da ve kuralınızı uygulayan randevu sayfanızda tutulur. Yalnızca kendi müşterileriniz sayılır: başka uzmanlarla hiçbir şey paylaşılmaz.",
    "Perubahan tersimpan otomatis. Hitungan disimpan di iPhone ini dan di halaman pemesanan kamu, yang menerapkan aturanmu. Hanya klien kamu sendiri yang dihitung: tidak ada yang dibagikan kepada profesional lain.",
-   "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में और आपके बुकिंग पेज पर रहती है, जो आपका नियम लागू करता है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।",
+   "बदलाव अपने आप सहेज लिए जाते हैं। गिनती इसी iPhone में और आपके बुकिंग पेज पर रहती है, जो आपका नियम लागू करता है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।",
    "تُحفظ التغييرات تلقائيًا. يبقى العدد على هذا iPhone وفي صفحة الحجز الخاصة بك، التي تطبّق قاعدتك. يُحتسب عملاؤك أنت فقط: لا يُشارك شيء مع مختصين آخرين."
   ],
   [
@@ -4209,7 +4209,7 @@
    "Nachricht speichern",
    "Mesajı kaydet",
    "Simpan pesan",
-   "संदेश सेव करें",
+   "संदेश सहेजें",
    "حفظ الرسالة"
   ],
   [
@@ -4225,7 +4225,7 @@
    "Gespeichert",
    "Kaydedildi",
    "Tersimpan",
-   "सेव हो गया",
+   "सहेज लिया गया",
    "تم الحفظ"
   ],
   [

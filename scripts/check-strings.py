@@ -147,6 +147,17 @@ STYLE_RULES = [
     ("de", "all", r"(?<![{\w-])([Ee]mail|e-[Mm]ail|E-mail)(?![}\w])", "LANG-06 de: E-Mail (glossary)"),
     *[(code, "all", r"(?i)(?<![{\w])e-?mails?\b(?!\})|ई-मेल", f"LANG-06 {code}: the localization's own word (glossary)")
       for code in ("es", "es-MX", "tr", "hi", "ar")],
+    # LANG-07 (glossary "treatment plan"): fr programme de soins; plan de soins is the nursing care plan in France.
+    ("fr", "all", r"(?i)\bplans? de soins?\b", "LANG-07 fr: a treatment plan is programme de soins (glossary)"),
+    # LANG-08 (glossary "quick replies" / "quick answers"): the ready-made messages are called what WhatsApp Business
+    # calls them, and nothing else carries that name.
+    ("tr", "all", r"(?i)\bhazır yanıt", "LANG-08 tr: quick replies are Hızlı yanıtlar, field answers Önerilen yanıtlar"),
+    ("hi", "all", r"त्वरित उत्तर|झटपट जवाब", "LANG-08 hi: quick replies are त्वरित जवाब, field answers सुझाए गए जवाब"),
+    # LANG-09 (glossary "save"): hi सहेजें / सहेजा गया, as iOS says it; never सेव करें (सेवा, service, is not matched).
+    ("hi", "all", r"सेव(?!ा)", "LANG-09 hi: save is सहेजें (glossary), never सेव"),
+    # LANG-10 (glossary "new (client badge)"): it prima visita is the medical first consultation; ar أول زيارة.
+    ("it", "all", r"\b[Pp]rima visita\b", "LANG-10 it: Prima volta / primo appuntamento, never prima visita"),
+    ("ar", "all", r"زيارة أولى", "LANG-10 ar: أول زيارة (glossary)"),
     ("en", "all", r"\b(colour\w*|organis\w*|authoris\w*|recognis\w*|customis\w*|personalis\w*|prioritis\w*|"
                   r"summaris\w*|synchronis\w*|analys(e|ed|es|ing)|favourite\w*|centre\w*|tick|ticked|whilst|programme)\b",
      "en is American English"),
