@@ -113,7 +113,8 @@ struct AccessibilityMotionTests {
         #expect(environment.typographyLegibilityWeight != .bold)
 
         environment.accessibilityOverrides = AccessibilityOverrides(
-            boldText: true, differentiateWithoutColor: true, buttonShapes: true, crossFade: true, dimFlashingLights: true
+            boldText: true, differentiateWithoutColor: true, buttonShapes: true, crossFade: true,
+            dimFlashingLights: true
         )
 
         #expect(environment.typographyLegibilityWeight == .bold)
