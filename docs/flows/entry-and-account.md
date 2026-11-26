@@ -139,7 +139,7 @@ Copy issues: none beyond ENTRY-03.
 The paywall as a flow (D42, D61): every way a client is created meets the same gate.
 | Way in | What happens at the 11th | Continues after buying? | Status | Note |
 |---|---|---|---|---|
-| New client (4.2) | Save opens `PaywallSheet` (`Clients/Form/NewClientView.swift:74`) | no: after the purchase the paywall's primary turns into "Manage subscription" and the save is not retried | 🟡 | SET-07 / CLI-13 (ENTRY-ACCOUNT-06) |
+| New client (4.2) | Save opens `PaywallSheet` (`Clients/Form/NewClientView.swift:74`) | yes since 0b3c3a16: a plan bought on the paywall continues the save when the paywall closes | 🟢 | SET-07 / CLI-13 (ENTRY-ACCOUNT-06) |
 | Import (4.6) | the first rows up to 10 are imported; "Import the other N" behind the paywall | yes (counter read again on close) | ✅ | |
 | Online booking from a new phone | the server holds it "waiting for approval" (flag `holdNewClients`); Approve opens the paywall | yes: approved by itself once a plan is active | 🔧 42b0ed0 | Known limit (D61): bookings before her iPhone synced the 10th are confirmed |
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |

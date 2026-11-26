@@ -385,7 +385,7 @@ Copy issues: `followUps.empty.message` speaks only of return dates although the 
 | WORK-08 | Appointment | No "She confirmed" for a yes on WhatsApp; the visit says "No answer yet" forever (CA-13) | P2 | 🔧 a4b9005 (server + queue) + flow-work button | docs/flows/daily-work.md |
 | WORK-09 | Cancel, Block time | Done screens never offer the freed time to the waitlist; Cancel has no "Reschedule instead" and no private reason (CA-09) | P2 | open | docs/flows/daily-work.md |
 | WORK-10 | Visit form | Closing a finalized record whose last edit failed loses it silently (RT-05) | P2 | open | docs/flows/daily-work.md |
-| WORK-11 | Visit details | Photo tiles cannot be opened, shared or re-classified after a consent (RT-06) | P2 | open | docs/flows/daily-work.md |
+| WORK-11 | Visit details | Photo tiles cannot be opened, shared or re-classified after a consent (RT-06) | P2 | 🔧 cf18835d (the photo viewer of CLI-09 from Visit details) | docs/flows/daily-work.md |
 | WORK-12 | Calendar | Coming back from a visit reloads the week behind a skeleton (stopListening on disappear) (CA-12) | P2 | open | docs/flows/daily-work.md |
 | WORK-13 | Calendar | Blocks cannot be edited or listed, only removed from the Day view; no range for a holiday longer than 14 days | P2 | open | docs/flows/daily-work.md |
 | WORK-14 | Block time | "Cancel and invite to rebook" is the default choice; messaging N cancelled clients is N sheets | P2 | open | docs/flows/daily-work.md |
