@@ -26,6 +26,8 @@ extension TreatmentFlowViewModel {
         do {
             self.appointment = try await appointments.complete(id: appointment.id, now: now())
             bookingCompletion = .done
+            // W48: the step says it in place; VoiceOver hears it.
+            toasts.announce(AgendaToast.markedCompleted, haptic: true)
         } catch {
             bookingCompletion = .failed
         }

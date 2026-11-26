@@ -133,23 +133,38 @@ final class ExportRecordViewModel {
             let formatters = business.formatters(displayLocale: displayLocale)
             let builder = RecordExportDocumentBuilder(
                 resolve: resolve, formatters: formatters, professionalName: profile.profile?.displayName ?? "",
-                now: now(), formRows: try await formRows(repository: repository, formatters: formatters)
+                now: now(), formRows: try await formRows(
+                    repository: repository, formatters: formatters, needed: !content.healthForms.isEmpty
+                )
             )
             let file = try await exporter.export(builder.document(for: content, photoData: images))
             exportErrorMessage = nil
             phase = .ready(file)
+        } catch ExportFailure.healthQuestions {
+            exportErrorMessage = String(interface: LocalizedStringResource(
+                "exportRecord.error.healthQuestions",
+                defaultValue: "We could not read the health form questions, so nothing was exported. Try again."
+            ))
         } catch {
             exportErrorMessage = String(interface: LocalizedStringResource("exportRecord.error.export"))
         }
     }
 
+    /// W62: the health questions could not be read. A copy she hands over (the client's right to her data) must be
+    /// whole, so the export stops with Try again instead of printing the forms with empty answers.
+    enum ExportFailure: Error {
+        case healthQuestions
+    }
+
     /// How a health form reads in the PDF: the questions of the version she answered, in the export's language.
+    /// `needed` is false when the export has no health form, so a catalog that cannot be read costs nothing then.
     private func formRows(
-        repository: any ClientRecordRepository, formatters: Formatters
+        repository: any ClientRecordRepository, formatters: Formatters, needed: Bool
     ) async throws -> (HealthForm) -> [HealthAnswerSummary.Row] {
+        guard needed else { return { _ in [] } }
         let templates = try await repository.healthFormTemplates()
         guard let catalog = try? catalogProvider.catalog(for: AppLocalization(locale: displayLocale)) else {
-            return { _ in [] }
+            throw ExportFailure.healthQuestions
         }
         let labels = HealthAnswerSummary.Labels(
             yes: resolve("health.answer.yes"), no: resolve("health.answer.no"), none: resolve("health.answer.none"),

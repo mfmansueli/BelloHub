@@ -52,8 +52,13 @@ extension TreatmentFlowViewModel {
     /// the calendar shows the session.
     func linkBookingToPlan() async {
         guard let booking = appointment, booking.sessionPlanID != sessionPlanID, let appointments else { return }
-        if let updated = try? await appointments.setSessionPlan(id: booking.id, planID: sessionPlanID) {
-            appointment = updated
+        do {
+            appointment = try await appointments.setSessionPlan(id: booking.id, planID: sessionPlanID)
+        } catch {
+            // W47: the record is saved; only its booking does not count for the plan yet. It used to fail silently.
+            toasts.show(TreatmentToast.planLinkFailed, kind: .problem, action: ToastAction(.tryAgain) { [weak self] in
+                Task { await self?.linkBookingToPlan() }
+            })
         }
     }
 

@@ -11,12 +11,13 @@ struct RecordHistoryView: View {
     let clientID: UUID
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     init(clientID: UUID) {
         self.clientID = clientID
     }
 
     var body: some View {
-        RecordHistoryContentView(clientID: clientID, vault: vault, profile: profile)
+        RecordHistoryContentView(clientID: clientID, vault: vault, profile: profile, toasts: toasts)
     }
 }

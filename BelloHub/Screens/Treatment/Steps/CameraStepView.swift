@@ -259,6 +259,10 @@ struct CameraStepView: View {
     }
 
     private func save(_ data: Data) async {
-        if await viewModel.addPhoto(data, kind: kind, visibility: visibility) { dismiss() }
+        if await viewModel.addPhoto(data, kind: kind, visibility: visibility) {
+            // W41: back on the form, the tile is the result; VoiceOver hears it.
+            viewModel.toasts.announce(TreatmentToast.photoSaved, haptic: true)
+            dismiss()
+        }
     }
 }

@@ -62,6 +62,8 @@ extension TreatmentFlowViewModel {
         do {
             try await repository.save(changed.photo, data: changed.data)
             photos[index] = changed
+            // W44: nothing on the tile shows who can see it, so the pill says it changed.
+            toasts.show(RecordToast.photoUpdated)
         } catch {
             failure = .photo
         }
@@ -80,14 +82,34 @@ extension TreatmentFlowViewModel {
     }
 
     /// Removes a photo of a visit still open. A locked record keeps its photos: what it showed stays as it was.
+    /// W45: it went with one tap and no question, so the pill offers Undo, which saves the same photo again.
     func deletePhoto(_ id: UUID) async {
-        guard let repository, !isLocked else { return }
+        guard let repository, !isLocked, let removed = photos.first(where: { $0.id == id }) else { return }
         do {
             try await repository.deletePhoto(id: id)
             photos.removeAll { $0.id == id }
             await removeIfEmpty()
+            toasts.show(TreatmentToast.photoDeleted, action: ToastAction(.undo) { [weak self] in
+                Task { await self?.restorePhoto(removed) }
+            })
         } catch {
             failure = .photo
+        }
+    }
+
+    /// The toast's Undo of `deletePhoto`. Why a second save and not a delayed delete: the processed photo (no
+    /// metadata) is still in memory, so saving it again is exact, and the vault never holds a photo she was told was
+    /// deleted if the app stops before the toast leaves.
+    func restorePhoto(_ removed: FlowPhoto) async {
+        guard let repository, !isLocked, !photos.contains(where: { $0.id == removed.id }) else { return }
+        do {
+            guard await ensureStored() else { throw VaultRepositoryError.unavailable }
+            try await repository.save(removed.photo, data: removed.data)
+            photos.append(removed)
+            photos.sort { $0.photo.takenAt < $1.photo.takenAt }
+            toasts.show(TreatmentToast.photoBack, feedback: .undone)
+        } catch {
+            toasts.show(TreatmentToast.photoChangeFailed, kind: .problem)
         }
     }
 

@@ -12,8 +12,10 @@ struct RecordHistoryContentView: View {
     @State private var openPhoto: Photo?
     @Environment(\.locale) private var locale
 
-    init(clientID: UUID, vault: VaultService, profile: ProfileService) {
-        _viewModel = State(initialValue: RecordHistoryViewModel(clientID: clientID, vault: vault, profile: profile))
+    init(clientID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService) {
+        _viewModel = State(initialValue: RecordHistoryViewModel(
+            clientID: clientID, vault: vault, profile: profile, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -23,7 +25,9 @@ struct RecordHistoryContentView: View {
             .navigationSubtitle(Text(verbatim: viewModel.client?.name ?? ""))
             .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
-            .sheet(item: $viewModel.draft) { _ in RecordCorrectionSheet(viewModel: viewModel) }
+            .sheet(item: $viewModel.draft) { _ in
+                RecordCorrectionSheet(viewModel: viewModel).toastHost(inPresentation: true)
+            }
             .sheet(item: $openPhoto) { PhotoDetailSheet(photoID: $0.id, viewModel: viewModel) }
     }
 

@@ -294,7 +294,7 @@ final class BlockTimeViewModel {
             } catch {
                 saveErrorMessage = String(interface: LocalizedStringResource(
                     "blockTime.error.oldKept",
-                    defaultValue: "The new time is blocked, but the old block is still there. Remove it from Blocks."
+                    defaultValue: "The new time is blocked, but the old block is still there. Remove it in Blocked time."
                 ))
             }
             return false

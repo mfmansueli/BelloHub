@@ -35,8 +35,12 @@ extension VisitDetailViewModel {
     /// Saves the visit day. Returns true when it was saved.
     @discardableResult
     func saveVisitDay(_ day: Date, reason: String) async -> Bool {
-        guard !isWorking, let record, let repository = vault.repository,
-              visitDayProblem(day: day, reason: reason) == nil else { return false }
+        guard !isWorking, let record, visitDayProblem(day: day, reason: reason) == nil else { return false }
+        guard let repository = vault.repository else {
+            // W51: the vault is closed; the sheet stays open and says it.
+            toasts.show(RecordToast.dayFailed, kind: .problem)
+            return false
+        }
         isWorking = true
         defer { isWorking = false }
         do {
@@ -56,9 +60,12 @@ extension VisitDetailViewModel {
             }
             actionErrorMessage = nil
             await loadAsync()
+            // W51: the sheet closes; the pill lands on the visit beneath.
+            toasts.showOnReturn(RecordToast.dayChanged)
             return true
         } catch {
-            failAction()
+            // The sheet stays open, in front of where the screen's error is drawn: its own host says it.
+            toasts.show(RecordToast.dayFailed, kind: .problem)
             return false
         }
     }

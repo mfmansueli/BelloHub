@@ -46,7 +46,12 @@ extension VisitDetailViewModel {
     }
 
     func saveCorrectionAsync() async {
-        guard !isWorking, let draft, let record, let repository = vault.repository else { return }
+        guard !isWorking, let draft, let record else { return }
+        guard let repository = vault.repository else {
+            // W53: the vault is closed; this used to do nothing.
+            toasts.show(RecordToast.correctionFailed, kind: .problem)
+            return
+        }
         let moment = now()
         if let problem = RecordEditRules.problem(for: draft, record: record, corrections: corrections, now: moment) {
             draftProblem = problem
@@ -67,8 +72,11 @@ extension VisitDetailViewModel {
             draftProblem = nil
             actionErrorMessage = nil
             await loadAsync()
+            // W53: the sheet closes; the log is append-only by design, so no Undo.
+            toasts.showOnReturn(RecordToast.correctionAdded)
         } catch {
             failAction()
+            toasts.show(RecordToast.correctionFailed, kind: .problem)
         }
     }
 

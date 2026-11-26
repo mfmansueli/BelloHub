@@ -32,11 +32,13 @@ final class PhotoViewerViewModel {
     private(set) var sharing: ProtectedTemporaryFile?
 
     private let vault: VaultService
+    private let toasts: ToastService
     private var imageCache = PhotoMemoryCache()
 
-    init(request: PhotoViewerRequest, vault: VaultService) {
+    init(request: PhotoViewerRequest, vault: VaultService, toasts: ToastService = ToastService()) {
         self.request = request
         self.vault = vault
+        self.toasts = toasts
         currentID = request.startID
     }
 
@@ -97,9 +99,14 @@ final class PhotoViewerViewModel {
     }
 
     func setVisibilityAsync(_ visibility: PhotoVisibility, of photo: Photo) async {
-        guard !isWorking, visibility != photo.visibility, let repository = vault.repository,
+        guard !isWorking, visibility != photo.visibility,
               PhotoConsentRules.visibility(requested: visibility, hasConsent: hasPhotoConsent) == visibility
         else { return }
+        guard let repository = vault.repository else {
+            // W55: the vault is closed; this used to do nothing.
+            toasts.show(RecordToast.photoChangeFailed, kind: .problem)
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         guard let data = await imageData(for: photo) else {
@@ -112,6 +119,8 @@ final class PhotoViewerViewModel {
             try await repository.save(changed, data: data)
             if let index = photos.firstIndex(where: { $0.id == photo.id }) { photos[index] = changed }
             errorMessage = nil
+            // W55: the picker shows the new value; VoiceOver hears it.
+            toasts.announce(RecordToast.photoUpdated, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource("recordHistory.error.save"))
         }
@@ -124,7 +133,12 @@ final class PhotoViewerViewModel {
     }
 
     func shareAsync(_ photo: Photo) async {
-        guard canShare(photo), sharing == nil, let data = await imageData(for: photo) else { return }
+        guard canShare(photo), sharing == nil else { return }
+        guard let data = await imageData(for: photo) else {
+            // W56: the photo could not be read; the Share button used to do nothing.
+            toasts.show(RecordToast.photoUnreadable, kind: .problem)
+            return
+        }
         do {
             sharing = try ProtectedTemporaryFile.write(data.image, named: PhotoViewerRules.shareFileName(photo))
             errorMessage = nil

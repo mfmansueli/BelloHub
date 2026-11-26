@@ -30,17 +30,19 @@ final class RecordHistoryViewModel: RecordCorrecting {
 
     private let vault: VaultService
     private let profile: ProfileService
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
     private var imageCache = PhotoMemoryCache()
 
     init(
-        clientID: UUID, vault: VaultService, profile: ProfileService, now: @escaping @Sendable () -> Date = { Date() },
-        makeID: @escaping @Sendable () -> UUID = { UUID() }
+        clientID: UUID, vault: VaultService, profile: ProfileService, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.clientID = clientID
         self.vault = vault
         self.profile = profile
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
         business = AgendaBusinessContext(profile: profile.profile)
@@ -138,7 +140,12 @@ final class RecordHistoryViewModel: RecordCorrecting {
     }
 
     func saveCorrectionAsync() async {
-        guard !isWorking, let draft, let item = draftItem, let repository = vault.repository else { return }
+        guard !isWorking, let draft, let item = draftItem else { return }
+        guard let repository = vault.repository else {
+            // W53: the vault is closed; this used to do nothing.
+            toasts.show(RecordToast.correctionFailed, kind: .problem)
+            return
+        }
         let moment = now()
         if let problem = RecordEditRules.problem(
             for: draft, record: item.record, corrections: item.corrections, now: moment
@@ -163,8 +170,11 @@ final class RecordHistoryViewModel: RecordCorrecting {
             draftProblem = nil
             actionErrorMessage = nil
             await loadAsync()
+            // W53: the sheet closes; the log is append-only by design, so no Undo.
+            toasts.showOnReturn(RecordToast.correctionAdded)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("recordHistory.error.save"))
+            toasts.show(RecordToast.correctionFailed, kind: .problem)
         }
     }
 
@@ -209,6 +219,8 @@ final class RecordHistoryViewModel: RecordCorrecting {
             try await repository.save(changed, data: data)
             actionErrorMessage = nil
             await loadAsync()
+            // W57: the picker shows the new value; VoiceOver hears it.
+            toasts.announce(RecordToast.photoUpdated, haptic: true)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("recordHistory.error.save"))
         }

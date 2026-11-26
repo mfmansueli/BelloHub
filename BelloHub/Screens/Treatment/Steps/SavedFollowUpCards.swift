@@ -70,6 +70,8 @@ struct SavedFollowUpCards: View {
             Button {
                 reminded = true
                 Task { await notifications.remindToCheckIn(clientID: viewModel.clientID) }
+                // W49: the label flips in place; VoiceOver hears it.
+                viewModel.toasts.announce(TreatmentToast.reminderTomorrow, haptic: true)
             } label: { Text("treatmentFlow.saved.reaction.remind") }
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("treatmentFlow.saved.remindTomorrow")

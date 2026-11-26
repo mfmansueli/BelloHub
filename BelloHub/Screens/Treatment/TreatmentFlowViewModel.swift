@@ -110,6 +110,8 @@ final class TreatmentFlowViewModel {
     /// The calendar, to close the visit's booking from the Saved step (`TreatmentFlowViewModel+Booking`); nil in
     /// tests that do not look.
     let appointments: AppointmentService?
+    /// The app's toasts: what the form does that its screen does not show (docs/plans/toasts.md rows W41 to W49).
+    let toasts: ToastService
     var bookingCompletion = BookingCompletion.idle
     /// The booking this visit was linked to by itself, or the ones she is asked to choose from
     /// (`TreatmentFlowViewModel+BookingLink`).
@@ -148,6 +150,7 @@ final class TreatmentFlowViewModel {
         closings: FollowUpQueueService? = nil,
         options: OptionCatalogService? = nil,
         appointments: AppointmentService? = nil,
+        toasts: ToastService = ToastService(),
         names: FieldNames,
         autosaveDelay: Duration = .milliseconds(800),
         now: @escaping @Sendable () -> Date = { Date() },
@@ -162,6 +165,7 @@ final class TreatmentFlowViewModel {
         self.closings = closings
         self.options = options
         self.appointments = appointments
+        self.toasts = toasts
         self.names = names
         self.autosaveDelay = autosaveDelay
         self.now = now

@@ -10,8 +10,11 @@ import SwiftUI
 struct PhotoViewerView: View {
     let request: PhotoViewerRequest
     @Environment(VaultService.self) private var vault
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        PhotoViewerContentView(request: request, vault: vault)
+        // A full-screen cover draws its own toasts: the screens beneath are hidden.
+        PhotoViewerContentView(request: request, vault: vault, toasts: toasts)
+            .toastHost(inPresentation: true)
     }
 }
