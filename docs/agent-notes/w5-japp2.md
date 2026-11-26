@@ -40,7 +40,8 @@ Branch `flow/w5-japp2` from `flow-completeness` (af1b34c2). Owns `Screens/Client
 
 ## In progress
 
-- Final fast and UI runs after the SEC-05 app half.
+- Nothing. Last runs after the SEC-05 app half (7c928c1c): fast 3129 passed; UI `MailboxAlertsUITests`,
+  `MailboxFlowUITests`, `InboxUITests`, `HomeUITests` 22 passed; `scripts/check-strings.sh --final` passed.
 
 ## Left
 
