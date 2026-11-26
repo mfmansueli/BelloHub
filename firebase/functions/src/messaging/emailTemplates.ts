@@ -126,7 +126,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Você cancelou o seu horário com {professional}',
-      body: 'Seu horário de {service} com {professional} em {when} está cancelado. Para agendar outro horário, use seu link pessoal:\n{link}'
+      body: 'Seu horário de {service} com {professional} em {when} está cancelado. Você pode agendar outro horário aqui:\n{link}'
     },
     clientAskedMove: {
       subject: 'Enviamos o seu pedido para {professional}',
@@ -192,7 +192,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Desmarcou a sua marcação com {professional}',
-      body: 'A sua marcação de {service} com {professional} em {when} está desmarcada. Para marcar outra hora, use o seu link pessoal:\n{link}'
+      body: 'A sua marcação de {service} com {professional} em {when} está desmarcada. Pode marcar outra hora aqui:\n{link}'
     },
     clientAskedMove: {
       subject: 'Enviámos o seu pedido a {professional}',
@@ -258,7 +258,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Cancelaste tu cita con {professional}',
-      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Para agendar otro horario, usa tu enlace personal:\n{link}'
+      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Puedes agendar otro horario aquí:\n{link}'
     },
     clientAskedMove: {
       subject: 'Enviamos tu solicitud a {professional}',
@@ -324,7 +324,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Has cancelado tu cita con {professional}',
-      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Para reservar otra hora, usa tu enlace personal:\n{link}'
+      body: 'Tu cita de {service} con {professional} del {when} está cancelada. Puedes reservar otra hora aquí:\n{link}'
     },
     clientAskedMove: {
       subject: 'Hemos enviado tu solicitud a {professional}',
@@ -390,7 +390,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'You canceled your appointment with {professional}',
-      body: 'Your {service} with {professional} on {when} is canceled. To book another time, use your personal link:\n{link}'
+      body: 'Your {service} with {professional} on {when} is canceled. You can book another time here:\n{link}'
     },
     clientAskedMove: {
       subject: 'We sent your request to {professional}',
@@ -456,7 +456,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Hai annullato il tuo appuntamento con {professional}',
-      body: 'Il tuo appuntamento di {service} con {professional} del {when} è annullato. Per prenotare un altro orario usa il tuo link personale:\n{link}'
+      body: 'Il tuo appuntamento di {service} con {professional} del {when} è annullato. Puoi prenotare un altro orario qui:\n{link}'
     },
     clientAskedMove: {
       subject: 'Abbiamo inviato la tua richiesta a {professional}',
@@ -522,7 +522,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Vous avez annulé votre rendez-vous avec {professional}',
-      body: 'Votre rendez-vous de {service} avec {professional} du {when} est annulé. Pour réserver un autre horaire, utilisez votre lien personnel :\n{link}'
+      body: 'Votre rendez-vous de {service} avec {professional} du {when} est annulé. Vous pouvez réserver un autre créneau ici :\n{link}'
     },
     clientAskedMove: {
       subject: 'Votre demande a été envoyée à {professional}',
@@ -588,7 +588,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Sie haben Ihren Termin bei {professional} abgesagt',
-      body: 'Ihr Termin für {service} bei {professional} am {when} ist abgesagt. Um eine andere Zeit zu buchen, nutzen Sie Ihren persönlichen Link:\n{link}'
+      body: 'Ihr Termin für {service} bei {professional} am {when} ist abgesagt. Hier können Sie eine andere Zeit buchen:\n{link}'
     },
     clientAskedMove: {
       subject: 'Ihre Anfrage ist bei {professional}',
@@ -654,7 +654,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: '{professional} ile randevunuzu iptal ettiniz',
-      body: '{professional} ile {when} tarihli {service} randevunuz iptal edildi. Başka bir zaman seçmek için kişisel bağlantınızı kullanın:\n{link}'
+      body: '{professional} ile {when} tarihli {service} randevunuz iptal edildi. Buradan başka bir saat için randevu alabilirsiniz:\n{link}'
     },
     clientAskedMove: {
       subject: 'Talebiniz {professional} adlı uzmana iletildi',
@@ -720,7 +720,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'Anda membatalkan janji temu dengan {professional}',
-      body: 'Janji temu {service} Anda dengan {professional} pada {when} sudah dibatalkan. Untuk memilih waktu lain, gunakan tautan pribadi Anda:\n{link}'
+      body: 'Janji temu {service} Anda dengan {professional} pada {when} sudah dibatalkan. Anda dapat memesan waktu lain di sini:\n{link}'
     },
     clientAskedMove: {
       subject: 'Permintaan Anda sudah dikirim ke {professional}',
@@ -786,7 +786,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'आपने {professional} के साथ अपनी अपॉइंटमेंट रद्द कर दी',
-      body: '{professional} के साथ {when} की आपकी {service} अपॉइंटमेंट रद्द हो गई है। दूसरा समय बुक करने के लिए अपना निजी लिंक इस्तेमाल करें:\n{link}'
+      body: '{professional} के साथ {when} की आपकी {service} अपॉइंटमेंट रद्द हो गई है। आप यहाँ दूसरा समय बुक कर सकते हैं:\n{link}'
     },
     clientAskedMove: {
       subject: 'आपका अनुरोध {professional} को भेज दिया गया है',
@@ -852,7 +852,7 @@ export const EMAIL_TEXTS: Record<WrittenLocale, EmailTexts> = {
     },
     clientCancelled: {
       subject: 'تم إلغاء موعدك مع {professional} بناءً على طلبك',
-      body: 'تم إلغاء موعد {service} مع {professional} في {when}. لحجز وقت آخر، يمكن استخدام رابطك الشخصي:\n{link}'
+      body: 'تم إلغاء موعد {service} مع {professional} في {when}. يمكن حجز وقت آخر من هنا:\n{link}'
     },
     clientAskedMove: {
       subject: 'تم إرسال طلبك إلى {professional}',

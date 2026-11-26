@@ -15,7 +15,7 @@
   "bk9.bookWith": "Reservar con {name}",
   "bk9.cancelledByProText": "{name} canceló esta cita. Puedes reservar otro horario cuando quieras.",
   "bk9.cancelledText": "Ya le avisamos a {name}. Puedes reservar otro horario cuando quieras.",
-  "bk9.missedText": "Puedes reservar otro horario cuando quieras.",
+  "bk9.missedText": "Puedes reservar un nuevo horario aquí abajo.",
   "bk9.next.text": "Tus datos ya están guardados. Solo elige un horario.",
   "bk9.next.title": "Reserva tu próxima cita",
   "bk9.pending.text": "No queda nada reservado hasta entonces. Cuando {name} confirme, podrás volver a esta página.",
@@ -25,7 +25,7 @@
   "cl6.doneText.free": "Ya le avisamos a {name}. Puedes reservar otro horario cuando quieras.",
   "cl7.form.phone": "Teléfono con el que reservaste",
   "cl9.doneAskedText": "Tu horario actual ({when}) sigue reservado hasta que {name} responda. La respuesta aparece en la página de tu cita y se envía a tu correo, si dejaste uno.",
-  "state.expired.textNoName": "Este enlace ya no abre nada. Para reservar o encontrar una cita, abre la página de citas que usaste.",
+  "state.expired.textNoName": "Para reservar o encontrar una cita, abre la página de citas que usaste o escribe directamente a quien te atiende.",
   "state.expired.textOver": "Este enlace era de una visita que ya pasó. Puedes reservar la próxima o encontrar una cita que ya tienes.",
   "wa.book": "Hola, {name}, me gustaría reservar una cita."
 }

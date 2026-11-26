@@ -86,8 +86,9 @@ struct NoShowCountCard<Destination: View>: View {
                 "noShowCount.counting", defaultValue: "Left before your limit: \(remaining)."
             ).resolved(in: locale) + " " + period(months))
         case .limitReached(let action, let months) where !countsOnBookingPage && action != .tell:
-            Text(verbatim: reached(.tell) + " " + LocalizedStringResource("noShowCount.notOnPage").resolved(in: locale)
-                + " " + period(months))
+            Text(verbatim: reached(.tell) + " " + LocalizedStringResource(
+                "noShowCount.notOnPage", defaultValue: "This visit is not on your booking page, so the page does not count it."
+            ).resolved(in: locale) + " " + period(months))
         case .limitReached(let action, let months):
             Text(verbatim: reached(action) + " " + period(months))
         }
