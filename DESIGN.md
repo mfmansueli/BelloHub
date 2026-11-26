@@ -1243,4 +1243,10 @@ states, Personalization has an empty line per list and an error alert for a dupl
   Choose the client (`.belloTertiary`) side by side (`MailboxLikelyClient`); nothing is filed before. A data request
   whose typed number is neither the client's nor the booking's reads "This number is not the one on the booking, so
   nothing can be sent or deleted from here." with Mark as handled only. Tell writes to the number on file.
+- **Is this {client}? (D82, SEC-05)**: a link booking whose phone was not proven and is the number of a client she
+  already had is a peach card at the top of the booking news (`UnprovenBookingCards`, `alerts.identity.<bookingID>`):
+  "{typed name} booked {service}, {day, time}, with the phone number of {client} but did not prove it. Until you
+  answer, nothing from this booking goes into that record." **Yes, it's {client}** (`.belloSecondary`, `.yes`) and
+  **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
+  is an alert. Not counted in the badge.
 - No new tokens or components.

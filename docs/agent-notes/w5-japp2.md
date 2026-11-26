@@ -33,17 +33,19 @@ Branch `flow/w5-japp2` from `flow-completeness` (af1b34c2). Owns `Screens/Client
 | FT-08 JOURNEY-07 app: booking at the limit, Tried to book | 9e7adc06 | `BookingActivityTests.atNoShowLimit`, `BookingAttemptTests`, `NotificationRouteTests.bookingAttemptOpensAlerts` |
 | SEC-03 forms filed only through her own visit of the server's booking id; name or booking phone is "Looks like" (D82) | 35038773 | `MailboxFormFilingTests`, `MailboxClientMatcherTests` |
 | SEC-04 data requests never matched by the typed phone; it must agree with the client's or the booking's number; Tell to the number on file | 35038773 | `MailboxMatchingTests.requestByVisitNeverByTypedPhone`, `MailboxAlertsTests.likelyAndMismatch`, `DataRequestProgressTests.typedPhoneOnFileIsKept` |
+| SEC-05 app half (D82): "Is this {client}?" for `phoneUnproven` link bookings; their visit only makes the client likely for the mailbox until she answers | 7c928c1c | `UnprovenBookingsTests`, `BookingSyncIdentityTests`, `MailboxClientMatcherTests.unconfirmedVisitIsLikely` |
+| SET-06 UI test fix: the review row is an accessibility container | 0e0ae5b8 | UI `AvailabilityUITests` |
 | Lint and test fixes | 0f8f5dc5, 6dd04f3d | fast |
 | Strings | a63035db, 3a82a915, 35038773 | `scripts/check-strings.sh --final` |
 
 ## In progress
 
-- Test runs (fast, then `only` Clients, Alerts, Home and Availability UI tests), merge of flow-completeness.
+- Final fast and UI runs after the SEC-05 app half.
 
 ## Left
 
-- SEC-05 beyond the mailbox: bookings themselves are attached to a client by phone on the server and in
-  `BookingImporter`; J-server's `phoneVerified` flag would let the app show "Looks like" there too.
+- SEC-05: the "Is this {client}?" card is not counted in the Alerts badge, and the calendar visit itself carries no
+  mark (Calendar is J-app1's); a no-show she marks on such a visit before answering counts on that client.
 - `alerts.mailbox.request.unmatched` (flow-mailbox batch) is no longer used by the code; left in its batch for the
   copywriter to drop.
 
@@ -83,9 +85,17 @@ Branch `flow/w5-japp2` from `flow-completeness` (af1b34c2). Owns `Screens/Client
   typed number only when it was hers (`DataRequestProgress.typedPhoneOnFile`, a flag, no number stored). She can
   still choose a client by hand when nothing matched.
 
+- SEC-05 app half: an unproven booking on a known number still goes into the calendar on that client (the time is
+  held, and early on every returning client who books by e-mail code is unproven until her address is known, so a
+  new client per booking would fill her list and her free registrations, which count client ids); what is filed by
+  itself waits: the mailbox treats its visit as likely. "No, somebody else" makes the new client then. Answers are
+  kept by booking id in the inbox snapshot (`identityAnswered`).
+- FT-08 needed nothing more after J-server's merge: the app already reads `noShowLimitReached` and `bookingAttempts`
+  in the shape of w5-jserver.md, and the push kind `bookingAttempt` (`push.booking.attempt` is J-server's key).
+
 ## Keys for the copywriter
 
-Added (all in `Config/Locale/strings/w5-japp2.json`, every localization written): `alerts.activity.bookedAtLimit`, `alerts.activity.movedFromTo`, `alerts.attempt.cause.noShows`, `alerts.attempt.cause.stopped`, `alerts.attempt.title`, `alerts.attempt.tries`, `alerts.mailbox.checkin.delete`, `alerts.mailbox.checkin.delete.message`, `alerts.mailbox.checkin.delete.title`, `alerts.mailbox.checkin.deleteWithoutKeeping`, `alerts.mailbox.checkin.keep`, `alerts.mailbox.checkin.keep.error`, `alerts.mailbox.checkin.keep.message`, `alerts.mailbox.checkin.keep.title`, `alerts.section.attempts`, `clientMessage.paused.noShows`, `clientMessage.paused.stopped`, `clientMessage.paused.title`, `clientProfile.missing.back`, `clientRecord.history.checkins`, `followUpQueue.action.openNote`, `followUpQueue.reason.reaction`, `registration.nudge.fewLeft.message`, `registration.nudge.fewLeft.title`, `registration.nudge.notNow`, `registration.nudge.seePlans`, `registration.nudge.usedUp.message`, `registration.nudge.usedUp.title`, `services.delete.waitlist`, `alerts.mailbox.likely`, `alerts.mailbox.likely.confirm`, `alerts.mailbox.request.numberMismatch`, `alerts.mailbox.request.from`, `alerts.mailbox.request.noClient`, `export.csv.plan`, `export.csv.sessionsDone`, `export.csv.sessions`, `export.csv.interval`, `export.csv.started`, `export.csv.ending`, `export.csv.endedOn`.
+Added (all in `Config/Locale/strings/w5-japp2.json`, every localization written): `alerts.activity.bookedAtLimit`, `alerts.activity.movedFromTo`, `alerts.attempt.cause.noShows`, `alerts.attempt.cause.stopped`, `alerts.attempt.title`, `alerts.attempt.tries`, `alerts.mailbox.checkin.delete`, `alerts.mailbox.checkin.delete.message`, `alerts.mailbox.checkin.delete.title`, `alerts.mailbox.checkin.deleteWithoutKeeping`, `alerts.mailbox.checkin.keep`, `alerts.mailbox.checkin.keep.error`, `alerts.mailbox.checkin.keep.message`, `alerts.mailbox.checkin.keep.title`, `alerts.section.attempts`, `clientMessage.paused.noShows`, `clientMessage.paused.stopped`, `clientMessage.paused.title`, `clientProfile.missing.back`, `clientRecord.history.checkins`, `followUpQueue.action.openNote`, `followUpQueue.reason.reaction`, `registration.nudge.fewLeft.message`, `registration.nudge.fewLeft.title`, `registration.nudge.notNow`, `registration.nudge.seePlans`, `registration.nudge.usedUp.message`, `registration.nudge.usedUp.title`, `services.delete.waitlist`, `alerts.mailbox.likely`, `alerts.mailbox.likely.confirm`, `alerts.mailbox.request.numberMismatch`, `alerts.mailbox.request.from`, `alerts.mailbox.request.noClient`, `export.csv.plan`, `export.csv.sessionsDone`, `export.csv.sessions`, `export.csv.interval`, `export.csv.started`, `export.csv.ending`, `export.csv.endedOn`, `alerts.identity.title`, `alerts.identity.message`, `alerts.identity.yes`, `alerts.identity.no`, `alerts.identity.error`.
 Reused: `noShowHistory.reset.*`, `alerts.activity.message`, `alerts.mailbox.imported.done`, `common.cancel`,
 `registration.limit.counter`. Moved (same key and words): `alerts.mailbox.checkin.good/okay/irritated/reaction` now
 live in `CheckinFeeling+Title.swift`. Override added: en-GB `services.delete.waitlist` ("waiting list"). No longer used: `alerts.mailbox.request.unmatched`
