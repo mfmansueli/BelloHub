@@ -26,7 +26,7 @@ struct IconMetricsTests {
     @Test("It grows as body text does: a 17 pt icon matches 17 pt body text at AX2")
     func matchesBodyText() {
         let body = UIFontMetrics(forTextStyle: .body).scaledValue(
-            for: 17, compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityMedium)
+            for: 17, compatibleWith: UITraitCollection(preferredContentSizeCategory: .accessibilityLarge)
         )
 
         #expect(abs(IconMetrics.scaled(17, for: .accessibility2) - body) < 0.01)

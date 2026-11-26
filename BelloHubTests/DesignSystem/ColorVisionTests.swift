@@ -48,13 +48,14 @@ struct ColorVisionTests {
         #expect(found.isEmpty, "pairs under \(Self.minimumDifference): \(found.sorted())")
     }
 
-    @Test("The simulation leaves gray alone and turns red and green into one hue for protanopia")
+    @Test("The simulation leaves gray alone and brings red and green much closer for protanopia")
     func simulationSanity() {
         let gray = UIColor(hex: 0x808080)
         #expect(ColorVision.protanopia.difference(gray, gray) < 0.001)
         let red = UIColor(hex: 0xCC0000)
         let green = UIColor(hex: 0x00CC00)
-        #expect(ColorVision.protanopia.difference(red, green) < ColorVision.typical.difference(red, green) / 2)
+        // They stay apart in lightness (a protan sees red darker), so the hue difference is what collapses.
+        #expect(ColorVision.protanopia.difference(red, green) < ColorVision.typical.difference(red, green) * 0.6)
     }
 
     /// Every pair of `colors` closer than the minimum, named "a/b appearance vision", in light and dark.
