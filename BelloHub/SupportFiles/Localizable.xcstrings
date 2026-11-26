@@ -11353,6 +11353,366 @@
         }
       }
     },
+    "alerts.mailbox.checkin.delete" : {
+      "comment" : "Dialog after 'Mark as handled' on a check-in not linked to a client (FT-10): destructive, deletes it.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delete"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Excluir"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sil"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.delete.message" : {
+      "comment" : "Message of the delete dialog for a check-in not linked to a client (FT-10).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا ترتبط بأي عميل، لذا لا يمكن إضافتها إلى سجل. ستُحذف الملاحظة والصورة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sie gehört zu keiner Person, deshalb kann sie in keine Akte. Notiz und Foto werden gelöscht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It is not linked to a client, so it cannot go into a record. The note and the photo will be deleted."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It is not linked to a client, so it cannot go into a record. The note and the photo will be deleted."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No está vinculado a ningún cliente, así que no puede ir a una ficha. La nota y la foto se eliminarán."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No está vinculado a ningún cliente, así que no puede ir a una ficha. La nota y la foto se eliminarán."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No está vinculado a ningún cliente, así que no puede ir a una ficha. La nota y la foto se eliminarán."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elles ne sont liées à aucun client et ne peuvent donc pas aller dans un dossier. La note et la photo seront supprimées."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह किसी क्लाइंट से जुड़ा नहीं है, इसलिए किसी रिकॉर्ड में नहीं जा सकता। नोट और फ़ोटो हटा दिए जाएँगे।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kabar ini tidak terhubung ke klien mana pun, jadi tidak bisa masuk ke berkas. Catatan dan fotonya akan dihapus."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è collegato a nessun cliente, quindi non può andare in una scheda. La nota e la foto verranno eliminate."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ele não está ligado a nenhum cliente, então não pode ir para uma ficha. A nota e a foto serão excluídas."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não está ligado a nenhum cliente, por isso não pode ir para uma ficha. A nota e a foto serão eliminadas."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bir müşteriye bağlı olmadığı için bir dosyaya eklenemez. Not ve fotoğraf silinecek."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.delete.title" : {
+      "comment" : "Title of the dialog after 'Mark as handled' on a check-in not linked to a client (FT-10).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "حذف هذه المتابعة؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Rückmeldung löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete this check-in?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delete this check-in?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Eliminar este seguimiento?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Eliminar este seguimiento?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Eliminar este seguimiento?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer ces nouvelles ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह हालचाल हटाएँ?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus kabar ini?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminare questo aggiornamento?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Excluir este check-in?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar estas notícias?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu durum bildirimi silinsin mi?"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.deleteWithoutKeeping" : {
+      "comment" : "Dialog after 'Mark as handled' on a check-in with a client (FT-10): destructive, clears it and deletes the note and the photo without keeping them.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحذف دون الاحتفاظ"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Löschen, ohne zu behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete without keeping"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Delete without keeping"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar sin guardar"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar sin guardar"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar sin guardar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Supprimer sans garder"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रखे बिना हटाएँ"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hapus tanpa menyimpan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Elimina senza conservare"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Excluir sem guardar"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eliminar sem guardar"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Saklamadan sil"
+          }
+        }
+      }
+    },
     "alerts.mailbox.checkin.good" : {
       "comment" : "Check-in card: the option the client tapped on her check-in page (\"How is your skin today?\"), quoted with the page's own words after \"Skin\" (web cl5.good: keep both identical, JOURNEY-12). The adjective agrees with the skin, not the client. Her words, not a verdict of the app.",
       "extractionState" : "manual",
@@ -11529,6 +11889,366 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Cilt: “Biraz tahriş”"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.keep" : {
+      "comment" : "Dialog after 'Mark as handled' on a client's check-in (FT-10): saves the client's note and photo in the client's record, then clears the item.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاحتفاظ في السجل"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "In der Akte behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep in the record"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keep in the record"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en la ficha"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en la ficha"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar en la ficha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Garder dans le dossier"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिकॉर्ड में रखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan di berkas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conserva nella scheda"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar na ficha"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar na ficha"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dosyada sakla"
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.keep.error" : {
+      "comment" : "Alert when a check-in could not be saved in the record (FT-10). It stays on Alerts.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تعذّر الاحتفاظ بالمتابعة. لا تزال هنا، ويمكن المحاولة مرة أخرى."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Rückmeldung konnte nicht behalten werden. Sie ist noch da, du kannst es noch einmal versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The check-in could not be kept. It is still here, so you can try again."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The check-in could not be kept. It is still here, so you can try again."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se ha podido guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No se pudo guardar el seguimiento. Sigue aquí para que lo intentes de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Impossible de garder ces nouvelles. Elles sont toujours là, vous pouvez réessayer."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हालचाल रखा नहीं जा सका। यह अभी भी यहीं है, आप फिर से कोशिश कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kabar ini tidak bisa disimpan. Masih ada di sini, jadi kamu bisa coba lagi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non è stato possibile conservare l'aggiornamento. È ancora qui, puoi riprovare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível guardar o check-in. Ele continua aqui para você tentar de novo."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não foi possível guardar as notícias. Continuam aqui para tentar outra vez."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Durum bildirimi saklanamadı. Hâlâ burada, tekrar deneyebilirsiniz."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.keep.message" : {
+      "comment" : "Message of the keep dialog (FT-10): handled removes the check-in from Alerts and from the server; kept, the client's note and photo stay in the record.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عند وضع علامة كمعالَج تُزال من التنبيهات ومن الخادم. عند الاحتفاظ بها تبقى الملاحظة والصورة في السجل."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Als erledigt verschwindet sie aus den Hinweisen und vom Server. Wenn du sie behältst, bleiben Notiz und Foto in der Akte."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handled takes it off Alerts and off the server. If you keep it, the note and the photo stay in the record."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Handled takes it off Alerts and off the server. If you keep it, the note and the photo stay in the record."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al marcarlo como atendido, sale de Alertas y del servidor. Si lo guardas, la nota y la foto se quedan en la ficha."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al marcarlo como atendido, sale de Alertas y del servidor. Si lo guardas, la nota y la foto se quedan en la ficha."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Al marcarlo como atendido, sale de Alertas y del servidor. Si lo guardas, la nota y la foto se quedan en la ficha."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Une fois traité, il quitte les Alertes et le serveur. Si vous le gardez, la note et la photo restent dans le dossier."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "निपटाया हुआ मार्क करने पर यह अलर्ट और सर्वर से हट जाता है। रखने पर नोट और फ़ोटो रिकॉर्ड में रहते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setelah ditandai ditangani, kabar ini hilang dari Peringatan dan server. Jika kamu simpan, catatan dan fotonya tetap di berkas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Segnato come gestito, esce dagli Avvisi e dal server. Se lo conservi, la nota e la foto restano nella scheda."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ao marcar como resolvido, ele sai dos Alertas e do servidor. Se você guardar, a nota e a foto ficam na ficha."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ao marcar como tratado, sai dos Alertas e do servidor. Se guardar, a nota e a foto ficam na ficha."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "İşlendi olarak işaretlenince Uyarılar'dan ve sunucudan kaldırılır. Saklarsanız not ve fotoğraf dosyada kalır."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.checkin.keep.title" : {
+      "comment" : "Title of the dialog after 'Mark as handled' on a check-in (FT-10). %@ is the client's name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الاحتفاظ بهذه المتابعة في سجل %@؟"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Rückmeldung in der Akte von %@ behalten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep this check-in in the record of %@?"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Keep this check-in in the record of %@?"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¿Guardar este seguimiento en la ficha de %@?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Garder ces nouvelles dans le dossier de %@ ?"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस हालचाल को %@ के रिकॉर्ड में रखें?"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Simpan kabar ini di berkas %@?"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Conservare questo aggiornamento nella scheda di %@?"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar este check-in na ficha de %@?"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Guardar estas notícias na ficha de %@?"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu durum bildirimi %@ dosyasında saklansın mı?"
           }
         }
       }
@@ -69823,6 +70543,276 @@
         }
       }
     },
+    "clientMessage.paused.noShows" : {
+      "comment" : "Message sheet notice body (JOURNEY-08) when the client reached the no-show limit under 'Pause online booking'.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "وصل هذا العميل إلى حد عدم الحضور، لذا الحجز عبر الإنترنت متوقف مؤقتًا وتُرسل هذه الرسالة دون رابط صفحة الحجز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diese Person hat dein Limit für Nichterscheinen erreicht. Online-Buchen ist pausiert, deshalb geht diese Nachricht ohne deine Buchungsseite raus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This client reached your no-show limit, so online booking is paused and this message goes without your booking page."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "This client reached your no-show limit, so online booking is paused and this message goes without your booking page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente ha llegado a tu límite de inasistencias, así que las reservas online están en pausa y este mensaje va sin tu página de reservas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente llegó a tu límite de inasistencias, así que las reservas en línea están en pausa y este mensaje va sin tu página de reservas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente llegó a tu límite de inasistencias, así que las reservas en línea están en pausa y este mensaje va sin tu página de reservas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ce client a atteint votre limite d’absences : la réservation en ligne est en pause et ce message part sans votre page de réservation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह क्लाइंट आपकी 'न आना' सीमा तक पहुँच गए हैं, इसलिए ऑनलाइन बुकिंग रुकी हुई है और यह मैसेज आपके बुकिंग पेज के बिना जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien ini sudah mencapai batas tidak hadir, jadi pemesanan online dijeda dan pesan ini dikirim tanpa halaman pemesananmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questo cliente ha raggiunto il tuo limite di mancati appuntamenti, quindi le prenotazioni online sono in pausa e questo messaggio parte senza la tua pagina di prenotazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente atingiu o seu limite de faltas, então o agendamento online está pausado e esta mensagem vai sem a sua página de agendamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Este cliente atingiu o seu limite de faltas, por isso as marcações online estão em pausa e esta mensagem segue sem a sua página de marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu müşteri gelmeme sınırınıza ulaştı, bu yüzden online randevu duraklatıldı ve mesaj randevu sayfanız olmadan gider."
+          }
+        }
+      }
+    },
+    "clientMessage.paused.stopped" : {
+      "comment" : "Message sheet notice body (JOURNEY-08) when online booking is stopped for this client: the text goes without the booking page.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "الحجز عبر الإنترنت متوقف لهذا العميل، لذا تُرسل هذه الرسالة دون رابط صفحة الحجز."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online-Buchen ist für diese Person ausgeschaltet, deshalb geht diese Nachricht ohne deine Buchungsseite raus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Online booking is stopped for this client, so this message goes without your booking page."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Online booking is stopped for this client, so this message goes without your booking page."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las reservas online están desactivadas para este cliente, así que este mensaje va sin tu página de reservas."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las reservas en línea están desactivadas para este cliente, así que este mensaje va sin tu página de reservas."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las reservas en línea están desactivadas para este cliente, así que este mensaje va sin tu página de reservas."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La réservation en ligne est désactivée pour ce client : ce message part donc sans votre page de réservation."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस क्लाइंट के लिए ऑनलाइन बुकिंग बंद है, इसलिए यह मैसेज आपके बुकिंग पेज के बिना जाएगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pemesanan online dihentikan untuk klien ini, jadi pesan ini dikirim tanpa halaman pemesananmu."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le prenotazioni online sono disattivate per questo cliente, quindi questo messaggio parte senza la tua pagina di prenotazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O agendamento online está desativado para este cliente, então esta mensagem vai sem a sua página de agendamento."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As marcações online estão desativadas para este cliente, por isso esta mensagem segue sem a sua página de marcações."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu müşteri için online randevu kapalı, bu yüzden mesaj randevu sayfanız olmadan gider."
+          }
+        }
+      }
+    },
+    "clientMessage.paused.title" : {
+      "comment" : "Message sheet notice (JOURNEY-08): the client cannot book online now, so the text goes without the booking page. %@ is the client's first name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "لا يمكن لـ%@ الحجز عبر الإنترنت حاليًا"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kann gerade nicht online buchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ cannot book online right now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ cannot book online right now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ no puede reservar online por ahora"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ no puede reservar en línea por ahora"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ no puede reservar en línea por ahora"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ne peut pas réserver en ligne pour l’instant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ अभी ऑनलाइन बुकिंग नहीं कर सकते"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ belum bisa memesan online untuk saat ini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ al momento non può prenotare online"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ não pode agendar online agora"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ não pode fazer marcações online neste momento"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ şu anda online randevu alamaz"
+          }
+        }
+      }
+    },
     "clientMessage.replies.title" : {
       "comment" : "Message sheet: heading above her quick replies that need no visit; tapping one fills the message",
       "extractionState" : "manual",
@@ -77661,6 +78651,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Müşterinin görebildiği fotoğraflar: %lld"
+          }
+        }
+      }
+    },
+    "clientRecord.history.checkins" : {
+      "comment" : "Header in the client's History (FT-10): the check-ins the client sent after visits and that were kept.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "المتابعات"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rückmeldungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check-ins"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-ins"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seguimientos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelles après les visites"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हालचाल"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kabar setelah kunjungan"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aggiornamenti dopo le visite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-ins"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Notícias depois das visitas"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Durum bildirimleri"
           }
         }
       }
@@ -219117,6 +220197,732 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "registration.nudge.fewLeft.message" : {
+      "comment" : "Home card body under registration.nudge.fewLeft.title (FT-12, D42): deleted clients still count, and a plan removes the limit. Honest, no pressure.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "العملاء المحذوفون يُحتسبون أيضًا. مع خطة، يمكن تسجيل أي عدد من العملاء."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gelöschte Einträge zählen mit. Mit einem Abo kannst du so viel Kundschaft registrieren, wie du brauchst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted clients still count. With a plan, you can register as many clients as you need."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deleted clients still count. With a plan, you can register as many clients as you need."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les clients supprimés comptent aussi. Avec un abonnement, vous pouvez créer autant de dossiers clients que nécessaire."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हटाए गए क्लाइंट भी गिने जाते हैं। प्लान के साथ आप जितने चाहें उतने क्लाइंट रजिस्टर कर सकते हैं।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien yang dihapus tetap dihitung. Dengan paket, kamu bisa mendaftarkan klien sebanyak yang kamu perlukan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Anche i clienti eliminati contano. Con un piano puoi registrare tutti i clienti che ti servono."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clientes excluídos também contam. Com um plano, você cadastra quantos clientes precisar."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os clientes eliminados também contam. Com um plano, pode registar todos os clientes de que precisar."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Silinen müşteriler de sayılır. Bir planla istediğiniz kadar müşteri kaydedebilirsiniz."
+          }
+        }
+      }
+    },
+    "registration.nudge.fewLeft.title" : {
+      "comment" : "Home card title when 1 to 3 of the 10 free client registrations are left (FT-12, D42). %lld is how many are left. Plain, no urgency words.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "التسجيلات المجانية المتبقية: %lld"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Noch %lld kostenlose Registrierung"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Noch %lld kostenlose Registrierungen"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld free registration left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld free registrations left"
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld free registration left"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld free registrations left"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te queda %lld registro gratuito"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te quedan %lld registros gratuitos"
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te queda %lld registro gratis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te quedan %lld registros gratis"
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te queda %lld registro gratis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Te quedan %lld registros gratis"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Il vous reste %lld dossier gratuit"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Il vous reste %lld dossiers gratuits"
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld मुफ़्त रजिस्ट्रेशन बाकी है"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld मुफ़्त रजिस्ट्रेशन बाकी हैं"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Sisa %lld pendaftaran gratis"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ti resta %lld registrazione gratuita"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Ti restano %lld registrazioni gratuite"
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Resta %lld cadastro grátis"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Restam %lld cadastros grátis"
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Resta %lld registo gratuito"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Restam %lld registos gratuitos"
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ücretsiz kaydınız kaldı"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld ücretsiz kaydınız kaldı"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "registration.nudge.notNow" : {
+      "comment" : "Home card about the free registrations (FT-12): puts the card away until fewer are left.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ليس الآن"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jetzt nicht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not now"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Not now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ahora no"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Pas maintenant"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी नहीं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nanti saja"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non ora"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agora não"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Şimdi değil"
+          }
+        }
+      }
+    },
+    "registration.nudge.seePlans" : {
+      "comment" : "Free-registration counter on the Clients list and the Home card (FT-12): opens the Plan screen. Same words as import.result.seePlans.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عرض الخطط"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Abos ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See plans"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "See plans"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver planes"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver planes"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver planes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Voir les abonnements"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्लान देखें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Lihat paket"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vedi i piani"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver planos"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ver planos"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Planları gör"
+          }
+        }
+      }
+    },
+    "registration.nudge.usedUp.message" : {
+      "comment" : "Home card body under registration.nudge.usedUp.title (FT-12): nothing she has is touched; a plan is only needed for someone new.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبقى العملاء والمواعيد والسجلات كما هي. لتسجيل شخص جديد، يلزم اختيار خطة."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine Kundschaft, Termine und Akten bleiben, wie sie sind. Für eine neue Person wähle ein Abo."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your clients, appointments and records stay as they are. To register someone new, choose a plan."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your clients, appointments and records stay as they are. To register someone new, choose a plan."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos clients, rendez-vous et dossiers restent tels quels. Pour ajouter quelqu’un de nouveau, choisissez un abonnement."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके क्लाइंट, अपॉइंटमेंट और रिकॉर्ड वैसे ही रहते हैं। किसी नए व्यक्ति को रजिस्टर करने के लिए एक प्लान चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Klien, janji temu, dan catatanmu tetap seperti semula. Untuk mendaftarkan orang baru, pilih paket."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "I tuoi clienti, appuntamenti e schede restano come sono. Per registrare qualcuno di nuovo, scegli un piano."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus clientes, agendamentos e fichas continuam como estão. Para cadastrar alguém novo, escolha um plano."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus clientes, marcações e registos continuam como estão. Para registar alguém novo, escolha um plano."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Müşterileriniz, randevularınız ve kayıtlarınız olduğu gibi kalır. Yeni birini kaydetmek için bir plan seçin."
+          }
+        }
+      }
+    },
+    "registration.nudge.usedUp.title" : {
+      "comment" : "Home card title once all the free client registrations are used (FT-12, D42). %lld is the free limit (10).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "تم استخدام التسجيلات المجانية الـ%lld"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Deine %lld kostenlosen Registrierungen sind genutzt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your %lld free registrations are used"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Your %lld free registrations are used"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya has usado tus %lld registros gratuitos"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya usaste tus %lld registros gratis"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ya usaste tus %lld registros gratis"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Vos %lld dossiers gratuits sont utilisés"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल हो चुके हैं"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld pendaftaran gratismu sudah terpakai"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hai usato le tue %lld registrazioni gratuite"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Seus %lld cadastros grátis foram usados"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Os seus %lld registos gratuitos foram utilizados"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld ücretsiz kaydınızın tamamı kullanıldı"
           }
         }
       }

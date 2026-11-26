@@ -1,0 +1,339 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "alerts.mailbox.checkin.delete",
+   "Dialog after 'Mark as handled' on a check-in not linked to a client (FT-10): destructive, deletes it.",
+   "Delete",
+   "Excluir",
+   "Eliminar",
+   "Eliminar",
+   "Eliminar",
+   "Elimina",
+   "Supprimer",
+   "Löschen",
+   "Sil",
+   "Hapus",
+   "हटाएँ",
+   "حذف"
+  ],
+  [
+   "alerts.mailbox.checkin.delete.message",
+   "Message of the delete dialog for a check-in not linked to a client (FT-10).",
+   "It is not linked to a client, so it cannot go into a record. The note and the photo will be deleted.",
+   "Ele não está ligado a nenhum cliente, então não pode ir para uma ficha. A nota e a foto serão excluídas.",
+   "Não está ligado a nenhum cliente, por isso não pode ir para uma ficha. A nota e a foto serão eliminadas.",
+   "No está vinculado a ningún cliente, así que no puede ir a una ficha. La nota y la foto se eliminarán.",
+   "No está vinculado a ningún cliente, así que no puede ir a una ficha. La nota y la foto se eliminarán.",
+   "Non è collegato a nessun cliente, quindi non può andare in una scheda. La nota e la foto verranno eliminate.",
+   "Elles ne sont liées à aucun client et ne peuvent donc pas aller dans un dossier. La note et la photo seront supprimées.",
+   "Sie gehört zu keiner Person, deshalb kann sie in keine Akte. Notiz und Foto werden gelöscht.",
+   "Bir müşteriye bağlı olmadığı için bir dosyaya eklenemez. Not ve fotoğraf silinecek.",
+   "Kabar ini tidak terhubung ke klien mana pun, jadi tidak bisa masuk ke berkas. Catatan dan fotonya akan dihapus.",
+   "यह किसी क्लाइंट से जुड़ा नहीं है, इसलिए किसी रिकॉर्ड में नहीं जा सकता। नोट और फ़ोटो हटा दिए जाएँगे।",
+   "لا ترتبط بأي عميل، لذا لا يمكن إضافتها إلى سجل. ستُحذف الملاحظة والصورة."
+  ],
+  [
+   "alerts.mailbox.checkin.delete.title",
+   "Title of the dialog after 'Mark as handled' on a check-in not linked to a client (FT-10).",
+   "Delete this check-in?",
+   "Excluir este check-in?",
+   "Eliminar estas notícias?",
+   "¿Eliminar este seguimiento?",
+   "¿Eliminar este seguimiento?",
+   "Eliminare questo aggiornamento?",
+   "Supprimer ces nouvelles ?",
+   "Diese Rückmeldung löschen?",
+   "Bu durum bildirimi silinsin mi?",
+   "Hapus kabar ini?",
+   "यह हालचाल हटाएँ?",
+   "حذف هذه المتابعة؟"
+  ],
+  [
+   "alerts.mailbox.checkin.deleteWithoutKeeping",
+   "Dialog after 'Mark as handled' on a check-in with a client (FT-10): destructive, clears it and deletes the note and the photo without keeping them.",
+   "Delete without keeping",
+   "Excluir sem guardar",
+   "Eliminar sem guardar",
+   "Eliminar sin guardar",
+   "Eliminar sin guardar",
+   "Elimina senza conservare",
+   "Supprimer sans garder",
+   "Löschen, ohne zu behalten",
+   "Saklamadan sil",
+   "Hapus tanpa menyimpan",
+   "रखे बिना हटाएँ",
+   "الحذف دون الاحتفاظ"
+  ],
+  [
+   "alerts.mailbox.checkin.keep",
+   "Dialog after 'Mark as handled' on a client's check-in (FT-10): saves the client's note and photo in the client's record, then clears the item.",
+   "Keep in the record",
+   "Guardar na ficha",
+   "Guardar na ficha",
+   "Guardar en la ficha",
+   "Guardar en la ficha",
+   "Conserva nella scheda",
+   "Garder dans le dossier",
+   "In der Akte behalten",
+   "Dosyada sakla",
+   "Simpan di berkas",
+   "रिकॉर्ड में रखें",
+   "الاحتفاظ في السجل"
+  ],
+  [
+   "alerts.mailbox.checkin.keep.error",
+   "Alert when a check-in could not be saved in the record (FT-10). It stays on Alerts.",
+   "The check-in could not be kept. It is still here, so you can try again.",
+   "Não foi possível guardar o check-in. Ele continua aqui para você tentar de novo.",
+   "Não foi possível guardar as notícias. Continuam aqui para tentar outra vez.",
+   "No se pudo guardar el seguimiento. Sigue aquí para que lo intentes de nuevo.",
+   "No se ha podido guardar el seguimiento. Sigue aquí para que lo intentes de nuevo.",
+   "Non è stato possibile conservare l'aggiornamento. È ancora qui, puoi riprovare.",
+   "Impossible de garder ces nouvelles. Elles sont toujours là, vous pouvez réessayer.",
+   "Die Rückmeldung konnte nicht behalten werden. Sie ist noch da, du kannst es noch einmal versuchen.",
+   "Durum bildirimi saklanamadı. Hâlâ burada, tekrar deneyebilirsiniz.",
+   "Kabar ini tidak bisa disimpan. Masih ada di sini, jadi kamu bisa coba lagi.",
+   "हालचाल रखा नहीं जा सका। यह अभी भी यहीं है, आप फिर से कोशिश कर सकते हैं।",
+   "تعذّر الاحتفاظ بالمتابعة. لا تزال هنا، ويمكن المحاولة مرة أخرى."
+  ],
+  [
+   "alerts.mailbox.checkin.keep.message",
+   "Message of the keep dialog (FT-10): handled removes the check-in from Alerts and from the server; kept, the client's note and photo stay in the record.",
+   "Handled takes it off Alerts and off the server. If you keep it, the note and the photo stay in the record.",
+   "Ao marcar como resolvido, ele sai dos Alertas e do servidor. Se você guardar, a nota e a foto ficam na ficha.",
+   "Ao marcar como tratado, sai dos Alertas e do servidor. Se guardar, a nota e a foto ficam na ficha.",
+   "Al marcarlo como atendido, sale de Alertas y del servidor. Si lo guardas, la nota y la foto se quedan en la ficha.",
+   "Al marcarlo como atendido, sale de Alertas y del servidor. Si lo guardas, la nota y la foto se quedan en la ficha.",
+   "Segnato come gestito, esce dagli Avvisi e dal server. Se lo conservi, la nota e la foto restano nella scheda.",
+   "Une fois traité, il quitte les Alertes et le serveur. Si vous le gardez, la note et la photo restent dans le dossier.",
+   "Als erledigt verschwindet sie aus den Hinweisen und vom Server. Wenn du sie behältst, bleiben Notiz und Foto in der Akte.",
+   "İşlendi olarak işaretlenince Uyarılar'dan ve sunucudan kaldırılır. Saklarsanız not ve fotoğraf dosyada kalır.",
+   "Setelah ditandai ditangani, kabar ini hilang dari Peringatan dan server. Jika kamu simpan, catatan dan fotonya tetap di berkas.",
+   "निपटाया हुआ मार्क करने पर यह अलर्ट और सर्वर से हट जाता है। रखने पर नोट और फ़ोटो रिकॉर्ड में रहते हैं।",
+   "عند وضع علامة كمعالَج تُزال من التنبيهات ومن الخادم. عند الاحتفاظ بها تبقى الملاحظة والصورة في السجل."
+  ],
+  [
+   "alerts.mailbox.checkin.keep.title",
+   "Title of the dialog after 'Mark as handled' on a check-in (FT-10). %@ is the client's name.",
+   "Keep this check-in in the record of %@?",
+   "Guardar este check-in na ficha de %@?",
+   "Guardar estas notícias na ficha de %@?",
+   "¿Guardar este seguimiento en la ficha de %@?",
+   "¿Guardar este seguimiento en la ficha de %@?",
+   "Conservare questo aggiornamento nella scheda di %@?",
+   "Garder ces nouvelles dans le dossier de %@ ?",
+   "Diese Rückmeldung in der Akte von %@ behalten?",
+   "Bu durum bildirimi %@ dosyasında saklansın mı?",
+   "Simpan kabar ini di berkas %@?",
+   "इस हालचाल को %@ के रिकॉर्ड में रखें?",
+   "الاحتفاظ بهذه المتابعة في سجل %@؟"
+  ],
+  [
+   "clientMessage.paused.noShows",
+   "Message sheet notice body (JOURNEY-08) when the client reached the no-show limit under 'Pause online booking'.",
+   "This client reached your no-show limit, so online booking is paused and this message goes without your booking page.",
+   "Este cliente atingiu o seu limite de faltas, então o agendamento online está pausado e esta mensagem vai sem a sua página de agendamento.",
+   "Este cliente atingiu o seu limite de faltas, por isso as marcações online estão em pausa e esta mensagem segue sem a sua página de marcações.",
+   "Este cliente llegó a tu límite de inasistencias, así que las reservas en línea están en pausa y este mensaje va sin tu página de reservas.",
+   "Este cliente ha llegado a tu límite de inasistencias, así que las reservas online están en pausa y este mensaje va sin tu página de reservas.",
+   "Questo cliente ha raggiunto il tuo limite di mancati appuntamenti, quindi le prenotazioni online sono in pausa e questo messaggio parte senza la tua pagina di prenotazione.",
+   "Ce client a atteint votre limite d’absences : la réservation en ligne est en pause et ce message part sans votre page de réservation.",
+   "Diese Person hat dein Limit für Nichterscheinen erreicht. Online-Buchen ist pausiert, deshalb geht diese Nachricht ohne deine Buchungsseite raus.",
+   "Bu müşteri gelmeme sınırınıza ulaştı, bu yüzden online randevu duraklatıldı ve mesaj randevu sayfanız olmadan gider.",
+   "Klien ini sudah mencapai batas tidak hadir, jadi pemesanan online dijeda dan pesan ini dikirim tanpa halaman pemesananmu.",
+   "यह क्लाइंट आपकी 'न आना' सीमा तक पहुँच गए हैं, इसलिए ऑनलाइन बुकिंग रुकी हुई है और यह मैसेज आपके बुकिंग पेज के बिना जाएगा।",
+   "وصل هذا العميل إلى حد عدم الحضور، لذا الحجز عبر الإنترنت متوقف مؤقتًا وتُرسل هذه الرسالة دون رابط صفحة الحجز."
+  ],
+  [
+   "clientMessage.paused.stopped",
+   "Message sheet notice body (JOURNEY-08) when online booking is stopped for this client: the text goes without the booking page.",
+   "Online booking is stopped for this client, so this message goes without your booking page.",
+   "O agendamento online está desativado para este cliente, então esta mensagem vai sem a sua página de agendamento.",
+   "As marcações online estão desativadas para este cliente, por isso esta mensagem segue sem a sua página de marcações.",
+   "Las reservas en línea están desactivadas para este cliente, así que este mensaje va sin tu página de reservas.",
+   "Las reservas online están desactivadas para este cliente, así que este mensaje va sin tu página de reservas.",
+   "Le prenotazioni online sono disattivate per questo cliente, quindi questo messaggio parte senza la tua pagina di prenotazione.",
+   "La réservation en ligne est désactivée pour ce client : ce message part donc sans votre page de réservation.",
+   "Online-Buchen ist für diese Person ausgeschaltet, deshalb geht diese Nachricht ohne deine Buchungsseite raus.",
+   "Bu müşteri için online randevu kapalı, bu yüzden mesaj randevu sayfanız olmadan gider.",
+   "Pemesanan online dihentikan untuk klien ini, jadi pesan ini dikirim tanpa halaman pemesananmu.",
+   "इस क्लाइंट के लिए ऑनलाइन बुकिंग बंद है, इसलिए यह मैसेज आपके बुकिंग पेज के बिना जाएगा।",
+   "الحجز عبر الإنترنت متوقف لهذا العميل، لذا تُرسل هذه الرسالة دون رابط صفحة الحجز."
+  ],
+  [
+   "clientMessage.paused.title",
+   "Message sheet notice (JOURNEY-08): the client cannot book online now, so the text goes without the booking page. %@ is the client's first name.",
+   "%@ cannot book online right now",
+   "%@ não pode agendar online agora",
+   "%@ não pode fazer marcações online neste momento",
+   "%@ no puede reservar en línea por ahora",
+   "%@ no puede reservar online por ahora",
+   "%@ al momento non può prenotare online",
+   "%@ ne peut pas réserver en ligne pour l’instant",
+   "%@ kann gerade nicht online buchen",
+   "%@ şu anda online randevu alamaz",
+   "%@ belum bisa memesan online untuk saat ini",
+   "%@ अभी ऑनलाइन बुकिंग नहीं कर सकते",
+   "لا يمكن لـ%@ الحجز عبر الإنترنت حاليًا"
+  ],
+  [
+   "clientRecord.history.checkins",
+   "Header in the client's History (FT-10): the check-ins the client sent after visits and that were kept.",
+   "Check-ins",
+   "Check-ins",
+   "Notícias depois das visitas",
+   "Seguimientos",
+   "Seguimientos",
+   "Aggiornamenti dopo le visite",
+   "Nouvelles après les visites",
+   "Rückmeldungen",
+   "Durum bildirimleri",
+   "Kabar setelah kunjungan",
+   "हालचाल",
+   "المتابعات"
+  ],
+  [
+   "registration.nudge.fewLeft.message",
+   "Home card body under registration.nudge.fewLeft.title (FT-12, D42): deleted clients still count, and a plan removes the limit. Honest, no pressure.",
+   "Deleted clients still count. With a plan, you can register as many clients as you need.",
+   "Clientes excluídos também contam. Com um plano, você cadastra quantos clientes precisar.",
+   "Os clientes eliminados também contam. Com um plano, pode registar todos os clientes de que precisar.",
+   "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites.",
+   "Los clientes eliminados también cuentan. Con un plan, puedes registrar todos los clientes que necesites.",
+   "Anche i clienti eliminati contano. Con un piano puoi registrare tutti i clienti che ti servono.",
+   "Les clients supprimés comptent aussi. Avec un abonnement, vous pouvez créer autant de dossiers clients que nécessaire.",
+   "Gelöschte Einträge zählen mit. Mit einem Abo kannst du so viel Kundschaft registrieren, wie du brauchst.",
+   "Silinen müşteriler de sayılır. Bir planla istediğiniz kadar müşteri kaydedebilirsiniz.",
+   "Klien yang dihapus tetap dihitung. Dengan paket, kamu bisa mendaftarkan klien sebanyak yang kamu perlukan.",
+   "हटाए गए क्लाइंट भी गिने जाते हैं। प्लान के साथ आप जितने चाहें उतने क्लाइंट रजिस्टर कर सकते हैं।",
+   "العملاء المحذوفون يُحتسبون أيضًا. مع خطة، يمكن تسجيل أي عدد من العملاء."
+  ],
+  [
+   "registration.nudge.fewLeft.title",
+   "Home card title when 1 to 3 of the 10 free client registrations are left (FT-12, D42). %lld is how many are left. Plain, no urgency words.",
+   {
+    "one": "%lld free registration left",
+    "other": "%lld free registrations left"
+   },
+   {
+    "one": "Resta %lld cadastro grátis",
+    "other": "Restam %lld cadastros grátis"
+   },
+   {
+    "one": "Resta %lld registo gratuito",
+    "other": "Restam %lld registos gratuitos"
+   },
+   {
+    "one": "Te queda %lld registro gratis",
+    "other": "Te quedan %lld registros gratis"
+   },
+   {
+    "one": "Te queda %lld registro gratuito",
+    "other": "Te quedan %lld registros gratuitos"
+   },
+   {
+    "one": "Ti resta %lld registrazione gratuita",
+    "other": "Ti restano %lld registrazioni gratuite"
+   },
+   {
+    "one": "Il vous reste %lld dossier gratuit",
+    "other": "Il vous reste %lld dossiers gratuits"
+   },
+   {
+    "one": "Noch %lld kostenlose Registrierung",
+    "other": "Noch %lld kostenlose Registrierungen"
+   },
+   {
+    "*": "%lld ücretsiz kaydınız kaldı"
+   },
+   {
+    "*": "Sisa %lld pendaftaran gratis"
+   },
+   {
+    "one": "%lld मुफ़्त रजिस्ट्रेशन बाकी है",
+    "other": "%lld मुफ़्त रजिस्ट्रेशन बाकी हैं"
+   },
+   {
+    "*": "التسجيلات المجانية المتبقية: %lld"
+   }
+  ],
+  [
+   "registration.nudge.notNow",
+   "Home card about the free registrations (FT-12): puts the card away until fewer are left.",
+   "Not now",
+   "Agora não",
+   "Agora não",
+   "Ahora no",
+   "Ahora no",
+   "Non ora",
+   "Pas maintenant",
+   "Jetzt nicht",
+   "Şimdi değil",
+   "Nanti saja",
+   "अभी नहीं",
+   "ليس الآن"
+  ],
+  [
+   "registration.nudge.seePlans",
+   "Free-registration counter on the Clients list and the Home card (FT-12): opens the Plan screen. Same words as import.result.seePlans.",
+   "See plans",
+   "Ver planos",
+   "Ver planos",
+   "Ver planes",
+   "Ver planes",
+   "Vedi i piani",
+   "Voir les abonnements",
+   "Abos ansehen",
+   "Planları gör",
+   "Lihat paket",
+   "प्लान देखें",
+   "عرض الخطط"
+  ],
+  [
+   "registration.nudge.usedUp.message",
+   "Home card body under registration.nudge.usedUp.title (FT-12): nothing she has is touched; a plan is only needed for someone new.",
+   "Your clients, appointments and records stay as they are. To register someone new, choose a plan.",
+   "Seus clientes, agendamentos e fichas continuam como estão. Para cadastrar alguém novo, escolha um plano.",
+   "Os seus clientes, marcações e registos continuam como estão. Para registar alguém novo, escolha um plano.",
+   "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan.",
+   "Tus clientes, citas y registros siguen igual. Para registrar a alguien nuevo, elige un plan.",
+   "I tuoi clienti, appuntamenti e schede restano come sono. Per registrare qualcuno di nuovo, scegli un piano.",
+   "Vos clients, rendez-vous et dossiers restent tels quels. Pour ajouter quelqu’un de nouveau, choisissez un abonnement.",
+   "Deine Kundschaft, Termine und Akten bleiben, wie sie sind. Für eine neue Person wähle ein Abo.",
+   "Müşterileriniz, randevularınız ve kayıtlarınız olduğu gibi kalır. Yeni birini kaydetmek için bir plan seçin.",
+   "Klien, janji temu, dan catatanmu tetap seperti semula. Untuk mendaftarkan orang baru, pilih paket.",
+   "आपके क्लाइंट, अपॉइंटमेंट और रिकॉर्ड वैसे ही रहते हैं। किसी नए व्यक्ति को रजिस्टर करने के लिए एक प्लान चुनें।",
+   "يبقى العملاء والمواعيد والسجلات كما هي. لتسجيل شخص جديد، يلزم اختيار خطة."
+  ],
+  [
+   "registration.nudge.usedUp.title",
+   "Home card title once all the free client registrations are used (FT-12, D42). %lld is the free limit (10).",
+   "Your %lld free registrations are used",
+   "Seus %lld cadastros grátis foram usados",
+   "Os seus %lld registos gratuitos foram utilizados",
+   "Ya usaste tus %lld registros gratis",
+   "Ya has usado tus %lld registros gratuitos",
+   "Hai usato le tue %lld registrazioni gratuite",
+   "Vos %lld dossiers gratuits sont utilisés",
+   "Deine %lld kostenlosen Registrierungen sind genutzt",
+   "%lld ücretsiz kaydınızın tamamı kullanıldı",
+   "%lld pendaftaran gratismu sudah terpakai",
+   "आपके %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल हो चुके हैं",
+   "تم استخدام التسجيلات المجانية الـ%lld"
+  ]
+ ]
+}
