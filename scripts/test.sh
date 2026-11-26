@@ -73,6 +73,8 @@ if [[ "$mode" == fast || "$mode" == full ]]; then
     "$ROOT/scripts/check-localization-sources.sh" > /dev/null
     "$ROOT/scripts/import-strings.sh" --self-test > /dev/null
     "$ROOT/scripts/check-privacy.sh" > /dev/null
+    "$ROOT/scripts/check-accessibility.sh" --self-test > /dev/null
+    "$ROOT/scripts/check-accessibility.sh" > /dev/null
     "$ROOT/scripts/check-backend-config.sh" > /dev/null
     "$ROOT/scripts/check-legal-status.sh" > /dev/null
     "$ROOT/scripts/check-legal-resources.sh" > /dev/null

@@ -3,6 +3,7 @@
 //  BelloHubUITests
 //
 
+import CoreGraphics
 import Foundation
 
 /// One thing an audited screen got wrong: an Xcode audit issue, a label rule, a control out of reach or a screen
