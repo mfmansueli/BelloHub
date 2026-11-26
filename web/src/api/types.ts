@@ -248,7 +248,8 @@ export interface WaitlistRequest {
   readonly dayTo: string;
 }
 
-export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'noShow';
+/** `completed` only after her close in the app (JOURNEY-04); a past visit she has not closed stays `confirmed`. */
+export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'completed' | 'noShow';
 export type BookingPhase = 'upcoming' | 'inProgress' | 'past';
 
 /** The server's verdict on what she may do now, from the booking's own policy snapshot and the server clock. */

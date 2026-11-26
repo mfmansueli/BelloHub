@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "Confirmed",
   "bk9.status.declined": "Not accepted",
   "bk9.status.noShow": "Missed",
+  "bk9.status.past": "Past visit",
   "bk9.status.pending": "Waiting for approval",
   "bk9.status.willBeThere": "You will be there",
   "bk9.title": "Your appointment",

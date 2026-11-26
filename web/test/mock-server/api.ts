@@ -413,7 +413,7 @@ export class MockApi {
       ...(booking.pendingReschedule === undefined ? {} : { pendingReschedule: booking.pendingReschedule }),
       intakeRequired: booking.intakeSubmittedAt === undefined && scenario.intakeCompleted !== true,
       // Where she works, by the server's rule: a confirmed booking, or anyone when it is public.
-      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed') ? { location: scenario.place.location } : {}),
+      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
       tokenExpiresAt: iso(booking.endsAt + 7 * DAY),
     };
   }
@@ -818,7 +818,7 @@ export class MockApi {
     const profile = this.profile(portal.slug);
     const mine = [...this.bookings.values()].filter((b) => b.slug === portal.slug && b.client.phone === portal.phone);
     const upcoming = mine.filter((b) => b.status === 'confirmed' && b.endsAt > now).sort((a, b) => a.startsAt - b.startsAt);
-    const past = mine.filter((b) => b.status === 'confirmed' && b.endsAt <= now).sort((a, b) => b.startsAt - a.startsAt);
+    const past = mine.filter((b) => (b.status === 'confirmed' || b.status === 'completed') && b.endsAt <= now).sort((a, b) => b.startsAt - a.startsAt);
     const serviceName = (id: string): string => profile.services.find((s) => s.id === id)?.name ?? '';
     const service = profile.services[1] ?? profile.services[0];
     if (service === undefined) throw new MockError('NOT_FOUND');
@@ -929,7 +929,7 @@ export class MockApi {
       template: TEMPLATE,
       inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
-      checkIn: { available: booking.status === 'confirmed' && now >= booking.endsAt },
+      checkIn: { available: (booking.status === 'confirmed' || booking.status === 'completed') && now >= booking.endsAt },
     };
   }
 
@@ -968,7 +968,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -979,8 +979,8 @@ export class MockApi {
     const stored: StoredBooking = {
       id: `bk_${token()}`,
       slug: input.slug,
-      // "completed" is a confirmed visit in the past (the API has no such status: `phase` says it).
-      status: input.status === 'completed' ? 'confirmed' : (input.status ?? 'confirmed'),
+      // "completed" is a visit she closed in her app (JOURNEY-04); a past "confirmed" one she has not closed yet.
+      status: input.status ?? 'confirmed',
       serviceId,
       addOnIds: [],
       guests,

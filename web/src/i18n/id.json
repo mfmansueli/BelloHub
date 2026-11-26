@@ -206,6 +206,7 @@
   "bk9.status.confirmed": "Dikonfirmasi",
   "bk9.status.declined": "Tidak diterima",
   "bk9.status.noShow": "Tidak hadir",
+  "bk9.status.past": "Janji sudah lewat",
   "bk9.status.pending": "Menunggu persetujuan",
   "bk9.status.willBeThere": "Anda akan hadir",
   "bk9.title": "Janji Anda",

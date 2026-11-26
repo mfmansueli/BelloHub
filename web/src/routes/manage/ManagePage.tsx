@@ -49,16 +49,23 @@ export function declinedRequest(booking: BookingView): { requestedStart: string 
   return booking.pendingReschedule?.status === 'declined' ? booking.pendingReschedule : undefined;
 }
 
-/** A visit that took place: confirmed and in the past. */
+/** JOURNEY-04: a visit that took place, as she closed it in her app; the clock alone never says so. */
 export function isCompleted(booking: BookingView): boolean {
-  return booking.status === 'confirmed' && booking.phase === 'past';
+  return booking.status === 'completed';
+}
+
+/** A visit whose time is over: closed as completed, or still confirmed because she has not closed it yet. */
+export function isOver(booking: BookingView): boolean {
+  return isCompleted(booking) || (booking.status === 'confirmed' && booking.phase === 'past');
 }
 
 function statusOf(booking: BookingView, attending: boolean): { kind: StatusKind; key: string } {
   if (openRequest(booking) !== undefined && booking.status === 'confirmed') return { kind: 'pending', key: 'bk9.status.changeRequested' };
   switch (booking.status) {
+    case 'completed':
+      return { kind: 'done', key: 'bk9.status.completed' };
     case 'confirmed':
-      if (isCompleted(booking)) return { kind: 'done', key: 'bk9.status.completed' };
+      if (booking.phase === 'past') return { kind: 'done', key: 'bk9.status.past' };
       return attending || booking.clientConfirmedAt !== undefined ? { kind: 'confirmed', key: 'bk9.status.willBeThere' } : { kind: 'confirmed', key: 'bk9.status.confirmed' };
     case 'pendingApproval':
       return { kind: 'pending', key: 'bk9.status.pending' };
@@ -478,7 +485,7 @@ export function ManagePage({ token, booking, reload }: Props): JSX.Element {
         </Link>
       ) : null}
 
-      {isCompleted(booking) ? (
+      {isOver(booking) ? (
         <section class="card stack-sm" aria-labelledby="next-title" data-testid="book-next">
           <h2 id="next-title" class="strong">{t('bk9.next.title')}</h2>
           <p class="meta">{t('bk9.next.text')}</p>

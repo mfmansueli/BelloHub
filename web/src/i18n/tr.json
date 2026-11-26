@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "Onaylandı",
   "bk9.status.declined": "Kabul edilmedi",
   "bk9.status.noShow": "Gelinmedi",
+  "bk9.status.past": "Geçmiş randevu",
   "bk9.status.pending": "Onay bekliyor",
   "bk9.status.willBeThere": "Geleceksiniz",
   "bk9.title": "Randevunuz",

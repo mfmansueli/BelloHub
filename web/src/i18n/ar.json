@@ -231,6 +231,7 @@
   "bk9.status.confirmed": "مؤكد",
   "bk9.status.declined": "غير مقبول",
   "bk9.status.noShow": "لم يتم الحضور",
+  "bk9.status.past": "موعد سابق",
   "bk9.status.pending": "بانتظار الموافقة",
   "bk9.status.willBeThere": "ستحضر",
   "bk9.title": "موعدك",

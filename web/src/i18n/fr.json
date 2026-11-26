@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "Confirmé",
   "bk9.status.declined": "Non accepté",
   "bk9.status.noShow": "Manqué",
+  "bk9.status.past": "Rendez-vous passé",
   "bk9.status.pending": "En attente d'approbation",
   "bk9.status.willBeThere": "Vous venez",
   "bk9.title": "Votre rendez-vous",

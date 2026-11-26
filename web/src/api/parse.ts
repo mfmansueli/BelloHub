@@ -414,7 +414,7 @@ export function formContext(booking: BookingView, form: WireFormContext | null, 
     // The skin check-in (Cl-5) is for after the visit: the server says when (RECORDS-TREATMENT-03); without its answer
     // (no health form published, or an older server) the booking's own phase decides the same way.
     checkIn: {
-      available: form?.checkIn?.available ?? (booking.phase === 'past' && booking.status === 'confirmed'),
+      available: form?.checkIn?.available ?? (booking.phase === 'past' && (booking.status === 'confirmed' || booking.status === 'completed')),
       serviceName: booking.service.name,
     },
   };

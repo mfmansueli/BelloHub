@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "कन्फ़र्म",
   "bk9.status.declined": "स्वीकार नहीं",
   "bk9.status.noShow": "छूटी",
+  "bk9.status.past": "पिछली अपॉइंटमेंट",
   "bk9.status.pending": "स्वीकृति की प्रतीक्षा",
   "bk9.status.willBeThere": "आप आ रहे हैं",
   "bk9.title": "आपकी अपॉइंटमेंट",

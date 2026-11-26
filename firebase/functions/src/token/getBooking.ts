@@ -50,7 +50,9 @@ export const getBooking = defineUseCase({
 
     return {
       bookingId: id,
-      status: booking.status === 'completed' ? ('confirmed' as const) : booking.status,
+      // JOURNEY-04: `completed` only after her close (closeBookingByOwner); a past visit she has not closed stays
+      // `confirmed`, so the page never reads "Completed" from the clock.
+      status: booking.status,
       phase: actions.phase,
       slug: booking.slug,
       professional: {

@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "Confirmada",
   "bk9.status.declined": "Não aceite",
   "bk9.status.noShow": "Falta",
+  "bk9.status.past": "Visita passada",
   "bk9.status.pending": "A aguardar aprovação",
   "bk9.status.willBeThere": "Vai comparecer",
   "bk9.title": "A sua marcação",

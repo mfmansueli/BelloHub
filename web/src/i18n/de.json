@@ -211,6 +211,7 @@
   "bk9.status.confirmed": "Bestätigt",
   "bk9.status.declined": "Nicht angenommen",
   "bk9.status.noShow": "Nicht erschienen",
+  "bk9.status.past": "Vergangener Termin",
   "bk9.status.pending": "Wartet auf Bestätigung",
   "bk9.status.willBeThere": "Sie kommen",
   "bk9.title": "Ihr Termin",

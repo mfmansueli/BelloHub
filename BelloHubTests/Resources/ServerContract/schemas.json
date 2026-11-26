@@ -971,6 +971,7 @@
             "cancelledByClient",
             "cancelledByPro",
             "declined",
+            "completed",
             "noShow"
           ]
         },

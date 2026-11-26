@@ -404,7 +404,9 @@ Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day 
 req: { token: Token }
 res: {
   bookingId: string;
-  status: "confirmed" | "pendingApproval" | "cancelledByClient" | "cancelledByPro" | "declined" | "noShow";
+  status: "confirmed" | "pendingApproval" | "cancelledByClient" | "cancelledByPro" | "declined" | "completed" | "noShow";
+                                      // JOURNEY-04: "completed" only after her close (closeBookingByOwner, 6.3); a past
+                                      // visit she has not closed stays "confirmed" with phase "past"
   phase: "upcoming" | "inProgress" | "past";
   slug: Slug;
   professional: { displayName: string; businessName?: string; whatsappE164?: E164 };
@@ -477,7 +479,9 @@ res: {
   inboxKey: InboxKey;
   intakeCompletedWithinMonths: boolean;   // a sealed intake was submitted in the last 12 months (a flag, no content)
   checkIn: { available: boolean };        // Cl-5 is open: a confirmed or completed visit (also one added by hand) has
-                                          // ended and its links have not lapsed (purgeAt, the end + 7 days)
+                                          // ended and its links have not lapsed (purgeAt, the end + 7 days). Bk-9 offers
+                                          // the way there only after her close as completed (JOURNEY-04); her own
+                                          // check-in link opens it for a past visit she has not closed yet
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
@@ -700,8 +704,10 @@ calendar as `restoreBookingByOwner` does (`CONFLICT` when its time was taken mea
 again answers the same `status` (a replay from the app's queue). A `noShow` here is the visit's state only: the
 client's count stays with `markNoShow` (per phone; its `mark` with `bookingId` also sets `noShow`, for older apps) and
 `reopened` never removes a mark (`markNoShow` `unmark` does). No e-mail, no push to her (`lastClientAction` is
-untouched); limit `ownerCalls`; logs the uid, the booking id and the outcome; no audit document. Until SV-01 ships the
-rules, the deployed call answers `TRY_AGAIN` (the contract was committed first, wave 5 CL-02).
+untouched); limit `ownerCalls`; logs the uid, the booking id and the outcome; no audit document. `getBooking` then sends
+`completed` as it is (5.11): Bk-9 says "Completed" and offers the check-in only after this close. A visit closed before
+its end stops holding its time on her page, as a no-show does. Builds deployed before SV-01 answered `TRY_AGAIN` (the
+contract was committed first, wave 5 CL-02), so a close queued then waits and goes through once SV-01 is live.
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
