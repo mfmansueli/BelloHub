@@ -22,6 +22,7 @@
  "exportRecord.audience.doctorHint": "For a health professional the client authorises. Choose carefully what to include.",
  "exportRecord.footer": "Share only with the client or a health professional they authorise.",
  "help.accessibility.subtitle": "Tell us what got in your way. We reply within 5 working days.",
+ "help.accessibilityMail.setting.differentiateWithoutColor": "Differentiate Without Colour",
  "home.today.waitlist": "A time opened up for your waiting list",
  "more.row.personalization": "Personalisation",
  "noShowMark.kind.counts.detail": "Counts towards the limit of your rule.",
