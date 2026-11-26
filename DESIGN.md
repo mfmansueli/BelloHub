@@ -112,7 +112,15 @@ Contrast, measured (text/background), light then dark: `ink`/`bg` 16.7 / 17.7, `
 `peachText`/`peachWash` 7.6 / 8.4, `coralText`/`coralBg` 5.6 / 7.9, `roseDeepText`/`roseWash` 7.2 / 10.0,
 `neutralText`/`neutralWash` 7.5 / 9.3, `fieldBorder`/`bg` 3.9 / 5.2, `ink3`/`bg` 3.4 / 4.7. Hero: white 9.2:1,
 secondary 6.3:1 at the orange glow peak. With Increase Contrast every pair is at least as high (a test asserts it
-never gets lower).
+never gets lower) and reaches the enhanced level (WCAG 1.4.6, decided 2026-11-26): text 7:1, parts and icons 4.5:1.
+To get there Increase Contrast deepens `roseText` (light 0x8A2C06), `ink3` (0x6A6A67 / 0x9E9E9B) and `sage` (light
+0x23774A), and in light turns the primary fill a deep burnt orange (`action` 0xA33000) with a white label
+(`onAction`), 7.05:1; dark keeps the bright fill and a black label (7.4:1). `web/scripts/check-contrast.ts` holds the
+booking page to the same levels under `prefers-contrast: more`. APCA Lc is reported next to every pair (bronze levels
+body 75, text 60, large and parts 45), never a gate. A color-vision test (Machado 2009, CIEDE2000 5) keeps the status
+dots, tag colors and the selection ring apart for protanopia, deuteranopia and tritanopia; the one pair that merges
+(pending amber and attention red, light, deuteranopia) is backed by the chip word and the Differentiate Without Color
+symbol.
 
 ### Typography (`Typography`)
 
@@ -136,6 +144,12 @@ resolves to `wght` 500 and automatic optical size (checked against an explicit v
 | `caption` | DM Sans | 12 / 600 |
 | `tabLabel` | DM Sans | 11 / 600 |
 
+**Bold Text (D34).** The system bolds only San Francisco (measured: `legibilityWeight = .bold` left DM Sans and
+Fraunces unchanged), so each style is a `TypographyToken` applied with `.font(_:)` (`View+Typography.swift`), which
+reads `legibilityWeight` and steps the weight one notch: DM Sans 400 to 600, 600 to 700, Fraunces 500 to 600. Call
+sites keep `.font(Typography.body)`. `-uiBoldText` (DEBUG) turns it on for tests; `TypographyBoldTextTests` renders
+text and proves it gets heavier.
+
 Arabic and Hindi have no glyphs in either font; iOS falls back per glyph to the system fonts. They are taller, so
 `Typography.lineSpacing(forSize:language:)` adds the 1.15 line-height multiplier for `ar` and `hi`. Numerals that
 change use `.contentTransition(.numericText())`; times and durations use monospaced digits.
@@ -152,6 +166,13 @@ change use `.contentTransition(.numericText())`; times and durations use monospa
 The prototype's 50 icons mapped to SF Symbols in one enum (`Image(icon:)`). Directional symbols
 (`chevron.forward`, `chevron.backward`) mirror by themselves in right-to-left languages. Decorative icons are
 hidden from VoiceOver; an icon-only button needs an `accessibilityLabel`.
+
+Icons grow with the text: `.iconFont(_:weight:)` instead of `.font(.system(size:))`, and `.iconFrame(_:)` for the disc
+or column around one (`IconMetrics`: the text style closest to the icon's size, up to AX3; above AX3 the words keep
+growing and the glyph stops, so it still fits a 44 pt button). The SwiftLint rules `loose_font_size` (Screens,
+Components, Styles) and `loose_custom_font` (Screens) keep fixed sizes and loose fonts out. An icon-only control whose
+glyph stops at AX3 adds `.accessibilityShowsLargeContentViewer()` (the sheet close button does); `InsightTile`, whose
+numeral stops at AX2, shows the whole tile in the Large Content Viewer.
 
 ## Motion
 
@@ -1210,7 +1231,26 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - `LocalizationScreenshotUITests` (Full plan) renders the key screens in all fourteen localizations at the default size
   with no clipped text, checks Arabic mirroring (first tab and back button on the right) and runs a double-length
   pseudolanguage; with `TEST_RUNNER_SCREENSHOT_DIR` it saves `<localization>-<screen>.png` for native readers.
-- Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text.
+- Contrast: text 4.5:1, UI parts 3:1, measured by tests, never `.opacity` on text; with Increase Contrast 7:1 and 4.5:1.
+- Display and motion settings (w5-axd, accessibility-excellence.md section 2.2 and 2.3). Each has a DEBUG hook so UI
+  tests can switch it (`AccessibilitySettingsUITests`), read through `EnvironmentValues` so the system setting and the
+  hook both count (`AccessibilityOverrides`):
+  - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
+  - **Button Shapes** (`-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is underlined; a plain text link built
+    with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
+    have a fill or a border; system styles draw their own shapes.
+  - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
+    its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up
+    `arrow.forward.circle`, completed `checkmark`, attention `exclamationmark.triangle`), a selected chip gets a check
+    before its label, and a visit block in the calendar shows its status symbol. Selected days and options already
+    carry a ring or a check.
+  - **Prefer Cross-Fade Transitions** (`-uiCrossFade`) and **Dim Flashing Lights** (`-uiDimFlashing`): docs/09 section 6.
+  - **Smart Invert**: client photos (`DataImage`, so thumbnails, the viewer and before and after), the camera preview,
+    avatars and the brand mark ignore it.
+  - **Assistive Access**: `UISupportsFullScreenInAssistiveAccess` (Config/App-Info.plist); no dedicated scene.
+- Composed VoiceOver labels are built with `SpokenLabel.join(_:locale:)` (Models/Locale): the locale's list separator,
+  no " · " and no bidi isolate marks, durations spelled out by `Formatters.spokenDuration(minutes:)`. Adoption in the
+  screens is slice V's (R4).
 
 ### Clients, Home, Alerts and settings, wave 5 (w5-japp2, 2026-11-26, `docs/agent-notes/w5-japp2.md`)
 
