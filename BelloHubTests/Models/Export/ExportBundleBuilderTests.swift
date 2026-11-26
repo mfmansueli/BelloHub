@@ -79,7 +79,7 @@ struct ExportBundleBuilderTests {
         #expect(!records.text.contains(snapshot.clients[1].id.uuidString))
     }
 
-    @Test("The archive holds the record and account spreadsheets and the PDF, photos only when asked, under a dated name")
+    @Test("The archive holds the record and account sheets and the PDF, photos only when asked, under a dated name")
     func entriesAndName() throws {
         let snapshot = makeSnapshot()
         let pdf = Data("%PDF-1.4 test".utf8)
