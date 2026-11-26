@@ -32,7 +32,9 @@ final class ContactsImportUITests: XCTestCase {
         // Cancelling the picker keeps the import open, and the picker opens again.
         try openPicker(app)
         cancelPicker(app)
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import")
+        XCTAssertTrue(
+            app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import"
+        )
 
         try openPicker(app)
         try tickContacts(app, count: 2)
@@ -66,7 +68,9 @@ final class ContactsImportUITests: XCTestCase {
 
         try openPicker(app)
         cancelPicker(app)
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import")
+        XCTAssertTrue(
+            app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import"
+        )
         keep(app, "02 After cancelling the picker")
 
         try openPicker(app)
@@ -93,7 +97,7 @@ final class ContactsImportUITests: XCTestCase {
         let list = app.otherElements["ContactsListView"]
         XCTAssertTrue(list.waitForExistence(timeout: 15), "the system contact picker did not open")
         keep(app, "03 Picker", private: true)
-        if contactCells(app).count == 0 { throw XCTSkip("No contacts on this phone to choose from.") }
+        if !contactCells(app).firstMatch.exists { throw XCTSkip("No contacts on this phone to choose from.") }
     }
 
     /// The picker's contact rows: the ones with a selection circle (its section headers have none). The identifier

@@ -12,7 +12,9 @@ import Testing
 @Suite("SystemContactsImporter")
 struct SystemContactsImporterTests {
     private func makeCandidate(_ id: String) -> ImportCandidate {
-        ImportCandidate(id: id, name: "Ana Costa", phoneNumbers: [ImportPhoneNumber("+55 11 98123-4410", isMobile: true)])
+        ImportCandidate(
+            id: id, name: "Ana Costa", phoneNumbers: [ImportPhoneNumber("+55 11 98123-4410", isMobile: true)]
+        )
     }
 
     @Test("The contacts she chose reach the waiting import and the picker request ends")
