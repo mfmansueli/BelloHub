@@ -34,3 +34,7 @@ before launch. The toast system (docs/plans/toasts.md) is planned with it, so sc
 | 11 | Match docs to code: D34 (docs/02), docs/08:135 and docs/13:29 promise Bold Text and Smart Invert; implement (`accessibilityIgnoresInvertColors()` on client photos: `RecordPhotoImage`, `RecordThumbnail`, `ZoomablePhoto`, `BeforeAfterCompareView`, camera preview) or remove the promise. Beyond Cue Studio's level. | S | docs and photo views |
 
 The manual VoiceOver pass on a real iPhone (docs/14-HUMAN-TASKS.md) stays an owner task in both apps.
+
+The level above parity (rotors, Voice Control in every language, reorder without dragging, Bold Text, the web and
+e-mails beyond AA, the statement page and the Nutrition Labels) is planned in
+[accessibility-excellence.md](accessibility-excellence.md).
