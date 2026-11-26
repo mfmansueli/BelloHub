@@ -191126,91 +191126,91 @@
       }
     },
     "preVisit.contra.warning" : {
-      "comment" : "Check line: answers on the client's health form match points she chose to be alerted about for this service. %1$@ the service name, %2$@ the matching answers. States what the form says and what she flagged; never a verdict (no 'not suitable', no instruction). Warns, never blocks (D16).",
+      "comment" : "Check line: answers on the client's health form match points the professional chose to be alerted about for this service. %1$@ the matching answers, %2$@ the service name. States what the form says and what was flagged; never a verdict (no 'not suitable', no instruction). Warns, never blocks (D16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الاستمارة الصحية: %2$@. هذا ضمن التنبيهات التي حدّدتها لـ %1$@."
+            "value" : "في الاستمارة الصحية: %1$@. هذا ضمن التنبيهات التي حدّدتها لـ %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Im Gesundheitsfragebogen: %2$@. Du hast das für %1$@ als Hinweis markiert."
+            "value" : "Im Gesundheitsfragebogen: %1$@. Du hast das für %2$@ als Hinweis markiert."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the health form: %2$@. You flagged this for %1$@."
+            "value" : "On the health form: %1$@. You flagged this for %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On the health form: %2$@. You flagged this for %1$@."
+            "value" : "On the health form: %1$@. You flagged this for %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como aviso para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como aviso para %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como alerta para %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha de salud: %2$@. Lo marcaste como alerta para %1$@."
+            "value" : "En la ficha de salud: %1$@. Lo marcaste como alerta para %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche santé : %2$@. Vous l'avez signalé comme alerte pour %1$@."
+            "value" : "Dans la fiche santé : %1$@. Vous l'avez signalé comme alerte pour %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्वास्थ्य फ़ॉर्म में: %2$@। आपने इसे %1$@ के लिए अलर्ट के रूप में चुना है।"
+            "value" : "स्वास्थ्य फ़ॉर्म में: %1$@। आपने इसे %2$@ के लिए अलर्ट के रूप में चुना है।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di formulir kesehatan: %2$@. Kamu menandainya sebagai peringatan untuk %1$@."
+            "value" : "Di formulir kesehatan: %1$@. Kamu menandainya sebagai peringatan untuk %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella scheda sanitaria: %2$@. L'hai segnato come avviso per %1$@."
+            "value" : "Nella scheda sanitaria: %1$@. L'hai segnato come avviso per %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha de saúde: %2$@. Você marcou isso como alerta para %1$@."
+            "value" : "Na ficha de saúde: %1$@. Você marcou isso como alerta para %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha de saúde: %2$@. Assinalou isto como alerta para %1$@."
+            "value" : "Na ficha de saúde: %1$@. Assinalou isto como alerta para %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sağlık formunda: %2$@. Bunu %1$@ için uyarı olarak işaretlediniz."
+            "value" : "Sağlık formunda: %1$@. Bunu %2$@ için uyarı olarak işaretlediniz."
           }
         }
       }
@@ -225782,91 +225782,91 @@
       }
     },
     "scheduling.warning.contraindication.message" : {
-      "comment" : "Warning message under the flagged-answer title. %1$@ is the service, %2$@ the matching answers of the health form (for example 'Pregnancy, Allergies: Latex').",
+      "comment" : "Warning message under the flagged-answer title. %1$@ is the matching answers of the health form (for example 'Pregnancy, Allergies: Latex'), %2$@ the service.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "في الاستمارة: %2$@. ضمن تنبيهات %1$@."
+            "value" : "في الاستمارة: %1$@. ضمن تنبيهات %2$@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Im Fragebogen: %2$@. Als Hinweis markiert für %1$@."
+            "value" : "Im Fragebogen: %1$@. Als Hinweis markiert für %2$@."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the form: %2$@. Flagged for %1$@."
+            "value" : "On the form: %1$@. Flagged for %2$@."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "On the form: %2$@. Flagged for %1$@."
+            "value" : "On the form: %1$@. Flagged for %2$@."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Aviso marcado para %1$@."
+            "value" : "En la ficha: %1$@. Aviso marcado para %2$@."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
+            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la ficha: %2$@. Alerta marcada para %1$@."
+            "value" : "En la ficha: %1$@. Alerta marcada para %2$@."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dans la fiche santé : %2$@. Alerte choisie pour %1$@."
+            "value" : "Dans la fiche santé : %1$@. Alerte choisie pour %2$@."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ॉर्म में: %2$@। %1$@ के लिए अलर्ट के रूप में चुना गया।"
+            "value" : "फ़ॉर्म में: %1$@। %2$@ के लिए अलर्ट के रूप में चुना गया।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di formulir: %2$@. Ditandai sebagai peringatan untuk %1$@."
+            "value" : "Di formulir: %1$@. Ditandai sebagai peringatan untuk %2$@."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella scheda: %2$@. Avviso segnato per %1$@."
+            "value" : "Nella scheda: %1$@. Avviso segnato per %2$@."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %2$@. Alerta marcado para %1$@."
+            "value" : "Na ficha: %1$@. Alerta marcado para %2$@."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na ficha: %2$@. Alerta assinalado para %1$@."
+            "value" : "Na ficha: %1$@. Alerta assinalado para %2$@."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formda: %2$@. %1$@ için uyarı olarak işaretli."
+            "value" : "Formda: %1$@. %2$@ için uyarı olarak işaretli."
           }
         }
       }

@@ -24,7 +24,7 @@ enum ClientMessageComposer {
                 """
             ).resolved(in: localization.locale)
         case .general:
-            return LocalizedStringResource("clientMessage.general", defaultValue: "Hi {name}! ")
+            return LocalizedStringResource("clientMessage.general", defaultValue: "Hi {name}!")
                 .resolved(in: localization.locale)
         case .bookingLink:
             return LocalizedStringResource(

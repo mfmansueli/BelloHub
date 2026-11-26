@@ -3,7 +3,8 @@
 
 Fails (exit 1) on: a key missing from any of the fourteen localizations, an empty value, a missing plural
 category (all six for ar), a placeholder mismatch, a hard-coded text literal in Screens/, a key used in code
-that is absent from the catalog, or a derived localization (es-419, en-GB) that is out of date.
+that is absent from the catalog, a Swift `defaultValue` that differs from the catalog's English (CP-01), or a derived
+localization (es-419, en-GB) that is out of date. `--self-test` proves the defaultValue reader on samples.
 It also fails on the style rules of docs/07-LOCALIZATION.md that a script can see (S11): one address per
 audience (the app speaks to the professional as du / tu / kamu / siz; the messages and rules a client reads keep
 the polite form), regional vocabulary from docs/strings/glossary.csv (pt-PT never says "você" or "agendamento", es
@@ -225,6 +226,141 @@ def check_code(catalog, errors):
                 errors.append(f"{relative}: key \"{literal}\" is not in the catalog")
 
 
+# A catalog key next to its English draft in Swift: LocalizedStringResource("key", defaultValue: "…"), String(localized:
+# "key", defaultValue: "…"), or a helper that takes both positionally (PreVisitChecksCard's text("key", "…")).
+DEFAULT_VALUE_PAIR = re.compile(r'"([a-z][A-Za-z0-9]*(?:\.[A-Za-z0-9]+)+)"\s*,\s*(defaultValue:\s*)?(?=")')
+CATALOG_PLACEHOLDER = re.compile(r"%%|%(\d+\$)?(?:l{0,2}[dDuUxX]|@|[fFeEgG]|\.\d+f)")
+
+
+def swift_literal(text, start):
+    """The raw body of the Swift string literal that opens at text[start] and the index after it. Multi-line literals
+    lose the closing delimiter's indentation on every line, as the compiler does."""
+    multi = text.startswith('"""', start)
+    index = text.index("\n", start) + 1 if multi else start + 1
+    body = index
+    while True:
+        char = text[index]
+        if char == "\\" and text[index + 1] == "(":
+            index = skip_interpolation(text, index + 2)
+        elif char == "\\":
+            index += 2
+        elif multi and text.startswith('"""', index):
+            line_start = text.rfind("\n", 0, index) + 1
+            indent = text[line_start:index]
+            lines = text[body:line_start].split("\n")[:-1]
+            return "\n".join(line[len(indent):] if line.startswith(indent) else line.lstrip() for line in lines), index + 3
+        elif not multi and char == '"':
+            return text[body:index], index + 1
+        elif not multi and char == "\n":
+            raise ValueError("unterminated string literal")
+        else:
+            index += 1
+
+
+def skip_interpolation(text, index):
+    """Index just after the ")" that closes an interpolation whose expression starts at text[index]."""
+    depth = 1
+    while depth:
+        char = text[index]
+        if char == '"':
+            _, index = swift_literal(text, index)
+            continue
+        depth += {"(": 1, ")": -1}.get(char, 0)
+        index += 1
+    return index
+
+
+def swift_pattern(raw):
+    """A literal's text with its escapes resolved and the n-th interpolation written %n$ (the catalog's argument)."""
+    out, index, argument = [], 0, 0
+    escapes = {"n": "\n", "t": "\t", "0": "\0", "\\": "\\", '"': '"', "'": "'", "\n": ""}
+    while index < len(raw):
+        char = raw[index]
+        if char == "\\" and raw[index + 1] == "(":
+            argument += 1
+            out.append(f"%{argument}$")
+            index = skip_interpolation(raw, index + 2)
+        elif char == "\\" and raw[index + 1] == "u":
+            close = raw.index("}", index)
+            out.append(chr(int(raw[index + 3:close], 16)))
+            index = close + 1
+        elif char == "\\":
+            # A backslash at the end of a multi-line literal's line joins it to the next one.
+            out.append(escapes.get(raw[index + 1], raw[index + 1]))
+            index += 2
+        else:
+            out.append(char)
+            index += 1
+    return "".join(out)
+
+
+def catalog_pattern(text):
+    """A catalog value with each printf placeholder written %n$ (its argument) and %% as a plain %."""
+    counter = iter(range(1, 100))
+
+    def argument(match):
+        if match.group(0) == "%%":
+            return "%"
+        return f"%{match.group(1)}" if match.group(1) else f"%{next(counter)}$"
+    return CATALOG_PLACEHOLDER.sub(argument, text)
+
+
+def default_value_problems(relative, text, english):
+    """Swift defaultValues that differ from the catalog's English. The catalog wins at run time, so a stale draft only
+    misleads the next reader; the copywriter's English lives in the batch files, and the Swift copy follows it."""
+    found = []
+    for match in DEFAULT_VALUE_PAIR.finditer(text):
+        key, labelled = match.group(1), bool(match.group(2))
+        if key not in english:
+            continue
+        raw, _ = swift_literal(text, match.end())
+        value = swift_pattern(raw)
+        if not labelled and KEY_RE.match(value):
+            continue  # two keys in a list, not a key and its draft
+        expected = catalog_pattern(english[key])
+        if value != expected:
+            line = text.count("\n", 0, match.start()) + 1
+            found.append(f"{relative}:{line}: defaultValue of {key} is \"{value}\"; the catalog en is \"{expected}\" "
+                         "(%n$ is the n-th interpolation)")
+    return found
+
+
+def english_values(catalog):
+    english = {}
+    for key, entry in catalog.get("strings", {}).items():
+        values = lib.entry_values(entry.get("localizations", {}).get(lib.SOURCE_LANGUAGE))
+        if values:
+            english[key] = values.get(None, values.get("other", ""))
+    return english
+
+
+def check_default_values(catalog, errors):
+    english = english_values(catalog)
+    for path in swift_files(*SOURCE_DIRS):
+        with open(path, encoding="utf-8") as handle:
+            errors.extend(default_value_problems(os.path.relpath(path, lib.ROOT), handle.read(), english))
+
+
+def self_test():
+    """Proves the defaultValue comparison reads Swift literals the way the compiler does."""
+    english = {"a.one": "Hi %@, %lld left", "a.two": "On the form: %2$@. For %1$@.", "a.three": "Save %lld%%",
+               "a.four": "One line and the next."}
+    good = ('LocalizedStringResource("a.one", defaultValue: "Hi \\(name(of: "x")), \\(count) left")\n'
+            'text("a.three", "Save \\(percent)%")\n'
+            'String(localized: "a.four", defaultValue: """\n    One line \\\n    and the next.\n    """)\n'
+            '["a.one", "a.two"]')
+    stale = 'LocalizedStringResource("a.two", defaultValue: "For \\(service). On the form: \\(list).")'
+    if default_value_problems("Sample.swift", good, english):
+        print("self-test: a matching defaultValue was reported: " + "; ".join(
+            default_value_problems("Sample.swift", good, english)), file=sys.stderr)
+        return 1
+    if not default_value_problems("Sample.swift", stale, english):
+        print("self-test: a stale defaultValue was not reported", file=sys.stderr)
+        return 1
+    print("strings check self-test: ok")
+    return 0
+
+
 def check_style(catalog, errors):
     for key, entry in sorted(catalog.get("strings", {}).items()):
         client = bool(CLIENT_FACING.match(key))
@@ -374,12 +510,15 @@ def coverage(catalog):
 
 
 def main():
+    if "--self-test" in sys.argv:
+        sys.exit(self_test())
     errors = []
     catalog = lib.load_catalog()
     check_catalog(catalog, "Localizable", errors)
     if os.path.exists(lib.INFOPLIST_CATALOG):
         check_catalog(lib.load_catalog(lib.INFOPLIST_CATALOG), "InfoPlist", errors)
     check_code(catalog, errors)
+    check_default_values(catalog, errors)
     check_style(catalog, errors)
     check_docs_strings(errors)
     check_web_style(errors)

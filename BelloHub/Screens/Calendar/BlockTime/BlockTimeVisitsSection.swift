@@ -28,8 +28,8 @@ struct BlockTimeVisitsSection: View {
                         "blockTime.choice.keep.title", defaultValue: "Keep them for now", locale: locale
                     )),
                     subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.subtitle", defaultValue: "The visits stay booked. You decide later.",
-                        locale: locale
+                        "blockTime.choice.keep.subtitle",
+                        defaultValue: "The appointments stay booked. You decide later.", locale: locale
                     )),
                     isSelected: viewModel.visitChoice == .keep, identifier: "blockTime.choice.keep"
                 ) { viewModel.visitChoice = .keep }
@@ -39,7 +39,7 @@ struct BlockTimeVisitsSection: View {
                     )),
                     subtitle: String(localized: LocalizedStringResource(
                         "blockTime.choice.cancel.subtitle",
-                        defaultValue: "Cancelled by you, so it never counts against a client.", locale: locale
+                        defaultValue: "Canceled by you, so it never counts against a client.", locale: locale
                     )),
                     isSelected: viewModel.visitChoice == .cancelAndInvite,
                     identifier: "blockTime.choice.cancelAndInvite"
