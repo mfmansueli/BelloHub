@@ -10,7 +10,7 @@ import Testing
 @Suite("BlockTimeViewModel")
 @MainActor
 struct BlockTimeViewModelTests {
-    private func makeModel(
+    func makeModel(
         _ world: CalendarWorld, day: Date? = friday("00:00"), appointments: AppointmentService? = nil
     ) -> BlockTimeViewModel {
         BlockTimeViewModel(
@@ -20,7 +20,7 @@ struct BlockTimeViewModelTests {
         )
     }
 
-    private func range(_ world: CalendarWorld) -> DateInterval {
+    func range(_ world: CalendarWorld) -> DateInterval {
         DateInterval(start: TestClock.date("2026-10-01 00:00"), end: TestClock.date("2026-10-20 00:00"))
     }
 
@@ -55,6 +55,8 @@ struct BlockTimeViewModelTests {
         try await world.appointments.book(makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-03 10:00")))
         let model = makeModel(world)
         await model.loadAsync()
+        #expect(model.visitChoice == .keep && !model.cancelsVisits, "keeping the visits is the default (WORK-14)")
+        model.visitChoice = .cancelAndInvite
         let saturday = TestClock.date("2026-10-03 00:00")
         #expect(model.bookedCounts[friday("00:00")] == 2 && model.bookedCounts[saturday] == 1)
         #expect(model.affectedVisits.count == 2 && model.cancelsVisits)
@@ -91,6 +93,7 @@ struct BlockTimeViewModelTests {
         try await world.appointments.book(second)
         let model = makeModel(world)
         await model.loadAsync()
+        model.visitChoice = .cancelAndInvite
         model.reason = .notWell
         #expect(await model.saveAsync(reasonText: "Not feeling well"))
         guard case .done(let outcome) = model.phase else {
@@ -106,6 +109,32 @@ struct BlockTimeViewModelTests {
             #expect(stored.status == .cancelled && stored.cancelledBy == .professional)
             #expect(!stored.isLateCancellation, "a cancellation by the professional is never late (D13)")
         }
+    }
+
+    @Test("Each cancelled client is told from the done list: one chat each, the row says it was opened (WORK-14)")
+    func tellsFromTheList() async throws {
+        let world = try await CalendarWorld.make()
+        let visit = makeVisit(clientID: world.ana.id, start: friday("10:00"))
+        try await world.appointments.book(visit)
+        let sender = FakeMessageSender()
+        let model = BlockTimeViewModel(
+            day: friday("00:00"), timeZoneID: "America/Sao_Paulo", appointments: world.appointments,
+            timeBlocks: world.timeBlocks, bookingSetup: world.bookingSetup, vault: world.vault,
+            messages: MessageService(vault: world.vault, sender: sender),
+            business: AgendaBusinessContext(profile: world.profile.profile), now: { TestClock.now }
+        )
+        await model.loadAsync()
+        model.visitChoice = .cancelAndInvite
+        #expect(await model.saveAsync(reasonText: nil))
+        guard case .done(let outcome) = model.phase, let cancelled = outcome.cancelled.first else {
+            Issue.record("expected one cancelled visit")
+            return
+        }
+        #expect(model.canTell)
+
+        await model.tellAsync(cancelled)
+
+        #expect(model.opened == [visit.id])
     }
 
     @Test("Keeping the visits leaves them booked inside the blocked time")
@@ -137,6 +166,7 @@ struct BlockTimeViewModelTests {
         await flaky.failWrites(ofAppointment: stubborn.id)
         let model = makeModel(world, appointments: AppointmentService(repository: flaky))
         await model.loadAsync()
+        model.visitChoice = .cancelAndInvite
         #expect(await model.saveAsync(reasonText: nil))
         guard case .done(let outcome) = model.phase else {
             Issue.record("expected the done phase")

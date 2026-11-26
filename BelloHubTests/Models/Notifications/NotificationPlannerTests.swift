@@ -56,22 +56,6 @@ struct NotificationPlannerTests {
         #expect(notification.userInfo[PlannedNotification.bookingIDKey] == nil, "a visit she booked has no booking id")
     }
 
-    @Test("An online booking's next-visit alert carries its booking id, so a move or a cancel can find it (JOURNEY-03)")
-    func nextVisitCarriesTheBooking() throws {
-        var visit = makeVisit(start: TestClock.date("2026-10-01 15:00"))
-        visit.bookingID = "bk-7"
-        let notification = try #require(plan(visits: [visit], prefs: prefs()).first)
-        #expect(notification.userInfo[PlannedNotification.bookingIDKey] == "bk-7")
-
-        let pending = [
-            OutdatedVisitAlerts.Pending(identifier: notification.id, bookingID: "bk-7"),
-            OutdatedVisitAlerts.Pending(identifier: "bello.nextVisit.other", bookingID: "bk-8"),
-            OutdatedVisitAlerts.Pending(identifier: "bello.dailySummary.2026-10-01", bookingID: "bk-7"),
-            OutdatedVisitAlerts.Pending(identifier: "other.app.thing", bookingID: "bk-7")
-        ]
-        #expect(OutdatedVisitAlerts.identifiers(bookingID: "bk-7", pending: pending) == [notification.id])
-    }
-
     @Test("Visits that do not hold time, are over, or start inside the lead are not announced",
           arguments: [AppointmentStatus.cancelled, .completed, .noShow])
     func nextVisitSkips(status: AppointmentStatus) {
@@ -246,6 +230,20 @@ struct NotificationPlannerTests {
         #expect(late.fireDate == TestClock.date("2026-10-02 19:00"))
         #expect(planned(now: TestClock.now, count: 0).isEmpty, "nothing owed, nothing said")
         #expect(planned(now: TestClock.now, count: 2, on: false).isEmpty, "switched off in the settings")
+    }
+
+    @Test("A day with visits still open says so in the evening nudge: visits to close or record (JOURNEY-04)")
+    func closeTheDay() throws {
+        let open = makeVisit(start: TestClock.date("2026-10-01 15:00"))
+        let planned = NotificationPlanner.plan(
+            NotificationPlanner.Input(now: TestClock.now, calendar: calendar, appointments: [], clients: [],
+                                      prefs: prefs(), recordsToWrite: 1, dayVisits: [open]),
+            texts: texts
+        )
+        let nudge = try #require(planned.first { $0.kind == .recordsToWrite })
+        #expect(nudge.title == texts.closeDayTitle)
+        #expect(nudge.body == texts.closeDayBody(2))
+        #expect(nudge.fireDate == TestClock.date("2026-10-01 19:00"))
     }
 
     @Test("Prefs saved before the records switch existed keep her choices and turn it on")

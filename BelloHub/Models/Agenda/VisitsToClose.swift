@@ -10,9 +10,10 @@ import Foundation
 /// listed on Home and in Alerts until she closes them, instead of staying "booked" in the past for ever. Pure: `now`
 /// and the calendar are parameters.
 enum VisitsToClose {
-    /// How far back a visit left open is still listed. Older ones stay on the calendar and in the client's history,
-    /// where the visit detail still closes them.
-    static let lookbackDays = 30
+    /// How far back a visit left open is still listed: a year, so a visit she never closed does not quietly leave Home
+    /// and Alerts after a month (JOURNEY-04). Older ones stay on the calendar and in the client's history, where the
+    /// visit detail still closes them.
+    static let lookbackDays = 365
 
     /// Newest first; only visits that are over (a visit still running is not "to close") of clients still in her list.
     static func make(appointments: [Appointment], clients: [Client], now: Date, calendar: Calendar) -> [Appointment] {

@@ -27,14 +27,14 @@ struct NotificationPlannerFollowUpsTests {
 
     private func followUps(
         history: [Appointment], clients: [Client], services: [Service], on: Bool = true,
-        quiet: QuietHoursWindow? = nil, now: Date = TestClock.now
+        quiet: QuietHoursWindow? = nil, now: Date = TestClock.now, marks: [RecordMark] = []
     ) -> [PlannedNotification] {
         var value = prefs(quiet: quiet)
         value.followUpsDue = on
         return NotificationPlanner.plan(
             NotificationPlanner.Input(
                 now: now, calendar: calendar, appointments: [], clients: clients, prefs: value, history: history,
-                services: services
+                services: services, recordMarks: marks
             ),
             texts: texts
         ).filter { $0.kind == .followUpsDue }
@@ -58,6 +58,22 @@ struct NotificationPlannerFollowUpsTests {
         #expect(notification.id == "bello.followUpsDue.2026-10-03")
         #expect(notification.body == "2 clients are due to come back.")
         #expect(NotificationRoute(userInfo: notification.userInfo) == .followUps(.returns))
+    }
+
+    @Test("The Come back in she chose on the record times the alert, as in Follow-ups (JOURNEY-09)")
+    func followUpsDueUsesTheRecord() throws {
+        let service = makeService(followUpWeeks: 4)
+        let ana = reachable(name: "Ana Costa")
+        // Last visit 26 days ago (Saturday 5 September); the record says five weeks, so Saturday 10 October.
+        let visit = makeAppointment(clientID: ana.id, daysFromNow: -26, serviceID: service.id)
+        let mark = RecordMark(TreatmentRecord(
+            clientID: ana.id, appointmentID: visit.id, serviceID: service.id, serviceName: service.name,
+            createdAt: visit.startsAt, status: .finalized, returnWeeks: 5
+        ))
+
+        let planned = followUps(history: [visit], clients: [ana], services: [service], marks: [mark])
+
+        #expect(planned.map(\.fireDate) == [TestClock.date("2026-10-10 10:00")])
     }
 
     @Test("Clients already overdue, with a visit booked, unreachable, or with the switch off are not announced")

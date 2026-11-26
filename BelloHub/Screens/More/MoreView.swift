@@ -15,6 +15,7 @@ struct MoreView: View {
     @Environment(AppLockService.self) private var lock
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
+    @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(PublishingService.self) private var publishing
     @Environment(MainNavigation.self) private var navigation
     @Environment(\.locale) private var locale
@@ -40,6 +41,7 @@ struct MoreView: View {
         .navigationTitle(Text("main.tab.more"))
         // Her booking page and hours show under their rows; a failed read leaves the rows without a subtitle.
         .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
+        .task { await registration?.refreshUsage() }
         .sheet(isPresented: $showsImport) {
             ImportClientsView(
                 businessRegionCode: profile.profile?.regionCode, clientTerm: profile.clientTerm,
@@ -240,7 +242,7 @@ struct MoreView: View {
     private var subtitles: SettingsSubtitles {
         SettingsSubtitles(
             profile: profile, bookingSetup: bookingSetup, publishing: publishing, subscription: subscription,
-            locale: locale
+            locale: locale, registrations: registration?.usage
         )
     }
 

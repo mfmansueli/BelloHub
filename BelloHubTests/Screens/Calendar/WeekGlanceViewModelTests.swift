@@ -34,6 +34,24 @@ struct WeekGlanceViewModelTests {
         #expect(model.errorMessage == nil)
     }
 
+    @Test("The arrows show the week after and the week before, and come back to this week (WORK-21)")
+    func otherWeeks() async throws {
+        let world = try await CalendarWorld.make()
+        try await world.appointments.book(makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-06 10:00")))
+        let model = makeModel(world)
+        await model.loadAsync()
+        model.showWeek(offset: 1)
+        #expect(!model.isThisWeek && model.weekInterval.start == TestClock.date("2026-10-05 00:00"))
+        #expect(await Wait.untilMain { model.summary?.weekStart == TestClock.date("2026-10-05 00:00") })
+        #expect(model.summary?.rows.map(\.booked).reduce(0, +) == 1)
+        model.showWeek(offset: -1)
+        #expect(await Wait.untilMain { model.summary?.weekStart == TestClock.date("2026-09-21 00:00") })
+        #expect(model.summary?.openSlotCount == 0, "a past week has no time left to offer")
+        model.showWeek(offset: 0)
+        #expect(await Wait.untilMain { model.summary?.weekStart == TestClock.date("2026-09-28 00:00") })
+        #expect(model.today == TestClock.date("2026-10-01 00:00"))
+    }
+
     @Test("Clients who have not been back come from the follow-up rules")
     func notReturned() async throws {
         let world = try await CalendarWorld.make()

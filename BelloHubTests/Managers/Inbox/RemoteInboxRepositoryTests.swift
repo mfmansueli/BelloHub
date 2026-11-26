@@ -140,7 +140,7 @@ struct RemoteInboxRepositoryTests {
         client.answer("markNoShow", with: #"{"counted":1}"#)
         let mark = UUID()
 
-        try await repository.cancelBookingByOwner(id: "bk-1")
+        try await repository.cancelBookingByOwner(id: "bk-1", byClient: false)
         try await repository.moveBookingByOwner(id: "bk-1", startsAt: TestClock.now)
         try await repository.markNoShow(
             phone: "+5511981234410", markId: mark, markedAt: TestClock.now, bookingId: "bk-1"
@@ -195,7 +195,24 @@ struct RemoteInboxRepositoryTests {
         client.fail("cancelBookingByOwner", with: .unexpected(code: "BOOKING_NOT_ACTIVE"))
 
         await #expect(throws: BookingRepositoryError.rejected) {
-            try await repository.cancelBookingByOwner(id: "bk-1")
+            try await repository.cancelBookingByOwner(id: "bk-1", byClient: false)
         }
+    }
+
+    @Test("A cancel she records for the client says so to the server, and her own leaves the field out (JOURNEY-02)")
+    func cancelForTheClient() async throws {
+        let rig = Rig()
+        let (repository, client) = (rig.repository, rig.client)
+        client.answer("cancelBookingByOwner", with: #"{"status":"cancelled"}"#)
+
+        try await repository.cancelBookingByOwner(id: "bk-1", byClient: true)
+        try await repository.cancelBookingByOwner(id: "bk-2", byClient: false)
+
+        let calls = client.calls
+        for call in calls {
+            #expect(try ServerContract.violations(of: call.body, for: call.function).isEmpty)
+        }
+        #expect(calls.first?.object["by"] as? String == "client")
+        #expect(calls.last?.object["by"] == nil)
     }
 }

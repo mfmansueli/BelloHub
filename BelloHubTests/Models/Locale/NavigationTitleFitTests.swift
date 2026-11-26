@@ -32,7 +32,8 @@ struct NavigationTitleFitTests {
         "account.delete.title", "addOns.editor.addTitle", "appointmentEdit.title", "addOns.editor.editTitle",
         "appointment.title",
         "availability.breakSheet.addTitle", "availability.breakSheet.editTitle", "availability.dayOffSheet.addTitle",
-        "availability.dayOffSheet.editTitle", "beforeYouStart.title", "blockTime.title",
+        "availability.dayOffSheet.editTitle", "beforeYouStart.title", "blockTime.title", "blockTime.edit.title",
+        "blockList.title",
         "bookingRequest.suggest.title", "bookingRequest.title",
         "bookingSettings.pauseSheet.title", "bookingSettings.title", "cancelAppointment.title", "cancelPolicy.title",
         "workplace.title", "clientWhatsApp.title",
@@ -49,7 +50,8 @@ struct NavigationTitleFitTests {
         "services.editor.addTitle", "services.editor.editTitle", "sessionPlan.title", "tags.editor.addTitle",
         "tags.editor.editTitle", "treatmentFlow.form.title", "treatmentFlow.register.title",
         "visitDetail.title", "reuseVisit.title", "visitDay.title", "organizePhotos.title", "photoCompare.title",
-        "personalization.title", "clientPicker.title", "recordTemplate.services.title",
+        "personalization.title", "clientPicker.title", "recordTemplate.services.title", "recordTemplate.answers.title",
+        "availability.review.title",
         "optionAdd.chip", "waitlist.chooseTime.title"
     ]
 

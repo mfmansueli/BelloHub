@@ -17,7 +17,12 @@ an older cache still opens) by `BookingSyncService+Offers` (offer/suggest moved 
 
 ## Resumed 2026-11-26 ~02:00 (second session)
 
-Merged `flow-completeness` again at bc32c5a0 (clean; strings re-merged, check-strings --final clean).
+Merged `flow-completeness` again at bc32c5a0 (clean) and before the final run (w4-work, w4-settings): conflicts in
+`WaitlistBoard` (my open times and the person's service kept, w4-work's `freed` time put first and `freedTime(by:)`),
+`SettingsSubtitles` (`.revoked` reads as no plan, with w4-settings' registration counter), `NavigationTitleFitTests`,
+`sync-server-contract.sh` (limits.json and checkin-words.json both copied), DESIGN.md (both wave-4 sections) and the
+flow rows (each slice's own rows kept). The JOURNEY-03 planner test moved to `OutdatedVisitAlertsTests` (type body
+length after the merge).
 
 | Item | Commit | Tests |
 |---|---|---|
@@ -31,7 +36,7 @@ Merged `flow-completeness` again at bc32c5a0 (clean; strings re-merged, check-st
 | JOURNEY-01 data request round trip | 8f20ff80 | DataRequestDeadlineTests, MailboxServiceTests (dataRequestRoundTrip, checkinIsNotLogged), MailboxFlowUITests.testADeletionRequestLeadsToTheExport |
 | ENTRY-05 welcome back on a reinstall / new iPhone | 451219dd | OnboardingReturningTests, OnboardingUITests.testAReturningProfessionalIsWelcomedBack |
 | StoreKit edge states (pending, Ask to Buy, refund, grace, billing retry) | 9461b028 | EntitlementRulesTests (revoked, paymentIssue), SubscriptionServiceTests.pendingSurvivesARelaunch, PlanViewModelTests (pendingOutlivesTheScreen, paymentIssueCannotBuy), PlanPresentationTests.lapsedStates, PlanStatesUITests (new) |
-| JOURNEY-03 booking pushes wake the app | 35c25c72 | firebase unit (messaging, notificationPrefs: 1042 passed) + static; PushEventTests.bookingEvent, NotificationPlannerTests.nextVisitCarriesTheBooking |
+| JOURNEY-03 booking pushes wake the app | 35c25c72 | firebase unit (messaging, notificationPrefs: 1042 passed) + static; PushEventTests.bookingEvent, OutdatedVisitAlertsTests.nextVisitCarriesTheBooking |
 | JOURNEY-20 Home/Alerts items | none | none of its keys is in Home/Alerts: `appointment.message.noShow` is the No-show sheet (daily work), `bk10.*` and `cl*` are web, quick replies are settings |
 | Rows and DESIGN.md | 1eb12bb2 | docs/flows backlog, home-and-alerts, entry-and-account, journeys; DESIGN.md "Home and Alerts, wave 4" |
 

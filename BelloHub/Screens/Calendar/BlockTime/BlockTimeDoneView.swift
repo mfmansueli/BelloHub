@@ -5,13 +5,17 @@
 
 import SwiftUI
 
-/// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (each
-/// with a way to tell them), and a notice for visits that were kept or could not be cancelled.
+/// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (one
+/// list, one tap per chat, each row saying when its chat was opened: WORK-14), and a notice for visits that were kept
+/// or could not be cancelled.
 struct BlockTimeDoneView: View {
     let outcome: BlockTimeViewModel.Outcome
     let formatters: Formatters
     let clientName: (Appointment) -> String
-    let onMessage: (UUID) -> Void
+    var opened: Set<UUID> = []
+    /// The last message, when no chat app could open it.
+    var shareText: String?
+    let onMessage: (Appointment) -> Void
     let onBack: () -> Void
 
     var body: some View {
@@ -27,6 +31,7 @@ struct BlockTimeDoneView: View {
                                  message: "blockTime.done.failed.message")
                         .accessibilityIdentifier("blockTime.done.failed")
                 }
+                if let shareText { ShareFallbackCard(text: shareText, identifier: "blockTime.done.shareFallback") }
                 if !outcome.cancelled.isEmpty { cancelledList }
                 if !outcome.kept.isEmpty {
                     InlineNotice(style: .info, title: "blockTime.done.kept.title",
@@ -58,7 +63,7 @@ struct BlockTimeDoneView: View {
     }
 
     private func row(_ visit: Appointment, index: Int) -> some View {
-        Button { onMessage(visit.id) } label: {
+        Button { onMessage(visit) } label: {
             HStack(spacing: Spacing.row) {
                 Avatar(name: clientName(visit), id: visit.clientID.uuidString, size: 40)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
@@ -68,8 +73,13 @@ struct BlockTimeDoneView: View {
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 Spacer(minLength: Spacing.sm)
-                Text("blockTime.done.message")
-                    .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                if opened.contains(visit.id) {
+                    Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
+                        .font(Typography.metaStrong).foregroundStyle(Palette.sageText)
+                } else {
+                    Text("runningLate.tell")
+                        .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                }
             }
             .padding(Spacing.md)
             .contentShape(Rectangle())

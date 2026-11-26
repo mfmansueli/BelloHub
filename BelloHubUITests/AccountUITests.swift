@@ -188,6 +188,20 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["help.contactButton"].exists)
     }
 
+    /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
+    func testHelpAnswersOpenTheirScreens() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        app.tapButton("help.topic.freeRegistrations")
+        app.tapButton("help.link.freeRegistrations")
+        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 10))
+        app.navigationBars.buttons.firstMatch.tap()
+        app.tapButton("help.topic.deleteClient")
+        app.tapButton("help.link.deleteClient")
+        // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
+        XCTAssertTrue(waitUntil { app.tab(1).isSelected })
+    }
+
     func testMoreOpensTheAIAssistant() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
@@ -239,15 +253,17 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("legalNotice.body").waitForExistence(timeout: 5), "the Terms open")
         app.tapButton("legalNotice.closeButton")
         XCTAssertTrue(waitUntil { !app.element("legalNotice.body").exists })
-        app.tapButton("paywall.closeButton")
-        XCTAssertTrue(waitUntil { !app.staticTexts["paywall.title"].exists })
-        app.tapButton("newClient.cancelButton")
-        app.tapButton("newClient.discardButton")
+        // SET-07: buying here closes the paywall by itself, so the save she was making goes on.
+        app.bringIntoView(app.buttons["plan.buyButton"])
+        app.tapButton("plan.buyButton")
+        XCTAssertTrue(waitUntil(timeout: 10) { !app.staticTexts["paywall.title"].exists }, "the paywall closes")
 
-        // From More, the Plan screen buys through the test store and the status changes. A fresh launch (the same
-        // seed): after a sheet on the Clients tab the tab bar does not take the next tap reliably on iOS 26.
+        // From More, the Plan screen buys through the test store and the status changes. A fresh launch (no plan, 4
+        // free registrations used): after a sheet on the Clients tab the tab bar does not take the next tap reliably.
         app.terminate()
-        let again = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
+        let again = XCUIApplication.launchedForUITests(
+            arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "4"]
+        )
         openMore(again)
         checkPlanScreen(again)
     }
@@ -255,9 +271,11 @@ final class AccountUITests: XCTestCase {
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
         XCTAssertTrue(planRow.waitForExistence(timeout: 5))
-        XCTAssertTrue(planRow.label.contains("No plan yet"), planRow.label)
+        // SET-07: without a plan the row and the Plan screen say how many free registrations are used.
+        XCTAssertTrue(waitUntil { planRow.label.contains("4 of 10 free registrations used") }, planRow.label)
         planRow.tap()
         XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("plan.status").label.contains("4 of 10 free registrations used"))
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")

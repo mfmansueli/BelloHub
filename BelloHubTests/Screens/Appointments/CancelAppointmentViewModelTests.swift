@@ -37,6 +37,21 @@ struct CancelAppointmentViewModelTests {
         #expect(!model.canCancel)
     }
 
+    @Test("Her private reason is kept on the cancelled visit, trimmed, and an empty one is none (WORK-09)")
+    func privateReason() async throws {
+        let store = await AppointmentTestStore()
+        let visit = await store.save(hoursFromNow: 48)
+        let model = makeModel(store, visitID: visit.id)
+        await model.loadAsync()
+        model.sendsMessage = false
+        model.reason = "  Course that day  "
+
+        await model.confirmAsync()
+
+        #expect(try await store.visit(visit.id)?.cancellationReason == "Course that day")
+        #expect(model.done?.freed == nil, "no waitlist without her booking page and the inbox")
+    }
+
     @Test("When the client cancelled there is no message, and a last-minute call is a late cancellation")
     func clientCancelsLate() async throws {
         let store = await AppointmentTestStore()

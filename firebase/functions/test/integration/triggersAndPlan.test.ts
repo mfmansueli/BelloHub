@@ -120,6 +120,21 @@ describe('onBookingWritten: generic pushes to the professional', () => {
     ]);
   });
 
+  it('JOURNEY-19: pushes about the waitlist when a client moves away from a time somebody waits for', async () => {
+    await env.call(joinWaitlist, { slug: pro.slug, name: 'Paula', phone: '+5511955550000', locale: 'pt-BR', dayFrom: '2026-10-03', dayTo: '2026-10-03' });
+    env.push.calls.length = 0;
+    const booked = asBooked(await book(env, pro, { startsAt: START }));
+    const before = await bookingDoc(env, booked.bookingId);
+    await env.call(rescheduleBooking, { token: booked.manageToken, startsAt: '2026-10-03T17:00:00.000Z' });
+
+    await trigger(booked.bookingId, before);
+
+    expect(env.push.messages().map(({ kind, event }) => ({ kind, event }))).toEqual([
+      { kind: 'booking', event: 'moved' },
+      { kind: 'waitlist', event: undefined }
+    ]);
+  });
+
   it('does not push about the waitlist when nobody waits, or for another day, or for a service that does not fit', async () => {
     await env.call(joinWaitlist, { slug: pro.slug, name: 'Paula', phone: '+5511955550000', locale: 'pt-BR', dayFrom: '2026-10-06', dayTo: '2026-10-07' });
     env.push.calls.length = 0; // joining the list pushed once; this test is about the cancellation

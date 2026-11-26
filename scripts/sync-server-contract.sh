@@ -4,8 +4,9 @@
 # the backend's published schemas (firebase/functions/contracts/schemas.json) for the request-shape tests, and the
 # sealed-mailbox vectors the web and the backend share (web/test/vectors/inbox-v1.json) for the HPKE suite test, and
 # what the page's own code sealed (web/test/vectors/js-sealed.json) for the opener and payload readers, and the push
-# alert keys the server sends (firebase/functions/contracts/push-keys.json) for the string-catalog test, and the check-in
-# page's option words in every localization (from web/src/i18n, JOURNEY-12) for the check-in card test.
+# alert keys the server sends (firebase/functions/contracts/push-keys.json) for the string-catalog test, the limits
+# the app also promises her (firebase/functions/contracts/limits.json: the 365-day address redirect) for SharedLimitsTests,
+# and the check-in page's option words in every localization (from web/src/i18n, JOURNEY-12) for the check-in card test.
 # --check fails on drift.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,6 +16,7 @@ PAIRS=(
     "$ROOT/web/test/vectors/inbox-v1.json:$DEST/inbox-v1.json"
     "$ROOT/web/test/vectors/js-sealed.json:$DEST/js-sealed.json"
     "$ROOT/firebase/functions/contracts/push-keys.json:$DEST/push-keys.json"
+    "$ROOT/firebase/functions/contracts/limits.json:$DEST/limits.json"
 )
 # The four feelings of the check-in page (cl5.*) in each web catalog, as one small JSON: the simulator cannot read the
 # source tree, so the test reads this copy.

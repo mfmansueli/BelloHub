@@ -43,6 +43,11 @@ struct TreatmentFailureNotice: View {
                 "treatmentFlow.error.organize",
                 defaultValue: "Your words could not be organized. They are kept as notes you can edit."
             ).resolved(in: locale)
+        case .reuse(let name):
+            LocalizedStringResource(
+                "treatmentFlow.error.reuse",
+                defaultValue: "We could not save “\(name)” for next time. It is still in this visit."
+            ).resolved(in: locale)
         }
     }
 }

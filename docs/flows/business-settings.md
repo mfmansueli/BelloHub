@@ -81,7 +81,7 @@ Taps from Home / appointment / client: 2.
 |---|---|---|---|---|
 | + toolbar (220), empty CTA (95), add row (147) | 6.2 editor (add) | yes | ✅ | Three doors to the same sheet |
 | Row (113) | 6.2 editor (edit) | yes | ✅ | Badges for photos, aftercare, patch test (Services/Rows/ServiceRow.swift:72-74) |
-| Swipe: Delete (137) | confirm, delete | yes | 🟡 | No count of future visits or waitlist entries that use it; web "book again" and offers for it then fail (BS-17) |
+| Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14); waitlist entries are not counted |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
 | Edit (reorder) (216) | order on the page | yes | ✅ | |
 | Add-ons link (172) | 6.3 | yes | ✅ | |
@@ -107,7 +107,7 @@ Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:12
 | Share aftercare + template (23, 35) | her record only | no | ⛔ | Never reaches the client: no `{aftercare}` word, no send step (BS-06, WORK-04) |
 | Requires patch test + hours (27, 48) | pre-visit check in the app | partly | ❓ | Not published to the web (BS-11): new clients book without knowing |
 | Delete (121) | confirm, delete | yes | 🟡 | Same as swipe delete |
-| Cancel (61) | dismiss | yes | 🟡 | No discard check; swipe-down also loses edits (BS-17; no `interactiveDismissDisabled` here) |
+| Cancel (61) | dismiss | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" and swipe-down is off (`discardChangesDialog`, SET-14) |
 States: empty n/a · loading n/a · error: save error notice · offline: local · done: sheet closes.
 Friction: long single sheet; reminders that do nothing look like features.
 Copy issues: aftercare and photo reminder labels promise actions that never happen (BS-05, BS-06).
@@ -124,8 +124,8 @@ Next step shown: + toolbar (Services/AddOns/AddOnsContentView.swift:34), empty C
 | Edit reorder (30) | order | yes | ✅ | |
 | Preview (90) | sample | yes | ✅ | |
 States: empty ✅ · loading skeleton · error retry (104) · save error (112) · offline local.
-Friction: more than 30 offered add-ons are cut silently (PublishPayloads.swift:235) (BS-14).
-Copy issues: `addOns.footer` "Prices follow your price visibility settings": add-on prices are always published when set (PublishPayloads.swift:238) (BS-13).
+Friction: none since ad48cfc: past 30 offered add-ons the screen says the page offers the first 30 (BS-14, SET-15).
+Copy: `addOns.footer` now says clients see each add-on's price (138adff, BS-13).
 
 ### 6.4 Products  (Products/)
 Reached from: More, Services, Personalization.
@@ -138,7 +138,7 @@ Next step shown: + toolbar (Products/ProductsContentView.swift:27), empty CTA (5
 | Swipe delete (120) + confirm (40-44) | delete | yes | ✅ | |
 | Editor: name, brand, category, note (Products/Sheets/ProductEditorSheet.swift:37-104) | saved | yes | ✅ | |
 | Editor: Share with clients (49-51) | nothing | no | 🔧 3500a6b | Hidden in v1 with the list chip and the footer (D62-5) |
-| Editor Cancel (65) | dismiss | yes | 🟡 | No discard check (BS-17) |
+| Editor Cancel (65) | dismiss | yes | 🔧 5a9f92b | Asks before dropping changes (SET-14) |
 States: empty ✅ · loading · error retry (91) · save error (99) · offline local.
 Friction: none beyond the dead share switch.
 Copy issues: `products.editor.shareHint` "Shows in their journey after a visit" and `products.footer` promise a client view that does not exist. The brand field borrows the price prompt key `onb.service.pricePrompt` ("Optional") (ProductEditorSheet.swift:101): right today, breaks if that prompt is reworded.
@@ -275,14 +275,14 @@ Purpose: weekly hours, breaks, buffer and days off that decide free times.
 Next step shown: starter notice "These hours are a suggestion" while unconfirmed (Availability/AvailabilityContentView.swift:80) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Weekday open switch (109-112) | saved | yes | 🟡 | Closing a day with booked visits says nothing and offers nothing (BS-08) |
+| Weekday open switch (109-112) | saved | yes | 🔧 de32877 | Closing a day with booked visits lists them first (ClosingHoursReviewSheet: Reschedule, Save my new hours, Cancel) (SET-06) |
 | Weekday row edit (113) | Day hours sheet | yes | ✅ | |
-| Day hours sheet: stretches, add, remove, save (Availability/Sheets/DayHoursSheet.swift:38-117) | saved | yes | 🟡 | Validation errors ✅; booked visits outside the new hours ignored (BS-08) |
+| Day hours sheet: stretches, add, remove, save (Availability/Sheets/DayHoursSheet.swift:38-117) | saved | yes | 🔧 de32877 | Validation errors ✅; booked visits outside the new hours are listed before saving (SET-06) |
 | Break row (127) / Add break (144) | Break sheet | yes | ✅ | |
 | Break sheet: name, from, to, applies, delete, save (Sheets/BreakSheet.swift:41-130) | saved | yes | ✅ | |
 | Buffer picker (160) | saved | yes | ✅ | Same setting as Booking rules buffer |
 | Day off row (184) / swipe delete (194) / Add day off (208) | Day off sheet | yes | 🔧 d1c4235 | Swipe delete asks "Delete these days off?" and says the page offers those days again (SET-21) |
-| Day off sheet: kind, from, to, delete, save (Sheets/DayOffSheet.swift:42-128) | saved | yes | 🟡 | Note says booked visits are not moved, but she is not told which ones or offered BlockTime's cancel-or-invite (BS-08) |
+| Day off sheet: kind, from, to, delete, save (Sheets/DayOffSheet.swift:42-128) | saved | yes | 🔧 de32877 | The visits a day off covers are listed before saving, each with Reschedule; they stay booked unless moved (SET-06) |
 States: empty: breaks and days-off empty texts ✅ · loading: skeleton (103) ✅ · error: load retry (86), save dismiss (92) ✅ · offline local · done n/a.
 Friction: Block time (6.6, in daily-work.md) already handles visits in the way; days off and closed days do not reuse it.
 Copy issues: none found.
@@ -364,7 +364,7 @@ Next step shown: New (QuickReplies/QuickRepliesContentView.swift:59) - ✅
 | New (59) | editor | yes | ✅ | |
 | Editor: name, message, insert word, preview, reset, delete + confirm, save (QuickReplies/Sheets/QuickReplyEditorSheet.swift:41-163) | saved | yes | ✅ | Close (59) has no discard check 🟡 |
 States: error retry (32), save dismiss (39) ✅ · empty n/a (built-ins) · offline local.
-Friction: the preview shows the address `bellohub.app/maria` when she has no address yet (QuickReplies/QuickRepliesViewModel.swift:160), and real messages carry her link even when the page is not online (BS-10; `CancelAppointmentViewModel.swift:143`).
+Friction: none since 62523e1: the preview and the messages carry her link only while the page is online, never a made-up one, and say so when they go without it (BS-10, SET-08).
 Copy issues: no `{aftercare}` word, so the built-in Aftercare reply cannot carry the service template (BS-06).
 
 ### 6.10 Credentials  (Credentials/)
@@ -379,7 +379,7 @@ Next step shown: Add (Credentials/CredentialsContentView.swift:161) - ✅
 | Registration number (187-212) | page | yes | ✅ | |
 | Preview (222) | Credentials preview sheet | yes | ✅ | Shows hidden and empty states |
 States: empty text (129) ✅ · error retry (80) · save error (88) ✅.
-Friction: more than 20 shown credentials are cut silently (PublishPayloads.swift:247) (BS-14).
+Friction: none since ad48cfc: past 20 shown credentials the screen says the page shows the first 20 (BS-14, SET-15).
 Copy issues: none found.
 
 ### 6.11 Team  (Team/TeamView.swift)
@@ -501,24 +501,24 @@ The photo reminder switch and the aftercare template of the service editor are t
 | SET-03 | Booking page | Readiness "Offered services" row is not tappable although it is the item that blocks going online; no hours item while the starter week goes online unconfirmed (BS-09, BS-18) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-04 | Booking page | No "View my page": she cannot open what clients see (BS-12) | P2 | 🔧 1a7e010 | docs/flows/business-settings.md |
 | SET-05 | Booking page | Changing the address while live gives no warning: shared links and QR break and the old address is freed (BS-07); Q5 whether the old address should redirect for a while | P2 | 🔧 381be29 (server redirect), 853620b (the app warning) | docs/flows/business-settings.md |
-| SET-06 | Availability | Closing a weekday, shortening hours or adding days off over booked visits says nothing and offers nothing; reuse Block time's cancel-or-invite (BS-08) | P2 | open | docs/flows/business-settings.md |
-| SET-07 | Plan | The paywall does not continue the interrupted save, import or approval after a purchase; no "x of 10 used" on the Plan screen or the More row (ENTRY-ACCOUNT-06, T17) | P2 | open | docs/flows/business-settings.md |
-| SET-08 | Messages | Messages and the quick-reply preview carry her link even when the page is not online, and the preview falls back to `bellohub.app/maria` (BS-10) | P2 | open | docs/flows/business-settings.md |
+| SET-06 | Availability | Closing a weekday, shortening hours or adding days off over booked visits says nothing and offers nothing; reuse Block time's cancel-or-invite (BS-08) | P2 | 🔧 de32877 (lists the appointments the change leaves out, Reschedule each, Save my new hours or Cancel; nothing cancelled from here) | docs/flows/business-settings.md |
+| SET-07 | Plan | The paywall does not continue the interrupted save, import or approval after a purchase; no "x of 10 used" on the Plan screen or the More row (ENTRY-ACCOUNT-06, T17) | P2 | 🔧 d939ba0 (paywall closes itself on a plan; import goes on; approval already did; counter on Plan and More); new-client save: CLI-13 0b3c3a1 (flow/w4-clients) | docs/flows/business-settings.md |
+| SET-08 | Messages | Messages and the quick-reply preview carry her link even when the page is not online, and the preview falls back to `bellohub.app/maria` (BS-10) | P2 | 🔧 62523e1 (BookingSetupService.messageLink: only while the page is online; no made-up preview link; {link} and its lead-in dropped; note in the sheet and the editor) | docs/flows/business-settings.md |
 | SET-09 | AI | Voice notes, Organize with the assistant and Delete recordings are saved but read by nothing (RT-08): wire them into the visit form or show them as information only | P2 | 🔧 3500a6b (D62-11: hidden) | docs/flows/business-settings.md |
 | SET-10 | Catalog | Patch test requirement is not published to the web, so new clients book without knowing (BS-11, Q4: information only or enforce) | P2 | 🔧 9d0f432 | docs/flows/business-settings.md |
 | SET-11 | Catalog | Product "Share with clients" has no effect; the client portal is never published (BS-04, Q3: portal in v1 or hide the switch) | P2 | 🔧 3500a6b (D62-5: hidden; the app never offered the portal) | docs/flows/business-settings.md |
 | SET-12 | Language | Business time zone is never shown or editable (ENTRY-ACCOUNT-12) | P2 | 🔧 747c004 | docs/flows/business-settings.md |
-| SET-13 | Copy | Copy issues listed per screen for the copywriter: "WhatsApp number" (7.1), "store" / "Store location" (6.7), "can write to you" and "opens WhatsApp" (6.7, 6.15, 6.16), `addOns.footer` (BS-13), `products.editor.shareHint` / `products.footer`, client reminders read as automatic, quiet hours urgent note (7.4), `aiSettings.does.*` (7.5), unused `formTemplates.placeholder.*` | P2 | open | docs/flows/business-settings.md |
-| SET-14 | Catalog | Editors close without a discard check (service, add-on, product, credential, quick reply, record field); deleting a service does not say how many future visits or waitlist entries use it (BS-17) | P3 | open | docs/flows/business-settings.md |
-| SET-15 | Catalog | Silent caps: services not capped while the server rejects more than 60 with a generic error; add-ons cut to 30 and credentials to 20 without a word (BS-14) | P3 | 🔧 b564028 (services: first 60 and a notice on Booking page); add-ons and credentials still cut without a word | docs/flows/business-settings.md |
+| SET-13 | Copy | Copy issues listed per screen for the copywriter: "WhatsApp number" (7.1), "store" / "Store location" (6.7), "can write to you" and "opens WhatsApp" (6.7, 6.15, 6.16), `addOns.footer` (BS-13), `products.editor.shareHint` / `products.footer`, client reminders read as automatic, quiet hours urgent note (7.4), `aiSettings.does.*` (7.5), unused `formTemplates.placeholder.*` | P2 | 🔧 138adff (addOns.footer, aiSettings.does.3, ar of does.1/2; unused keys pruned); stale and already fixed: WhatsApp number 1a7e010, store / Store location, reminders, quiet hours (flow-settings), can write to you / opens WhatsApp (D62-1) | docs/flows/business-settings.md |
+| SET-14 | Catalog | Editors close without a discard check (service, add-on, product, credential, quick reply, record field); deleting a service does not say how many future visits or waitlist entries use it (BS-17) | P3 | 🔧 5a9f92b (discard check in the six editors; delete counts upcoming appointments); waitlist entries not counted (the waitlist names a service by text) | docs/flows/business-settings.md |
+| SET-15 | Catalog | Silent caps: services not capped while the server rejects more than 60 with a generic error; add-ons cut to 30 and credentials to 20 without a word (BS-14) | P3 | 🔧 b564028 (services), ad48cfc + eddd9ce (add-ons 30, credentials 20: notice on each screen) | docs/flows/business-settings.md |
 | SET-16 | Booking page | "Go online" is enabled while the checklist is not ready; it fails into a notice instead of pointing at the missing item | P3 | 🔧 1a7e010 ("Add a service" replaces Go online while no service is active) | docs/flows/business-settings.md |
 | SET-17 | Record fields | Opened from AI settings, Record fields has no services list, so "Only for these services" cannot be set there | P3 | 🔧 b0aa7d4 | docs/flows/business-settings.md |
 | SET-18 | Booking page | Cancel policy and No-show policy push each other, so the stack can grow in a loop | P3 | 🔧 ebd9554 | docs/flows/business-settings.md |
 | SET-19 | Integrations | "Instagram bio link" opens Booking page; the Instagram bio copy is one level deeper in Share your link | P3 | 🔧 2ef59be | docs/flows/business-settings.md |
-| SET-20 | Help | Answers name screens without linking to them; "Write to support" does nothing visible when Mail is not set up | P3 | 🔧 6fcc3d2 (no mail app: alert with Copy address); answers still do not link to their screens | docs/flows/business-settings.md |
+| SET-20 | Help | Answers name screens without linking to them; "Write to support" does nothing visible when Mail is not set up | P3 | 🔧 6fcc3d2 (no mail app), 2adf1fb (each answer opens its screen) | docs/flows/business-settings.md |
 | SET-21 | Availability | Swipe delete of a day off has no confirmation; buffer is set in two places (Availability and Booking rules) | P3 | 🔧 d1c4235 (swipe confirmation; the buffer stays in both places on purpose: one value, the same setting) | docs/flows/business-settings.md |
 | SET-22 | Language | Leaving Language and region with unsaved changes drops them silently (Save in the toolbar only) | P3 | 🔧 747c004 | docs/flows/business-settings.md |
-| SET-23 | Record fields | Empty state "Nothing to set up yet" has no action; catalog quick answers cannot be removed; forms take no question of her own | P3 | open | docs/flows/business-settings.md |
+| SET-23 | Record fields | Empty state "Nothing to set up yet" has no action; catalog quick answers cannot be removed; forms take no question of her own | P3 | 🔧 073778f (Answers swipe: remove or put back the suggested answers; empty state Try again); a form question of her own stays a feature for later | docs/flows/business-settings.md |
 | SET-24 | Settings | Several settings formatters use a fixed `currencyCode: "EUR"`; check none of them shows money in another currency | P3 | ✅ checked (w3-settings): none of those formatters is asked for money; they format dates, hours and minutes only | docs/flows/business-settings.md |
 | SET-25 | More | Team row (a v1 non-feature) sits in the Business section; no "Import clients" row in the clients section although the comment says so | P3 | 🔧 3500a6b (D62-13: Team hidden), 2ef59be (Import contacts row) | docs/flows/business-settings.md |
 

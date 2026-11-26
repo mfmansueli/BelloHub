@@ -341,8 +341,7 @@ extension BookingSyncService {
         }
     }
 
-    /// BOOKING_NOT_ACTIVE on a reschedule answer: the request or its visit was closed on the server before her answer
-    /// (JOURNEY-16). 2.11 says so and the card leaves; any other refusal is the screen's error line.
+    /// BOOKING_NOT_ACTIVE on a reschedule answer: closed on the server first (JOURNEY-16); 2.11 says so, the card goes.
     private func didFailAnswer(_ kind: OutboundAction.Kind, failure: BookingRepositoryError) {
         guard case .respondRescheduleRequest(let id, _) = kind, failure == .rejected else {
             lastFailure = failure
@@ -369,7 +368,17 @@ extension BookingSyncService {
 
     private func didAnswer(request id: String, _ answer: RescheduleOutcome) {
         switch answer {
-        case .accepted: update(request: id) { $0.status = .accepted }
+        case .accepted:
+            update(request: id) { $0.status = .accepted }
+            // Her own Accept is no news for her (JOURNEY-19): once the moved booking is read it leaves "Booking
+            // activity", as her other changes do.
+            if let bookingID = snapshot.rescheduleRequests.first(where: { $0.id == id })?.bookingId {
+                Task {
+                    await syncAsync()
+                    markSeen(bookingID: bookingID)
+                }
+                return
+            }
         case .declined: update(request: id) { $0.status = .declined }
         case .slotTaken: slotTaken.insert(id)
         }

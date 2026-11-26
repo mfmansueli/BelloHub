@@ -13,6 +13,8 @@ struct HomeNextVisitCard: View {
     let formatters: Formatters
     let onBeforeYouStart: () -> Void
     let onRunningLate: () -> Void
+    /// The visit is today (`AgendaDigest.nextIsToday`): being late for a visit days away is not news yet.
+    var showsRunningLate = true
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -27,7 +29,7 @@ struct HomeNextVisitCard: View {
                 clientRow
                 AppointmentStatusChip(status: appointment.status)
                 actions
-                if appointment.status.holdsTime, visit.client != nil {
+                if showsRunningLate, visit.client != nil {
                     Button(action: onRunningLate) {
                         Text(LocalizedStringResource(
                             "home.next.runningLate", defaultValue: "Running late? Tell \(firstName)"

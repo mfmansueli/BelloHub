@@ -13,7 +13,9 @@ import Foundation
 /// undoing her cancel restores it (`restoreBookingByOwner`); a new service in Edit visit is `updateBookingByOwner`
 /// (WORK-06/07).
 enum LinkVisitChange: Equatable, Sendable {
-    case cancelled(bookingID: String)
+    /// JOURNEY-02: `by` says who asked. A cancel she records for the client ("The client is cancelling") reaches the
+    /// server as the client's, so the client is never told that the professional canceled.
+    case cancelled(bookingID: String, by: CancelledBy)
     case moved(bookingID: String, startsAt: Date)
     /// `markID` is the visit's id, so a replay is the same mark (the server's marks are idempotent by id).
     case noShow(bookingID: String, clientID: UUID, markID: UUID, markedAt: Date, forgiven: Bool)
@@ -29,7 +31,7 @@ enum LinkVisitChange: Equatable, Sendable {
 
     var bookingID: String {
         switch self {
-        case .cancelled(let id), .moved(let id, _), .noShow(let id, _, _, _, _), .noShowForgiven(let id, _, _),
+        case .cancelled(let id, _), .moved(let id, _), .noShow(let id, _, _, _, _), .noShowForgiven(let id, _, _),
              .clientConfirmed(let id), .noShowUndone(let id, _, _), .restored(let id): id
         case .serviceChanged(let change): change.bookingId
         }
@@ -39,7 +41,9 @@ enum LinkVisitChange: Equatable, Sendable {
     /// change the server does not keep (a close, a note, a reminder).
     static func change(from before: Appointment, to after: Appointment) -> LinkVisitChange? {
         guard let bookingID = after.bookingID else { return nil }
-        if after.status == .cancelled, before.status != .cancelled { return .cancelled(bookingID: bookingID) }
+        if after.status == .cancelled, before.status != .cancelled {
+            return .cancelled(bookingID: bookingID, by: after.cancelledBy ?? .professional)
+        }
         if after.status == .noShow, before.status != .noShow {
             return .noShow(
                 bookingID: bookingID, clientID: after.clientID, markID: after.id, markedAt: after.updatedAt,

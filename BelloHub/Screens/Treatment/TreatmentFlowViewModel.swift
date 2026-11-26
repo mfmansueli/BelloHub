@@ -31,6 +31,9 @@ final class TreatmentFlowViewModel {
         case photo
         case organize
         case delete
+        /// "Save to reuse" could not keep this quick answer, product or choice for next time (WORK-19); it is still
+        /// written in this visit.
+        case reuse(String)
     }
 
     let request: TreatmentFlowRequest

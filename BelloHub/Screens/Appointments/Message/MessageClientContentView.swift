@@ -124,9 +124,27 @@ struct MessageClientContentView: View {
                         .accessibilityElement(children: .combine)
                         .accessibilityIdentifier("messageClient.aftercareNone")
                 }
+                if let from = viewModel.checkInLinkFrom { checkInLater(from) }
                 if viewModel.showsLinkLine { linkNote }
             }
         }
+    }
+
+    /// JOURNEY-13: before the booked end the check-in link cannot go yet; she sees when it can.
+    private func checkInLater(_ from: Date) -> some View {
+        let time = viewModel.business.formatters(displayLocale: locale).time(from)
+        return Label {
+            Text(LocalizedStringResource(
+                "messageClient.aftercare.checkInLater",
+                defaultValue: """
+                    The check-in link can go once the visit ends, at \(time). \
+                    If you send now, the message goes without it.
+                    """
+            ).localized(in: locale))
+        } icon: { Image(icon: .info) }
+            .font(Typography.meta).foregroundStyle(Palette.ink2)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("messageClient.checkInLater")
     }
 
     /// Which link the message carries, said quietly: her client's own link to change or cancel, or her booking page and
@@ -141,7 +159,13 @@ struct MessageClientContentView: View {
             .font(Typography.meta).foregroundStyle(Palette.ink2)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("messageClient.linkNote.preparing")
-        } else if let choice = viewModel.linkChoice, choice.link != nil {
+        } else if let choice = viewModel.linkChoice, choice.link == nil {
+            // SET-08: no client link and her page is not online, so the message goes without one.
+            Label { Text("messageClient.link.none") } icon: { Image(icon: .info) }
+                .font(Typography.meta).foregroundStyle(Palette.ink2)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("messageClient.linkNote.none")
+        } else if let choice = viewModel.linkChoice {
             Label { Text(linkNoteText(choice)) } icon: { Image(icon: choice.source == .manageLink ? .check : .link) }
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityElement(children: .combine)

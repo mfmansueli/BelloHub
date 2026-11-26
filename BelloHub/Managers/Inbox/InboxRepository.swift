@@ -22,8 +22,10 @@ protocol InboxRepository: Sendable {
     func booking(uid: String, id: String) async throws -> IncomingBooking?
 
     /// She cancelled a link visit in the app (`cancelBookingByOwner`): the booking becomes `cancelledByPro` and the
-    /// client is told. `BOOKING_NOT_ACTIVE` (`rejected`) when it no longer holds time on the server.
-    func cancelBookingByOwner(id: String) async throws
+    /// client is told while the visit is still ahead. With `byClient` she records that the client asked (JOURNEY-02):
+    /// `cancelledByClient`, late by the booking's policy, and no e-mail. `BOOKING_NOT_ACTIVE` (`rejected`) when it no
+    /// longer holds time on the server.
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws
     /// D62-8 "She confirmed": the client said yes to her, so her page shows the visit as confirmed
     /// (`markClientConfirmed`).
     func markClientConfirmed(bookingId: String) async throws

@@ -694,6 +694,20 @@ prototype that are not owner decisions (D45 to D52, D55 are listed there):
   confirmed online visits are still to come, the offer step says how many will be cancelled and that each client
   gets an e-mail (ENTRY-04, a warning notice `deleteAccount.upcomingNotice`, count from `previewAccountDeletion`;
   nothing when there are none or the server cannot say).
+- **Business settings, wave 4 (w4-settings, 2026-11-26)**: Availability asks before a change leaves booked
+  appointments outside her hours (closing a weekday, shortening a day, a day off): `ClosingHoursReviewSheet` (inline
+  title "Already booked", `availability.review.{visit.<id>,move.<id>,saveButton,cancelButton,empty}`) lists
+  them with client, day, time and service, each with a tertiary Reschedule; "Save my new hours" keeps the rest
+  booked, Cancel keeps her hours. The six catalog editors (service, add-on, product, credential, quick reply, record
+  field) cannot be swiped away with changes and ask "Discard your changes?" on Cancel (`discardChangesDialog`,
+  `<editor>.discardButton`); deleting a service starts with how many upcoming appointments use it. Record fields: a
+  trailing swipe "Answers" (`recordTemplate.answers.action.<key>`) on a profession field opens Quick answers
+  (`FieldAnswersSheet`: swipe to delete, Edit to reorder, "Put back the suggested answers"); the empty state has Try
+  again. Add-ons and Credentials show an info notice past 30 and 20 (`addOns.limitNotice`, `credentials.limitNotice`).
+  Help answers end with a link to their screen (`help.link.<topic>`). Without a plan, the Plan hero and More's plan
+  row read "x of 10 free registrations used" (`plan.registrations`); a plan bought in the paywall closes it. A
+  message or a quick-reply preview without a page online carries no link and says so (`messageClient.linkNote.none`,
+  `quickReplyEditor.noLinkNote`).
 - **Booking settings, "Booking rules"** (since routine item 10 both under "More options", see below): a "Start times" menu row (`bookingSettings.slotStepPicker`:
   Every 10, 15, 20, 30, 60 min, "Match the service" last) and a "Keep my day compact" switch with its hint
   (`bookingSettings.compactToggle`, on by default). Same `MenuPickerRow` and `ToggleRow` as the rows around them.
@@ -994,6 +1008,33 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Clients, no matches**: "Look in Archived" (when archived clients match the search), "Clear search", or "Show all"
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
+
+### Daily work, wave 4 (w4-work, 2026-11-26, `docs/agent-notes/w4-work.md`)
+
+- **Calendar**: coming back from a visit keeps the week (no skeleton). A visit block whose move was refused or that is
+  not on the booking page carries an amber mark; VoiceOver reads what it means. A tap on a blocked band (day, list or
+  week) opens **Block time** on that block ("Edit blocked time", Save changes, Remove block). The menu has
+  **Blocked time**, a live list of the blocks ahead (empty, loading, error).
+- **Block time**: "Keep them" is the first choice and the default; "Several days in a row" sets From and Until (up to
+  180 days). When visits were canceled, done lists each client with "Open WhatsApp" (row marked Opened), not one sheet
+  per client.
+- **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
+  before confirming, and on done a link offering the freed time to the waitlist.
+- **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
+  always offers "Message {name}" first, then Done.
+- **This week**: day rows and "Left today" open that day in Calendar, "Open slots" scrolls to the free times, a
+  waitlist tile shows when someone waits; arrows for the week before and after, and "Back to this week".
+- **Visit form**: closing after a failed last save asks ("Your last change is not saved": Try again, Close without
+  this change, Keep writing). A failed save for next time shows in the notice.
+- **Before you start**: the service's photo reminder as a notice; "No consent" and "No patch test" open the client's
+  health on that form.
+- **Follow-ups**: Book keeps the service of the last visit. "Your day" opens Calendar on today; "Running late?" on Home
+  only for a visit today. A client both due and away for months is one Not back row.
+- **Closing the day** (JOURNEY-04): the evening notification "Close your day" counts the day's visits still open plus
+  the records owed, after her last visit and never before 19:00, and lands on Visits to close; visits to close and
+  records owed count in the Alerts badge; an unclosed visit stays listed for a year.
+- **Message sheet** (JOURNEY-13): Aftercare chosen before the booked end shows an info line under the preview with the
+  time the check-in link can go.
 
 ### Home and Alerts, wave 4 (2026-11-26, `docs/agent-notes/w4-home.md`)
 

@@ -85,15 +85,23 @@ struct MainView: View {
         }
     }
 
-    /// What waits in Alerts from the booking site and from her clients' messages; zero hides the badge.
+    /// What waits in Alerts from the booking site, from her clients' messages and from her own day (visits to close,
+    /// records owed: JOURNEY-04); zero hides the badge.
     private var alertsBadge: Int {
-        guard let inbox else { return 0 }
+        let now = Date()
+        let settings = CalendarSettings(profile: profile.profile)
+        let days = CalendarDays(timeZone: settings.timeZone, firstWeekday: settings.firstWeekday)
+        let dayItems = AlertsBadge.dayItems(
+            appointments: digest.appointments, marks: digest.recordMarks, clients: digest.clients, now: now,
+            calendar: days.calendar
+        )
+        guard let inbox else { return dayItems }
         let mailboxItems = mailbox.map {
             AlertsBadge.mailboxItems(messages: $0.messages, undecryptable: $0.undecryptable)
         } ?? 0
         return AlertsBadge.count(
             snapshot: inbox.snapshot, refusedMoves: inbox.refusedMoves.count, conflicts: inbox.conflicts.count,
-            mailboxItems: mailboxItems, now: Date()
+            mailboxItems: mailboxItems, dayItems: dayItems, now: now
         )
     }
 }

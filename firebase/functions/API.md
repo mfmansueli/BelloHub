@@ -650,7 +650,8 @@ the app shows such a request with a "Not verified" badge and its `reference` so 
 ```ts
 respondRescheduleRequest: req { requestId: string; decision: "accept" | "decline" }
                           res { status: "accepted" | "declined" | "slotTaken" }
-cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */ }        res { status: "cancelled" }
+cancelBookingByOwner:     req { bookingId: string; reason?: string /* <= 200 */; by?: "professional" | "client" }
+                          res { status: "cancelled" }
 moveBookingByOwner:       req { bookingId: string; startsAt: Instant }                    res { startsAt: Instant; endsAt: Instant }
 markClientConfirmed:      req { bookingId: string }                                       res { clientConfirmedAt: Instant }
 restoreBookingByOwner:    req { bookingId: string }                                       res { status: "confirmed" }
@@ -659,6 +660,13 @@ updateBookingByOwner:     req { bookingId: string; serviceName: string; serviceI
                                 timing?: { prepMinutes: number; cleanupMinutes: number; processingStartMinutes: number; processingMinutes: number };
                                 endsAt: Instant }                                         res { endsAt: Instant }
 ```
+`cancelBookingByOwner` `by` (JOURNEY-02): "professional" (the default) is her own cancel, `cancelledByPro`, never late,
+with the `bookingCancelled` e-mail only while the visit is still ahead (a past visit she closes as cancelled sends none).
+"client" records that the client asked her: `cancelledByClient`, `isLateCancellation` by the booking's policy, the
+`lc_<bookingId>` late mark when its no-show policy counts late cancels (as `cancelBooking`), `recordedByOwner: true`,
+no `lastClientAction` (no push back to her) and no e-mail. `restoreBookingByOwner` also undoes such a recorded cancel,
+removing its late mark and sending no e-mail.
+
 `restoreBookingByOwner` (WORK-06): she undoes her own cancellation (`cancelledByPro`) within 60 minutes of it
 (`OWNER_RESTORE_MINUTES`; the app offers the undo for 15) and before the visit ends; the cancel fields go and the booking
 is `confirmed` again when its time is still free by the occupancy check (`CONFLICT` otherwise). The client, who had the

@@ -1,0 +1,113 @@
+//
+//  ClosingHoursReviewSheet.swift
+//  BelloHub
+//
+
+import SwiftUI
+
+/// SET-06: before a change to her hours that leaves booked visits outside them is saved, the visits it leaves out.
+/// Each can be moved (Reschedule, which tells the client), and then she saves her new hours (the visits that are left
+/// stay booked, as a visit she books outside her hours by hand does) or cancels and keeps her hours as they were.
+/// Nothing is cancelled from here: cancelling a visit is the visit's own decision, with its own message.
+struct ClosingHoursReviewSheet: View {
+    let viewModel: AvailabilityViewModel
+    let formatters: Formatters
+
+    @State private var agendaSheet: AgendaSheet?
+    @State private var isSaving = false
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    private var visits: [Appointment] { viewModel.pendingChange?.visits ?? [] }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text("availability.review.message")
+                        .font(Typography.body).foregroundStyle(Palette.ink2)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(
+                            EdgeInsets(top: 0, leading: Spacing.sm, bottom: Spacing.sm, trailing: Spacing.sm)
+                        )
+                }
+                Section {
+                    ForEach(visits) { visit in row(visit) }
+                    if visits.isEmpty {
+                        Text("availability.review.empty")
+                            .font(Typography.meta).foregroundStyle(Palette.sageText)
+                            .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+                            .listRowBackground(Palette.surface)
+                            .accessibilityIdentifier("availability.review.empty")
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(Palette.bg)
+            .navigationTitle(Text("availability.review.title"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button { dismiss() } label: { Text("common.cancel") }
+                        .accessibilityIdentifier("availability.review.cancelButton")
+                }
+            }
+            .safeAreaInset(edge: .bottom) { saveButton }
+        }
+        .presentationDetents([.large])
+        .presentationBackground(Palette.bg)
+        .agendaSheet(item: $agendaSheet)
+        .onChange(of: agendaSheet) { _, sheet in
+            // Back from Reschedule: the visit she moved leaves the list when it now fits her new hours.
+            if sheet == nil { Task { await viewModel.refreshPendingVisits() } }
+        }
+    }
+
+    // MARK: - Parts
+
+    private func row(_ visit: Appointment) -> some View {
+        HStack(spacing: Spacing.row) {
+            VStack(alignment: .leading, spacing: Spacing.xxs) {
+                Text(verbatim: viewModel.clientName(of: visit))
+                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(verbatim: detail(of: visit)).font(Typography.meta).foregroundStyle(Palette.ink2)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .combine)
+            Button { agendaSheet = .reschedule(appointmentID: visit.id) } label: {
+                Text("availability.review.move")
+            }
+            .buttonStyle(.belloTertiary)
+            .fixedSize()
+            .accessibilityIdentifier("availability.review.move.\(visit.id.uuidString)")
+        }
+        .frame(minHeight: 56)
+        .listRowBackground(Palette.surface)
+        .accessibilityIdentifier("availability.review.visit.\(visit.id.uuidString)")
+    }
+
+    private func detail(of visit: Appointment) -> String {
+        [formatters.weekdayDayMonth(visit.startsAt), formatters.time(visit.startsAt), visit.serviceName]
+            .filter { !$0.isEmpty }.joined(separator: " · ")
+    }
+
+    private var saveButton: some View {
+        Button {
+            isSaving = true
+            Task {
+                await viewModel.confirmPendingChange()
+                isSaving = false
+                dismiss()
+            }
+        } label: {
+            if isSaving { ProgressView() } else { Text("availability.review.save") }
+        }
+        .buttonStyle(.belloPrimary)
+        .disabled(isSaving)
+        .padding(.horizontal, Spacing.gutter)
+        .padding(.vertical, Spacing.md)
+        .background(Palette.bg)
+        .accessibilityIdentifier("availability.review.saveButton")
+    }
+}

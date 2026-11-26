@@ -14,9 +14,12 @@ struct PlanContentView: View {
     @State private var viewModel: PlanViewModel
 
     @Environment(\.locale) private var locale
+    /// Her free registrations, for "4 of 10 free registrations used" in the hero without a plan (SET-07).
+    private let registrations: RegistrationUsage?
 
-    init(subscription: SubscriptionService, mode: PlanViewModel.Mode) {
+    init(subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil) {
         _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode))
+        self.registrations = registrations
     }
 
     // MARK: - Body
@@ -90,6 +93,12 @@ struct PlanContentView: View {
                 .foregroundStyle(HeroPalette.ink2)
                 Text(heroTitle).font(Typography.title).foregroundStyle(HeroPalette.ink)
                 Text(heroSubtitle).font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                if let usage = shownUsage {
+                    Text(RegistrationLimitNote.counter(usage).localized(in: locale))
+                        .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink)
+                        .motionNumber(usage.used)
+                        .accessibilityIdentifier("plan.registrations")
+                }
             }
         }
         .accessibilityElement(children: .combine)
@@ -169,6 +178,13 @@ struct PlanContentView: View {
     }
 
     // MARK: - Texts
+
+    /// The count under "No plan yet" on the Plan screen; the paywall's headline already says all 10 are used.
+    private var shownUsage: RegistrationUsage? {
+        guard viewModel.mode == .plan, case .none = viewModel.state, let usage = registrations,
+              usage != .unknown, !usage.isUnlimited else { return nil }
+        return usage
+    }
 
     private var heroTitle: LocalizedStringKey {
         switch viewModel.state {

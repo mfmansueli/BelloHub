@@ -117,12 +117,12 @@ enum TreatmentFormFields {
 
     // MARK: - Private
 
-    /// A written field offers her template's own answers once she has added one, and her profession's until then.
-    /// A choice field's options are its choices, and a number is typed, so neither gets tags.
+    /// A written field offers her template's own answers once she has added or removed one, and her profession's until
+    /// then (`RecordFieldSetting.quickAnswers`).
     private static func tags(of setting: RecordFieldSetting, in catalog: ProfessionCatalog) -> [String] {
-        guard setting.kind == .text else { return [] }
-        guard setting.options.isEmpty else { return setting.options }
-        return catalog.entry(for: setting.profession)?.fields.first { $0.key == setting.key }?.tags ?? []
+        setting.quickAnswers(
+            catalogTags: catalog.entry(for: setting.profession)?.fields.first { $0.key == setting.key }?.tags ?? []
+        )
     }
 
     private static func name(of setting: RecordFieldSetting, in catalog: ProfessionCatalog) -> String? {

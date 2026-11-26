@@ -28,6 +28,12 @@ struct CalendarDayLayout: Equatable, Sendable {
             case .blocked(let id): "block-\(id.uuidString)"
             }
         }
+
+        /// A stretch she closed, which a tap opens to change.
+        var isBlocked: Bool {
+            if case .blocked = kind { return true }
+            return false
+        }
     }
 
     /// The start of the day in the business time zone.

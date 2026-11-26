@@ -62,5 +62,6 @@ Wave 4 slices (2026-11-26, started while wave 3 closes, owner: "pode ativar mais
 - w4-web: WEB-05, 06, 09..12, 14, 16..20.
 - w4-settings: SET-06, 07, 08, 13, 14, 15 rest, 20, 23, one owner for the 365-day redirect.
 - w4-plans: treatment plans (WORK-01, WORK-18).
-- w4-journeys: the four unmapped journeys (docs only), JOURNEY-02 and on.
+- w4-journeys: the four unmapped journeys (docs only), JOURNEY-02 and on: merged.
+- w4-settings: merged 2026-11-26. Left: SET-14 waitlist count on service delete, a form question of her own (SET-23), a UI test for SET-06, an Alerts item when a client at the no-show limit books (JOURNEY-07); pt-BR/pt-PT feminine "clientes" in help.topic.freeRegistrations.answer and help.topic.whereData.question (s10-account.json) plus a LANG-01 rule for them (translator).
 - w4-home (after flow/w3-entry is merged): HOME-05..09, PRIV-04, ENTRY-05, JOURNEY-01, StoreKit edge states.

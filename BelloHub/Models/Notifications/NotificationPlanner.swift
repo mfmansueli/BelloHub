@@ -22,12 +22,18 @@ enum NotificationPlanner {
         var prefs: NotificationPrefs
         /// Visits waiting for their record right now (`RecordPending`): only the count reaches the planner.
         var recordsToWrite = 0
+        /// Her visits of today and tomorrow, any status and any hour (JOURNEY-04): the evening nudge counts the day's
+        /// visits still open (`DayCloseNudge`).
+        var dayVisits: [Appointment] = []
         /// The check-ins she asked to be reminded of (client ids and times only).
         var checkIns: [CheckInReminder] = []
         /// Every visit she has (past ones included) and her services, for "follow-ups due": the rule needs each
         /// client's last completed visit and its service's interval. Empty when the switch is off.
         var history: [Appointment] = []
         var services: [Service] = []
+        /// The records' clear marks (JOURNEY-09): a walk-in she recorded counts as a last visit, and "Come back in N
+        /// weeks" times the return, as in Follow-ups, so the alert rings on the day the Returns list has her.
+        var recordMarks: [RecordMark] = []
     }
 
     /// Minutes before a visit that the professional is told.
@@ -36,8 +42,6 @@ enum NotificationPlanner {
     static let birthdayMinutes = 9 * 60
     /// The daily summary arrives at this time (minutes from midnight).
     static let dailySummaryMinutes = 8 * 60
-    /// "Records to complete" arrives at this time, at the end of a working day (minutes from midnight).
-    static let recordsToWriteMinutes = 19 * 60
     /// "Follow-ups due" arrives at this time on the day a client's return falls due (minutes from midnight).
     static let followUpsDueMinutes = 10 * 60
     /// How many days ahead the planner looks. The phone keeps only 64 pending notifications, so the plan is rebuilt
@@ -152,23 +156,21 @@ enum NotificationPlanner {
         }
     }
 
-    /// One nudge, this evening (or tomorrow evening when it has passed), while visits wait for their record. The plan
-    /// is rebuilt after every change in the vault, so a record written meanwhile takes it away.
+    /// One nudge, this evening (or tomorrow evening when it has passed), while the day has visits to close or records
+    /// are owed (JOURNEY-04, `DayCloseNudge`): after her last visit, never before 19:00. The plan is rebuilt after
+    /// every change in the vault, so a visit closed or a record written meanwhile takes it away.
     private static func recordsToWrite(_ input: Input, texts: NotificationTexts) -> [PlannedNotification] {
-        guard input.recordsToWrite > 0 else { return [] }
-        let today = input.calendar.startOfDay(for: input.now)
-        let tomorrow = input.calendar.date(byAdding: .day, value: 1, to: today) ?? today
-        let evening = [today, tomorrow].lazy
-            .compactMap { time(recordsToWriteMinutes, on: $0, calendar: input.calendar) }
-            .first { $0 > input.now }
-        guard let evening,
-              let delivery = deliveryDate(
-                kind: LocalNotificationKind.recordsToWrite.alertKind, fireAt: evening, visitStartsAt: nil,
-                window: input.prefs.quietHours, calendar: input.calendar
-              ) else { return [] }
+        guard let nudge = DayCloseNudge.plan(
+            visits: input.dayVisits, recordsOwed: input.recordsToWrite, now: input.now, calendar: input.calendar
+        ), let delivery = deliveryDate(
+            kind: LocalNotificationKind.recordsToWrite.alertKind, fireAt: nudge.fireAt, visitStartsAt: nil,
+            window: input.prefs.quietHours, calendar: input.calendar
+        ) else { return [] }
+        let toClose = nudge.visitsToClose > 0
         return [PlannedNotification(
             id: "\(PlannedNotification.identifierPrefix)recordsToWrite", kind: .recordsToWrite, fireDate: delivery,
-            title: texts.recordsToWriteTitle, body: texts.recordsToWriteBody(input.recordsToWrite)
+            title: toClose ? texts.closeDayTitle : texts.recordsToWriteTitle,
+            body: toClose ? texts.closeDayBody(nudge.total) : texts.recordsToWriteBody(nudge.total)
         )]
     }
 
@@ -198,8 +200,8 @@ enum NotificationPlanner {
         // Evaluated at the end of the horizon so returns that fall due in the coming days are known now; a client
         // with a visit booked from today on is left out (the rule itself would only look past the horizon).
         let due = FollowUpPlanner.dueFollowUps(
-            clients: input.clients, appointments: input.history, services: input.services, now: horizon,
-            calendar: input.calendar
+            clients: input.clients, appointments: input.history, services: input.services, marks: input.recordMarks,
+            now: horizon, calendar: input.calendar
         )
         .filter { !booked.contains($0.clientID) && $0.dueSince >= today && $0.dueSince < horizon }
         let byDay = Dictionary(grouping: due) { input.calendar.startOfDay(for: $0.dueSince) }
