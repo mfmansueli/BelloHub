@@ -485,6 +485,7 @@ Next step shown: questions, then "Write to support" - ✅
 | Question rows (Help/HelpView.swift) | answer expands, with a link to the screen it names | yes | 🔧 2adf1fb | An answer that names a screen opens it (SET-20) |
 | Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app an alert gives the address to copy (SET-20) |
 | Send problem reports (only when MetricKit left a report) | share sheet with `BelloHub-problem-reports.json` | yes | 🔧 a41bae41 | LP-04: crash and hang reports kept on the iPhone, sanitized; she picks where they go |
+| Accessibility feedback | Mail, pre-filled with the app version, iPhone, iOS, language and the accessibility settings in use | yes | 🔧 6c65353b | Wave 5 AX-S (D95); she edits the draft before sending; no mail app: the copy-address alert |
 States: n/a.
 Copy issues: `help.topic.whereData.answer` 🔧 c55d1bb. `help.topic.deleteClient.answer` matches the client edit screen (Export data, Delete data) ✅.
 

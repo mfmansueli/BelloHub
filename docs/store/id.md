@@ -49,8 +49,8 @@ Bello Hub tidak menerima pembayaran dan tidak membuat faktur. Harga adalah infor
 BELLO HUB PRO
 10 klien pertamamu gratis. Untuk mendaftarkan lebih banyak, pilih Bello Hub Pro, bulanan atau tahunan. Pembayaran ditagihkan ke Akun Apple-mu saat kamu mengonfirmasi pembelian. Langganan diperpanjang otomatis kecuali kamu mematikan perpanjangan otomatis paling lambat 24 jam sebelum periode berjalan berakhir. Kelola atau batalkan di pengaturan akun App Store-mu.
 
-Ketentuan Penggunaan: https://bellohub.app/legal/terms
-Kebijakan Privasi: https://bellohub.app/legal/privacy
+Ketentuan Penggunaan: https://bellohub.app/terms
+Kebijakan Privasi: https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (197 / 4000)

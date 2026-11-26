@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// 7.10 Help and support: common questions as rows that open their answer, then the ways to reach a person (e-mail
-/// support, send feedback, and, once the iPhone has reported a crash or a freeze, send those problem reports through
-/// the share sheet, LP-04). No chat in v1: the prototype's "Chat with support" has no service behind it, so the
-/// row is e-mail (see the S10 notes). Presentation only: local state, no ViewModel.
+/// support, send feedback, accessibility feedback with her device and settings filled in (wave 5 AX-S), and, once
+/// the iPhone has reported a crash or a freeze, send those problem reports through the share sheet, LP-04). No chat
+/// in v1: the prototype's "Chat with support" has no service behind it, so the row is e-mail (see the S10 notes).
+/// Presentation only: local state, no ViewModel.
 struct HelpView: View {
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
@@ -111,6 +112,7 @@ struct HelpView: View {
                             subtitle: Text("help.feedback.subtitle"), showsChevron: true)
                 }
                 .accessibilityIdentifier("help.feedbackButton")
+                AccessibilityFeedbackRow { subject, body in mail(subject: subject, body: body) }
                 problemReports
             }
         }
@@ -169,8 +171,8 @@ struct HelpView: View {
         }
     }
 
-    private func mail(subject: String) {
-        guard let url = SupportContact.mailURL(subject: subject) else { return }
+    private func mail(subject: String, body: String? = nil) {
+        guard let url = SupportContact.mailURL(subject: subject, body: body) else { return }
         openURL(url) { accepted in
             if !accepted { showsNoMail = true }
         }

@@ -48,7 +48,12 @@ export class ProviderClientMessenger implements ClientMessenger {
       to: request.to,
       subject,
       text: withPlace(body, place),
-      html: emailHtml(subject, body, request.locale, { place, action }),
+      html: emailHtml(subject, body, request.locale, {
+        place,
+        action,
+        linkLabel: labels.chooseTime,
+        preheader: text.preheader === undefined ? undefined : fillTemplate(text.preheader, request.vars, request.locale)
+      }),
       lang: request.locale
     });
   }

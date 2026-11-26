@@ -102,6 +102,12 @@ struct AccessibilityMotionTests {
         #expect(!UnreadPulse.isPulsing(elapsed: 0, policy: policy))
     }
 
+    @Test("A toast fades in instead of dropping with Prefer Cross-Fade")
+    func toastFadesWithCrossFade() {
+        #expect(ToastMotion.entrance(policy: crossFade) == .fade(duration: Motion.Duration.reducedFade))
+        #expect(ToastMotion.glyphArrival(policy: crossFade) == .animated)
+    }
+
     // MARK: - Environment
 
     @Test("An override turns a setting on; without one the environment reads the system, which is off in tests")

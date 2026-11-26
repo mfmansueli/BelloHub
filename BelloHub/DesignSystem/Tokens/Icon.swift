@@ -54,6 +54,8 @@ enum Icon: String, CaseIterable {
     case star = "star"
     case bolt = "bolt"
     case help = "questionmark.circle"
+    /// Help's "Accessibility feedback" row (wave 5 AX-S).
+    case accessibility = "accessibility"
     case pencil = "pencil"
     case box = "shippingbox"
     case scissors = "scissors"
@@ -76,6 +78,10 @@ enum Icon: String, CaseIterable {
     /// "Next up" with Differentiate Without Color (`StatusPalette.nextUp`); mirrors in right-to-left languages.
     case nextUp = "arrow.forward.circle"
     case ellipsis = "ellipsis"
+    /// The toast's `sent` glyph: it left the iPhone.
+    case send = "paperplane.fill"
+    /// The toast's `problem` glyph, drawn on its own disc.
+    case exclamation = "exclamationmark"
 
     var symbolName: String { rawValue }
 }

@@ -49,8 +49,8 @@ Bello Hub n'encaisse aucun paiement et n'émet aucune facture. Le prix est une i
 BELLO HUB PRO
 Vos 10 premières clientes sont gratuites. Pour en enregistrer davantage, choisissez Bello Hub Pro, au mois ou à l'année. Le paiement est débité de votre compte Apple à la confirmation de l'achat. L'abonnement se renouvelle automatiquement, sauf si vous désactivez le renouvellement au moins 24 heures avant la fin de la période en cours. Gérez-le ou résiliez-le dans les réglages de votre compte App Store.
 
-Conditions d'utilisation : https://bellohub.app/legal/terms
-Politique de confidentialité : https://bellohub.app/legal/privacy
+Conditions d'utilisation : https://bellohub.app/terms
+Politique de confidentialité : https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (197 / 4000)

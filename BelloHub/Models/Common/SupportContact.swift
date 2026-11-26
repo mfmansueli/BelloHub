@@ -13,12 +13,14 @@ enum SupportContact {
     /// domain receives mail.
     static let email = LegalOperator.email
 
-    /// `mailto:` with a subject in her language; the body stays empty so nothing of hers is pre-filled.
-    static func mailURL(subject: String) -> URL? {
+    /// `mailto:` with a subject in her language. The body stays empty so nothing of hers is pre-filled, except for
+    /// Accessibility feedback, which fills in the device and settings she sees and can edit in Mail before sending.
+    static func mailURL(subject: String, body: String? = nil) -> URL? {
         var components = URLComponents()
         components.scheme = "mailto"
         components.path = email
         components.queryItems = [URLQueryItem(name: "subject", value: subject)]
+            + (body.map { [URLQueryItem(name: "body", value: $0)] } ?? [])
         return components.url
     }
 }

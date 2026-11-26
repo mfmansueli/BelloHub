@@ -21,7 +21,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LEGAL = os.path.join(ROOT, "legal")
 DOCUMENTS = ["terms-dpa", "privacy-policy", "client-notice", "consent-health", "consent-photo", "consent-guardian",
-             "data-requests"]
+             "data-requests", "accessibility-statement"]
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
 REQUIRED = ["document", "localization", "region", "version", "status", "framework"]
 PLACEHOLDERS = {"OPERATOR_NAME", "OPERATOR_EMAIL", "OPERATOR_ADDRESS", "WEB_BASE_URL", "EFFECTIVE_DATE",
@@ -32,7 +32,7 @@ FORBIDDEN = ["unhackable", "impossible to intercept", "100% secure", "military-g
 BEGIN, END = "<!-- table:start -->", "<!-- table:end -->"
 # The documents still produced (D55); the language rules below apply to their newest version only, because older versions
 # are history that a professional may have accepted and are never rewritten.
-IN_USE = ["terms-dpa", "privacy-policy", "client-notice", "data-requests"]
+IN_USE = ["terms-dpa", "privacy-policy", "client-notice", "data-requests", "accessibility-statement"]
 # LEGAL-REG (docs/07 section 4.6): every legal text, the terms for the professional included, uses the address the
 # language uses with clients, which is also the register of a contract there. German and Indonesian therefore say Sie and
 # Anda even though the app says du and kamu to the professional; everywhere else the app and the legal texts agree.

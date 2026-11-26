@@ -36,6 +36,12 @@ extension View {
         modifier(IconFontModifier(size: size, weight: weight))
     }
 
+    /// The font of a symbol drawn at a share of a size that is already scaled (a `@ScaledMetric` disc, as in
+    /// `ToastGlyph`): the size is used as it is, so the symbol keeps its proportion inside the disc.
+    func scaledIconFont(_ size: CGFloat, weight: Font.Weight = .regular) -> some View {
+        font(.system(size: size, weight: weight))
+    }
+
     /// A square frame around an icon (a badge disc, a check circle) that grows with it.
     func iconFrame(_ side: CGFloat) -> some View {
         modifier(IconFrameModifier(width: side, height: side))

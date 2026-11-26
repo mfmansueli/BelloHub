@@ -80,7 +80,7 @@ In order of what unblocks the most. Times are for one person who already has the
     [resend.com/legal](https://resend.com/legal); keep the signed copy outside the repository); in the Resend dashboard → **Domains** → `mail.bellohub.app`, note the region shown (EU is the plan).
     Then book a test visit on your own page with a Gmail and an Outlook address and confirm the code lands in the inbox,
     not in spam. (H7)
-13. **Real-iPhone checks (👤, 1 to 2 h, after the first TestFlight build).** The lists in H3, H8 and H19 below: Face ID,
+13. **Real-iPhone checks (👤, 1 to 2 h, after the first TestFlight build; H23 about 2 h more).** The lists in H3, H8, H19 and H23 below: Face ID,
     camera, contacts and CSV import, VoiceOver, scrolling 2,000 clients, Apple Calendar, the booking page opened inside
     WhatsApp and Instagram. Write what you see in `docs/PROGRESS.md` or just tell Claude Code; it fixes them.
 14. **Breach plan duties (👤, 20 min, before the first real professional).** Read `docs/BREACH-PLAN.md`, decide who is on
@@ -119,6 +119,7 @@ Everything else is either done or Claude Code's job (list at the end).
 | H20 | Phone sign-in decision | ✅ decided: Apple only in v1 · ✅ Phone provider off (2026-11-25) | done |
 | H21 | Automated WhatsApp and SMS | post-v1, needs a company | — |
 | H22 | Sign in with Apple key (.p8) | ✅ key A4PZ46U4AZ stored, functions deployed (2026-11-25) | done |
+| H23 | Accessibility device pass | 👤 (about 2 h) | before external TestFlight |
 
 ---
 
@@ -334,6 +335,32 @@ repository), and keep a short e-mail for professionals ready (facts, data affect
    changing time zone, a sandbox purchase and Restore purchases.
 **Expected:** findings in `docs/PROGRESS.md` (Claude Code fixes them).
 
+### H23 · Accessibility device pass
+👤 Before external TestFlight, on a TestFlight or Release build (iPhone 12-class or newer, iOS 26+). The automated audits
+cannot turn the rotor, drive Switch Control or feel a glove, so these steps back the Accessibility Nutrition Labels
+(docs/store/README.md, D93) and the statement page (`bellohub.app/accessibility`, D95). The tasks T1 to T12 and C1 to C5
+are listed in docs/plans/accessibility-excellence.md section 2.0.
+1. **VoiceOver:** the rotor order of `docs/agent-notes/accessibility-audit.md` section 3 plus the new rotors (Visits,
+   Free times, Needs your answer, Flagged clients) in `en` and `pt-BR`.
+2. **Voice Control** with "Show names" and "Show numbers" on T3, T4, T5, T9, in `en` and `pt-BR`.
+3. **Switch Control** (item and point scanning) on T4 and T9; an Undo toast is still there when the scan reaches it.
+4. **Full Keyboard Access** with a Bluetooth keyboard on T3, T4, T7.
+5. **AssistiveTouch with Dwell** on T4 (Eye Tracking if the iPhone has it).
+6. **Bold Text, Button Shapes, Smart Invert, Grayscale, Reduce Transparency, Prefer Cross-Fade:** one look at Home,
+   Calendar week, a client and the treatment flow with each.
+7. **Assistive Access** with the full-screen key (D87): T3, T4, T8 fit and work.
+8. **Accessibility Reader and Speak Screen** on Legal, a record and Help; **Guided Access** on the before/after view.
+9. **Nitrile gloves:** T4, T5 and the treatment flow with a photo; each result is felt.
+10. **Booking e-mails** in Apple Mail (light and dark) with VoiceOver and in the Gmail app in dark mode.
+11. **The booking page** on iPhone Safari with VoiceOver and with Zoom at 200 %; also `/help`, `/accessibility` and
+    `/terms`. A braille display and Windows (NVDA, contrast themes) only if one is at hand; the automated checks cover
+    them otherwise.
+12. **Accessibility feedback:** More > Help and support > Accessibility feedback opens Mail with the device and the
+    settings in use; send one to the support inbox and check it arrives.
+**Expected:** findings in `docs/PROGRESS.md` or told to Claude Code, which fixes them, updates the statement's known
+limits (a new version under `legal/accessibility-statement/`) and marks each label's evidence; then the labels are
+declared through the App Store Connect API on the owner's yes (OW-05).
+
 ### H20 · Phone sign-in
 ✅ **Decided:** v1 is Apple only (no SMS until a company exists, D57). The app shows "Continue with phone" only where the
 provider can send codes (the development provider), so nothing changes in the app.
@@ -358,9 +385,9 @@ functions were redeployed, so deleting an account revokes the Apple token (D44).
 
 ## Claude Code's list (no task for you, or only the input named above)
 
-- **Store URLs that do not exist:** `docs/store/*.md` link `https://bellohub.app/legal/terms` and `/legal/privacy`; the site
-  has `/privacy` only, `legal` is a reserved word and `/terms` is not a page. Publish `/terms` (from `legal/terms-dpa`)
-  and a `/help` support page (App Store Connect requires a support URL), then fix the store texts.
+- ✅ **Store URLs (wave 5 AX-S, D96):** `/terms` (from `legal/terms-dpa`), `/help` (the support URL) and `/accessibility`
+  (the statement, D95) are pages; the store drafts link `/terms` and `/privacy`, and the old `/legal/terms` and
+  `/legal/privacy` addresses keep working. Live after the next hosting deploy to dev.
 - ✅ **Headings on the live privacy page:** `web/scripts/build-legal.ts` renders `##` lines as section headings since
   w3-legal (cbe3c5a8), and the app's `LegalTextRenderer` does the same.
 - **Storage lifecycle** on `bello-hub.firebasestorage.app` (H4).

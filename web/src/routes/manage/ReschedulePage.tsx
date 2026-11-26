@@ -143,7 +143,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
   if (mode === 'message') {
     const why = !booking.policy.clientCanReschedule ? t('cl9.msg.noSelf', { name: pro.firstName }) : left === 0 ? t('cl9.msg.limit', { name: pro.firstName }) : t('cl9.msg.ended', { name: pro.firstName, deadline: `${format.shortDate(freeUntil(startsAt, booking.policy))} · ${format.time(freeUntil(startsAt, booking.policy))}` });
     return (
-      <Screen top={backTop} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}>
+      <Screen top={backTop} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />} help={message === null ? <NoMessageNumber name={pro.firstName} /> : undefined}>
         <div class="stack">
           <Title>{t('cl9.title.msg', { name: pro.firstName })}</Title>
         </div>
@@ -151,7 +151,6 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           <h2 class="strong">{t('cl9.msg.title', { name: pro.firstName })}</h2>
           <p class="meta" data-testid="why">{why}</p>
         </section>
-        {message === null ? <NoMessageNumber name={pro.firstName} /> : null}
       </Screen>
     );
   }
@@ -165,6 +164,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           {pick === null ? t('cl9.pickFirst') : cta.trim()}
         </Button>
       }
+      help={load.status === 'ready' && freeDays.size === 0 ? <MessagePro url={message} name={pro.firstName} variant="secondary" /> : undefined}
     >
       <div>
         <Title>{mode === 'direct' ? t('cl9.title.self') : t('cl9.title.ask')}</Title>
@@ -192,10 +192,7 @@ export function ReschedulePage({ token, booking }: { token: string; booking: Boo
           </Button>
         </div>
       ) : load.status === 'ready' && freeDays.size === 0 ? (
-        <div class="stack-sm">
-          <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
-          <MessagePro url={message} name={pro.firstName} variant="secondary" />
-        </div>
+        <p class="lead" data-testid="no-times">{t('cl9.noTimes', { name: pro.firstName })}</p>
       ) : (
         <>
           <FreeDaysCalendar

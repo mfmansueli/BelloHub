@@ -8,19 +8,19 @@ row AX-D; docs/plans/accessibility-excellence.md §2.2, §2.3, §5 round 1 D; do
 
 | Item | State | Commit | Tests |
 |---|---|---|---|
-| CL-02 hooks: -uiBoldText, -uiButtonShapes, -uiCrossFade, -uiDimFlashing, -uiDifferentiateWithoutColor | done | 7d077495 | AccessibilityMotionTests (parse + environment), AccessibilitySettingsUITests |
+| CL-02 hooks: -uiBoldText, -uiButtonShapes, -uiCrossFade, -uiDimFlashing, -uiDifferentiateWithoutColor | done | 7d077495, 3a471846 | AccessibilityMotionTests (parse + environment), AccessibilitySettingsUITests |
 | Prefer Cross-Fade, Dim Flashing Lights, dark flash, dot pulse budget | done | 7d077495 | AccessibilityMotionTests, MotionTests, DaySlideTests, MotionChangeTests, ConfirmationCueTests |
 | Bold Text with the custom fonts (D34) | done | 2dba6250 | TypographyBoldTextTests (weights, fonts, rendered ink), FontRegistryTests, AccessibilitySettingsUITests |
-| Button Shapes | done | (unit 3) | AccessibilitySettingsUITests (screenshot), PaletteContrastTests (fieldBorder 3:1) |
-| Differentiate Without Color (P3) | done | (unit 3) | StatusPaletteTests, AccessibilitySettingsUITests (selected chip check) |
-| Icons that scale + lint rules (P5) | done | (unit 4) | IconMetricsTests; SwiftLint `loose_font_size` / `loose_custom_font` (0 hits) |
-| Large Content Viewer (P7) | done | (unit 4) | build; device pass H23 |
-| Smart Invert (P11) | done | (unit 4) | build; device pass H23 |
-| Enhanced Increase Contrast tokens (iOS + web check) | done | (unit 5) | PaletteContrastTests enhanced test, check-contrast.ts 152/152 |
-| APCA report | done | (unit 5) | APCAContrastTests (reference vectors + report attached per appearance) |
-| Colour-vision test | done | (unit 5) | ColorVisionTests |
-| SpokenLabel + spoken durations | done | (unit 6) | SpokenLabelTests (14 localizations) |
-| Assistive Access full-screen key | done | (unit 6) | AssistiveAccessTests |
+| Button Shapes | done | 4d878957 | AccessibilitySettingsUITests (screenshot), PaletteContrastTests (fieldBorder 3:1) |
+| Differentiate Without Color (P3) | done | 4d878957 | StatusPaletteTests, AccessibilitySettingsUITests (selected chip check) |
+| Icons that scale + lint rules (P5) | done | 4062da49 | IconMetricsTests; SwiftLint `loose_font_size` / `loose_custom_font` (0 hits) |
+| Large Content Viewer (P7) | done | 4062da49 | build; device pass H23 |
+| Smart Invert (P11) | done | 4062da49 | build; device pass H23 |
+| Enhanced Increase Contrast tokens (iOS + web check) | done | fafb06b3 | PaletteContrastTests enhanced test, check-contrast.ts 152/152 |
+| APCA report | done | fafb06b3 | APCAContrastTests (reference vectors + report attached per appearance) |
+| Colour-vision test | done | fafb06b3 | ColorVisionTests |
+| SpokenLabel + spoken durations | done | b73b623f | SpokenLabelTests (14 localizations) |
+| Assistive Access full-screen key | done | b73b623f | AssistiveAccessTests |
 
 ## What was built
 
@@ -74,6 +74,8 @@ row AX-D; docs/plans/accessibility-excellence.md §2.2, §2.3, §5 round 1 D; do
 - `Models/Locale/Formatters.swift` (spokenDuration), new `Models/Locale/SpokenLabel.swift`.
 - `Config/App-Info.plist` (Assistive Access key).
 - `BelloHubUITests/AccessibilitySettingsUITests.swift`: new file in AX-A's folder (no shared helper changed).
+- TS-01 (after the merge): `ToastMotion.entrance` reads `allowsTravel` (the drop fades with Prefer Cross-Fade); `ToastGlyph`
+  uses `.scaledIconFont` (its size is already a `@ScaledMetric`) so the `loose_font_size` rule stays clean.
 - Web: only `web/scripts/check-contrast.ts` (AX-D's per the plan). **For AX-W:** the generated tokens change by
   themselves (`gen-tokens.ts` reads Palette.swift): under `prefers-contrast: more` the light primary button is
   0xA33000 with a white label, links 0x8A2C06, `--ink-3` and `--sage` deeper. No CSS change needed; if a web style puts
@@ -94,6 +96,18 @@ None added, changed or removed: the new UI is symbols, shapes and weights; spoke
   icon-only buttons in screens.
 - **H23 (owner):** device pass for Bold Text, Button Shapes, Smart Invert, Assistive Access (T3, T4, T8 full screen).
 
+## Test runs
+
+- Unit, new and touched suites: 71 tests; two wrong expectations fixed (ff74b2fd: AX2 is `accessibilityLarge`; protan
+  red and green keep a lightness gap).
+- `scripts/test.sh fast` before the merge: 3191 passed, no warnings.
+- UI: AccessibilitySettingsUITests, DesignCatalogUITests, MotionUITests, CalendarUITests, OnboardingUITests: 25 of 26,
+  then the Bold Text hook fix (3a471846, `legibilityWeight` set at the root does not cross hosting controllers) and
+  30 of 30 with the unit suites.
+- `scripts/test-web.sh quick` green; `check-contrast.ts` 152/152 enhanced; `scripts/check-strings.sh --final` passed.
+- After merging flow-completeness (toasts, AX-S, AX-W): see the merge commit.
+
 ## Left
 
-- Fast + UI test runs and the merge of flow-completeness (see below when done).
+- H23 device pass (owner): Bold Text, Button Shapes, Smart Invert, Assistive Access on the iPhone.
+- Screens adopting `buttonShapeOutline()`, the Large Content Viewer on icon-only buttons and `SpokenLabel` (F1, F2, V).

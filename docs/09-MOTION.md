@@ -94,7 +94,7 @@ The client web app has the same motion language (CSS custom properties `--ease`,
 | Reduce Motion | No offset/scale animations, no overshoot, no ambient loops, no sheen, no ring. Content appears at once or with a ≤ 0.2 s crossfade. The success check shows drawn. Haptics unaffected. |
 | Reduce Transparency | Solid `surface` instead of materials; no blur. |
 | Low Power Mode | Ambient loops off. |
-| Prefer Cross-Fade Transitions | Every travel becomes a fade (`MotionPolicy.allowsTravel`): the day and week slide, the arrival rise, the bottom bar rise, rows entering from above, rolling digits, the onboarding step slide, the hero sheen and the offline banner drop. Presses, the success pop and the loops stay (nothing travels in them). `-uiCrossFade` (DEBUG). |
+| Prefer Cross-Fade Transitions | Every travel becomes a fade (`MotionPolicy.allowsTravel`): the day and week slide, the arrival rise, the bottom bar rise, rows entering from above, rolling digits, the onboarding step slide, the hero sheen, the offline banner drop and the toast drop. Presses, the success pop and the loops stay (nothing travels in them). `-uiCrossFade` (DEBUG). |
 | Dim Flashing Lights | No capture flash (the haptic stays), `MotionPolicy.allowsFlash`. `-uiDimFlashing` (DEBUG). |
 | Dark appearance | The capture flash is half as bright (10 % white), so the Dark Interface label holds (no bright flash in a common task). |
 | `-uiTesting` | All animations off (DEBUG). |

@@ -55,12 +55,13 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
       <Screen
         top={<header class="topbar"><ProHeader professional={profile} /></header>}
         bar={message === null ? undefined : <MessageButton url={message} name={profile.firstName} />}
+        help={message === null ? <NoMessageNumber name={profile.firstName} /> : undefined}
+        footer
       >
         <div class="stack">
           <Title>{t('bk10.blocked.title')}</Title>
           <p class="lead" data-testid="blocked-text">{t('bk10.blocked.text', { name: profile.firstName })}</p>
         </div>
-        {message === null ? <NoMessageNumber name={profile.firstName} /> : null}
         <div class="stack-sm">
           <button type="button" class="btn btn-secondary" aria-expanded={why ? 'true' : 'false'} aria-controls="why" onClick={() => { setWhy((value) => !value); }} data-testid="why">
             {t('bk10.why')}
@@ -79,7 +80,6 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         <Button variant="tertiary" onClick={backToPage}>
           {t('bk10.back', { name: profile.displayName })}
         </Button>
-        <Footer />
       </Screen>
     );
   }
@@ -109,6 +109,8 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
             </ExternalLink>
           )
         }
+        help={message === null ? <NoMessageNumber name={profile.firstName} /> : undefined}
+        footer
       >
         <div class="stack">
           <Seal tone="amber" />
@@ -117,7 +119,6 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
             {t('bk10.wa.text', { name: profile.firstName })}
           </p>
         </div>
-        {message === null ? <NoMessageNumber name={profile.firstName} /> : null}
 
         <section class="card stack-sm" aria-labelledby="reference-title" data-testid="reference-card">
           <h2 id="reference-title" class="meta">
@@ -142,7 +143,6 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
         <Button variant="tertiary" onClick={backToPage} testId="back-to-page">
           {t('bk10.back', { name: profile.displayName })}
         </Button>
-        <Footer />
       </Screen>
     );
   }
