@@ -36,7 +36,7 @@ struct MailboxAlertCards: View {
         case .checkin:
             MailboxCheckinCard(item: item, formatters: formatters, onAction: onAction)
         case .dataRequest:
-            MailboxRequestCard(item: item, onAction: onAction)
+            MailboxRequestCard(item: item, formatters: formatters, onAction: onAction)
         case .unopened(let id):
             AlertCard(
                 icon: .alert, tone: .rose, title: Text("alerts.mailbox.unopened.title"),

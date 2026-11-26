@@ -19,6 +19,8 @@ struct PrivacyContentView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     /// "Export or delete one client's data": the client picker, then that client's Edit (PRIV-03).
     @State private var picksClient = false
+    /// The data requests she answered (JOURNEY-01); optional so previews without the mailbox still build.
+    @Environment(MailboxService.self) private var mailbox: MailboxService?
 
     init(
         lock: AppLockService, notifications: NotificationSettingsService, localization: AppLocalization,
@@ -171,6 +173,9 @@ struct PrivacyContentView: View {
                             subtitle: Text("privacy.retention.subtitle"))
                 }
                 Text("privacy.clientData.note").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                if let answered = mailbox?.answeredRequests, !answered.isEmpty {
+                    AnsweredRequestsList(requests: answered)
+                }
             }
         }
     }
