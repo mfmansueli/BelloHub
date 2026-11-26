@@ -22,6 +22,16 @@ enum AppointmentEditRules {
         var addOns: [AppointmentAddOn]
         var guests: [String]
         var note: String
+        /// The treatment plan the visit is a session of (D62-9); `.keep` leaves its link as it is.
+        var plan = PlanLink.keep
+    }
+
+    /// Her choice of plan on Edit appointment (FT-02). The link stays on the iPhone: the booking page never hears of
+    /// plans, so a link visit's booking is not touched.
+    enum PlanLink: Equatable, Sendable {
+        case keep
+        /// Puts the visit in this plan, or in none (nil).
+        case set(UUID?)
     }
 
     static func canEdit(_ appointment: Appointment) -> Bool {
@@ -64,6 +74,7 @@ enum AppointmentEditRules {
     static func edited(_ appointment: Appointment, change: Change) -> Appointment {
         var result = appointment
         result.privateNote = storedNote(change.note)
+        if case .set(let planID) = change.plan { result.sessionPlanID = planID }
         let extras = canChangeExtras(appointment)
         let names = change.guests.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
         if extras {

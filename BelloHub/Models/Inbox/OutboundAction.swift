@@ -54,6 +54,9 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
         case restoreBookingByOwner(bookingId: String)
         /// WORK-07: she changed the service of a link visit (`updateBookingByOwner`). Her catalog only.
         case updateBookingByOwner(BookingServiceChange)
+        /// JOURNEY-04: her close of a link visit (completed, not attended) or her undo of it (`closeBookingByOwner`).
+        /// A case of its own, so a queue saved by an older version still reads.
+        case closeBookingByOwner(BookingClose)
 
         /// The link booking whose state this action changes on the server. Until the server took it, a sync must not
         /// put the server's older state back over her change (`BookingImporter`).
@@ -65,6 +68,8 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
                 id
             case .updateBookingByOwner(let change):
                 change.bookingId
+            case .closeBookingByOwner(let close):
+                close.bookingId
             default:
                 nil
             }
@@ -93,6 +98,7 @@ struct OutboundAction: Identifiable, Hashable, Codable, Sendable {
              .unmarkNoShow(let bookingId, _, _), .restoreBookingByOwner(let bookingId):
             "booking:\(bookingId)"
         case .updateBookingByOwner(let change): "booking:\(change.bookingId)"
+        case .closeBookingByOwner(let close): "booking:\(close.bookingId)"
         case .respondRescheduleRequest(let requestId, _): "reschedule:\(requestId)"
         case .acknowledgeMailboxItem(let itemId): "mailbox:\(itemId)"
         case .removeWaitlistEntry(let waitlistId): "waitlist:\(waitlistId)"

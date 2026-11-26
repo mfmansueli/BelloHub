@@ -28,6 +28,7 @@ struct OfflineInboxRepository: InboxRepository {
     func updateBookingByOwner(_ change: BookingServiceChange) async throws {
         throw BookingRepositoryError.notPublishedYet
     }
+    func closeBookingByOwner(_ close: BookingClose) async throws { throw BookingRepositoryError.notPublishedYet }
     func respondBookingRequest(id: String, approve: Bool) async throws -> BookingRequestOutcome {
         throw BookingRepositoryError.notPublishedYet
     }

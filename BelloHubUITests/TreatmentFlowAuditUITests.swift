@@ -82,11 +82,15 @@ final class TreatmentFlowAuditUITests: XCTestCase {
     // MARK: - Audit
 
     /// The same false positives as the other audits: Devanagari and Arabic text, which the "may be clipped" heuristic
-    /// measures with Latin metrics, the system's own navigation title, and nodes with neither label nor frame.
+    /// measures with Latin metrics, the system's own navigation title, and nodes with neither label nor frame. Also the
+    /// compact date picker's own date text: in German it is "26.11.2026", which the "not human-readable" heuristic
+    /// flags; the system writes and speaks it, so there is nothing of ours to describe.
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
             let element = issue.element
             if issue.auditType == .textClipped, Self.isKnownFalsePositive(element, in: app) { return true }
+            let describes = issue.auditType == .sufficientElementDescription
+            if describes, Self.isInsideDatePicker(element, in: app) { return true }
             let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
             let frame = element?.frame ?? .zero
             XCTFail(
@@ -95,6 +99,12 @@ final class TreatmentFlowAuditUITests: XCTestCase {
             )
             return true
         }
+    }
+
+    private static func isInsideDatePicker(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
+        guard let frame = element?.frame, !frame.isEmpty else { return false }
+        let center = CGPoint(x: frame.midX, y: frame.midY)
+        return app.datePickers.allElementsBoundByIndex.contains { $0.frame.contains(center) }
     }
 
     private static func isKnownFalsePositive(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {

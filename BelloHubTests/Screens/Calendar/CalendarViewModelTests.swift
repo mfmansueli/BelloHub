@@ -106,6 +106,20 @@ struct CalendarViewModelTests {
         #expect(model.visits(on: day).map(\.id) == [missed.id])
     }
 
+    @Test("The free-hour hint shows under a day with visits that is not over, never on an empty or past day")
+    func freeHourHint() async throws {
+        let world = try await CalendarWorld.make()
+        try await world.appointments.book(makeVisit(start: TestClock.date("2026-10-01 15:00")))
+        try await world.appointments.book(makeVisit(start: TestClock.date("2026-09-30 15:00")))
+        let model = await started(world)
+        await Wait.untilMain { model.appointments.count == 2 }
+
+        #expect(model.showsFreeHourHint(on: TestClock.date("2026-10-01 00:00"), now: TestClock.now))
+        #expect(!model.showsFreeHourHint(on: TestClock.date("2026-10-02 00:00"), now: TestClock.now), "empty day")
+        #expect(!model.showsFreeHourHint(on: TestClock.date("2026-09-30 00:00"), now: TestClock.now), "day is over")
+        model.stopListening()
+    }
+
     @Test("The visible hours are the same for every day of the week, so the week grid lines up")
     func sharedScale() async throws {
         let world = try await CalendarWorld.make()

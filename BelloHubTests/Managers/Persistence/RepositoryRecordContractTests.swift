@@ -156,6 +156,28 @@ struct RepositoryRecordContractTests {
         #expect(marks[1].status == .finalized && marks[1].serviceName == "Glow")
     }
 
+    @Test("Record marks follow her latest visit-day correction, read from the clear part (FT-03)",
+          arguments: RepositoryFlavor.allCases)
+    func recordMarksFollowVisitDayCorrection(flavor: RepositoryFlavor) async throws {
+        let (repository, client) = try seeded(flavor)
+        let treatment = record(client)
+        try await repository.save(treatment)
+        clock.advance(by: 86_400)
+        let corrected = clock.now.addingTimeInterval(-3 * 86_400)
+        try await repository.addCorrection(RecordCorrection(
+            id: UUID(), recordID: treatment.id, createdAt: clock.now, fieldKey: RecordCurrentValues.performedAtKey,
+            oldValue: nil, newValue: RecordCurrentValues.text(from: corrected), reason: "Sentinel-WHY",
+            visitDay: corrected
+        ))
+        try await repository.addCorrection(RecordCorrection(
+            id: UUID(), recordID: treatment.id, createdAt: clock.now, fieldKey: "notes",
+            oldValue: "Sentinel-REC", newValue: "Sentinel-NEW", reason: nil
+        ))
+
+        let mark = try #require(try await repository.recordMarks().first { $0.id == treatment.id })
+        #expect(mark.performedAt == corrected && mark.visitDate == corrected)
+    }
+
     @Test("Corrections need a locked record, are ordered, and the same one twice is a no-op",
           arguments: RepositoryFlavor.allCases)
     func corrections(flavor: RepositoryFlavor) async throws {

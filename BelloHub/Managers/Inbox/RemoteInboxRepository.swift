@@ -370,6 +370,10 @@ extension RemoteInboxRepository {
         let _: UpdateAnswer = try await perform("updateBookingByOwner", change)
     }
 
+    func closeBookingByOwner(_ close: BookingClose) async throws {
+        let _: BookingClose.Answer = try await perform("closeBookingByOwner", close)
+    }
+
     func registerManualBooking(_ registration: ManualBookingRegistration) async throws -> ClientManageLink {
         let answer: ManageLinkAnswer = try await perform("registerManualBooking", registration)
         guard let url = URL(string: answer.url), url.scheme == "https" else { throw BookingRepositoryError.rejected }
