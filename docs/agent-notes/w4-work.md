@@ -31,6 +31,8 @@ the usage-limit stop and was rebuilt from the commits on resume.
 | JOURNEY-13 aftercare before the booked end says when the check-in link can go | 2744a2d3 | MessageClientViewModelTests.aftercareBeforeTheEnd |
 | JOURNEY-04 close the day: nudge, badge, a year listed | 6b93e761 | DayCloseNudgeTests, NotificationPlannerTests.closeTheDay, AlertsBadgeTests |
 | JOURNEY-20 daily-work copy + copywriter pass on w4-work keys | 0f8ca06e | check-strings --final |
+| JOURNEY-02 integration tests fixed (late cancels on) | d0eb9d55 | emulator 374/374 |
+| SwiftLint + catalog prune | 4dc6c2cc | fast 2862/2862, no warnings |
 
 ## Left
 
@@ -41,7 +43,6 @@ the usage-limit stop and was rebuilt from the commits on resume.
 - JOURNEY-20 web keys (bk10.whyText, bk9.late.knows, cl5.closed.text): w4-web.
 - docs/strings/message-templates.json (reference prototypes, read by check-strings.py) still has "we missed you today"
   and "a few openings this month" (winBack, noShowFollowUp): shared doc, left for the coordinator.
-- Final fast run after the last merge of flow-completeness (below).
 
 ## Decisions
 
@@ -110,7 +111,10 @@ availability.dayOff.kind.vacation says "Vacation".
 - Resume: fast after the merge crashed in ListViewModelsTests (JOURNEY-09 test not updated): fixed in a2d798fe.
 - Second fast: 2853/2854, BookingImporterTests.cancelDetails (an importer change of mine, reverted) and SwiftLint
   warnings (fixed in ef9d0d4a). Firebase unit 1043 passed; emulator could not start (port taken by another worktree).
-- Third run: see the end of this file.
+- Third run (2026-11-26, after the last merge of flow-completeness, already up to date): fast 2862/2862, no
+  warnings (4dc6c2cc fixed two SwiftLint lines and pruned the four removed keys from the catalog); Firebase unit
+  1046/1046; emulator rules 67 + use cases 374 passed (d0eb9d55: the JOURNEY-02 cases turn late cancels on, the seed
+  has them off); UI only ClientRecordUITests + InboxUITests 11/11; check-strings --final passed.
 
 ## Open questions
 
