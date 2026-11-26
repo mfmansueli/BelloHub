@@ -182,8 +182,8 @@ enum BookingImporter {
             // She closed, cancelled or marked it here; the server's "confirmed" is older than her decision.
             break
         case .cancelledByPro where appointment.status == .cancelled:
-            // Her own cancel, as the server took it. What she recorded (who asked, when) is more precise: the owner
-            // call always says "professional", even when she wrote down that the client called to cancel.
+            // Her own cancel, as the server took it. What she recorded (who asked, when) is more precise: before
+            // JOURNEY-02 the owner call always said "professional", even when she wrote down that the client called.
             break
         case .cancelledByClient, .cancelledByPro:
             visit.status = .cancelled

@@ -16,7 +16,7 @@ struct DayAgendaList: View {
     let onAdd: () -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
-    let onRemoveBlock: (UUID) -> Void
+    let onEditBlock: (UUID) -> Void
 
     /// What the list shows, merged and sorted by start.
     private enum Item: Identifiable {
@@ -79,7 +79,7 @@ struct DayAgendaList: View {
             let base = String(localized: LocalizedStringResource(
                 "calendar.band.blocked", defaultValue: "Blocked · \(span)", locale: formatters.locale
             ))
-            Button { onRemoveBlock(id) } label: {
+            Button { onEditBlock(id) } label: {
                 row(Text(verbatim: reason.map { "\(base) · \($0)" } ?? base),
                     fill: Palette.neutralWash, foreground: Palette.neutralText)
             }

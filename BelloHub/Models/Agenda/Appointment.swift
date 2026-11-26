@@ -64,6 +64,8 @@ struct Appointment: Identifiable, Hashable, Codable, Sendable {
 
     // Encrypted at rest.
     var privateNote: String?
+    /// Why she cancelled, in her words (WORK-09). Hers only, never sent; encrypted at rest. Nil in older visits.
+    var cancellationReason: String?
 
     init(
         id: UUID = UUID(),

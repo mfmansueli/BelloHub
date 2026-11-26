@@ -46,6 +46,9 @@ struct PreVisitChecklist: Equatable, Sendable {
     let plan: Plan?
     /// Her latest completed visit before this one.
     let lastVisit: Appointment?
+    /// The service's "Remind me to take before and after photos" is on (WORK-17): her own reminder, said in Before you
+    /// start.
+    let remindsPhotos: Bool
 
     /// Something she should read before starting: an allergy, a note, a warning or a missing patch test.
     var hasAttention: Bool {
@@ -71,7 +74,8 @@ struct PreVisitChecklist: Equatable, Sendable {
             consentSignedAt: input.consents.filter { $0.isSigned && $0.kind != .healthForm }.map(\.effectiveDate).max(),
             plan: plan(for: input.appointment, plans: input.plans, appointments: own, calendar: calendar),
             lastVisit: own.filter { $0.status == .completed && $0.startsAt < input.appointment.startsAt }
-                .max { $0.startsAt < $1.startsAt }
+                .max { $0.startsAt < $1.startsAt },
+            remindsPhotos: input.service?.remindBeforeAfterPhotos ?? false
         )
     }
 

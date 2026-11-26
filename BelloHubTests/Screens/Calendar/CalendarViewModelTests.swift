@@ -118,6 +118,19 @@ struct CalendarViewModelTests {
         model.stopListening()
     }
 
+    @Test("Appearing again, back from a visit, keeps the week on screen: no skeleton, no second reading (WORK-12)")
+    func appearingAgain() async throws {
+        let world = try await CalendarWorld.make()
+        let visit = makeVisit(clientID: world.ana.id, start: TestClock.date("2026-10-01 15:00"))
+        try await world.appointments.book(visit)
+        let model = await started(world)
+        await Wait.untilMain { model.appointments.count == 1 }
+        model.startListening()
+        #expect(!model.isLoading)
+        #expect(model.appointments.map(\.id) == [visit.id])
+        model.stopListening()
+    }
+
     @Test("Stopping forgets everything that was read")
     func stopping() async throws {
         let world = try await CalendarWorld.make()

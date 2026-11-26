@@ -10,7 +10,7 @@ import Foundation
 /// Pure, so the Alerts tab and the waitlist screen read the same answer; it takes `now`.
 struct WaitlistBoard: Equatable, Sendable {
     /// A cancelled visit whose time is free again.
-    struct OpenTime: Equatable, Sendable {
+    struct OpenTime: Hashable, Sendable {
         let bookingID: String
         let serviceID: String
         let serviceName: String
@@ -32,8 +32,12 @@ struct WaitlistBoard: Equatable, Sendable {
     /// The people "Offer to everyone" reaches: waiting for that day and not offered yet.
     var offerable: [WaitlistRequest] { forThatDay.filter(\.isWaiting) }
 
-    static func make(snapshot: InboxSnapshot, timeZone: TimeZone, now: Date) -> WaitlistBoard {
-        let open = openTime(in: snapshot.bookings, now: now)
+    /// `freed`: a time she has just freed herself (Cancel's done screen, WORK-09), shown before any other; ignored once
+    /// it has started.
+    static func make(
+        snapshot: InboxSnapshot, timeZone: TimeZone, now: Date, freed: OpenTime? = nil
+    ) -> WaitlistBoard {
+        let open = freed.flatMap { $0.startsAt > now ? $0 : nil } ?? openTime(in: snapshot.bookings, now: now)
         let listed = snapshot.waitlist
             .filter { $0.status != .booked }
             .sorted { $0.createdAt < $1.createdAt }
@@ -61,6 +65,17 @@ struct WaitlistBoard: Equatable, Sendable {
                     startsAt: $0.startsAt, endsAt: $0.endsAt
                 )
             }
+    }
+
+    /// The time a visit she cancelled frees, as the server knows its service (ids are lower-case uuids); nil for a
+    /// visit with no service, which the waitlist cannot offer.
+    static func freedTime(by visit: Appointment, clientName: String) -> OpenTime? {
+        guard let serviceID = visit.serviceID else { return nil }
+        return OpenTime(
+            bookingID: visit.bookingID ?? visit.id.uuidString.lowercased(),
+            serviceID: serviceID.uuidString.lowercased(), serviceName: visit.serviceName, clientName: clientName,
+            startsAt: visit.startsAt, endsAt: visit.endsAt
+        )
     }
 
     /// `yyyy-MM-dd` in the business time zone: the form the server writes `dayFrom` / `dayTo` in.

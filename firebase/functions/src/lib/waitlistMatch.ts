@@ -28,6 +28,21 @@ export function matchesWaitlist(
     .sort((a, b) => a.createdAt.toMillis() - b.createdAt.toMillis() || a.id.localeCompare(b.id));
 }
 
+/**
+ * JOURNEY-19: the time a client's change gave back, as a booking at that time: a cancel frees the booking's own time, a
+ * move the time it left (the booking already occupies its new time). Nothing for a move that kept its time, a
+ * confirmation or a late arrival. Pure.
+ */
+export function freedTimeOf(
+  action: NonNullable<BookingDoc['lastClientAction']>['kind'],
+  before: BookingDoc,
+  after: BookingDoc
+): BookingDoc | undefined {
+  if (action === 'cancelled') return after;
+  if (action !== 'rescheduled' || before.startsAt.toMillis() === after.startsAt.toMillis()) return undefined;
+  return { ...after, startsAt: before.startsAt, endsAt: before.endsAt };
+}
+
 /** The waiting entries a cancelled booking's freed time could serve (empty when nobody waits). */
 export async function waitlistMatchesFor(deps: Deps, booking: BookingDoc): Promise<(WaitlistDoc & { id: string })[]> {
   const r = refs(deps.db);

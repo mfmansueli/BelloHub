@@ -14,6 +14,8 @@ struct NotificationDestination: Equatable, Sendable {
         case client(UUID)
         /// A place on the Alerts tab's own list (it pushes nothing).
         case alertsFocus(AlertsFocus)
+        /// The Calendar tab on today (JOURNEY-05: the tab alone kept the day she left it on).
+        case calendarToday
     }
 
     let tab: MainTab
@@ -60,7 +62,7 @@ struct NotificationDestination: Equatable, Sendable {
         case .followUps(let filter):
             NotificationDestination(tab: .home, screen: .agenda(.followUps(filter)))
         case .calendarToday:
-            NotificationDestination(tab: .calendar, screen: nil)
+            NotificationDestination(tab: .calendar, screen: .calendarToday)
         case .bookingRequest, .booking, .rescheduleRequest, .waitlist, .alerts:
             alerts(nil)
         }
