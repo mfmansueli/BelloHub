@@ -5,9 +5,10 @@
 
 import SwiftUI
 
-/// The body of the Edit appointment sheet: a native form with the service, the add-ons, the guests, the time (changed
-/// in Reschedule) and her private note. On a visit the booking page holds, a new service, add-ons or number of guests
-/// reach the server too (`updateBookingByOwner`); guest names stay on the phone (D48).
+/// The body of the Edit appointment sheet: a native form with the service, the add-ons, the guests, the treatment plan
+/// (when the client has one), the time (changed in Reschedule) and her private note. On a visit the booking page
+/// holds, a new service, add-ons or number of guests reach the server too (`updateBookingByOwner`); guest names stay on
+/// the phone (D48).
 /// A longer visit that runs into another one is said before Save, which then stays off.
 struct EditAppointmentContent: View {
     @State private var viewModel: EditAppointmentViewModel
@@ -74,6 +75,7 @@ struct EditAppointmentContent: View {
             serviceSection
             addOnsSection
             guestsSection
+            EditAppointmentPlanSection(viewModel: viewModel)
             timeSection
             noteSection
         }
