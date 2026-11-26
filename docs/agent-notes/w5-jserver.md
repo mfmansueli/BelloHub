@@ -1,6 +1,7 @@
 # w5-jserver (wave 5, R1, J-server): SV-01..05
 
-Branch `flow/w5-jserver` from `flow-completeness` (f2884868). Owns `firebase/functions/src` (not `messaging/`),
+Branch `flow/w5-jserver` from `flow-completeness` (f2884868). Scope widened by the coordinator: the P1 server findings
+SEC-01, SEC-02, SEC-06 and the server half of D82 / SEC-05. Owns `firebase/functions/src` (not `messaging/`),
 `web/src/routes/booking` (the plan says `routes/book`), `web/src/api`, new e2e files. Never pushed, never deployed.
 
 ## SV-03 signal shape (for J-app2, FT-08) — written first, before the code
@@ -56,6 +57,10 @@ writes only):
 | SV-05 TRUSTED_PROXY_HOPS: `proxy.forwardedFor { kind, count }` once per instance and path; reading it after the next dev deploy settles 1 or 2 (backend-web-integration.md section 3) | 87ec8a73 | firebase static + unit |
 | SV-05 D62-6 / flow-booking item 3: verified by reading, no change. A visit she added by hand before going online registers on demand when a message needs the client's own link (`InboxServices.registerOnDemand`, `ClientLinkPlan.registersOnDemand`, the form link of D62-6 included); the page's free times already avoid it through `publishAvailability` busy. A visit never messaged is never registered, by design | — | — |
 | Merge of flow-completeness (af1b34c2); transport test follows 21bd4ef2's `cancelledBookings`; `push.booking.attempt` ar rewritten for w5-c0's neutral-Arabic rule | (merge), 2 follow-ups | firebase static, unit 1063, emulator 69 + 406, transport 19; web quick; iOS fast (below) |
+| SEC-02 per-IP keys: an IPv6 address counts as its /64, an IPv4-mapped one as its IPv4 (`lib/clientIp.ts rateKeyOfIp`); test caller IPs keyed the same way; TRUSTED_PROXY_HOPS stays 1 (SV-05 log) | 39331248 (lint fix in b731a9fb) | unit `libraries.test.ts` (IPv6 forms) |
+| SEC-06 unverified requests: 10 a day per professional (was 50), released after 4 h (was 24), one waiting per caller address (`requestIpHash`); at most 3 live soft holds per address per professional (`HoldDoc.ipHash`, RATE_LIMITED with the seconds to the first lapse) | 0e00bafe | emulator `verifyFallback.test.ts` (28; new: one waiting per address incl. one /64, ten a day, three live holds); unit `requestExpiry` |
+| SEC-01 e-mail budget (`lib/emailBudget.ts`): project day `EMAIL_DAILY_BUDGET` (default 100, D77), booking e-mails at most 70% so codes keep 30%; 12 a day to one address; per professional 40 codes and 30 booking e-mails a day; a skipped booking e-mail never fails the booking. `moveBookingByOwner` / `updateBookingByOwner` send nothing when nothing changes. `email.sent {template}`, `email.capped`, `email.budgetReached {kind}` logs. Her display name and service names go through `lib/emailText.ts plainText` (dots between letters become U+2024, `@` full width, `://` dropped), so nothing she types becomes a link | b731a9fb | emulator `emailBudget.test.ts` (6); unit `plainText`, `projectRates` |
+| D82 / SEC-05 server half: the page acts on a known phone (client, no-shows, stop) only with an SMS token, a personal link of a proven booking, or an `email`/`device` proof for an address in `contacts.emailHashes` (max 3; added when a booking made her the client, an SMS booking, or her approval). Otherwise answered as a new client; stored `phoneUnproven: true` for the app; `noShowLimitReached` still written; a registered phone never counted again (waits as `newClient`, never behind the plan). `checkBookingGate` answers only for a proven address; `confirmPresence` fills in, never replaces. Web mock: a WhatsApp request is answered as for anyone | 0a763cbe, f70a5d19 | emulator `phoneHint.test.ts` (7), `noShowSignal` updated; full emulator 71 + 421, transport 19; web quick, Playwright 326; e2e-local 10 (bec074c6: the waitlist story waits for the resend timer, as the others) |
 
 ## In progress
 
@@ -68,6 +73,11 @@ writes only):
 - TRUSTED_PROXY_HOPS value: needs a dev deploy and two calls (not allowed in this slice).
 - A first-time browser (no trusted-device token) still learns a per-client pause after the code: answering a typed phone
   earlier would let anyone test numbers.
+- SEC-05 app half (J-app2): read `bookings.phoneUnproven` and ask "Is this <client>?" before filing; MailboxClientMatcher.
+- SEC-01 alert: a log-based metric on `email.budgetReached` (and the daily `email.sent` count) is created at deploy time,
+  not in this slice (no deploy allowed).
+- Existing contacts have no `emailHashes` yet: a returning client who books by e-mail code is answered as new until she
+  books once by SMS or the professional approves one request (then her address is known).
 
 ## Decisions (owner's delegation, small and reversible)
 
@@ -82,6 +92,16 @@ writes only):
   linked to her page; past visits and unverified requests get nothing. A moved address is followed for every public call
   (`invokeUseCase`), only while the move lasts (365 days, then the cleanup releases it).
 - SV-05: the proxy check logs only an entry count (never an address), once per instance and path.
+- SEC-01: codes keep 30% of the project day; 12 e-mails a day per address (a client making six bookings in a day still
+  gets every code and confirmation); per professional 40 codes and 30 booking e-mails a day (was 300 / 500), so one page
+  cannot spend the project's day. Free text is made inert rather than refused, so her name still reads the same.
+- SEC-06: one waiting unverified request per caller address and three live holds per address (moving one's own hold does
+  not count); 10 unverified requests a day per professional; 4 hours before release.
+- D82: an unproven match is answered as a new client for every visible answer (no paused, no personal reason), also when
+  that phone is stopped or at the limit; she keeps the protection through her app (the request carries
+  `noShowLimitReached` and `phoneUnproven`) and her "new client" approval switch. An address joins a client only through
+  a booking that made her the client, an SMS-proven booking or her approval, so a stranger's own address never becomes a
+  key to someone else's record. A WhatsApp request never adds one.
 
 ## Keys for the copywriter
 
