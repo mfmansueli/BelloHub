@@ -49,8 +49,8 @@ Bello Hub nimmt keine Zahlungen an und stellt keine Rechnungen aus. Preise sind 
 BELLO HUB PRO
 Deine ersten 10 Kundinnen und Kunden sind kostenlos. Für mehr wählst du Bello Hub Pro, monatlich oder jährlich. Die Zahlung wird bei Bestätigung des Kaufs über deinen Apple Account abgerechnet. Das Abo verlängert sich automatisch, wenn du die automatische Verlängerung nicht mindestens 24 Stunden vor Ende des laufenden Zeitraums ausschaltest. Verwalten oder kündigen kannst du es in den Einstellungen deines App Store-Accounts.
 
-Nutzungsbedingungen: https://bellohub.app/legal/terms
-Datenschutzerklärung: https://bellohub.app/legal/privacy
+Nutzungsbedingungen: https://bellohub.app/terms
+Datenschutzerklärung: https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (198 / 4000)

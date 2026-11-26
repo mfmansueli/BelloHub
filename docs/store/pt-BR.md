@@ -49,8 +49,8 @@ O Bello Hub não recebe pagamentos nem emite notas. Preço é uma informação o
 BELLO HUB PRO
 Suas primeiras 10 clientes são grátis. Para cadastrar mais, escolha o Bello Hub Pro, mensal ou anual. O pagamento é cobrado na sua Conta Apple quando você confirma a compra. A assinatura renova automaticamente, a não ser que você desative a renovação pelo menos 24 horas antes do fim do período atual. Gerencie ou cancele nos ajustes da sua conta da App Store.
 
-Termos de Uso: https://bellohub.app/legal/terms
-Política de Privacidade: https://bellohub.app/legal/privacy
+Termos de Uso: https://bellohub.app/terms
+Política de Privacidade: https://bellohub.app/privacy
 ```
 
 ## What's new in 1.0 (190 / 4000)

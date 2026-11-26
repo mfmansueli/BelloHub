@@ -464,6 +464,18 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
   never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
   UI tests seed a report with `-uiDiagnostics`.
+- **7.10 Help, Accessibility feedback** (wave 5 AX-S, D95): between Send feedback and Send problem reports, a
+  `MoreRow` (`.accessibility`, peach tint, "Accessibility feedback", subtitle with the 5-working-day answer promise)
+  that opens a `mailto:` to the support address with a body she sees and edits in Mail: a question to answer, then
+  the app version, the iPhone model, the iOS version, the interface language and the accessibility settings the app can
+  read (iOS's own names, joined by the locale's list format; `AccessibilitySettingsSnapshot`,
+  `AccessibilityFeedbackMail`). No mail app: the same copy-address alert as Write to support. Identifier
+  `help.accessibilityButton`.
+- **Bello Hub's own web pages** (wave 5 AX-S, D96): `/help` (title, who it is for, a "Write to support" row as a
+  `mailto:` with the operator address, the answer promise, a section for clients who booked and five questions for
+  professionals), `/privacy`, `/terms` and `/accessibility` (legal texts in the page language through
+  `LegalDocumentView`). Each ends with a navigation of the other pages (`info-links`, link buttons of 44 px) and
+  the brand line; the landing page shows the same navigation. Existing web tokens and classes only.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
   (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
   `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
