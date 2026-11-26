@@ -299,6 +299,46 @@ link was split between *tautan janji temu / अपॉइंटमेंट ल�
 temu* stays for the client's own appointment page (Bk-9), another page. `LANG-15` rules fail on the old forms, and es
 *registros gratis* fails in Spain (LANG-12: *registros gratuitos*; *gratis* is es-MX's word).
 
+**LANG-16 (decided 2026-11-26, translator w5-copy3): an iOS name is what iOS shows, in that language.** A text
+that names an iOS setting, section or button (the accessibility mail, the accessibility statement, an instruction)
+writes it as iOS 26 Settings writes it, checked against the strings of iOS's own AccessibilitySettings bundle (the
+simulator runtime on the Mac, not memory). **iOS 26 renamed Button Shapes to Show Borders** (*Mostrar Bordas, Mostrar
+bordas, Mostrar bordes, Contornos visibles, Mostra bordi, Afficher les contours, Rahmen einblenden, Sınırları Göster,
+Tampilkan Tepi, बॉर्डर दिखाएँ, إظهار الحدود*); the English master follows (a name, not a wording: the API is still
+`buttonShapesEnabled`). Names that memory got wrong: pt-PT *Controlo por manípulos, Negrito, Distinguir sem cor, Esbater
+luzes intermitentes*; es-MX *Negritas, Aumentar el contraste, Invertir (inteligente / clásico), Atenuar luces
+parpadeantes, Modo obscuro* (Apple's Latin American words); es *Atenuar las luces destellantes*; it *Modalità scura,
+Differenzia senza colore*; fr *Police plus grande, Obscurcir les flashs*; de *Ohne Farben differenzieren, Umkehren -
+Intelligent / - Klassisch, Flackerndes Licht dimmen*; tr *Anahtarla Denetim, Büyük Metin, Kontrastı Artır, Renk Olmadan
+Farklılaştır, Tersine Çevir, Soluklaştır*; id *Kontrol Pengalihan, Teks yang Lebih Besar, Tambah Kontras, Pembalikan,
+Cahaya Kilat*; hi *गति घटाएँ, पारदर्शिता घटाएँ, इंवर्ट, फ़्लैशिंग लाइट डिम करें*; ar *التعليق الصوتي* (VoiceOver), *التحكم
+بالصوت, التمييز دون لون, النمط الداكن*. With it, per language:
+
+- **Accessibility, the concept and iOS's section.** de *Barrierefreiheit* for the concept (the Help row, the web link,
+  *Erklärung zur Barrierefreiheit*, the BFSG word) and *Bedienungshilfen* only where the text means iOS's section (the
+  mail line *Aktive Bedienungshilfen*); ar the same split, *إمكانية الوصول* and *تسهيلات الاستخدام*. **hi says
+  *ऐक्सेसिबिलिटी* for both**, the word of iOS's Settings: *सुलभता* first reads as "easy to get" (सुलभ), which made
+  "सुलभता की समस्या" an availability problem. Glossary row "accessibility".
+- **hi share (glossary "share (share sheet)"):** a control or an instruction that opens the iOS share sheet says
+  *शेयर करें / शेयर हो गया*, iOS's own Share button; *साझा* stays for what the client can see in Bello Hub (*क्लाइंट के
+  साथ साझा*, shared products and photos) and for data that is never shared (*किसी के साथ साझा नहीं करता*). hi Undo is
+  iOS's *पहले जैसा करें*.
+- **tr buttons in the stem, sentences in *-in*.** A button, a row that acts, a link or a setting name is the bare stem,
+  as iOS and the app's neighbours write it (*Desteğe yaz, Geri bildirim gönder, Erişilebilirlik sorunu bildir, Saat seç,
+  Randevu al*); a heading or a sentence that asks something of the person is the polite *-in* (*Gün ve saat seçin,
+  Hangi ekranda olduğunuzu yazın*). The e-mails follow the same split.
+- **es-MX settings** are *opciones* in running text (*Opciones de accesibilidad activadas*): *Configuración* is the name
+  of the Settings app there and would read as one.
+- **fr apostrophe: one convention per surface.** The app writes the typographic *’* (as iOS's French does); the booking
+  pages and the legal files keep the straight *'* they are written in. A new string follows its surface.
+- **id "write to us"** is *Kirim email ke kami* where the channel is the inbox (D79); *Hubungi kami* stays for a
+  generic contact.
+
+`LANG-16` rules in scripts/check-strings.py fail on the old setting names (Button Shapes in every language, tr
+*Karşıtlığı Artır / Anahtar Denetimi*, id *Tingkatkan Kontras / Kontrol Alih*, ar *التحكم الصوتي / التمييز بدون لون*,
+hi *सुलभता / मोशन कम करें*) in the app, the booking pages, the e-mails and the legal texts, and (a `CONTEXT_RULES` rule)
+on hi *साझा* in a share-sheet control.
+
 **Status words and smaller decisions (2026-11-26):**
 - hi *अपॉइंटमेंट* is feminine, as in the rest of the catalog (*बुक हो गई, रद्द कर दी गई, पिछली अपॉइंटमेंट, सहेजी गई*);
   bk9.status.past stays *पिछली अपॉइंटमेंट*.

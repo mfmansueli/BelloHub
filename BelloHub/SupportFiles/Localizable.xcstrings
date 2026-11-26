@@ -25724,7 +25724,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संदेश साझा करें"
+            "value" : "संदेश शेयर करें"
           }
         },
         "id" : {
@@ -60338,7 +60338,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग लिंक साझा करें"
+            "value" : "बुकिंग लिंक शेयर करें"
           }
         },
         "id" : {
@@ -73214,7 +73214,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोई नंबर सहेजा हुआ नहीं है। इसे पढ़ें, चाहें तो बदलें और किसी दूसरे तरीके से साझा करें।"
+            "value" : "कोई नंबर सहेजा हुआ नहीं है। इसे पढ़ें, चाहें तो बदलें और किसी दूसरे तरीके से शेयर करें।"
           }
         },
         "id" : {
@@ -80516,7 +80516,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "शेयरिंग"
+            "value" : "साझा करना"
           }
         },
         "id" : {
@@ -101414,7 +101414,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Files में सहेजें या साझा करें। फ़ाइल इसी iPhone पर बनती है और कभी Bello Hub से होकर नहीं जाती।"
+            "value" : "Files में सहेजें या शेयर करें। फ़ाइल इसी iPhone पर बनती है और कभी Bello Hub से होकर नहीं जाती।"
           }
         },
         "id" : {
@@ -103484,7 +103484,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इसे साझा करें या Files में सहेजें। इस स्क्रीन से जाने पर यह हटा दिया जाता है।"
+            "value" : "इसे शेयर करें या Files में सहेजें। इस स्क्रीन से जाने पर यह हटा दिया जाता है।"
           }
         },
         "id" : {
@@ -103754,7 +103754,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सहेजें या साझा करें"
+            "value" : "सहेजें या शेयर करें"
           }
         },
         "id" : {
@@ -107444,7 +107444,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "केवल क्लाइंट या उसके अधिकृत स्वास्थ्य पेशेवर के साथ साझा करें।"
+            "value" : "केवल क्लाइंट या उसके अधिकृत स्वास्थ्य पेशेवर के साथ शेयर करें।"
           }
         },
         "id" : {
@@ -107804,7 +107804,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रखने या साझा करने के लिए क्लाइंट रिकॉर्ड की PDF।"
+            "value" : "रखने या शेयर करने के लिए क्लाइंट रिकॉर्ड की PDF।"
           }
         },
         "id" : {
@@ -108614,7 +108614,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साझा करने या इस स्क्रीन से निकलने के बाद फ़ाइल इस iPhone से हटा दी जाती है।"
+            "value" : "शेयर करने या इस स्क्रीन से निकलने के बाद फ़ाइल इस iPhone से हटा दी जाती है।"
           }
         },
         "id" : {
@@ -108884,7 +108884,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साझा करें"
+            "value" : "शेयर करें"
           }
         },
         "id" : {
@@ -109064,7 +109064,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "साझा हो गया।"
+            "value" : "शेयर हो गया।"
           }
         },
         "id" : {
@@ -122678,7 +122678,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सुलभता की समस्या बताएँ"
+            "value" : "ऐक्सेसिबिलिटी की समस्या बताएँ"
           }
         },
         "id" : {
@@ -122708,7 +122708,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Erişilebilirlik sorunu bildirin"
+            "value" : "Erişilebilirlik sorunu bildir"
           }
         }
       }
@@ -122942,13 +122942,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Détails utiles pour nous (vous pouvez modifier ou supprimer chaque ligne) :"
+            "value" : "Informations qui nous aident (vous pouvez modifier ou supprimer n’importe quelle ligne) :"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ये जानकारी हमारे काम आती है (आप कोई भी पंक्ति बदल या हटा सकते हैं):"
+            "value" : "यह जानकारी हमारी मदद करती है (आप कोई भी पंक्ति बदल या हटा सकते हैं):"
           }
         },
         "id" : {
@@ -123218,7 +123218,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू सुलभता सेटिंग्स: कोई नहीं जिसे ऐप पहचान सके"
+            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग्स: ऐसी कोई नहीं जिसे ऐप पहचान सके"
           }
         },
         "id" : {
@@ -123314,7 +123314,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Apa yang menghambatmu? Ceritakan kamu sedang di layar mana dan apa yang ingin kamu lakukan:"
+            "value" : "Apa yang menghambatmu? Ceritakan di layar mana kamu berada dan apa yang ingin kamu lakukan:"
           }
         },
         "it" : {
@@ -123344,7 +123344,7 @@
       }
     },
     "help.accessibilityMail.setting.boldText" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it (pt-PT Negrito, es-MX Negritas: the short names iOS uses there). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -123380,13 +123380,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Texto en negritas"
+            "value" : "Negritas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Texto en negritas"
+            "value" : "Negritas"
           }
         },
         "fr" : {
@@ -123422,7 +123422,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Texto em negrito"
+            "value" : "Negrito"
           }
         },
         "tr" : {
@@ -123434,103 +123434,103 @@
       }
     },
     "help.accessibilityMail.setting.buttonShapes" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS 26 shows it: iOS 26 renamed Button Shapes to Show Borders (Accessibility > Display & Text Size; the API is still buttonShapesEnabled). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أشكال الأزرار"
+            "value" : "إظهار الحدود"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tastenformen"
+            "value" : "Rahmen einblenden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Button Shapes"
+            "value" : "Show Borders"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Button Shapes"
+            "value" : "Show Borders"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formas de botones"
+            "value" : "Contornos visibles"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formas de botones"
+            "value" : "Mostrar bordes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formas de botones"
+            "value" : "Mostrar bordes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formes des boutons"
+            "value" : "Afficher les contours"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बटन आकृतियाँ"
+            "value" : "बॉर्डर दिखाएँ"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bentuk Tombol"
+            "value" : "Tampilkan Tepi"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Forme pulsanti"
+            "value" : "Mostra bordi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formas dos Botões"
+            "value" : "Mostrar Bordas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Formas dos botões"
+            "value" : "Mostrar bordas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Düğme Şekilleri"
+            "value" : "Sınırları Göster"
           }
         }
       }
     },
     "help.accessibilityMail.setting.darkMode" : {
-      "comment" : "iOS appearance name, as iOS shows it.",
+      "comment" : "iOS appearance name, as iOS shows it in Control Center (es-MX Modo obscuro, ar النمط الداكن: Apple's words). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الوضع الداكن"
+            "value" : "النمط الداكن"
           }
         },
         "de" : {
@@ -123560,13 +123560,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modo oscuro"
+            "value" : "Modo obscuro"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modo oscuro"
+            "value" : "Modo obscuro"
           }
         },
         "fr" : {
@@ -123590,7 +123590,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Modalità Scura"
+            "value" : "Modalità scura"
           }
         },
         "pt-BR" : {
@@ -123614,19 +123614,19 @@
       }
     },
     "help.accessibilityMail.setting.differentiateWithoutColor" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it (en-GB: Differentiate Without Colour, override). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "التمييز بدون لون"
+            "value" : "التمييز دون لون"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ohne Farbe unterscheiden"
+            "value" : "Ohne Farben differenzieren"
           }
         },
         "en" : {
@@ -123680,7 +123680,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Differenzia senza colori"
+            "value" : "Differenzia senza colore"
           }
         },
         "pt-BR" : {
@@ -123692,19 +123692,19 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Diferenciar sem cor"
+            "value" : "Distinguir sem cor"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Renk Olmadan Ayırt Et"
+            "value" : "Renk Olmadan Farklılaştır"
           }
         }
       }
     },
     "help.accessibilityMail.setting.dimFlashingLights" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it (Accessibility > Motion). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -123716,7 +123716,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blinkende Lichter abdunkeln"
+            "value" : "Flackerndes Licht dimmen"
           }
         },
         "en" : {
@@ -123734,37 +123734,37 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuar luces intermitentes"
+            "value" : "Atenuar las luces destellantes"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuar luces intermitentes"
+            "value" : "Atenuar luces parpadeantes"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuar luces intermitentes"
+            "value" : "Atenuar luces parpadeantes"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atténuer les flashs lumineux"
+            "value" : "Obscurcir les flashs"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़्लैश होती लाइटें मंद करें"
+            "value" : "फ़्लैशिंग लाइट डिम करें"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Redupkan Cahaya Berkedip"
+            "value" : "Redupkan Cahaya Kilat"
           }
         },
         "it" : {
@@ -123776,25 +123776,25 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuar Luzes Piscantes"
+            "value" : "Reduzir Luzes Intermitentes"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Atenuar luzes intermitentes"
+            "value" : "Esbater luzes intermitentes"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yanıp Sönen Işıkları Karart"
+            "value" : "Yanıp Sönen Işıkları Soluklaştır"
           }
         }
       }
     },
     "help.accessibilityMail.setting.increaseContrast" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it. Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -123830,13 +123830,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aumentar contraste"
+            "value" : "Aumentar el contraste"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aumentar contraste"
+            "value" : "Aumentar el contraste"
           }
         },
         "fr" : {
@@ -123854,7 +123854,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tingkatkan Kontras"
+            "value" : "Tambah Kontras"
           }
         },
         "it" : {
@@ -123878,13 +123878,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Karşıtlığı Artır"
+            "value" : "Kontrastı Artır"
           }
         }
       }
     },
     "help.accessibilityMail.setting.invertColors" : {
-      "comment" : "iOS has two switches, Smart Invert and Classic Invert (Display & Text Size); the app can only see that one of them is on, so the line names both, with Apple's words in each language.",
+      "comment" : "iOS has two switches, Smart Invert and Classic Invert (Display & Text Size); the app can only see that one of them is on, so the line names both, with Apple's words in each language (es-MX Invertir (inteligente) / (clásico), de Umkehren - Intelligent / - Klassisch). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -123896,7 +123896,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Intelligent oder klassisch invertieren"
+            "value" : "Umkehren - Intelligent oder Klassisch"
           }
         },
         "en" : {
@@ -123920,13 +123920,13 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversión inteligente o clásica"
+            "value" : "Invertir (inteligente o clásico)"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversión inteligente o clásica"
+            "value" : "Invertir (inteligente o clásico)"
           }
         },
         "fr" : {
@@ -123938,13 +123938,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "स्मार्ट या क्लासिक इनवर्ट"
+            "value" : "स्मार्ट या क्लासिक इंवर्ट"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Inversi Cerdas atau Klasik"
+            "value" : "Pembalikan Cerdas atau Klasik"
           }
         },
         "it" : {
@@ -123968,13 +123968,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akıllı veya Klasik Ters Çevir"
+            "value" : "Akıllı veya Klasik Tersine Çevir"
           }
         }
       }
     },
     "help.accessibilityMail.setting.largerText" : {
-      "comment" : "iOS setting name; %@ is a size code such as AX3 or XL (not translated).",
+      "comment" : "iOS setting name; %@ is a size code such as AX3 or XL (not translated). fr is Police plus grande, as iOS says it. Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -124022,7 +124022,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Texte plus grand (%@)"
+            "value" : "Police plus grande (%@)"
           }
         },
         "hi" : {
@@ -124034,7 +124034,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Teks Lebih Besar (%@)"
+            "value" : "Teks yang Lebih Besar (%@)"
           }
         },
         "it" : {
@@ -124058,13 +124058,13 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Daha Büyük Metin (%@)"
+            "value" : "Büyük Metin (%@)"
           }
         }
       }
     },
     "help.accessibilityMail.setting.reduceMotion" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it. Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -124118,7 +124118,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मोशन कम करें"
+            "value" : "गति घटाएँ"
           }
         },
         "id" : {
@@ -124154,7 +124154,7 @@
       }
     },
     "help.accessibilityMail.setting.reduceTransparency" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it. Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -124208,7 +124208,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पारदर्शिता कम करें"
+            "value" : "पारदर्शिता घटाएँ"
           }
         },
         "id" : {
@@ -124244,7 +124244,7 @@
       }
     },
     "help.accessibilityMail.setting.switchControl" : {
-      "comment" : "iOS setting name, as iOS shows it.",
+      "comment" : "iOS setting name, as iOS shows it. Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -124304,7 +124304,7 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kontrol Alih"
+            "value" : "Kontrol Pengalihan"
           }
         },
         "it" : {
@@ -124322,25 +124322,25 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Controlo por manípulo"
+            "value" : "Controlo por manípulos"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Anahtar Denetimi"
+            "value" : "Anahtarla Denetim"
           }
         }
       }
     },
     "help.accessibilityMail.setting.voiceOver" : {
-      "comment" : "iOS setting name exactly as iOS Settings > Accessibility shows it in this language.",
+      "comment" : "iOS setting name exactly as iOS Settings > Accessibility shows it in this language (ar: التعليق الصوتي, Apple's Arabic name for VoiceOver). Names checked against iOS AccessibilitySettings.bundle strings (translator, 2026-11-26; LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "VoiceOver"
+            "value" : "التعليق الصوتي"
           }
         },
         "de" : {
@@ -124424,7 +124424,7 @@
       }
     },
     "help.accessibilityMail.settings" : {
-      "comment" : "Email body line; %@ is a list of iOS accessibility settings that are on. de and ar use the name iOS gives the Accessibility section (Bedienungshilfen, تسهيلات الاستخدام).",
+      "comment" : "Email body line; %@ is a list of iOS accessibility settings that are on. de and ar use the name iOS gives the Accessibility section (Bedienungshilfen, تسهيلات الاستخدام); hi uses iOS's ऐक्सेसिबिलिटी (LANG-16).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -124478,7 +124478,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चालू सुलभता सेटिंग्स: %@"
+            "value" : "चालू ऐक्सेसिबिलिटी सेटिंग्स: %@"
           }
         },
         "id" : {
@@ -125108,7 +125108,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bello Hub सुलभता फ़ीडबैक"
+            "value" : "Bello Hub ऐक्सेसिबिलिटी फ़ीडबैक"
           }
         },
         "id" : {
@@ -126008,7 +126008,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "और में बुकिंग पेज से अपना बुकिंग लिंक या QR कोड साझा करें। क्लाइंट सेवा और समय चुनते हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।"
+            "value" : "और में बुकिंग पेज से अपना बुकिंग लिंक या QR कोड शेयर करें। क्लाइंट सेवा और समय चुनते हैं; नई बुकिंग आपके कैलेंडर में दिखती हैं।"
           }
         },
         "id" : {
@@ -126548,7 +126548,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "हाँ। निजता और सुरक्षा में, मेरा सारा डेटा एक्सपोर्ट करें इसी iPhone पर स्प्रेडशीट और PDF वाली ZIP बनाता है। इसे Files में सहेजें या साझा करें।"
+            "value" : "हाँ। निजता और सुरक्षा में, मेरा सारा डेटा एक्सपोर्ट करें इसी iPhone पर स्प्रेडशीट और PDF वाली ZIP बनाता है। इसे Files में सहेजें या शेयर करें।"
           }
         },
         "id" : {
@@ -152582,7 +152582,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संदेश साझा करें"
+            "value" : "संदेश शेयर करें"
           }
         },
         "id" : {
@@ -152762,7 +152762,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस क्लाइंट का नंबर सहेजा नहीं है। एक संदेश चुनें, उसे जाँचें, फिर दूसरे तरीके से साझा करें।"
+            "value" : "इस क्लाइंट का नंबर सहेजा नहीं है। एक संदेश चुनें, उसे जाँचें, फिर दूसरे तरीके से शेयर करें।"
           }
         },
         "id" : {
@@ -258794,7 +258794,7 @@
       }
     },
     "toast.action.undo" : {
-      "comment" : "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit.",
+      "comment" : "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit. hi पहले जैसा करें is iOS's Undo (translator, 2026-11-26); de Rückgängig, not iOS's Widerrufen, which in German is also the legal word for revoking a contract or a consent.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -258848,7 +258848,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पूर्ववत करें"
+            "value" : "पहले जैसा करें"
           }
         },
         "id" : {

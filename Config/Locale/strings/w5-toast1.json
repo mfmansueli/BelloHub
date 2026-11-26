@@ -16,7 +16,7 @@
  "strings": [
   [
    "toast.action.undo",
-   "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit.",
+   "Toast button (a small capsule, at most one per toast): puts back what she just did. Offered only where the inverse is real and the client was not told (docs/plans/toasts.md section 3). One short word. fr Annuler and it Annulla are kept on purpose (copywriter, 2026-11-26): they are the undo word of iOS, Gmail and Google Calendar in France and Italy and the app's own (appointment.action.undoComplete), and no visit cancellation ever gets this button (toasts.md 3.2), so it never stands next to a cancelled visit. hi पहले जैसा करें is iOS's Undo (translator, 2026-11-26); de Rückgängig, not iOS's Widerrufen, which in German is also the legal word for revoking a contract or a consent.",
    "Undo",
    "Desfazer",
    "Desfazer",
@@ -27,7 +27,7 @@
    "Rückgängig",
    "Geri al",
    "Urungkan",
-   "पूर्ववत करें",
+   "पहले जैसा करें",
    "تراجع"
   ],
   [

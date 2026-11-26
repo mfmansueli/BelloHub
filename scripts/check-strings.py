@@ -174,6 +174,16 @@ STYLE_RULES = [
     ("id", "app", r"(?i)\bhalaman janji temu", "LANG-15 id: the booking page is halaman pemesanan (glossary)"),
     ("hi", "all", r"अपॉइंटमेंट (लिंक|पेज)", "LANG-15 hi: बुकिंग लिंक / बुकिंग पेज (glossary)"),
     ("ar", "all", r"(رابط|صفحة) المواعيد", "LANG-15 ar: رابط الحجز / صفحة الحجز (glossary)"),
+    # LANG-16 (translator, 2026-11-26): an iOS setting is named as iOS 26 names it in that language (checked against
+    # the strings of iOS's AccessibilitySettings bundle), and iOS 26 renamed Button Shapes to Show Borders.
+    ("*", "all", r"Button Shapes|Formas d(os|e) [Bb]ot(ões|ones)|Forme pulsanti|Formes des boutons|Tastenformen|"
+                 r"Düğme Şekilleri|Bentuk Tombol|बटन आकृतियाँ|أشكال الأزرار",
+     "LANG-16: iOS 26 calls Button Shapes Show Borders (Mostrar Bordas, Rahmen einblenden, Sınırları Göster ...)"),
+    ("tr", "all", r"Karşıtlığı Artır|Anahtar Denetimi", "LANG-16 tr: iOS says Kontrastı Artır and Anahtarla Denetim"),
+    ("id", "all", r"Tingkatkan Kontras|Kontrol Alih\b", "LANG-16 id: iOS says Tambah Kontras and Kontrol Pengalihan"),
+    ("ar", "all", r"التحكم الصوتي|التمييز بدون لون", "LANG-16 ar: iOS says التحكم بالصوت and التمييز دون لون"),
+    # hi accessibility is ऐक्सेसिबिलिटी, the word of iOS's own Settings; सुलभता reads as "being easy to get".
+    ("hi", "all", r"सुलभता|मोशन कम करें", "LANG-16 hi: ऐक्सेसिबिलिटी and गति घटाएँ, as iOS says them"),
     # LANG-14 (docs/07 §4.5): Turkish question particles and case suffixes follow the vowel of the word before them,
     # so they never sit right after a name placeholder (Ayşe mi, Burcu mu): "için mi", "adına mı", "adlı müşteri".
     ("tr", "all", r"(%(\d+\$)?@|\{\w+\}) m[iıuü]\b", "LANG-14 tr: no question particle right after a placeholder"),
@@ -204,6 +214,10 @@ CONTEXT_RULES = [
      "LANG-11 ar: a check-in is رد بعد الزيارة, not متابعة (the follow-up, glossary)"),
     # LANG-13 (glossary "consent"): tr consent is onam; onay is a booking's approval or confirmation.
     (("tr",), r"\b[Cc]onsents?\b", None, r"(?i)\bonay", "LANG-13 tr: consent is onam (glossary), onay is approval"),
+    # LANG-16 hi (glossary "share"): a control that opens the share sheet says शेयर करें, iOS's own Share; साझा stays
+    # for what the client can see in Bello Hub ("क्लाइंट के साथ साझा") and for data that is never shared.
+    (("hi",), r"^(Share\b|Shared\.$|Save or share\b)", r"(?i)\bwith (the )?clients?\b|\bwith anyone\b", r"साझा",
+     "LANG-16 hi: a share-sheet action is शेयर करें (iOS); साझा is for what the client can see"),
 ]
 
 
