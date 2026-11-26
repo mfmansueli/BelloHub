@@ -19,6 +19,7 @@ struct VisitDetailContentView: View {
     @State private var isSettingDay = false
     @State private var isLinkingBooking = false
     @State private var comparing: ComparedPhotos?
+    @State private var viewingPhotos: PhotoViewerRequest?
     @State private var showsHistory = false
     @Environment(ProfileService.self) private var profile
     @Environment(\.locale) private var locale
@@ -62,6 +63,7 @@ struct VisitDetailContentView: View {
                 PhotoCompareSheet(first: pair.first, second: pair.second, formatters: formatters,
                                   load: viewModel.fullPhoto(for:))
             }
+            .fullScreenCover(item: $viewingPhotos, onDismiss: viewModel.load) { PhotoViewerView(request: $0) }
             .recordSheet(item: $recordSheet)
             .treatmentFlow(item: $visitFlow)
     }
@@ -109,7 +111,8 @@ struct VisitDetailContentView: View {
                 if state == .draft { draftNotice }
                 VisitPhotosCard(
                     photos: viewModel.photos, formatters: formatters, loadThumbnail: viewModel.thumbnail(for:),
-                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) }
+                    onAdd: openFlow, onCompare: { comparing = ComparedPhotos(first: $0, second: $1) },
+                    onOpen: openPhoto
                 )
                 VisitFieldsCard(values: values, entries: viewModel.entries)
                 VisitLinksCard(incidents: viewModel.incidents, documents: viewModel.documents, formatters: formatters,
@@ -227,6 +230,11 @@ struct VisitDetailContentView: View {
     /// Continues a draft, or opens the visit flow to add photos or complete a record still open.
     private func openFlow() {
         visitFlow = viewModel.continueRequest
+    }
+
+    private func openPhoto(_ photo: Photo) {
+        guard let clientID = viewModel.record?.clientID else { return }
+        viewingPhotos = PhotoViewerRequest(clientID: clientID, photos: viewModel.photos, start: photo)
     }
 
     private func openPendingReuse() {
