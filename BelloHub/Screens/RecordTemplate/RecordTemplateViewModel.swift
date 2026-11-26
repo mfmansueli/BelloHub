@@ -181,6 +181,34 @@ final class RecordTemplateViewModel {
         return names.formatted(.list(type: .and, width: .short).locale(InterfaceLocale.current))
     }
 
+    /// The quick answers a catalog field offers on the visit form (`RecordFieldSetting.quickAnswers`).
+    func quickAnswers(of field: RecordFieldSetting) -> [String] {
+        field.quickAnswers(catalogTags: catalogTags(of: field))
+    }
+
+    /// Whether the field's answers are hers rather than the profession's, so Record fields offers to put those back.
+    func hasOwnAnswers(_ field: RecordFieldSetting) -> Bool {
+        field.kind == .text && (field.replacesCatalogAnswers || !field.options.isEmpty)
+            && field.options != catalogTags(of: field)
+    }
+
+    /// Keeps only `answers` as the field's quick answers (SET-23: the profession's she does not use, removed).
+    func setAnswers(_ key: String, _ answers: [String]) {
+        guard let profession = selectedProfession else { return }
+        change { RecordTemplateEditor.settingAnswers(key, answers: answers, for: profession, in: $0, now: now()) }
+    }
+
+    /// Puts the profession's quick answers back on the field.
+    func restoreAnswers(_ key: String) {
+        guard let profession = selectedProfession else { return }
+        change { RecordTemplateEditor.restoringAnswers(key, for: profession, in: $0, now: now()) }
+    }
+
+    /// The profession's suggested answers for a field, from the catalog.
+    func catalogTags(of field: RecordFieldSetting) -> [String] {
+        catalog.entry(for: field.profession)?.fields.first { $0.key == field.key }?.tags ?? []
+    }
+
     func setIntake(_ item: IntakeItem, on: Bool) {
         guard let profession = selectedProfession else { return }
         change { RecordTemplateEditor.settingIntake(item, on: on, for: profession, in: $0, now: now()) }

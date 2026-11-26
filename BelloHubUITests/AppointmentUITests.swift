@@ -29,6 +29,16 @@ final class AppointmentUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8))
     }
 
+    /// WORK-15: "No consent on record yet" leads straight to the consent form of Health and consents.
+    func testNoConsentLineOpensTheConsentForm() {
+        let app = XCUIApplication.launchedOnAppointments()
+        app.tapButton("debugAppointments.upcoming")
+        XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20))
+
+        app.scrollToAndTap("preVisit.action.consent")
+        XCTAssertTrue(app.buttons["consent.closeButton"].waitForExistence(timeout: 10), "the consent form did not open")
+    }
+
     /// D62-7 (WORK-07): a booked visit is edited from its detail; her private note shows on it.
     func testEditABookedVisitAndWriteHerPrivateNote() {
         let app = XCUIApplication.launchedOnAppointments()

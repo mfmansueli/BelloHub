@@ -64,6 +64,45 @@ enum QuickReplyRenderer {
         return joined.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    /// `{link}` taken out when there is no link to send (SET-08: her page is not online), with the words that only
+    /// lead to it ("Tell me in one tap:"), so the message never points at nothing. A link on a line of its own goes
+    /// with its line, and a sentence that ends in a colon just before it goes too; the rest of the message stays.
+    static func withoutLink(_ text: String) -> String {
+        let token = QuickReplyVariable.link.token
+        guard text.contains(token) else { return text }
+        var lines = text.components(separatedBy: "\n")
+        var index = 0
+        while index < lines.count {
+            guard lines[index].contains(token) else {
+                index += 1
+                continue
+            }
+            let stripped = lines[index].replacingOccurrences(of: token, with: "")
+                .replacingOccurrences(of: "  ", with: " ").trimmingCharacters(in: .whitespaces)
+            if stripped.isEmpty {
+                lines.remove(at: index)
+                if index > 0 {
+                    lines[index - 1] = droppingLeadIn(lines[index - 1])
+                }
+            } else {
+                lines[index] = droppingLeadIn(stripped)
+                index += 1
+            }
+        }
+        var joined = lines.joined(separator: "\n")
+        while joined.contains("\n\n\n") { joined = joined.replacingOccurrences(of: "\n\n\n", with: "\n\n") }
+        return joined.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    /// The last sentence of `line` taken off when it ends in a colon: it only introduced the link.
+    private static func droppingLeadIn(_ line: String) -> String {
+        let trimmed = line.trimmingCharacters(in: .whitespaces)
+        guard let last = trimmed.last, ":：".contains(last) else { return trimmed }
+        let body = trimmed.dropLast()
+        guard let end = body.lastIndex(where: { ".!?。！？؟।".contains($0) }) else { return "" }
+        return String(trimmed[...end])
+    }
+
     /// Every line that holds the word taken out whole, with what else it says (the check-in invitation of the
     /// Aftercare reply when there is no check-in link).
     static func withoutLines(of variable: QuickReplyVariable, in text: String) -> String {

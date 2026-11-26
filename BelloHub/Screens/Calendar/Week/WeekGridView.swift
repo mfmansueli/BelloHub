@@ -20,6 +20,9 @@ struct WeekGridView: View {
     let onTapSlot: (Date) -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
+    /// A blocked band opens the block to change (WORK-13). Hidden from VoiceOver like the bands: the blocks list and
+    /// the day view reach the same block.
+    var onEditBlock: (UUID) -> Void = { _ in }
 
     private static let gutterWidth: CGFloat = 44
 
@@ -104,7 +107,9 @@ struct WeekGridView: View {
                     Rectangle().fill(Palette.neutralWash)
                         .frame(height: max(height(of: band.interval, in: layout), 1))
                         .offset(y: y(band.interval.start, in: layout))
-                        .allowsHitTesting(false).accessibilityHidden(true)
+                        .contentShape(Rectangle())
+                        .onTapGesture { if case .blocked(let id) = band.kind { onEditBlock(id) } }
+                        .allowsHitTesting(band.isBlocked).accessibilityHidden(true)
                 }
                 ForEach(layout.visits) { placed in visit(placed, in: layout, width: proxy.size.width) }
                 if layout.window.contains(now) {

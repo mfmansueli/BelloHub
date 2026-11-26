@@ -13,6 +13,7 @@ struct AppointmentContentView: View {
     @State private var sheet: AgendaSheet?
     @State private var visitFlow: TreatmentFlowRequest?
     @State private var recordRoute: RecordRoute?
+    @State private var healthStart: ClientHealthStart?
     @Environment(\.locale) private var locale
     @Environment(ProfileService.self) private var profile
     @Environment(ClientLinkService.self) private var clientLinks
@@ -38,6 +39,9 @@ struct AppointmentContentView: View {
             // Back from the visit form: the record state (draft, finalized) changed.
             .onChange(of: visitFlow) { _, new in if new == nil { viewModel.refresh() } }
             .recordDestination(item: $recordRoute)
+            .navigationDestination(item: $healthStart) { start in
+                if let clientID = viewModel.visit?.client.id { ClientHealthView(clientID: clientID, start: start) }
+            }
             .confirmationDialog(
                 Text("appointment.register.title"), isPresented: $viewModel.offersToRegister, titleVisibility: .visible
             ) {
@@ -234,7 +238,8 @@ struct AppointmentContentView: View {
     ) -> some View {
         if !checklist.allergies.isEmpty { allergyNotice(checklist) }
         PreVisitChecksCard(
-            checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now
+            checklist: checklist, serviceName: visit.appointment.serviceName, formatters: formatters, now: now,
+            onRecord: { healthStart = $0 }
         )
         if HealthFormRequestRule.offers(checklist: checklist, appointment: visit.appointment, now: now) {
             sendHealthFormButton(visit)

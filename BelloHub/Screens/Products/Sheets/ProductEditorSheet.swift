@@ -13,6 +13,9 @@ struct ProductEditorSheet: View {
     let viewModel: ProductsViewModel
 
     @State private var draft: ProductDraft
+    /// The form as it opened, so Cancel asks before dropping what changed (SET-14).
+    private let initialDraft: ProductDraft
+    @State private var asksDiscard = false
     @State private var isSaving = false
     @State private var pendingDeletion: Product?
     @Environment(\.dismiss) private var dismiss
@@ -22,7 +25,9 @@ struct ProductEditorSheet: View {
     init(mode: ProductEditorMode, viewModel: ProductsViewModel) {
         self.mode = mode
         self.viewModel = viewModel
-        _draft = State(initialValue: viewModel.draft(for: mode.product))
+        let start = viewModel.draft(for: mode.product)
+        initialDraft = start
+        _draft = State(initialValue: start)
     }
 
     var body: some View {
@@ -56,7 +61,7 @@ struct ProductEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.cancel") }
+                    Button(action: cancel) { Text("common.cancel") }
                         .accessibilityIdentifier("productEditor.cancelButton")
                 }
             }
@@ -66,6 +71,10 @@ struct ProductEditorSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: draft != initialDraft, identifier: "productEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
         .deletionDialog(
             $pendingDeletion,
             title: { product in
@@ -142,6 +151,10 @@ struct ProductEditorSheet: View {
     }
 
     // MARK: - Actions
+
+    private func cancel() {
+        if draft != initialDraft { asksDiscard = true } else { dismiss() }
+    }
 
     private func save() {
         guard canSave, !isSaving else { return }

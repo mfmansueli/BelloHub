@@ -115,6 +115,23 @@ struct AddOnsContentView: View {
                     .listRowInsets(EdgeInsets())
             }
         }
+        if viewModel.leavesAddOnsOut {
+            Section {
+                InlineNotice(
+                    style: .info,
+                    title: Text(LocalizedStringResource(
+                        "addOns.limitNotice",
+                        defaultValue: """
+                        Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
+                        Drag the ones you want to the top.
+                        """
+                    ).localized(in: locale))
+                )
+                .accessibilityIdentifier("addOns.limitNotice")
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
+            }
+        }
     }
 
     private var addOnsSection: some View {

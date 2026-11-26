@@ -20,7 +20,7 @@ struct DayTimelineView: View {
     let onTapSlot: (Date) -> Void
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
-    let onRemoveBlock: (UUID) -> Void
+    let onEditBlock: (UUID) -> Void
 
     private static let gutterWidth: CGFloat = 60
     private static let columnGap: CGFloat = 4
@@ -94,7 +94,7 @@ struct DayTimelineView: View {
             case .breakTime(let label):
                 bandBody(Text(verbatim: "\(label) · \(spanText(band.interval))"), fill: Palette.sunken)
             case .blocked(let id):
-                Button { onRemoveBlock(id) } label: {
+                Button { onEditBlock(id) } label: {
                     bandBody(
                         blockedText(id, interval: band.interval), fill: Palette.neutralWash,
                         foreground: Palette.neutralText

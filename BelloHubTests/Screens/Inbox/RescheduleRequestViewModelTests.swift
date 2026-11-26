@@ -28,6 +28,20 @@ struct RescheduleRequestViewModelTests {
         #expect(await rig.repository.writes == ["respondRescheduleRequest:rr-1:true"])
     }
 
+    @Test("Her own Accept is no news: the moved booking does not come back to her as booking activity (JOURNEY-19)")
+    func acceptIsNotNews() async {
+        let (model, rig) = await makeModel()
+        defer { rig.cleanUp() }
+        model.accept()
+        #expect(await Wait.untilMain { model.phase == .accepted })
+        let moved = await Wait.untilMain {
+            rig.sync.snapshot.booking(id: "bk-1")?.rescheduleCount == 1
+                && BookingActivity.make(changes: rig.sync.snapshot.unseenChanges, visitIDs: [:], now: TestClock.now)
+                    .isEmpty
+        }
+        #expect(moved, "the move is read and marked seen")
+    }
+
     @Test("When the asked time is taken first, it says so and only declining is left")
     func slotTaken() async {
         let (model, rig) = await makeModel()

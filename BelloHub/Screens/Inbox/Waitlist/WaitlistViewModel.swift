@@ -30,6 +30,8 @@ final class WaitlistViewModel {
     private(set) var shareText: String?
 
     let timeZone: TimeZone
+    /// The time she just freed, when she came from Cancel (WORK-09).
+    let freed: WaitlistBoard.OpenTime?
     @ObservationIgnored private let sync: BookingSyncService
     @ObservationIgnored private let vault: VaultService?
     @ObservationIgnored private let messages: MessageService?
@@ -39,9 +41,10 @@ final class WaitlistViewModel {
 
     init(
         sync: BookingSyncService, timeZone: TimeZone, vault: VaultService? = nil, messages: MessageService? = nil,
-        link: BookingLink? = nil, business: AgendaBusinessContext? = nil,
+        link: BookingLink? = nil, business: AgendaBusinessContext? = nil, freed: WaitlistBoard.OpenTime? = nil,
         now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.freed = freed
         self.sync = sync
         self.timeZone = timeZone
         self.vault = vault
@@ -54,7 +57,7 @@ final class WaitlistViewModel {
     // MARK: - Reading
 
     func board(now: Date) -> WaitlistBoard {
-        WaitlistBoard.make(snapshot: sync.snapshot, timeZone: timeZone, now: now)
+        WaitlistBoard.make(snapshot: sync.snapshot, timeZone: timeZone, now: now, freed: freed)
     }
 
     var isLoading: Bool { sync.isLoading && sync.snapshot.syncedAt == nil }

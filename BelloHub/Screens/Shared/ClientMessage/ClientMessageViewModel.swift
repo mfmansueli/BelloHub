@@ -89,7 +89,7 @@ final class ClientMessageViewModel {
             try await setup.loadQuickReplies(localization: business.localization)
             if !setup.hasLoaded { try? await setup.load(timeZoneID: business.timeZone.identifier) }
             let history = (try? await appointments.appointments(for: loaded.id)) ?? []
-            var link = setup.setup.slug.map { BookingLink(slug: $0).messageText }
+            var link = setup.messageLink?.messageText
             if case .healthForm(let appointmentID) = request.kind {
                 link = await formLink(appointmentID: appointmentID, history: history)
                 hasNoFormLink = link == nil

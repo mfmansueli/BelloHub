@@ -67,4 +67,39 @@ struct WaitlistBoardTests {
         #expect(WaitlistBoard.dayKey(lateEvening, timeZone: zone) == "2026-10-01")
         #expect(WaitlistBoard.dayKey(lateEvening, timeZone: .gmt) == "2026-10-02")
     }
+
+    @Test("A time she just freed by cancelling comes first, with the people waiting for that day (WORK-09)")
+    func freedByHer() throws {
+        let serviceID = UUID()
+        let start = TestClock.date("2026-10-05 10:00")
+        let visit = Appointment(
+            clientID: UUID(), serviceID: serviceID, serviceName: "Glow Facial", startsAt: start,
+            endsAt: start.addingTimeInterval(3_600), createdAt: TestClock.days(-2)
+        )
+        let freed = try #require(WaitlistBoard.freedTime(by: visit, clientName: "Ana Costa"))
+        #expect(freed.serviceID == serviceID.uuidString.lowercased())
+        let snapshot = makeSnapshot(
+            bookings: [makeIncomingBooking(id: "bk-c", status: .cancelledByClient, daysAhead: 1, hour: 15)],
+            waitlist: [
+                makeWaitlistRequest(id: "covers", from: "2026-10-05", until: "2026-10-06"),
+                makeWaitlistRequest(id: "other", from: "2026-10-10", until: "2026-10-12")
+            ]
+        )
+
+        let board = WaitlistBoard.make(snapshot: snapshot, timeZone: zone, now: TestClock.now, freed: freed)
+
+        #expect(board.openTime == freed)
+        #expect(board.offerable.map(\.id) == ["covers"])
+        let started = WaitlistBoard.make(snapshot: snapshot, timeZone: zone, now: start, freed: freed)
+        #expect(started.openTime == nil, "a freed time that has started is not offered")
+    }
+
+    @Test("A visit with no service frees nothing the waitlist can take")
+    func noServiceNoOffer() {
+        let visit = Appointment(
+            clientID: UUID(), serviceName: "Walk-in", startsAt: TestClock.now, endsAt: TestClock.now,
+            createdAt: TestClock.now
+        )
+        #expect(WaitlistBoard.freedTime(by: visit, clientName: "Ana") == nil)
+    }
 }

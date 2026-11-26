@@ -28,8 +28,9 @@ enum AppointmentMessageComposer {
             return LocalizedStringResource(
                 "appointment.message.noShow",
                 defaultValue: """
-                Hi {name}, we missed you today. If you can't make it, a quick message helps me offer your time \
-                to someone else. See you soon!
+                Hi {name}, I hope all is well! I was sorry to miss you at your {service} on {date}. If you ever \
+                can't make it, a quick message helps me offer the time to someone else. Let me know if you'd like \
+                a new time.
                 """
             ).resolved(in: locale)
         case .runningLate(let minutes):
@@ -43,13 +44,15 @@ enum AppointmentMessageComposer {
         }
     }
 
-    /// The finished text for one client.
+    /// The finished text for one client. With no link (her page is not online, SET-08) `{link}` and the words
+    /// leading to it go (`QuickReplyRenderer.withoutLink`).
     static func text(
         for kind: AppointmentMessageKind, values: QuickReplyValues, localization: AppLocalization,
         formatters: Formatters
     ) -> String {
-        QuickReplyRenderer.render(
-            template(for: kind, localization: localization, formatters: formatters), values: values,
+        let wording = template(for: kind, localization: localization, formatters: formatters)
+        return QuickReplyRenderer.render(
+            values.link == nil ? QuickReplyRenderer.withoutLink(wording) : wording, values: values,
             formatters: formatters, isolates: localization.isRightToLeft
         )
     }

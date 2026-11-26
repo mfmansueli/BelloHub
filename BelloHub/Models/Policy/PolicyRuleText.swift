@@ -58,7 +58,7 @@ struct PolicyRuleText: Sendable {
                 "policy.rule.noShowPause",
                 defaultValue: """
                 After \(limit) missed appointments without a message, \
-                online booking pauses and {professional} contacts you.
+                online booking pauses and you can book by writing to {professional}.
                 """
             ))
         }

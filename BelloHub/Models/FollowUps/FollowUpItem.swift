@@ -19,6 +19,8 @@ struct FollowUpItem: Identifiable, Equatable, Sendable {
     var appointmentID: UUID?
     var recordID: UUID?
     var serviceName: String?
+    /// The service a return or a "not back" is about, so "Book" keeps it (WORK-16).
+    var serviceID: UUID?
     var delivery: MessageDeliveryState = .readyToSend
 
     var id: String { occurrence }

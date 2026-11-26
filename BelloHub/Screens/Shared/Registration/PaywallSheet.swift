@@ -8,9 +8,12 @@ import SwiftUI
 /// Shown when the gate says `needsSubscription` (D42): the Plan screen (7.3) opened as a sheet in its paywall form
 /// (ASSUMPTION-20), with the headline that explains the limit and the reminder that existing clients, appointments
 /// and records stay available. The new-client sheet and the import flow present it; it owns its navigation stack so
-/// the close button and the legal links work inside the sheet.
+/// the close button and the legal links work inside the sheet. A plan bought or restored here closes it by itself
+/// (SET-07), so the presenter's `onDismiss` carries on with what she was doing: the new client is saved, the rest
+/// of the import goes in, the request is approved.
 struct PaywallSheet: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(SubscriptionService.self) private var subscription
 
     var body: some View {
         NavigationStack {
@@ -23,6 +26,9 @@ struct PaywallSheet: View {
                 }
         }
         .presentationBackground(Palette.bg)
+        .onChange(of: subscription.hasActivePlan) { _, active in
+            if active { dismiss() }
+        }
     }
 }
 

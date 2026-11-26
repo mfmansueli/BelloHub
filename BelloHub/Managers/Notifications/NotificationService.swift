@@ -164,7 +164,13 @@ final class NotificationService {
         do {
             let visits = try await appointments.appointments(in: window)
             let clients = try await repository.allClients()
-            let owed = try await recordsToWrite(clients: clients, now: moment, calendar: calendar)
+            let marks = try await repository.recordMarks()
+            let owed = try await recordsToWrite(clients: clients, marks: marks, now: moment, calendar: calendar)
+            // JOURNEY-04: today's and tomorrow's visits at any hour, so the evening nudge counts the ones still open.
+            let today = calendar.startOfDay(for: moment)
+            let dayVisits = try await appointments.appointments(
+                in: DateInterval(start: today, duration: TimeInterval(2 * 86_400 + 3_600))
+            )
             // "Follow-ups due" needs every visit ever made (each client's last one) and the services' intervals; read
             // only while the switch is on.
             let history = choices.followUpsDue
@@ -173,7 +179,8 @@ final class NotificationService {
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
                     now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
-                    recordsToWrite: owed, checkIns: checkIns.load(), history: history, services: services
+                    recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
+                    services: services, recordMarks: choices.followUpsDue ? marks : []
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )
@@ -192,12 +199,13 @@ final class NotificationService {
 
     /// How many visits wait for their record now: completed bookings of the last days with nothing written, and
     /// drafts. Only this count goes to the planner.
-    private func recordsToWrite(clients: [Client], now: Date, calendar: Calendar) async throws -> Int {
-        guard let repository = vault.repository else { return 0 }
+    private func recordsToWrite(
+        clients: [Client], marks: [RecordMark], now: Date, calendar: Calendar
+    ) async throws -> Int {
         let days = TimeInterval((RecordPending.unwrittenDays + 1) * 86_400)
         let past = try await appointments.appointments(in: DateInterval(start: now.addingTimeInterval(-days), end: now))
         return RecordPending.make(
-            appointments: past, marks: try await repository.recordMarks(), clients: clients, now: now,
+            appointments: past, marks: marks, clients: clients, now: now,
             calendar: calendar
         ).items.count
     }

@@ -17,6 +17,21 @@ struct BookingSetupServiceTests {
         return (BookingSetupService(repository: repository, now: { TestClock.now }), repository)
     }
 
+    // MARK: - Message link
+
+    @Test("Messages carry her booking link only with an address and while the page is online (SET-08)")
+    func messageLink() async throws {
+        let (service, repository) = make()
+        #expect(service.messageLink == nil, "no address yet")
+        var setup = BookingSetup.starter(now: now)
+        setup.slug = "maria"
+        await repository.seed(availability: nil, setup: setup)
+        try await service.load(timeZoneID: "America/Sao_Paulo")
+        #expect(service.messageLink == BookingLink(slug: "maria"))
+        service.isPageLive = { false }
+        #expect(service.messageLink == nil, "paused, blocked or never published")
+    }
+
     // MARK: - Loading
 
     @Test("With nothing stored she starts from the suggested week and the standard policies")

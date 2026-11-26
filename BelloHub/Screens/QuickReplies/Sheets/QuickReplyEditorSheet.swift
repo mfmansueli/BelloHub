@@ -17,6 +17,7 @@ struct QuickReplyEditorSheet: View {
     @State private var justSaved = false
     @State private var isWorking = false
     @State private var confirmsDelete = false
+    @State private var asksDiscard = false
     @Environment(\.dismiss) private var dismiss
 
     init(mode: QuickReplyEditorMode, viewModel: QuickRepliesViewModel) {
@@ -27,6 +28,9 @@ struct QuickReplyEditorSheet: View {
     }
 
     private var issue: QuickReplyIssue? { viewModel.issue(title: title, text: text) }
+
+    /// Words she typed since the sheet opened or since the last save, so Close asks before dropping them (SET-14).
+    private var hasChanges: Bool { title != (current?.title ?? "") || text != (current?.text ?? "") }
 
     private var unknownWords: [String] { viewModel.unknownWords(in: text) }
 
@@ -56,7 +60,7 @@ struct QuickReplyEditorSheet: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("common.close") }
+                    Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.close") }
                         .accessibilityIdentifier("quickReplyEditor.closeButton")
                 }
             }
@@ -76,6 +80,10 @@ struct QuickReplyEditorSheet: View {
         }
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
+        .discardChangesDialog(
+            isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "quickReplyEditor.discardButton",
+            onDiscard: { dismiss() }
+        )
     }
 
     // MARK: - Parts
@@ -130,6 +138,11 @@ struct QuickReplyEditorSheet: View {
                 .background(Palette.sageWash, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
                 .accessibilityIdentifier("quickReplyEditor.preview")
             Text("quickReplies.editor.previewNote").font(Typography.footnote).foregroundStyle(Palette.ink2)
+            if viewModel.dropsLink(in: text) {
+                // SET-08: never a made-up link in the preview; the messages go without it until her page is online.
+                Text("messageClient.link.none").font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("quickReplyEditor.noLinkNote")
+            }
         }
     }
 

@@ -248,6 +248,12 @@ struct RemoteInboxRepository: InboxRepository {
 
     private struct BookingIDRequest: Encodable { let bookingId: String }
 
+    /// `by` is left out for her own cancel (the server's default), "client" when the client asked (JOURNEY-02).
+    private struct CancelRequest: Encodable {
+        let bookingId: String
+        let by: String?
+    }
+
     private struct ManageLinkAnswer: Decodable {
         let url: String
         let expiresAt: Date
@@ -323,8 +329,9 @@ struct RemoteInboxRepository: InboxRepository {
 /// `cancelBookingByOwner`, `moveBookingByOwner` and `markNoShow` (API.md 6.3), sent by the `OutboundQueue` when she
 /// changes a link visit in the app, so the booking, the client's manage page and the waitlist follow.
 extension RemoteInboxRepository {
-    func cancelBookingByOwner(id: String) async throws {
-        let _: CancelAnswer = try await perform("cancelBookingByOwner", BookingIDRequest(bookingId: id))
+    func cancelBookingByOwner(id: String, byClient: Bool) async throws {
+        let request = CancelRequest(bookingId: id, by: byClient ? "client" : nil)
+        let _: CancelAnswer = try await perform("cancelBookingByOwner", request)
     }
 
     func markClientConfirmed(bookingId: String) async throws {

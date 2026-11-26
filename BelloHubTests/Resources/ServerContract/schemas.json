@@ -85,6 +85,13 @@
         "reason": {
           "type": "string",
           "maxLength": 800
+        },
+        "by": {
+          "type": "string",
+          "enum": [
+            "professional",
+            "client"
+          ]
         }
       },
       "required": [

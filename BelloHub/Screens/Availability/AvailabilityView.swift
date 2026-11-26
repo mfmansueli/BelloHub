@@ -11,12 +11,15 @@ import SwiftUI
 struct AvailabilityView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(ProfileService.self) private var profile
+    @Environment(AppointmentService.self) private var appointments
+    @Environment(VaultService.self) private var vault
 
     var body: some View {
         AvailabilityContentView(
             service: bookingSetup,
             timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier,
-            firstWeekday: profile.profile?.weekConfig.firstWeekday
+            firstWeekday: profile.profile?.weekConfig.firstWeekday,
+            appointments: appointments, vault: vault
         )
     }
 }
@@ -25,4 +28,6 @@ struct AvailabilityView: View {
     NavigationStack { AvailabilityView() }
         .environment(BookingSetupService(vault: VaultService(repository: nil)))
         .environment(ProfileService(vault: VaultService(repository: nil)))
+        .environment(AppointmentService(vault: VaultService(repository: nil)))
+        .environment(VaultService(repository: nil))
 }

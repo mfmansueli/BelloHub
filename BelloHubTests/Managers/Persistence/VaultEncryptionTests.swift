@@ -158,7 +158,7 @@ struct VaultEncryptionTests {
     func sensitiveKeysMatchTheDataModel() {
         #expect(Client.sensitiveKeys == ["importantNote", "allergies", "sensitivities", "preferences",
                                          "recurringRequests", "stopReason"])
-        #expect(Appointment.sensitiveKeys == ["privateNote"])
+        #expect(Appointment.sensitiveKeys == ["cancellationReason", "privateNote"])
         #expect(TreatmentRecord.sensitiveKeys == ["notes", "technique", "productsUsed", "resultDetail", "reaction",
                                                   "aftercare", "nextSessionSuggestion", "nextVisitReminder",
                                                   "fieldEntries"])

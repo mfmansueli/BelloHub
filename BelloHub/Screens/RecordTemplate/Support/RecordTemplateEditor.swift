@@ -71,6 +71,29 @@ enum RecordTemplateEditor {
         return updatingField(key, for: profession, in: template, now: now) { $0.serviceIDs = unique }
     }
 
+    /// A written field's quick answers set to `answers` (SET-23): the profession's she keeps and any she added, in her
+    /// order. An empty list means none at all, not the profession's again; `restoringAnswers` brings those back.
+    static func settingAnswers(
+        _ key: String, answers: [String], for profession: ProfessionID, in template: RecordTemplate, now: Date
+    ) -> RecordTemplate {
+        let unique = OptionNameRules.unique(answers.map(OnboardingRules.cleaned).filter { !$0.isEmpty })
+        return updatingField(key, for: profession, in: template, now: now) {
+            guard $0.kind == .text else { return }
+            $0.options = unique
+            $0.replacesCatalogAnswers = true
+        }
+    }
+
+    /// A written field back on the profession's quick answers, as the catalog has them.
+    static func restoringAnswers(
+        _ key: String, for profession: ProfessionID, in template: RecordTemplate, now: Date
+    ) -> RecordTemplate {
+        updatingField(key, for: profession, in: template, now: now) {
+            $0.options = []
+            $0.replacesCatalogAnswers = false
+        }
+    }
+
     private static func updatingField(
         _ key: String, for profession: ProfessionID, in template: RecordTemplate, now: Date,
         _ change: (inout RecordFieldSetting) -> Void

@@ -6,20 +6,24 @@
 import SwiftUI
 
 /// The body of 3.5: who is cancelling, what it means for the client under her rules, the message to her, and the
-/// confirmation. After it is saved the sheet says so and, when she asked for a message, how the chat was opened.
+/// confirmation, with her private reason and "Reschedule instead". After it is saved the sheet says so, how the chat
+/// was opened, and offers the freed time to the people waiting for that day (WORK-09).
 struct CancelAppointmentContentView: View {
     @State private var viewModel: CancelAppointmentViewModel
+    private let onReschedule: (() -> Void)?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService, messages: MessageService
+        setup: BookingSetupService, messages: MessageService, sync: BookingSyncService? = nil,
+        onReschedule: (() -> Void)? = nil
     ) {
         _viewModel = State(initialValue: CancelAppointmentViewModel(
             appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, sync: sync
         ))
+        self.onReschedule = onReschedule
     }
 
     var body: some View {
@@ -75,6 +79,7 @@ struct CancelAppointmentContentView: View {
                     }
                     who(visit)
                     notice(visit)
+                    reasonField
                     if viewModel.offersMessage { messageCard(visit) }
                 } else {
                     InlineNotice(style: .info, title: "cancelAppointment.closed")
@@ -183,6 +188,13 @@ struct CancelAppointmentContentView: View {
         .belloCard(cornerRadius: Radius.tile)
     }
 
+    private var reasonField: some View {
+        BelloTextField(
+            title: "cancelAppointment.reason.title", text: $viewModel.reason,
+            prompt: "cancelAppointment.reason.prompt", isSensitive: true, identifier: "cancelAppointment.reasonField"
+        )
+    }
+
     private var buttons: some View {
         VStack(spacing: Spacing.sm) {
             Button { viewModel.confirm() } label: {
@@ -191,6 +203,12 @@ struct CancelAppointmentContentView: View {
             .buttonStyle(.belloPrimary)
             .disabled(viewModel.isWorking)
             .accessibilityIdentifier("cancelAppointment.confirmButton")
+            if let onReschedule {
+                // A client who asks to move often lands here first: the move keeps her visit (WORK-09).
+                Button(action: onReschedule) { Text("cancelAppointment.rescheduleInstead") }
+                    .buttonStyle(.belloTertiary)
+                    .accessibilityIdentifier("cancelAppointment.rescheduleInsteadButton")
+            }
             Button { dismiss() } label: { Text("cancelAppointment.keep") }
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("cancelAppointment.keepButton")
@@ -212,6 +230,7 @@ struct CancelAppointmentContentView: View {
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("cancelAppointment.done.title")
                 if let message = done.message { messageOutcome(message) }
+                if let freed = done.freed { waitlistLink(freed, waiting: done.waiting) }
                 Button { dismiss() } label: { Text("appointment.done") }
                     .buttonStyle(.belloPrimary)
                     .accessibilityIdentifier("cancelAppointment.doneButton")
@@ -219,6 +238,17 @@ struct CancelAppointmentContentView: View {
             .padding(.horizontal, Spacing.gutter)
         }
         .accessibilityIdentifier("cancelAppointment.done")
+    }
+
+    /// The freed time goes to the people waiting for that day; the waitlist screen holds it for whoever she picks.
+    private func waitlistLink(_ freed: WaitlistBoard.OpenTime, waiting: Int) -> some View {
+        NavigationLink { WaitlistView(freed: freed) } label: {
+            Text(LocalizedStringResource(
+                "cancelAppointment.done.waitlist", defaultValue: "Offer this time to \(waiting) people waiting"
+            ).localized(in: locale))
+        }
+        .buttonStyle(.belloSecondary)
+        .accessibilityIdentifier("cancelAppointment.done.waitlistButton")
     }
 
     @ViewBuilder
