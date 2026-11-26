@@ -78,7 +78,7 @@ export type BookingOutcome =
       deviceTokenExpiresAt?: string;
     }
   | { status: 'slotTaken'; alternatives: string[] }
-  | { status: 'paused'; pausedUntil?: string };
+  | { status: 'paused'; pausedUntil?: string; cause?: 'noShows' };
 
 type TxResult =
   | { kind: 'done'; outcome: BookingOutcome }
@@ -178,7 +178,17 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
       })
     ) {
       const showDate = pagePaused && pausedUntil !== undefined && pausedUntil > now;
-      return { kind: 'done', outcome: { status: 'paused', ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}) } };
+      // JOURNEY-20: the page explains missed appointments only when they are the cause; a client she stopped by hand
+      // (or a page paused for everyone) is never told about missed visits.
+      const noShows = !pagePaused && !(contact?.onlineBookingStopped ?? false);
+      return {
+        kind: 'done',
+        outcome: {
+          status: 'paused',
+          ...(showDate ? { pausedUntil: iso(pausedUntil) } : {}),
+          ...(noShows ? { cause: 'noShows' as const } : {})
+        }
+      };
     }
 
     // ---- the slot ----

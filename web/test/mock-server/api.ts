@@ -630,6 +630,8 @@ export class MockApi {
     if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
     } else if (noShow === 'pauseOnline') {
+      result = { status: 'paused', cause: 'noShows' };
+    } else if (noShow === 'stopped') {
       result = { status: 'paused' };
     } else {
       const serviceId = str(input['serviceId'], 'serviceId');
@@ -852,7 +854,7 @@ export class MockApi {
     let serviceId: string;
     let addOnIds: string[];
     let guests = 0;
-    let mode: Portal['mode'];
+    let mode: Portal['mode'] | 'stopped';
     if (portal !== undefined) {
       slug = portal.slug;
       client = { name: portal.name, phone: portal.phone, locale: 'en' };
@@ -868,12 +870,17 @@ export class MockApi {
       const sameAddOns = addOnIds.length === base.addOnIds.length &&
         addOnIds.every((id) => base.addOnIds.includes(id));
       guests = serviceId === base.serviceId && sameAddOns ? base.guests : 0;
-      mode = this.scenario(slug).noShow[client.phone] === 'pauseOnline' ? 'paused' : this.scenario(slug).noShow[client.phone] === 'approveNewBookings' ? 'approval' : 'direct';
+      const action = this.scenario(slug).noShow[client.phone];
+      mode = action === 'pauseOnline' ? 'paused' : action === 'stopped' ? 'stopped' : action === 'approveNewBookings' ? 'approval' : 'direct';
     }
     const profile = this.profile(slug);
     let result: BookingOutcome;
-    if (mode === 'paused' || this.isPaused(profile, now)) {
+    if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
+    } else if (mode === 'paused') {
+      result = { status: 'paused', cause: 'noShows' };
+    } else if (mode === 'stopped') {
+      result = { status: 'paused' };
     } else {
       if (guests > profile.booking.maxGuests) throw new MockError('INVALID_ARGUMENT', { fields: ['guests'] });
       const minutes = this.duration(profile, serviceId, addOnIds, guests);

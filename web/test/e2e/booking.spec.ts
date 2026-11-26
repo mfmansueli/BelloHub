@@ -259,6 +259,22 @@ test.describe('approval, no-show protection and pause (Bk-10)', () => {
     await confirmFirstVisit(page);
     await expect(page.getByTestId('blocked-text')).toBeVisible();
     await expect(page.getByTestId('message-pro')).toBeVisible();
+    // JOURNEY-20: the server says missed appointments are the cause, so "Why am I seeing this?" names them.
+    await page.getByTestId('why').click();
+    await expect(page.getByTestId('why-text')).toContainText('missed appointments');
+  });
+
+  test('a client she stopped by hand is sent to message her and never told about missed appointments (JOURNEY-20)', async ({ page, slugFor }) => {
+    const slug = slugFor('maria-noshow');
+    await chooseService(page, slug);
+    await chooseSlot(page);
+    await fillYou(page, { phone: '11 90000 0003' });
+    await verify(page);
+    await confirmFirstVisit(page);
+    await expect(page.getByTestId('blocked-text')).toBeVisible();
+    await page.getByTestId('why').click();
+    await expect(page.getByTestId('why-text')).toBeVisible();
+    await expect(page.getByTestId('why-text')).not.toContainText(/missed|no-show/i);
   });
 
   test('a paused page shows a kind message and no way to book', async ({ page, slugFor }) => {

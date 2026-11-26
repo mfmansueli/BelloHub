@@ -68,7 +68,10 @@ export function ReviewStep({ profile }: { profile: PublicProfile }): JSX.Element
           </button>
           {why ? (
             <div id="why" class="well stack-sm" data-testid="why-text">
-              <p>{t('bk10.whyText', { name: profile.firstName, window: format.hours(profile.policy.freeWindowHours) })}</p>
+              {/* JOURNEY-20: missed appointments are named only when they are the cause (not when she stopped it by hand). */}
+              {result.cause === 'noShows' ? (
+                <p>{t('bk10.whyText', { name: profile.firstName, window: format.hours(profile.policy.freeWindowHours) })}</p>
+              ) : null}
               <p>{t('bk10.whyMore', { name: profile.firstName })}</p>
             </div>
           ) : null}

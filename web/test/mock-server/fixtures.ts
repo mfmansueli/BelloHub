@@ -47,7 +47,8 @@ export interface Scenario {
   /** Phones that already are clients of this professional (so `requiresApproval` does not apply to them). */
   readonly knownClients: readonly string[];
   /** Phones that reached the no-show limit, with the action she chose. */
-  readonly noShow: Readonly<Record<string, 'approveNewBookings' | 'pauseOnline'>>;
+  /** Per phone: the no-show action at the limit, or `stopped` (she stopped online booking for that client by hand). */
+  readonly noShow: Readonly<Record<string, 'approveNewBookings' | 'pauseOnline' | 'stopped'>>;
   /** Whether a first intake was already sealed within 12 months for this professional's bookings. */
   readonly intakeCompleted?: boolean;
   /** WhatsApp automation (D31) is on for this professional. */
@@ -132,7 +133,7 @@ export function scenarios(): Scenario[] {
       slug: 'maria-noshow',
       profile: (key) => base('maria-noshow', key),
       knownClients: known,
-      noShow: { '+5511900000001': 'approveNewBookings', '+5511900000002': 'pauseOnline' },
+      noShow: { '+5511900000001': 'approveNewBookings', '+5511900000002': 'pauseOnline', '+5511900000003': 'stopped' },
     },
     {
       slug: 'maria-paused',

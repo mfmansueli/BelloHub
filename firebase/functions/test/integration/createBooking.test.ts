@@ -276,7 +276,8 @@ describe('createBooking: pause, approval and no-show (D13, D15)', () => {
     expect(approval).toMatchObject({ approval: 'personal' });
 
     await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
-    expect((await book(env, pro, { startsAt: '2026-10-02T16:30:00.000Z' })).status).toBe('paused');
+    // JOURNEY-20: the page may say missed appointments are the cause, never a count.
+    expect(await book(env, pro, { startsAt: '2026-10-02T16:30:00.000Z' })).toEqual({ status: 'paused', cause: 'noShows' });
     // Somebody else is not paused: the limit follows the client, not the page.
     expect((await book(env, pro, { client: BIA, startsAt: '2026-10-02T21:00:00.000Z' })).status).toBe('confirmed');
   });
@@ -285,7 +286,8 @@ describe('createBooking: pause, approval and no-show (D13, D15)', () => {
     const hash = (await bookingDoc(env, asBooked(await book(env, pro, { startsAt: '2026-10-02T12:00:00.000Z' })).bookingId)).phoneHash;
     await refs(env.deps.db).contact(pro.uid, hash).update({ onlineBookingStopped: true });
 
-    expect((await book(env, pro, { startsAt: '2026-10-02T17:00:00.000Z' })).status).toBe('paused');
+    // JOURNEY-20: stopped by hand, so the page is not told about missed appointments.
+    expect(await book(env, pro, { startsAt: '2026-10-02T17:00:00.000Z' })).toEqual({ status: 'paused' });
   });
 });
 

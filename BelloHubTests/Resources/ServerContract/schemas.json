@@ -478,6 +478,12 @@
             "pausedUntil": {
               "type": "string",
               "format": "date-time"
+            },
+            "cause": {
+              "type": "string",
+              "enum": [
+                "noShows"
+              ]
             }
           },
           "required": [
@@ -4050,6 +4056,12 @@
             "pausedUntil": {
               "type": "string",
               "format": "date-time"
+            },
+            "cause": {
+              "type": "string",
+              "enum": [
+                "noShows"
+              ]
             }
           },
           "required": [

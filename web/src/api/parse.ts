@@ -223,7 +223,11 @@ export function parseBookingOutcome(raw: unknown): BookingOutcome {
     case 'slotTaken':
       return { status: 'slotTaken', alternatives: list(value['alternatives']).map(text) };
     case 'paused':
-      return { status: 'paused', ...(typeof value['pausedUntil'] === 'string' ? { pausedUntil: value['pausedUntil'] } : {}) };
+      return {
+        status: 'paused',
+        ...(typeof value['pausedUntil'] === 'string' ? { pausedUntil: value['pausedUntil'] } : {}),
+        ...(value['cause'] === 'noShows' ? { cause: 'noShows' as const } : {}),
+      };
     default:
       return bad();
   }

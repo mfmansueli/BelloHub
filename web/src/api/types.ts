@@ -215,7 +215,8 @@ export interface BookedResult {
 export type BookingOutcome =
   | BookedResult
   | { readonly status: 'slotTaken'; readonly alternatives: readonly string[] }
-  | { readonly status: 'paused'; readonly pausedUntil?: string };
+  /** `cause` (JOURNEY-20): paused for her because of the no-show limit, not by hand and not for everyone. */
+  | { readonly status: 'paused'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
 
 /** 5.9 `findBookings`. */
 export interface FindBookingsRequest {
@@ -466,7 +467,7 @@ export interface FirstVisitAnswers {
 /** The outcome as the booking flow stores it: a pause is read against the fresh profile to tell "for everyone" from "for her". */
 export type BookingResult =
   | Exclude<BookingOutcome, { status: 'paused' }>
-  | { readonly status: 'paused'; readonly scope: 'page' | 'client'; readonly pausedUntil?: string };
+  | { readonly status: 'paused'; readonly scope: 'page' | 'client'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
 
 export interface BookingView extends Omit<WireBooking, 'professional' | 'rulesText' | 'client' | 'lateCancelCounts' | 'noShowLimit'> {
   readonly professional: ProfessionalLite;

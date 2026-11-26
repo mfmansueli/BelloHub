@@ -152,7 +152,12 @@ export const createBooking = {
       deviceTokenExpiresAt: Instant.optional()
     }),
     SlotResultAlternatives,
-    z.strictObject({ status: z.literal('paused'), pausedUntil: Instant.optional() })
+    z.strictObject({
+      status: z.literal('paused'),
+      pausedUntil: Instant.optional(),
+      /** JOURNEY-20: paused for her because of the no-show limit (not by hand, not for everyone). Never a count. */
+      cause: z.enum(['noShows']).optional()
+    })
   ])
 };
 
