@@ -147,7 +147,8 @@ struct PreVisitChecksCard: View {
         let service = serviceName
         switch checklist.patchTest {
         case .notRequired:
-            return Line(id: "patchTest", tone: .good, text: text(
+            // Neutral, not green: "the service does not ask for one" is a fact of her catalog, never a clearance.
+            return Line(id: "patchTest", tone: .neutral, text: text(
                 "preVisit.patch.notRequired", "\(service) does not ask for a patch test."
             ))
         case .missing:

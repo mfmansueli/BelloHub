@@ -112,6 +112,12 @@ final class CalendarViewModel {
         days.isSameDay(day, now)
     }
 
+    /// "Tap a free hour to book it." under a day that has visits (CP-04): an empty day already says it, a closed day
+    /// has no free hour, and a day that is over has nothing left to book.
+    func showsFreeHourHint(on day: Date, now: Date) -> Bool {
+        !visits(on: day).isEmpty && !layout(for: day).isClosed && days.interval(of: day).end > now
+    }
+
     var selectedWeekIsEmpty: Bool {
         !isLoading && weekAppointments.isEmpty
     }

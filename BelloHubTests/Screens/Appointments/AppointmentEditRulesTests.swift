@@ -136,6 +136,25 @@ struct AppointmentEditRulesTests {
         #expect(sent.addOns.map(\.name) == ["Eyebrow tint"] && sent.guestCount == 2)
     }
 
+    @Test("A plan link is set or cleared only when she chose one, and the length never moves for it (FT-02)")
+    func planLink() {
+        var visit = makeVisit(bookingID: "bk-1")
+        let plan = UUID()
+        var linking = change(visit)
+        linking.plan = .set(plan)
+
+        let linked = AppointmentEditRules.edited(visit, change: linking)
+        #expect(linked.sessionPlanID == plan && linked.endsAt == visit.endsAt)
+        #expect(AppointmentEditRules.changes(visit, change: linking))
+        #expect(LinkVisitChange.change(from: visit, to: linked) == nil)
+
+        visit.sessionPlanID = plan
+        #expect(AppointmentEditRules.edited(visit, change: change(visit)).sessionPlanID == plan, "keep")
+        var clearing = change(visit)
+        clearing.plan = .set(nil)
+        #expect(AppointmentEditRules.edited(visit, change: clearing).sessionPlanID == nil)
+    }
+
     @Test("Nothing changed is no change")
     func noChange() {
         var visit = makeVisit()

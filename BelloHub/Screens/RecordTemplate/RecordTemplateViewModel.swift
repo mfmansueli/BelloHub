@@ -24,6 +24,8 @@ final class RecordTemplateViewModel {
     private(set) var catalog: ProfessionCatalog
     /// Her active services, for "ask this field only for…". Empty when they cannot be read: the choice is hidden.
     private(set) var services: [Service] = []
+    /// Her switched-off services: a field narrowed to one keeps it (FT-03), so the sheet and the summary still name it.
+    private(set) var switchedOffServices: [Service] = []
 
     private var chosenProfession: ProfessionID?
     private var lastWrite: Task<Bool, Never>?
@@ -127,7 +129,9 @@ final class RecordTemplateViewModel {
         defer { isLoading = false }
         do {
             try await profile.reloadTemplate()
-            services = ((try? await serviceSource?.services()) ?? []).filter(\.isActive)
+            let allServices = (try? await serviceSource?.services()) ?? []
+            services = allServices.filter(\.isActive)
+            switchedOffServices = allServices.filter { !$0.isActive }
             let fresh = Self.completed(profile: profile, catalog: catalog, now: now())
             template = fresh
             stored = fresh
@@ -174,11 +178,18 @@ final class RecordTemplateViewModel {
     }
 
     /// "Only for Brow lamination, Lash lift", or nil when the field is asked for every service. Services that no
-    /// longer exist are not named.
+    /// longer exist are not named; switched-off ones are, since they still narrow the field (FT-03).
     func servicesSummary(of field: RecordFieldSetting) -> String? {
-        let names = field.serviceIDs.compactMap { id in services.first { $0.id == id }?.name }
+        let known = services + switchedOffServices
+        let names = field.serviceIDs.compactMap { id in known.first { $0.id == id }?.name }
         guard !names.isEmpty else { return nil }
         return names.formatted(.list(type: .and, width: .short).locale(InterfaceLocale.current))
+    }
+
+    /// The services "Ask this field for…" lists: the active ones, then the switched-off ones the field is set for, so a
+    /// save keeps them unless she unticks them (before FT-03 the sheet dropped them in silence).
+    func sheetServices(for field: RecordFieldSetting) -> [Service] {
+        services + switchedOffServices.filter { field.serviceIDs.contains($0.id) }
     }
 
     /// The quick answers a catalog field offers on the visit form (`RecordFieldSetting.quickAnswers`).
