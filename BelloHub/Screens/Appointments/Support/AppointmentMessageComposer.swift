@@ -28,8 +28,9 @@ enum AppointmentMessageComposer {
             return LocalizedStringResource(
                 "appointment.message.noShow",
                 defaultValue: """
-                Hi {name}, we missed you today. If you can't make it, a quick message helps me offer your time \
-                to someone else. See you soon!
+                Hi {name}, I hope all is well! I was sorry to miss you at your {service} on {date}. If you ever \
+                can't make it, a quick message helps me offer the time to someone else. Let me know if you'd like \
+                a new time.
                 """
             ).resolved(in: locale)
         case .runningLate(let minutes):

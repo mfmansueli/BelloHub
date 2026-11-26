@@ -19634,91 +19634,91 @@
       }
     },
     "appointment.message.noShow" : {
-      "comment" : "Friendly note to a client who did not come. Keep {name}. Never a reproach.",
+      "comment" : "Friendly note to a client who did not come; she may send it days later, so it names the visit, never 'today'. Keep {name}, {service} and {date}. Never a reproach.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مرحبًا {name}! افتقدناك اليوم. إذا تعذّر عليك الحضور، فرسالة قصيرة تساعدني على إتاحة وقتك لشخص آخر. إلى اللقاء قريبًا!"
+            "value" : "مرحبًا {name}! أرجو أن يكون كل شيء على ما يرام. فاتني لقاؤك في موعد {service} يوم {date}. إذا تعذّر عليك الحضور يومًا، فرسالة قصيرة تساعدني على إتاحة الوقت لشخص آخر. يسعدني ترتيب موعد جديد لك عند الرغبة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hallo {name}! Wir haben Sie heute vermisst. Wenn Sie nicht kommen können, hilft mir eine kurze Nachricht, Ihren Termin an jemand anderen zu vergeben. Bis bald!"
+            "value" : "Hallo {name}! Ich hoffe, es ist alles in Ordnung. Schade, dass wir uns am {date} bei Ihrem Termin ({service}) verpasst haben. Wenn Sie einmal nicht kommen können, hilft mir eine kurze Nachricht, die Zeit an jemand anderen zu vergeben. Sagen Sie mir gern Bescheid, wenn Sie einen neuen Termin möchten."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hi {name}, we missed you today. If you can't make it, a quick message helps me offer your time to someone else. See you soon!"
+            "value" : "Hi {name}, I hope all is well! I was sorry to miss you at your {service} on {date}. If you ever can't make it, a quick message helps me offer the time to someone else. Let me know if you'd like a new time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hi {name}, we missed you today. If you can't make it, a quick message helps me offer your time to someone else. See you soon!"
+            "value" : "Hi {name}, I hope all is well! I was sorry to miss you at your {service} on {date}. If you ever can't make it, a quick message helps me offer the time to someone else. Let me know if you'd like a new time."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Te hemos echado de menos hoy. Si no puedes venir, un mensaje rápido me ayuda a ofrecer tu hora a otra persona. ¡Hasta pronto!"
+            "value" : "¡Hola, {name}! Espero que estés bien. Siento no haberte visto en tu cita de {service} del {date}. Si algún día no puedes venir, un mensaje rápido me ayuda a ofrecer la hora a otra persona. Dime si quieres pedir otra cita."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Te extrañamos hoy. Si no puedes venir, un mensaje rápido me ayuda a ofrecer tu horario a otra persona. ¡Hasta pronto!"
+            "value" : "¡Hola, {name}! Espero que estés bien. Qué pena no haberte visto en tu cita de {service} del {date}. Si algún día no puedes venir, un mensaje rápido me ayuda a ofrecer el horario a otra persona. Avísame si quieres agendar un nuevo horario."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "¡Hola, {name}! Te extrañamos hoy. Si no puedes venir, un mensaje rápido me ayuda a ofrecer tu horario a otra persona. ¡Hasta pronto!"
+            "value" : "¡Hola, {name}! Espero que estés bien. Qué pena no haberte visto en tu cita de {service} del {date}. Si algún día no puedes venir, un mensaje rápido me ayuda a ofrecer el horario a otra persona. Avísame si quieres agendar un nuevo horario."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bonjour {name} ! Vous nous avez manqué aujourd'hui. Si vous ne pouvez pas venir, un petit message m'aide à proposer votre créneau à quelqu'un d'autre. À bientôt !"
+            "value" : "Bonjour {name} ! J'espère que tout va bien. J'ai regretté de ne pas vous voir pour votre {service} du {date}. Si un jour vous ne pouvez pas venir, un petit message me permet de proposer le créneau à quelqu'un d'autre. Dites-moi si vous souhaitez un nouveau créneau."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नमस्ते {name}! आज हमें आपकी कमी महसूस हुई। अगर आप नहीं आ पा रहे हैं, तो एक छोटा संदेश मुझे आपका समय किसी और को देने में मदद करता है। जल्द मिलते हैं!"
+            "value" : "नमस्ते {name}! उम्मीद है सब ठीक है। {date} को आपके {service} अपॉइंटमेंट पर आपसे मिलना नहीं हो पाया। अगर कभी आप न आ पाएँ, तो एक छोटा संदेश मुझे वह समय किसी और को देने में मदद करता है। नया समय चाहिए तो मुझे बताइए।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Halo {name}! Kami melewatkan Anda hari ini. Jika Anda tidak bisa datang, pesan singkat membantu saya menawarkan waktu Anda ke orang lain. Sampai jumpa!"
+            "value" : "Halo {name}! Semoga semuanya baik-baik saja. Sayang sekali kita tidak bertemu di janji temu {service} pada {date}. Jika suatu saat Anda tidak bisa datang, pesan singkat membantu saya menawarkan waktunya ke orang lain. Kabari saya jika Anda ingin jadwal baru."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ciao {name}! Oggi ti abbiamo aspettato. Se non puoi venire, un messaggio veloce mi aiuta a offrire il tuo orario a qualcun altro. A presto!"
+            "value" : "Ciao {name}, spero che vada tutto bene! Mi è dispiaciuto non vederti all'appuntamento per {service} di {date}. Se una volta non riesci a venire, un messaggio veloce mi aiuta a offrire l'orario a qualcun altro. Fammi sapere se vuoi fissare un nuovo orario."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Oi, {name}! Sentimos a sua falta hoje. Se não puder vir, um aviso rápido me ajuda a oferecer o horário para outra pessoa. Até breve!"
+            "value" : "Oi, {name}! Espero que esteja tudo bem. Senti sua falta no seu horário de {service} de {date}. Se algum dia não puder vir, um aviso rápido me ajuda a oferecer o horário para outra pessoa. Me avise se quiser agendar um novo horário."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Olá, {name}! Sentimos a sua falta hoje. Se não puder vir, um aviso rápido ajuda-me a oferecer o horário a outra pessoa. Até breve!"
+            "value" : "Olá, {name}! Espero que esteja tudo bem. Senti a sua falta na marcação de {service} de {date}. Se algum dia não puder vir, um aviso rápido ajuda-me a oferecer o horário a outra pessoa. Diga-me se quiser marcar uma nova hora."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Merhaba {name}! Bugün sizi özledik. Gelemeyecekseniz kısa bir mesaj, saatinizi başka birine ayırmama yardımcı olur. Görüşmek üzere!"
+            "value" : "Merhaba {name}! {date} tarihli {service} randevunuzda sizi göremedim, umarım her şey yolundadır. Gelemeyeceğiniz bir gün kısa bir mesaj, saati başka birine ayırmama yardımcı olur. Yeni bir saat isterseniz bana haber verin."
           }
         }
       }
@@ -29720,13 +29720,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يظهر هنا الوقت المحجوب لعطلة أو دورة أو يوم راحة."
+            "value" : "يظهر هنا الوقت المحظور لعطلة أو دورة أو يوم راحة."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag blockierst."
+            "value" : "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag sperrst."
           }
         },
         "en" : {
@@ -29810,13 +29810,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا أوقات محجوبة قادمة"
+            "value" : "لا أوقات محظورة قادمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nichts blockiert"
+            "value" : "Keine Sperre geplant"
           }
         },
         "en" : {
@@ -29900,13 +29900,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "الأوقات المحجوبة"
+            "value" : "الأوقات المحظورة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blockierte Zeiten"
+            "value" : "Gesperrte Zeiten"
           }
         },
         "en" : {
@@ -31436,13 +31436,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعديل الوقت المحجوب"
+            "value" : "تعديل الوقت المحظور"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blockierte Zeit ändern"
+            "value" : "Gesperrte Zeit ändern"
           }
         },
         "en" : {
@@ -32882,13 +32882,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أُزيل الحجب"
+            "value" : "أُزيل الحظر"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Blockierung entfernt"
+            "value" : "Sperre aufgehoben"
           }
         },
         "en" : {
@@ -50870,7 +50870,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Facultatif. Vous seul le voyez."
+            "value" : "Facultatif. Visible par vous uniquement."
           }
         },
         "hi" : {
@@ -50900,7 +50900,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Opcional. Só o próprio vê."
+            "value" : "Opcional. Só é visível para si."
           }
         },
         "tr" : {
@@ -50984,13 +50984,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Motivo particular"
+            "value" : "Motivo privado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Motivo pessoal"
+            "value" : "Motivo privado"
           }
         },
         "tr" : {
@@ -51068,7 +51068,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sposta invece"
+            "value" : "Meglio spostarlo"
           }
         },
         "pt-BR" : {
@@ -136598,85 +136598,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يمكن إرسال رابط تسجيل الحضور بعد انتهاء وقت الزيارة، في %@. إذا أُرسلت الرسالة الآن، فستحمل نص العناية فقط."
+            "value" : "لا يمكن إرسال رابط المتابعة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Check-in-Link kann mit, sobald die Besuchszeit vorbei ist, um %@. Jetzt gesendet, enthält die Nachricht nur den Pflegetext."
+            "value" : "Der Link für die Rückmeldung kann erst mit, wenn der Termin um %@ endet. Sendest du jetzt, geht die Nachricht ohne ihn raus."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only."
+            "value" : "The check-in link can go once the visit ends, at %@. If you send now, the message goes without it."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only."
+            "value" : "The check-in link can go once the visit ends, at %@. If you send now, the message goes without it."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo envías ahora, el mensaje lleva solo el texto de cuidados."
+            "value" : "El enlace de seguimiento solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados."
+            "value" : "El enlace del check-in solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados."
+            "value" : "El enlace del check-in solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le lien du check-in pourra partir une fois l'horaire de la visite terminé, à %@. Envoyé maintenant, ce message ne contient que le texte de soins."
+            "value" : "Le lien pour donner des nouvelles ne peut partir qu'à la fin de la visite, à %@. Si vous envoyez maintenant, le message part sans ce lien."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "चेक-इन लिंक विज़िट का समय ख़त्म होने के बाद, %@ पर भेजा जा सकता है। अभी भेजने पर इस मैसेज में सिर्फ़ देखभाल का टेक्स्ट होगा।"
+            "value" : "चेक-इन लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Link check-in bisa dikirim setelah jam kunjungan selesai, pukul %@. Kalau dikirim sekarang, pesan ini hanya berisi teks perawatan."
+            "value" : "Tautan check-in baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il link per il check-in può partire quando finisce l'orario della visita, alle %@. Se lo invii ora, il messaggio contiene solo il testo dei consigli."
+            "value" : "Il link per il check-in può partire solo a fine visita, alle %@. Se invii ora, il messaggio parte senza."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link do check-in pode ir quando terminar o horário do atendimento, às %@. Se você enviar agora, a mensagem leva só o texto de cuidados."
+            "value" : "O link do check-in só pode ir quando o atendimento terminar, às %@. Se você enviar agora, a mensagem vai sem ele."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O link do check-in pode seguir quando terminar o horário do atendimento, às %@. Se enviar agora, a mensagem leva só o texto de cuidados."
+            "value" : "O link do check-in só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Check-in bağlantısı randevu saati bitince, %@ itibarıyla gönderilebilir. Şimdi gönderilirse mesajda yalnızca bakım metni olur."
+            "value" : "Check-in bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider."
           }
         }
       }
@@ -152975,13 +152975,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld visite à clôturer ou à enregistrer."
+                  "value" : "%lld visite à clôturer ou à compléter."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld visites à clôturer ou à enregistrer."
+                  "value" : "%lld visites à clôturer ou à compléter."
                 }
               }
             }
@@ -153041,13 +153041,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld atendimento para fechar ou registrar."
+                  "value" : "%lld atendimento para encerrar ou registrar."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld atendimentos para fechar ou registrar."
+                  "value" : "%lld atendimentos para encerrar ou registrar."
                 }
               }
             }
@@ -153164,7 +153164,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Feche o seu dia"
+            "value" : "Encerre o seu dia"
           }
         },
         "pt-PT" : {
@@ -193196,7 +193196,97 @@
       }
     },
     "quickReplies.default.comeBack.text" : {
-      "comment" : "Built-in reply: invites a client who has not been for a while. Keep {name} {service} {link}.",
+      "comment" : "Built-in reply: invites a client who has not been for a while to pick a time; never promises openings. Keep {name} {service} {link}.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. يمكن اختيار الوقت المناسب لك للعودة من هنا: {link}"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Wenn Sie wiederkommen möchten, wählen Sie hier einfach eine passende Zeit: {link}"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hi {name}! It has been a while since your {service}. Whenever you'd like to come back, pick a time that suits you here: {link}"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hi {name}! It has been a while since your {service}. Whenever you'd like to come back, pick a time that suits you here: {link}"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Cuando quieras volver, elige aquí la hora que mejor te venga: {link}"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Cuando quieras volver, elige aquí el horario que mejor te funcione: {link}"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Cuando quieras volver, elige aquí el horario que mejor te funcione: {link}"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. Quand vous voudrez revenir, choisissez ici le créneau qui vous convient : {link}"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। जब भी आप दोबारा आना चाहें, यहाँ अपने लिए सही समय चुनें: {link}"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Kapan pun Anda ingin datang lagi, pilih waktu yang cocok di sini: {link}"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Quando vuoi tornare, scegli qui l'orario che preferisci: {link}"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Quando quiser voltar, é só escolher aqui o horário que fica melhor para você: {link}"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Quando quiser voltar, escolha aqui a hora que lhe der mais jeito: {link}"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Yeniden gelmek istediğinizde size uygun saati buradan seçebilirsiniz: {link}"
+          }
+        }
+      }
+    },
+    "quickReplies.default.comeBack.text.v1" : {
+      "comment" : "Previous wording of the Come back reply, kept so a reply she never edited upgrades; never shown",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -240332,7 +240422,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„%@“ konnte nicht für das nächste Mal gespeichert werden. In diesem Besuch bleibt es stehen."
+            "value" : "„%@“ konnte nicht für das nächste Mal gespeichert werden. Im Eintrag dieses Besuchs bleibt es erhalten."
           }
         },
         "en" : {
@@ -240398,13 +240488,13 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível guardar “%@” para a próxima vez. Continua nesta visita."
+            "value" : "Não foi possível guardar “%@” para a próxima vez. Continua neste atendimento."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyarette duruyor."
+            "value" : "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyaretin kaydında duruyor."
           }
         }
       }
@@ -260714,7 +260804,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस हफ़्ते पर लौटें"
+            "value" : "इस सप्ताह पर लौटें"
           }
         },
         "id" : {
@@ -261164,7 +261254,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "अगला हफ़्ता"
+            "value" : "अगला सप्ताह"
           }
         },
         "id" : {
@@ -261344,7 +261434,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पिछला हफ़्ता"
+            "value" : "पिछला सप्ताह"
           }
         },
         "id" : {
@@ -261836,19 +261926,19 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "على قائمة الانتظار"
+            "value" : "في قائمة الانتظار"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Auf der Warteliste"
+            "value" : "auf der Warteliste"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "On the waitlist"
+            "value" : "on the waitlist"
           }
         },
         "en-GB" : {
@@ -261860,61 +261950,61 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la lista de espera"
+            "value" : "en lista de espera"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la lista de espera"
+            "value" : "en lista de espera"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "En la lista de espera"
+            "value" : "en lista de espera"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sur la liste d'attente"
+            "value" : "en liste d'attente"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "प्रतीक्षा सूची में"
+            "value" : "वेटलिस्ट में"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Di daftar tunggu"
+            "value" : "di daftar tunggu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In lista d'attesa"
+            "value" : "in lista d'attesa"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na lista de espera"
+            "value" : "na lista de espera"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Na lista de espera"
+            "value" : "em lista de espera"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bekleme listesinde"
+            "value" : "bekleme listesinde"
           }
         }
       }

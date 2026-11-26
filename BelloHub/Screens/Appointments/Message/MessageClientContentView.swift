@@ -137,8 +137,8 @@ struct MessageClientContentView: View {
             Text(LocalizedStringResource(
                 "messageClient.aftercare.checkInLater",
                 defaultValue: """
-                    The check-in link can go once the visit time is over, at \(time). \
-                    Sent now, this message has the care text only.
+                    The check-in link can go once the visit ends, at \(time). \
+                    If you send now, the message goes without it.
                     """
             ).localized(in: locale))
         } icon: { Image(icon: .info) }

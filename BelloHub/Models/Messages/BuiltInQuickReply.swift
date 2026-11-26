@@ -96,8 +96,8 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                 """)
         case .comeBack:
             LocalizedStringResource("quickReplies.default.comeBack.text", defaultValue: """
-                Hi {name}! It has been a while since your {service}. I have a few openings this month. \
-                Want me to save a time? {link}
+                Hi {name}! It has been a while since your {service}. Whenever you'd like to come back, pick a \
+                time that suits you here: {link}
                 """)
         }
     }
@@ -136,7 +136,13 @@ enum BuiltInQuickReply: String, CaseIterable, Sendable {
                     and message me if anything feels off.
                     """), in: localization)
             ]
-        case .late, .checkIn, .comeBack:
+        case .comeBack:
+            // JOURNEY-20: the first wording promised openings without a look at her calendar.
+            [resolve(LocalizedStringResource("quickReplies.default.comeBack.text.v1", defaultValue: """
+                Hi {name}! It has been a while since your {service}. I have a few openings this month. \
+                Want me to save a time? {link}
+                """), in: localization)]
+        case .late, .checkIn:
             []
         }
     }

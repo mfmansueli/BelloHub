@@ -67,13 +67,13 @@
    "Visit form notice when 'Save to reuse' could not keep a quick answer, product or choice in her lists (WORK-19). %@ is the answer she typed. It is still written in this visit's record.",
    "We could not save “%@” for next time. It is still in this visit.",
    "Não foi possível salvar “%@” para a próxima vez. Continua neste atendimento.",
-   "Não foi possível guardar “%@” para a próxima vez. Continua nesta visita.",
+   "Não foi possível guardar “%@” para a próxima vez. Continua neste atendimento.",
    "No pudimos guardar “%@” para la próxima vez. Sigue en esta visita.",
    "No hemos podido guardar «%@» para la próxima vez. Sigue en esta visita.",
    "Non è stato possibile salvare “%@” per la prossima volta. Resta in questa visita.",
    "Impossible d'enregistrer « %@ » pour la prochaine fois. Il reste dans cette visite.",
-   "„%@“ konnte nicht für das nächste Mal gespeichert werden. In diesem Besuch bleibt es stehen.",
-   "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyarette duruyor.",
+   "„%@“ konnte nicht für das nächste Mal gespeichert werden. Im Eintrag dieses Besuchs bleibt es erhalten.",
+   "“%@” bir dahaki sefer için kaydedilemedi. Bu ziyaretin kaydında duruyor.",
    "“%@” tidak bisa disimpan untuk lain kali. Masih ada di kunjungan ini.",
    "“%@” को अगली बार के लिए सहेजा नहीं जा सका। यह इस विज़िट में बना हुआ है।",
    "تعذّر حفظ “%@” للمرة القادمة. لا يزال في هذه الزيارة."
@@ -98,8 +98,8 @@
    "cancelAppointment.reason.title",
    "3.5 Cancel: title of the optional private reason field; also the label over that reason on a cancelled appointment. Hers only, never sent to the client.",
    "Private reason",
-   "Motivo particular",
-   "Motivo pessoal",
+   "Motivo privado",
+   "Motivo privado",
    "Motivo privado",
    "Motivo privado",
    "Motivo privato",
@@ -115,11 +115,11 @@
    "Placeholder of the private reason field on 3.5 Cancel.",
    "Optional. Only you see it.",
    "Opcional. Só você vê.",
-   "Opcional. Só o próprio vê.",
+   "Opcional. Só é visível para si.",
    "Opcional. Solo tú lo ves.",
    "Opcional. Solo tú lo ves.",
    "Facoltativo. Lo vedi solo tu.",
-   "Facultatif. Vous seul le voyez.",
+   "Facultatif. Visible par vous uniquement.",
    "Optional. Nur du siehst ihn.",
    "İsteğe bağlı. Yalnızca siz görürsünüz.",
    "Opsional. Hanya kamu yang melihatnya.",
@@ -134,7 +134,7 @@
    "Remarcar em vez disso",
    "Mejor reprogramar",
    "Mejor cambiar la cita",
-   "Sposta invece",
+   "Meglio spostarlo",
    "Déplacer plutôt",
    "Lieber verschieben",
    "Bunun yerine ertele",
@@ -201,11 +201,11 @@
    "Cambiar horario bloqueado",
    "Modifica orario bloccato",
    "Modifier le créneau bloqué",
-   "Blockierte Zeit ändern",
+   "Gesperrte Zeit ändern",
    "Kapalı saati değiştir",
    "Ubah waktu yang diblokir",
    "ब्लॉक किया समय बदलें",
-   "تعديل الوقت المحجوب"
+   "تعديل الوقت المحظور"
   ],
   [
    "blockTime.saveChanges",
@@ -233,11 +233,11 @@
    "Bloqueo eliminado",
    "Blocco rimosso",
    "Blocage supprimé",
-   "Blockierung entfernt",
+   "Sperre aufgehoben",
    "Kapatma kaldırıldı",
    "Blokir dihapus",
    "ब्लॉक हटाया गया",
-   "أُزيل الحجب"
+   "أُزيل الحظر"
   ],
   [
    "blockTime.range.toggle",
@@ -314,11 +314,11 @@
    "Horarios bloqueados",
    "Orari bloccati",
    "Créneaux bloqués",
-   "Blockierte Zeiten",
+   "Gesperrte Zeiten",
    "Kapalı saatler",
    "Waktu yang diblokir",
    "ब्लॉक किया समय",
-   "الأوقات المحجوبة"
+   "الأوقات المحظورة"
   ],
   [
    "blockList.empty.title",
@@ -330,11 +330,11 @@
    "Nada bloqueado por delante",
    "Niente di bloccato in arrivo",
    "Rien de bloqué à venir",
-   "Nichts blockiert",
+   "Keine Sperre geplant",
    "Önümüzde kapalı saat yok",
    "Belum ada yang diblokir",
    "आगे कुछ ब्लॉक नहीं है",
-   "لا أوقات محجوبة قادمة"
+   "لا أوقات محظورة قادمة"
   ],
   [
    "blockList.empty.message",
@@ -346,11 +346,11 @@
    "El horario que bloquees por vacaciones, un curso o un día libre aparece aquí.",
    "Qui compare l'orario che blocchi per ferie, un corso o un giorno libero.",
    "Les créneaux que vous bloquez pour des vacances, une formation ou un jour de repos s'affichent ici.",
-   "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag blockierst.",
+   "Hier erscheint die Zeit, die du für Urlaub, einen Kurs oder einen freien Tag sperrst.",
    "Tatil, kurs veya izin günü için kapattığınız saatler burada görünür.",
    "Waktu yang kamu blokir untuk libur, kursus, atau hari istirahat muncul di sini.",
    "छुट्टी, कोर्स या ऑफ़ के लिए ब्लॉक किया गया समय यहाँ दिखता है।",
-   "يظهر هنا الوقت المحجوب لعطلة أو دورة أو يوم راحة."
+   "يظهر هنا الوقت المحظور لعطلة أو دورة أو يوم راحة."
   ],
   [
    "blockList.allDay",
@@ -381,7 +381,7 @@
    "Vorherige Woche",
    "Önceki hafta",
    "Minggu sebelumnya",
-   "पिछला हफ़्ता",
+   "पिछला सप्ताह",
    "الأسبوع السابق"
   ],
   [
@@ -397,7 +397,7 @@
    "Nächste Woche",
    "Sonraki hafta",
    "Minggu berikutnya",
-   "अगला हफ़्ता",
+   "अगला सप्ताह",
    "الأسبوع التالي"
   ],
   [
@@ -413,24 +413,24 @@
    "Zurück zu dieser Woche",
    "Bu haftaya dön",
    "Kembali ke minggu ini",
-   "इस हफ़्ते पर लौटें",
+   "इस सप्ताह पर लौटें",
    "العودة إلى هذا الأسبوع"
   ],
   [
    "weekGlance.tile.waitlist",
    "This week: tile label under the number of people on the waitlist; shown only when someone is waiting. Opens the waitlist.",
-   "On the waitlist",
-   "Na lista de espera",
-   "Na lista de espera",
-   "En la lista de espera",
-   "En la lista de espera",
-   "In lista d'attesa",
-   "Sur la liste d'attente",
-   "Auf der Warteliste",
-   "Bekleme listesinde",
-   "Di daftar tunggu",
-   "प्रतीक्षा सूची में",
-   "على قائمة الانتظار"
+   "on the waitlist",
+   "na lista de espera",
+   "em lista de espera",
+   "en lista de espera",
+   "en lista de espera",
+   "in lista d'attesa",
+   "en liste d'attente",
+   "auf der Warteliste",
+   "bekleme listesinde",
+   "di daftar tunggu",
+   "वेटलिस्ट में",
+   "في قائمة الانتظار"
   ],
   [
    "weekGlance.day.hint",
@@ -451,24 +451,24 @@
   [
    "messageClient.aftercare.checkInLater",
    "Message sheet (3.6), under the preview, for her eyes only: the Aftercare reply is chosen before the visit's booked end, so the client's link cannot open the check-in yet and the message goes without that line (JOURNEY-13). %@ is the time the visit ends (e.g. 15:30).",
-   "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only.",
-   "O link do check-in pode ir quando terminar o horário do atendimento, às %@. Se você enviar agora, a mensagem leva só o texto de cuidados.",
-   "O link do check-in pode seguir quando terminar o horário do atendimento, às %@. Se enviar agora, a mensagem leva só o texto de cuidados.",
-   "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados.",
-   "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo envías ahora, el mensaje lleva solo el texto de cuidados.",
-   "Il link per il check-in può partire quando finisce l'orario della visita, alle %@. Se lo invii ora, il messaggio contiene solo il testo dei consigli.",
-   "Le lien du check-in pourra partir une fois l'horaire de la visite terminé, à %@. Envoyé maintenant, ce message ne contient que le texte de soins.",
-   "Der Check-in-Link kann mit, sobald die Besuchszeit vorbei ist, um %@. Jetzt gesendet, enthält die Nachricht nur den Pflegetext.",
-   "Check-in bağlantısı randevu saati bitince, %@ itibarıyla gönderilebilir. Şimdi gönderilirse mesajda yalnızca bakım metni olur.",
-   "Link check-in bisa dikirim setelah jam kunjungan selesai, pukul %@. Kalau dikirim sekarang, pesan ini hanya berisi teks perawatan.",
-   "चेक-इन लिंक विज़िट का समय ख़त्म होने के बाद, %@ पर भेजा जा सकता है। अभी भेजने पर इस मैसेज में सिर्फ़ देखभाल का टेक्स्ट होगा।",
-   "يمكن إرسال رابط تسجيل الحضور بعد انتهاء وقت الزيارة، في %@. إذا أُرسلت الرسالة الآن، فستحمل نص العناية فقط."
+   "The check-in link can go once the visit ends, at %@. If you send now, the message goes without it.",
+   "O link do check-in só pode ir quando o atendimento terminar, às %@. Se você enviar agora, a mensagem vai sem ele.",
+   "O link do check-in só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele.",
+   "El enlace del check-in solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él.",
+   "El enlace de seguimiento solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él.",
+   "Il link per il check-in può partire solo a fine visita, alle %@. Se invii ora, il messaggio parte senza.",
+   "Le lien pour donner des nouvelles ne peut partir qu'à la fin de la visite, à %@. Si vous envoyez maintenant, le message part sans ce lien.",
+   "Der Link für die Rückmeldung kann erst mit, wenn der Termin um %@ endet. Sendest du jetzt, geht die Nachricht ohne ihn raus.",
+   "Check-in bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider.",
+   "Tautan check-in baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu.",
+   "चेक-इन लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।",
+   "لا يمكن إرسال رابط المتابعة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
   ],
   [
    "notification.closeDay.title",
    "Title of the evening local notification (JOURNEY-04) when the day still has visits nobody closed (completed, no-show or cancelled). Lock screen: never a name.",
    "Close your day",
-   "Feche o seu dia",
+   "Encerre o seu dia",
    "Feche o seu dia",
    "Cierra tu día",
    "Cierra tu día",
@@ -488,8 +488,8 @@
     "other": "%lld visits to close or record."
    },
    {
-    "one": "%lld atendimento para fechar ou registrar.",
-    "other": "%lld atendimentos para fechar ou registrar."
+    "one": "%lld atendimento para encerrar ou registrar.",
+    "other": "%lld atendimentos para encerrar ou registrar."
    },
    {
     "one": "%lld atendimento por fechar ou registar.",
@@ -508,8 +508,8 @@
     "other": "%lld visite da chiudere o registrare."
    },
    {
-    "one": "%lld visite à clôturer ou à enregistrer.",
-    "other": "%lld visites à clôturer ou à enregistrer."
+    "one": "%lld visite à clôturer ou à compléter.",
+    "other": "%lld visites à clôturer ou à compléter."
    },
    {
     "one": "%lld Besuch abzuschließen oder einzutragen.",
@@ -528,6 +528,22 @@
    {
     "*": "زيارات للإغلاق أو التسجيل: %lld"
    }
+  ],
+  [
+   "quickReplies.default.comeBack.text.v1",
+   "Previous wording of the Come back reply, kept so a reply she never edited upgrades; never shown",
+   "Hi {name}! It has been a while since your {service}. I have a few openings this month. Want me to save a time? {link}",
+   "Oi, {name}! Já faz um tempo desde seu último atendimento de {service}. Tenho alguns horários livres neste mês. Quer que eu reserve um para você? {link}",
+   "Olá, {name}! Já passou algum tempo desde a sua última sessão de {service}. Tenho algumas vagas este mês. Quer que lhe guarde uma hora? {link}",
+   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos horarios libres este mes. ¿Quieres que te aparte uno? {link}",
+   "¡Hola, {name}! Ha pasado un tiempo desde tu última cita de {service}. Tengo algunos huecos libres este mes. ¿Quieres que te reserve uno? {link}",
+   "Ciao {name}! È passato un po' dall'ultimo appuntamento per {service}. Ho qualche posto libero questo mese. Vuoi che ti tenga da parte un orario? {link}",
+   "Bonjour {name} ! Cela fait un moment depuis votre dernier rendez-vous pour {service}. J'ai quelques créneaux libres ce mois-ci. Souhaitez-vous que je vous en réserve un ? {link}",
+   "Hallo {name}! Ihr letzter Termin für {service} ist schon eine Weile her. Ich habe diesen Monat noch ein paar freie Termine. Soll ich Ihnen einen reservieren? {link}",
+   "Merhaba {name}! {service} randevunuzun üzerinden epey zaman geçti. Bu ay birkaç boş saatim var. Sizin için bir saat ayırmamı ister misiniz? {link}",
+   "Halo {name}! Sudah cukup lama sejak janji temu {service} terakhir Anda. Bulan ini saya punya beberapa slot kosong. Mau saya simpankan satu waktu? {link}",
+   "नमस्ते {name}! आपके पिछले {service} अपॉइंटमेंट को काफ़ी समय हो गया है। इस महीने मेरे पास कुछ समय खाली हैं। क्या मैं आपके लिए एक समय रोक दूँ? {link}",
+   "مرحبًا {name}! مضى وقت منذ موعد {service} الأخير. لدي بعض المواعيد المتاحة هذا الشهر. هل أحجز لك موعدًا؟ {link}"
   ]
  ]
 }
