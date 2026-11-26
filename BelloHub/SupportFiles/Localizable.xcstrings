@@ -2000,13 +2000,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We let each of those clients know by e-mail, if they gave one."
+            "value" : "We let each of those clients know by email, if they gave one."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "We let each of those clients know by e-mail, if they gave one."
+            "value" : "We let each of those clients know by email, if they gave one."
           }
         },
         "es" : {
@@ -2042,13 +2042,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kami memberi tahu lewat e-mail setiap klien yang memberikan alamat e-mail."
+            "value" : "Kami memberi tahu lewat email setiap klien yang memberikan alamat email."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avvisiamo via e-mail ogni cliente che ne ha lasciata una."
+            "value" : "Avvisiamo via email ogni cliente che ne ha lasciata una."
           }
         },
         "pt-BR" : {
@@ -23750,7 +23750,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio, extra o accompagnatori si vede anche lì. Se il cliente ha lasciato l’e-mail, gli inviamo un avviso."
+            "value" : "Questo appuntamento è sulla tua pagina di prenotazione, quindi il cambio di servizio, extra o accompagnatori si vede anche lì. Se il cliente ha lasciato l’email, gli inviamo un avviso."
           }
         },
         "pt-BR" : {
@@ -33254,13 +33254,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nothing is booked. If %@ gave an e-mail, we send them a link to choose another time."
+            "value" : "Nothing is booked. If %@ gave an email, we send them a link to choose another time."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nothing is booked. If %@ gave an e-mail, we send them a link to choose another time."
+            "value" : "Nothing is booked. If %@ gave an email, we send them a link to choose another time."
           }
         },
         "es" : {
@@ -33296,13 +33296,13 @@
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tidak ada yang dipesan. Jika %@ memberikan e-mail, kami kirimkan tautan untuk memilih waktu lain."
+            "value" : "Tidak ada yang dipesan. Jika %@ memberikan email, kami kirimkan tautan untuk memilih waktu lain."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non viene prenotato nulla. Se %@ ha lasciato un’e-mail, inviamo un link per scegliere un altro orario."
+            "value" : "Non viene prenotato nulla. Se %@ ha lasciato un’email, inviamo un link per scegliere un altro orario."
           }
         },
         "pt-BR" : {
@@ -115568,7 +115568,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "E-mail"
+            "value" : "Email"
           }
         },
         "pt-BR" : {
@@ -116018,7 +116018,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "L'e-mail non è valida"
+            "value" : "L'email non è valida"
           }
         },
         "pt-BR" : {
@@ -120350,7 +120350,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Senza nome, oppure con un telefono o un'e-mail non validi."
+            "value" : "Senza nome, oppure con un telefono o un'email non validi."
           }
         },
         "pt-BR" : {
@@ -140198,85 +140198,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تبقى سجلاتك مختومة على هذا iPhone. لفتحها، يلزم تسجيل الدخول مجددًا بمعرّف Apple نفسه."
+            "value" : "تبقى سجلاتك مختومة على هذا iPhone. لفتحها، يلزم تسجيل الدخول مجددًا بحساب Apple نفسه."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Daten bleiben versiegelt auf diesem iPhone. Melde dich mit derselben Apple-ID wieder an, um sie zu öffnen."
+            "value" : "Deine Daten bleiben versiegelt auf diesem iPhone. Melde dich mit demselben Apple Account wieder an, um sie zu öffnen."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple ID to open them."
+            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple Account to open them."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple ID to open them."
+            "value" : "Your records stay sealed on this iPhone. Sign in again with the same Apple Account to open them."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus fichas se quedan selladas en este iPhone. Vuelve a iniciar sesión con el mismo ID de Apple para abrirlas."
+            "value" : "Tus fichas se quedan selladas en este iPhone. Vuelve a iniciar sesión con la misma Cuenta de Apple para abrirlas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con el mismo Apple ID para abrirlos."
+            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con la misma Cuenta de Apple para abrirlos."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con el mismo Apple ID para abrirlos."
+            "value" : "Tus registros se quedan sellados en este iPhone. Vuelve a iniciar sesión con la misma Cuenta de Apple para abrirlos."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vos données restent scellées sur cet iPhone. Reconnectez-vous avec le même identifiant Apple pour les ouvrir."
+            "value" : "Vos données restent scellées sur cet iPhone. Reconnectez-vous avec le même compte Apple pour les ouvrir."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके रिकॉर्ड इस iPhone पर सील रहते हैं। उन्हें खोलने के लिए उसी Apple ID से फिर साइन इन करें।"
+            "value" : "आपके रिकॉर्ड इस iPhone पर सील रहते हैं। उन्हें खोलने के लिए उसी Apple खाते से फिर साइन इन करें।"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Catatan kamu tetap tersegel di iPhone ini. Masuk lagi dengan Apple ID yang sama untuk membukanya."
+            "value" : "Catatan kamu tetap tersegel di iPhone ini. Masuk lagi dengan Akun Apple yang sama untuk membukanya."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I tuoi dati restano sigillati su questo iPhone. Accedi di nuovo con lo stesso ID Apple per aprirli."
+            "value" : "I tuoi dati restano sigillati su questo iPhone. Accedi di nuovo con lo stesso Account Apple per aprirli."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Suas fichas continuam seladas neste iPhone. Entre de novo com o mesmo ID Apple para abri-las."
+            "value" : "Suas fichas continuam seladas neste iPhone. Entre de novo com a mesma Conta Apple para abri-las."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os seus registos continuam selados neste iPhone. Inicie sessão novamente com o mesmo ID Apple para os abrir."
+            "value" : "Os seus registos continuam selados neste iPhone. Inicie sessão novamente com a mesma Conta Apple para os abrir."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kayıtlarınız bu iPhone’da mühürlü kalır. Onları açmak için aynı Apple Kimliği ile yeniden oturum açın."
+            "value" : "Kayıtlarınız bu iPhone’da mühürlü kalır. Onları açmak için aynı Apple Hesabı ile yeniden oturum açın."
           }
         }
       }
@@ -177308,7 +177308,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dopo la prenotazione ricevi un link personale nella pagina di conferma e via e-mail. Usalo quando vuoi per annullare o spostare l'appuntamento. Nessuna app né password."
+            "value" : "Dopo la prenotazione ricevi un link personale nella pagina di conferma e via email. Usalo quando vuoi per annullare o spostare l'appuntamento. Nessuna app né password."
           }
         },
         "pt-BR" : {
@@ -261830,13 +261830,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In the confirmation e-mail and page, their personal link, the calendar file and your messages."
+            "value" : "In the confirmation email and page, their personal link, the calendar file and your messages."
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "In the confirmation e-mail and page, their personal link, the calendar file and your messages."
+            "value" : "In the confirmation email and page, their personal link, the calendar file and your messages."
           }
         },
         "es" : {
@@ -261878,7 +261878,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nell'e-mail e nella pagina di conferma, nel loro link personale, nel file del calendario e nei tuoi messaggi."
+            "value" : "Nell'email e nella pagina di conferma, nel loro link personale, nel file del calendario e nei tuoi messaggi."
           }
         },
         "pt-BR" : {

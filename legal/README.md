@@ -36,7 +36,7 @@ less than the law needs in the market. When the code changes one of them, the te
 1. **Roles.** The professional is the controller of the client data; Bello Hub is the processor for the booking data it
    hosts and the controller of the professional's own account.
 2. **Where the records live.** Health answers, forms, consent records (with photos or files of paper versions, D60),
-   notes, allergies, photos and recordings live on the professional's iPhone, the sensitive parts encrypted with a key in
+   notes, allergies and photos (no recordings in v1: voice notes deferred, D53) live on the professional's iPhone, the sensitive parts encrypted with a key in
    her iCloud Keychain. **No iCloud copy**: the vault's CloudKit sync is off (`BelloHub/Managers/Persistence/VaultContainerFactory.swift`).
    The vault store is part of her own iPhone backup (PRIV-01), which is how records reach a new iPhone; Bello Hub keeps
    no copy and the servers never hold them readable. If iCloud sync is ever turned on, one sentence is added to the

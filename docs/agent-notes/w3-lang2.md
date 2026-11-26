@@ -63,3 +63,41 @@ from the LANG_PENDING key. Outside the checks, not changed: docs/store/tr.md "pr
 w3-lang), docs/store/README.md "Apple ID (App Store id)" (App Store Connect's own field name for the app's id), the hi
 2026-10 consent drafts' उपचार (consents not produced, D55; history), Swift doc and translator comments saying Apple ID
 (not visible).
+
+## Fourth pass (2026-11-26, after flow/w3-entry merged)
+
+- **LANG-04 applied:** more.signOut.confirmMessage in s3-shell.json, the 12 values of the "Apply after w3-entry" table
+  above; `LANG_PENDING` is empty again.
+- **LANG-06 "email"** (glossary row "email", docs/07 §4.5): en, en-GB, it, id *email*; pt-BR, pt-PT, fr *e-mail*; de
+  *E-Mail*; es, es-MX, es-419 *correo*; tr *e-posta*; hi *ईमेल*; ar *البريد الإلكتروني*. Checked by `LANG-06` rules in
+  scripts/check-strings.py (app, booking pages, e-mails, legal).
+
+| Place | Key | Before | After |
+|---|---|---|---|
+| w3-entry.json | bookingRequest.decline.confirmMessage (en) | If %@ gave an e-mail, … | If %@ gave an email, … |
+| w3-entry.json | bookingRequest.decline.confirmMessage (it) | Se %@ ha lasciato un’e-mail, … | Se %@ ha lasciato un’email, … |
+| w3-entry.json | bookingRequest.decline.confirmMessage (id) | Jika %@ memberikan e-mail, … | Jika %@ memberikan email, … |
+| w3-entry.json | account.delete.upcoming.message (en) | …know by e-mail, if they gave one. | …know by email, if they gave one. |
+| w3-entry.json | account.delete.upcoming.message (it) | Avvisiamo via e-mail … | Avvisiamo via email … |
+| w3-entry.json | account.delete.upcoming.message (id) | …lewat e-mail … alamat e-mail. | …lewat email … alamat email. |
+| client-messages-location.json | workplace.visibility.confirmed.detail (en) | In the confirmation e-mail and page, … | In the confirmation email and page, … |
+| client-messages-location.json | workplace.visibility.confirmed.detail (it) | Nell'e-mail e nella pagina … | Nell'email e nella pagina … |
+| flow-work.json | appointmentEdit.service.onPage (it) | …ha lasciato l’e-mail… | …ha lasciato l’email… |
+| s4-import.json | import.field.email (pt-BR, pt-PT, it, fr) | Email, Email, E-mail, Email | E-mail, E-mail, Email, E-mail |
+| s4-import.json | import.issue.invalidEmail (it) | L'e-mail non è valida | L'email non è valida |
+| s4-import.json | import.result.malformed.detail (it) | …un'e-mail non validi. | …un'email non validi. |
+| s5-booking.json | policy.rule.personalLink (it) | …e via e-mail. | …e via email. |
+| web it.json | bk10.sentText, bk9.attend.confirmEmail, bk9.attend.err.emailMismatch, cl3.sentText, cl9.doneAskedText | e-mail | email |
+| legal it 2026-11 | terms-dpa (5), privacy-policy (11), client-notice (5), data-requests (2) | e-mail / l'e-mail | email / l'email |
+
+  The e-mail templates already followed the rule (only code comments say e-mail).
+- **Privacy policy 2026-11, no recordings (D53, PRIV-05)**, all 14 localizations, the list of what she keeps:
+  en/en-GB "notes, allergies, treatment photos and recordings." -> "notes, allergies and treatment photos."; pt-BR
+  "fotos e gravações dos atendimentos" -> "e fotos dos atendimentos"; pt-PT "fotografias e gravações dos tratamentos" ->
+  "e fotografias dos tratamentos"; es/es-MX/es-419 "fotos y grabaciones de los tratamientos" -> "y fotos de los
+  tratamientos"; it "foto e registrazioni dei trattamenti" -> "e foto dei trattamenti"; fr "photos et enregistrements
+  des soins" -> "et photos des soins"; de "Behandlungsfotos und Aufnahmen" -> "und Behandlungsfotos"; tr "işlem
+  fotoğrafları ve ses kayıtları" -> "ve işlem fotoğrafları"; id "foto dan rekaman perawatan" -> "dan foto perawatan"
+  (PUEBI comma before dan); hi "ट्रीटमेंट की फ़ोटो और रिकॉर्डिंग" -> "और ट्रीटमेंट की फ़ोटो"; ar "وصور الجلسات وتسجيلاتها" ->
+  "وصور الجلسات". legal/README.md facts item 2 says the same. Bundled copies re-synced. A LEGAL-FACT rule in
+  scripts/check-legal-status.py fails if a recording comes back in any localization.
