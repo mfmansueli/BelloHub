@@ -15,16 +15,8 @@ enum AccessibilityFindings {
 
     /// F1: Home, Calendar, Alerts and the visit screens they open.
     private static let homeCalendarAlerts: [KnownFinding] = [
-        KnownFinding(
-            id: "F1-01", screen: "day|week|calendar row", rule: "label.emptyLabel",
-            sizes: [CGSize(width: 38, height: 36), CGSize(width: 43, height: 36)]
-        ),
         KnownFinding(id: "F1-02", screen: "week", rule: "reach", element: "calendar.visit."),
-        KnownFinding(id: "F1-03", screen: "running late", rule: "hitRegion|reach", element: "runningLate.tell."),
-        KnownFinding(
-            id: "F1-04", screen: "queue", rule: "label.emptyLabel",
-            sizes: [CGSize(width: 44, height: 44), CGSize(width: 43, height: 44)]
-        )
+        KnownFinding(id: "F1-03", screen: "running late", rule: "hitRegion|reach", element: "runningLate.tell.")
     ]
 
     /// F2: Clients, the client record, More and onboarding.
@@ -36,10 +28,6 @@ enum AccessibilityFindings {
         ),
         KnownFinding(id: "F2-04", screen: "signIn", rule: "dynamicType", element: "hub", largestTextOnly: true),
         KnownFinding(id: "F2-05", screen: "edit", rule: "hitRegion|reach", element: "clientEdit.birthdayClearButton"),
-        KnownFinding(id: "F2-06", screen: "edit", rule: "label.emptyLabel", sizes: [CGSize(width: 115, height: 52)]),
-        KnownFinding(
-            id: "F2-07", screen: "profile|record ", rule: "label.emptyLabel", sizes: [CGSize(width: 48, height: 36)]
-        ),
         KnownFinding(
             id: "F2-08", screen: "record information", rule: "reach",
             element: "clientProfile.knowledgeEditButton|clientRecord.info.editDetails|clientRecord.info.book"

@@ -34,7 +34,8 @@ Fixtures come from the prototype demo data (`design/PROTOTYPE-NOTES.md`). Fake s
   (44 pt, 24 pt on the week grid, 56 pt in the treatment flow) and a header check over one snapshot of the screen.
   Every suite walks `en`, `pt-BR`, `de`, `ar`, `hi` (`AuditRun`). A finding fails unless
   `AccessibilityFindings` lists it with its row of `docs/plans/accessibility-findings.md`;
-  `TEST_RUNNER_AUDIT_REPORT=1` prints every finding as an `A11Y-FINDING` line and fails nothing.
+  `TEST_RUNNER_AUDIT_REPORT=1` prints every finding as an `A11Y-FINDING` line and fails nothing;
+  `scripts/accessibility-report.py <bundle>` groups them by screen, rule and element.
   `LargerTextUITests` (main action in reach at AX5, text at least doubles) and `CommonTasksAccessibilityUITests` (T3,
   T4, T5, T7, T9 under every display hook, taps and menus only) run in `Full`; `AccessibilityAuditRulesTests` proves
   the rules without launching the app. `scripts/check-accessibility.sh` (in `test.sh fast` and `check-warnings.sh`)

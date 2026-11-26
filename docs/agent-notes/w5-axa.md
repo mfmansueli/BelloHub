@@ -15,8 +15,8 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 | Deeper large text (P9): `LargerTextUITests` | done | second commit | probe run: 5 of 6 green, Add client reach was the toolbar capsule (fixed in the check) |
 | `CommonTasksAccessibilityUITests` | done | second commit | probe with `-uiDark`: 4 of 5 green, T7 a focus race in `type(_:intoField:)` (fixed: second tap) |
 | `scripts/check-accessibility.sh` in `test.sh fast`, `check-warnings.sh`; baseline `scripts/accessibility-baseline.txt` | done | second commit | `--self-test` |
-| `scripts/accessibility-report.py` (groups the `A11Y-FINDING` lines of a bundle) | done | | |
-| Findings list for F1 and F2 (docs/plans/accessibility-findings.md) | in progress | | |
+| `scripts/accessibility-report.py` (groups the `A11Y-FINDING` lines of a bundle, or of a stopped run's staged output) | done | | |
+| Findings list for F1 and F2: docs/plans/accessibility-findings.md (F1-02, F1-03; F2-01..05, F2-08..18; D-01; four withdrawn), the same ids in `AccessibilityFindings.known` | done | | report runs 1 and 2 (all 17 suites, five localizations, both sizes) |
 
 ## Decisions
 
@@ -38,9 +38,26 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 - **Arabic and Devanagari**: the clipped-text audit used to skip any label with one letter of those scripts. Now only
   the heuristic's forecast ("may be clipped at larger sizes", measured with Latin metrics) is left; a report that the
   text is cut now fails in every script.
-- **Voice Control rule** ("a button's label starts with its visible text") only reads child texts of 4+ characters:
-  initials ("MS"), weekday abbreviations ("seg") and day numbers are spelled out in the label on purpose. SwiftUI
-  merges most buttons' children, so the rule sees few buttons; the device pass (H23 step 2) covers the rest.
+- **Voice Control rule is WCAG 2.5.3 "contains"** (`labelInName`), not "starts with": the composed labels say the
+  client's name first on purpose (a visit block reads "Julia Mendes, Deep Cleansing, 10:30"), and "starts with" is
+  only the WCAG advice. It reads child texts of 4+ characters only (initials, day numbers), ignoring case,
+  punctuation, isolates and direction marks. SwiftUI merges most buttons' children, so the rule sees few buttons; the
+  device pass (H23 step 2) covers the rest.
+- **What the system draws is left out of the reach check, never out of the audit**: bar items, segments, switches
+  (and the knob inside a labelled switch), steppers, fields, compact date and time pickers, the sheet grabber and the
+  reorder grip (found by shape: 100 x 24 centred; 20-30 pt wide, a row tall, at an edge, no identifier). Links that are
+  addresses in a sentence (WCAG 2.5.8 inline exception). Apple's hit-region audit still measures all of them.
+- **Menu pickers stay findings** (F2-09, F2-16): the system draws them as 34 pt capsules and the hit-region audit
+  accepts them, but the plan holds every control to 44 pt; they are listed by identifier, so a new one fails.
+- **"Partially unsupported" Dynamic Type at the default size** (F2-11) is listed, not dismissed: it looks like the
+  heuristic (the same rows are not reported at AX5 and the S12 walk measured one growing), but each needs a look.
+- **A known finding matches by screen, rule, element prefix, size, detail and localization**, each with "|"
+  alternatives, so an unnamed toolbar item is told apart from a new unnamed button by its size.
+- **The design catalog's Dynamic Type audit is off**: the catalog pins its own text size (its size switch).
+- **Avatar initials** (one to three capitals in a square of at most 64 pt) may keep their size: `View+FixedAvatarText`
+  caps them on purpose so they fit the circle.
+- **Report runs stay under two hours each**: a detached command is stopped at two hours, and a stopped run leaves no
+  action log; `accessibility-report.py` then reads the runners' output under the bundle's `Staging/`.
 - **Audit localizations everywhere**: Account (was `en`, `ar`), the time-zone notice (was `en`, `pt-BR`) and the S12
   walk (default was `en`, `pt-BR`; Full still runs it in `en` only through `AUDIT_PLAN_LOCALES`) now use `AuditRun`.
 - **`check-accessibility.sh` baseline** fails on a new offender and on a stale line, so the list only shrinks; AX-M owns
@@ -56,6 +73,11 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
 - `docs/13-TESTING-QUALITY.md` section 3: the shared audit and the gate.
 - `BelloHubUITests/Support/XCUIApplication+Onboarding.swift` (mine, Support): `type(_:intoField:)` taps again when
   the first tap gave no focus.
+- `BelloHubUITests/Support/XCUIApplication+Records.swift` (Support): `chooseRecordMenuItem` scrolls the menu at AX5
+  (Export was below the fold, RecordAudit at AX5 failed on it).
+- `BelloHubUITests/Support/XCUIApplication+Clients.swift` (Support): `waitForClientRow`, used by ClientsAudit and the
+  S12 walk at AX5, where the cards above the lazy list push every row out of the tree.
+- `docs/plans/accessibility-findings.md` (new): the F1, F2 and D findings.
 
 ## Keys for the copywriter
 
