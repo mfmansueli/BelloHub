@@ -58,6 +58,7 @@ struct CalendarPreviewHost<Content: View>: View {
                     .environment(world.timeBlocks)
                     .environment(world.bookingSetup)
                     .environment(MessageService(vault: world.vault))
+                    .environment(ToastService())
             } else {
                 ProgressView()
             }

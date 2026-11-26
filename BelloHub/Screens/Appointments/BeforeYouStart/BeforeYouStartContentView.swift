@@ -17,9 +17,12 @@ struct BeforeYouStartContentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
-    init(appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService) {
+    init(
+        appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
+        toasts: ToastService
+    ) {
         _viewModel = State(initialValue: BeforeYouStartViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, toasts: toasts
         ))
     }
 

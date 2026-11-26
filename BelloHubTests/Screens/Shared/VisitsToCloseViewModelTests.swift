@@ -23,6 +23,24 @@ struct VisitsToCloseViewModelTests {
         #expect(model.errorMessage == nil && model.closingIDs.isEmpty)
     }
 
+    @Test("Mark completed raises Visit completed with Undo, and Undo reopens the visit (W33)")
+    func completeOffersUndo() async throws {
+        let service = AppointmentService(repository: InMemoryClientRecordRepository())
+        let visit = makeAppointment(clientID: UUID(), daysFromNow: -1, status: .booked)
+        try await service.book(visit)
+        let toasts = ToastProbe()
+        // Within the undo window: the visit was closed a minute ago.
+        let model = VisitsToCloseViewModel(appointments: service, toasts: toasts.service, now: { TestClock.now })
+
+        await model.completeAsync(visit.id)
+
+        #expect(toasts.current?.message == AgendaToast.visitCompleted)
+        #expect(toasts.current?.action?.title == .undo)
+        toasts.tapAction()
+        #expect(await Wait.untilMain { toasts.current?.message == AgendaToast.reopened })
+        #expect(try await service.appointment(id: visit.id)?.status == .booked)
+    }
+
     @Test("A calendar that cannot be written says so, and the error can be dismissed")
     func failure() async {
         let model = VisitsToCloseViewModel(

@@ -50,19 +50,22 @@ final class EditAppointmentViewModel {
     private let appointments: AppointmentService
     private let vault: VaultService
     private let clientLinks: ClientLinkService?
+    private let toasts: ToastService
     private let timeZoneID: String
     private let locale: String?
     private let now: @Sendable () -> Date
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService,
-        clientLinks: ClientLinkService? = nil, timeZoneID: String = TimeZone.current.identifier,
-        locale: String? = nil, now: @escaping @Sendable () -> Date = { Date() }
+        clientLinks: ClientLinkService? = nil, toasts: ToastService = ToastService(),
+        timeZoneID: String = TimeZone.current.identifier, locale: String? = nil,
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.appointmentID = appointmentID
         self.appointments = appointments
         self.vault = vault
         self.clientLinks = clientLinks
+        self.toasts = toasts
         self.timeZoneID = timeZoneID
         self.locale = locale
         self.now = now
@@ -179,6 +182,17 @@ final class EditAppointmentViewModel {
             if saved.manualBookingSyncIssue != nil {
                 clientLinks?.retryManualBooking(id: appointmentID, timeZoneID: timeZoneID, locale: locale)
             }
+            // The sheet closes on save: the pill lands on the appointment beneath (W21). A new service on a link visit
+            // reaches the booking site, which e-mails the client (`updateBookingByOwner`), so the pill says so.
+            let tellsClient: Bool
+            if let before = appointment, case .serviceChanged? = LinkVisitChange.change(from: before, to: saved) {
+                tellsClient = true
+            } else {
+                tellsClient = false
+            }
+            toasts.showOnReturn(
+                tellsClient ? AgendaToast.savedClientTold : AgendaToast.saved, kind: tellsClient ? .sent : .done
+            )
             appointment = saved
             didSave = true
             return true

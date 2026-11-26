@@ -54,6 +54,7 @@ final class BlockTimeViewModel {
     private let bookingSetup: BookingSetupService
     private let vault: VaultService
     private let messages: MessageService?
+    private let toasts: ToastService
     private let business: AgendaBusinessContext?
     private let timeZoneID: String
     private let now: @Sendable () -> Date
@@ -62,9 +63,11 @@ final class BlockTimeViewModel {
         day: Date?, timeZoneID: String, firstWeekday: Int = 2,
         appointments: AppointmentService, timeBlocks: TimeBlockService, bookingSetup: BookingSetupService,
         vault: VaultService, messages: MessageService? = nil, business: AgendaBusinessContext? = nil,
-        editing: TimeBlock? = nil, now: @escaping @Sendable () -> Date = { Date() }
+        editing: TimeBlock? = nil, toasts: ToastService = ToastService(),
+        now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.editing = editing
+        self.toasts = toasts
         let days = CalendarDays(timeZone: TimeZone(identifier: timeZoneID) ?? .current, firstWeekday: firstWeekday)
         self.days = days
         self.timeZoneID = timeZoneID
@@ -241,14 +244,12 @@ final class BlockTimeViewModel {
         let affected = BlockPlanner.affected(by: blocks, appointments: appointments)
         do {
             try await timeBlocks.block(blocks)
-            // The changed block replaces the one she opened: written first, so a failure never loses her time off.
-            if let editing { try await timeBlocks.removeBlock(id: editing.id) }
         } catch {
-            saveErrorMessage = String(interface: LocalizedStringResource(
-                "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
-            ))
+            saveErrorMessage = Self.nothingChangedMessage
             return false
         }
+        // The changed block replaces the one she opened: written first, so a failure never loses her time off.
+        guard await replaceEdited(with: blocks) else { return false }
         var outcome = Outcome(blockedDays: blocks.count, cancelled: [], failedCancellations: 0, kept: affected)
         if visitChoice == .cancelAndInvite {
             outcome.kept = []
@@ -271,6 +272,33 @@ final class BlockTimeViewModel {
 
     func dismissSaveError() {
         saveErrorMessage = nil
+    }
+
+    private static var nothingChangedMessage: String {
+        String(interface: LocalizedStringResource(
+            "blockTime.error.save", defaultValue: "We could not block this time. Nothing was changed. Try again."
+        ))
+    }
+
+    /// W03: the old block could not be removed after the new one was written. The new one is taken back so "Nothing
+    /// was changed" stays true; if that fails too, she is told both blocks are there (it used to say nothing changed).
+    private func replaceEdited(with blocks: [TimeBlock]) async -> Bool {
+        guard let editing else { return true }
+        do {
+            try await timeBlocks.removeBlock(id: editing.id)
+            return true
+        } catch {
+            do {
+                for block in blocks { try await timeBlocks.removeBlock(id: block.id) }
+                saveErrorMessage = Self.nothingChangedMessage
+            } catch {
+                saveErrorMessage = String(interface: LocalizedStringResource(
+                    "blockTime.error.oldKept",
+                    defaultValue: "The new time is blocked, but the old block is still there. Remove it from Blocks."
+                ))
+            }
+            return false
+        }
     }
 
     /// "Remove block" in edit mode: the time can be booked again.
@@ -301,7 +329,11 @@ final class BlockTimeViewModel {
     /// Opens the chat of one cancelled client with the cancellation message ready (the same text as 3.5 Cancel); she
     /// reads it and presses send.
     func tellAsync(_ visit: Appointment) async {
-        guard let messages, let business, let client = clients[visit.clientID] else { return }
+        guard let messages, let business, let client = clients[visit.clientID] else {
+            // W05: the client is gone (deleted, merged): say it instead of doing nothing.
+            toasts.show(AgendaToast.chatFailed, kind: .problem)
+            return
+        }
         let link = bookingSetup.setup.slug.map { BookingLink(slug: $0).messageText }
         let text = AppointmentMessageComposer.text(
             for: .cancelled,
@@ -312,8 +344,15 @@ final class BlockTimeViewModel {
             text: text, to: client.id, phoneE164: client.phoneE164,
             template: AppointmentMessageKind.cancelled.logTemplate, preferred: business.preferredChannel, now: now()
         )
-        opened.insert(visit.id)
-        if case .needsShareSheet(let shared) = outcome { share = SharePayload(text: shared) } else { share = nil }
+        // W05: "Opened" only when a chat app opened; the share card is not a chat yet (it was a false success).
+        switch outcome {
+        case .opened:
+            opened.insert(visit.id)
+            share = nil
+            toasts.announce(AgendaToast.chatOpened, haptic: true)
+        case .needsShareSheet(let shared):
+            share = SharePayload(text: shared)
+        }
     }
 
     // MARK: - Private

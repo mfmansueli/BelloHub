@@ -10,10 +10,12 @@ import Testing
 @Suite("RunningLateViewModel")
 @MainActor
 struct RunningLateViewModelTests {
-    private func makeModel(_ store: AppointmentTestStore, visitID: UUID) -> RunningLateViewModel {
+    private func makeModel(
+        _ store: AppointmentTestStore, visitID: UUID, toasts: ToastProbe = ToastProbe()
+    ) -> RunningLateViewModel {
         RunningLateViewModel(
             appointmentID: visitID, appointments: store.appointments, vault: store.vault, profile: store.profile,
-            setup: store.setup, messages: store.messages, now: { [now = store.now] in now }
+            setup: store.setup, messages: store.messages, toasts: toasts.service, now: { [now = store.now] in now }
         )
     }
 
@@ -40,7 +42,8 @@ struct RunningLateViewModelTests {
     func tellOpensOneChat() async throws {
         let store = await AppointmentTestStore()
         let anchor = await store.save(hoursFromNow: 1)
-        let model = makeModel(store, visitID: anchor.id)
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: anchor.id, toasts: toasts)
         await model.loadAsync()
         model.delay = 20
         let recipient = try #require(model.recipients.first)
@@ -49,6 +52,7 @@ struct RunningLateViewModelTests {
 
         #expect(model.opened == [anchor.id])
         #expect(store.sender.opened.count == 1)
+        #expect(toasts.lastLine == AgendaToast.chatOpened)
         #expect(model.share == nil)
         #expect(try await store.visit(anchor.id)?.startsAt == anchor.startsAt)
     }
@@ -66,7 +70,8 @@ struct RunningLateViewModelTests {
         await model.tellAsync(recipient)
 
         #expect(model.share?.text.isEmpty == false)
-        #expect(model.opened.contains(anchor.id))
+        // W29: the share card is not an open chat, so the row does not say "Opened".
+        #expect(!model.opened.contains(anchor.id))
         model.dismissShare()
         #expect(model.share == nil)
     }

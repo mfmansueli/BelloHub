@@ -14,6 +14,7 @@ struct AppointmentView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var setup
+    @Environment(ToastService.self) private var toasts
 
     init(appointmentID: UUID) {
         self.appointmentID = appointmentID
@@ -21,7 +22,8 @@ struct AppointmentView: View {
 
     var body: some View {
         AppointmentContentView(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
+            toasts: toasts
         )
     }
 }

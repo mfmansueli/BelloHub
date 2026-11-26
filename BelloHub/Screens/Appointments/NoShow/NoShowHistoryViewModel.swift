@@ -32,15 +32,17 @@ final class NoShowHistoryViewModel {
     private let setup: BookingSetupService
     /// Where "Allow online booking again" goes on the server (`BookingSyncService`); nil without a booking server.
     private let onlineBooking: (any OnlineBookingSwitching)?
+    private let toasts: ToastService
     private let now: @Sendable () -> Date
 
     init(
         clientID: UUID, vault: VaultService, appointments: AppointmentService, profile: ProfileService,
         setup: BookingSetupService, onlineBooking: (any OnlineBookingSwitching)? = nil,
-        now: @escaping @Sendable () -> Date = { Date() }
+        toasts: ToastService = ToastService(), now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.clientID = clientID
         self.onlineBooking = onlineBooking
+        self.toasts = toasts
         self.vault = vault
         self.appointments = appointments
         self.profile = profile
@@ -108,6 +110,8 @@ final class NoShowHistoryViewModel {
             didReset = false
             await loadAsync()
             actionErrorMessage = nil
+            // W26: the chip changes in place; VoiceOver hears it.
+            toasts.announce(AgendaToast.forgiven, haptic: true)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("noShowHistory.error.save"))
         }
@@ -119,7 +123,12 @@ final class NoShowHistoryViewModel {
     }
 
     func resetCountAsync() async {
-        guard !isWorking, var updated = client, let repository = vault.repository else { return }
+        guard !isWorking, var updated = client else { return }
+        guard let repository = vault.repository else {
+            // W27: the vault is closed (locked, unavailable): it used to do nothing.
+            toasts.show(AgendaToast.countResetFailed, kind: .problem)
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         updated.noShowCountResetAt = now()
@@ -131,6 +140,8 @@ final class NoShowHistoryViewModel {
             didReset = true
             await loadAsync()
             actionErrorMessage = nil
+            // W27: the notice says it in place; VoiceOver hears it.
+            toasts.announce(AgendaToast.countReset, haptic: true)
         } catch {
             actionErrorMessage = String(interface: LocalizedStringResource("noShowHistory.error.save"))
         }
@@ -138,7 +149,12 @@ final class NoShowHistoryViewModel {
 
     /// Sends "Allow online booking again" once more after the booking page refused it.
     func retryOnlineBooking() {
-        sendAllowAgain(phone: client?.phoneE164)
+        guard let phone = client?.phoneE164, !phone.isEmpty else {
+            // W28: online booking goes by phone number; without one the retry used to do nothing.
+            toasts.show(AgendaToast.needsPhone, kind: .problem)
+            return
+        }
+        sendAllowAgain(phone: phone)
     }
 
     func dismissActionError() {

@@ -14,6 +14,7 @@ struct RunningLateView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var setup
     @Environment(MessageService.self) private var messages
+    @Environment(ToastService.self) private var toasts
 
     init(appointmentID: UUID) {
         self.appointmentID = appointmentID
@@ -22,7 +23,7 @@ struct RunningLateView: View {
     var body: some View {
         RunningLateContentView(
             appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
-            messages: messages
+            messages: messages, toasts: toasts
         )
     }
 }

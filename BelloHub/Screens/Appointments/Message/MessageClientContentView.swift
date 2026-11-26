@@ -15,11 +15,11 @@ struct MessageClientContentView: View {
     init(
         appointmentID: UUID, suggested: BuiltInQuickReply? = nil, appointments: AppointmentService,
         vault: VaultService, profile: ProfileService, setup: BookingSetupService, messages: MessageService,
-        links: ClientLinkService
+        links: ClientLinkService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: MessageClientViewModel(
             appointmentID: appointmentID, suggested: suggested, appointments: appointments, vault: vault,
-            profile: profile, setup: setup, messages: messages, links: links
+            profile: profile, setup: setup, messages: messages, links: links, toasts: toasts
         ))
     }
 

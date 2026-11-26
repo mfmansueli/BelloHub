@@ -18,6 +18,7 @@ struct BlockTimeView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
     @Environment(MessageService.self) private var messages
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -25,7 +26,8 @@ struct BlockTimeView: View {
             viewModel: BlockTimeViewModel(
                 day: day, timeZoneID: settings.timeZoneID, firstWeekday: settings.firstWeekday,
                 appointments: appointments, timeBlocks: timeBlocks, bookingSetup: bookingSetup, vault: vault,
-                messages: messages, business: AgendaBusinessContext(profile: profile.profile), editing: editing
+                messages: messages, business: AgendaBusinessContext(profile: profile.profile), editing: editing,
+                toasts: toasts
             ),
             settings: settings
         )

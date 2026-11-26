@@ -20,10 +20,11 @@ struct AppointmentContentView: View {
 
     init(
         appointmentID: UUID, appointments: AppointmentService, vault: VaultService, profile: ProfileService,
-        setup: BookingSetupService
+        setup: BookingSetupService, toasts: ToastService
     ) {
         _viewModel = State(initialValue: AppointmentViewModel(
-            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup
+            appointmentID: appointmentID, appointments: appointments, vault: vault, profile: profile, setup: setup,
+            toasts: toasts
         ))
     }
 

@@ -29,20 +29,23 @@ extension View {
 
     /// Presents the sheet a `RecordSheet` names.
     func recordSheet(item: Binding<RecordSheet?>) -> some View {
-        sheet(item: item) { sheet in
-            switch sheet {
-            case .incident(let clientID, let appointmentID, let recordID, let prefill):
-                IncidentView(clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill)
-            case .incidentDetail(let clientID, let incidentID):
-                IncidentDetailView(clientID: clientID, incidentID: incidentID)
-            case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
-            case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
-            }
+        sheet(item: item) { sheet in recordSheetContent(sheet).toastHost(inPresentation: true) }
+    }
+
+    @ViewBuilder
+    private func recordSheetContent(_ sheet: RecordSheet) -> some View {
+        switch sheet {
+        case .incident(let clientID, let appointmentID, let recordID, let prefill):
+            IncidentView(clientID: clientID, appointmentID: appointmentID, recordID: recordID, prefill: prefill)
+        case .incidentDetail(let clientID, let incidentID):
+            IncidentDetailView(clientID: clientID, incidentID: incidentID)
+        case .exportRecord(let clientID): ExportRecordView(clientID: clientID)
+        case .organizePhotos(let clientID): OrganizePhotosView(clientID: clientID)
         }
     }
 
     /// Presents the treatment flow full screen.
     func treatmentFlow(item: Binding<TreatmentFlowRequest?>) -> some View {
-        fullScreenCover(item: item) { request in TreatmentFlowView(request: request) }
+        fullScreenCover(item: item) { request in TreatmentFlowView(request: request).toastHost(inPresentation: true) }
     }
 }

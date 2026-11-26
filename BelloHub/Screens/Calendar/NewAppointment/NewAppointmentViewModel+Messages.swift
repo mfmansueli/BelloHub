@@ -39,19 +39,25 @@ extension NewAppointmentViewModel {
 
     /// Opens WhatsApp with the confirmation message ready to send to the client.
     func sendConfirmationWhatsApp(messageText: String) async {
-        guard let client = selectedClient else { return }
-        confirmationOutcome = await messages.send(
-            text: messageText, to: client.id, phoneE164: client.phoneE164,
-            template: BuiltInQuickReply.confirm.rawValue, preferred: .whatsapp, now: now()
-        )
+        await sendConfirmation(messageText: messageText, preferred: .whatsapp)
     }
 
     /// Opens Messages (SMS / iMessage) with the confirmation message ready to send to the client.
     func sendConfirmationSMS(messageText: String) async {
-        guard let client = selectedClient else { return }
+        await sendConfirmation(messageText: messageText, preferred: .messages)
+    }
+
+    /// W08: the line under the message says the chat opened; VoiceOver hears it. A client gone since (deleted on
+    /// another screen) used to do nothing.
+    private func sendConfirmation(messageText: String, preferred: MessagingChannel) async {
+        guard let client = selectedClient else {
+            toasts.show(AgendaToast.chatFailed, kind: .problem)
+            return
+        }
         confirmationOutcome = await messages.send(
             text: messageText, to: client.id, phoneE164: client.phoneE164,
-            template: BuiltInQuickReply.confirm.rawValue, preferred: .messages, now: now()
+            template: BuiltInQuickReply.confirm.rawValue, preferred: preferred, now: now()
         )
+        if case .opened? = confirmationOutcome { toasts.announce(AgendaToast.chatOpened, haptic: true) }
     }
 }

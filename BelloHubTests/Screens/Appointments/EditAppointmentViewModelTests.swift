@@ -10,9 +10,11 @@ import Testing
 @Suite("EditAppointmentViewModel")
 @MainActor
 struct EditAppointmentViewModelTests {
-    private func makeModel(_ store: AppointmentTestStore, visitID: UUID) -> EditAppointmentViewModel {
+    private func makeModel(
+        _ store: AppointmentTestStore, visitID: UUID, toasts: ToastProbe = ToastProbe()
+    ) -> EditAppointmentViewModel {
         EditAppointmentViewModel(
-            appointmentID: visitID, appointments: store.appointments, vault: store.vault,
+            appointmentID: visitID, appointments: store.appointments, vault: store.vault, toasts: toasts.service,
             now: { [now = store.now] in now }
         )
     }
@@ -23,7 +25,8 @@ struct EditAppointmentViewModelTests {
         let service = Service(name: "Deep Cleansing", durationMinutes: 90)
         await store.repository.save(service)
         let visit = await store.save(hoursFromNow: 24)
-        let model = makeModel(store, visitID: visit.id)
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
         await model.loadAsync()
         #expect(model.phase == .editing && !model.canSave, "nothing changed yet")
 
@@ -35,6 +38,26 @@ struct EditAppointmentViewModelTests {
         #expect(stored.privateNote == "Bring the serum")
         #expect(stored.serviceName == "Deep Cleansing" && stored.totalMinutes == 90)
         #expect(model.didSave)
+        // W21: a visit made by hand tells nobody; the pill says it was saved.
+        #expect(toasts.current?.kind == .done)
+        #expect(toasts.current?.message == AgendaToast.saved)
+    }
+
+    @Test("A new service on a link visit says the client gets an email (W21)")
+    func linkVisitServiceChangeSaysTheClientIsTold() async throws {
+        let store = await AppointmentTestStore()
+        let service = Service(name: "Deep Cleansing", durationMinutes: 60)
+        await store.repository.save(service)
+        let visit = await store.save(hoursFromNow: 24, bookingID: "b2")
+        let toasts = ToastProbe()
+        let model = makeModel(store, visitID: visit.id, toasts: toasts)
+        await model.loadAsync()
+
+        model.serviceID = service.id
+        #expect(await model.saveAsync())
+
+        #expect(toasts.current?.kind == .sent)
+        #expect(toasts.current?.message == AgendaToast.savedClientTold)
     }
 
     @Test("A link visit can change its service (WORK-07), and its note is saved on the iPhone only")
