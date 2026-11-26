@@ -35,6 +35,13 @@ final class PublishingService {
     private(set) var lastPublishedAt: Date?
     /// The server account, after the first `ensureAccount` of this session.
     private(set) var account: AccountInfo?
+    /// A new id each time a publish that carried a change she made failed (toasts.md S69): her page did not take an
+    /// edit from a settings or catalog screen. Never set by the first publish of a session (a resume), by an automatic
+    /// retry of the same payload, or by a vault change that publishes nothing (`PublishFailureToaster` reads it).
+    private(set) var changeFailureID: UUID?
+    /// How many screens on display show a publish failure in place (Booking settings, Share your link), so the
+    /// toaster stays quiet there instead of saying it twice.
+    @ObservationIgnored private(set) var inPlaceFailureViewers = 0
 
     /// The booking server, shared with the screens that only need the address check.
     @ObservationIgnored let repository: any BookingRepository
@@ -63,6 +70,14 @@ final class PublishingService {
     /// The served key was compared with her later generations this session (`adoptServedGeneration`).
     @ObservationIgnored private var servedGenerationChecked = false
     @ObservationIgnored private var isDirty = false
+    /// The publish running carries a change since the last confirmed page that was not reported as failed yet.
+    @ObservationIgnored private var publishCarriesChange = false
+    /// The payload whose failure was last reported, so the automatic retries of it stay quiet.
+    @ObservationIgnored private var reportedProfile: PublishProfileRequest?
+    @ObservationIgnored private var reportedAvailability: PublishAvailabilityRequest?
+    /// The payload of the publish running.
+    @ObservationIgnored private var runningProfile: PublishProfileRequest?
+    @ObservationIgnored private var runningAvailability: PublishAvailabilityRequest?
     @ObservationIgnored private var syncTask: Task<Void, Never>?
     @ObservationIgnored private var debounceTask: Task<Void, Never>?
     @ObservationIgnored private var retryTask: Task<Void, Never>?
@@ -135,9 +150,18 @@ final class PublishingService {
         keyMismatch = false
         servedGenerationChecked = false
         isDirty = false
+        publishCarriesChange = false
+        reportedProfile = nil
+        reportedAvailability = nil
+        changeFailureID = nil
         account = nil
         lastPublishedAt = nil
         state = .notOnline
+    }
+
+    /// A screen that shows the publish failure in place appeared (`true`) or went (`false`).
+    func failureShownInPlace(_ shown: Bool) {
+        inPlaceFailureViewers = max(0, inPlaceFailureViewers + (shown ? 1 : -1))
     }
 
     /// Sign-out: also forgets that she was online, so the next person to sign in on this phone starts offline.
@@ -172,6 +196,9 @@ final class PublishingService {
     func retryAsync() async {
         retryTask?.cancel()
         keyMismatch = false
+        // She asked for it: if the same change fails again, she hears it again.
+        reportedProfile = nil
+        reportedAvailability = nil
         await syncNow()
     }
 
@@ -246,6 +273,7 @@ final class PublishingService {
 
     private func publishOnce() async {
         retryTask?.cancel()
+        publishCarriesChange = false
         guard !keyMismatch else {
             state = .error(.keyMismatch, wasOnline: isLive)
             return
@@ -262,6 +290,7 @@ final class PublishingService {
                 inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
             )
             let availability = PublishPayloads.availability(inputs, now: now())
+            noteChange(profile: profile, availability: availability)
             try await ensureAccountAndAddress(inputs)
             if try await adoptServedGeneration() {
                 // Her page already uses a later key of hers: build the page again with it.
@@ -281,6 +310,8 @@ final class PublishingService {
             isLive = true
             attempt = 0
             lastPublishedAt = now()
+            reportedProfile = nil
+            reportedAvailability = nil
             if let reason = PublishPayloads.closedReason(inputs) {
                 state = .blocked(reason)
             } else {
@@ -292,9 +323,25 @@ final class PublishingService {
         }
     }
 
+    /// Whether this publish carries a change she made: the page was confirmed this session (so it is not the resume
+    /// at launch), the payload differs from it, and this payload's failure was not reported yet.
+    private func noteChange(profile: PublishProfileRequest, availability: PublishAvailabilityRequest) {
+        runningProfile = profile
+        runningAvailability = availability
+        let changed = lastProfile != nil && (profile != lastProfile || availability != lastAvailability)
+        let reported = profile == reportedProfile && availability == reportedAvailability
+        publishCarriesChange = changed && !reported
+    }
+
     private func fail(with failure: PublishFailure) {
         if failure == .keyMismatch { keyMismatch = true }
         state = .error(failure, wasOnline: isLive)
+        if publishCarriesChange {
+            publishCarriesChange = false
+            reportedProfile = runningProfile
+            reportedAvailability = runningAvailability
+            changeFailureID = UUID()
+        }
         if failure == .addressTaken { claimedSlug = nil }
         guard failure.isRetryable, wantsOnline else { return }
         let delay = retryDelays[min(attempt, retryDelays.count - 1)]

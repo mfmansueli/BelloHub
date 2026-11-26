@@ -100,7 +100,8 @@ struct RootView: View {
     var body: some View {
         ZStack {
             // The toast is drawn under the privacy cover, so it never shows over it (toasts.md section 1.2).
-            content.toastHost()
+            // S69: a failed publish of her change says so wherever she is (toasts.md, T5).
+            content.publishFailureToaster().toastHost()
             if scenePhase != .active { PrivacyCover() }
         }
         .environment(toasts)

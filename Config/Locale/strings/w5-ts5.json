@@ -301,6 +301,38 @@
    "Kami tidak bisa mengecek janji temu kamu. Yang memakai layanan ini tetap terpesan.",
    "हम आपकी बुक विज़िट जाँच नहीं सके। जिनमें यह सेवा है, वे बुक रहेंगी।",
    "تعذّر علينا التحقق من زياراتك المحجوزة. تبقى الزيارات التي تستخدمها محجوزة."
+  ],
+  [
+   "account.delete.upcomingUnknown.title",
+   "Warning on the Delete account step when the server could not say how many upcoming online visits deleting would cancel (no connection). Those visits are canceled when the account goes.",
+   "We couldn't check your upcoming online visits. Any still booked will be canceled.",
+   "Não foi possível conferir suas próximas visitas online. As que ainda estiverem marcadas serão canceladas.",
+   "Não foi possível verificar as suas próximas marcações online. As que ainda estiverem marcadas serão canceladas.",
+   "No pudimos revisar tus próximas citas en línea. Las que sigan reservadas se cancelarán.",
+   "No hemos podido revisar tus próximas citas online. Las que sigan reservadas se cancelarán.",
+   "Non siamo riusciti a controllare i tuoi prossimi appuntamenti online. Quelli ancora prenotati verranno annullati.",
+   "Nous n'avons pas pu vérifier vos prochains rendez-vous en ligne. Ceux encore réservés seront annulés.",
+   "Wir konnten deine kommenden Online-Termine nicht prüfen. Noch gebuchte Termine werden abgesagt.",
+   "Yaklaşan online randevularınız kontrol edilemedi. Hâlâ rezerve olanlar iptal edilecek.",
+   "Kami tidak bisa mengecek janji temu online kamu yang akan datang. Yang masih terpesan akan dibatalkan.",
+   "हम आपकी आने वाली ऑनलाइन विज़िट जाँच नहीं सके। जो अभी बुक हैं, वे रद्द हो जाएँगी।",
+   "تعذّر علينا التحقق من زياراتك القادمة عبر الإنترنت. سيتم إلغاء أي زيارة لا تزال محجوزة."
+  ],
+  [
+   "toast.publishing.pageNotUpdated",
+   "Problem toast, on any screen, after a change she made (a service, her hours, a policy, the address) could not reach her booking page; the page keeps its old version. Offers Try again. Booking page = bookingSettings.title. At most 40 characters in English.",
+   "Your booking page didn't update",
+   "Sua página de agendamento não foi atualizada",
+   "A sua página de marcações não foi atualizada",
+   "Tu página de reservas no se actualizó",
+   "Tu página de reservas no se ha actualizado",
+   "La tua pagina di prenotazione non si è aggiornata",
+   "Votre page de réservation n'a pas été mise à jour",
+   "Deine Buchungsseite wurde nicht aktualisiert",
+   "Randevu sayfanız güncellenmedi",
+   "Halaman pemesanan kamu tidak diperbarui",
+   "आपका बुकिंग पेज अपडेट नहीं हुआ",
+   "لم تُحدَّث صفحة الحجز الخاصة بك"
   ]
  ]
 }

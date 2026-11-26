@@ -73,6 +73,10 @@ struct DeleteAccountSheet: View {
                     message: Text("account.delete.upcoming.message")
                 )
                 .accessibilityIdentifier("deleteAccount.upcomingNotice")
+            } else if viewModel.upcomingBookingsUnknown {
+                // S03: a failed read used to read as "no visits"; she is told it could not be checked.
+                InlineNotice(style: .warning, title: "account.delete.upcomingUnknown.title")
+                    .accessibilityIdentifier("deleteAccount.upcomingUnknownNotice")
             }
             if AccountRules.showsSubscriptionNotice(hasActivePlan: subscription?.hasActivePlan ?? false) {
                 subscriptionNotice
