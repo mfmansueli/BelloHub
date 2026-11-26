@@ -136591,6 +136591,96 @@
         }
       }
     },
+    "messageClient.aftercare.checkInLater" : {
+      "comment" : "Message sheet (3.6), under the preview, for her eyes only: the Aftercare reply is chosen before the visit's booked end, so the client's link cannot open the check-in yet and the message goes without that line (JOURNEY-13). %@ is the time the visit ends (e.g. 15:30).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يمكن إرسال رابط تسجيل الحضور بعد انتهاء وقت الزيارة، في %@. إذا أُرسلت الرسالة الآن، فستحمل نص العناية فقط."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Der Check-in-Link kann mit, sobald die Besuchszeit vorbei ist, um %@. Jetzt gesendet, enthält die Nachricht nur den Pflegetext."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo envías ahora, el mensaje lleva solo el texto de cuidados."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le lien du check-in pourra partir une fois l'horaire de la visite terminé, à %@. Envoyé maintenant, ce message ne contient que le texte de soins."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चेक-इन लिंक विज़िट का समय ख़त्म होने के बाद, %@ पर भेजा जा सकता है। अभी भेजने पर इस मैसेज में सिर्फ़ देखभाल का टेक्स्ट होगा।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Link check-in bisa dikirim setelah jam kunjungan selesai, pukul %@. Kalau dikirim sekarang, pesan ini hanya berisi teks perawatan."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il link per il check-in può partire quando finisce l'orario della visita, alle %@. Se lo invii ora, il messaggio contiene solo il testo dei consigli."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O link do check-in pode ir quando terminar o horário do atendimento, às %@. Se você enviar agora, a mensagem leva só o texto de cuidados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O link do check-in pode seguir quando terminar o horário do atendimento, às %@. Se enviar agora, a mensagem leva só o texto de cuidados."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Check-in bağlantısı randevu saati bitince, %@ itibarıyla gönderilebilir. Şimdi gönderilirse mesajda yalnızca bakım metni olur."
+          }
+        }
+      }
+    },
     "messageClient.aftercare.none" : {
       "comment" : "Message sheet, under the preview of the Aftercare reply, for her eyes only: the visit's service has no aftercare text of hers, so the message carries no care tips (the app gives no advice of its own).",
       "extractionState" : "manual",
@@ -152721,6 +152811,372 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Hal hatır sorma zamanı"
+          }
+        }
+      }
+    },
+    "notification.closeDay.body" : {
+      "comment" : "Body of the evening notification (JOURNEY-04): %lld counts the day's visits still open plus the records still owed. Lock screen: never a name, service or time.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              },
+              "two" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              },
+              "zero" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "زيارات للإغلاق أو التسجيل: %lld"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Besuch abzuschließen oder einzutragen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld Besuche abzuschließen oder einzutragen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld visit to close or record."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld visits to close or record."
+                }
+              }
+            }
+          }
+        },
+        "en-GB" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visit to close or record."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visits to close or record."
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visita por cerrar o registrar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visitas por cerrar o registrar."
+                }
+              }
+            }
+          }
+        },
+        "es-419" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visita por cerrar o registrar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visitas por cerrar o registrar."
+                }
+              }
+            }
+          }
+        },
+        "es-MX" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visita por cerrar o registrar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visitas por cerrar o registrar."
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visite à clôturer ou à enregistrer."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visites à clôturer ou à enregistrer."
+                }
+              }
+            }
+          }
+        },
+        "hi" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld विज़िट बंद या दर्ज करनी है।"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld विज़िट बंद या दर्ज करनी हैं।"
+                }
+              }
+            }
+          }
+        },
+        "id" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld kunjungan perlu ditutup atau dicatat."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visita da chiudere o registrare."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld visite da chiudere o registrare."
+                }
+              }
+            }
+          }
+        },
+        "pt-BR" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimento para fechar ou registrar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimentos para fechar ou registrar."
+                }
+              }
+            }
+          }
+        },
+        "pt-PT" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimento por fechar ou registar."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "%lld atendimentos por fechar ou registar."
+                }
+              }
+            }
+          }
+        },
+        "tr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kapatılacak veya kaydedilecek %lld ziyaret."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "needs_review",
+                  "value" : "Kapatılacak veya kaydedilecek %lld ziyaret."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "notification.closeDay.title" : {
+      "comment" : "Title of the evening local notification (JOURNEY-04) when the day still has visits nobody closed (completed, no-show or cancelled). Lock screen: never a name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "إغلاق اليوم"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schließ deinen Tag ab"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Close your day"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Close your day"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cierra tu día"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cierra tu día"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cierra tu día"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Clôturez votre journée"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपना दिन पूरा करें"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tutup harimu"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Chiudi la giornata"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feche o seu dia"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feche o seu dia"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gününüzü kapatın"
           }
         }
       }

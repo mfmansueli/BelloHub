@@ -157,6 +157,11 @@ final class NotificationService {
             let clients = try await repository.allClients()
             let marks = try await repository.recordMarks()
             let owed = try await recordsToWrite(clients: clients, marks: marks, now: moment, calendar: calendar)
+            // JOURNEY-04: today's and tomorrow's visits at any hour, so the evening nudge counts the ones still open.
+            let today = calendar.startOfDay(for: moment)
+            let dayVisits = try await appointments.appointments(
+                in: DateInterval(start: today, duration: TimeInterval(2 * 86_400 + 3_600))
+            )
             // "Follow-ups due" needs every visit ever made (each client's last one) and the services' intervals; read
             // only while the switch is on.
             let history = choices.followUpsDue
@@ -165,8 +170,8 @@ final class NotificationService {
             let plan = NotificationPlanner.plan(
                 NotificationPlanner.Input(
                     now: moment, calendar: calendar, appointments: visits, clients: clients, prefs: choices,
-                    recordsToWrite: owed, checkIns: checkIns.load(), history: history, services: services,
-                    recordMarks: choices.followUpsDue ? marks : []
+                    recordsToWrite: owed, dayVisits: dayVisits, checkIns: checkIns.load(), history: history,
+                    services: services, recordMarks: choices.followUpsDue ? marks : []
                 ),
                 texts: NotificationTexts.localized(in: locale)
             )

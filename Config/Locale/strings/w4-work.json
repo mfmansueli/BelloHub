@@ -447,6 +447,87 @@
    "Membuka hari ini di Kalender.",
    "यह दिन कैलेंडर में खोलता है।",
    "يفتح هذا اليوم في التقويم."
+  ],
+  [
+   "messageClient.aftercare.checkInLater",
+   "Message sheet (3.6), under the preview, for her eyes only: the Aftercare reply is chosen before the visit's booked end, so the client's link cannot open the check-in yet and the message goes without that line (JOURNEY-13). %@ is the time the visit ends (e.g. 15:30).",
+   "The check-in link can go once the visit time is over, at %@. Sent now, this message has the care text only.",
+   "O link do check-in pode ir quando terminar o horário do atendimento, às %@. Se você enviar agora, a mensagem leva só o texto de cuidados.",
+   "O link do check-in pode seguir quando terminar o horário do atendimento, às %@. Se enviar agora, a mensagem leva só o texto de cuidados.",
+   "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo mandas ahora, el mensaje lleva solo el texto de cuidados.",
+   "El enlace del check-in puede ir cuando termine el horario de la visita, a las %@. Si lo envías ahora, el mensaje lleva solo el texto de cuidados.",
+   "Il link per il check-in può partire quando finisce l'orario della visita, alle %@. Se lo invii ora, il messaggio contiene solo il testo dei consigli.",
+   "Le lien du check-in pourra partir une fois l'horaire de la visite terminé, à %@. Envoyé maintenant, ce message ne contient que le texte de soins.",
+   "Der Check-in-Link kann mit, sobald die Besuchszeit vorbei ist, um %@. Jetzt gesendet, enthält die Nachricht nur den Pflegetext.",
+   "Check-in bağlantısı randevu saati bitince, %@ itibarıyla gönderilebilir. Şimdi gönderilirse mesajda yalnızca bakım metni olur.",
+   "Link check-in bisa dikirim setelah jam kunjungan selesai, pukul %@. Kalau dikirim sekarang, pesan ini hanya berisi teks perawatan.",
+   "चेक-इन लिंक विज़िट का समय ख़त्म होने के बाद, %@ पर भेजा जा सकता है। अभी भेजने पर इस मैसेज में सिर्फ़ देखभाल का टेक्स्ट होगा।",
+   "يمكن إرسال رابط تسجيل الحضور بعد انتهاء وقت الزيارة، في %@. إذا أُرسلت الرسالة الآن، فستحمل نص العناية فقط."
+  ],
+  [
+   "notification.closeDay.title",
+   "Title of the evening local notification (JOURNEY-04) when the day still has visits nobody closed (completed, no-show or cancelled). Lock screen: never a name.",
+   "Close your day",
+   "Feche o seu dia",
+   "Feche o seu dia",
+   "Cierra tu día",
+   "Cierra tu día",
+   "Chiudi la giornata",
+   "Clôturez votre journée",
+   "Schließ deinen Tag ab",
+   "Gününüzü kapatın",
+   "Tutup harimu",
+   "अपना दिन पूरा करें",
+   "إغلاق اليوم"
+  ],
+  [
+   "notification.closeDay.body",
+   "Body of the evening notification (JOURNEY-04): %lld counts the day's visits still open plus the records still owed. Lock screen: never a name, service or time.",
+   {
+    "one": "%lld visit to close or record.",
+    "other": "%lld visits to close or record."
+   },
+   {
+    "one": "%lld atendimento para fechar ou registrar.",
+    "other": "%lld atendimentos para fechar ou registrar."
+   },
+   {
+    "one": "%lld atendimento por fechar ou registar.",
+    "other": "%lld atendimentos por fechar ou registar."
+   },
+   {
+    "one": "%lld visita por cerrar o registrar.",
+    "other": "%lld visitas por cerrar o registrar."
+   },
+   {
+    "one": "%lld visita por cerrar o registrar.",
+    "other": "%lld visitas por cerrar o registrar."
+   },
+   {
+    "one": "%lld visita da chiudere o registrare.",
+    "other": "%lld visite da chiudere o registrare."
+   },
+   {
+    "one": "%lld visite à clôturer ou à enregistrer.",
+    "other": "%lld visites à clôturer ou à enregistrer."
+   },
+   {
+    "one": "%lld Besuch abzuschließen oder einzutragen.",
+    "other": "%lld Besuche abzuschließen oder einzutragen."
+   },
+   {
+    "*": "Kapatılacak veya kaydedilecek %lld ziyaret."
+   },
+   {
+    "*": "%lld kunjungan perlu ditutup atau dicatat."
+   },
+   {
+    "one": "%lld विज़िट बंद या दर्ज करनी है।",
+    "other": "%lld विज़िट बंद या दर्ज करनी हैं।"
+   },
+   {
+    "*": "زيارات للإغلاق أو التسجيل: %lld"
+   }
   ]
  ]
 }
