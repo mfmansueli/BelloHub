@@ -14,7 +14,7 @@ Audit findings of this area verified as fixed in the current code (not re-report
 - 🔧 ENTRY-ACCOUNT-02 a resumed setup gets its vault keys, or Locked with restore when clients exist (e89f868).
 - 🔧 ENTRY-ACCOUNT-03 a second Apple ID meets "This iPhone holds another workspace" (d28d767, D-B).
 - 🔧 ENTRY-ACCOUNT-07 sign-out unregisters the push token while the session exists (0222c0e); server pruning of
-  invalid tokens exists (`firebase/functions/src/push/notifyOwner.ts:16`). Server de-dup across uids still open (flow-session notes).
+  invalid tokens exists (`firebase/functions/src/push/notifyOwner.ts:16`). Server de-dup across uids 🔧 9624cc3b (wave 5 SV-04: `registerDevice` removes the same token from any other account).
 - 🔧 ENTRY-ACCOUNT-08 Locked has "Can't open it?" (support, sign out that keeps the data) (fa7993e).
 - 🔧 ENTRY-ACCOUNT-09 deleting the account ends the session at once; the done sheet shows over Welcome (26d24ed).
 - 🔧 ENTRY-ACCOUNT-10 the server ending the session brings "Sign in again" over the app (ce4dbaa).

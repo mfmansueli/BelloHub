@@ -15,7 +15,7 @@ Worktree .claude/worktrees/flow-booking, branch flow/booking. Strings for this s
 - Tests: PublishingServiceLiveTests (new), PublishPayloadsTests, PublishStatusTextTests, stop test updated.
 - SERVER: contracts/profile.ts requires services.min(1). The client never sends 0 unless her catalog is empty (every
   service deleted). Coordinator: relax to allow 0 services when booking.acceptingBookings is false, so "Take page
-  offline" works even then.
+  offline" works even then. Done in wave 5 (w5-jserver 9624cc3b): 0 services allowed when acceptingBookings is false.
 
 ## Item 2: D-D workplace optional (done)
 - PublishPayloads.firstPublishBlocker(slug:services:) is the one rule (publisher + checklist VM). PublishFailure.needsWorkplace

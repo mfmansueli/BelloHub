@@ -89,6 +89,9 @@ cross-system.md; decision D62 in docs/02-DECISIONS.md. Never deployed, never pus
 - Server test: `manageLink.test.ts` (a minted link opens the visit with `intakeRequired` when her form is published).
 - Web: nothing new; Cl-4 already opens from `/m/<token>/form` ((eval):1: unmatched ").
 ### 8. D62-10 the old booking address keeps leading to the new one (SET-05)
+- Wave 5 (w5-jserver 9624cc3b): every public call on the old address (slots, holds, codes, bookings, waitlist, find) is
+  answered for the new one (`lib/movedSlug.ts`), and a booking made under the old address keeps its page, form, .ics, e-mails
+  and her owner calls.
 - `claimSlug` no longer deletes the claim she leaves: it becomes `{ movedTo, movedAt, expiresAt }` (`SlugDoc`), stays
   hers for `MOVED_SLUG_DAYS` = 365 (others get `SLUG_TAKEN` / "taken"), older left addresses are re-pointed so a
   redirect is never two hops, and taking an old address back makes it her page again. The old public page is still
