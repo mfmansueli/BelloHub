@@ -17,7 +17,7 @@ Paths are relative to `BelloHub/Screens/` unless they start with another top fol
 | An appointment | client name | 1 |
 | A tapped "health form received" notification | `NotificationRoute` healthForm → client (7f99c60) | 1 |
 | Alerts, booking request | "No-show history" only (`Inbox/BookingRequest/BookingRequestContentView.swift:141`), not the record | ⛔ for the record |
-| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxFormCards.swift`, `MailboxCheckinCard.swift`, `MailboxRequestCard.swift`) | 1 🔧 b509ce8f |
+| Alerts, mailbox cards (form, check-in, data request) | each card names the client: a form opens her Health and consents, a check-in or data request has Open record (`Alerts/Cards/MailboxImportedCard.swift`, `MailboxCheckinCard.swift`, `MailboxRequestCard.swift`) | 1 🔧 b509ce8f |
 
 ---
 
@@ -285,10 +285,10 @@ Re-checked only for the endings (the audit found it complete): result "View clie
 The web pages (`client-web.md`) seal three things for her: health forms, check-ins and data requests. Where they land:
 | Item | Lands | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening her Health and consents (`MailboxFormCards.swift:10-43`); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
+| Health form sent | stored on the client (`MailboxService`); one Alerts card per form, "Health form from Ana", opening her Health and consents (`MailboxImportedCard.swift`); a notification tap opens the client (🔧 7f99c60) | yes | 🔧 b509ce8f | The card names the client and opens her health section; on the record the form row opens its answers (841d513a) (CLI-08) |
 | Check-in (feeling, note, photo; "reports a reaction") | Alerts card naming the client and visit, with Log a reaction and Book a check visit for a reaction, Message, Open record and Handled (`MailboxCheckinCard.swift`) | partly | ⛔ | 🔧 b509ce8f did the client name, Log a reaction, Message and Open record; left: what the client sent never reaches the record, Log a reaction is not prefilled from it, and Handled drops it and its photo without asking (wave 5 FT-10) (CLI-01) |
 | Copy / deletion request | Alerts card naming the matched client, with Export, Delete data, Open record, Tell and Mark as handled (`MailboxRequestCard.swift`) | yes | 🔧 b509ce8f | Leads to the matched client's Export or Delete; without a match she chooses the client (CLI-10) |
-| Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxFormCards.swift:47-86`) |
+| Unmatched / unopened | unmatched form: Choose client or Dismiss, which asks first; unopened: Dismiss | yes | 🔧 b509ce8f | An unmatched form can go into the client she picks, and dismissing it asks first (`MailboxUnmatchedCard.swift`); one that only looks like a client (the booking's phone, an older form's name) says "Looks like {name}" with It's {name} (D82, SEC-03, 🔧 35038773) |
 
 ---
 
