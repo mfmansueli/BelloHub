@@ -39,8 +39,11 @@ final class CalendarAuditUITests: XCTestCase {
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.openCalendarTab()
             XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 10), "\(tag) day has visits")
+            // At AX5 in English the date row once made the tab ~90 pt wider than the iPhone (Next half off screen).
+            let next = app.buttons["calendar.nextButton"]
+            XCTAssertTrue(app.windows.firstMatch.frame.contains(next.frame), "\(tag) Next lies on the screen")
             try audit(app, "\(tag) day")
-            try auditWeek(app, tag: tag, locale: locale)
+            try auditWeek(app, tag: tag, largestText: largestText)
             try auditWeekGlance(app, tag: tag)
             try auditNewAppointment(app, tag: tag)
             try auditReschedule(app, tag: tag)
@@ -49,21 +52,32 @@ final class CalendarAuditUITests: XCTestCase {
         }
     }
 
-    private func auditWeek(_ app: XCUIApplication, tag: String, locale: String) throws {
+    private func auditWeek(_ app: XCUIApplication, tag: String, largestText: Bool) throws {
         let modes = app.segmentedControls["calendar.modePicker"]
         XCTAssertTrue(modes.waitForExistence(timeout: 5), "\(tag) mode picker")
-        // The buttons come in visual order, so the right-to-left pair is reversed.
-        let rtl = locale == "ar"
-        modes.buttons.element(boundBy: rtl ? 0 : 1).tap()
+        // The segments come in the picker's order (Day, Week) in every language: in Arabic Day is drawn on the right
+        // but is still element 0. Swapping them for right-to-left left `ar` on the week after this step, so the
+        // reschedule step long-pressed a row of the week (docs/agent-notes/w4-calfix.md).
+        modes.buttons.element(boundBy: 1).tap()
         // At accessibility sizes the week is a list of days, so today's visit may be below the fold.
         var scrolls = 0
-        while !app.calendarVisits.firstMatch.waitForExistence(timeout: 2), scrolls < 4 {
-            app.swipeUp()
+        while !app.calendarVisits.firstMatch.waitForExistence(timeout: 2), scrolls < 8 {
+            app.dragContentUp()
             scrolls += 1
         }
         XCTAssertTrue(app.calendarVisits.firstMatch.exists, "\(tag) week has visits")
+        if largestText {
+            // The list that replaces the grid keeps the grid's menu: a long press still offers Reschedule. Before the
+            // audit, because the clipped-text audit changes the text size and the list is rebuilt for a moment after.
+            app.chooseVisitMenuItem(
+                "calendar.visit.menu.reschedule", englishLabel: "Reschedule", on: app.calendarVisits.firstMatch
+            )
+            XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 5), "\(tag) week reschedule")
+            app.tapButton("reschedule.closeButton")
+            XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 5), "\(tag) back on the week")
+        }
         try audit(app, "\(tag) week")
-        modes.buttons.element(boundBy: rtl ? 1 : 0).tap()
+        modes.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 5))
     }
 

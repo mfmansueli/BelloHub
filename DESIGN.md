@@ -1098,6 +1098,10 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   per client.
 - **Cancel**: an optional private reason (vault only, shown on the canceled visit), "Reschedule instead" (secondary)
   before confirming, and on done a link offering the freed time to the waitlist.
+- **Calendar at accessibility sizes** (w4-calfix): a visit in the week list (the week at AX sizes) has the same long-press
+  menu as on the grid and the day list (Reschedule, Cancel); it is the shared `VisitListRow`. When the date and its
+  buttons do not fit one row (English at AX5), Today, previous and next go under the date instead of pushing the
+  tab wider than the screen.
 - **Reschedule**: a taken time turns the button into "Choose another time", which scrolls back to the times; done
   always offers "Message {name}" first, then Done.
 - **This week**: day rows and "Left today" open that day in Calendar, "Open slots" scrolls to the free times, a

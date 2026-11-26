@@ -6,7 +6,8 @@
 import SwiftUI
 
 /// The week as a list of days with their visits. It replaces the grid at accessibility text sizes, where seven
-/// columns cannot hold readable text: the same visits, at the size the person chose, with 44 pt rows.
+/// columns cannot hold readable text: the same visits, at the size the person chose, with 44 pt rows. Each visit is
+/// a `VisitListRow`, so a long press offers Reschedule and Cancel here too, as on the grid it replaces.
 struct WeekAgendaList: View {
     let days: [Date]
     let visits: (Date) -> [Appointment]
@@ -15,6 +16,8 @@ struct WeekAgendaList: View {
     let formatters: Formatters
     let onSelectDay: (Date) -> Void
     let onAdd: (Date) -> Void
+    let onReschedule: (UUID) -> Void
+    let onCancel: (UUID) -> Void
 
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
 
@@ -41,23 +44,10 @@ struct WeekAgendaList: View {
                 Text("calendar.agenda.noVisits").font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             ForEach(dayVisits) { visit in
-                let style = CalendarVisitStyle.style(for: visit.status)
-                NavigationLink(value: AgendaRoute.appointment(id: visit.id)) {
-                    VStack(alignment: .leading, spacing: Spacing.xxs) {
-                        Text(verbatim: text.span(visit)).font(Typography.footnoteStrong)
-                        Text(verbatim: clientName(visit)).font(Typography.bodyStrong)
-                        Text(verbatim: visit.serviceName).font(Typography.meta)
-                    }
-                    .foregroundStyle(style.foreground)
-                    .padding(Spacing.md)
-                    .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget, alignment: .leading)
-                    .background(
-                        style.background, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous)
-                    )
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: text.accessibilityLabel(for: visit, clientName: clientName(visit))))
-                .accessibilityIdentifier("calendar.visit.\(visit.id.uuidString)")
+                VisitListRow(
+                    appointment: visit, clientName: clientName(visit), text: text,
+                    onReschedule: { onReschedule(visit.id) }, onCancel: { onCancel(visit.id) }
+                )
                 .motionRow()
             }
             Button { onAdd(day) } label: { AddRowLabel(title: "calendar.agenda.add") }
