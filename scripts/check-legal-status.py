@@ -56,6 +56,10 @@ LEGAL_STYLE = [
     ("*", r"(?i)asks only the young person|pede então apenas o nome|pide entonces solo el nombre|chiede allora solo il "
           r"nome|ne demande alors que|fragt dann nur nach|yalnızca o kişinin adını sorar|hanya menanyakan nama|केवल "
           r"नाबालिग का नाम|لا يطلب النموذج الصحي إلا", "LEGAL-FACT: the guardian fills in the health form for a minor"),
+    # LEGAL-FACT (D53, PRIV-05): v1 records no audio (voice notes deferred); the record keeps photos, never recordings.
+    ("*", r"(?i)photos and recordings|(fotos|fotografias) e gravações|fotos y grabaciones|foto e registrazioni|"
+          r"photos et enregistrements|Behandlungsfotos und Aufnahmen|ses kayıtları|foto dan rekaman|फ़ोटो और रिकॉर्डिंग|وتسجيلاتها",
+     "LEGAL-FACT: v1 makes no recordings (D53)"),
     ("*", r"(?i)\b(clínic|clinic|cliniq|klini[ks])\w*|क्लिनिकल|سريري", "organizer, not clinician: no clinical words"),
 ]
 # LEGAL-FACT (terms-dpa section 7.3): the localizations that follow the US master's processor clause (the European ones
