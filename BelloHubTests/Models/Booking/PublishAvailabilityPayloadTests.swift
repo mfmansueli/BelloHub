@@ -194,7 +194,8 @@ struct PublishAvailabilityPayloadTests {
     @Test("The contract checker really rejects a bad request")
     func checkerRejects() throws {
         var request = PublishPayloads.profile(makePublishInputs(), now: now)
-        request.profile.services = []
+        // An empty list is valid now (an offline page may have none, SV-04); more than 60 is not.
+        request.profile.services = Array(repeating: request.profile.services[0], count: 61)
         request.profile.inboxKey = InboxPublicKey(keyId: "short", pub: "short")
         let problems = try ServerContract.violations(of: json(request), for: "publishProfile")
         #expect(problems.count >= 3)
