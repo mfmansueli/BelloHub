@@ -38,6 +38,11 @@ values (identifier `clientRecord.info.value`); the History fill-in chip keeps it
 sizes.
 A third flow-completeness merge (strings prune 23b9f0c9, D72) came in after that run: fast green again (2905), no
 warnings.
+A fourth merge (w4-plans, w4-home; 85f1b943) kept both sides: the record's next-step buttons (CLI-20) above w4-plans'
+`ClientPlansSection` (its cards replace the CLI-07 single-card link), `ClientsRoute.health(formID:)` beside
+`.sessionPlan(planID:)`, `todayAppointment` beside `plans` in the snapshot, both DESIGN.md wave-4 paragraphs. Build
+clean (no warnings, SwiftLint), strings check --final passed, fast green (3005), UI ClientsUITests, ClientRecordUITests,
+RecordUITests, TreatmentPlanUITests, ClientsAuditUITests green (20).
 
 ## Decisions (small, reversible, taken by reason)
 
