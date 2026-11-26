@@ -995,6 +995,32 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
   on a chip that leaves no one.
 - An undo tapped after its 15 minutes says "This can only be undone right after the change."
 
+### Home and Alerts, wave 4 (2026-11-26, `docs/agent-notes/w4-home.md`)
+
+- **Suggested times and waitlist offers** live in the inbox snapshot until they expire: 2.10 shows a held suggestion
+  with "Send again"; Alerts lists held suggestions in Requests (no badge); the waitlist board lists more open times,
+  offers the person's own service, "Offer a time" (sheet) for people no open time fits, and "Offer again" after a
+  hold ran out. Home "Today" has a waitlist row when an open time fits someone not offered yet.
+- **2.11 Reschedule request**: a line under the asked time says whether it is free, overlaps another visit or a
+  blocked time; when it is taken the primary is "Choose another time" (Reschedule of her visit). A request the server
+  closed, or whose visit was canceled or moved, says so and has no Accept / Decline.
+- **Booking activity cards**: Open plus a follow-up: Reply (running late), Offer the time (a cancel the waitlist
+  fits), else Message.
+- **Booking request card (Alerts)**: "Not verified" and the expiry in its message.
+- **Home**: one booking request opens itself; reach-out rows do the queue's main action (chevron and hint); pull to
+  refresh also syncs the inbox and the mailbox.
+- **Check-in card**: quotes the option the client tapped, in the web's words ("Feeling: “Irritated”").
+- **Data request card**: "Received … · answer by …" (15 days in Brazil, one month elsewhere), the steps taken (export
+  opened, data deleted, chat opened), "Tell {name}" (`.belloSecondary`, a WhatsApp chat with the answer ready) once
+  something was answered; the card stays after a deletion until Mark as handled. Privacy, Clients' data lists
+  "Data requests you answered" (kind, received, answered).
+- **Export all**: two more rows say it holds health forms, consents, patch tests and reactions, and services,
+  products, credentials and messages.
+- **Setup, About you**: a "Welcome back" info notice when the server knows the account, with "How to restore a
+  backup" (Apple's article).
+- **Plan / paywall**: "Payment failed" (billing retry) with "Update payment" as the primary and no plan cards;
+  "Plan refunded" with the cards again; a pending purchase keeps its notice when Plan opens again.
+
 ## Empty, loading and error states
 
 Home, Calendar and Alerts use the shared `ScreenPhase` / `ScreenStateView` (loading skeleton, caller-defined empty

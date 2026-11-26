@@ -42,7 +42,7 @@ over Welcome.
 | Vault cannot open | 1.12 Storage unavailable | no | 🟡 | ENTRY-08: no action on that screen |
 | Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | |
 | Another Apple ID signs in | Other workspace | yes | 🔧 d28d767 | |
-| Reinstall, or new iPhone without a backup | Setup from zero (UserDefaults flags gone) | partly | 🟡 | ENTRY-05: nothing says "welcome back" or where her records are |
+| Reinstall, or new iPhone without a backup | Setup from zero; About you says welcome back when the server knows the account, where her records are and how to restore; her address is kept | yes | 🔧 451219dd | ENTRY-05; two-iPhone case: device check |
 States: loading = plain background (no spinner, first instant only).
 
 ### 1.1 Welcome  (Welcome/WelcomeView.swift)
@@ -124,7 +124,7 @@ Taps from Home: More, Account, Delete account, Continue to delete, Apple button 
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Keep my account (toolbar) | closes, nothing touched | yes | ✅ | |
-| Export my data first | Export all (7.8) in a sheet, back to the offer | partly | 🟡 | The export is not complete (PRIV-04) |
+| Export my data first | Export all (7.8) in a sheet, back to the offer | yes | 🔧 e5f0d567 | PRIV-04 |
 | Continue to delete | final confirmation | yes | ✅ | Pure state machine: nothing is touched before the confirmation |
 | Apple button / Delete my account | server deletion (token revoked) → wipe → sign-out → done sheet | yes | 🔧 26d24ed | Swipe blocked while deleting and done |
 | Plan | with a plan: "Bello Hub Pro is billed by Apple" + Manage subscription | yes | 🔧 831fdfa | ENTRY-03 |
@@ -144,7 +144,7 @@ The paywall as a flow (D42, D61): every way a client is created meets the same g
 | Online booking from a new phone | the server holds it "waiting for approval" (flag `holdNewClients`); Approve opens the paywall | yes: approved by itself once a plan is active | 🔧 42b0ed0 | Known limit (D61): bookings before her iPhone synced the 10th are confirmed |
 | Known client (same phone) | never held, never counted | n/a | ✅ | D42 (3) |
 | Plan screen | Continue with <period>, Restore, Manage, legal | yes | ✅ | No "x of 10 used" there or on the More row (SET-07) |
-States: checking / none / active (renews or ends on) / grace ("Payment problem"); pending (Ask to Buy) and failed notices.
+States: checking / none / active (renews or ends on) / grace ("Payment problem") / payment failed (billing retry: Update payment, no purchase) / refunded (the plans again); pending (Ask to Buy) kept across the screen and a relaunch for a day, and failed notices (🔧 9461b028).
 Not traced: refund or expiry while the paywall is open; a lapsed plan with held online requests (the flag turns on
 again at the next count read).
 
@@ -165,7 +165,7 @@ Taps from Home: 2 (More, Privacy).
 | Lock after (Immediately ... 15 minutes) | grace period | yes | ✅ | Default 5 min |
 | Photos stay in Bello Hub | information | yes | ✅ | |
 | Hide names on the lock screen | Apple Calendar event titles only | no | 🟡 | PRIV-02 (ENTRY-ACCOUNT-16): notifications are always generic |
-| Export all my data | 7.8 Export all | partly | 🟡 | PRIV-04 |
+| Export all my data | 7.8 Export all | yes | 🔧 e5f0d567 | PRIV-04 |
 | Export or delete one client's data | static text "From the client's profile, under Edit" | no | 🟡 | PRIV-03 |
 | How long records are kept | static text | informs | ✅ | |
 | Advanced: Backup key (optional) | 7.9 Backup key | yes | 🔧 e220fc8 | D63 |
@@ -184,7 +184,7 @@ Purpose: everything in her account in one file, made on the iPhone.
 Next step shown: Prepare my export → Save or share - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf | partly | 🟡 | PRIV-04: forms, consents, patch tests, incidents, services, products, credentials missing |
+| Clients / Appointments / Treatment records (fixed) | clients.csv, appointments.csv, records.csv, summary.pdf, plus health_forms, consents, patch_tests, reactions, services, products, credentials, messages | yes | 🔧 e5f0d567 | PRIV-04 |
 | Photos switch | photos in folders per client | yes | ✅ | |
 | Prepare my export | ZIP in a protected temp file | yes | ✅ | |
 | Save or share / Start over | share sheet / discard | yes | ✅ | Deleted when the screen leaves |
@@ -198,7 +198,7 @@ States: preparing (button busy); error "Check that your iPhone has space"; ready
 | ENTRY-02 | Notifications permission | The system prompt is offered only on Home when a visit is coming (`Home/Support/HomePending.swift:45`) or from the Alerts strip; on her first day the first online booking ("New booking request awaiting your approval") arrives without a sound. Needs: offer it when she puts her page online (6.7 Go online / 6.8 Share) with the same text, still never at launch | P2 | 🔧 baabac9a (Share your link and booking page settings offer notifications once the page is live; Home too) | docs/flows/entry-and-account.md |
 | ENTRY-03 | Delete account | The delete sheet never mentions the App Store subscription: after deleting she keeps being billed by Apple (App Store guideline 5.1.1(v); audit CROSS-SYSTEM-10 first half; rg "subscription" in Screens/Account is empty). Needs: with a plan, a line "Bello Hub Pro is billed by Apple. Cancel it in your App Store subscriptions" and a Manage subscription button (`SubscriptionService` manage) in the offer step | P1 | 🔧 831fdfa | audit cross-system.md CROSS-SYSTEM-10 |
 | ENTRY-04 | Delete account (server) | Deleting the account deletes her clients' future online bookings with no e-mail (`firebase/functions/src/lib/deletion.ts` cascade): clients turn up to a closed door. Needs: before the cascade, send the "cancelled" e-mail to confirmed future bookings; the offer step says how many upcoming online visits will be cancelled | P2 | 🔧 21bd4ef (server: confirmed visits to come canceled and e-mailed before the cascade, `previewAccountDeletion`) + 08969775 (app: the offer step says how many and that each client is e-mailed) | audit cross-system.md CROSS-SYSTEM-10 second half |
-| ENTRY-05 | Reinstall / new iPhone without a backup | The setup flags live in UserDefaults (`Managers/Session/SessionService.swift:170-178`), so a reinstall or a new iPhone set up without a backup runs the onboarding from zero, as if it were her first day: nothing says her records stay only in her old iPhone or its backup, and what the new setup does to her published profile and address was not traced. Needs: when the server already knows her account (claimed address, registrations), a "Welcome back" step before the setup: "This iPhone has no records yet. Restore your iPhone backup to bring them, or start here" with the profile prefilled from the server; needs a two-iPhone check | P2 | open | docs/flows/journeys.md J5 |
+| ENTRY-05 | Reinstall / new iPhone without a backup | The setup flags live in UserDefaults (`Managers/Session/SessionService.swift:170-178`), so a reinstall or a new iPhone set up without a backup runs the onboarding from zero, as if it were her first day: nothing says her records stay only in her old iPhone or its backup, and what the new setup does to her published profile and address was not traced. Needs: when the server already knows her account (claimed address, registrations), a "Welcome back" step before the setup: "This iPhone has no records yet. Restore your iPhone backup to bring them, or start here" with the profile prefilled from the server; needs a two-iPhone check | P2 | 🔧 451219dd (About you says welcome back for an account the server knows: records on the other iPhone and its backup, how to restore, her link stays hers; the setup keeps her address; the two-iPhone case needs a device check) | docs/flows/journeys.md J5 |
 | ENTRY-06 | Locked | "Use passcode" runs the same Face ID prompt as Unlock (`Locked/LockedView.swift:129-133`): two buttons, one action (ENTRY-ACCOUNT-17). Needs: remove it (the system offers the passcode after a failed Face ID) or use a passcode-only LAContext | P3 | 🔧 e6adb46c (the duplicate button is gone; the system sheet offers the passcode) | audit entry-account.md ENTRY-ACCOUNT-17 |
 | ENTRY-07 | Onboarding | Back on About signs out with no word (`Onboarding/OnboardingView.swift:51-53`); Ready has no Back (no progress position) (ENTRY-ACCOUNT-18). Needs: Back on About says "Use another Apple ID?" first; a Back on Ready | P3 | 🔧 178b8f0 | audit entry-account.md ENTRY-ACCOUNT-18 |
 | ENTRY-08 | Storage unavailable | "We could not open your records" has no action: no Try again, no Write to support (`Main/StorageUnavailableView.swift`). Needs: Try again (reopen the vault) and the support row of Locked (`SupportContact`) | P3 | 🔧 31d284c2 (Try again reopens the vault; Write to support with the address) | docs/flows/entry-and-account.md |
@@ -206,16 +206,18 @@ States: preparing (button busy); error "Check that your iPhone has space"; ready
 | PRIV-01 | Privacy, where your data lives | "Not in iCloud / Bello Hub keeps no copy there" (`privacy.where.icloud`) while the vault store is not excluded from the iPhone backup (`Managers/Persistence/VaultContainerFactory.swift`, no `isExcludedFromBackup`): with iCloud Backup on, her sealed records are in her iCloud as part of the iPhone backup, and that is exactly how they reach a new iPhone (Help says so). Needs copy that says both: "No Bello Hub copy in iCloud. Your iPhone backup carries them, sealed; the key is in your iCloud Keychain" (and the same in the legal texts, w3-legal) | P2 | 🔧 5de8acde (app copy: the iPhone backup carries the sealed records; the legal texts are w3-legal's) | docs/flows/entry-and-account.md 7.7 |
 | PRIV-02 | Privacy, lock-screen names | "Hide names on the lock screen" says notifications use "A client" (`privacy.hideNames.subtitle`), but notifications never carry names; the only reader is the Apple Calendar mirror (`Screens/Main/MainView.swift:77`, `CalendarIntegrationService`) (ENTRY-ACCOUNT-16). Needs: "Hide names in Apple Calendar" with the subtitle "Your Bello Hub calendar shows 'Appointment' instead of the client's name", or move the switch to Integrations next to Apple Calendar | P3 | 🔧 5de8acde ("Hide names in Apple Calendar", its only reader) | audit entry-account.md ENTRY-ACCOUNT-16 |
 | PRIV-03 | Privacy, client data | "Export or delete one client's data" and "How long records are kept" are static rows (`Privacy/PrivacyContentView.swift:156-159`) (ENTRY-ACCOUNT-20): the first names a path she must walk alone. Needs: the row opens the client picker and then that client's Edit (Export data / Delete data) | P3 | 🔧 81bfa079 (row opens the client picker, then that client's Edit) | audit entry-account.md ENTRY-ACCOUNT-20 |
-| PRIV-04 | Export all | "Everything in your Bello Hub account" (`export.subtitle`) but the ZIP holds clients.csv, appointments.csv, records.csv, summary.pdf and photos only (`Models/Export/ExportBundleBuilder.swift:123-126`): health forms, consents, patch tests, incidents, services, products, credentials and the message log are left out (ENTRY-ACCOUNT-11; D62-3 completed the one-client export, not this one). It is also the "export first" step of account deletion. Needs: the missing tables (health answers decrypted on the iPhone) or honest copy | P2 | open | audit entry-account.md ENTRY-ACCOUNT-11 |
+| PRIV-04 | Export all | "Everything in your Bello Hub account" (`export.subtitle`) but the ZIP holds clients.csv, appointments.csv, records.csv, summary.pdf and photos only (`Models/Export/ExportBundleBuilder.swift:123-126`): health forms, consents, patch tests, incidents, services, products, credentials and the message log are left out (ENTRY-ACCOUNT-11; D62-3 completed the one-client export, not this one). It is also the "export first" step of account deletion. Needs: the missing tables (health answers decrypted on the iPhone) or honest copy | P2 | 🔧 e5f0d567 (Export all adds health forms, consents, patch tests, reactions, services, products, credentials and messages; signatures and scans stay out, as the one-client export; the subtitle says what it holds) | audit entry-account.md ENTRY-ACCOUNT-11 |
 | PRIV-05 | Privacy copy | `privacy.where.phone.subtitle` lists "recordings", which v1 does not make (voice notes deferred, D53; AI switches hidden, D62-11). Needs: "Records, notes and photos, locked with Face ID" | P3 | 🔧 5de8acde ("Records, notes and photos, locked with Face ID") | docs/flows/entry-and-account.md 7.7 |
 
 Linked, tracked elsewhere: SET-07 / CLI-13 (paywall continues the save), SET-12 (business time zone, ENTRY-ACCOUNT-12),
 SET-17 and SET-19 (ENTRY-ACCOUNT-22), SET-20 (Help mailto, ENTRY-ACCOUNT-21), COPY-03.
 
 ## Not covered
-- StoreKit edge states end to end (refund through `Transaction.updates` while the paywall is open, billing retry, a lapsed
-  plan with held online requests); Sign in with Apple in production (key H22) and the phone path (DEBUG only).
+- StoreKit edge states end to end against the real store (🔧 9461b028 covers the states with the scripted store: pending,
+  billing retry, refund; still to check in Xcode's StoreKit Transaction Manager or on a device: a refund through
+  `Transaction.updates` while the paywall is open, a lapsed plan with held online requests); Sign in with Apple in production (key H22) and the phone path (DEBUG only).
 - What a second setup of the same Apple ID (reinstall, new iPhone without a backup) does to her published profile,
-  her address and the server count: needs a two-iPhone check (ENTRY-05).
+  her address and the server count: needs a two-iPhone check (ENTRY-05; 🔧 451219dd says welcome back and keeps her
+  address; the old page stays online until she goes online from the new iPhone, which then publishes its own profile).
 - Release check of `aps-environment` (ENTRY-ACCOUNT-23) and the legal texts' content (w3-legal).
 - Visual checks (Dynamic Type, dark mode, VoiceOver order, Arabic layout): nothing was run.
