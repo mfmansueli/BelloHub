@@ -115,6 +115,7 @@ final class MoreUITests: XCTestCase {
         app.tapButton("recordTemplate.answers.action.esthetician.skinCondition")
         XCTAssertTrue(app.element("recordTemplate.answers.row.Dry").waitForExistence(timeout: 5))
         XCTAssertFalse(app.element("recordTemplate.answers.row.Oily").exists)
+        XCTAssertTrue(app.scrollUntilExists(app.buttons["recordTemplate.answers.restore"]), "below the answers")
         app.tapButton("recordTemplate.answers.restore")
 
         // A new field with a name typed asks before Cancel drops it; Keep editing keeps the words.

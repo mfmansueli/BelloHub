@@ -54,7 +54,7 @@ struct AvailabilityViewModelTests {
         await model.loadAsync()
 
         await model.setDay(3, open: false)
-        #expect(model.pendingChange?.visits == [tuesday])
+        #expect(model.pendingChange?.visits.map(\.id) == [tuesday.id], "the save stamps updatedAt, so ids are compared")
         #expect(model.clientName(of: tuesday) == "Ana Souza")
         #expect(AvailabilityEditor.isOpen(3, in: model.settings), "nothing changes until she answers")
         #expect(try await repository.availability() == stored)

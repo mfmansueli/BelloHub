@@ -198,7 +198,8 @@ final class AccountUITests: XCTestCase {
         app.navigationBars.buttons.firstMatch.tap()
         app.tapButton("help.topic.deleteClient")
         app.tapButton("help.link.deleteClient")
-        XCTAssertTrue(waitUntil { app.tabBars.buttons["main.tab.clients"].isSelected })
+        // The system tab bar does not carry identifiers to XCUITest, so the Clients tab is found by position.
+        XCTAssertTrue(waitUntil { app.tab(1).isSelected })
     }
 
     func testMoreOpensTheAIAssistant() {
