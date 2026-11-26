@@ -57,6 +57,8 @@ export const EMAIL_TEMPLATE_IDS: readonly EmailTemplateId[] = [
 export interface EmailText {
   subject: string;
   body: string;
+  /** The inbox preview of the HTML part; without one it is the first paragraph (emailHtml.ts). For the copywriter. */
+  preheader?: string;
 }
 
 export type EmailTexts = Record<EmailTemplateId, EmailText>;
@@ -871,21 +873,23 @@ export interface EmailLabels {
   appleMaps: string;
   googleMaps: string;
   changeOrCancel: string;
+  /** The button to the booking page (a time to choose), in place of its address in the HTML part. */
+  chooseTime: string;
 }
 
 export const EMAIL_LABELS: Record<WrittenLocale, EmailLabels> = {
-  'pt-BR': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Remarcar ou cancelar' },
-  'pt-PT': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Alterar ou desmarcar' },
-  'es-MX': { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar' },
-  es: { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar' },
-  en: { place: 'Where', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Change or cancel' },
-  it: { place: 'Dove', appleMaps: 'Mappe di Apple', googleMaps: 'Google Maps', changeOrCancel: 'Sposta o annulla' },
-  fr: { place: 'Où', appleMaps: "Plans d'Apple", googleMaps: 'Google Maps', changeOrCancel: 'Déplacer ou annuler' },
-  de: { place: 'Wo', appleMaps: 'Apple Karten', googleMaps: 'Google Maps', changeOrCancel: 'Verschieben oder absagen' },
-  tr: { place: 'Nerede', appleMaps: 'Apple Haritalar', googleMaps: 'Google Haritalar', changeOrCancel: 'Ertele veya iptal et' },
-  id: { place: 'Lokasi', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Jadwalkan ulang atau batalkan' },
-  hi: { place: 'कहाँ', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'बदलें या रद्द करें' },
-  ar: { place: 'المكان', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', changeOrCancel: 'تغيير الموعد أو إلغاؤه' }
+  'pt-BR': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Remarcar ou cancelar', chooseTime: 'Escolher um horário' },
+  'pt-PT': { place: 'Onde', appleMaps: 'Mapas da Apple', googleMaps: 'Google Maps', changeOrCancel: 'Alterar ou desmarcar', chooseTime: 'Escolher um horário' },
+  'es-MX': { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir un horario' },
+  es: { place: 'Dónde', appleMaps: 'Mapas de Apple', googleMaps: 'Google Maps', changeOrCancel: 'Cambiar o cancelar', chooseTime: 'Elegir una hora' },
+  en: { place: 'Where', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Change or cancel', chooseTime: 'Choose a time' },
+  it: { place: 'Dove', appleMaps: 'Mappe di Apple', googleMaps: 'Google Maps', changeOrCancel: 'Sposta o annulla', chooseTime: 'Scegli un orario' },
+  fr: { place: 'Où', appleMaps: "Plans d'Apple", googleMaps: 'Google Maps', changeOrCancel: 'Déplacer ou annuler', chooseTime: 'Choisir un créneau' },
+  de: { place: 'Wo', appleMaps: 'Apple Karten', googleMaps: 'Google Maps', changeOrCancel: 'Verschieben oder absagen', chooseTime: 'Termin wählen' },
+  tr: { place: 'Nerede', appleMaps: 'Apple Haritalar', googleMaps: 'Google Haritalar', changeOrCancel: 'Ertele veya iptal et', chooseTime: 'Saat seç' },
+  id: { place: 'Lokasi', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'Jadwalkan ulang atau batalkan', chooseTime: 'Pilih waktu' },
+  hi: { place: 'कहाँ', appleMaps: 'Apple Maps', googleMaps: 'Google Maps', changeOrCancel: 'बदलें या रद्द करें', chooseTime: 'समय चुनें' },
+  ar: { place: 'المكان', appleMaps: 'خرائط Apple', googleMaps: 'خرائط Google', changeOrCancel: 'تغيير الموعد أو إلغاؤه', chooseTime: 'اختيار موعد' }
 };
 
 export function emailLabelsFor(locale: LocaleId): EmailLabels {
@@ -896,7 +900,8 @@ export function emailLabelsFor(locale: LocaleId): EmailLabels {
     place: britishSpelling(labels.place),
     appleMaps: labels.appleMaps,
     googleMaps: labels.googleMaps,
-    changeOrCancel: britishSpelling(labels.changeOrCancel)
+    changeOrCancel: britishSpelling(labels.changeOrCancel),
+    chooseTime: britishSpelling(labels.chooseTime)
   };
 }
 
@@ -905,6 +910,11 @@ export function emailTextsFor(locale: LocaleId): EmailTexts {
   const texts = EMAIL_TEXTS[written];
   if (locale !== 'en-GB') return texts;
   return Object.fromEntries(
-    EMAIL_TEMPLATE_IDS.map((id) => [id, { subject: britishSpelling(texts[id].subject), body: britishSpelling(texts[id].body) }])
+    EMAIL_TEMPLATE_IDS.map((id) => {
+      const { subject, body, preheader } = texts[id];
+      const british: EmailText = { subject: britishSpelling(subject), body: britishSpelling(body) };
+      if (preheader !== undefined) british.preheader = britishSpelling(preheader);
+      return [id, british];
+    })
   ) as EmailTexts;
 }
