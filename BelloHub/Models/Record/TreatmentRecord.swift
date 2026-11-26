@@ -37,6 +37,10 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
     /// done, and `RecordMark` must read it without opening the sealed part. Nil when she chose nothing, wrote the
     /// next-session note in her own words, or the record is from before the field existed.
     var returnWeeks: Int?
+    /// The treatment plan this visit counts for (D62-9), when she linked it. In the clear like `returnWeeks`: it is
+    /// scheduling, and the plan's progress and reminder read it from the record's mark. Nil when the visit is in no
+    /// plan, and on records from before plans.
+    var sessionPlanID: UUID?
 
     // Encrypted at rest.
     var notes: String?
@@ -67,6 +71,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         result: RecordResult = .neutral,
         aiAssisted: Bool = false,
         returnWeeks: Int? = nil,
+        sessionPlanID: UUID? = nil,
         notes: String? = nil,
         technique: String? = nil,
         productsUsed: [String] = [],
@@ -97,6 +102,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         self.result = result
         self.aiAssisted = aiAssisted
         self.returnWeeks = returnWeeks
+        self.sessionPlanID = sessionPlanID
         self.notes = notes
         self.technique = technique
         self.productsUsed = productsUsed
@@ -110,7 +116,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
 
     private enum CodingKeys: String, CodingKey {
         case id, clientID, appointmentID, serviceID, serviceName, createdAt, performedAt, status, finalizedAt
-        case lockedAt, source, result, aiAssisted, returnWeeks
+        case lockedAt, source, result, aiAssisted, returnWeeks, sessionPlanID
         case notes, technique, productsUsed, resultDetail, reaction, aftercare, nextSessionSuggestion
         case nextVisitReminder, fieldEntries
     }
@@ -134,6 +140,7 @@ struct TreatmentRecord: Identifiable, Hashable, Codable, Sendable {
         result = try container.decodeIfPresent(RecordResult.self, forKey: .result) ?? .fallback
         aiAssisted = try container.decodeIfPresent(Bool.self, forKey: .aiAssisted) ?? false
         returnWeeks = try container.decodeIfPresent(Int.self, forKey: .returnWeeks)
+        sessionPlanID = try container.decodeIfPresent(UUID.self, forKey: .sessionPlanID)
         notes = try container.decodeIfPresent(String.self, forKey: .notes)
         technique = try container.decodeIfPresent(String.self, forKey: .technique)
         productsUsed = try container.decodeIfPresent([String].self, forKey: .productsUsed) ?? []

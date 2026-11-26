@@ -23,6 +23,9 @@ final class AgendaDigestService {
     /// Every record reduced to its links and state (`RecordMark`), for "To follow up": completed visits with nothing
     /// written and drafts to finish. No clinical text is held here.
     private(set) var recordMarks: [RecordMark] = []
+    /// Every client's treatment plans (D62-9), for the rebook reminders. Their sealed name and notes are read too, so
+    /// the queue can say which plan is due; nothing leaves the iPhone.
+    private(set) var sessionPlans: [SessionPlan] = []
     /// True until the visits have arrived once.
     private(set) var isLoading = true
     private(set) var errorMessage: String?
@@ -103,6 +106,7 @@ final class AgendaDigestService {
         services = []
         blocks = []
         recordMarks = []
+        sessionPlans = []
         isLoading = true
         errorMessage = nil
     }
@@ -116,9 +120,12 @@ final class AgendaDigestService {
 
     // MARK: - Private
 
+    /// The records' marks and the plans: both change when a visit is written or a plan saved, and both arrive with the
+    /// clients stream.
     private func loadRecordMarks() async {
         guard let repository = vault.repository else { return }
         if let marks = try? await repository.recordMarks() { recordMarks = marks }
+        if let plans = try? await repository.allSessionPlans() { sessionPlans = plans }
     }
 
     private func loadServices() async {

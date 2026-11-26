@@ -25,6 +25,12 @@ struct RecordExportContent: Equatable, Sendable {
         var isEmpty: Bool { preferences.isEmpty && recurringRequests.isEmpty }
     }
 
+    /// A treatment plan and where the client is in it. Her notes are nil here unless the options included them.
+    struct Plan: Equatable, Sendable {
+        var plan: SessionPlan
+        let progress: SessionPlanProgress
+    }
+
     struct Treatment: Equatable, Sendable {
         /// Internal notes are nil here unless the options included them.
         var record: TreatmentRecord
@@ -45,4 +51,6 @@ struct RecordExportContent: Equatable, Sendable {
     var healthForms: [HealthForm] = []
     /// Her patch-test log, newest first: with the health history.
     var patchTests: [PatchTest] = []
+    /// Her treatment plans, the most recently started first: with the treatments.
+    var plans: [Plan] = []
 }

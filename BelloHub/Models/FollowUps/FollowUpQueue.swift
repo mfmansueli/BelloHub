@@ -125,6 +125,7 @@ struct FollowUpQueue: Equatable, Sendable {
 
     private static func returns(_ input: Input) -> [FollowUpItem] {
         input.digest.followUps.map { followUp in
+            if let plan = followUp.plan { return planSession(plan, followUp: followUp) }
             var item = FollowUpItem(
                 kind: .returnDue, clientID: followUp.clientID,
                 occurrence: "returnDue:\(followUp.clientID):\(Int(followUp.lastVisit.timeIntervalSince1970))",
@@ -137,6 +138,20 @@ struct FollowUpQueue: Equatable, Sendable {
             item.serviceName = followUp.serviceName
             return item
         }
+    }
+
+    /// A plan's session due: one occurrence per session, so setting aside session 3 never hides session 4.
+    private static func planSession(_ plan: FollowUp.PlanSession, followUp: FollowUp) -> FollowUpItem {
+        var item = FollowUpItem(
+            kind: .returnDue, clientID: followUp.clientID,
+            occurrence: "planSession:\(plan.planID):\(plan.session)", due: followUp.dueSince,
+            reason: .planSessionDue(planName: plan.planName, session: plan.session, totalSessions: plan.totalSessions)
+        )
+        item.serviceName = followUp.serviceName
+        item.serviceID = plan.serviceID
+        item.sessionPlanID = plan.planID
+        item.suggestedDay = followUp.dueSince
+        return item
     }
 
     private static func notBack(_ input: Input) -> [FollowUpItem] {

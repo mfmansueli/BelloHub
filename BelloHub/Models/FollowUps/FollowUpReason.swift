@@ -17,6 +17,8 @@ enum FollowUpReason: Equatable, Sendable {
     /// The follow-up interval of the last visit has passed (the "Come back in" on its record, else the service's) and
     /// nothing is booked.
     case returnDue(serviceName: String, intervalWeeks: Int?, lastVisit: Date)
+    /// The next session of her treatment plan is due by the plan's own interval and nothing is booked for it (D62-9).
+    case planSessionDue(planName: String, session: Int, totalSessions: Int)
     /// Nothing booked since the last visit, this many days ago.
     case notBack(daysSinceLastVisit: Int)
     case birthday(date: Date, isToday: Bool)

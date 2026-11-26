@@ -84,6 +84,11 @@ final class TreatmentFlowViewModel {
     var lastVisit: TreatmentRecord?
     /// The parts copied from a past visit she used as the base, kept until the first save carries them.
     var carriedFromBase: TreatmentRecord?
+    /// The client's treatment plans this visit can count for, and the one it does (D62-9,
+    /// `TreatmentFlowViewModel+Plan`). `planChosenByHer` stops the flow from changing her choice by itself.
+    var planChoices: [SessionPlanChoice] = []
+    var sessionPlanID: UUID?
+    var planChosenByHer = false
     /// What the flow wrote in the form by itself, by field key. A form holding only these is still empty: nothing is
     /// stored until she changes something.
     var startingValues: [String: String] = [:]
@@ -187,10 +192,6 @@ final class TreatmentFlowViewModel {
         return found
     }
 
-    func issue(forNumberField key: String) -> Bool {
-        issues.contains(.invalidNumber(key: key))
-    }
-
     var canFinalize: Bool { !isSaving && issues.isEmpty && !isLocked }
 
     /// Where each field goes on the form.
@@ -244,6 +245,7 @@ final class TreatmentFlowViewModel {
             } else if let base = request.base, let source = records.first(where: { $0.id == base.recordID }) {
                 applyBase(source, parts: base.parts)
             }
+            await loadPlans(records: records)
             await refreshVoiceAvailability()
             loadState = .ready
             resumeClosingIfRequested()

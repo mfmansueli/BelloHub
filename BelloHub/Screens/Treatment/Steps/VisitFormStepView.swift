@@ -49,6 +49,7 @@ struct VisitFormStepView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 VisitBookingLinkCard(viewModel: viewModel)
                 VisitDetailsCard(viewModel: viewModel)
+                VisitPlanCard(viewModel: viewModel)
                 notices
                 VisitPhotosSection(viewModel: viewModel)
                 if viewModel.registerOffer == .voiceAndManual, !viewModel.isLocked { dictate }

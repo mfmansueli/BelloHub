@@ -195,17 +195,20 @@ final class ClientProfileViewModel {
                 return
             }
             let appointments = try await repository.appointments(for: clientID)
+            let records = try await repository.records(for: clientID)
             let input = ClientProfileBuilder.Input(
                 client: client,
                 appointments: appointments,
                 plans: try await repository.sessionPlans(for: clientID),
+                marks: records.map(RecordMark.init),
                 forms: try await repository.healthForms(for: clientID),
                 consents: try await repository.consents(for: clientID)
             )
             let moment = now()
             snapshot = ClientProfileBuilder.make(input, now: moment, calendar: calendar)
             timeline = ClientTimelineBuilder.make(
-                try await timelineInput(repository, appointments: appointments), now: moment, list: formatters.list
+                try await timelineInput(repository, records: records, appointments: appointments), now: moment,
+                list: formatters.list
             )
             isMissing = false
             errorMessage = nil
@@ -217,9 +220,8 @@ final class ClientProfileViewModel {
 
     /// Everything of hers the timeline groups: records with their corrections, photos (metadata only) and incidents.
     private func timelineInput(
-        _ repository: any ClientRecordRepository, appointments: [Appointment]
+        _ repository: any ClientRecordRepository, records: [TreatmentRecord], appointments: [Appointment]
     ) async throws -> ClientTimelineBuilder.Input {
-        let records = try await repository.records(for: clientID)
         var corrections: [RecordCorrection] = []
         for record in records where !record.isDraft {
             corrections += try await repository.corrections(for: record.id)

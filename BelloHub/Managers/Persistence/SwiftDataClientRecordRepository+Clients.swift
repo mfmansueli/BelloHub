@@ -95,6 +95,10 @@ extension SwiftDataClientRecordRepository {
             .sorted { $0.startDate < $1.startDate }
     }
 
+    func allSessionPlans() throws -> [SessionPlan] {
+        try values(SessionPlan.self, from: items(kind: .sessionPlan)).sorted { $0.startDate < $1.startDate }
+    }
+
     func save(_ plan: SessionPlan) throws {
         try upsert(plan)
         try commit()

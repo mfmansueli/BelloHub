@@ -16,4 +16,6 @@ enum ClientsRoute: Hashable, Sendable {
     case knowledge(clientID: UUID)
     /// 4.5 ClientHealth.
     case health(clientID: UUID)
+    /// 4.8 One of her treatment plans; a new plan when `planID` is nil (D62-9).
+    case sessionPlan(clientID: UUID, planID: UUID?)
 }

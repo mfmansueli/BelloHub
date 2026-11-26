@@ -92,6 +92,8 @@ actor FlakyHealthRepository: HealthRepository {
 
     func sessionPlans(for clientID: UUID) async throws -> [SessionPlan] { await vault.sessionPlans(for: clientID) }
 
+    func allSessionPlans() async throws -> [SessionPlan] { await vault.allSessionPlans() }
+
     func save(_ plan: SessionPlan) async throws { await vault.save(plan) }
 
     // MARK: - FormTemplateRepository

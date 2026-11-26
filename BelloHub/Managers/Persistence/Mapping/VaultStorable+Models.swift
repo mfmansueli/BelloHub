@@ -98,9 +98,13 @@ extension ConsentRecord: VaultStorable {
 
 extension SessionPlan: VaultStorable {
     static var kind: VaultKind { .sessionPlan }
+    /// Her name for the plan can say what it treats, and the notes are hers: both sealed. Plans stored before these
+    /// keys were sealed read fine (the clear part still holds the name).
+    static var sensitiveKeys: Set<String> { ["name", "notes"] }
 
     var index: VaultIndex {
-        VaultIndex(ownerID: clientID, dateA: startDate, textKey: name)
+        VaultIndex(ownerID: clientID, secondaryID: serviceID, dateA: startDate, textKey: serviceName,
+                   statusRaw: ending?.rawValue ?? "active")
     }
 }
 

@@ -19,6 +19,11 @@ final class NewAppointmentViewModel {
     /// The day the time is on, as the start of the day in the business time zone.
     private(set) var day: Date
     private(set) var start: Date?
+    /// The treatment plan this visit is a session of (D62-9); set from the plan's "Book session", changed in "Part of
+    /// a plan" (`NewAppointmentViewModel+Plan`).
+    var sessionPlanID: UUID?
+    /// The client's running plans; empty hides "Part of a plan".
+    var planChoices: [SessionPlanChoice] = []
 
     // MARK: - What the screen shows
     private(set) var clients: [Client] = []
@@ -37,18 +42,21 @@ final class NewAppointmentViewModel {
     /// The client's exclusive manage link minted when booking if online booking is configured.
     private(set) var exclusiveManageLink: String?
     /// How the last "Send" on the confirmation screen ended; nil before she taps.
-    private(set) var confirmationOutcome: MessageService.Outcome?
+    /// Set by `NewAppointmentViewModel+Messages`.
+    var confirmationOutcome: MessageService.Outcome?
 
     let days: CalendarDays
     let timeZoneID: String
     private let appointmentService: AppointmentService
     let bookingSetup: BookingSetupService
-    private let vault: VaultService
-    private let profileService: ProfileService
-    private let messages: MessageService
+    /// Read by `NewAppointmentViewModel+Plan` too.
+    let vault: VaultService
+    // Internal for the confirmation message (`NewAppointmentViewModel+Messages`).
+    let profileService: ProfileService
+    let messages: MessageService
     private let clientLinks: ClientLinkService?
     private let loader: SchedulingContextLoader
-    private let now: @Sendable () -> Date
+    let now: @Sendable () -> Date
     private var contextGeneration = 0
 
     init(
@@ -77,8 +85,10 @@ final class NewAppointmentViewModel {
         self.clientID = clientID
         serviceID = prefill.serviceID
         visitType = prefill.visitType
+        sessionPlanID = prefill.sessionPlanID
         start = startsAt
-        day = days.start(of: startsAt ?? now())
+        // A plan's suggested day that is already past opens today: the session is due now.
+        day = days.start(of: startsAt ?? prefill.day.map { max($0, now()) } ?? now())
     }
 
     // MARK: - Reading
@@ -193,6 +203,7 @@ final class NewAppointmentViewModel {
         // A prefilled service that is gone or switched off falls back to the first one, like no service at all.
         if !services.contains(where: { $0.id == serviceID }) { serviceID = services.first?.id }
         await refreshContext()
+        await loadPlans()
     }
 
     // MARK: - Booking
@@ -212,7 +223,8 @@ final class NewAppointmentViewModel {
         let appointment = AppointmentBuilder.appointment(
             from: AppointmentBuilder.Choice(
                 clientID: clientID, service: service, visitType: visitType, addOns: chosenAddOns,
-                guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id
+                guestNames: guestNames, startsAt: start, linkedAppointmentID: linked?.id,
+                sessionPlanID: chosenPlanID
             ),
             now: now()
         )
@@ -264,7 +276,9 @@ final class NewAppointmentViewModel {
             clients = loaded.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
         }
         clientID = id
+        sessionPlanID = nil
         await refreshContext()
+        await loadPlans()
     }
 
     // MARK: - Private
@@ -309,7 +323,13 @@ extension NewAppointmentViewModel {
     func selectClient(_ id: UUID) {
         guard id != clientID else { return }
         clientID = id
-        Task { await refreshContext() }
+        // A plan is one client's: another client starts in none.
+        sessionPlanID = nil
+        planChoices = []
+        Task {
+            await refreshContext()
+            await loadPlans()
+        }
     }
 
     func selectService(_ id: UUID) {
@@ -351,47 +371,5 @@ extension NewAppointmentViewModel {
     /// A time typed with the picker: `minutes` after midnight on the chosen day.
     func selectTime(minutes: Int) {
         start = days.date(on: day, minutes: minutes)
-    }
-}
-
-// MARK: - Confirmation Message
-
-extension NewAppointmentViewModel {
-    /// Builds the confirmation message for the booked appointment, including client name, service, date, time,
-    /// full address and booking link.
-    func confirmationMessageText(formatters: Formatters) -> String {
-        guard let client = selectedClient, let service = selectedService, let start else { return "" }
-        let localization = profileService.profile.flatMap { AppLocalization(rawValue: $0.appLocaleID) } ?? .en
-        let confirmReply = bookingSetup.quickReplies.first { $0.builtInKey == BuiltInQuickReply.confirm.rawValue }
-        // The public booking page would invite this client to book a second visit while registration is pending.
-        let link = exclusiveManageLink
-        let location = bookingSetup.setup.location
-        let profile = profileService.profile
-        let businessName = profile?.businessName.trimmingCharacters(in: .whitespacesAndNewlines)
-        let businessDisplay = (businessName?.isEmpty == false ? businessName : profile?.displayName) ?? ""
-        let input = BookingConfirmationText.Input(
-            client: client, serviceName: service.name, startsAt: start, link: link,
-            location: location, businessName: businessDisplay, confirmReply: confirmReply,
-            localization: localization, formatters: formatters
-        )
-        return BookingConfirmationText.text(for: input)
-    }
-
-    /// Opens WhatsApp with the confirmation message ready to send to the client.
-    func sendConfirmationWhatsApp(messageText: String) async {
-        guard let client = selectedClient else { return }
-        confirmationOutcome = await messages.send(
-            text: messageText, to: client.id, phoneE164: client.phoneE164,
-            template: BuiltInQuickReply.confirm.rawValue, preferred: .whatsapp, now: now()
-        )
-    }
-
-    /// Opens Messages (SMS / iMessage) with the confirmation message ready to send to the client.
-    func sendConfirmationSMS(messageText: String) async {
-        guard let client = selectedClient else { return }
-        confirmationOutcome = await messages.send(
-            text: messageText, to: client.id, phoneE164: client.phoneE164,
-            template: BuiltInQuickReply.confirm.rawValue, preferred: .messages, now: now()
-        )
     }
 }

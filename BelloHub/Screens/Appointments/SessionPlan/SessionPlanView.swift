@@ -5,20 +5,25 @@
 
 import SwiftUI
 
-/// 4.8 SessionPlan, pushed as `AgendaRoute.sessionPlan`. It reads the Services from the environment and hands them to
+/// 4.8 SessionPlan, pushed as `AgendaRoute.sessionPlan` or `ClientsRoute.sessionPlan`: one treatment plan of a
+/// client, or a new one when `planID` is nil. It reads the Services from the environment and hands them to
 /// `SessionPlanContentView`, which owns the ViewModel.
 struct SessionPlanView: View {
     let clientID: UUID
+    let planID: UUID?
     @Environment(VaultService.self) private var vault
     @Environment(AppointmentService.self) private var appointments
     @Environment(ProfileService.self) private var profile
 
-    init(clientID: UUID) {
+    init(clientID: UUID, planID: UUID? = nil) {
         self.clientID = clientID
+        self.planID = planID
     }
 
     var body: some View {
-        SessionPlanContentView(clientID: clientID, vault: vault, appointments: appointments, profile: profile)
+        SessionPlanContentView(
+            clientID: clientID, planID: planID, vault: vault, appointments: appointments, profile: profile
+        )
     }
 }
 

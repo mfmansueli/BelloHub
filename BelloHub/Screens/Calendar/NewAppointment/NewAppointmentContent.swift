@@ -97,6 +97,7 @@ struct NewAppointmentContent: View {
                             .accessibilityIdentifier("newAppointment.error")
                     }
                     clientSection
+                    if !viewModel.planChoices.isEmpty { NewAppointmentPlanSection(viewModel: viewModel) }
                     visitTypeSection
                     serviceSection
                     durationRow

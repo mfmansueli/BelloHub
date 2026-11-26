@@ -33,6 +33,12 @@ struct FollowUpReasonText {
             ))
         case let .returnDue(service, weeks, _):
             return returnDue(service: service, weeks: weeks)
+        case let .planSessionDue(plan, session, total):
+            let name = BidiIsolate.wrap(plan)
+            return text(LocalizedStringResource(
+                "followUpQueue.reason.planSession",
+                defaultValue: "\(name): session \(session) of \(total) is due, and nothing is booked for it."
+            ))
         case let .notBack(days):
             let ago = formatters.daysAgo(days)
             return text(LocalizedStringResource(

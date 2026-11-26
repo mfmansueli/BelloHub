@@ -19,14 +19,21 @@ struct PreVisitChecklist: Equatable, Sendable {
         var catalog: HealthFormCatalog?
         var plans: [SessionPlan] = []
         var appointments: [Appointment] = []
+        /// The client's records reduced to their links, for the visits she recorded for a plan.
+        var marks: [RecordMark] = []
         /// "Ask again every N months", the professional's setting.
         var reviewMonths = HealthFormTemplateRules.defaultReviewMonths
     }
 
     struct Plan: Equatable, Sendable {
+        let planID: UUID
         let name: String
         let intervalWeeks: Int
         let progress: SessionPlanProgress
+        /// This visit is a session of the plan (it was booked into it).
+        let isThisVisitsPlan: Bool
+        /// Which session this visit is, when it is one of the plan's and counts in it.
+        let thisVisitsSession: Int?
     }
 
     let allergies: [String]
@@ -69,24 +76,31 @@ struct PreVisitChecklist: Equatable, Sendable {
             healthFormSignedAt: signed,
             healthFormReviewDue: review?.isDue ?? false,
             consentSignedAt: input.consents.filter { $0.isSigned && $0.kind != .healthForm }.map(\.effectiveDate).max(),
-            plan: plan(for: input.appointment, plans: input.plans, appointments: own, calendar: calendar),
+            plan: plan(
+                for: input.appointment, plans: input.plans, appointments: own, marks: input.marks, calendar: calendar
+            ),
             lastVisit: own.filter { $0.status == .completed && $0.startsAt < input.appointment.startsAt }
                 .max { $0.startsAt < $1.startsAt }
         )
     }
 
-    /// The plan the visit is booked into, otherwise the most recently started one with sessions to go.
+    /// The plan the visit is booked into, otherwise the most recently started one that still runs.
     private static func plan(
-        for appointment: Appointment, plans: [SessionPlan], appointments: [Appointment], calendar: Calendar
+        for appointment: Appointment, plans: [SessionPlan], appointments: [Appointment], marks: [RecordMark],
+        calendar: Calendar
     ) -> Plan? {
         let linked = appointment.sessionPlanID.flatMap { id in plans.first { $0.id == id } }
-        let chosen = linked ?? plans.sorted { $0.startDate > $1.startDate }.first { plan in
-            !SessionPlanProgress.make(plan: plan, appointments: appointments, calendar: calendar).isFinished
-        }
+        let chosen = linked ?? SessionPlanChoice.choices(
+            plans: plans, appointments: appointments, marks: marks, calendar: calendar
+        ).first?.plan
         return chosen.map {
-            Plan(
-                name: $0.name, intervalWeeks: $0.intervalWeeks,
-                progress: SessionPlanProgress.make(plan: $0, appointments: appointments, calendar: calendar)
+            let progress = SessionPlanProgress.make(
+                plan: $0, appointments: appointments, marks: marks, calendar: calendar
+            )
+            return Plan(
+                planID: $0.id, name: $0.title, intervalWeeks: $0.intervalWeeks, progress: progress,
+                isThisVisitsPlan: linked != nil,
+                thisVisitsSession: progress.sessionNumber(ofAppointment: appointment.id)
             )
         }
     }

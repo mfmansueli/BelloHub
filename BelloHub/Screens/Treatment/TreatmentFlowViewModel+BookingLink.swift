@@ -33,6 +33,7 @@ extension TreatmentFlowViewModel {
         bookingChoices = []
         bookingAutoLinked = false
         appointment = booking
+        refreshSuggestedPlan()
         guard let booking else { return }
         performedAt = min(booking.startsAt, now())
         if service == nil, let serviceID = booking.serviceID {
