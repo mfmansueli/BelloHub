@@ -25,6 +25,9 @@ final class KeyManager {
     }
 
     private(set) var status: Status = .unknown
+    /// The inbox key generation her booking page publishes (docs/06 section 4.3). Observed, so the form key Privacy
+    /// shows changes the moment she replaces it. Not a secret: it only says which derived key is current.
+    private(set) var inboxGeneration = KeyRotationPlan.firstGeneration
     private let store: any KeyStoring
     private let holder: VaultKeyHolder
 
@@ -43,11 +46,13 @@ final class KeyManager {
     /// new vault, or her old records would become unreadable.
     func prepare(createIfMissing: Bool) throws {
         if let seed = try store.loadSeed() {
+            try loadInboxGeneration()
             holder.install(entropy: seed)
             status = .unlocked
         } else if createIfMissing {
             let seed = try Self.randomEntropy()
             try store.saveSeed(seed)
+            try loadInboxGeneration()
             holder.install(entropy: seed)
             status = .unlocked
         } else {
@@ -66,6 +71,7 @@ final class KeyManager {
             status = .needsRestore
             throw VaultError.noSeed
         }
+        try loadInboxGeneration()
         holder.install(entropy: seed)
         status = .unlocked
     }
@@ -81,6 +87,7 @@ final class KeyManager {
     /// Replaces the seed with the one the words encode, on a phone that cannot get it from iCloud Keychain.
     func restore(from phrase: RecoveryPhrase) throws {
         try store.saveSeed(phrase.entropy)
+        try loadInboxGeneration()
         holder.install(entropy: phrase.entropy)
         status = .unlocked
     }
@@ -90,6 +97,21 @@ final class KeyManager {
     /// The X25519 key pair of a generation, for opening envelopes. Only `MailboxService` should call this.
     func inboxPrivateKey(generation: Int = 1) throws -> Curve25519.KeyAgreement.PrivateKey {
         try KeyDerivation.inboxPrivateKey(rootKey: holder.rootKey(), generation: generation)
+    }
+
+    /// Makes `generation` the one her page publishes, after the server took its key (`PublishingService`).
+    func adoptInboxGeneration(_ generation: Int) throws {
+        let plan = KeyRotationPlan(currentGeneration: generation)
+        try store.saveInboxGeneration(plan.currentGeneration)
+        inboxGeneration = plan.currentGeneration
+    }
+
+    /// The stored generation, or the first one when she never replaced her key. A Keychain that does not answer fails
+    /// the unlock like the seed would: guessing generation 1 would publish a key the server may have closed.
+    private func loadInboxGeneration() throws {
+        inboxGeneration = KeyRotationPlan(
+            currentGeneration: try store.loadInboxGeneration() ?? KeyRotationPlan.firstGeneration
+        ).currentGeneration
     }
 
     private static func randomEntropy() throws -> Data {

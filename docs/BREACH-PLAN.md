@@ -40,8 +40,8 @@ help her with facts.
 
 - **Rotate the inbox key** if the key on the page may have been swapped or her private key exposed: the function
   `updateInboxKey(compromised: true)` makes a new generation current; old envelopes still open on her phone, new forms
-  are sealed to the new key. v1 has the call and the rotation model (`KeyRotationPlan`) but **no button** yet: a rotation
-  today needs a build that triggers it (the button is wave 5 SC-03). The app also refuses to publish while the page serves a key it did not derive
+  are sealed to the new key. She does it herself in Privacy > Advanced > **Replace form key** (one confirmation; wave 5
+  SC-03): the old key stops accepting forms at once, and the Form key row then shows the new code. The app also refuses to publish while the page serves a key it did not derive
   (`PublishFailure.keyMismatch`, docs/06 §3.2), and Privacy shows the form key she can compare with the page.
 - **Delete a client's server data** ("Delete data" in the client's edit screen) or **her whole account** (More >
   Account > Delete account): both reach the server through the functions and are idempotent.
