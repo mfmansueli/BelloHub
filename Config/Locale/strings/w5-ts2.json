@@ -300,7 +300,7 @@
    "Önce bir telefon numarası ekleyin",
    "Tambahkan nomor telepon dulu",
    "पहले फ़ोन नंबर जोड़ें",
-   "أضف رقم هاتف أولًا"
+   "يُرجى إضافة رقم هاتف أولًا"
   ],
   [
    "toast.plan.saved",
@@ -748,7 +748,7 @@
    "Henüz randevu sayfanızda değil. Tekrar denemek için randevuyu açın.",
    "Belum ada di halaman pemesananmu. Buka janji temu untuk mencoba lagi.",
    "यह अभी आपके बुकिंग पेज पर नहीं है। फिर कोशिश करने के लिए अपॉइंटमेंट खोलें।",
-   "لم يظهر بعد في صفحة الحجز. افتح الموعد للمحاولة مرة أخرى."
+   "لم يظهر بعد في صفحة الحجز. يمكن فتح الموعد للمحاولة مرة أخرى."
   ],
   [
    "blockTime.error.oldKept",
@@ -780,7 +780,7 @@
    "Sağlık formu soruları okunamadı, bu yüzden hiçbir şey dışa aktarılmadı. Tekrar deneyin.",
    "Kami tidak bisa membaca pertanyaan formulir kesehatan, jadi tidak ada yang diekspor. Coba lagi.",
    "हम स्वास्थ्य फ़ॉर्म के सवाल नहीं पढ़ सके, इसलिए कुछ भी एक्सपोर्ट नहीं हुआ। फिर कोशिश करें।",
-   "تعذّرت قراءة أسئلة نموذج الصحة، لذلك لم يُصدَّر شيء. حاول مرة أخرى."
+   "تعذّرت قراءة أسئلة نموذج الصحة، لذلك لم يُصدَّر شيء. يُرجى المحاولة مرة أخرى."
   ],
   [
    "toast.visit.pageAdding",
