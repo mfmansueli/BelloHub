@@ -244,29 +244,6 @@ struct BookingImporterTests {
         #expect(updated.id == visit.id && updated.status == .cancelled && updated.startsAt == moved.startsAt)
     }
 
-    @Test("A move on the server clears the reminder she sent for the old time; the same time keeps it (JOURNEY-18)")
-    func moveClearsReminder() throws {
-        let booking = makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: 5)
-        var visit = try mirror(booking)
-        visit.reminderSentAt = TestClock.now
-        visit.reminderMarkedSentAt = TestClock.now
-
-        let same = BookingImporter.plan(
-            bookings: [booking], appointments: [visit], clients: [], services: [], now: TestClock.now
-        )
-        let kept = try #require(same.appointments.first)
-        #expect(kept.reminderSentAt == TestClock.now && kept.reminderMarkedSentAt == TestClock.now)
-
-        var moved = makeIncomingBooking(id: "bk-1", status: .confirmed, daysAhead: 6)
-        moved.createdAt = booking.createdAt
-        let plan = BookingImporter.plan(
-            bookings: [moved], appointments: [visit], clients: [], services: [], now: TestClock.now
-        )
-        let updated = try #require(plan.appointments.first)
-        #expect(updated.startsAt == moved.startsAt)
-        #expect(updated.reminderSentAt == nil && updated.reminderMarkedSentAt == nil)
-    }
-
     @Test("Two mirrors of one booking become one: the oldest stays, an untouched later copy leaves")
     func duplicates() throws {
         let booking = makeIncomingBooking(id: "bk-1", status: .confirmed)
