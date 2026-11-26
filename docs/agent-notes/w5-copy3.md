@@ -126,3 +126,97 @@ Button Shapes and Differentiate Without Color among the supported settings; axe-
   read as the Settings app): confirm.
 - tr: `chooseTime` stays *Saat seç* (bare stem, as the web buttons *Randevu al*); the title *Gün ve saat seçin* is polite.
   Buttons in the stem, headings in *-in*: confirm for e-mails.
+
+
+## Translator pass (bellohub-translator, 2026-11-26)
+
+Commits b8b59704 (app, glossary, LANG-16 rules), 6afe304e (web), 43a46a5f (statement). Checks:
+`scripts/check-strings.sh --final` passed (3095 keys); `scripts/test-web.sh quick` green; `scripts/test-firebase.sh unit`
+1092/1092; `python3 scripts/check-legal-status.py` exit 0.
+
+**Source of the iOS names.** Not memory: the strings of iOS's own AccessibilitySettings bundle, Control Center and
+UIKit, read from the iOS 27.2 simulator runtime on this Mac (no iOS 26 runtime is installed). AccessibilityUtilities'
+"what's new" lists for 26.0 and 27.0 name the only rename since iOS 26: **Button Shapes became Show Borders in iOS
+26.0**. The English master follows for that one name (a name, not a wording; copywriter to confirm). Apple's es-MX words
+come from its Latin American localization (es_419), the one iOS shows in Mexico.
+
+### Answers to the questions
+
+| Question | Decision | Why |
+|---|---|---|
+| iOS setting names | Corrected where memory was off (table below); kept where right | LANG-16: iOS's own strings |
+| hi सुलभता vs ऐक्सेसिबिलिटी | **ऐक्सेसिबिलिटी** everywhere (row, subject, mail lines, web link, statement title) | iOS Settings says ऐक्सेसिबिलिटी; सुलभता first reads as "easy to get" (सुलभ), so "सुलभता की समस्या" sounded like an availability problem |
+| de Barrierefreiheit vs Bedienungshilfen | **Right split**, kept | Barrierefreiheit is the concept and the BFSG word (*Erklärung zur Barrierefreiheit*); Bedienungshilfen only where the line means iOS's section |
+| ar statement heading as a question next to the row's verbal noun | **Fine together**, kept | a heading may ask; both are neutral (COPY-01), and the row is an action. Same concept/section split as de: إمكانية الوصول / تسهيلات الاستخدام |
+| fr apostrophes | **One convention per surface**: app *’* (as iOS), web and legal *'* (as they are written) | changing 500 app strings or every legal file is churn with no reader benefit; never mix inside one surface |
+| id "Kirim email ke kami" | **Kept** | the channel is the inbox (D79); *Hubungi kami* is vaguer. The statement now says *kirim email ke* too |
+| hi शेयर vs साझा | **शेयर करें for the share sheet** (iOS's Share), **साझा** for what the client can see in Bello Hub and for data never shared | 15 share-sheet keys moved to शेयर (catalog.sample.emptyAction, export.*, messageClient.share, appointment.share.button, exportRecord.*, help.topic.bookingLink/export answers, the two noNumber subtitles); clientRecord.documents.sharing (which photos the client sees) moved from शेयरिंग to साझा करना |
+| es-MX "Opciones de accesibilidad" | **Confirmed** | *Configuración* is the Settings app's name in es-MX and would read as it |
+| tr button verb forms | **Buttons, rows, links and setting names in the stem; headings and sentences in -in** | iOS and the app's neighbours (*Desteğe yaz, Geri bildirim gönder*); so `chooseTime` *Saat seç* stays, `help.accessibility` and web `info.help.write` move to the stem |
+
+### iOS setting names (help.accessibilityMail.setting.*), before -> after
+
+| Setting | Changed |
+|---|---|
+| VoiceOver | ar VoiceOver -> التعليق الصوتي |
+| Switch Control | pt-PT Controlo por manípulo -> manípulos; tr Anahtar Denetimi -> Anahtarla Denetim; id Kontrol Alih -> Kontrol Pengalihan |
+| Larger Text | fr Texte plus grand -> Police plus grande (the copywriter's change reverted: iOS says Police); tr Daha Büyük Metin -> Büyük Metin; id Teks Lebih Besar -> Teks yang Lebih Besar |
+| Bold Text | pt-PT Texto em negrito -> Negrito; es-MX Texto en negritas -> Negritas |
+| Increase Contrast | es-MX -> Aumentar el contraste; tr Karşıtlığı Artır -> Kontrastı Artır; id Tingkatkan Kontras -> Tambah Kontras |
+| Reduce Motion / Transparency | hi मोशन कम करें -> गति घटाएँ, पारदर्शिता कम करें -> पारदर्शिता घटाएँ |
+| Differentiate Without Color | pt-PT -> Distinguir sem cor; it -> Differenzia senza colore; de -> Ohne Farben differenzieren; tr -> Renk Olmadan Farklılaştır; ar -> التمييز دون لون |
+| Smart / Classic Invert | es-MX -> Invertir (inteligente o clásico); de -> Umkehren - Intelligent oder Klassisch; tr -> Akıllı veya Klasik Tersine Çevir; id -> Pembalikan Cerdas atau Klasik; hi इनवर्ट -> इंवर्ट |
+| Button Shapes | every language -> Show Borders (en), Mostrar Bordas, Mostrar bordas, Mostrar bordes, Contornos visibles (es), Mostra bordi, Afficher les contours, Rahmen einblenden, Sınırları Göster, Tampilkan Tepi, बॉर्डर दिखाएँ, إظهار الحدود |
+| Dim Flashing Lights | pt-BR Reduzir Luzes Intermitentes; pt-PT Esbater luzes intermitentes; es-MX Atenuar luces parpadeantes; es Atenuar las luces destellantes; fr Obscurcir les flashs; de Flackerndes Licht dimmen; tr Yanıp Sönen Işıkları Soluklaştır; id Redupkan Cahaya Kilat; hi फ़्लैशिंग लाइट डिम करें |
+| Dark Mode | es-MX Modo obscuro; it Modalità scura; ar النمط الداكن |
+
+Confirmed as written: the other pt-BR and es names; it Inversione smart o classica, Testo in grassetto; fr Inversion
+intelligente ou classique, Texte en gras, Contrôle de sélection; de Schaltersteuerung, Fetter Text, Kontrast erhöhen and
+the section Bedienungshilfen; tr Koyu Mod, Kalın Metin; hi बोल्ड टेक्स्ट, रंग के बिना अंतर करें; ar عكس ذكي أو كلاسيكي and
+the section تسهيلات الاستخدام.
+
+### Other changes per language
+
+- **hi:** `help.accessibilityMail.details` "ये जानकारी हमारे काम आती है" -> "यह जानकारी हमारी मदद करती है" (agreement);
+  `toast.action.undo` पूर्ववत करें -> पहले जैसा करें (iOS's Undo, plainer than the Sanskrit पूर्ववत); web
+  `info.help.start.a` साझा -> शेयर; statement: "आपके रास्ते में आती है" (a calque of "gets in your way") -> "किसी चीज़ से
+  आपको दिक्कत होती है ... ईमेल करें", setting names in quotes so the imperative names read as names, बिंदुओं -> मानदंडों.
+- **tr:** `help.accessibility` -> *Erişilebilirlik sorunu bildir*; web `info.help.write` -> *Desteğe yaz* (the app's
+  `help.contact`), `info.help.clients.title` *Randevu mu aldınız?* (focus on "an appointment?") -> *Randevu aldınız mı?*,
+  `bk4.hold` word order (*Siz randevuyu tamamlarken ...*).
+- **id:** `help.accessibilityMail.prompt` word order (*Ceritakan di layar mana kamu berada ...*); web
+  `info.help.clients.text` *profesional tempat Anda memesan* (tempat is a place) -> *profesional yang menerima pemesanan
+  Anda*; statement *poin ... di tempat* -> *kriteria ... di bagian*, *tulis ke* -> *kirim email ke*.
+- **fr:** `help.accessibilityMail.details` -> *Informations qui nous aident (... n’importe quelle ligne)*.
+- **de:** web `bk4.hold` *während Sie fertig werden* -> *während Sie die Buchung abschließen*; web lead and statement
+  *Beauty und Kosmetik* (two words for beauty) -> *Beauty und Ästhetik* (the master's "beauty and aesthetics").
+- **it:** statement *Le pagine parlano la tua lingua* (calque) -> *sono nella tua lingua*; *dimensioni più grandi di
+  Accessibilità* -> *per l'accessibilità*.
+- **pt-PT / es / es-MX / es-419:** glossary "booking page": web lead and statement *páginas de marcação* -> *de marcações*,
+  *páginas de reserva* -> *de reservas* (47 and 104 app keys already say so).
+- **ar:** statement intro without a gendered verb about the operator (*وهو من تطوير*), VoiceOver -> «التعليق الصوتي»
+  (VoiceOver) then the Arabic name.
+- **Statement, every localization:** the paragraphs of the en master (date line alone, the own-testing note and the reply
+  time in their own paragraphs; the localizations had merged them), and the supported-settings line as "the app
+  supports / works with ..." instead of a passive list. en / en-GB: Show Borders only.
+- **Kept after the native read:** every `toast.*` key but hi Undo, the catalog samples, `chooseTime` in all 12, `bk4.hold`
+  in pt-BR, pt-PT, es-MX, es, it, fr, id, hi, ar, the other info.* keys.
+
+### Rules written
+
+docs/07 §4.5 **LANG-16** (iOS names as iOS shows them; accessibility concept vs iOS section; hi share and Undo; tr stem
+vs -in; es-MX opciones; fr apostrophe per surface; id email); glossary rows "accessibility" and "share (share sheet)";
+`LANG-16` STYLE_RULES (old setting names, hi सुलभता) and a CONTEXT_RULES rule (hi साझा in a share-sheet control) in
+scripts/check-strings.py.
+
+### Still uncertain / for the owner
+
+- **en master "Show Borders"**: changed as a name fix (iOS 26 renamed the setting); the copywriter should confirm, and
+  docs/DESIGN.md, the accessibility plan and the code comments still say Button Shapes (the API name, left as is).
+- The names come from the iOS 27.2 runtime; iOS 26 strings may differ in a word (Apple retouches translations). That
+  runtime also calls the Settings app *System Settings* in most languages (*Configuración del Sistema, Sistem Ayarları,
+  सिस्टम सेटिंग* ...): if iOS 27 ships that, `toast.action.settings` and every "open Settings" line need a pass.
+- Older legal texts of 2026-11 (privacy, terms) still say pt-PT *página de marcação* (6) and es *páginas de reserva*
+  (5): not touched, since accepted versions are not rewritten; the next version should follow the glossary.
+- `help.contact` / web `info.help.write` id *Tulis ke dukungan* reads translated; *Kirim email ke dukungan* would be
+  native. Left as is (not an R2 key, and the two must change together).
