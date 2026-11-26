@@ -125,21 +125,27 @@ struct HomeViewModelTests {
             now: { TestClock.now }
         )
         let status = FakeSubscriptionStatus()
+        let store = FakeRegistrationNudgeStore()
         let registration = ClientRegistrationService(
-            vault: world.vault, subscription: status, allowance: FakeRegistrationAllowanceStore(count: 8)
+            vault: world.vault, subscription: status, allowance: FakeRegistrationAllowanceStore(count: 8),
+            nudges: store
         )
         await registration.refreshUsage()
-        let store = FakeRegistrationNudgeStore()
-        let model = HomeViewModel(
-            settings: settings, digest: digest, bookingSetup: world.bookingSetup, queue: queue,
-            registration: registration, subscription: status, nudges: store, prefs: FixedNotificationPrefsStore()
-        )
+        let makeHome = {
+            HomeViewModel(
+                settings: settings, digest: digest, bookingSetup: world.bookingSetup, queue: queue,
+                registration: registration, subscription: status, prefs: FixedNotificationPrefsStore()
+            )
+        }
+        let model = makeHome()
 
         #expect(model.registrationCard(now: TestClock.now) == .fewLeft(remaining: 2))
         model.dismissRegistrationCard(.fewLeft(remaining: 2), now: TestClock.now)
 
         #expect(model.registrationCard(now: TestClock.now) == nil)
         #expect(store.stored == [RegistrationNudge.Dismissal(remaining: 2, at: TestClock.now)])
+        // A Home built again in the session (a new zone, a new week start) reads the same dismissals.
+        #expect(makeHome().registrationCard(now: TestClock.now) == nil)
         status.hasActivePlan = true
         await registration.refreshUsage()
         #expect(model.registrationCard(now: TestClock.now) == nil)

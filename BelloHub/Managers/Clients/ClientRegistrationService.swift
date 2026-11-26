@@ -19,15 +19,21 @@ import Observation
 /// It also keeps the booking server in step (D61): whenever the count is read, it tells `newClientHold` whether new
 /// clients who book online must wait for her (free registrations used and no plan).
 ///
+/// It also keeps when she put Home's free-registration card away (FT-12, `RegistrationNudge`), in the session's
+/// defaults, so every Home built in the session reads the same dismissals.
+///
 /// Created once at the root and read with `@Environment(ClientRegistrationService.self)`.
 @MainActor
 @Observable
 final class ClientRegistrationService: ClientRegistering {
     private(set) var usage = RegistrationUsage.unknown
+    /// When she put Home's registration card away, per count left.
+    private(set) var nudgeDismissals: [RegistrationNudge.Dismissal]
 
     @ObservationIgnored private let vault: VaultService
     @ObservationIgnored private let subscription: any SubscriptionStatusProviding
     @ObservationIgnored private let allowance: any RegistrationAllowanceStoring
+    @ObservationIgnored private let nudges: any RegistrationNudgeStoring
     /// Where her "Stop online booking" switch goes when a save changes it (`BookingSyncService`, wired by
     /// `AppDependencies`); nil without a booking server.
     @ObservationIgnored weak var onlineBooking: (any OnlineBookingSwitching)?
@@ -36,14 +42,18 @@ final class ClientRegistrationService: ClientRegistering {
     @ObservationIgnored weak var newClientHold: (any NewClientHoldSending)?
 
     /// The app passes `KeychainRegistrationAllowanceStore`; UI-test launches, previews and tests keep the count in
-    /// memory.
+    /// memory. `nudges`: the app and UI-test launches pass `DefaultsRegistrationNudgeStore` with the session's
+    /// defaults; previews and tests keep the dismissals in memory.
     init(
         vault: VaultService, subscription: any SubscriptionStatusProviding = UnsubscribedStatus(),
-        allowance: any RegistrationAllowanceStoring = InMemoryRegistrationAllowanceStore()
+        allowance: any RegistrationAllowanceStoring = InMemoryRegistrationAllowanceStore(),
+        nudges: any RegistrationNudgeStoring = InMemoryRegistrationNudgeStore()
     ) {
         self.vault = vault
         self.subscription = subscription
         self.allowance = allowance
+        self.nudges = nudges
+        nudgeDismissals = nudges.load()
     }
 
     // MARK: - Counter
@@ -51,6 +61,8 @@ final class ClientRegistrationService: ClientRegistering {
     /// Reads the count again and sends the server's hold flag with it. `RootView` calls it when the session starts and
     /// whenever the plan changes; the booking sync calls it when clients arrived from the booking page.
     func refreshUsage() async {
+        // Read again with the count: a deleted account clears the defaults while this service lives on.
+        nudgeDismissals = nudges.load()
         guard let repository = vault.repository, let ledger = try? await repository.registrationLedger() else { return }
         publish(quota(ledgerCount: ledger.count))
     }
@@ -64,6 +76,14 @@ final class ClientRegistrationService: ClientRegistering {
         let current = quota(ledgerCount: ledger.count)
         publish(current)
         return current.holdsNewClients
+    }
+
+    // MARK: - Home's card
+
+    /// "Not now" on Home's registration card: away until fewer are left (or, once all are used, for a while).
+    func dismissNudge(_ card: RegistrationNudge.Card, now: Date) {
+        nudgeDismissals = RegistrationNudge.dismissing(card, in: nudgeDismissals, now: now)
+        nudges.save(nudgeDismissals)
     }
 
     // MARK: - One client

@@ -29,9 +29,6 @@ final class HomeViewModel {
     /// agenda part.
     private let registration: ClientRegistrationService?
     private let subscription: (any SubscriptionStatusProviding)?
-    private let nudges: any RegistrationNudgeStoring
-    /// When she put the registration card away, per count left.
-    private(set) var nudgeDismissals: [RegistrationNudge.Dismissal]
 
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
@@ -39,13 +36,10 @@ final class HomeViewModel {
         notifications: NotificationService? = nil, publishing: PublishingService? = nil,
         mailbox: MailboxService? = nil, registration: ClientRegistrationService? = nil,
         subscription: (any SubscriptionStatusProviding)? = nil,
-        nudges: any RegistrationNudgeStoring = DefaultsRegistrationNudgeStore(),
         prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
     ) {
         self.registration = registration
         self.subscription = subscription
-        self.nudges = nudges
-        nudgeDismissals = nudges.load()
         self.settings = settings
         self.bookingSetup = bookingSetup
         self.inbox = inbox
@@ -91,11 +85,12 @@ final class HomeViewModel {
     }
 
     /// The free-registration card (`RegistrationNudge.homeCard`), or nil: with a plan, before the plan is known, with
-    /// more than 3 free registrations left, or put away for this count.
+    /// more than 3 free registrations left, or put away for this count (the dismissals are the service's, kept in the
+    /// session's defaults).
     func registrationCard(now: Date) -> RegistrationNudge.Card? {
         guard let registration, let subscription else { return nil }
         return RegistrationNudge.homeCard(
-            registration.usage, planKnown: subscription.knowsPlan, dismissals: nudgeDismissals, now: now
+            registration.usage, planKnown: subscription.knowsPlan, dismissals: registration.nudgeDismissals, now: now
         )
     }
 
@@ -158,8 +153,7 @@ final class HomeViewModel {
     /// are scheduled at once.
     /// "Not now" on the registration card: away until fewer are left (or, once all are used, for a while).
     func dismissRegistrationCard(_ card: RegistrationNudge.Card, now: Date) {
-        nudgeDismissals = RegistrationNudge.dismissing(card, in: nudgeDismissals, now: now)
-        nudges.save(nudgeDismissals)
+        registration?.dismissNudge(card, now: now)
     }
 
     func turnOnNotifications() {

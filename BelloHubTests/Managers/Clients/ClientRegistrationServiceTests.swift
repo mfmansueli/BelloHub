@@ -341,4 +341,23 @@ struct ClientRegistrationServiceTests {
 
         #expect(onlineBooking.switches == [OnlineBookingSwitch(phone: "+5511900000001", stopped: true)])
     }
+
+    // MARK: - Home's card
+
+    @Test("Home's card dismissals are the store's: saved when she puts it away, read again with the count (FT-12)")
+    func nudgeDismissalsFollowTheStore() async throws {
+        let store = FakeRegistrationNudgeStore(stored: [RegistrationNudge.Dismissal(remaining: 3, at: TestClock.now)])
+        let service = ClientRegistrationService(
+            vault: VaultService(repository: InMemoryClientRecordRepository()), nudges: store
+        )
+        #expect(service.nudgeDismissals == [RegistrationNudge.Dismissal(remaining: 3, at: TestClock.now)])
+
+        service.dismissNudge(.fewLeft(remaining: 2), now: TestClock.now)
+        #expect(store.stored.map(\.remaining) == [3, 2])
+
+        // A deleted account empties the defaults while the service lives on: the next read starts clean.
+        store.save([])
+        await service.refreshUsage()
+        #expect(service.nudgeDismissals.isEmpty)
+    }
 }

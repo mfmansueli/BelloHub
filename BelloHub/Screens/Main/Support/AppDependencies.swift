@@ -90,7 +90,8 @@ struct AppDependencies {
             vault: vault,
             profile: profile,
             registration: .init(
-                vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore()
+                vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore(),
+                nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
             ),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
@@ -211,7 +212,11 @@ struct AppDependencies {
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
             vault: vault, profile: profile,
-            registration: ClientRegistrationService(vault: vault, subscription: subscription),
+            // The card's dismissals go to the test suite, which each launch empties: `.standard` would keep a card
+            // put away in one run hidden in every later run on that simulator.
+            registration: ClientRegistrationService(
+                vault: vault, subscription: subscription, nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
+            ),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
             timeBlocks: timeBlocks,
