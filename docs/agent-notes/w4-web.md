@@ -87,6 +87,12 @@ Config/Locale/strings/s5-booking.json: noShowPolicy.footer (the count lives on t
   green (E2E_PORT=4317). Seen twice under load: a WebKit-only "CSP violation: style-src-elem inline" on a random
   booking test (different test each time, passes on rerun and alone 4/4); not from this slice, worth a look.
 
+- Final run after merging flow-completeness again (ebbb98db, w4-settings in; row conflicts in backlog.md and
+  journeys.md resolved keeping both sides, limits.ts keeps LAPSED_LINK_DAYS and their MOVED_SLUG_DAYS note): Swift fast
+  2853 passed; firebase static, unit 1048, emulator 68 + 374; web quick green. Playwright (booking, manage, sealed,
+  portal, a11y, languages, verify-fallback, rtl, security; Chromium + WebKit) ran green before that merge, which
+  brought no web change. The WebKit CSP flake also shows on a clean flow-completeness checkout (1 in ~120 runs).
+
 ## Left / open
 - JOURNEY-08 iPhone half (message sheet), JOURNEY-20 app copy (appointment.message.noShow,
   quickReplies.default.comeBack.text): other slices / copywriter.
