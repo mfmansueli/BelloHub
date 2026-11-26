@@ -17,18 +17,18 @@
   [
    "push.booking.attempt",
    "Lock-screen push alert sent by the server (loc-key, no arguments, no name; D67). Short. A client whose online booking she paused (the no-show limit with 'Pause online booking', or 'Stop online booking' on the client) tried to book on her page; the alert never says who.",
-   "A client tried to book while paused",
-   "Um cliente pausado tentou agendar",
-   "Um cliente em pausa tentou marcar",
-   "Un cliente en pausa intentó agendar",
-   "Un cliente en pausa ha intentado reservar",
-   "Un cliente in pausa ha provato a prenotare",
-   "Un client en pause a essayé de réserver",
-   "Buchungsversuch trotz Pause",
-   "Duraklatılmış bir müşteri randevu almaya çalıştı",
-   "Klien yang dijeda mencoba memesan",
-   "रोके गए एक क्लाइंट ने बुक करने की कोशिश की",
-   "محاولة حجز من عميل موقوف مؤقتًا"
+   "A client tried to book, but online booking is off for them",
+   "Um cliente tentou agendar, mas o agendamento online não está liberado para ele",
+   "Um cliente tentou marcar, mas as marcações online não estão disponíveis para ele",
+   "Un cliente intentó agendar, pero la reserva en línea no está disponible para él",
+   "Un cliente ha intentado reservar, pero la reserva online no está disponible para él",
+   "Un cliente ha provato a prenotare, ma ha le prenotazioni online sospese",
+   "Un client a essayé de réserver, mais la réservation en ligne est suspendue pour lui",
+   "Jemand wollte buchen, aber Online-Buchen ist für diese Person nicht möglich",
+   "Bir müşteri randevu almaya çalıştı ama online randevusu kapalı",
+   "Seorang klien mencoba memesan, tetapi pemesanan online-nya sedang nonaktif",
+   "एक क्लाइंट ने बुक करने की कोशिश की, लेकिन उनकी ऑनलाइन बुकिंग बंद है",
+   "محاولة حجز من عميل لا يتوفر له الحجز عبر الإنترنت"
   ]
  ]
 }

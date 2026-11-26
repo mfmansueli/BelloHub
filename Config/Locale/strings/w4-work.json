@@ -453,16 +453,16 @@
    "Message sheet (3.6), under the preview, for her eyes only: the Aftercare reply is chosen before the visit's booked end, so the client's link cannot open the check-in yet and the message goes without that line (JOURNEY-13). %@ is the time the visit ends (e.g. 15:30).",
    "The check-in link can go once the visit ends, at %@. If you send now, the message goes without it.",
    "O link do check-in só pode ir quando o atendimento terminar, às %@. Se você enviar agora, a mensagem vai sem ele.",
-   "O link do check-in só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele.",
+   "O link para dar notícias só pode seguir quando o atendimento terminar, às %@. Se enviar agora, a mensagem segue sem ele.",
    "El enlace del check-in solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él.",
-   "El enlace de seguimiento solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él.",
+   "El enlace para responder tras la visita solo puede ir cuando termine la visita, a las %@. Si envías el mensaje ahora, va sin él.",
    "Il link per il check-in può partire solo a fine visita, alle %@. Se invii ora, il messaggio parte senza.",
    "Le lien pour donner des nouvelles ne peut partir qu'à la fin de la visite, à %@. Si vous envoyez maintenant, le message part sans ce lien.",
    "Der Link für die Rückmeldung kann erst mit, wenn der Termin um %@ endet. Sendest du jetzt, geht die Nachricht ohne ihn raus.",
-   "Check-in bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider.",
-   "Tautan check-in baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu.",
-   "चेक-इन लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।",
-   "لا يمكن إرسال رابط المتابعة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
+   "Durum bildirimi bağlantısı ancak ziyaret bittikten sonra, saat %@ itibarıyla eklenebilir. Şimdi gönderirseniz mesaj bağlantı olmadan gider.",
+   "Tautan untuk memberi kabar baru bisa ikut setelah kunjungan selesai, pukul %@. Kalau kamu kirim sekarang, pesannya terkirim tanpa tautan itu.",
+   "हालचाल का लिंक विज़िट ख़त्म होने के बाद ही, %@ से, भेजा जा सकता है। अभी भेजने पर मैसेज इस लिंक के बिना जाएगा।",
+   "لا يمكن إرسال رابط الرد بعد الزيارة إلا بعد انتهاء الزيارة، في الساعة %@. عند الإرسال الآن، تُرسل الرسالة من دونه."
   ],
   [
    "notification.closeDay.title",

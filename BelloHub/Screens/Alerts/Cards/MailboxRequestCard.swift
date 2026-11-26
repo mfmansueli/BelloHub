@@ -184,7 +184,7 @@ struct MailboxRequestCard: View {
             return LocalizedStringResource(
                 "alerts.mailbox.request.numberMismatch",
                 defaultValue: """
-                    From \(who), \(number). This number is not the one on the booking, so nothing can be sent or \
+                    From \(who), \(number). This number doesn't match the one on file, so nothing can be sent or \
                     deleted from here.
                     """
             ).resolved(in: locale)
@@ -202,7 +202,7 @@ struct MailboxRequestCard: View {
         return LocalizedStringResource(
             "alerts.mailbox.request.noClient",
             defaultValue: """
-                From \(who), \(number). No visit on this iPhone names the client: choose the client to answer.
+                From \(who), \(number). No visit on this iPhone links it to a client: choose the client to answer.
                 """
         ).resolved(in: locale)
     }

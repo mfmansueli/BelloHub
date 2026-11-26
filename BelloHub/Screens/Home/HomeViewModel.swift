@@ -99,7 +99,7 @@ final class HomeViewModel {
         )
     }
 
-    /// How many registrations are free, for the card's "Your 10 free registrations are used".
+    /// How many registrations are free, for the card's "You've used your 10 free registrations".
     var registrationLimit: Int { registration?.usage.limit ?? RegistrationQuota.freeLimit }
 
     /// Records still owed: completed bookings with nothing written, and drafts (`RecordPending`).

@@ -127,22 +127,6 @@
    "من %1$@، %2$@. يمكن الرد من هنا، ثم وضع علامة على أنه تمت معالجته."
   ],
   [
-   "alerts.mailbox.request.unmatched",
-   "Data request card: %1$@ the name and %2$@ the phone the client typed; no client on the phone has that number.",
-   "From %1$@, %2$@. No client on this iPhone has this number: choose the client to answer.",
-   "De %1$@, %2$@. Nenhum cliente neste iPhone tem esse número: escolha o cliente para responder.",
-   "De %1$@, %2$@. Nenhum cliente neste iPhone tem este número: escolha o cliente para responder.",
-   "De %1$@, %2$@. Ningún cliente en este iPhone tiene ese número: elige al cliente para responder.",
-   "De %1$@, %2$@. Ningún cliente en este iPhone tiene ese número: elige al cliente para responder.",
-   "Da %1$@, %2$@. Nessun cliente su questo iPhone ha questo numero: sceglilo per rispondere.",
-   "De %1$@, %2$@. Aucun client sur cet iPhone n'a ce numéro : choisissez le client pour répondre.",
-   "Von %1$@, %2$@. Keine Person auf diesem iPhone hat diese Nummer: Wähle die Person aus, um zu antworten.",
-   "Gönderen: %1$@, %2$@. Bu iPhone'da bu numaraya sahip müşteri yok: yanıtlamak için müşteriyi seçin.",
-   "Dari %1$@, %2$@. Tidak ada klien di iPhone ini dengan nomor ini: pilih kliennya untuk menanggapi.",
-   "%1$@, %2$@ की ओर से। इस iPhone पर किसी क्लाइंट का यह नंबर नहीं है: जवाब देने के लिए क्लाइंट चुनें।",
-   "من %1$@، %2$@. لا يوجد عميل على هذا الـ iPhone بهذا الرقم: يُرجى اختيار العميل للرد."
-  ],
-  [
    "alerts.mailbox.imported.added",
    "Card of one health form a client sent: it was added to her record.",
    "Added to the client's record.",
@@ -371,15 +355,15 @@
    "Saved step after a visit: offer to send the service's standard aftercare text (never what the record says about this client) with the check-in link.",
    "Send this service's aftercare and a check-in link.",
    "Envie os cuidados pós-atendimento deste serviço e um link de check-in.",
-   "Envie os cuidados pós-tratamento deste serviço e um link de check-in.",
+   "Envie os cuidados pós-tratamento deste serviço e um link para o cliente dar notícias.",
    "Envía los cuidados posteriores de este servicio y un enlace de check-in.",
    "Envía los cuidados posteriores de este servicio y un enlace para que te cuente cómo está.",
    "Invia le indicazioni post-trattamento di questo servizio e un link per il check-in.",
    "Envoyez les conseils après-soin de cette prestation et un lien pour donner des nouvelles.",
    "Schick die Nachsorge-Hinweise zu dieser Leistung und einen Link für die Rückmeldung.",
-   "Bu hizmetin uygulama sonrası bakım önerilerini ve bir check-in bağlantısı gönderin.",
-   "Kirim perawatan lanjutan untuk layanan ini dan tautan check-in.",
-   "इस सेवा के बाद की देखभाल के निर्देश और एक चेक-इन लिंक भेजें।",
+   "Bu hizmetin uygulama sonrası bakım önerilerini ve bir durum bildirimi bağlantısı gönderin.",
+   "Kirim perawatan lanjutan untuk layanan ini dan tautan untuk memberi kabar.",
+   "इस सेवा के बाद की देखभाल के निर्देश और हालचाल बताने का एक लिंक भेजें।",
    "إرسال تعليمات العناية اللاحقة لهذه الخدمة ورابط للرد بعد الزيارة."
   ],
   [

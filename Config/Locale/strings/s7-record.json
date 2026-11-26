@@ -1465,7 +1465,7 @@
    "Le foto sono private. Le vedi solo tu, a meno che il cliente non abbia acconsentito alla condivisione.",
    "Les photos sont privées. Elles ne sont visibles que par vous, sauf si le client a consenti au partage.",
    "Fotos sind privat. Nur du siehst sie, außer es liegt eine Einwilligung zum Teilen vor.",
-   "Fotoğraflar özeldir. Müşteri paylaşıma onay vermedikçe yalnızca siz görürsünüz.",
+   "Fotoğraflar özeldir. Müşteri paylaşıma onam vermedikçe yalnızca siz görürsünüz.",
    "Foto bersifat pribadi. Hanya kamu yang melihatnya kecuali klien menyetujui berbagi.",
    "फ़ोटो निजी हैं। जब तक क्लाइंट साझा करने की सहमति न दे, केवल आप उन्हें देखते हैं।",
    "الصور خاصة. لا يراها غيرك إلا إذا وافق العميل على المشاركة."
@@ -1609,7 +1609,7 @@
    "Condividere richiede il consenso foto firmato dal cliente. Fino ad allora le foto restano private.",
    "Le partage exige un consentement photo signé. D’ici là, les photos restent privées.",
    "Zum Teilen ist eine unterschriebene Foto-Einwilligung nötig. Bis dahin bleiben Fotos privat.",
-   "Paylaşmak için müşterinin imzaladığı fotoğraf onayı gerekir. O zamana kadar fotoğraflar özel kalır.",
+   "Paylaşmak için müşterinin imzaladığı fotoğraf onamı gerekir. O zamana kadar fotoğraflar özel kalır.",
    "Berbagi memerlukan persetujuan foto yang ditandatangani klien. Sampai saat itu foto tetap pribadi.",
    "साझा करने के लिए क्लाइंट की हस्ताक्षरित फ़ोटो सहमति चाहिए। तब तक फ़ोटो निजी रहती हैं।",
    "تتطلب المشاركة موافقة العميل الموقّعة على الصور. حتى ذلك الحين تبقى الصور خاصة."
@@ -2377,7 +2377,7 @@
    "Consenso firmato il %@",
    "Consentement signé le %@",
    "Einwilligung unterschrieben am %@",
-   "Onay %@ tarihinde imzalandı",
+   "Onam %@ tarihinde imzalandı",
    "Persetujuan ditandatangani %@",
    "सहमति पर %@ को हस्ताक्षर हुए",
    "تم توقيع الموافقة في %@"
@@ -2393,7 +2393,7 @@
    "Nessun consenso firmato",
    "Aucun consentement signé",
    "Noch keine Einwilligung unterschrieben",
-   "Henüz imzalanmış onay yok",
+   "Henüz imzalanmış onam yok",
    "Belum ada persetujuan yang ditandatangani",
    "अभी कोई सहमति हस्ताक्षरित नहीं",
    "لا توجد موافقة موقّعة بعد"
@@ -2457,7 +2457,7 @@
    "Consenso",
    "Consentement",
    "Einwilligung",
-   "Onay",
+   "Onam",
    "Persetujuan",
    "सहमति",
    "الموافقة"
@@ -2473,7 +2473,7 @@
    "Quali consensi sono stati firmati e quando",
    "Quels consentements ont été signés, et quand",
    "Welche Einwilligungen wann unterschrieben wurden",
-   "Hangi onayların ne zaman imzalandığı",
+   "Hangi onamların ne zaman imzalandığı",
    "Persetujuan apa yang ditandatangani dan kapan",
    "कौन-सी सहमतियाँ कब हस्ताक्षरित हुईं",
    "أي موافقات وُقّعت ومتى"
@@ -2921,7 +2921,7 @@
    "Consenso",
    "Consentement",
    "Einwilligung",
-   "Onay",
+   "Onam",
    "Persetujuan",
    "सहमति",
    "الموافقة"

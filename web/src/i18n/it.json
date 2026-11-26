@@ -280,7 +280,7 @@
   "cl4.back": "Torna al mio appuntamento",
   "cl4.closed.text": "{name} non richiede la scheda per questo appuntamento.",
   "cl4.closed.title": "Nessuna scheda da compilare.",
-  "cl4.err.key": "Questa scheda non può essere sigillata ora. Scrivi a {name}.",
+  "cl4.err.key": "Questo modulo non può essere sigillato ora. Scrivi a {name}.",
   "cl4.err.name": "Scrivi un nome.",
   "cl4.err.required": "Rispondi a questa domanda.",
   "cl4.err.send": "Non siamo riusciti a inviarla. Le tue risposte sono ancora qui: riprova.",

@@ -58,8 +58,8 @@ struct UnprovenBookingCards: View {
         return LocalizedStringResource(
             "alerts.identity.message",
             defaultValue: """
-                \(typed) booked \(service), \(when), with the phone number of \(client) but did not prove it. Until \
-                you answer, nothing from this booking goes into that record.
+                \(typed) booked \(service), \(when), with the phone number of \(client) but didn't confirm the \
+                number. Until you answer, nothing sent through this booking is filed in that record.
                 """
         ).resolved(in: locale)
     }

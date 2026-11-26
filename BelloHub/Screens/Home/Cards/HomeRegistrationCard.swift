@@ -61,7 +61,7 @@ struct HomeRegistrationCard: View {
             ).localized(in: locale)
         case .usedUp:
             LocalizedStringResource(
-                "registration.nudge.usedUp.title", defaultValue: "Your \(limit) free registrations are used"
+                "registration.nudge.usedUp.title", defaultValue: "You've used your \(limit) free registrations"
             ).localized(in: locale)
         }
     }
