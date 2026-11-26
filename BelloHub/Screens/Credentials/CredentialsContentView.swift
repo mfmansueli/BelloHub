@@ -16,9 +16,11 @@ struct CredentialsContentView: View {
     @FocusState private var isRegistrationFocused: Bool
     @Environment(\.locale) private var locale
 
-    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale) {
+    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil) {
         let zone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
-        _viewModel = State(initialValue: CredentialsViewModel(repository: repository, locale: locale, timeZone: zone))
+        _viewModel = State(initialValue: CredentialsViewModel(
+            repository: repository, locale: locale, timeZone: zone, toasts: toasts
+        ))
     }
 
     var body: some View {

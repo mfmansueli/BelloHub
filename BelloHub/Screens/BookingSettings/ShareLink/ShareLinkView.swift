@@ -15,18 +15,25 @@ struct ShareLinkView: View {
     /// "Change your booking address?" before a live address changes (SET-05).
     @State private var confirmsAddressChange = false
     let publishing: PublishingService
+    let toasts: ToastService?
 
     @Environment(\.locale) private var locale
 
     init(
         editor: BookingSetupEditor, publishing: PublishingService, displayName: String, businessName: String,
-        localization: AppLocalization
+        localization: AppLocalization, toasts: ToastService? = nil
     ) {
         self.publishing = publishing
+        self.toasts = toasts
         _viewModel = State(initialValue: ShareLinkViewModel(
             editor: editor, displayName: displayName, businessName: businessName, localization: localization,
-            booking: publishing.repository
+            booking: publishing.repository, toasts: toasts
         ))
+    }
+
+    /// Go online and Try again, with what VoiceOver hears once the server answered (S17).
+    private var pagePublish: PagePublishActions {
+        PagePublishActions(publishing: publishing, toasts: toasts)
     }
 
     /// "Your booking link", for the address's accessibility label (Text concatenation is deprecated in iOS 26).
@@ -58,6 +65,8 @@ struct ShareLinkView: View {
         .background(Palette.bg)
         .navigationTitle(Text("shareLink.title"))
         .navigationBarTitleDisplayMode(.large)
+        // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
+        .publishFailureShownInPlace()
         .onAppear { viewModel.appear() }
         .task(id: viewModel.savedLink) { renderCard() }
         .modifier(AddressChangeDialog(isPresented: $confirmsAddressChange) {
@@ -71,7 +80,7 @@ struct ShareLinkView: View {
     @ViewBuilder
     private var publishNotice: some View {
         if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
+            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
                 .accessibilityIdentifier("shareLink.publishError")
         }
         if case .blocked(let reason) = publishing.state {
@@ -96,7 +105,7 @@ struct ShareLinkView: View {
         } else {
             notOnlineNotice
                 .accessibilityIdentifier("shareLink.notOnline")
-            Button { publishing.goOnline() } label: {
+            Button { pagePublish.goOnline() } label: {
                 if case .publishing = publishing.state { ProgressView() } else { Text("publish.action.goOnline") }
             }
             .buttonStyle(.belloPrimary)

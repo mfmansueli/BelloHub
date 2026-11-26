@@ -57,6 +57,9 @@ struct CredentialEditorSheet: View {
             .onAppear { isFocused = mode.credential == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it; a saved or
+        // deleted credential's toast waits for the sheet to close and lands on the list.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .discardChangesDialog(

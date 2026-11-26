@@ -38,6 +38,9 @@ final class ShareLinkViewModel {
     private let baseURL: URL
     private let debounce: Duration
     private let copiedDuration: Duration
+    /// The app's toasts; nil in previews and older tests. Every result here shows in place (Saved, Copied), so it is
+    /// said to VoiceOver only (S16, S25).
+    private let toasts: ToastService?
     private var checkTask: Task<Void, Never>?
     private var copiedTask: Task<Void, Never>?
 
@@ -50,9 +53,11 @@ final class ShareLinkViewModel {
         clipboard: any ClipboardWriting = SystemClipboard(),
         baseURL: URL = BookingLink.defaultBaseURL,
         debounce: Duration = .milliseconds(400),
-        copiedDuration: Duration = .seconds(2)
+        copiedDuration: Duration = .seconds(2),
+        toasts: ToastService? = nil
     ) {
         self.editor = editor
+        self.toasts = toasts
         self.localization = localization
         self.booking = booking
         self.clipboard = clipboard
@@ -167,6 +172,7 @@ final class ShareLinkViewModel {
         let slug = draft
         let saved = await editor.apply { $0.slug = slug }
         refreshQR()
+        if saved { toasts?.announce(BookingSettingsToast.addressSaved.message, haptic: true) }
         return saved
     }
 
@@ -200,6 +206,7 @@ final class ShareLinkViewModel {
     private func copy(_ text: String, as kind: Copied) {
         clipboard.write(text)
         copied = kind
+        toasts?.announce(kind == .link ? SettingsToastText.linkCopied : SettingsToastText.copied, haptic: true)
         copiedTask?.cancel()
         copiedTask = Task { [copiedDuration] in
             try? await Task.sleep(for: copiedDuration)

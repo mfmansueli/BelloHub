@@ -1,0 +1,54 @@
+//
+//  ClientWhatsAppViewModelToastTests.swift
+//  BelloHubTests
+//
+
+@testable import BelloHub
+import Foundation
+import Testing
+
+/// WhatsApp for clients (docs/plans/toasts.md S24): a save or a hide is said to VoiceOver; a number that cannot be
+/// checked (the phone rules could not be read) says it was not saved instead of a button that does nothing.
+@Suite("ClientWhatsAppViewModel toasts")
+@MainActor
+struct ClientWhatsAppViewModelToastTests {
+    private func make(
+        catalog: RegionCatalog? = try? RegionCatalog.loadBundled()
+    ) async throws -> (ClientWhatsAppViewModel, SettingsToastProbe, BookingSetupService) {
+        let service = BookingSetupService(repository: FakeBookingSetupRepository(), now: { TestClock.now })
+        try await service.load(timeZoneID: "America/Sao_Paulo")
+        let editor = BookingSetupEditor(service: service)
+        let probe = SettingsToastProbe()
+        let model = ClientWhatsAppViewModel(
+            editor: editor, regionCode: "BR", signInPhone: "+5511981234410", catalog: catalog, toasts: probe.service
+        )
+        return (model, probe, service)
+    }
+
+    @Test("Saving the number and hiding it are said to VoiceOver")
+    func announces() async throws {
+        let (model, probe, _) = try await make()
+        model.number = "(11) 97777-1234"
+        await model.saveAsync()
+        #expect(model.didSave && probe.spoken == [BookingSettingsToast.whatsAppSaved.message])
+        await model.hideAsync()
+        #expect(probe.spoken.last == BookingSettingsToast.whatsAppHidden.message && probe.current == nil)
+    }
+
+    @Test("Without the phone rules the number is not saved and a problem toast says so")
+    func noCatalog() async throws {
+        let (model, probe, service) = try await make(catalog: nil)
+        model.number = "(11) 97777-1234"
+        await model.saveAsync()
+        #expect(!model.didSave && service.setup.clientWhatsAppE164 == nil)
+        #expect(probe.kind == .problem && probe.message == BookingSettingsToast.whatsAppNotSaved.message)
+    }
+
+    @Test("A wrong number stays in the field with why, and nothing is announced")
+    func wrongNumber() async throws {
+        let (model, probe, _) = try await make()
+        model.number = "123"
+        await model.saveAsync()
+        #expect(model.failure == .tooShort && probe.spoken.isEmpty)
+    }
+}

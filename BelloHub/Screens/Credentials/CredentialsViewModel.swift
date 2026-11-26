@@ -30,12 +30,16 @@ final class CredentialsViewModel {
     private let timeZone: TimeZone
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
+    /// The app's toasts; nil in previews and older tests, where the notices stay as they were.
+    private let toasts: ToastService?
 
     init(
         repository: (any CatalogRepository)?, locale: Locale = .current, timeZone: TimeZone = .current,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() }, makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.repository = repository
+        self.toasts = toasts
         self.locale = locale
         self.timeZone = timeZone
         self.now = now
@@ -120,25 +124,33 @@ final class CredentialsViewModel {
     // MARK: - Editing
 
     /// Adds a credential, or applies the draft to the one being edited. Returns whether it was saved; a draft with an
-    /// issue returns false without touching anything (the form shows why while she types).
+    /// issue returns false without touching anything (the form shows why while she types). The sheet closes on a save,
+    /// so the toast lands on the list; on a failure the sheet stays open and says so.
     @discardableResult
     func save(_ draft: CredentialDraft, editing credential: Credential?) async -> Bool {
+        guard CredentialRules.issues(in: draft, currentYear: currentYear).isEmpty else { return false }
+        saveErrorMessage = nil
         guard let repository, let built = CredentialRules.build(
             draft, among: credentials, editing: credential, showOnPage: showsOnPage, currentYear: currentYear,
             makeID: makeID
-        ) else { return false }
-        saveErrorMessage = nil
+        ) else {
+            // No vault to write to: the button used to do nothing at all (S29).
+            reportEditorFailure()
+            return false
+        }
         do {
             try await repository.save(built)
             credentials = credentials.filter { $0.id != built.id } + [built]
+            toasts?.showOnReturn(CredentialsToast.saved.message)
             return true
         } catch {
-            saveErrorMessage = Self.saveFailure
+            reportEditorFailure()
             return false
         }
     }
 
-    /// Deletes a credential. Returns whether it was deleted.
+    /// Deletes a credential, from the editor sheet or a swipe (both confirmed first, so no Undo). Returns whether it
+    /// was deleted.
     @discardableResult
     func delete(_ credential: Credential) async -> Bool {
         guard let repository else { return false }
@@ -146,6 +158,7 @@ final class CredentialsViewModel {
         do {
             try await repository.deleteCredential(id: credential.id)
             credentials.removeAll { $0.id == credential.id }
+            toasts?.showOnReturn(CredentialsToast.deleted.message)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -173,7 +186,7 @@ final class CredentialsViewModel {
             credentials = credentials.map { changedByID[$0.id] ?? $0 }
             showOnPageWhenEmpty = show
         } catch {
-            saveErrorMessage = Self.saveFailure
+            reportAutosaveFailure { [weak self] in await self?.setShowsOnPageAsync(show) }
         }
     }
 
@@ -184,15 +197,21 @@ final class CredentialsViewModel {
 
     /// Stores what is in the registration field: a new registration, a changed one, or none when it was emptied.
     func commitRegistrationAsync() async {
+        await storeRegistration(registrationText)
+    }
+
+    /// Nothing on the screen changes when the field is stored, so a stored change says Saved (S28); a failure offers
+    /// Try again with the same text.
+    private func storeRegistration(_ text: String) async {
         guard let repository, hasLoaded else { return }
         let change = CredentialRules.registrationChange(
-            text: registrationText, among: credentials, showOnPage: showsOnPage, makeID: makeID
+            text: text, among: credentials, showOnPage: showsOnPage, makeID: makeID
         )
         saveErrorMessage = nil
         do {
             switch change {
             case .none:
-                break
+                return
             case .save(let credential):
                 try await repository.save(credential)
                 credentials = credentials.filter { $0.id != credential.id } + [credential]
@@ -200,7 +219,29 @@ final class CredentialsViewModel {
                 try await repository.deleteCredential(id: id)
                 credentials.removeAll { $0.id == id }
             }
+            toasts?.show(SettingsToastText.saved)
         } catch {
+            reportAutosaveFailure { [weak self] in await self?.storeRegistration(text) }
+        }
+    }
+
+    // MARK: - Failures
+
+    /// A switch or the registration field could not be saved. With `toasts` it says so with Try again, which repeats
+    /// the same write; the notice at the top of the list (which she may have scrolled away from) stays for previews.
+    private func reportAutosaveFailure(retry: @escaping @MainActor () async -> Void) {
+        if let toasts {
+            toasts.showSaveFailed(retry: retry)
+        } else {
+            saveErrorMessage = Self.saveFailure
+        }
+    }
+
+    /// The editor sheet could not save; it stays open with what she typed.
+    private func reportEditorFailure() {
+        if let toasts {
+            toasts.show(CredentialsToast.notSaved.message, kind: .problem)
+        } else {
             saveErrorMessage = Self.saveFailure
         }
     }
