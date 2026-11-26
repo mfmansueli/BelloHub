@@ -15,6 +15,135 @@
  ],
  "strings": [
   [
+   "alerts.activity.bookedAtLimit",
+   "Booking activity title (JOURNEY-07): a client booked while at her no-show limit ('Just tell me' rule). %@ is the client's name.",
+   "%@ booked online at your no-show limit",
+   "%@ agendou online já no seu limite de faltas",
+   "%@ fez uma marcação online já no seu limite de faltas",
+   "%@ reservó en línea ya en tu límite de inasistencias",
+   "%@ ha reservado online ya en tu límite de inasistencias",
+   "%@ ha prenotato online già al tuo limite di mancati appuntamenti",
+   "%@ a réservé en ligne en ayant atteint votre limite d’absences",
+   "%@ hat online gebucht und dein Limit für Nichterscheinen schon erreicht",
+   "%@ gelmeme sınırınızdayken online randevu aldı",
+   "%@ memesan online padahal sudah di batas tidak hadirmu",
+   "%@ ने आपकी 'न आना' सीमा पर होते हुए ऑनलाइन बुकिंग की",
+   "حجز %@ عبر الإنترنت مع بلوغ حد عدم الحضور"
+  ],
+  [
+   "alerts.activity.movedFromTo",
+   "Booking activity card (JOURNEY-19): a client moved a booking. %1$@ is the old day and time, %2$@ the new one. The arrow reads in the text direction; Arabic turns it.",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ → %2$@",
+   "%1$@ ← %2$@"
+  ],
+  [
+   "alerts.attempt.cause.noShows",
+   "Alerts card line (JOURNEY-07): why the booking page said no: the client reached her no-show limit and the rule pauses online booking.",
+   "Online booking is paused: your no-show limit was reached.",
+   "O agendamento online está pausado: o limite de faltas foi atingido.",
+   "As marcações online estão em pausa: o limite de faltas foi atingido.",
+   "Las reservas en línea están en pausa: se alcanzó el límite de inasistencias.",
+   "Las reservas online están en pausa: se ha alcanzado el límite de inasistencias.",
+   "Le prenotazioni online sono in pausa: è stato raggiunto il limite di mancati appuntamenti.",
+   "La réservation en ligne est en pause : la limite d’absences est atteinte.",
+   "Online-Buchen ist pausiert: Das Limit für Nichterscheinen ist erreicht.",
+   "Online randevu duraklatıldı: gelmeme sınırına ulaşıldı.",
+   "Pemesanan online dijeda: batas tidak hadir sudah tercapai.",
+   "ऑनलाइन बुकिंग रुकी हुई है: 'न आना' सीमा पूरी हो गई है।",
+   "الحجز عبر الإنترنت متوقف مؤقتًا: تم بلوغ حد عدم الحضور."
+  ],
+  [
+   "alerts.attempt.cause.stopped",
+   "Alerts card line (JOURNEY-07): why the booking page said no: she stopped online booking for this client.",
+   "Online booking is stopped for this client.",
+   "O agendamento online está desativado para este cliente.",
+   "As marcações online estão desativadas para este cliente.",
+   "Las reservas en línea están desactivadas para este cliente.",
+   "Las reservas online están desactivadas para este cliente.",
+   "Le prenotazioni online sono disattivate per questo cliente.",
+   "La réservation en ligne est désactivée pour ce client.",
+   "Online-Buchen ist für diese Person ausgeschaltet.",
+   "Bu müşteri için online randevu kapalı.",
+   "Pemesanan online dihentikan untuk klien ini.",
+   "इस क्लाइंट के लिए ऑनलाइन बुकिंग बंद है।",
+   "الحجز عبر الإنترنت متوقف لهذا العميل."
+  ],
+  [
+   "alerts.attempt.title",
+   "Alerts card title (JOURNEY-07): a client whose online booking is paused tried to book. %@ is the client's name.",
+   "%@ tried to book online",
+   "%@ tentou agendar online",
+   "%@ tentou fazer uma marcação online",
+   "%@ intentó reservar en línea",
+   "%@ ha intentado reservar online",
+   "%@ ha provato a prenotare online",
+   "%@ a essayé de réserver en ligne",
+   "%@ hat versucht, online zu buchen",
+   "%@ online randevu almayı denedi",
+   "%@ mencoba memesan online",
+   "%@ ने ऑनलाइन बुकिंग करने की कोशिश की",
+   "محاولة حجز عبر الإنترنت من %@"
+  ],
+  [
+   "alerts.attempt.tries",
+   "Alerts card line (JOURNEY-07): how many times the paused client tried to book. %lld is the count (2 or more).",
+   {
+    "one": "%lld try",
+    "other": "%lld tries"
+   },
+   {
+    "one": "%lld tentativa",
+    "other": "%lld tentativas"
+   },
+   {
+    "one": "%lld tentativa",
+    "other": "%lld tentativas"
+   },
+   {
+    "one": "%lld intento",
+    "other": "%lld intentos"
+   },
+   {
+    "one": "%lld intento",
+    "other": "%lld intentos"
+   },
+   {
+    "one": "%lld tentativo",
+    "other": "%lld tentativi"
+   },
+   {
+    "one": "%lld tentative",
+    "other": "%lld tentatives"
+   },
+   {
+    "one": "%lld Versuch",
+    "other": "%lld Versuche"
+   },
+   {
+    "*": "%lld deneme"
+   },
+   {
+    "*": "%lld kali mencoba"
+   },
+   {
+    "one": "%lld कोशिश",
+    "other": "%lld कोशिशें"
+   },
+   {
+    "*": "عدد المحاولات: %lld"
+   }
+  ],
+  [
    "alerts.mailbox.checkin.delete",
    "Dialog after 'Mark as handled' on a check-in not linked to a client (FT-10): destructive, deletes it.",
    "Delete",
@@ -143,6 +272,22 @@
    "الاحتفاظ بهذه المتابعة في سجل %@؟"
   ],
   [
+   "alerts.section.attempts",
+   "Alerts section header (JOURNEY-07): clients whose online booking is paused who tried to book.",
+   "Tried to book",
+   "Tentaram agendar",
+   "Tentaram marcar",
+   "Intentaron reservar",
+   "Intentaron reservar",
+   "Hanno provato a prenotare",
+   "Tentatives de réservation",
+   "Buchungsversuche",
+   "Randevu almayı denedi",
+   "Mencoba memesan",
+   "बुकिंग की कोशिश",
+   "محاولات حجز"
+  ],
+  [
    "clientMessage.paused.noShows",
    "Message sheet notice body (JOURNEY-08) when the client reached the no-show limit under 'Pause online booking'.",
    "This client reached your no-show limit, so online booking is paused and this message goes without your booking page.",
@@ -191,6 +336,22 @@
    "لا يمكن لـ%@ الحجز عبر الإنترنت حاليًا"
   ],
   [
+   "clientProfile.missing.back",
+   "Button on the client record when the client no longer exists (deleted, or merged into another record): goes back to the previous screen (FT-11).",
+   "Go back",
+   "Voltar",
+   "Voltar",
+   "Regresar",
+   "Volver",
+   "Torna indietro",
+   "Revenir",
+   "Zurück",
+   "Geri dön",
+   "Kembali",
+   "वापस जाएँ",
+   "رجوع"
+  ],
+  [
    "clientRecord.history.checkins",
    "Header in the client's History (FT-10): the check-ins the client sent after visits and that were kept.",
    "Check-ins",
@@ -205,6 +366,38 @@
    "Kabar setelah kunjungan",
    "हालचाल",
    "المتابعات"
+  ],
+  [
+   "followUpQueue.action.openNote",
+   "Follow-up queue button (JOURNEY-14): opens the reaction note the follow-up is about.",
+   "Open the note",
+   "Abrir a anotação",
+   "Abrir a nota",
+   "Abrir la nota",
+   "Abrir la nota",
+   "Apri la nota",
+   "Ouvrir la note",
+   "Notiz öffnen",
+   "Notu aç",
+   "Buka catatan",
+   "नोट खोलें",
+   "فتح الملاحظة"
+  ],
+  [
+   "followUpQueue.reason.reaction",
+   "Follow-up queue reason (JOURNEY-14): a reaction note she saved with 'Follow up with the client' on. %@ is the day of the note (weekday, day, month). Never names a symptom.",
+   "Reaction note of %@. You asked to follow up with the client.",
+   "Anotação de reação de %@. Você pediu para acompanhar o cliente.",
+   "Nota de reação de %@. Pediu para acompanhar o cliente.",
+   "Nota de reacción del %@. Pediste dar seguimiento al cliente.",
+   "Nota de reacción del %@. Pediste hacer seguimiento al cliente.",
+   "Nota di reazione del %@. Hai chiesto di seguire il cliente.",
+   "Note de réaction du %@. Vous avez demandé à suivre ce client.",
+   "Reaktionsnotiz vom %@. Du wolltest bei der Person nachfragen.",
+   "%@ tarihli reaksiyon notu. Müşteriyi takip etmek istediniz.",
+   "Catatan reaksi %@. Kamu ingin menindaklanjuti klien ini.",
+   "%@ का प्रतिक्रिया नोट। आपने क्लाइंट से फ़ॉलो-अप करने को कहा था।",
+   "ملاحظة التفاعل بتاريخ %@. طُلبت متابعة العميل."
   ],
   [
    "registration.nudge.fewLeft.message",
@@ -334,6 +527,55 @@
    "%lld pendaftaran gratismu sudah terpakai",
    "आपके %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल हो चुके हैं",
    "تم استخدام التسجيلات المجانية الـ%lld"
+  ],
+  [
+   "services.delete.waitlist",
+   "Delete-service dialog sentence (SET-14) when people on her waitlist asked for this service; they stay on the waitlist. %lld is the count. Joined after services.delete.upcoming and before services.delete.message.",
+   {
+    "one": "%lld person on your waitlist asked for it and stays on the list.",
+    "other": "%lld people on your waitlist asked for it and stay on the list."
+   },
+   {
+    "one": "%lld pessoa da sua lista de espera pediu este serviço e continua na lista.",
+    "other": "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
+   },
+   {
+    "one": "%lld pessoa da sua lista de espera pediu este serviço e continua na lista.",
+    "other": "%lld pessoas da sua lista de espera pediram este serviço e continuam na lista."
+   },
+   {
+    "one": "%lld persona de tu lista de espera pidió este servicio y sigue en la lista.",
+    "other": "%lld personas de tu lista de espera pidieron este servicio y siguen en la lista."
+   },
+   {
+    "one": "%lld persona de tu lista de espera ha pedido este servicio y sigue en la lista.",
+    "other": "%lld personas de tu lista de espera han pedido este servicio y siguen en la lista."
+   },
+   {
+    "one": "%lld persona in lista d’attesa ha chiesto questo servizio e resta in lista.",
+    "other": "%lld persone in lista d’attesa hanno chiesto questo servizio e restano in lista."
+   },
+   {
+    "one": "%lld personne de votre liste d’attente a demandé cette prestation et reste sur la liste.",
+    "other": "%lld personnes de votre liste d’attente ont demandé cette prestation et restent sur la liste."
+   },
+   {
+    "one": "%lld Person auf deiner Warteliste hat diese Leistung angefragt und bleibt auf der Liste.",
+    "other": "%lld Personen auf deiner Warteliste haben diese Leistung angefragt und bleiben auf der Liste."
+   },
+   {
+    "*": "Bekleme listenizdeki %lld kişi bu hizmeti istedi ve listede kalmaya devam ediyor."
+   },
+   {
+    "*": "%lld orang di daftar tunggumu meminta layanan ini dan tetap ada di daftar."
+   },
+   {
+    "one": "आपकी प्रतीक्षा सूची में %lld व्यक्ति ने यह सेवा माँगी है और वे सूची में बने रहेंगे।",
+    "other": "आपकी प्रतीक्षा सूची में %lld लोगों ने यह सेवा माँगी है और वे सूची में बने रहेंगे।"
+   },
+   {
+    "*": "عدد الأشخاص في قائمة الانتظار الذين طلبوا هذه الخدمة: %lld، ويبقون في القائمة."
+   }
   ]
  ]
 }
