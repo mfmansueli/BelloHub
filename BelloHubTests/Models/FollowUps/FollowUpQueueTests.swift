@@ -65,13 +65,13 @@ struct FollowUpQueueTests {
         #expect(item.delivery == .readyToSend)
     }
 
-    @Test("A return due and a client not back carry the service that is due, so Book keeps it (WORK-16)")
+    @Test("A client not back carries the service of the last visit, so Book keeps it (WORK-16)")
     func bookKeepsTheService() throws {
         let glow = makeService(followUpWeeks: 6)
         let ana = reachable("Ana Costa")
         let row = try #require(queue([completed(ana, glow, daysAgo: 90)], clients: [ana], services: [glow]).rows.first)
 
-        #expect(row.items.map(\.serviceID) == [glow.id, glow.id])
+        #expect(row.items.map(\.serviceID) == [glow.id])
         guard case let .newAppointment(clientID, startsAt, prefill) = FollowUpBooking.sheet(for: row.items[0]) else {
             Issue.record("Book does not open New appointment")
             return
