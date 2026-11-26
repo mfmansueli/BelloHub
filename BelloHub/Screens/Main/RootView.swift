@@ -170,9 +170,11 @@ struct RootView: View {
             // A plan bought, restored, renewed or ended changes who must wait online (D61); the count is read again.
             if model.stage == .app { Task { await registration.refreshUsage() } }
         }
-        .onChange(of: model.stage) { _, stage in
+        .onChange(of: model.stage) { old, stage in
             // A lock, a sign-out or the setup finishing: a toast never crosses from one stage to the next.
             toasts.clear()
+            // S67: the other workspace was erased and the setup replaced it; the setup alone would not say why.
+            if old == .otherWorkspace, stage == .setup { toasts.show(OtherWorkspaceViewModel.erasedToast) }
             // Her hours, policies and messages leave memory when the app locks or she signs out; her page keeps
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
