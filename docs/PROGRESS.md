@@ -106,8 +106,8 @@ Read by `scripts/check-strings.sh --final` (S11): a `needs_review` string is all
 ## RESUME HERE (2026-11-26, flow waves; supersedes older resume notes below)
 Branch `flow-completeness` (not main, nothing pushed) is the truth; plan in docs/flows/plan.md, decisions D61-D71.
 - Wave 3 merged (w3-server, w3-settings, w3-work, w3-entry, w3-legal, w3-lang, w3-lang2, w3-webcal): fast 2832/0,
-  firebase unit 1041, web quick ok; functions + hosting deployed to bello-hub dev 2026-11-26. Smoke and the device
-  install on "Mansuelli iPhone 15 Pro" (`scripts/run-device.sh`) were running; re-run if not reported green.
+  firebase unit 1041, web quick ok; functions + hosting deployed to bello-hub dev 2026-11-26. Smoke 127/3 (3 UI tests expected the old Locked title with a full stop; fixed a98cb3ee, rerun green); installed on
+  "Mansuelli iPhone 15 Pro" 2026-11-26 01:36.
   E-mail check left: book on the owner's page with his own e-mail (code e-mail proves Resend delivery).
 - Wave 4 running in worktrees `.claude/worktrees/w4-<name>`, branches `flow/w4-<name>`: clients, work, web, settings
   (each also got JOURNEY rows from docs/flows/journeys.md J8-J11); plans and home were stopped early for the usage
