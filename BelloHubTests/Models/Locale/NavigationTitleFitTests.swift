@@ -50,7 +50,7 @@ struct NavigationTitleFitTests {
         "tags.editor.editTitle", "treatmentFlow.form.title", "treatmentFlow.register.title",
         "visitDetail.title", "reuseVisit.title", "visitDay.title", "organizePhotos.title", "photoCompare.title",
         "personalization.title", "clientPicker.title", "recordTemplate.services.title",
-        "optionAdd.chip"
+        "optionAdd.chip", "waitlist.chooseTime.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)
