@@ -24,7 +24,7 @@ needs behind `#if DEBUG`, ~42 of 424 non-cancel buttons without an accessibility
 | # | Theme | Findings | Sev | Needs |
 |---|---|---|---|---|
 | T1 | Tapping any push or local notification opens nothing specific; no screen can open Calendar on a day or an appointment | ENTRY-ACCOUNT-01, HOME-INBOX-01, CROSS-SYSTEM-02, RECORDS-TREATMENT-10 | P1 | iOS |
-| T2 | Server still applies the 10 free clients to online approvals after D59; a paying professional cannot approve new online clients | CROSS-SYSTEM-01, HOME-INBOX-05 | P0 | backend + deploy + decision |
+| T2 | Server still applies the 10 free clients to online approvals after D59; a paying professional cannot approve new online clients | CROSS-SYSTEM-01, HOME-INBOX-05 | P0 | backend + deploy + decision; ✅ done: D61, flow/gate merged 66fbd130, deployed |
 | T3 | Session and vault robustness: resumed setup without keys; a second Apple ID sees the first workspace; locked with no way out; delete account session not ended; "sign in again" with no sign-in; sign-out keeps the push token | ENTRY-ACCOUNT-02, 03, 08, 09, 10, 07 | P1/P2 | iOS, decision |
 | T4 | The app promises an iCloud copy while CloudKit is off (H2) | ENTRY-ACCOUNT-04, 14 | P1 | decision (H2 or copy text) |
 | T5 | Publishing stops silently after go-live when a requirement breaks; "Take page offline" fails with no active service; status text wrong; online flag on one phone; 600-interval cap | BUSINESS-SETUP-01, 02, 16; CROSS-SYSTEM-14 | P1 | iOS (+backend for cap) |
