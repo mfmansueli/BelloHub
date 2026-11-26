@@ -40,10 +40,23 @@ length after the merge).
 | JOURNEY-20 Home/Alerts items | none | none of its keys is in Home/Alerts: `appointment.message.noShow` is the No-show sheet (daily work), `bk10.*` and `cl*` are web, quick replies are settings |
 | Rows and DESIGN.md | 1eb12bb2 | docs/flows backlog, home-and-alerts, entry-and-account, journeys; DESIGN.md "Home and Alerts, wave 4" |
 
-Test runs: the `only` run of the HOME-05..09 suites (WaitlistViewModelTests WaitlistBoardTests HomePendingTests
-BookingRequestSuggestionTests HomeViewModelTests InboxSnapshotOffersTests RescheduleRequestViewModelTests
-InboxRequestPhaseTests RequestedTimeCheckTests RescheduleRequestOutlivedTests BookingActivityTests InboxAlertsTests)
-was queued behind the other worktrees' runs; `fast` follows it. Results go in the table below when they land.
+### Test runs (2026-11-26)
+
+| Run | Result | Fixed after |
+|---|---|---|
+| `only` HOME-05..09 suites (before the merge) | build error: `UITestSubscriptionProvider` designated init delegating | b206470e (convenience init) |
+| `fast` | 2870 passed, 5 failed: the check-in test read web/src from the simulator (no access), the export test listed 4 files, a refund read `.none`, the waitlist model used the wall clock | 5bcd86d7 (`sync-server-contract.sh` copies the page's cl5 words to `checkin-words.json` in the test bundle; expectations follow PRIV-04 and `.revoked`; the fixed clock), f8cda9d4 |
+| `fast` | 2875 passed | |
+| `only` MailboxFlowUITests OnboardingUITests PlanStatesUITests AccountUITests (plan, privacy) InboxUITests HomeUITests MailboxAlertsUITests | 33 passed, 1 failed (restore link not found: the stack's id replaced the link's) | 25bf45a0, e4fd3186; re-run passed |
+| merge of flow-completeness (w4-work, w4-settings) | | 1d79a155 |
+| `fast` after the merge | 2923 passed | |
+| `scripts/test-firebase.sh unit` after the merge | 1048 passed, static checks passed | |
+| `only` InboxUITests HomeUITests PlanStatesUITests AccountUITests.testPlanScreenAndPaywall MailboxFlowUITests.testADeletionRequestLeadsToTheExport | 19 passed, 1 failed: the D61 test still tapped Close after a purchase; since w4-settings the paywall closes by itself | 24f6cdc3; re-run passed |
+
+Not run: full, smoke, check-warnings (coordinator's), firebase emulator, web (nothing in web/ changed). SwiftLint clean
+on BelloHub, BelloHubTests and BelloHubUITests. `fast` prints "unknown key blockTime.done.message /
+reschedule.done.back / reschedule.message.subtitle / reschedule.message.title, skipped" from w4-work's keys (not this
+slice's).
 
 ### How the new pieces work
 
