@@ -16,12 +16,15 @@ struct DesignCatalogView: View {
     @State private var textSize: CatalogTextSize = .standard
 
     private let initialSection: String?
+    /// Raises a live toast through the app's service (`ToastCatalogDemo`); nil in previews.
+    private let showToast: ((CatalogToastsSection.Request) -> Void)?
 
-    init(options: LaunchOptions = LaunchOptions()) {
+    init(options: LaunchOptions = LaunchOptions(), showToast: ((CatalogToastsSection.Request) -> Void)? = nil) {
         _localeID = State(initialValue: options.uiLocaleID ?? AppLocalization.en.rawValue)
         _appearance = State(initialValue: options.catalogDark ? .dark : .system)
         _textSize = State(initialValue: CatalogTextSize(rawValue: options.catalogTextSize ?? "") ?? .standard)
         initialSection = options.catalogSection
+        self.showToast = showToast
     }
 
     var body: some View {
@@ -34,6 +37,7 @@ struct DesignCatalogView: View {
                         CatalogButtonsSection().id("buttons")
                         CatalogComponentsSection().id("components")
                         CatalogMotionSection().id("motion")
+                        CatalogToastsSection(showToast: showToast).id("toasts")
                     }
                     .padding(.horizontal, Spacing.gutter)
                     .padding(.bottom, Spacing.xl)

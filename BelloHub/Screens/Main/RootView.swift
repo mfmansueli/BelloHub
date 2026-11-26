@@ -37,6 +37,7 @@ struct RootView: View {
     @State private var followUpQueue: FollowUpQueueService
     @State private var options: OptionCatalogService
     @State private var timeZoneNotice: TimeZoneNoticeService
+    @State private var toasts: ToastService
     @State private var model: RootViewModel
     private let regions: RegionCatalog
     private let dependencies: AppDependencies
@@ -83,6 +84,11 @@ struct RootView: View {
         _options = State(initialValue: OptionCatalogService(vault: dependencies.vault))
         let regions = (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
         _timeZoneNotice = State(initialValue: .forApp(defaults: dependencies.defaults, regions: regions))
+        #if DEBUG
+        _toasts = State(initialValue: .live(holdsForUITests: LaunchOptions.current.uiToastHold))
+        #else
+        _toasts = State(initialValue: .live())
+        #endif
         _model = State(initialValue: RootViewModel(
             session: dependencies.session, appLock: dependencies.appLock, keyManager: dependencies.keyManager,
             profile: dependencies.profile, vault: dependencies.vault,
@@ -93,9 +99,11 @@ struct RootView: View {
 
     var body: some View {
         ZStack {
-            content
+            // The toast is drawn under the privacy cover, so it never shows over it (toasts.md section 1.2).
+            content.toastHost()
             if scenePhase != .active { PrivacyCover() }
         }
+        .environment(toasts)
         .environment(session)
         .environment(keyManager)
         .environment(appLock)
@@ -146,7 +154,10 @@ struct RootView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
-            case .background: model.sceneDidLeave()
+            case .background:
+                // Nothing appears minutes later over another screen, and no Undo outlives its moment.
+                toasts.clear()
+                model.sceneDidLeave()
             case .active:
                 model.sceneDidReturn()
                 // A period may have ended (or renewed) while the app was away: the plan is read again (D59).
@@ -159,6 +170,8 @@ struct RootView: View {
             if model.stage == .app { Task { await registration.refreshUsage() } }
         }
         .onChange(of: model.stage) { _, stage in
+            // A lock, a sign-out or the setup finishing: a toast never crosses from one stage to the next.
+            toasts.clear()
             // Her hours, policies and messages leave memory when the app locks or she signs out; her page keeps
             // publishing only while the app is open and unlocked.
             if stage == .app, let userID = session.user?.id {
@@ -233,7 +246,7 @@ extension RootView {
     private var content: some View {
         #if DEBUG
         if LaunchOptions.current.showsDesignCatalog {
-            DesignCatalogView(options: LaunchOptions.current)
+            DesignCatalogView(options: LaunchOptions.current) { ToastCatalogDemo.show($0, on: toasts) }
         } else {
             stage
         }

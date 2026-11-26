@@ -98,12 +98,11 @@ export function CancelPage({ token, booking }: { token: string; booking: Booking
 
   if (mode === 'message') {
     return (
-      <Screen top={top} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />}>
+      <Screen top={top} bar={message === null ? undefined : <MessageButton url={message} name={pro.firstName} />} help={message === null ? <NoMessageNumber name={pro.firstName} /> : undefined}>
         <div class="stack">
           <Title>{t('cl6.title.message', { name: pro.firstName })}</Title>
           <p class="lead">{t('cl6.sub.message', { name: pro.firstName, deadline })}</p>
         </div>
-        {message === null ? <NoMessageNumber name={pro.firstName} /> : null}
       </Screen>
     );
   }

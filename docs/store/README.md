@@ -32,11 +32,60 @@ Rules the texts follow:
 
 Open before submission (updated 2026-11-26; the rewrite of the 14 files is wave 5 ST-01, the release work ST-02):
 
-1. The terms and privacy URLs in the descriptions (`https://bellohub.app/legal/terms`, `/legal/privacy`) do not exist:
-   the site has `/privacy`; `/terms` and a `/help` support page come with wave 5 AX-S, then the store texts change.
+1. ✅ URLs (wave 5 AX-S, D96): the descriptions link `https://bellohub.app/terms` and `https://bellohub.app/privacy`
+   (the old `/legal/terms` and `/legal/privacy` keep working). App Store Connect fields: **Support URL**
+   `https://bellohub.app/help`, **Privacy Policy URL** `https://bellohub.app/privacy`, **Accessibility URL** (the
+   Nutrition Labels) `https://bellohub.app/accessibility`. Live after the next hosting deploy to dev.
 2. Screenshots per localization (`LocalizationScreenshotUITests` produces the raw material), after the final UI (R4).
 3. The 14 files predate CloudKit off, D60, D63 and D65: they still claim "your iCloud" and the 12-word key, and their
    TestFlight notes name the preview address. bellohub-marketing-writer rewrites them, English first (ST-01).
+
+## Accessibility Nutrition Labels (draft; publishing waits for the owner's yes, OW-05)
+
+Wave 5 AX-S, accessibility-excellence.md §2.9, D93. Apple shows the labels on the product page and asks each one to be
+true for the app's **common tasks** (its own definition includes first launch, sign-in, purchase and settings). Bello Hub
+declares **7 of the 9**; Captions and Audio Descriptions are not declared because the app has no video or audio content.
+The **Accessibility URL** is `https://bellohub.app/accessibility` (the statement, D95). The declarations are created
+through the App Store Connect API (`accessibilityDeclarations`, key XFAPGN7DQC) only after every row below is green and
+the owner says yes; until then nothing is declared.
+
+| Label | Apple's bar, in short | State (2026-11-26) | Evidence (automated) | Device pass |
+|---|---|---|---|---|
+| VoiceOver | Every common task can be done with VoiceOver; every element is labelled, in a sensible order | ⏳ after AX-A (full audit), AX-V (rotors, time order) and F1/F2 fixes (R4) | the per-feature `*AuditUITests` (`.sufficientElementDescription`, en, pt-BR, de, ar, hi), `AccessibilityAuditUITests` (every audit type, en and pt-BR); web `a11y.spec.ts` | H19 step 1, H23 step 1 |
+| Voice Control | Every control can be named and reached by voice, with the name on screen | ⏳ after AX-M (input labels in 14 languages, swipe twins, reorder actions; R4) | planned: the label-starts-with-visible-text sweep (AX-A), `check-accessibility.sh` swipe rule | H23 step 2 |
+| Larger Text | Text grows to at least 200 % and stays readable without truncation in common tasks | ✅ evidence exists; re-run on the release candidate | the same audits at AX5 (`.textClipped`), `AccessibilityAuditUITests.testLargestSize`, `FittingLayoutTests`; web 200 % text and 320 px reflow (`interaction.spec.ts`, `rtl.spec.ts`) | H23 step 6 |
+| Dark Interface | Common tasks work in a dark appearance | ✅ evidence exists | `ColorReviewUITests.testScreensInLightAndDark`, `PaletteContrastTests` dark pairs, the 9 screen contrast suites in dark; web axe in dark (`a11y.spec.ts`) | H19 step 1 |
+| Differentiate Without Color Alone | Color is never the only way information is shown | ⏳ after AX-D (`-uiDifferentiateWithoutColor`, status and chip cues, `ColorCuesUITests`, colour-vision test; R2) | planned: `ColorCuesUITests`, the colour-vision unit test | H23 step 6 (Grayscale) |
+| Sufficient Contrast | Text and controls meet contrast minimums, also with Increase Contrast | ✅ evidence exists (AAA with Increase Contrast after AX-D, D89) | `PaletteContrastTests` (33 text and 13 control pairs, light, dark, Increase Contrast), `HeroContrastTests`, `BackdropContrastTests`, `BrandMarkContrastTests`, 9 screen contrast suites; web `check-contrast.ts` and axe | H23 step 6 |
+| Reduced Motion | Motion that can cause discomfort is reduced or replaced when Reduce Motion is on | ✅ evidence exists (Prefer Cross-Fade and Dim Flashing Lights after AX-D) | `MotionTests` and `BelloHubTests/DesignSystem/Motion/` (`MotionPolicy`), `MotionUITests` with `-uiReduceMotion` (calendar, answered request, queue, treatment flow), `AccessibilityAuditUITests` with Reduce Motion; web `prefers-reduced-motion` in axe runs | H23 step 6 |
+
+### Evidence matrix (common tasks by label)
+
+Tasks as in accessibility-excellence.md §2.0. ✅ an automated test covers it today; ⏳ covered once the named slice
+merges; 👤 only the device pass (docs/14 H23) can prove it. A label is declared only when its whole column is ✅ or 👤
+done.
+
+| Task | VoiceOver | Voice Control | Larger Text | Dark | Without color | Contrast | Reduced Motion |
+|---|---|---|---|---|---|---|---|
+| T1 first launch (Welcome, Sign in with Apple, onboarding) | ✅ OnboardingAudit | ⏳ M · 👤 | ✅ OnboardingAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionPolicy |
+| T2 unlock (Face ID, passcode) | ✅ OnboardingAudit (Locked) · 👤 | ⏳ M · 👤 | ✅ OnboardingAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionPolicy |
+| T3 today and a visit (Home, Calendar day and week) | ✅ HomeAudit, CalendarAudit · ⏳ V (rotors) | ⏳ M · 👤 | ✅ HomeAudit, CalendarAudit AX5 | ✅ ColorReview, Home/CalendarContrast | ⏳ D | ✅ Home/CalendarContrast | ✅ MotionUITests (calendar) |
+| T4 new appointment | ✅ CalendarAudit | ⏳ M · 👤 | ✅ CalendarAudit AX5 | ✅ ColorReview | ⏳ D | ✅ AppointmentContrast | ✅ MotionPolicy |
+| T5 reschedule, cancel, no-show | ✅ AppointmentAudit, CalendarAudit | ⏳ M · 👤 | ✅ AppointmentAudit AX5 | ✅ ColorReview | ⏳ D | ✅ AppointmentContrast | ✅ MotionPolicy |
+| T6 visit and treatment flow with a photo | ✅ TreatmentFlowAudit, RecordAudit | ⏳ M · 👤 | ✅ TreatmentFlowAudit AX5 | ✅ ColorReview | ⏳ D | ✅ TreatmentFlowContrast, RecordContrast | ✅ MotionUITests (treatment flow) |
+| T7 add, find and edit a client, her record history | ✅ ClientsAudit, RecordAudit, HealthAudit | ⏳ M · 👤 | ✅ ClientsAudit AX5 | ✅ ColorReview | ⏳ D | ✅ ClientsContrast, HealthContrast | ✅ MotionPolicy |
+| T8 message a client | ✅ HomeAudit (message sheet), AppointmentAudit | ⏳ M · 👤 | ✅ HomeAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionPolicy |
+| T9 booking request and waitlist offer (Alerts) | ✅ InboxAudit, HomeAudit (Alerts) | ⏳ M · 👤 | ✅ InboxAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionUITests (answered request) |
+| T10 publish and share the booking link | ✅ BookingSetupAudit | ⏳ M · 👤 | ✅ BookingSetupAudit AX5 | ✅ ColorReview | ⏳ D | ✅ BookingSetupContrast | ✅ MotionPolicy |
+| T11 plan and paywall (purchase, restore) | ✅ AccountAudit (Plan), AccessibilityAudit (Plan) | ⏳ M · 👤 | ✅ AccountAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionPolicy |
+| T12 settings (More, Privacy, Notifications, Language, Help) | ✅ MoreAudit, AccountAudit | ⏳ M · 👤 | ✅ MoreAudit, AccountAudit AX5 | ✅ ColorReview | ⏳ D | ✅ PaletteContrast | ✅ MotionPolicy |
+
+Client side (web and e-mail, not part of the app's labels but stated on the accessibility page): C1 to C4 are covered by
+axe WCAG 2.2 AA in en and ar, light, dark and high contrast (`web/test/e2e/a11y.spec.ts`), the keyboard booking and
+reflow tests (`interaction.spec.ts`, `rtl.spec.ts`) and the info pages (`info-pages.spec.ts`); C5 (the e-mails)
+gets axe in 14 languages with wave 5 AX-W. Re-check this matrix in the release checklist (wave 5 R6) and after H23;
+"ColorReview" in the Dark column is a screenshot review of each task's main screen, not an assertion, so H19 step 1
+confirms it on the device.
 
 ## TestFlight (release candidate)
 

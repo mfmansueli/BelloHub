@@ -188,6 +188,24 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.buttons["help.contactButton"].exists)
     }
 
+    /// AX-S: Accessibility feedback sits with the other ways to reach a person and opens a pre-filled e-mail; with no
+    /// mail app (the Simulator) it offers the address, like Write to support.
+    func testAccessibilityFeedbackOpensAMail() throws {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openMoreRow("more.helpRow")
+        let row = app.buttons["help.accessibilityButton"]
+        XCTAssertTrue(app.scrollUntilExists(row))
+        XCTAssertTrue(row.isHittable)
+        row.tap()
+        let copy = app.buttons["help.noMail.copyButton"].firstMatch
+        guard copy.waitForExistence(timeout: 5) else {
+            throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
+        }
+        copy.tap()
+        XCTAssertTrue(app.waitUntilGone(copy))
+        XCTAssertTrue(row.exists)
+    }
+
     /// LP-04: Send problem reports shows only when the iPhone kept a report, and opens the share sheet (she chooses
     /// where it goes; the app sends nothing itself).
     func testProblemReportsShowOnlyWhenThereAreSome() {

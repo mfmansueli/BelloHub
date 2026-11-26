@@ -7,9 +7,7 @@ import { useEffect } from 'preact/hooks';
 import { api } from '../api/client';
 import type { PublicProfile } from '../api/types';
 import { FullState } from '../components/Feedback';
-import { Link } from '../components/Button';
 import { Footer, Screen, Title, useDocumentTitle } from '../components/Layout';
-import { LegalDocumentView } from '../components/Legal';
 import { ManagePage } from '../routes/manage/ManagePage';
 import { ReschedulePage } from '../routes/manage/ReschedulePage';
 import { CancelPage } from '../routes/manage/CancelPage';
@@ -28,6 +26,9 @@ import { OfferStep } from '../routes/booking/OfferStep';
 import { TimeStep } from '../routes/booking/TimeStep';
 import { VerifyStep } from '../routes/booking/VerifyStep';
 import { YouStep } from '../routes/booking/YouStep';
+import { HelpPage } from '../routes/info/HelpPage';
+import { InfoLinks } from '../routes/info/InfoLinks';
+import { LegalPage } from '../routes/info/LegalPage';
 import { languageStore, useI18n, useT } from '../i18n';
 import { LanguageChooser } from '../components/LanguageSheet';
 import { navigate, offerKeyOf, slugRoute, useRoute, type Route, type SlugStep } from './router';
@@ -79,21 +80,7 @@ function Landing(): JSX.Element {
         <Title>{t('landing.title')}</Title>
         <p class="lead">{t('landing.text')}</p>
       </div>
-      <Footer />
-    </Screen>
-  );
-}
-
-function PrivacyPage(): JSX.Element {
-  const t = useT();
-  useDocumentTitle(t('legal.privacyLink'));
-  return (
-    <Screen>
-      <LanguageChooser offered={[]} />
-      <LegalDocumentView document="privacy-policy" professionalName="Bello Hub" withTitle />
-      <p class="center">
-        <Link to="/" class="link-button">{t('landing.home')}</Link>
-      </p>
+      <InfoLinks />
       <Footer />
     </Screen>
   );
@@ -134,7 +121,11 @@ function RouteView({ route }: { route: Route }): JSX.Element {
     case 'landing':
       return <Landing />;
     case 'privacy':
-      return <PrivacyPage />;
+    case 'terms':
+    case 'accessibility':
+      return <LegalPage page={route.kind} />;
+    case 'help':
+      return <HelpPage />;
     case 'notFound':
       return <NotFound />;
     case 'slug':
