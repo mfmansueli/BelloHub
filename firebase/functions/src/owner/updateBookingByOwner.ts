@@ -5,13 +5,13 @@ import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bumpCalendarLock, isOccupied, loadCalendar, loadOccupied, readCalendarLock, timingFields } from '../lib/calendar.js';
-import type { PublicProfileDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
-import { dataOf, ms, refs, ts, txReader } from '../lib/store.js';
+import { ms, ts, txReader } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import { FieldValue } from 'firebase-admin/firestore';
 
@@ -53,7 +53,7 @@ export const updateBookingByOwner = defineUseCase({
         (timing.processingMinutes === 0 && timing.processingStartMinutes !== 0)) {
         throw new AppError('INVALID_ARGUMENT', { fields: ['timing'] });
       }
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(refs(deps.db).profile(booking.data.slug)));
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
       const calendar = await loadCalendar(reader, deps.db, booking.data.slug);
       if (calendar?.ownerUid !== uid) throw new AppError('NOT_FOUND');

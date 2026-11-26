@@ -1,11 +1,12 @@
 import type { Deps } from '../app/Deps.js';
 import { RATE } from '../config/limits.js';
-import type { BookingDoc, PublicProfileDoc } from './docs.js';
+import type { BookingDoc } from './docs.js';
 import type { EmailTemplateId } from '../messaging/emailTemplates.js';
 import { formatWhen } from '../messaging/render.js';
 import { loadLocation, shownLocation } from './location.js';
 import { consumeRate } from './rateLimit.js';
-import { dataOf, ms, refs } from './store.js';
+import { profileFor } from './movedSlug.js';
+import { ms, plainReader } from './store.js';
 
 /** The e-mails about a visit that is (or may become) hers, which say where she works when the client may see it. */
 const PLACE_TEMPLATES: ReadonlySet<EmailTemplateId> = new Set([
@@ -89,7 +90,7 @@ export async function sendClientChangeEmail(
 ): Promise<boolean> {
   let professionalName: string;
   try {
-    professionalName = dataOf<PublicProfileDoc>(await refs(deps.db).profile(booking.slug).get())?.displayName ?? '';
+    professionalName = (await profileFor(plainReader, deps.db, booking.slug))?.displayName ?? '';
   } catch {
     return false;
   }

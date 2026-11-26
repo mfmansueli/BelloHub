@@ -46,14 +46,17 @@ writes only):
 
 | Item | Commit | Tests |
 |---|---|---|
+| SV-01 closeBookingByOwner handler (API.md 6.3); getBooking sends `completed` only after her close; Bk-9 "Past visit" / "Completed", check-in row only after her close | 49a79c98 | unit `closedStatus`; emulator `closeBooking.test.ts` (8); Playwright `visit-close.spec.ts` (3) + manage/portal/sealed on Chromium and WebKit |
+| SV-03 no-show signal (shape above) | 15208bcf | unit `noShowSignal.test.ts`; emulator `noShowSignal.test.ts` (8); rules test (bookingAttempts read/write) |
+| SV-04 item 4: deleting a client e-mails the visits that go | 15208bcf | unit `deletionNotice`; emulator `noShowSignal.test.ts` (2) |
 
 ## In progress
 
-- SV-01
+- SV-04 (FCM token on other uids, offline page with 0 services, moved address, TODOs)
 
 ## Left
 
-- SV-01, SV-02, SV-03, SV-04, SV-05
+- SV-02, SV-05
 
 ## Decisions (owner's delegation, small and reversible)
 

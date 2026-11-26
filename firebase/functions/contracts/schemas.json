@@ -1929,7 +1929,6 @@
               }
             },
             "services": {
-              "minItems": 1,
               "maxItems": 60,
               "type": "array",
               "items": {
@@ -3572,7 +3571,6 @@
               }
             },
             "services": {
-              "minItems": 1,
               "maxItems": 60,
               "type": "array",
               "items": {

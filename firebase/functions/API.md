@@ -197,7 +197,8 @@ type PublicProfile = {
     prepMinutes?: number; cleanupMinutes?: number;                 // 0...60, D56: blocked before / after, not shown
     processingStartMinutes?: number; processingMinutes?: number;   // D56: she is free inside the visit; start + length <= durationMinutes
     patchTestHoursBefore?: number;   // D62-12: 1..336; the page says a patch test is asked this long before the first visit (information, never a block)
-  }[];                                                              // active services only, <= 60
+  }[];                                                              // active services only, <= 60; at least one while
+                                                                    // booking.acceptingBookings, none allowed on an offline page
   addOns: { id: Uuid; name: string; minutes: number; priceText?: string }[];                          // offered add-ons, <= 30
   booking: { acceptingBookings: boolean; pausedUntil?: Instant; requiresApproval: boolean; maxGuests: 0 | 1 | 2; maxDaysAhead: number };
   policy: CancellationPolicy;
@@ -595,6 +596,7 @@ Apple root certificates and App Store settings (H14).
 ```ts
 isSlugAvailable: req { slug: string }    res { available: boolean; reason?: "taken" | "reserved" | "invalid" }
 claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed; the old slug stays hers for 365 days and getPublicPage on it answers with the new page, whose profile.slug the web shows instead, D62-10; taking an old slug back makes it her page again).
+                                                                   // SV-04: every other public call on the old slug (getSlots, holdSlot, getHold, createBooking, sendEmailCode, findBookings, joinWaitlist) is answered for the new one (lib/movedSlug.ts), and a booking made under the old slug keeps working from its link (getBooking, the form context, the .ics, her owner calls, the e-mails read the page it leads to)
 publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updatedAt: Instant }
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional

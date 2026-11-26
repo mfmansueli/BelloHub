@@ -120,7 +120,9 @@ const profileFields = {
   locales: z.array(LocaleSchema).min(1).max(6),
   whatsappE164: E164.optional(),
   credentials: z.array(CredentialPublishSchema).max(20),
-  services: z.array(ServicePublishSchema).min(1).max(60),
+  // At least one service while the page takes bookings (`validateProfile`); none is fine for a page she took offline
+  // with every service deleted (flow-booking item 1), so "Take page offline" always goes through.
+  services: z.array(ServicePublishSchema).max(60),
   addOns: z.array(AddOnPublishSchema).max(30),
   booking: BookingSettingsPublishSchema,
   policy: CancellationPolicySchema,

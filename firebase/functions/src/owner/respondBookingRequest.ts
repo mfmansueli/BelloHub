@@ -8,8 +8,9 @@ import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bumpCalendarLock, readCalendarLock } from '../lib/calendar.js';
 import { writeContact, writeRegistration } from '../lib/contacts.js';
-import type { AccountDoc, ContactDoc, PublicProfileDoc } from '../lib/docs.js';
+import type { AccountDoc, ContactDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { dataOf, refs, ts, txReader } from '../lib/store.js';
@@ -45,7 +46,7 @@ export const respondBookingRequest = defineUseCase({
       }
       const account = dataOf<AccountDoc>(await reader.doc(r.account(uid)));
       const contact = dataOf<ContactDoc>(await reader.doc(r.contact(uid, booking.data.phoneHash)));
-      const profile = dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)));
+      const profile = (await profileFor(reader, deps.db, booking.data.slug));
       await readCalendarLock(tx, deps.db, uid);
       if (!account) throw new AppError('NOT_FOUND');
 

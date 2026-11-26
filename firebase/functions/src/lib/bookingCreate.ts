@@ -249,7 +249,8 @@ export async function createBookingCore(deps: Deps, request: CreateBookingReques
     const booking: BookingDoc = {
       schemaVersion: 1,
       ownerUid,
-      slug: request.slug,
+      // D62-10: the current address, also when the call came through one she left.
+      slug: calendar.slug,
       status,
       ...(reason ? { pendingReason: reason } : {}),
       serviceId: offer.serviceId,
