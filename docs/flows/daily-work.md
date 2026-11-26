@@ -359,7 +359,7 @@ Taps from Home / appointment / client: 1 / - / -
 | Booking requests line | Alerts tab (`FollowUpsContentView.swift:96`) | yes | ✅ | |
 | Filter chips (All, Reminders, After visits, Returns, Not back, Birthdays) | filter (`:112`) | yes | ✅ | |
 | Reminder: Send reminder | 3.6 Message for the visit (`FollowUpAction.swift:17-18`) | yes | ✅ | |
-| After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🟡 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; left: the label and the preselected reply (wave 5 FT-11) |
+| After visit: Check in | 3.6 Message, aftercare reply preselected (`Appointments/Support/MessageSuggestion.swift:16`) | yes | 🔧 cd6e9e02 | the button says "Check in", the message chosen is "Aftercare" (BS-06); 🔧 ded76e96 put the service's own aftercare text in that reply; cd6e9e02 the queue's Check in opens with the aftercare reply picked (wave 5 FT-11) |
 | Unfinished visit: Continue | visit form of the draft (`FollowUpAction.swift:19-23`) | yes | ✅ | |
 | Return due / Not back: Message | client message sheet, follow-up or win-back (`:24-30`) | yes | ✅ | |
 | Return due / Not back: Book | 3.1 with the client only (`FollowUpsContentView.swift:128`) | partly | 🔧 c3720f4b | the service that is due is known (`item.serviceName`) but not passed; she picks it again (w4-work: the service of the last visit is chosen) |

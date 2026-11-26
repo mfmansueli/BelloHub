@@ -14,32 +14,62 @@ Branch `flow/w5-japp2` from `flow-completeness` (af1b34c2). Owns `Screens/Client
   so J-server's clearing of `bookingAttempts` applies unchanged.
 - **JOURNEY-07 (FT-08) reads J-server's two shapes as written:** `bookings/{id}.noShowLimitReached: true` (absent otherwise)
   on the synced booking, and `bookingAttempts/{id}` (owner-read) for a paused try. The app decodes both optional; an
-  older server that writes neither shows nothing new. Push kind `bookingAttempt` routes to Alerts.
-
-## Plan (order)
-
-1. FT-12 RegistrationNudge (Clients tab line, Home card).
-2. FT-10 CLI-01 rest (check-in reaches the record, Log a reaction prefilled, Handled asks first).
-3. FT-05 JOURNEY-08 message sheet for a paused client.
-4. FT-06 JOURNEY-14 reminder tap opens the note; open follow-ups in To reach out; plans in the client list due filter
-   and the returns-due notification (FT-02 parts given to this slice).
-5. FT-09 SET-14 waitlist count on service delete; SET-06 UI test (breaks checked).
-6. FT-07 JOURNEY-19 rest, FT-08 JOURNEY-07 app, FT-11 small hand-offs.
-7. SET-23 a question of her own; export blank health answers if it is in these rows.
+  older server that writes neither shows nothing new (the attempts read is best effort: a rules error does not stop the
+  sync). Push kind `bookingAttempt` syncs the inbox and routes to Alerts.
 
 ## Done
 
 | Item | Commit | Tests |
 |---|---|---|
+| FT-12 free-registration counter (Clients line, Home card, Plan sheet) | 427c8d59 | `RegistrationNudgeTests`, `DefaultsRegistrationNudgeStoreTests`, `HomeViewModelTests.registrationCard`, UI `ClientsUITests.testTheFreeRegistrationCounterOnHomeAndClientsOpensPlan` |
+| FT-10 CLI-01 rest: check-in kept in the record (vault kind `checkin`), Log a reaction prefilled, Handled asks | 8d71c4e1 | `CheckinKeepingTests`, `RepositoryCheckinContractTests` (both flavors), `MailboxAlertsTests.keepPutsItInTheRecord/keepFailureKeepsTheItem`, `VaultEncryptionTests` |
+| FT-05 JOURNEY-08 app: message sheet for a paused client | d1c43ae1 | `OnlineBookingPauseTests`, `ClientMessageViewModelTests.pausedClient/stoppedClient` |
+| FT-06 JOURNEY-14 rest: reminder opens the note; open follow-ups in To reach out | cd6e9e02 | `NotificationRouteTests.checkInReminderOpensTheNote`, `FollowUpQueueTests.reactionFollowUp`, `RepositoryCheckinContractTests.openFollowUps`, `IncidentFollowUpTests` |
+| FT-02 parts: plans in the client list's Due to return and in the returns-due alert | cd6e9e02 | `ClientListBuilderTests.planSessionIsDue`, `NotificationPlannerFollowUpsTests.planSessionIsAnnounced` |
+| FT-11 Check in picks Aftercare; requests line opens a single request; missing profile Go back | cd6e9e02 | `FollowUpQueueTests.checkInPicksAftercare` |
+| FT-09 SET-14 waitlist count on delete; SET-06 breaks checked + UI test | f4e29450 | `ServiceRulesTests.waitingPeople`, `ServicesViewModelTests.waitingCount`, `AvailabilityConflictsTests.breakOverAVisit`, UI `AvailabilityUITests` |
+| FT-07 JOURNEY-19 rest: from → to, moved-then-confirmed | 9e7adc06 | `InboxSnapshotMovesTests`, `BookingActivityTests.lastChangeWins` |
+| FT-08 JOURNEY-07 app: booking at the limit, Tried to book | 9e7adc06 | `BookingActivityTests.atNoShowLimit`, `BookingAttemptTests`, `NotificationRouteTests.bookingAttemptOpensAlerts` |
+| Strings | a63035db, 3a82a915 | `scripts/check-strings.sh --final` |
 
 ## In progress
 
-- FT-12
+- Test runs (fast, then `only` Clients, Alerts, Home and Availability UI tests), merge of flow-completeness.
 
 ## Left
 
-- everything above
+- FT-11: after a merge the missing profile cannot link the kept one (nothing records which profile kept the merged
+  one); it offers Go back.
+- FT-07: the old start is the one this iPhone last read; a move made while the app never synced in between, or on a
+  fresh install, reads only the new time. A server `previousStartsAt` would close it (J-server, optional).
+- J-app1 may adopt `OnlineBookingPause.lifted` in `NoShowHistoryViewModel` (its file; same reset, one owner).
+- J-server: the comment at `owner/acknowledgeMailboxItem.ts:9` still says every item was imported into her vault; for a
+  check-in that is now true only when she keeps it.
+- SET-23 (a question of her own) is AL-01, after launch: not in these rows. Export with blank health answers is TS-02 /
+  TS-05 (R3): not in these rows.
 
 ## Decisions (owner's delegation, small and reversible)
 
+- FT-12: the Clients line shows from the first registration until there is a plan, never before the plan is known; the
+  Home card at 3 or fewer left, put away per remaining count, the used-up card back after 30 days; both open Plan as a
+  sheet (`PaywallSheet(mode: .plan)`); the counter reuses the one wording of Plan and New client.
+- FT-10: a new vault kind `checkin` keeps the feeling and note sealed; the photo is saved as a private photo of the
+  visit (`.progress`, `.professionalOnly`); Handled asks Keep in the record / Delete without keeping (Delete when no
+  client matched); the vault is written before the server copy is acknowledged; Log a reaction is prefilled with the
+  client's words and dated when they were sent; no symptom is inferred (organizer, not clinical).
+- FT-05: the sheet hides the booking page for a paused client and offers the reset with the No-show history wording and
+  confirmation; the health-form message keeps the client's own link (a pause does not close it).
+- FT-06: open follow-ups are a queue reason under "After visits" that cannot be set aside (the note's own switch is
+  the one owner); the reminder carries the note id (`noteId`) next to the client id, ids only.
+- FT-07: the "from" time is remembered on the iPhone (`InboxSnapshot.movedFrom`), kept from the first unseen move.
+- FT-08: a booking at the limit under "Just tell me" is a Booking activity card (peach); a request at the limit stays a
+  request; Start the count again goes to No-show history, where the reset asks first; a try is marked seen per try.
+- FT-09: the waitlist count includes people waiting or offered a time, matched by the service id in any case; a new
+  break over a visit is raised (the old note said breaks were her own choice; the plan asked for them).
+
 ## Keys for the copywriter
+
+Added (all in `Config/Locale/strings/w5-japp2.json`, every localization written): `alerts.activity.bookedAtLimit`, `alerts.activity.movedFromTo`, `alerts.attempt.cause.noShows`, `alerts.attempt.cause.stopped`, `alerts.attempt.title`, `alerts.attempt.tries`, `alerts.mailbox.checkin.delete`, `alerts.mailbox.checkin.delete.message`, `alerts.mailbox.checkin.delete.title`, `alerts.mailbox.checkin.deleteWithoutKeeping`, `alerts.mailbox.checkin.keep`, `alerts.mailbox.checkin.keep.error`, `alerts.mailbox.checkin.keep.message`, `alerts.mailbox.checkin.keep.title`, `alerts.section.attempts`, `clientMessage.paused.noShows`, `clientMessage.paused.stopped`, `clientMessage.paused.title`, `clientProfile.missing.back`, `clientRecord.history.checkins`, `followUpQueue.action.openNote`, `followUpQueue.reason.reaction`, `registration.nudge.fewLeft.message`, `registration.nudge.fewLeft.title`, `registration.nudge.notNow`, `registration.nudge.seePlans`, `registration.nudge.usedUp.message`, `registration.nudge.usedUp.title`, `services.delete.waitlist`.
+Reused: `noShowHistory.reset.*`, `alerts.activity.message`, `alerts.mailbox.imported.done`, `common.cancel`,
+`registration.limit.counter`. Moved (same key and words): `alerts.mailbox.checkin.good/okay/irritated/reaction` now
+live in `CheckinFeeling+Title.swift`. Override added: en-GB `services.delete.waitlist` ("waiting list"). Nothing removed.
