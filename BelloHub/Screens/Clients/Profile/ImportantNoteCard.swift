@@ -18,7 +18,7 @@ struct ImportantNoteCard: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(spacing: Spacing.sm) {
                 Image(icon: .alert)
-                    .font(.system(size: 15, weight: .semibold))
+                    .iconFont(15, weight: .semibold)
                     .accessibilityHidden(true)
                 Text("clientProfile.important.title")
                     .font(Typography.metaStrong)

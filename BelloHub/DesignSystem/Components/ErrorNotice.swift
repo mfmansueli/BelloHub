@@ -17,7 +17,7 @@ struct ErrorNotice: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             HStack(alignment: .top, spacing: Spacing.row) {
                 Image(icon: .alert)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.amberText)
                     .accessibilityHidden(true)
                 Text(verbatim: message)

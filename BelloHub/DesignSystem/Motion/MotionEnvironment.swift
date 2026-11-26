@@ -17,12 +17,15 @@ extension EnvironmentValues {
         set { self[MotionDisabledKey.self] = newValue }
     }
 
-    /// The effective policy for the view: system settings plus the root's testing switch.
+    /// The effective policy for the view: system settings (and the DEBUG overrides of the ones a test cannot switch)
+    /// plus the root's testing switch.
     var motionPolicy: MotionPolicy {
         MotionPolicy(
             reduceMotion: accessibilityReduceMotion,
             lowPowerMode: ProcessInfo.processInfo.isLowPowerModeEnabled,
-            uiTesting: isMotionDisabled
+            uiTesting: isMotionDisabled,
+            prefersCrossFade: prefersCrossFade,
+            dimFlashingLights: dimsFlashingLights
         )
     }
 }

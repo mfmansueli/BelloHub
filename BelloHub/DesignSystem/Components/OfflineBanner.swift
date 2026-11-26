@@ -16,7 +16,7 @@ struct OfflineBanner: View {
     var body: some View {
         HStack(spacing: Spacing.sm) {
             Image(icon: icon)
-                .font(.system(size: 14, weight: .semibold))
+                .iconFont(14, weight: .semibold)
                 .accessibilityHidden(true)
             Text(message).font(Typography.footnoteStrong)
             Spacer(minLength: 0)
@@ -25,7 +25,7 @@ struct OfflineBanner: View {
         .padding(.horizontal, Spacing.md)
         .frame(minHeight: Spacing.touchTarget)
         .background(Palette.amberBg, in: RoundedRectangle(cornerRadius: Radius.control, style: .continuous))
-        .transition(policy.allowsMovement
+        .transition(policy.allowsTravel
             ? .opacity.combined(with: .offset(y: -Motion.riseOffset))
             : .opacity)
         .accessibilityElement(children: .combine)

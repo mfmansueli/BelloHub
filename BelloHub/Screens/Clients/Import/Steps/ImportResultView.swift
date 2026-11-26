@@ -39,9 +39,9 @@ struct ImportResultView: View {
                 SuccessSeal(size: 64)
             } else {
                 Image(icon: .info)
-                    .font(.system(size: 28, weight: .medium))
+                    .iconFont(28, weight: .medium)
                     .foregroundStyle(Palette.ink2)
-                    .frame(width: 64, height: 64)
+                    .iconFrame(64)
                     .background(Palette.sunken, in: Circle())
                     .accessibilityHidden(true)
             }
@@ -101,9 +101,9 @@ struct ImportResultView: View {
     ) -> some View {
         HStack(alignment: .top, spacing: Spacing.row) {
             Image(icon: icon)
-                .font(.system(size: 15, weight: .semibold))
+                .iconFont(15, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
-                .frame(width: 32, height: 32)
+                .iconFrame(32)
                 .background(Palette.sunken, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {

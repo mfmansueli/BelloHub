@@ -112,7 +112,7 @@ struct ClientPhotosSection: View {
                         .font(Typography.metaStrong)
                         .foregroundStyle(Palette.ink)
                         .multilineTextAlignment(.leading)
-                    Image(icon: .forward).font(.system(size: 12, weight: .semibold)).foregroundStyle(Palette.ink2)
+                    Image(icon: .forward).iconFont(12, weight: .semibold).foregroundStyle(Palette.ink2)
                         .accessibilityHidden(true)
                 }
                 .frame(minHeight: Spacing.touchTarget)

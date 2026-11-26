@@ -70,7 +70,7 @@ struct MoreView: View {
                     }
                     Spacer(minLength: 0)
                     Image(icon: .forward)
-                        .font(.system(size: 14, weight: .semibold))
+                        .iconFont(14, weight: .semibold)
                         .foregroundStyle(HeroPalette.ink2)
                         .accessibilityHidden(true)
                 }

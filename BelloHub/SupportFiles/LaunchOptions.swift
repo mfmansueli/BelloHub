@@ -93,8 +93,8 @@ struct LaunchOptions: Equatable {
 
     // MARK: - Wave 5 hooks (names only, CL-02)
     // Committed before the slices that give them behaviour, so the toast and accessibility slices (R2) and their UI
-    // tests share one spelling. `View+UITesting.swift` (AX-D) and the toast host (T1) read them; until then, nothing
-    // does.
+    // tests share one spelling. `View+UITesting.swift` (AX-D) gives the accessibility ones their behaviour
+    // (`AccessibilityOverrides`, `legibilityWeight`); the toast host (T1) reads `-uiToastHold`.
 
     /// `-uiToastHold`: every toast stays 60 s, so a UI test can read it and tap its button (docs/plans/toasts.md 1.18).
     var uiToastHold = false

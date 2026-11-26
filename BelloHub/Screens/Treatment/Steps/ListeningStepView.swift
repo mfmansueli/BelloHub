@@ -61,7 +61,7 @@ struct ListeningStepView: View {
 
     private var indicator: some View {
         Image(icon: .mic)
-            .font(.system(size: 40, weight: .regular))
+            .iconFont(40, weight: .regular)
             // The glyph uses the primary label color: the orange disc is light in both appearances, so ink (near-white
             // in dark) would sink into it.
             .foregroundStyle(Palette.onAction)

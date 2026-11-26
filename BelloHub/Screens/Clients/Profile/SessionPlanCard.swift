@@ -17,7 +17,7 @@ struct SessionPlanCard: View {
         Button(action: onOpen) {
             HStack(spacing: Spacing.row) {
                 Image(icon: .repeatArrows)
-                    .font(.system(size: 17, weight: .medium))
+                    .iconFont(17, weight: .medium)
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: entry.plan.title)
@@ -29,7 +29,7 @@ struct SessionPlanCard: View {
                 }
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)
             }

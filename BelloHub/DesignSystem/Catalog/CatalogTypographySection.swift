@@ -8,7 +8,7 @@ import SwiftUI
 
 /// The type scale with the localized greeting, so Latin, Arabic and Devanagari render in every size.
 struct CatalogTypographySection: View {
-    private let scale: [(name: String, font: Font)] = [
+    private let scale: [(name: String, font: TypographyToken)] = [
         ("moment 40", Typography.moment), ("screenTitle 34", Typography.screenTitle), ("title 28", Typography.title),
         ("subtitle 24", Typography.subtitle), ("section 20", Typography.section), ("body 17", Typography.body),
         ("bodyStrong 17", Typography.bodyStrong), ("callout 16", Typography.callout),

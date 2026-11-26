@@ -164,7 +164,7 @@ struct AppointmentContentView: View {
             }
             Spacer(minLength: 0)
             Image(icon: .forward)
-                .font(.system(size: 13, weight: .semibold))
+                .iconFont(13, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
                 .flipsForRightToLeftLayoutDirection(true)
                 .accessibilityHidden(true)
@@ -291,7 +291,7 @@ extension AppointmentContentView {
         NavigationLink(value: route) {
             HStack(spacing: Spacing.row) {
                 Image(icon: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .iconFont(17, weight: .medium)
                     .foregroundStyle(Palette.sageText)
                     .accessibilityHidden(true)
                 title
@@ -300,7 +300,7 @@ extension AppointmentContentView {
                     .multilineTextAlignment(.leading)
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink2)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)

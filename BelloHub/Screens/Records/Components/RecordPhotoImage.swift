@@ -23,7 +23,7 @@ struct RecordPhotoImage: View {
             } else {
                 ZStack {
                     Palette.sunken
-                    Image(icon: .image).font(.system(size: 22)).foregroundStyle(Palette.ink2)
+                    Image(icon: .image).iconFont(22).foregroundStyle(Palette.ink2)
                 }
             }
         }

@@ -42,9 +42,9 @@ struct AlertCard<Action: View>: View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             HStack(alignment: .top, spacing: Spacing.row) {
                 Image(icon: icon)
-                    .font(.system(size: 16, weight: .medium))
+                    .iconFont(16, weight: .medium)
                     .foregroundStyle(tone.accent)
-                    .frame(width: 36, height: 36)
+                    .iconFrame(36)
                     .background(tone.wash, in: Circle())
                     .accessibilityHidden(true)
                 // Grows to fit every line: a long name and a long weekday (pt-BR, de) take three lines.

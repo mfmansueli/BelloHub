@@ -23,9 +23,9 @@ enum DaySlide {
     }
 
     /// Where the arriving content starts, in points to the right of its place (negative is to the left). With Reduce
-    /// Motion and in UI tests it starts in place.
+    /// Motion, Prefer Cross-Fade and in UI tests it starts in place.
     static func startOffset(_ travel: Travel, layoutDirection: LayoutDirection, policy: MotionPolicy) -> CGFloat {
-        guard policy.allowsMovement else { return 0 }
+        guard policy.allowsTravel else { return 0 }
         switch travel {
         case .forward: return Directional.x(Motion.slideOffset, layoutDirection: layoutDirection)
         case .backward: return Directional.x(-Motion.slideOffset, layoutDirection: layoutDirection)

@@ -76,7 +76,7 @@ struct BirthdayField: View {
                 if let value = selection.wrappedValue { label(value) } else { Text(placeholder) }
                 Spacer(minLength: Spacing.xs)
                 Image(icon: .chevronUpDown)
-                    .font(.system(size: 12, weight: .semibold))
+                    .iconFont(12, weight: .semibold)
                     .accessibilityHidden(true)
             }
             .font(Typography.body)

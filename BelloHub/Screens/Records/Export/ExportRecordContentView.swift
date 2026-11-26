@@ -213,7 +213,7 @@ struct ExportRecordContentView: View {
                     .accessibilityAddTraits(.isHeader)
                 Text("exportRecord.ready.message").font(Typography.meta).foregroundStyle(Palette.ink2)
                 HStack(spacing: Spacing.row) {
-                    Image(icon: .document).font(.system(size: 20)).foregroundStyle(Palette.roseDeepText)
+                    Image(icon: .document).iconFont(20).foregroundStyle(Palette.roseDeepText)
                         .accessibilityHidden(true)
                     Text(verbatim: file.fileName).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 }

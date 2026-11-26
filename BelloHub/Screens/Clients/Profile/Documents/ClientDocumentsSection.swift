@@ -140,7 +140,7 @@ struct ClientDocumentsSection: View {
                 StatusChip(label: "health.consent.status.notSigned", style: StatusPalette.pending)
             }
             Image(icon: .forward)
-                .font(.system(size: 13, weight: .semibold))
+                .iconFont(13, weight: .semibold)
                 .foregroundStyle(Palette.ink2)
                 .accessibilityHidden(true)
         }

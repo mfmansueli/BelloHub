@@ -13,7 +13,7 @@ enum ToastMotion {
     enum Entrance: Equatable {
         /// `-uiTesting`: it appears and goes at once.
         case none
-        /// Reduce Motion: a short fade only.
+        /// Reduce Motion or Prefer Cross-Fade: a short fade only.
         case fade(duration: Double)
         /// A fade and a short drop from above.
         case drop(offset: CGFloat, duration: Double)
@@ -53,7 +53,8 @@ enum ToastMotion {
 
     static func entrance(policy: MotionPolicy) -> Entrance {
         guard policy.allowsFade else { return .none }
-        guard policy.allowsMovement else { return .fade(duration: Motion.Duration.reducedFade) }
+        // The drop travels, so Prefer Cross-Fade fades it too; the glyph's small gesture stays (like a press).
+        guard policy.allowsTravel else { return .fade(duration: Motion.Duration.reducedFade) }
         return .drop(offset: dropOffset, duration: entranceDuration)
     }
 

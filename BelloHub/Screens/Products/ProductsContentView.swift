@@ -121,8 +121,8 @@ struct ProductsContentView: View {
         Button { editor = .add } label: {
             HStack(spacing: Spacing.row) {
                 Image(icon: .plus)
-                    .font(.system(size: 17, weight: .semibold))
-                    .frame(width: 20, height: 20)
+                    .iconFont(17, weight: .semibold)
+                    .iconFrame(20)
                     .accessibilityHidden(true)
                 Text("products.new").font(Typography.bodyStrong)
                 Spacer(minLength: 0)

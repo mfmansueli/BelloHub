@@ -175,7 +175,7 @@ struct AlertsContentView: View {
         let owed = !viewModel.toClose(now: now).isEmpty || !viewModel.records(now: now).isEmpty
         if focus.isShown(in: viewModel.mailboxAlerts, recordsOwed: owed) {
             // A scroll is movement: with Reduce Motion it jumps.
-            withAnimation(policy.allowsMovement ? Motion.ease() : nil) { proxy.scrollTo(focus.anchor, anchor: .top) }
+            withAnimation(policy.allowsTravel ? Motion.ease() : nil) { proxy.scrollTo(focus.anchor, anchor: .top) }
             navigation.alertsFocus = nil
         } else if !viewModel.isMailboxSyncing, case .recordsOwed = focus {
             navigation.alertsFocus = nil

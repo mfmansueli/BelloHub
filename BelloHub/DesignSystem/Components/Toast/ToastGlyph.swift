@@ -24,7 +24,7 @@ struct ToastGlyph: View {
         Group {
             if glyph == .working {
                 ProgressView()
-                    .tint(Palette.action)
+                    .tint(ToastPalette.action)
             } else {
                 ZStack {
                     Circle().fill(disc)
@@ -64,18 +64,18 @@ struct ToastGlyph: View {
                 .frame(width: size * 0.7, height: size * 0.7)
         case .sent:
             Image(icon: .send)
-                .font(.system(size: size * 0.46, weight: .semibold))
+                .scaledIconFont(size * 0.46, weight: .semibold)
                 .foregroundStyle(ToastPalette.glyph)
                 .opacity(planeArrived ? 1 : 0)
                 .directionalOffset(x: planeArrived ? 0 : -ToastMotion.planeTravel)
         case .waiting:
             Image(icon: .clock)
-                .font(.system(size: size * 0.52, weight: .semibold))
+                .scaledIconFont(size * 0.52, weight: .semibold)
                 .foregroundStyle(ToastPalette.glyph)
                 .symbolEffect(.rotate.byLayer, options: .nonRepeating, value: clockTurns)
         case .problem:
             Image(icon: .exclamation)
-                .font(.system(size: size * 0.5, weight: .bold))
+                .scaledIconFont(size * 0.5, weight: .bold)
                 .foregroundStyle(ToastPalette.glyph)
                 .keyframeAnimator(initialValue: 0.0, trigger: shakes) { content, angle in
                     content.rotationEffect(.degrees(angle), anchor: .bottom)

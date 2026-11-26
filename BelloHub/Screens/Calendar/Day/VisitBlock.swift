@@ -22,6 +22,7 @@ struct VisitBlock: View {
     let text: CalendarVisitText
     let onReschedule: () -> Void
     let onCancel: () -> Void
+    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
     var body: some View {
         let style = CalendarVisitStyle.style(for: appointment.status)
@@ -61,7 +62,7 @@ struct VisitBlock: View {
     /// The amber mark of a visit that needs her: the appointment says what and offers the step.
     private var badge: some View {
         Image(systemName: "exclamationmark.circle.fill")
-            .font(.system(size: density == .full ? 15 : 10, weight: .semibold))
+            .iconFont(density == .full ? 15 : 10, weight: .semibold)
             .foregroundStyle(Palette.amberText)
             .padding(density == .full ? Spacing.xs : 1)
             .accessibilityHidden(true)
@@ -73,16 +74,30 @@ struct VisitBlock: View {
         switch density {
         case .full:
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: text.span(appointment))
-                    .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                HStack(spacing: Spacing.xs) {
+                    // The status rides on the wash and the bar; with Differentiate Without Color it gets its shape.
+                    if differentiatesWithoutColor { statusSymbol(style) }
+                    Text(verbatim: text.span(appointment))
+                        .font(Typography.footnoteStrong).foregroundStyle(style.foreground)
+                }
                 Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(style.foreground)
                 Text(verbatim: appointment.serviceName).font(Typography.meta).foregroundStyle(style.foreground)
             }
             .lineLimit(1)
         case .compact:
-            Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
-                .font(Typography.caption).foregroundStyle(style.foreground)
-                .lineLimit(2).minimumScaleFactor(0.6)
+            VStack(alignment: .leading, spacing: 0) {
+                if differentiatesWithoutColor { statusSymbol(style) }
+                Text(verbatim: clientName.split(separator: " ").first.map(String.init) ?? clientName)
+                    .font(Typography.caption).foregroundStyle(style.foreground)
+                    .lineLimit(2).minimumScaleFactor(0.6)
+            }
         }
+    }
+
+    private func statusSymbol(_ style: StatusStyle) -> some View {
+        Image(icon: style.symbol)
+            .font(Typography.caption)
+            .foregroundStyle(style.foreground)
+            .accessibilityHidden(true)
     }
 }

@@ -23,7 +23,7 @@ struct QuickReplyRow: View {
                 Text(verbatim: reply.text).font(Typography.meta).foregroundStyle(Palette.ink2).lineLimit(1)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .frame(minHeight: 64)

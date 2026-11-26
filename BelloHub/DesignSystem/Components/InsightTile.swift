@@ -7,8 +7,8 @@ import SwiftUI
 
 /// A solid brand-card tile (sage, rose or peach fill) with an icon badge, a Fraunces numeral and a label. Text on the
 /// fill is `onBrandCard`, never the global secondary gray. The whole tile is one
-/// accessibility element and one tap target. The numeral is capped before the accessibility sizes,
-/// where the label wraps instead.
+/// accessibility element and one tap target. The numeral is capped at AX2, where the label wraps instead, so the
+/// Large Content Viewer shows the whole tile big on a long press (accessibility-parity.md item 7).
 struct InsightTile: View {
     enum Tone {
         case sage
@@ -48,13 +48,13 @@ struct InsightTile: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Image(icon: icon)
-                .font(.system(size: 16, weight: .medium))
+                .iconFont(16, weight: .medium)
                 .foregroundStyle(tone.accent)
-                .frame(width: 36, height: 36)
+                .iconFrame(36)
                 .background(tone.badge, in: Circle())
                 .accessibilityHidden(true)
             Text(verbatim: value)
-                .font(.custom(FontRegistry.serifFamily, size: 30, relativeTo: .title).weight(.medium))
+                .font(Typography.tileNumeral)
                 .foregroundStyle(Palette.onBrandCard)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 .motionNumber(value)
@@ -68,5 +68,10 @@ struct InsightTile: View {
         .padding(Spacing.md)
         .background(tone.fill, in: RoundedRectangle(cornerRadius: Radius.tileSmall, style: .continuous))
         .accessibilityElement(children: .combine)
+        .accessibilityShowsLargeContentViewer {
+            Image(icon: icon)
+            Text(verbatim: value)
+            Text(label)
+        }
     }
 }

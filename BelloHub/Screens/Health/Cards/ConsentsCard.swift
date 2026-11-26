@@ -101,7 +101,7 @@ struct ConsentsCard: View {
     private var addButton: some View {
         Button(action: onAdd) {
             HStack(spacing: Spacing.sm) {
-                Image(icon: .plus).font(.system(size: 15, weight: .semibold)).accessibilityHidden(true)
+                Image(icon: .plus).iconFont(15, weight: .semibold).accessibilityHidden(true)
                 Text(folder.add).font(Typography.bodyStrong)
                 Spacer(minLength: 0)
             }

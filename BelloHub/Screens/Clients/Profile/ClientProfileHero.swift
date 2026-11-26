@@ -110,7 +110,7 @@ struct ClientProfileHero: View {
         Button(action: action) {
             VStack(spacing: Spacing.xs) {
                 Image(icon: icon)
-                    .font(.system(size: 17, weight: .medium))
+                    .iconFont(17, weight: .medium)
                     .foregroundStyle(HeroPalette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .background(HeroPalette.raised, in: Circle())
@@ -143,7 +143,7 @@ private struct HeroChip: View {
                 .foregroundStyle(HeroPalette.ink)
             if showsChevron {
                 Image(icon: .forward)
-                    .font(.system(size: 10, weight: .semibold))
+                    .iconFont(10, weight: .semibold)
                     .foregroundStyle(HeroPalette.ink)
                     .accessibilityHidden(true)
             }

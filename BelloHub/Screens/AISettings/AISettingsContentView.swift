@@ -118,7 +118,7 @@ struct AISettingsContentView: View {
 
     private func bullet(_ key: LocalizedStringKey, icon: Icon, color: Color) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
-            Image(icon: icon).font(.system(size: 13, weight: .bold)).foregroundStyle(color).accessibilityHidden(true)
+            Image(icon: icon).iconFont(13, weight: .bold).foregroundStyle(color).accessibilityHidden(true)
             Text(key).font(Typography.meta).foregroundStyle(Palette.ink)
         }
         .accessibilityElement(children: .combine)
@@ -186,7 +186,7 @@ struct AISettingsContentView: View {
                 Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)
-            Image(icon: .forward).font(.system(size: 14, weight: .semibold)).foregroundStyle(Palette.ink3)
+            Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
         }
         .padding(.horizontal, Spacing.md)

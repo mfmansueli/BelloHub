@@ -59,7 +59,7 @@ struct MoreRow: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             if showsChevron {
                 Image(icon: .forward)
-                    .font(.system(size: 14, weight: .semibold))
+                    .iconFont(14, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
                     .accessibilityHidden(true)
             }

@@ -24,10 +24,11 @@ enum MotionChange {
     }
 
     /// The animation for a change of `kind`, or nil when nothing should animate: `-uiTesting` is instant; Reduce
-    /// Motion keeps a crossfade of at most 0.2 s and never a movement.
+    /// Motion (and Prefer Cross-Fade, since every kind here travels) keeps a crossfade of at most 0.2 s and never a
+    /// movement.
     static func animation(_ kind: Kind, policy: MotionPolicy) -> Animation? {
         guard policy.allowsFade else { return nil }
-        guard policy.allowsMovement else {
+        guard policy.allowsTravel else {
             // A block that changes place has nothing to crossfade: with Reduce Motion it is simply there.
             return kind == .settle ? nil : .easeOut(duration: Motion.Duration.reducedFade)
         }
@@ -50,7 +51,7 @@ enum MotionChange {
 
     static func numberStyle(policy: MotionPolicy) -> NumberStyle {
         if !policy.allowsFade { return .instant }
-        return policy.allowsMovement ? .rolling : .crossfade
+        return policy.allowsTravel ? .rolling : .crossfade
     }
 
     /// Whether a value change plays at all: the first value a view ever shows is its arrival's business, and a value
@@ -118,7 +119,7 @@ enum MotionChange {
 
     static func rowStyle(policy: MotionPolicy) -> RowStyle {
         if !policy.allowsFade { return .none }
-        return policy.allowsMovement ? .slideAndFade : .fade
+        return policy.allowsTravel ? .slideAndFade : .fade
     }
 
     static func rowTransition(policy: MotionPolicy) -> AnyTransition {

@@ -61,7 +61,7 @@ The graphite hero card carries two slow-moving glows and one sheen.
 - Limits (deliberate refinements for battery and calm): run the glow only while the card is on screen and the scene is active; stop the drift after 60 s on screen; at most one hero animates at a time; no glow with Low Power Mode or Reduce Motion (static gradient instead).
 
 ### 3.8 Unread dot (`m-dot`)
-A 8 pt rose dot with an expanding ring (box-shadow 0 → 8 pt, opacity 0.6 → 0) every 2.6 s. Used on `Home` ("Next up" label), `Onb-1-Welcome` and the Alerts tab indicator (the system tab badge is static; the in-screen dot pulses). Pulse for at most 10 s after the screen appears, then rest.
+A 8 pt rose dot with an expanding ring (box-shadow 0 → 8 pt, opacity 0.6 → 0) every 2.5 s. Used on `Home` ("Next up" label), `Onb-1-Welcome` and the Alerts tab indicator (the system tab badge is static; the in-screen dot pulses). **Pulse budget (decided 2026-11-26, WCAG 2.2.2):** the dot carries information, so it pulses at most twice (5 s) after it appears, then rests; never with Reduce Motion, Low Power Mode or in UI tests (`UnreadPulse`, `UnreadDot`, `AccessibilityMotionTests`). The hero glow is a decorative background, not information, and keeps its 60 s limit.
 
 ### 3.9 Navigation transitions
 Forward push slides in from the trailing edge, back from the leading edge, tab switches crossfade. These are the system's behaviors (`NavigationStack`, `TabView`) and they mirror in right-to-left languages by themselves; **do not reimplement**. Any custom horizontal motion (a drawer, the before/after slider settle, a chip sliding) must use the `Directional.x(_:)` helper so the sign flips in Arabic; vertical motion (the arrival rise, sheets) is direction-neutral. Add a 0.2 s opacity crossfade to tab root content only if the system tab switch looks abrupt on device.
@@ -94,6 +94,9 @@ The client web app has the same motion language (CSS custom properties `--ease`,
 | Reduce Motion | No offset/scale animations, no overshoot, no ambient loops, no sheen, no ring. Content appears at once or with a ≤ 0.2 s crossfade. The success check shows drawn. Haptics unaffected. |
 | Reduce Transparency | Solid `surface` instead of materials; no blur. |
 | Low Power Mode | Ambient loops off. |
+| Prefer Cross-Fade Transitions | Every travel becomes a fade (`MotionPolicy.allowsTravel`): the day and week slide, the arrival rise, the bottom bar rise, rows entering from above, rolling digits, the onboarding step slide, the hero sheen, the offline banner drop and the toast drop. Presses, the success pop and the loops stay (nothing travels in them). `-uiCrossFade` (DEBUG). |
+| Dim Flashing Lights | No capture flash (the haptic stays), `MotionPolicy.allowsFlash`. `-uiDimFlashing` (DEBUG). |
+| Dark appearance | The capture flash is half as bright (10 % white), so the Dark Interface label holds (no bright flash in a common task). |
 | `-uiTesting` | All animations off (DEBUG). |
 
 ## 7. Tests

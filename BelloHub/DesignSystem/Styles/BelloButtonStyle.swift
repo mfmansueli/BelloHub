@@ -23,10 +23,12 @@ struct BelloButtonStyle: ButtonStyle {
     var variant: Variant = .primary
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.motionPolicy) private var policy
+    @Environment(\.showsButtonShapes) private var showsButtonShapes
+    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
     func makeBody(configuration: Configuration) -> some View {
         let isPressed = configuration.isPressed
-        return configuration.label
+        return label(configuration)
             .font(font)
             .foregroundStyle(foreground)
             .multilineTextAlignment(.center)
@@ -41,6 +43,23 @@ struct BelloButtonStyle: ButtonStyle {
             .animation(policy.allowsMovement ? Motion.ease(Motion.Duration.press) : nil, value: isPressed)
             .opacity(isEnabled ? 1 : 0.4)
             .sensoryFeedback(feedback, trigger: isPressed) { _, pressed in pressed }
+    }
+
+    // MARK: - Label
+
+    /// The label, with what two settings add: Button Shapes underlines the tertiary variant (the only one with no
+    /// fill or border, so it would read as plain text), and Differentiate Without Color puts a check before the label
+    /// of a selected chip, whose state otherwise rides on its fill and ring color.
+    @ViewBuilder
+    private func label(_ configuration: Configuration) -> some View {
+        if case .chip(selected: true) = variant, differentiatesWithoutColor {
+            HStack(spacing: Spacing.xs) {
+                Image(icon: .check).accessibilityHidden(true)
+                configuration.label
+            }
+        } else {
+            configuration.label.underline(variant == .tertiary && showsButtonShapes)
+        }
     }
 
     // MARK: - Metrics
@@ -62,7 +81,7 @@ struct BelloButtonStyle: ButtonStyle {
         isChip ? AnyShape(Capsule()) : AnyShape(RoundedRectangle(cornerRadius: Radius.button, style: .continuous))
     }
 
-    private var font: Font {
+    private var font: TypographyToken {
         switch variant {
         case .tertiary: Typography.calloutStrong
         case .chip: Typography.metaStrong

@@ -5,14 +5,23 @@
 
 import SwiftUI
 
-/// A 26 pt capsule with a 6 pt dot and a word. Always a word, never color alone.
+/// A 26 pt capsule with a 6 pt dot and a word. Always a word, never color alone; with Differentiate Without Color the
+/// dot becomes the status' symbol, so two chips side by side differ in shape too.
 struct StatusChip: View {
     let label: LocalizedStringKey
     let style: StatusStyle
+    @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
 
     var body: some View {
         HStack(spacing: Spacing.xs + Spacing.xxs) {
-            Circle().fill(style.dot).frame(width: 6, height: 6).accessibilityHidden(true)
+            if differentiatesWithoutColor {
+                Image(icon: style.symbol)
+                    .font(Typography.caption)
+                    .foregroundStyle(style.foreground)
+                    .accessibilityHidden(true)
+            } else {
+                Circle().fill(style.dot).frame(width: 6, height: 6).accessibilityHidden(true)
+            }
             Text(label)
                 .font(Typography.caption)
                 .foregroundStyle(style.foreground)

@@ -31,12 +31,14 @@ struct SheetHeader: View {
             Spacer(minLength: 0)
             Button(action: onClose) {
                 Image(icon: .close)
-                    .font(.system(size: 15, weight: .semibold))
+                    .iconFont(15, weight: .semibold)
                     .foregroundStyle(Palette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .background(Palette.sunken, in: Circle())
             }
             .accessibilityLabel(closeLabel)
+            // The glyph stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
+            .accessibilityShowsLargeContentViewer()
             .accessibilityIdentifier(closeIdentifier ?? "")
         }
         .padding(.horizontal, Spacing.gutter)

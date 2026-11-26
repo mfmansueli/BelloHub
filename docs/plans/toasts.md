@@ -79,7 +79,7 @@ the identity (green only means confirmed or success, red only means attention, a
 | `sent` (Bello Hub) | sage disc, `paperplane.fill` | Done, and it left the iPhone: the booking page or the client was told | "Approved · the client gets an e-mail" |
 | `waiting` (Bello Hub) | amber disc, `clock` | Saved here; it goes to the booking server when she is back online (the outbound queue) | "Saved · it goes out when you're online" |
 | `problem` | coral disc, `exclamationmark` | Nothing happened, or only part, and why | "Couldn't save that change" |
-| `working` | the native `ProgressView`, tinted `Palette.action` | Work under way; its result takes its place in the same pill | "Preparing your export…" |
+| `working` | the native `ProgressView`, tinted `ToastPalette.action` | Work under way; its result takes its place in the same pill | "Preparing your export…" |
 
 Why the two Bello Hub kinds: the app is offline-first and many actions reach a client. "Did she hear about it?" and
 "is it still waiting on the network?" are the two questions a solo professional asks after a tap, and the
@@ -151,8 +151,9 @@ No queue (Cue's reasoning holds: a queue makes an Undo undo something older than
 - At most one button, from a closed list (`ToastAction.Title`, an option enum with localized labels): **Undo**,
   **Try again**, **Open** (go to the thing just made, for example the moved visit), **Settings** (a system
   permission). No second button: Bello Hub has no case for one (Cue's "Change" belongs to its editor).
-- Style: a small capsule in `Palette.action` with the `Palette.onAction` label (the app's primary color, so it reads
-  as the action), 32 pt high inside a 44 pt target. One primary per screen still holds: the toast floats above the
+- Style: a small capsule in `ToastPalette.action` with the `ToastPalette.onAction` label (the app's primary orange as
+  the dark appearance draws it, in every appearance, because the pill is always graphite; w5-axd: `Palette.action`
+  turns deep burnt orange under light Increase Contrast, 2.3:1 on graphite), 32 pt high inside a 44 pt target. One primary per screen still holds: the toast floats above the
   screen and leaves.
 - A tap on the button runs it and dismisses the toast. A tap on the words dismisses a toast without a button; a toast
   with a button ignores taps on its words (a tap meant for the toolbar beneath never throws an Undo away). A swipe up

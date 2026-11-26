@@ -53,7 +53,7 @@ struct ClientPlansSection: View {
                 }
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink2)
                     .flipsForRightToLeftLayoutDirection(true)
                     .accessibilityHidden(true)

@@ -46,7 +46,7 @@ struct OnboardingView: View {
         HStack(spacing: Spacing.sm) {
             Button(action: back) {
                 Image(icon: .back)
-                    .font(.system(size: 17, weight: .semibold))
+                    .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.ink)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
                     .flipsForRightToLeftLayoutDirection(true)
@@ -82,9 +82,9 @@ struct OnboardingView: View {
     }
 
     /// The next screen slides in from the trailing edge, and from the leading one when she goes back; with Reduce
-    /// Motion it only fades.
+    /// Motion or Prefer Cross-Fade it only fades.
     private var transition: AnyTransition {
-        guard policy.allowsMovement else { return .opacity }
+        guard policy.allowsTravel else { return .opacity }
         let enter: Edge = viewModel.isMovingForward ? .trailing : .leading
         let leave: Edge = viewModel.isMovingForward ? .leading : .trailing
         return .asymmetric(

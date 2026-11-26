@@ -116,10 +116,10 @@ struct ToastPill: View {
             Button(action: onAction) {
                 Text(verbatim: actionTitle)
                     .font(Typography.footnoteStrong)
-                    .foregroundStyle(Palette.onAction)
+                    .foregroundStyle(ToastPalette.onAction)
                     .padding(.horizontal, Spacing.row)
                     .frame(minHeight: Self.actionHeight)
-                    .background(Palette.action, in: Capsule())
+                    .background(ToastPalette.action, in: Capsule())
                     .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                     .contentShape(Rectangle())
             }

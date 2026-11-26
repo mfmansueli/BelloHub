@@ -174,7 +174,7 @@ struct WeekGlanceContent: View {
                     Spacer(minLength: Spacing.sm)
                     Text(verbatim: label).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                         .motionNumber(label)
-                    Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                    Image(icon: .forward).iconFont(13, weight: .semibold)
                         .foregroundStyle(Palette.ink3).flipsForRightToLeftLayoutDirection(true)
                         .accessibilityHidden(true)
                 }
@@ -206,7 +206,7 @@ struct WeekGlanceContent: View {
                                 Text(verbatim: formatters.dateTime(slot.start))
                                     .font(Typography.body).foregroundStyle(Palette.ink)
                                 Spacer(minLength: Spacing.sm)
-                                Image(icon: .forward).font(.system(size: 13, weight: .semibold))
+                                Image(icon: .forward).iconFont(13, weight: .semibold)
                                     .foregroundStyle(Palette.ink3).accessibilityHidden(true)
                             }
                             .padding(.horizontal, Spacing.md)

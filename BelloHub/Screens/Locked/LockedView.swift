@@ -96,9 +96,9 @@ struct LockedView: View {
 
     private var biometryTile: some View {
         Image(systemName: tileSymbol)
-            .font(.system(size: 44, weight: .light))
+            .iconFont(44, weight: .light)
             .foregroundStyle(Palette.ink)
-            .frame(width: 96, height: 96)
+            .iconFrame(96)
             .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.hero, style: .continuous))
             .belloElevation(.e1, cornerRadius: Radius.hero)
             .accessibilityHidden(true)

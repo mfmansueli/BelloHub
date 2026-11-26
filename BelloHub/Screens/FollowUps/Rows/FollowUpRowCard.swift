@@ -101,7 +101,7 @@ struct FollowUpRowCard: View {
                 }
             } label: {
                 Image(icon: .more)
-                    .font(.system(size: 20, weight: .regular))
+                    .iconFont(20, weight: .regular)
                     .foregroundStyle(Palette.ink2)
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
             }

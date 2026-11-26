@@ -30,7 +30,7 @@ struct ConsentRecordRow: View {
                     chip
                 }
                 Image(icon: .forward)
-                    .font(.system(size: 13, weight: .semibold))
+                    .iconFont(13, weight: .semibold)
                     .foregroundStyle(Palette.ink3)
                     .accessibilityHidden(true)
             }

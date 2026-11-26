@@ -68,9 +68,9 @@ struct NewAppointmentClientCard: View {
                 Spacer(minLength: Spacing.sm)
                 if isSelected {
                     Image(icon: .check)
-                        .font(.system(size: 13, weight: .bold))
+                        .iconFont(13, weight: .bold)
                         .foregroundStyle(Palette.onAction)
-                        .frame(width: 28, height: 28)
+                        .iconFrame(28)
                         .background(Palette.action, in: Circle())
                         .accessibilityHidden(true)
                 }
