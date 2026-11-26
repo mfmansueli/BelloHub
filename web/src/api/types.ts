@@ -218,6 +218,12 @@ export type BookingOutcome =
   /** `cause` (JOURNEY-20): paused for her because of the no-show limit, not by hand and not for everyone. */
   | { readonly status: 'paused'; readonly pausedUntil?: string; readonly cause?: 'noShows' };
 
+/** 5.19 `checkBookingGate` (JOURNEY-08): paused for the client this browser's trusted device belongs to. */
+export interface BookingGate {
+  readonly paused: boolean;
+  readonly cause?: 'noShows';
+}
+
 /** 5.9 `findBookings`. */
 export interface FindBookingsRequest {
   readonly slug: string;
@@ -248,7 +254,8 @@ export interface WaitlistRequest {
   readonly dayTo: string;
 }
 
-export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'noShow';
+/** `completed` only after her close in the app (JOURNEY-04); a past visit she has not closed stays `confirmed`. */
+export type BookingStatus = 'confirmed' | 'pendingApproval' | 'cancelledByClient' | 'cancelledByPro' | 'declined' | 'completed' | 'noShow';
 export type BookingPhase = 'upcoming' | 'inProgress' | 'past';
 
 /** The server's verdict on what she may do now, from the booking's own policy snapshot and the server clock. */

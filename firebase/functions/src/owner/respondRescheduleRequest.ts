@@ -6,9 +6,10 @@ import * as contract from '../contracts/owner.js';
 import { tokenHash, withNewTokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import { bookingOffer, bumpCalendarLock, checkSlot, loadCalendar, readCalendarLock } from '../lib/calendar.js';
-import type { BookingDoc, PublicProfileDoc, RescheduleRequestDoc } from '../lib/docs.js';
+import type { BookingDoc, RescheduleRequestDoc } from '../lib/docs.js';
 import { ACTIVE_BOOKING_STATUSES } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { loadOwnedBooking } from '../lib/ownedBooking.js';
 import { consumeRate } from '../lib/rateLimit.js';
 import { purgeAtFor } from '../lib/rules.js';
@@ -44,7 +45,7 @@ export const respondRescheduleRequest = defineUseCase({
       }
 
       const profileName = async (): Promise<string> =>
-        dataOf<PublicProfileDoc>(await reader.doc(r.profile(booking.data.slug)))?.displayName ?? '';
+        (await profileFor(reader, deps.db, booking.data.slug))?.displayName ?? '';
       const mints = booking.data.client.email !== undefined;
       if (input.decision === 'decline') {
         // CROSS-SYSTEM-09: the client hears it by e-mail, with her link (one more of the five), and her page says it.

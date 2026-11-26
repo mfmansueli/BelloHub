@@ -2,8 +2,9 @@ import { defineUseCase } from '../app/UseCase.js';
 import { RATE } from '../config/limits.js';
 import * as contract from '../contracts/public.js';
 import { checkInAvailable, findBookingByToken, tokenHash } from '../lib/bookingAccess.js';
-import type { ContactDoc, IntakeFormDoc, PublicProfileDoc } from '../lib/docs.js';
+import type { ContactDoc, IntakeFormDoc } from '../lib/docs.js';
 import { AppError } from '../lib/errors.js';
+import { profileFor } from '../lib/movedSlug.js';
 import { consumeRates } from '../lib/rateLimit.js';
 import { intakeIsCurrent } from '../lib/rules.js';
 import { dataOf, msOpt, plainReader, refs } from '../lib/store.js';
@@ -26,13 +27,12 @@ export const getFormContext = defineUseCase({
     const now = deps.now();
     const r = refs(deps.db);
     const { id, data: booking } = await findBookingByToken(plainReader, deps.db, input.token, now);
-    const [formSnap, profileSnap, contactSnap] = await Promise.all([
+    const [formSnap, profile, contactSnap] = await Promise.all([
       r.intakeForm(booking.ownerUid).get(),
-      r.profile(booking.slug).get(),
+      profileFor(plainReader, deps.db, booking.slug),
       r.contact(booking.ownerUid, booking.phoneHash).get()
     ]);
     const form = dataOf<IntakeFormDoc>(formSnap);
-    const profile = dataOf<PublicProfileDoc>(profileSnap);
     if (!form || !profile) throw new AppError('NOT_FOUND');
     const contact = dataOf<ContactDoc>(contactSnap);
     return {

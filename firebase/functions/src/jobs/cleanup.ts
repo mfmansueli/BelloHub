@@ -14,6 +14,8 @@ export interface CleanupReport {
   expiredRequests: number;
   envelopes: number;
   holds: number;
+  /** JOURNEY-07 (SV-03): notes of a paused client's try, 30 days after the last one. */
+  attempts: number;
   codes: number;
   rows: number;
   waitlist: number;
@@ -53,7 +55,8 @@ export async function runCleanup(deps: Deps, now: number = deps.now()): Promise<
     waitlist: temporary.waitlist,
     portals: temporary.portals,
     movedSlugs: temporary.movedSlugs,
-    lapsedLinks: temporary.lapsedLinks
+    lapsedLinks: temporary.lapsedLinks,
+    attempts: temporary.attempts
   });
   return report;
 }

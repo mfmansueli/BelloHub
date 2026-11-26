@@ -34,6 +34,8 @@ export const C = {
   audit: 'audit',
   /** WEB-05: a personal link whose booking was purged, kept only to lead the client back to her booking page. */
   lapsedLinks: 'lapsedLinks',
+  /** JOURNEY-07 (SV-03): a client she paused tried to book; one document per client and professional. */
+  bookingAttempts: 'bookingAttempts',
   /** Emulator only: what the fake push sender and fake mailer saw, so end-to-end tests can wait on it. */
   emulatorOutbox: 'emulatorOutbox'
 } as const;
@@ -283,9 +285,21 @@ export interface BookingDoc extends TimingFields {
    */
   verification?: 'whatsapp';
   reference?: string;
+  /**
+   * D82: nothing proved the phone is the client's (no SMS code, and no e-mail already proven for that phone): the app
+   * asks her before filing the visit under a client with that number. Absent: proven.
+   */
+  phoneUnproven?: true;
+  /** SEC-06: an unverified request only, the keyed hash of the caller's address (/64 for IPv6); one waits per address. */
+  requestIpHash?: string;
   pendingExpiresAt?: Timestamp;
   /** Set by the cleanup job when an unverified request was released unanswered (status becomes `declined`). */
   expiredAt?: Timestamp;
+  /**
+   * JOURNEY-07 (SV-03): the client had reached her no-show limit when this booking was made (her policy on, any action),
+   * so the app can tell her. Written once at creation, never `false` (absent otherwise).
+   */
+  noShowLimitReached?: true;
   /** The last thing the CLIENT did (set only by client-initiated updates). The booking trigger pushes on a change of it. */
   lastClientAction?: { kind: 'rescheduled' | 'confirmed' | 'late' | 'cancelled'; at: Timestamp };
   createdAt: Timestamp;
@@ -296,6 +310,8 @@ export interface BookingDoc extends TimingFields {
 
 export interface HoldDoc extends TimingFields {
   ownerUid: string;
+  /** SEC-06: a soft hold only, the keyed hash of the caller's address (/64 for IPv6), to cap live holds per address. */
+  ipHash?: string;
   slug: string;
   serviceId: string;
   addOnIds: string[];
@@ -368,6 +384,31 @@ export interface WaitlistDoc {
   expiresAt: Timestamp;
 }
 
+/**
+ * JOURNEY-07 (SV-03): a client she paused (her no-show limit with "Pause online booking", or "Stop online booking" on
+ * the client) tried to book with a proof (e-mail code, trusted device, personal link). One per client and professional
+ * (`bookingAttemptId`), so a second try updates it. The app reads it (owner-read rule) to offer Message and Start the
+ * count again; the server removes it when she does, when she deletes the client or the account, and after
+ * `BOOKING_ATTEMPT_DAYS` without a new try.
+ */
+export interface BookingAttemptDoc {
+  ownerUid: string;
+  /** As the client typed it on the page: the app matches it to her client by the phone. */
+  client: { name: string; phone: string };
+  phoneHash: string;
+  cause: 'noShows' | 'stopped';
+  serviceName: string;
+  /** The time the client wanted. */
+  startsAt: Timestamp;
+  attempts: number;
+  firstAt: Timestamp;
+  lastAt: Timestamp;
+  /** When the last push for it went out (at most one a day). */
+  notifiedAt?: Timestamp;
+  /** `lastAt` + `BOOKING_ATTEMPT_DAYS`; the cleanup job and a TTL policy remove it then. */
+  expiresAt: Timestamp;
+}
+
 export interface ContactDoc {
   ownerUid: string;
   phoneHash: string;
@@ -375,6 +416,12 @@ export interface ContactDoc {
   registered: boolean;
   registrationId?: string;
   bookingCount: number;
+  /**
+   * D82: keyed hashes of the addresses proven for this client (an e-mail code or trusted device on a booking that made
+   * her the client, a booking with an SMS code, or a request she approved). Only these let the page treat a visitor
+   * who typed this phone as this client.
+   */
+  emailHashes?: string[];
   lastIntakeAt?: Timestamp;
   marks: { id: string; at: Timestamp; kind: NoShowMark['kind'] }[];
   noShowResetAt?: Timestamp;

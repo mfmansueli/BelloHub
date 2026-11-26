@@ -30,6 +30,11 @@ export function validateProfile(profile: PublicProfileInput): void {
       throw new AppError('PAYLOAD_TOO_LARGE', { maxBytes: SIZE.intakeTemplateBytes });
     }
   }
+  // A page that takes bookings must offer something; an offline page may have no service left ("Take page offline" after
+  // she deleted every service must still go through).
+  if (profile.services.length === 0 && profile.booking.acceptingBookings) {
+    throw new AppError('INVALID_ARGUMENT', { fields: ['profile.services'] });
+  }
   assertUnique(profile.services.map((service) => service.id), 'profile.services');
   assertUnique(profile.addOns.map((addOn) => addOn.id), 'profile.addOns');
   assertUnique(profile.locales, 'profile.locales');

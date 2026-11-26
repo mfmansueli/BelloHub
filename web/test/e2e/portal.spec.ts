@@ -92,7 +92,7 @@ test.describe('the client portal (Cl-2) and rebooking (Cl-3)', () => {
     await slots.first().click();
     await page.getByTestId('rebook').click();
     await expect(page.getByTestId('done-text')).toContainText(/confirm/i);
-    expect((await mock.bookings(slug)).map((booking) => booking.status).sort()).toEqual(['confirmed', 'pendingApproval']);
+    expect((await mock.bookings(slug)).map((booking) => booking.status).sort()).toEqual(['completed', 'pendingApproval']);
   });
 
   test('when online booking is paused for this client, the answer is a pause and a way to message', async ({ page, mock, slugFor }) => {

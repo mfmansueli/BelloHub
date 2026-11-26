@@ -1,5 +1,6 @@
 {
   "keys": [
+    "push.booking.attempt",
     "push.booking.cancelled",
     "push.booking.clientConfirmed",
     "push.booking.late",

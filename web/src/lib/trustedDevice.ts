@@ -39,6 +39,13 @@ export function trustedDeviceFor(slug: string, email: string, now: number = Date
   return stored.email === normalize(email) ? stored.token : null;
 }
 
+/** The valid token kept for this page with the address it was issued for (the paused gate on Bk-1, JOURNEY-08). */
+export function storedDevice(slug: string, now: number = Date.now()): { token: string; email: string } | null {
+  const stored = parse(readLocal(STORAGE_KEYS.trustedDevice(slug)));
+  if (stored === null || Date.parse(stored.expiresAt) <= now) return null;
+  return { token: stored.token, email: stored.email };
+}
+
 /** Any token kept for this page (the management page offers to forget it). */
 export function storedDeviceToken(slug: string): string | null {
   return parse(readLocal(STORAGE_KEYS.trustedDevice(slug)))?.token ?? null;

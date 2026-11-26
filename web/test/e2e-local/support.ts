@@ -172,8 +172,9 @@ export function dateKeyIn(zone: string, instant: number): string {
  * and cancelled without a warning), moving the calendar forward when the day is in the next month.
  */
 export async function chooseDayAhead(page: Page, zone: string, minDays: number, maxDays = 21): Promise<string> {
-  // The month's days are disabled until its free times arrive from the server.
-  const enabledDay = page.locator('[data-testid^="day-"]:not([aria-disabled="true"])').first();
+  // The month's days are "pending" (neutral, not tappable) until its free times arrive from the server (8367df73): wait
+  // for a free day, and pick only free ones.
+  const enabledDay = page.locator('[data-testid^="day-"][data-state="free"]').first();
   await expect(enabledDay).toBeVisible();
   for (let offset = minDays; offset <= maxDays; offset += 1) {
     const key = dateKeyIn(zone, Date.now() + offset * 86_400_000);
@@ -185,7 +186,7 @@ export async function chooseDayAhead(page: Page, zone: string, minDays: number, 
       await expect(enabledDay).toBeVisible();
       day = page.getByTestId(`day-${key}`);
     }
-    if ((await day.count()) === 0 || (await day.getAttribute('aria-disabled')) === 'true') continue;
+    if ((await day.count()) === 0 || (await day.getAttribute('data-state')) !== 'free') continue;
     await day.click();
     // The time list of the day shown before the click stays on screen until the page re-renders, so a caller that
     // read `slots.first()` right away sometimes booked the previous day (the flake of S8). Wait until the chosen day

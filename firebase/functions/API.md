@@ -98,8 +98,19 @@ staging passes, H5). With it off, a missing token is accepted and the call is st
 App Check token** (D46: no Firebase SDK, no reCAPTCHA, `connect-src 'self'`), so `ENFORCE_APP_CHECK` must stay off for
 the projects the web page calls, or the public/token functions must be exempted before it is turned on.
 
-**Rate limits** (all return `RATE_LIMITED` with `details.retryAfterSeconds`): per IP, per token, per phone or email and
+**Rate limits** (all return `RATE_LIMITED` with `details.retryAfterSeconds`): per IP (SEC-02: an IPv6 address counts as
+its /64, an IPv4-mapped one as its IPv4; `lib/clientIp.ts`), per token, per phone or email and
 per professional, listed on each function. The numbers are in `functions/src/config/limits.ts`.
+
+**E-mail budget** (SEC-01, D77: Resend's free plan sends 100 a day for the whole project). Every e-mail the server
+sends passes `lib/emailBudget.ts`: one project-wide daily count (`EMAIL_DAILY_BUDGET`, default 100) of which booking
+e-mails may use 70%, so the rest is kept for e-mail codes; 12 a day to one address (any kind); per professional 40
+codes and 30 booking e-mails a day. A code over a limit is `RATE_LIMITED`; a booking e-mail over a limit is skipped
+(the booking still succeeds, D31). Logs: `email.sent {template}` for each e-mail, `email.capped` (her or the address's
+cap), `email.budgetReached {kind}` (the project's day): the alert to watch is `email.budgetReached`, and the daily count
+of `email.sent` against the plan. Her own words (display name, service names) are made inert in every e-mail
+(`lib/emailText.ts`: no web or mail address in them can become a link), and an owner move or edit that changes nothing
+sends nothing.
 
 ## 3. Error codes (`error.message`)
 
@@ -197,7 +208,8 @@ type PublicProfile = {
     prepMinutes?: number; cleanupMinutes?: number;                 // 0...60, D56: blocked before / after, not shown
     processingStartMinutes?: number; processingMinutes?: number;   // D56: she is free inside the visit; start + length <= durationMinutes
     patchTestHoursBefore?: number;   // D62-12: 1..336; the page says a patch test is asked this long before the first visit (information, never a block)
-  }[];                                                              // active services only, <= 60
+  }[];                                                              // active services only, <= 60; at least one while
+                                                                    // booking.acceptingBookings, none allowed on an offline page
   addOns: { id: Uuid; name: string; minutes: number; priceText?: string }[];                          // offered add-ons, <= 30
   booking: { acceptingBookings: boolean; pausedUntil?: Instant; requiresApproval: boolean; maxGuests: 0 | 1 | 2; maxDaysAhead: number };
   policy: CancellationPolicy;
@@ -277,7 +289,8 @@ res: { status: "held"; holdId: string; expiresAt: Instant }
    | { status: "slotTaken"; alternatives: Instant[] }      // up to 5 next free starts
    | { status: "paused" }
 ```
-One hold per `holdKey`: a new hold replaces the previous one. Limits: 20/hour per IP.
+One hold per `holdKey`: a new hold replaces the previous one. Limits: 20/hour per IP, and at most 3 live holds per
+caller's address on one professional's calendar (SEC-06; `RATE_LIMITED` with the seconds until the first one lapses).
 
 ### 5.4 `getHold`  (public)
 Opens a link the professional sent from the waitlist (`<web>/<slug>/time?offer=<holdKey>`).
@@ -297,7 +310,8 @@ res: { resendAfterSeconds: 30; expiresInSeconds: 1800 }
 With `purpose: "booking"` and the browser's `holdKey`, a live soft hold under that key is extended to
 10 minutes (the code itself lasts 30; never shortened, never revived once expired, offer holds untouched), so waiting for the e-mail does not
 lose the time.
-Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; a daily cap per professional),
+Errors: `RATE_LIMITED` (resend before 30 s; 5/hour per email; 10/hour per IP; 40/day per professional; the e-mail
+budget of section 2, SEC-01),
 `NOT_CONFIGURED` (no email provider in this environment: show SMS only). The response is identical whether or not the
 email is known. In the emulator the code is the fixed `123456`.
 
@@ -362,11 +376,11 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
 - Limits: 10/hour per IP, 5/hour per phone, 300/day per professional.
 - **Unverified request (`whatsapp`, "I didn't get the code").** Allowed only when her public page has `whatsappE164`
   (else `NOT_ALLOWED`). The booking is always `pendingApproval` (whatever else applies), stored with
-  `verification: "whatsapp"`, a `reference` and `pendingExpiresAt` = the earlier of 24 hours from now and the visit's
+  `verification: "whatsapp"`, a `reference` and `pendingExpiresAt` = the earlier of 4 hours from now (SEC-06) and the visit's
   start; the response carries both so the page can prefill the WhatsApp message. No e-mail is sent when it is made (the
   address is not proven); approving it (6.3 `respondBookingRequest`) mints a new manage token and e-mails the personal
   link. If she does not answer, `cleanupJob` sets it to `declined` with `expiredAt` and the time is free again. Extra
-  limits: 5/day per IP, 3/day per e-mail, 3/day per phone, 50/day per professional, and at most 2 waiting unverified
+  limits: 5/day per IP, 3/day per e-mail, 3/day per phone, 10/day per professional (SEC-06), one waiting per caller's address (IPv6: its /64), and at most 2 waiting unverified
   requests per phone and per e-mail with one professional (`RATE_LIMITED` with `retryAfterSeconds` until the earliest
   one is released). A replay with the same `idempotencyKey` must use the same kind of verification.
 - **Trusted device (`device`).** A booking confirmed with a fresh `email` proof returns `deviceToken` (90 days, never
@@ -377,6 +391,21 @@ res: { status: "confirmed" | "pendingApproval"; bookingId: string; manageToken: 
   no-show limit, the answer is `VERIFICATION_REQUIRED` and the page asks for the code. A pause still answers `paused`.
   Revocation: 5.18 `forgetDevice`, a client data delete (6.7) and an account delete remove it; it is never issued for
   `whatsapp`, `device` or `phone` bookings.
+- **The no-show signal (JOURNEY-07, SV-03).** A booking made while the client is at her no-show limit (policy on, any
+  action) is stored with `noShowLimitReached: true` (section 8), so her app can tell her. A `paused` answer about this
+  client only (her limit with "Pause online booking", or "Stop online booking") to a call with a proof (code, device,
+  personal link) leaves a note in `bookingAttempts` and pushes `bookingAttempt` (section 7); the answer to the page does
+  not change.
+- **A typed phone is a hint, never an identity (D82, SEC-05).** The page acts on what the server knows about the phone
+  (one of her clients, her no-show limit, a stop) only when the call proves it is that client: a `phone` (SMS) token, a
+  personal link of a booking whose phone was proven, or an `email` proof / `device` token for an address already proven
+  for that client (`contacts.emailHashes`: the address of the booking that made her the client, of a booking with an SMS
+  code, or of a request she approved; at most 3). Otherwise the visitor is answered as a new client whatever the phone
+  is (no `paused`, no `personal`), so no answer reveals anything about the person behind a number. Such a booking is
+  stored with `phoneUnproven: true` (section 8): the app asks her before filing it under a client with that number. It
+  still carries `noShowLimitReached` when the phone is at her limit, a phone already registered is never counted again
+  (it waits as `newClient`, never behind the plan), and the no-show marks keep counting per phone. A `whatsapp` request
+  proves nothing, so it is always answered this way.
 Errors: `INVALID_ARGUMENT`, `NOT_FOUND`, `NOT_ALLOWED` (`whatsapp` without her number), `VERIFICATION_FAILED`,
 `VERIFICATION_REQUIRED` (`device` only), `CONFLICT` (idempotency key reused with a different request), `RATE_LIMITED`.
 
@@ -404,7 +433,9 @@ Same person, service and range twice is one entry. Limits: 5/hour per IP, 3/day 
 req: { token: Token }
 res: {
   bookingId: string;
-  status: "confirmed" | "pendingApproval" | "cancelledByClient" | "cancelledByPro" | "declined" | "noShow";
+  status: "confirmed" | "pendingApproval" | "cancelledByClient" | "cancelledByPro" | "declined" | "completed" | "noShow";
+                                      // JOURNEY-04: "completed" only after her close (closeBookingByOwner, 6.3); a past
+                                      // visit she has not closed stays "confirmed" with phase "past"
   phase: "upcoming" | "inProgress" | "past";
   slug: Slug;
   professional: { displayName: string; businessName?: string; whatsappE164?: E164 };
@@ -437,7 +468,8 @@ Errors: `NOT_FOUND`, `TOKEN_EXPIRED`. Limits: 60/min per token, 120/min per IP.
 
 ### 5.12 `confirmPresence`, `reportLate`, `cancelBooking`, `rescheduleBooking`, `requestReschedule`  (token)
 ```ts
-confirmPresence:    req { token }                                     res { clientConfirmedAt: Instant }
+confirmPresence:    req { token; client?: { email?; phone? } }       res { clientConfirmedAt: Instant; email?; phone? }
+                    // D82: `client` only fills in an address or phone the booking lacks; it never replaces one
 reportLate:         req { token; minutes: 10 | 15 | 20 | 30 }         res { lateByMinutes: number; reportedAt: Instant }
 cancelBooking:      req { token; reason?: string /* <= 200 */; acceptLateWarning?: boolean }
                     res { status: "cancelled"; isLateCancellation: boolean }
@@ -463,7 +495,8 @@ req: { token: Token; serviceId?: Uuid; addOnIds?: Uuid[]; startsAt: Instant; ide
 res: same as createBooking
 ```
 The client is a known one (the token proves it): no new verification, no "new client" approval. A pause, the no-show
-action and a stopped client still apply. If the request repeats the original service and add-ons, its guest count is
+action and a stopped client still apply. D82: a link of a booking stored with `phoneUnproven` proves no more than that
+booking did (it is answered as 5.8 answers an unproven phone). If the request repeats the original service and add-ons, its guest count is
 preserved; changing the offer resets guests to zero.
 
 ### 5.14 `getFormContext`  (token)  -> Cl-4, Cl-5, Cl-7
@@ -477,7 +510,9 @@ res: {
   inboxKey: InboxKey;
   intakeCompletedWithinMonths: boolean;   // a sealed intake was submitted in the last 12 months (a flag, no content)
   checkIn: { available: boolean };        // Cl-5 is open: a confirmed or completed visit (also one added by hand) has
-                                          // ended and its links have not lapsed (purgeAt, the end + 7 days)
+                                          // ended and its links have not lapsed (purgeAt, the end + 7 days). Bk-9 offers
+                                          // the way there only after her close as completed (JOURNEY-04); her own
+                                          // check-in link opens it for a past visit she has not closed yet
 }
 ```
 Errors: `NOT_FOUND` (no health form published), `TOKEN_EXPIRED`.
@@ -530,6 +565,20 @@ req: { token: Token }
 res: { ok: true }        // the same whether or not the token existed
 ```
 Limits: 20/hour per IP.
+
+### 5.19 `checkBookingGate`  (public, JOURNEY-08)
+Before the e-mail code, a browser holding a trusted-device token for this page (5.8) asks whether online booking is
+paused for the client that token was issued to: the no-show limit with "Pause online booking", or booking she stopped
+for that client by hand. Only that client is answered (the token's phone hash), never a typed number, so the call
+cannot test phones. D82: and only when the token's address is one proven for that client (`contacts.emailHashes`);
+otherwise `{ paused: false }`. A page paused for everyone is already on `getPublicPage` and is not repeated here.
+```ts
+req: { slug: Slug, device: { token: Token, email: Email } }
+res: { paused: boolean, cause?: "noShows" }   // cause only when the no-show limit is the reason (as 5.8 paused)
+                                              // an unknown, expired or other-page token answers { paused: false }
+```
+Limits: 60/hour per IP. createBooking still decides; the web shows Bk-1's paused-for-you notice and keeps "Booking for
+someone else?" open (the token's client may be booking for another person).
 
 ---
 
@@ -586,6 +635,7 @@ Apple root certificates and App Store settings (H14).
 ```ts
 isSlugAvailable: req { slug: string }    res { available: boolean; reason?: "taken" | "reserved" | "invalid" }
 claimSlug:       req { slug: Slug }      res { slug: Slug }          // errors: SLUG_TAKEN, INVALID_ARGUMENT. Replaces her previous slug (the old public page is removed; the old slug stays hers for 365 days and getPublicPage on it answers with the new page, whose profile.slug the web shows instead, D62-10; taking an old slug back makes it her page again).
+                                                                   // SV-04: every other public call on the old slug (getSlots, holdSlot, getHold, createBooking, sendEmailCode, findBookings, joinWaitlist) is answered for the new one (lib/movedSlug.ts), and a booking made under the old slug keeps working from its link (getBooking, the form context, the .ics, her owner calls, the e-mails read the page it leads to)
 publishProfile:  req { profile: PublicProfileInput }   res { slug: Slug; updatedAt: Instant }
 ```
 `PublicProfileInput` is `PublicProfile` without `slug`, `schemaVersion`, `updatedAt`, plus an optional
@@ -700,8 +750,10 @@ calendar as `restoreBookingByOwner` does (`CONFLICT` when its time was taken mea
 again answers the same `status` (a replay from the app's queue). A `noShow` here is the visit's state only: the
 client's count stays with `markNoShow` (per phone; its `mark` with `bookingId` also sets `noShow`, for older apps) and
 `reopened` never removes a mark (`markNoShow` `unmark` does). No e-mail, no push to her (`lastClientAction` is
-untouched); limit `ownerCalls`; logs the uid, the booking id and the outcome; no audit document. Until SV-01 ships the
-rules, the deployed call answers `TRY_AGAIN` (the contract was committed first, wave 5 CL-02).
+untouched); limit `ownerCalls`; logs the uid, the booking id and the outcome; no audit document. `getBooking` then sends
+`completed` as it is (5.11): Bk-9 says "Completed" and offers the check-in only after this close. A visit closed before
+its end stops holding its time on her page, as a no-show does. Builds deployed before SV-01 answered `TRY_AGAIN` (the
+contract was committed first, wave 5 CL-02), so a close queued then waits and goes through once SV-01 is live.
 
 ```ts
 offerWaitlistSlot:   req { waitlistId: string; serviceId: Uuid; addOnIds?: Uuid[]; guests?: 0 | 1 | 2; startsAt: Instant; holdMinutes?: number /* 15...1440, default 180 */ }
@@ -839,7 +891,11 @@ e-mails twice) and sends its client the `bookingCancelledClosed` e-mail when the
 the links go with the account; "contact {professional} the way you usually do"), then runs the cascade;
 `cancelledBookings` says how many. Requests still waiting for her are released by the cascade without an e-mail.
 `deleteClientServerData`: removes that client's bookings, sealed items tied to those bookings, reschedule requests, waitlist
-entries, portal and the stored contact row for the phone (her no-show marks, last form date, "stopped" flag).
+entries, portal, a note of a paused try (`bookingAttempts`, 8) and the stored contact row for the phone (her no-show
+marks, last form date, "stopped" flag). Before that, the client is e-mailed about each visit that disappears with the
+data while it is still ahead (J4 step 6): a confirmed visit gets `bookingCancelled`, a request still waiting for her
+`bookingDeclined`, both with her booking page (the personal link stops working); an unverified WhatsApp request, a
+visit that has started and a client with no e-mail get nothing. Best effort: a failed e-mail never blocks the deletion.
 **It does not touch the registration counter or ledger** (deleting never returns a free slot).
 `deleteAccount`: marks `deletion.requestedAt`, removes everything under her uid (bookings, holds, sealed items and Storage
 objects, portals, requests, waitlist, contacts, devices, availability, public page, slug, registrations, account) and the
@@ -868,6 +924,7 @@ server never sends arguments (`loc-args`), a title or a body.
 | `bookingConfirmed` | none | booking id | `push.booking.clientConfirmed` | a client confirmed she is coming |
 | `rescheduleRequest` | none | request id | `push.reschedule.request` | |
 | `waitlist` | none | waitlist id or empty | `push.waitlist.new` | a new entry, or a freed slot matches waiting people |
+| `bookingAttempt` | none | `bookingAttempts` id | `push.booking.attempt` | JOURNEY-07 (SV-03): a client she paused (no-show limit with "Pause online booking", or "Stop online booking") tried to book with a proof; the first try, then at most once per 24 hours per client (`BOOKING_ATTEMPT_PUSH_HOURS`) |
 | `mailbox` | none | item id | `push.mailbox.new` ("Something new from a client", D67) **and** `content-available: 1` | wakes the app to sync the mailbox; `data.alerted: "1"` says this item already rang, so the app raises no local alert of its own for it. With her "Client check-ins" off, a check-in is a plain background wake-up (no alert, no `alerted`). The item's kind never reaches the payload |
 
 `data.event` is optional and only on `booking`: apps read `kind` and `id` to route a tap and ignore the event (an app
@@ -894,10 +951,11 @@ Authenticated owner, own data only; **no client write anywhere except `devices` 
 | `accounts/{uid}` | owner | `phone?` (phone sign-in only; absent for Sign in with Apple, D44), `slug`, `countryCode`, `locale`, `dataRegion`, `registrations {count, freeLimit}`, `plan {state, expiresAt, source}`, `holdNewClients?`, `holdNewClientsAt?` (D61, set by her iPhone through `setHoldNewClients`), `notificationPrefs? {newBookings, cancellations, quietHours?, timeZoneID, updatedAt}` (SET-02, `setNotificationPrefs`), `inboxKeyring[] {keyId, pub, createdAt, retiredAt?, compromisedAt?}`, `inboxKeyringPruneAt?`, `deletion {requestedAt}` |
 | `accounts/{uid}/registrations/{clientId}` | owner | `registeredAt` (the ledger, ids and dates only) |
 | `publicProfiles/{slug}` | anyone | the published profile (section 4) |
-| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `createdAt`, `updatedAt`, `purgeAt` |
+| `bookings/{id}` | owner (query `ownerUid == uid`) | `status`, `serviceId`, `serviceName`, `durationMinutes`, `addOns`, `guestCount`, `startsAt`, `endsAt`, `timeZoneID`, `client {name, phone, email?, locale}`, `note?`, `pendingReason? ("newClient" \| "freeRegistrationsUsed" \| "noShowLimit")`, `origin`, `policy`, `rulesText?`, `noShowPolicy? {isOn, limit, lateCancelCounts}` (D47 snapshot), `clientConfirmedAt?`, `lateByMinutes?`, `rescheduleCount`, `isLateCancellation?`, `cancelReason?`, `intakeSubmittedAt?`, `verification? ("whatsapp": the client's contact is NOT verified, 5.8)`, `reference?`, `pendingExpiresAt?`, `expiredAt?` (an unverified request released unanswered), `noShowLimitReached?: true` (JOURNEY-07, SV-03: the client had reached her no-show limit when the booking was made, her policy on, any action; written once, absent otherwise), `phoneUnproven?: true` (D82: no SMS code and no address proven for that phone; ask her before filing it under a client with that number), `createdAt`, `updatedAt`, `purgeAt` |
 | `inbox/{uid}/items/{itemId}` | owner | `kind`, `bookingId`, `createdAt`, `expiresAt`, `sizeBytes`, `keyId`, `envelope?` (inline when <= 200 KB) or `storagePath` |
 | `rescheduleRequests/{id}` | owner (query `ownerUid == uid`) | `bookingId`, `clientName`, `serviceName`, `currentStart`, `currentEnd`, `requestedStart`, `requestedEnd`, `note?`, `status`, `createdAt` |
 | `waitlist/{id}` | owner (query `ownerUid == uid`) | `name`, `phone`, `serviceId?`, `serviceName?`, `dayFrom`, `dayTo`, `status` (`waiting` \| `offered` \| `booked`), `createdAt`, `offeredAt?` |
+| `bookingAttempts/{id}` | owner (query `ownerUid == uid`) | JOURNEY-07 (SV-03): a client she paused tried to book. One per client (id = SHA-256 of `attempt:<uid>:<phoneHash>`): `client {name, phone}` (as typed on the page), `cause` (`noShows` \| `stopped`), `serviceName`, `startsAt` (the time wanted), `attempts`, `firstAt`, `lastAt`, `notifiedAt?`, `expiresAt`; also `phoneHash` (server key). Written only for a try with a proof (code, trusted device, personal link), never for "Confirm on WhatsApp" or a page paused for everyone. Removed by `markNoShow` `reset`, `setOnlineBookingStopped` `stopped: false`, `deleteClientServerData`, `deleteAccount` and 30 days after the last try |
 | `devices/{uid}/tokens/{id}` | owner, **and she may write** | `fcmToken`, `platform`, `locale`, `lastSeenAt` |
 
 Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readable: `availability`, `holds`, `portal`,
@@ -911,10 +969,11 @@ Timestamps in documents are Firestore `Timestamp` (UTC). Nothing else is readabl
 | Sealed envelope | when the app acknowledges it, and in any case 30 days after it arrived |
 | Hold | 5 minutes (offers: their own length) |
 | Email code, email proof | 30 min, 30 min |
-| Unverified request (`verification: "whatsapp"`) not answered | released (`declined`) 24 hours after it was made, or at the visit's start; then as any booking |
+| Unverified request (`verification: "whatsapp"`) not answered | released (`declined`) 4 hours after it was made (SEC-06), or at the visit's start; then as any booking |
 | Trusted-device token (hash) | 90 days, or "Forget this device", or with her data |
 | Waitlist entry | 7 days after its last day |
 | Reschedule request | with its booking |
+| A paused client's try (`bookingAttempts`) | 30 days after the last try, or when she starts the count again, opens booking to the client again, or deletes the client |
 | Portal | revoked, or 180 days without use |
 | Rate counters | when their window ends |
 | Audit events (no personal data) | 400 days |
@@ -934,7 +993,7 @@ removed after v1**: no notification URL is configured and the app verifies the p
 
 Public / token: `getPublicPage` `getSlots` `holdSlot` `getHold` `sendEmailCode` `verifyEmailCode` `createBooking`
 `findBookings` `joinWaitlist` `getBooking` `confirmPresence` `reportLate` `cancelBooking` `rescheduleBooking`
-`requestReschedule` `rebook` `getFormContext` `submitSealed` `getPortal` `forgetDevice` `getIcs`
+`requestReschedule` `rebook` `getFormContext` `submitSealed` `getPortal` `forgetDevice` `checkBookingGate` `getIcs`
 
 Owner: `ensureAccount` `reserveRegistration` `reserveRegistrations` `syncPlan` `isSlugAvailable` `claimSlug`
 `publishProfile` `publishAvailability` `updateInboxKey` `respondBookingRequest` `respondRescheduleRequest`

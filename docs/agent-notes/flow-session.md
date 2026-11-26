@@ -74,7 +74,7 @@ Items in order: ENTRY-ACCOUNT-02, 03+D-B, 08, 09, 10, 07, 04+14+D-C, then theme 
   uses it with 4 s and forgets the token on success. RootViewModel takes `beforeSignOut` (RootView passes the push
   call) and runs it while the session still exists. The queued fallback in `clearForSignOut` stays.
 - Tests: PushServiceTests.unregisterBeforeSignOut, RootViewModelTests.signOutUnregistersFirst.
-- COORDINATOR (backend): registerDevice should remove the same FCM token from other uids (audit 07 server part), so a
+- COORDINATOR (backend): registerDevice should remove the same FCM token from other uids (audit 07 server part), so a (done in wave 5, w5-jserver 9624cc3b)
   sign-out that happened offline, or the D-B erase, cannot keep the old account's pushes coming.
 
 ## ENTRY-ACCOUNT-04 + 14 + D-C · honest copy and a recovery-key reminder

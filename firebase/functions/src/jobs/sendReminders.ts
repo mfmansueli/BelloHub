@@ -5,7 +5,8 @@ import type { Deps } from '../app/Deps.js';
 import { withNewTokenHash, tokenHash } from '../lib/bookingAccess.js';
 import { sendBookingEmail } from '../lib/bookingEmails.js';
 import type { AvailabilityDoc, BookingDoc } from '../lib/docs.js';
-import { dataOf, ms, refs, ts } from '../lib/store.js';
+import { profileFor } from '../lib/movedSlug.js';
+import { dataOf, ms, plainReader, refs, ts } from '../lib/store.js';
 import { runTransaction } from '../lib/tx.js';
 import { addDays, instantAtLocal, localDateOf } from '../lib/time.js';
 
@@ -115,7 +116,7 @@ export async function runReminders(deps: Deps, now: number = deps.now()): Promis
 
     let profileName = nameBySlug.get(booking.slug);
     if (profileName === undefined) {
-      profileName = dataOf<{ displayName: string }>(await r.profile(booking.slug).get())?.displayName ?? '';
+      profileName = (await profileFor(plainReader, deps.db, booking.slug))?.displayName ?? '';
       nameBySlug.set(booking.slug, profileName);
     }
     const token = deps.random.token();

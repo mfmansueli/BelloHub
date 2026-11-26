@@ -9,9 +9,11 @@ import { beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { runCleanup } from '../../src/jobs/cleanup.js';
 import { deleteClientServerData } from '../../src/owner/deleteClientServerData.js';
 import { respondBookingRequest } from '../../src/owner/respondBookingRequest.js';
+import { setOnlineBookingStopped } from '../../src/owner/setOnlineBookingStopped.js';
 import type { BookingDoc, HoldDoc, TrustedDeviceDoc } from '../../src/lib/docs.js';
 import { refs, ts } from '../../src/lib/store.js';
 import { deviceTokenHash } from '../../src/lib/trustedDevices.js';
+import { checkBookingGate } from '../../src/public/checkBookingGate.js';
 import { forgetDevice } from '../../src/public/forgetDevice.js';
 import { getSlots } from '../../src/public/getSlots.js';
 import { holdSlot } from '../../src/public/holdSlot.js';
@@ -74,12 +76,12 @@ async function trustedToken(startsAt = FRIDAY_10): Promise<string> {
 }
 
 describe('an unverified request ("I didn\'t get the code" -> WhatsApp)', () => {
-  it('is always a request, flagged unverified, with a reference and a 24 hour release, and holds the time', async () => {
+  it('is always a request, flagged unverified, with a reference and a 4 hour release (SEC-06), and holds the time', async () => {
     const outcome = asBooked(await whatsapp({ startsAt: SATURDAY_10 }));
 
     expect(outcome.status).toBe('pendingApproval');
     expect(outcome.reference).toMatch(/^[2-9A-HJKMNP-Z]{5}$/);
-    expect(outcome.requestExpiresAt).toBe(new Date(env.clock.now() + DAY).toISOString());
+    expect(outcome.requestExpiresAt).toBe(new Date(env.clock.now() + 4 * HOUR).toISOString());
     expect(outcome.emailSent).toBe(false);
     expect(outcome.deviceToken).toBeUndefined();
     const stored = await bookingDoc(env, outcome.bookingId);
@@ -91,7 +93,8 @@ describe('an unverified request ("I didn\'t get the code" -> WhatsApp)', () => {
     expect((await book(env, pro, { startsAt: SATURDAY_10, client: { name: 'Bia', phone: '+5511976543210' } })).status).toBe('slotTaken');
   });
 
-  it('is released at the visit start when that comes before 24 hours', async () => {
+  it('is released at the visit start when that comes before 4 hours', async () => {
+    env.clock.set(Date.parse(FRIDAY_10) - 3 * HOUR);
     const outcome = asBooked(await whatsapp({ startsAt: FRIDAY_10 }));
 
     expect(outcome.requestExpiresAt).toBe(FRIDAY_10);
@@ -121,42 +124,52 @@ describe('an unverified request ("I didn\'t get the code" -> WhatsApp)', () => {
   });
 
   it('caps the waiting unverified requests per phone and per e-mail at two', async () => {
-    await whatsapp({ startsAt: SATURDAY_10 });
-    await whatsapp({ startsAt: '2026-10-03T17:00:00.000Z' });
+    await whatsapp({ startsAt: SATURDAY_10, ip: '198.51.100.1' });
+    await whatsapp({ startsAt: '2026-10-03T17:00:00.000Z', ip: '198.51.100.2' });
 
-    const third = await whatsapp({ startsAt: '2026-10-03T19:00:00.000Z' }).catch((error: unknown) => error);
+    const third = await whatsapp({ startsAt: '2026-10-03T19:00:00.000Z', ip: '198.51.100.3' }).catch((error: unknown) => error);
     expect(third).toMatchObject({ code: 'RATE_LIMITED' });
-    expect((third as { details: { retryAfterSeconds: number } }).details.retryAfterSeconds).toBe(24 * 3600);
+    expect((third as { details: { retryAfterSeconds: number } }).details.retryAfterSeconds).toBe(4 * 3600);
     // Same e-mail, another phone: still capped.
     await expect(
-      whatsapp({ startsAt: '2026-10-03T19:00:00.000Z', client: { ...ANA, phone: '+5511911112222' } })
+      whatsapp({ startsAt: '2026-10-03T19:00:00.000Z', client: { ...ANA, phone: '+5511911112222' }, ip: '198.51.100.4' })
     ).rejects.toMatchObject({ code: 'RATE_LIMITED' });
   });
 
   it('frees a place under the cap once a request is answered', async () => {
-    const first = asBooked(await whatsapp({ startsAt: SATURDAY_10 }));
-    await whatsapp({ startsAt: '2026-10-03T17:00:00.000Z' });
+    const first = asBooked(await whatsapp({ startsAt: SATURDAY_10, ip: '198.51.100.1' }));
+    await whatsapp({ startsAt: '2026-10-03T17:00:00.000Z', ip: '198.51.100.2' });
     await env.call(respondBookingRequest, { bookingId: first.bookingId, decision: 'decline' }, ownerContext(pro.uid));
 
-    expect((await whatsapp({ startsAt: '2026-10-03T19:00:00.000Z' })).status).toBe('pendingApproval');
+    expect((await whatsapp({ startsAt: '2026-10-03T19:00:00.000Z', ip: '198.51.100.1' })).status).toBe('pendingApproval');
   });
 
-  it('limits one caller (IP) to five a day across contacts', async () => {
-    const days = ['2026-10-03', '2026-10-04', '2026-10-07', '2026-10-08', '2026-10-09'];
-    for (const [index, day] of days.entries()) {
-      await whatsapp({ startsAt: `${day}T13:00:00.000Z`, client: { name: 'Ana', phone: `+55119111100${index}0`, email: `a${index}@example.com` } });
+  it('lets one caller (IP) keep one request waiting (SEC-06), and five a day across contacts', async () => {
+    const times = await freeTimes(9);
+    const client = (index: number) => ({ name: 'Ana', phone: `+55119111100${index}0`, email: `a${index}@example.com` });
+    const decline = async (bookingId: string) =>
+      env.call(respondBookingRequest, { bookingId, decision: 'decline' }, ownerContext(pro.uid));
+
+    const first = asBooked(await whatsapp({ startsAt: times[0] ?? '', client: client(0) }));
+    await expect(whatsapp({ startsAt: times[1] ?? '', client: client(1) })).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    // One IPv6 /64 is one caller.
+    const v6 = asBooked(await whatsapp({ startsAt: times[2] ?? '', client: client(2), ip: '2001:db8:1:2::a' }));
+    await expect(whatsapp({ startsAt: times[3] ?? '', client: client(3), ip: '2001:db8:1:2::b' })).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    await decline(v6.bookingId);
+
+    // Answered requests free the place; the address still has five tries a day (the refused one counted).
+    await decline(first.bookingId);
+    for (const index of [4, 5, 6]) {
+      await decline(asBooked(await whatsapp({ startsAt: times[index] ?? '', client: client(index) })).bookingId);
     }
-
-    await expect(
-      whatsapp({ startsAt: '2026-10-10T13:00:00.000Z', client: { name: 'Ana', phone: '+5511911119999', email: 'z@example.com' } })
-    ).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    await expect(whatsapp({ startsAt: times[7] ?? '', client: client(7) })).rejects.toMatchObject({ code: 'RATE_LIMITED' });
   });
 
-  it('is released by the cleanup job after 24 hours if she does not answer: declined, time free, no e-mail', async () => {
+  it('is released by the cleanup job after 4 hours if she does not answer: declined, time free, no e-mail', async () => {
     const outcome = asBooked(await whatsapp({ startsAt: SATURDAY_10 }));
 
-    expect((await runCleanup(env.deps, env.clock.now() + DAY - 1)).expiredRequests).toBe(0);
-    const report = await runCleanup(env.deps, env.clock.now() + DAY);
+    expect((await runCleanup(env.deps, env.clock.now() + 4 * HOUR - 1)).expiredRequests).toBe(0);
+    const report = await runCleanup(env.deps, env.clock.now() + 4 * HOUR);
 
     expect(report.expiredRequests).toBe(1);
     const stored = await bookingDoc(env, outcome.bookingId);
@@ -331,5 +344,93 @@ describe('the soft hold covers the e-mail code', () => {
     env.clock.advance(6 * 60_000);
     await env.call(sendEmailCode, { slug: pro.slug, email: EMAIL, locale: 'pt-BR', purpose: 'booking', holdKey });
     expect(await holdExpiry()).toBe(original);
+  });
+});
+
+describe('the paused gate before the code (JOURNEY-08, SV-02)', () => {
+  const gate = (token: string, email = EMAIL, slug = pro.slug) => env.call(checkBookingGate, { slug, device: { token, email } });
+
+  async function atTheLimit(): Promise<void> {
+    const hash = (await bookingDoc(env, (await refs(env.deps.db).bookings().where('ownerUid', '==', pro.uid).limit(1).get()).docs[0]!.id)).phoneHash;
+    const marks = [1, 2, 3].map((n) => ({ id: `m${n}`, at: ts(Date.parse('2026-09-01T12:00:00.000Z') + n), kind: 'noShow' as const }));
+    await refs(env.deps.db).contact(pro.uid, hash).update({ marks });
+  }
+
+  it('says nothing is paused for a client in good standing', async () => {
+    expect(await gate(await trustedToken())).toEqual({ paused: false });
+  });
+
+  it('tells the browser of a client at the limit, with the no-show cause only when she pauses at the limit', async () => {
+    const token = await trustedToken();
+    await atTheLimit();
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
+    expect(await gate(token)).toEqual({ paused: true, cause: 'noShows' });
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'approveNewBookings' });
+    expect(await gate(token)).toEqual({ paused: false });
+  });
+
+  it('tells the browser of a client she stopped by hand, with no cause', async () => {
+    const token = await trustedToken();
+    await env.call(setOnlineBookingStopped, { phone: ANA.phone, stopped: true }, ownerContext(pro.uid));
+    expect(await gate(token)).toEqual({ paused: true });
+  });
+
+  it('answers as if nothing were known for an unknown, expired, other-address or other-page token', async () => {
+    const token = await trustedToken();
+    await atTheLimit();
+    await refs(env.deps.db).availability(pro.uid).update({ 'noShow.action': 'pauseOnline' });
+    expect(await gate('x'.repeat(22))).toEqual({ paused: false });
+    expect(await gate(token, 'other@example.com')).toEqual({ paused: false });
+    expect(await gate(token, EMAIL, 'nobody-here')).toEqual({ paused: false });
+    env.clock.advance(91 * DAY);
+    expect(await gate(token)).toEqual({ paused: false });
+  });
+});
+
+/** Free start times of her page, in order, over the next days (what the page itself would offer). */
+async function freeTimes(count: number): Promise<string[]> {
+  const found: string[] = [];
+  for (const day of ['2026-10-03', '2026-10-04', '2026-10-07', '2026-10-08', '2026-10-09', '2026-10-10']) {
+    const answer = (await env.call(getSlots, { slug: pro.slug, serviceId: SERVICE.glowFacial, from: day, to: day }, { ip: '192.0.2.200' })) as {
+      days: { slots: string[]; more?: string[] }[];
+    };
+    // Two hours apart, so no two of them overlap (a visit is about an hour, plus her buffer).
+    for (const slot of answer.days.flatMap((entry) => [...entry.slots, ...(entry.more ?? [])]).sort()) {
+      if (found.length === 0 || Date.parse(slot) - Date.parse(found.at(-1) ?? '') >= 2 * HOUR) found.push(slot);
+    }
+    if (found.length >= count) break;
+  }
+  return found.slice(0, count);
+}
+
+describe('requests nobody proved cannot block her calendar (SEC-06)', () => {
+  it('takes about ten unverified requests a day for one professional', async () => {
+    const times = await freeTimes(11);
+    for (let index = 0; index < 10; index += 1) {
+      asBooked(await whatsapp({
+        startsAt: times[index] ?? '',
+        client: { name: 'Ana', phone: `+551192222000${index}`, email: `c${index}@example.com` },
+        ip: `198.51.100.${index + 10}`
+      }));
+    }
+    await expect(
+      whatsapp({ startsAt: times[10] ?? '', client: { name: 'Zoe', phone: '+5511922229999', email: 'z@example.com' }, ip: '198.51.100.99' })
+    ).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+  });
+
+  it('lets one address keep at most three live holds on her calendar', async () => {
+    const hold = (startsAt: string, holdKey: string, ip = '198.51.100.50') =>
+      env.call(holdSlot, { slug: pro.slug, serviceId: SERVICE.glowFacial, startsAt, holdKey }, { ip });
+    const [t1 = '', t2 = '', t3 = '', t4 = '', t5 = '', t6 = ''] = await freeTimes(6);
+    expect(await hold(t1, 'hold-key-a-0123456789abcdef')).toMatchObject({ status: 'held' });
+    expect(await hold(t2, 'hold-key-b-0123456789abcdef')).toMatchObject({ status: 'held' });
+    expect(await hold(t3, 'hold-key-c-0123456789abcdef')).toMatchObject({ status: 'held' });
+    await expect(hold(t4, 'hold-key-d-0123456789abcdef')).rejects.toMatchObject({ code: 'RATE_LIMITED' });
+    // Moving one of its own holds is not a new one, and another address is not capped.
+    expect(await hold(t4, 'hold-key-a-0123456789abcdef')).toMatchObject({ status: 'held' });
+    expect(await hold(t5, 'hold-key-e-0123456789abcdef', '198.51.100.51')).toMatchObject({ status: 'held' });
+    // Once they lapse, the address may hold again.
+    env.clock.advance(6 * 60_000);
+    expect(await hold(t6, 'hold-key-d-0123456789abcdef')).toMatchObject({ status: 'held' });
   });
 });

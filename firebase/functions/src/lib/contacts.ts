@@ -13,6 +13,8 @@ import type { Refs } from './store.js';
 import { ms, msOpt, ts } from './store.js';
 
 const MAX_MARKS = 50;
+/** D82: the addresses kept per client, newest last. */
+export const MAX_CONTACT_EMAILS = 3;
 
 export function emptyContact(ownerUid: string, phoneHash: string, now: number): ContactDoc {
   return {
@@ -45,6 +47,11 @@ export function noShowState(
 export function withMark(marks: ContactDoc['marks'] | undefined, mark: NoShowMark): ContactDoc['marks'] {
   const kept = (marks ?? []).filter((existing) => existing.id !== mark.id);
   return [...kept, { id: mark.id, at: ts(mark.at), kind: mark.kind }].slice(-MAX_MARKS);
+}
+
+/** The client's proven addresses with `emailHash` added (or moved to the end), keeping the newest few (D82). */
+export function withEmailHash(hashes: readonly string[] | undefined, emailHash: string): string[] {
+  return [...(hashes ?? []).filter((hash) => hash !== emailHash), emailHash].slice(-MAX_CONTACT_EMAILS);
 }
 
 export function withoutMark(marks: ContactDoc['marks'] | undefined, markId: string): ContactDoc['marks'] {

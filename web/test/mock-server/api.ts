@@ -110,6 +110,8 @@ interface Device {
   slug: string;
   email: string;
   expiresAt: number;
+  /** The client the device was issued to (the server keeps her phone hash; 5.19 answers about her). */
+  phone?: string;
 }
 
 interface Hold {
@@ -413,7 +415,7 @@ export class MockApi {
       ...(booking.pendingReschedule === undefined ? {} : { pendingReschedule: booking.pendingReschedule }),
       intakeRequired: booking.intakeSubmittedAt === undefined && scenario.intakeCompleted !== true,
       // Where she works, by the server's rule: a confirmed booking, or anyone when it is public.
-      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed') ? { location: scenario.place.location } : {}),
+      ...(scenario.place !== undefined && (scenario.place.visibility === 'public' || booking.status === 'confirmed' || booking.status === 'completed') ? { location: scenario.place.location } : {}),
       tokenExpiresAt: iso(booking.endsAt + 7 * DAY),
     };
   }
@@ -590,11 +592,24 @@ export class MockApi {
     return { ok: true };
   }
 
+  /** 5.19 (JOURNEY-08): whether online booking is paused for the client this trusted device was issued to. */
+  checkBookingGate(input: Json, now = Date.now()): Json {
+    this.maybeFail('checkBookingGate');
+    const slug = str(input['slug'], 'slug');
+    const sent = (typeof input['device'] === 'object' && input['device'] !== null ? input['device'] : {}) as { token?: unknown; email?: unknown };
+    const device = this.devices.get(String(sent.token));
+    const email = typeof sent.email === 'string' ? sent.email.trim().toLowerCase() : '';
+    if (device?.slug !== slug || device.email !== email || device.expiresAt <= now || device.phone === undefined) return { paused: false };
+    const action = this.scenario(slug).noShow[device.phone];
+    if (action === 'pauseOnline') return { paused: true, cause: 'noShows' };
+    return action === 'stopped' ? { paused: true } : { paused: false };
+  }
+
   /** Test control: a trusted device for `email` on `slug`, as if an earlier code-verified booking had made it. */
-  seedDevice(slug: string, email: string, now = Date.now()): { token: string; expiresAt: string } {
+  seedDevice(slug: string, email: string, now = Date.now(), phone?: string): { token: string; expiresAt: string } {
     this.profile(slug);
     const value = token().slice(0, 22);
-    this.devices.set(value, { slug, email: email.trim().toLowerCase(), expiresAt: now + 90 * DAY });
+    this.devices.set(value, { slug, email: email.trim().toLowerCase(), expiresAt: now + 90 * DAY, ...(phone === undefined ? {} : { phone }) });
     return { token: value, expiresAt: iso(now + 90 * DAY) };
   }
 
@@ -626,7 +641,9 @@ export class MockApi {
     if (verification === 'whatsapp' && profile.whatsappE164 === undefined) throw new MockError('NOT_ALLOWED');
 
     let result: BookingOutcome;
-    const noShow = scenario.noShow[phone];
+    // D82: a WhatsApp request proves no phone, so the page answers as for anyone (the server keeps the match for her).
+    const proven = verification !== 'whatsapp';
+    const noShow = proven ? scenario.noShow[phone] : undefined;
     if (this.isPaused(profile, now)) {
       result = { status: 'paused', ...(profile.booking.pausedUntil === undefined ? {} : { pausedUntil: profile.booking.pausedUntil }) };
     } else if (noShow === 'pauseOnline') {
@@ -643,7 +660,7 @@ export class MockApi {
       if (!isFree(start, minutes, this.rules(profile), this.busy(slug, now), now, holdKey === undefined ? {} : { holdKey })) {
         result = { status: 'slotTaken', alternatives: this.alternatives(slug, start, minutes, now) };
       } else {
-        const isKnown = scenario.knownClients.includes(phone) || [...this.bookings.values()].some((b) => b.slug === slug && b.client.phone === phone);
+        const isKnown = proven && (scenario.knownClients.includes(phone) || [...this.bookings.values()].some((b) => b.slug === slug && b.client.phone === phone));
         const needsApproval = (profile.booking.requiresApproval && !isKnown) || noShow === 'approveNewBookings';
         // A trusted device never skips a look by the professional: the page goes back to the code.
         if (verification === 'device' && needsApproval) throw new MockError('VERIFICATION_REQUIRED');
@@ -671,7 +688,7 @@ export class MockApi {
         this.manageTokens.set(manageToken, stored.id);
         const booked = this.booked(stored, manageToken, profile) as BookedResult;
         if (verification === 'email' && stored.status === 'confirmed' && email !== undefined) {
-          const device = this.seedDevice(slug, email, now);
+          const device = this.seedDevice(slug, email, now, phone);
           result = { ...booked, deviceToken: device.token, deviceTokenExpiresAt: device.expiresAt };
         } else {
           result = booked;
@@ -818,7 +835,7 @@ export class MockApi {
     const profile = this.profile(portal.slug);
     const mine = [...this.bookings.values()].filter((b) => b.slug === portal.slug && b.client.phone === portal.phone);
     const upcoming = mine.filter((b) => b.status === 'confirmed' && b.endsAt > now).sort((a, b) => a.startsAt - b.startsAt);
-    const past = mine.filter((b) => b.status === 'confirmed' && b.endsAt <= now).sort((a, b) => b.startsAt - a.startsAt);
+    const past = mine.filter((b) => (b.status === 'confirmed' || b.status === 'completed') && b.endsAt <= now).sort((a, b) => b.startsAt - a.startsAt);
     const serviceName = (id: string): string => profile.services.find((s) => s.id === id)?.name ?? '';
     const service = profile.services[1] ?? profile.services[0];
     if (service === undefined) throw new MockError('NOT_FOUND');
@@ -929,7 +946,7 @@ export class MockApi {
       template: TEMPLATE,
       inboxKey: this.keyOf(booking.slug).key,
       intakeCompletedWithinMonths: booking.intakeSubmittedAt !== undefined || scenario.intakeCompleted === true,
-      checkIn: { available: booking.status === 'confirmed' && now >= booking.endsAt },
+      checkIn: { available: (booking.status === 'confirmed' || booking.status === 'completed') && now >= booking.endsAt },
     };
   }
 
@@ -968,7 +985,7 @@ export class MockApi {
   // MARK: Test controls
 
   seedBooking(
-    input: { slug: string; startsInMinutes: number; status?: BookingStatus | 'completed'; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
+    input: { slug: string; startsInMinutes: number; status?: BookingStatus; serviceId?: string; phone?: string; email?: string; name?: string; rescheduleCount?: number; intake?: 'pending' | 'done'; guests?: number; policy?: Partial<PolicyValues>; declinedMoveMinutes?: number; noShow?: { limit: number; lateCancelCounts: boolean } },
     now = Date.now(),
   ): { token: string; bookingId: string; portalToken: string } {
     const profile = this.profile(input.slug);
@@ -979,8 +996,8 @@ export class MockApi {
     const stored: StoredBooking = {
       id: `bk_${token()}`,
       slug: input.slug,
-      // "completed" is a confirmed visit in the past (the API has no such status: `phase` says it).
-      status: input.status === 'completed' ? 'confirmed' : (input.status ?? 'confirmed'),
+      // "completed" is a visit she closed in her app (JOURNEY-04); a past "confirmed" one she has not closed yet.
+      status: input.status ?? 'confirmed',
       serviceId,
       addOnIds: [],
       guests,

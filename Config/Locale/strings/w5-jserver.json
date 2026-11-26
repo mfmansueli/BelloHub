@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "push.booking.attempt",
+   "Lock-screen push alert sent by the server (loc-key, no arguments, no name; D67). Short. A client whose online booking she paused (the no-show limit with 'Pause online booking', or 'Stop online booking' on the client) tried to book on her page; the alert never says who.",
+   "A client tried to book while paused",
+   "Um cliente pausado tentou agendar",
+   "Um cliente em pausa tentou marcar",
+   "Un cliente en pausa intentó agendar",
+   "Un cliente en pausa ha intentado reservar",
+   "Un cliente in pausa ha provato a prenotare",
+   "Un client en pause a essayé de réserver",
+   "Buchungsversuch trotz Pause",
+   "Duraklatılmış bir müşteri randevu almaya çalıştı",
+   "Klien yang dijeda mencoba memesan",
+   "रोके गए एक क्लाइंट ने बुक करने की कोशिश की",
+   "محاولة حجز من عميل موقوف مؤقتًا"
+  ]
+ ]
+}
