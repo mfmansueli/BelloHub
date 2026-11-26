@@ -30,7 +30,8 @@ rule). Not wired into any feature (T2 to T6 in R3); the only live use is the Des
   the next commit by reading the compiled catalog in the app bundle. ToastCatalogUITests 5/5 and DesignCatalogUITests
   green. `check-strings --final` green after the merge of the batch.
 - 050c0a74: merged flow-completeness (441c72b5: w5-axw, w5-axs) with no conflict; merge-strings and
-  `check-strings --final` green (3095 keys). Final `scripts/test.sh fast` and a Release build run on the merged head.
+  `check-strings --final` green (3095 keys). On the merged head: `scripts/test.sh fast` 3201 passed, 0 failed, no warnings
+  (ToastStringsTests green); `scripts/build.sh Release` succeeded with no warnings.
 
 ## Done (docs)
 
