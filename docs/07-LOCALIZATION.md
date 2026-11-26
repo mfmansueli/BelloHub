@@ -223,6 +223,40 @@ tr *e-posta*; hi *ईमेल* (never *ई-मेल*); ar *البريد الإ
 other spellings in the app, the booking pages, the e-mails and (through check-legal-status.py) the legal texts; a
 `{email}` placeholder is not a word.
 
+**LANG-07 (decided 2026-11-26): fr the treatment plan is *programme de soins*.** In France *plan de soins* is the nurse's
+care plan (plan de soins infirmiers, hospital and EHPAD vocabulary), which contradicts "organizer, not clinician"; an
+institut sells and follows *un programme* (programme de 6 séances, programme personnalisé). Titles say *Programme de
+soins* (*Nouveau programme de soins*, *Programmes de soins* in the export), running text *le programme* (masculine like
+*plan*, so *terminé, arrêté, il continue* stay). A `LANG-07` rule fails on *plan(s) de soin(s)* in fr. *Plans* for
+Apple Maps is another word and is not matched.
+
+**LANG-08 (decided 2026-11-26): one name for the quick replies, and only they carry it.** The ready-made messages are
+called what WhatsApp Business calls them: tr *Hızlı yanıtlar* (not *Hazır yanıtlar*), hi *त्वरित जवाब* (*जवाब* as in
+WhatsApp's *जवाब दें*; not *त्वरित उत्तर*). The answer chips of a record field (glossary "quick answers",
+recordTemplate.answers.*) must not read as the same feature: where "quick" would give the quick replies' words (pt, es,
+it, fr, de, tr, hi) they are *suggested answers* (*Respostas sugeridas, Respuestas sugeridas, Risposte suggerite,
+Réponses suggérées, Antwortvorschläge, Önerilen yanıtlar, सुझाए गए जवाब*), the words the Restore button already used;
+id *Jawaban cepat* and ar *إجابات سريعة* were already distinct. Help's subtitle (help.subtitle, en "Quick answers")
+says *answers to common questions* in the same languages (*Respostas às dúvidas mais comuns*, *Sık sorulan soruların
+yanıtları*, *आम सवालों के जवाब* ...). The English master stays as it is. `LANG-08` rules fail on tr *Hazır yanıt* and
+hi *त्वरित उत्तर* / *झटपट जवाब*.
+
+**LANG-09 (decided 2026-11-26): hi save is *सहेजें*** (*सहेजा गया, सहेज लिया गया, अपने आप सहेज लिए जाते हैं*), the
+word iOS itself uses in Hindi and already in a hundred keys; never the loan *सेव करें / सेव हो गया*, app and booking
+pages alike. A `LANG-09` rule fails on *सेव* not followed by ा (so *सेवा*, service, passes).
+
+**LANG-10 (decided 2026-11-26): the New badge names the visit where an adjective would gender the person.**
+clients.badge.new and clients.filter.new (en "New") sit next to one person's name, so *Novo / Nuevo / Nuovo / Nouveau /
+नया / جديد* would gender them. pt-BR and pt-PT *Primeira visita*, es *Primera visita*, fr *Première visite* and hi *पहली
+विज़िट* are the trade's natural words and stay. it says ***Prima volta***: *prima visita* is the medical first
+consultation (a CUP booking word); the booking page says *primo appuntamento*. ar says ***أول زيارة*** (the idafa
+natives use), not the translated *زيارة أولى*. de *Neu*, tr *Yeni*, id *Baru* have no gender. The profession tag
+firstVisit uses the same words. `LANG-10` rules fail on it *prima visita* and ar *زيارة أولى*.
+
+**de: the booking form's key is the *Formularschlüssel*** (glossary "form" = *Formular*; *Bogen* is the health form,
+*Gesundheitsfragebogen*): *Schlüssel des Buchungsformulars*, *Formularschlüssel ersetzen*, and the web form footer
+*Formularschlüssel {keyId}*, so the code she reads in the app and the one the client's page prints have one name.
+
 **E-mails are client texts (COPY-01 and every client rule).** firebase/functions/test/unit/emailLanguage.test.ts sends every
 e-mail, in all fourteen localizations, to scripts/check-client-texts.py, which applies the client rules of
 scripts/check-strings.py (the second COPY-01 rule included) plus its `CLIENT_ADDRESS`, the polite client address (de Sie,

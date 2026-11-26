@@ -8654,7 +8654,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "مراجعة المسودة دائمًا أولًا"
+            "value" : "مراجعة المسودة أولًا في كل مرة"
           }
         },
         "de" : {
@@ -14600,7 +14600,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "يُرجى الطلب من العميل إرسالها مرة أخرى من رابط المواعيد."
+            "value" : "يُرجى الطلب من العميل إعادة إرسالها عبر رابط المواعيد."
           }
         },
         "de" : {
@@ -15098,7 +15098,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एक समय बदलाव सेव नहीं हुआ"
+            "value" : "समय का एक बदलाव सहेजा नहीं गया"
           }
         },
         "id" : {
@@ -21848,7 +21848,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "समय बदलाव सेव नहीं हुआ"
+            "value" : "समय का बदलाव सहेजा नहीं गया"
           }
         },
         "id" : {
@@ -29228,7 +29228,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "मेरा नया समय सेव करें"
+            "value" : "मेरा नया समय सहेजें"
           }
         },
         "id" : {
@@ -54926,7 +54926,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव अपने आप सेव हो जाते हैं। पहले से की गई बुकिंग उन्हीं नियमों पर रहती हैं जिनके साथ वे की गई थीं।"
+            "value" : "बदलाव अपने आप सहेज लिए जाते हैं। पहले से की गई बुकिंग उन्हीं नियमों पर रहती हैं जिनके साथ वे की गई थीं।"
           }
         },
         "id" : {
@@ -74924,7 +74924,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ouvre le plan"
+            "value" : "Ouvre le programme"
           }
         },
         "hi" : {
@@ -75104,7 +75104,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plans passés (%lld)"
+            "value" : "Programmes passés (%lld)"
           }
         },
         "hi" : {
@@ -78974,7 +78974,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouveau plan de soins"
+            "value" : "Nouveau programme de soins"
           }
         },
         "hi" : {
@@ -82688,7 +82688,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "क्लाइंट आपके नियमों के भीतर बुक, बदल और रद्द कर सकते हैं। वे आपके पेज से आपको लिख सकें, इसके लिए एक नंबर सेव करें।"
+            "value" : "क्लाइंट आपके नियमों के भीतर बुक, बदल और रद्द कर सकते हैं। वे आपके पेज से आपको लिख सकें, इसके लिए एक नंबर सहेजें।"
           }
         },
         "id" : {
@@ -83138,7 +83138,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नंबर सेव करें"
+            "value" : "नंबर सहेजें"
           }
         },
         "id" : {
@@ -83228,7 +83228,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव हो गया"
+            "value" : "सहेज लिया गया"
           }
         },
         "id" : {
@@ -83624,13 +83624,13 @@
       }
     },
     "clients.badge.new" : {
-      "comment" : "Client row: the word for someone with no completed visit yet. Written without gender in the languages that would need it (first visit).",
+      "comment" : "Client row: the word for someone with no completed visit yet. Written without gender where the badge would have to agree with the person (LANG-10): pt and es Primeira / Primera visita, fr Première visite, hi पहली विज़िट, ar أول زيارة, it Prima volta (prima visita is the medical first consultation).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "زيارة أولى"
+            "value" : "أول زيارة"
           }
         },
         "de" : {
@@ -83690,7 +83690,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prima visita"
+            "value" : "Prima volta"
           }
         },
         "pt-BR" : {
@@ -84710,7 +84710,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "زيارة أولى"
+            "value" : "أول زيارة"
           }
         },
         "de" : {
@@ -84770,7 +84770,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prima visita"
+            "value" : "Prima volta"
           }
         },
         "pt-BR" : {
@@ -102392,7 +102392,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plans de soins"
+            "value" : "Programmes de soins"
           }
         },
         "hi" : {
@@ -109238,7 +109238,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव नहीं हो सका। देखें कि आपका iPhone अनलॉक है और फिर से कोशिश करें।"
+            "value" : "सहेजा नहीं जा सका। देखें कि आपका iPhone अनलॉक है और फिर से कोशिश करें।"
           }
         },
         "id" : {
@@ -112034,7 +112034,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव सेव करें"
+            "value" : "बदलाव सहेजें"
           }
         },
         "id" : {
@@ -112124,7 +112124,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव हो गया"
+            "value" : "सहेज लिया गया"
           }
         },
         "id" : {
@@ -112406,7 +112406,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cosa chiedi prima della prima visita e ogni quanto lo chiedi di nuovo."
+            "value" : "Cosa chiedi prima del primo appuntamento e ogni quanto lo chiedi di nuovo."
           }
         },
         "pt-BR" : {
@@ -115100,7 +115100,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव नहीं हो सका। कुछ खोया नहीं है, फिर कोशिश करें।"
+            "value" : "सहेजा नहीं जा सका। कुछ खोया नहीं है, फिर कोशिश करें।"
           }
         },
         "id" : {
@@ -119390,7 +119390,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schnelle Antworten, oder sprich mit einem Menschen."
+            "value" : "Antworten auf häufige Fragen, oder sprich mit einem Menschen."
           }
         },
         "en" : {
@@ -119408,31 +119408,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas, o habla con una persona."
+            "value" : "Respuestas a las dudas frecuentes, o habla con una persona."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas, o habla con una persona."
+            "value" : "Respuestas a las dudas frecuentes, o habla con una persona."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas, o habla con una persona."
+            "value" : "Respuestas a las dudas frecuentes, o habla con una persona."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réponses rapides, ou parlez à une personne."
+            "value" : "Réponses aux questions fréquentes, ou parlez à une personne."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "त्वरित उत्तर, या किसी व्यक्ति से बात करें।"
+            "value" : "आम सवालों के जवाब, या किसी व्यक्ति से बात करें।"
           }
         },
         "id" : {
@@ -119444,25 +119444,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Risposte rapide, o parla con una persona."
+            "value" : "Risposte alle domande frequenti, o parla con una persona."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respostas rápidas, ou fale com uma pessoa."
+            "value" : "Respostas às dúvidas mais comuns, ou fale com uma pessoa."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respostas rápidas, ou fale com uma pessoa."
+            "value" : "Respostas às dúvidas mais comuns, ou fale com uma pessoa."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hızlı yanıtlar ya da bir insanla görüşme."
+            "value" : "Sık sorulan soruların yanıtları ya da bir insanla görüşme."
           }
         }
       }
@@ -127814,7 +127814,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल हो चुके हैं। प्लान के बिना कोई नया सेव नहीं होगा, और सब्सक्राइब न करने पर कोई शुल्क नहीं लगेगा।"
+            "value" : "आपके %lld मुफ़्त रजिस्ट्रेशन इस्तेमाल हो चुके हैं। प्लान के बिना कोई नया सहेजा नहीं जाएगा, और सब्सक्राइब न करने पर कोई शुल्क नहीं लगेगा।"
           }
         },
         "id" : {
@@ -127994,7 +127994,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपके मुफ़्त रजिस्ट्रेशन इस समूह के एक हिस्से के लिए काफ़ी हैं। बाक़ी सेव नहीं होंगे और कोई शुल्क नहीं लगेगा: प्लान चुनने के बाद उन्हें फिर से इम्पोर्ट करें।"
+            "value" : "आपके मुफ़्त रजिस्ट्रेशन इस समूह के एक हिस्से के लिए काफ़ी हैं। बाक़ी सहेजे नहीं जाएँगे और कोई शुल्क नहीं लगेगा: प्लान चुनने के बाद उन्हें फिर से इम्पोर्ट करें।"
           }
         },
         "id" : {
@@ -129704,7 +129704,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ये सेव नहीं हुए और कोई शुल्क नहीं लगा। प्लान चुनने के बाद इन्हें यहाँ इम्पोर्ट करें; जो पहले से जोड़े गए हैं, वे छोड़े जाएँगे।"
+            "value" : "ये सहेजे नहीं गए और कोई शुल्क नहीं लगा। प्लान चुनने के बाद इन्हें यहाँ इम्पोर्ट करें; जो पहले से जोड़े गए हैं, वे छोड़े जाएँगे।"
           }
         },
         "id" : {
@@ -152138,7 +152138,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह अपॉइंटमेंट सेव नहीं हो सका। कुछ भी नहीं बदला। फिर कोशिश करें।"
+            "value" : "यह अपॉइंटमेंट सहेजा नहीं जा सका। कुछ भी नहीं बदला। फिर कोशिश करें।"
           }
         },
         "id" : {
@@ -152762,7 +152762,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun plan"
+            "value" : "Aucun programme"
           }
         },
         "hi" : {
@@ -153212,7 +153212,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan de soins"
+            "value" : "Programme de soins"
           }
         },
         "hi" : {
@@ -160064,7 +160064,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बदलाव अपने आप सेव हो जाते हैं। गिनती इसी iPhone में और आपके बुकिंग पेज पर रहती है, जो आपका नियम लागू करता है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
+            "value" : "बदलाव अपने आप सहेज लिए जाते हैं। गिनती इसी iPhone में और आपके बुकिंग पेज पर रहती है, जो आपका नियम लागू करता है। सिर्फ़ आपके अपने क्लाइंट गिने जाते हैं: दूसरे प्रोफ़ेशनल्स के साथ कुछ भी साझा नहीं होता।"
           }
         },
         "id" : {
@@ -170540,7 +170540,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका वर्कस्पेस सेव नहीं हो सका। जाँचें कि iPhone में जगह है और फिर कोशिश करें।"
+            "value" : "आपका वर्कस्पेस सहेजा नहीं जा सका। जाँचें कि iPhone में जगह है और फिर कोशिश करें।"
           }
         },
         "id" : {
@@ -171092,7 +171092,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prima della prima visita"
+            "value" : "Prima del primo appuntamento"
           }
         },
         "pt-BR" : {
@@ -181340,7 +181340,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "एलर्जी टेस्ट सेव करें"
+            "value" : "एलर्जी टेस्ट सहेजें"
           }
         },
         "id" : {
@@ -192488,7 +192488,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bogen-Schlüssel ersetzen"
+            "value" : "Formularschlüssel ersetzen"
           }
         },
         "en" : {
@@ -192662,7 +192662,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ينتقل نموذج الحجز الآن إلى مفتاح جديد. يلزم العميل الذي يفتح النموذج حاليًا إرساله مرة أخرى."
+            "value" : "ينتقل نموذج الحجز الآن إلى مفتاح جديد. إذا كان النموذج مفتوحًا لدى أحد العملاء، فسيلزم إرساله مرة أخرى."
           }
         },
         "de" : {
@@ -192740,7 +192740,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu formunuz hemen yeni bir anahtara geçer. Formu şu anda açık olan bir müşterinin formu yeniden göndermesi gerekir."
+            "value" : "Randevu formunuz hemen yeni bir anahtara geçer. Formu şu anda açık olan bir müşterinin onu yeniden göndermesi gerekir."
           }
         }
       }
@@ -192758,7 +192758,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bogen-Schlüssel ersetzen?"
+            "value" : "Formularschlüssel ersetzen?"
           }
         },
         "en" : {
@@ -192848,7 +192848,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Bogen-Schlüssel konnte nicht ersetzt werden und bleibt gleich. Versuch es gleich noch einmal."
+            "value" : "Der Formularschlüssel konnte nicht ersetzt werden und bleibt gleich. Versuch es gleich noch einmal."
           }
         },
         "en" : {
@@ -192938,7 +192938,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Der Buchungsserver war nicht erreichbar, der Bogen-Schlüssel ist also unverändert. Versuch es noch einmal, sobald du wieder online bist."
+            "value" : "Der Buchungsserver war nicht erreichbar, der Formularschlüssel ist also unverändert. Versuch es noch einmal, sobald du wieder online bist."
           }
         },
         "en" : {
@@ -192998,7 +192998,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível falar com o servidor de agendamento, então a chave do formulário não mudou. Tente de novo quando a conexão voltar."
+            "value" : "Não foi possível conectar ao servidor de agendamento, então a chave do formulário não mudou. Tente de novo quando a conexão voltar."
           }
         },
         "pt-PT" : {
@@ -193022,7 +193022,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "فقط عند الاشتباه في أن شخصًا آخر يملكه. تبقى النماذج المستلمة سابقًا قابلة للقراءة."
+            "value" : "فقط عند الاشتباه في أن المفتاح لدى شخص آخر. تبقى النماذج المستلمة سابقًا قابلة للقراءة."
           }
         },
         "de" : {
@@ -193046,25 +193046,25 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya has recibido se siguen pudiendo leer."
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya has recibido se pueden seguir leyendo."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se siguen pudiendo leer."
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se pueden seguir leyendo."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se siguen pudiendo leer."
+            "value" : "Solo si crees que otra persona la tiene. Los formularios que ya recibiste se pueden seguir leyendo."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Seulement si vous pensez que quelqu'un d'autre l'a. Les formulaires déjà reçus restent lisibles."
+            "value" : "Seulement si vous pensez que quelqu'un d'autre la possède. Les formulaires déjà reçus restent lisibles."
           }
         },
         "hi" : {
@@ -193118,7 +193118,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bogen-Schlüssel ersetzt. Dein Buchungsformular zeigt jetzt unten %@."
+            "value" : "Formularschlüssel ersetzt. Dein Buchungsformular zeigt jetzt unten %@."
           }
         },
         "en" : {
@@ -193208,7 +193208,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bogen-Schlüssel wird ersetzt"
+            "value" : "Formularschlüssel wird ersetzt"
           }
         },
         "en" : {
@@ -193298,7 +193298,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bogen-Schlüssel %@. Dein Buchungsformular zeigt unten denselben Code."
+            "value" : "Formularschlüssel %@. Dein Buchungsformular zeigt unten denselben Code."
           }
         },
         "en" : {
@@ -193388,7 +193388,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schlüssel des Buchungsbogens"
+            "value" : "Schlüssel des Buchungsformulars"
           }
         },
         "en" : {
@@ -200588,7 +200588,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Deine Buchungsseite zeigt einen anderen Bogen-Schlüssel als den auf diesem iPhone, deshalb ist das Veröffentlichen gestoppt. Versuch es noch einmal; wenn die Meldung wiederkommt, wende dich an den Support."
+            "value" : "Deine Buchungsseite zeigt einen anderen Formularschlüssel als den auf diesem iPhone, deshalb ist das Veröffentlichen gestoppt. Versuch es noch einmal; wenn die Meldung wiederkommt, wende dich an den Support."
           }
         },
         "en" : {
@@ -207110,7 +207110,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "संदेश सेव करें"
+            "value" : "संदेश सहेजें"
           }
         },
         "id" : {
@@ -207200,7 +207200,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव हो गया"
+            "value" : "सहेज लिया गया"
           }
         },
         "id" : {
@@ -214898,7 +214898,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Keine Schnellantworten für dieses Feld."
+            "value" : "Keine Antwortvorschläge für dieses Feld."
           }
         },
         "en" : {
@@ -214916,31 +214916,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este campo no tiene respuestas rápidas."
+            "value" : "Este campo no tiene respuestas sugeridas."
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este campo no tiene respuestas rápidas."
+            "value" : "Este campo no tiene respuestas sugeridas."
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Este campo no tiene respuestas rápidas."
+            "value" : "Este campo no tiene respuestas sugeridas."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucune réponse rapide pour ce champ."
+            "value" : "Aucune réponse suggérée pour ce champ."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस फ़ील्ड के लिए कोई झटपट जवाब नहीं।"
+            "value" : "इस फ़ील्ड के लिए कोई सुझाया गया जवाब नहीं।"
           }
         },
         "id" : {
@@ -214952,25 +214952,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nessuna risposta rapida per questo campo."
+            "value" : "Nessuna risposta suggerita per questo campo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma resposta rápida neste campo."
+            "value" : "Nenhuma resposta sugerida neste campo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nenhuma resposta rápida neste campo."
+            "value" : "Nenhuma resposta sugerida neste campo."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu alan için hızlı yanıt yok."
+            "value" : "Bu alan için önerilen yanıt yok."
           }
         }
       }
@@ -215030,7 +215030,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "जो जवाब आप कभी इस्तेमाल नहीं करते, उन्हें स्वाइप करके हटाएँ। सेव किए गए रिकॉर्ड जैसे हैं वैसे ही रहते हैं, और विज़िट फ़ॉर्म में आप अब भी कुछ भी लिख सकते हैं।"
+            "value" : "जो जवाब आप कभी इस्तेमाल नहीं करते, उन्हें स्वाइप करके हटाएँ। सहेजे गए रिकॉर्ड जैसे हैं वैसे ही रहते हैं, और विज़िट फ़ॉर्म में आप अब भी कुछ भी लिख सकते हैं।"
           }
         },
         "id" : {
@@ -215168,7 +215168,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schnellantworten"
+            "value" : "Antwortvorschläge"
           }
         },
         "en" : {
@@ -215186,31 +215186,31 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas"
+            "value" : "Respuestas sugeridas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas"
+            "value" : "Respuestas sugeridas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respuestas rápidas"
+            "value" : "Respuestas sugeridas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Réponses rapides"
+            "value" : "Réponses suggérées"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "झटपट जवाब"
+            "value" : "सुझाए गए जवाब"
           }
         },
         "id" : {
@@ -215222,25 +215222,25 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Risposte rapide"
+            "value" : "Risposte suggerite"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respostas rápidas"
+            "value" : "Respostas sugeridas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Respostas rápidas"
+            "value" : "Respostas sugeridas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hızlı yanıtlar"
+            "value" : "Önerilen yanıtlar"
           }
         }
       }
@@ -232790,7 +232790,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Patch test prima della prima visita"
+            "value" : "Patch test prima del primo appuntamento"
           }
         },
         "pt-BR" : {
@@ -235382,7 +235382,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Marquez le plan comme terminé, ou ajoutez des séances s'il continue."
+            "value" : "Marquez le programme comme terminé, ou ajoutez des séances s'il continue."
           }
         },
         "hi" : {
@@ -235652,7 +235652,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les séances faites avant de créer le plan ici. Elles comptent comme faites."
+            "value" : "Les séances faites avant de créer le programme ici. Elles comptent comme faites."
           }
         },
         "hi" : {
@@ -236372,7 +236372,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible de lire ce plan."
+            "value" : "Impossible de lire ce programme."
           }
         },
         "hi" : {
@@ -236462,7 +236462,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le plan n'a pas été enregistré. Réessayez."
+            "value" : "Le programme n'a pas été enregistré. Réessayez."
           }
         },
         "hi" : {
@@ -236732,7 +236732,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Actions du plan"
+            "value" : "Actions du programme"
           }
         },
         "hi" : {
@@ -236822,7 +236822,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ce plan n'est plus dans le dossier du client."
+            "value" : "Ce programme n'est plus dans le dossier du client."
           }
         },
         "hi" : {
@@ -236912,7 +236912,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan introuvable"
+            "value" : "Programme introuvable"
           }
         },
         "hi" : {
@@ -237002,7 +237002,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nom du plan (facultatif)"
+            "value" : "Nom du programme (facultatif)"
           }
         },
         "hi" : {
@@ -237182,7 +237182,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nouveau plan de soins"
+            "value" : "Nouveau programme de soins"
           }
         },
         "hi" : {
@@ -237362,7 +237362,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quelque chose à retenir sur ce plan"
+            "value" : "Quelque chose à retenir sur ce programme"
           }
         },
         "hi" : {
@@ -237722,7 +237722,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reprendre le plan"
+            "value" : "Reprendre le programme"
           }
         },
         "hi" : {
@@ -237812,7 +237812,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Enregistrer le plan"
+            "value" : "Enregistrer le programme"
           }
         },
         "hi" : {
@@ -238172,7 +238172,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Vous n'avez pas encore de prestations. Donnez un nom au plan."
+            "value" : "Vous n'avez pas encore de prestations. Donnez plutôt un nom au programme."
           }
         },
         "hi" : {
@@ -238982,7 +238982,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Avant le plan"
+            "value" : "Avant le programme"
           }
         },
         "hi" : {
@@ -239072,7 +239072,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrêter le plan"
+            "value" : "Arrêter le programme"
           }
         },
         "hi" : {
@@ -239252,7 +239252,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Arrêter ce plan ?"
+            "value" : "Arrêter ce programme ?"
           }
         },
         "hi" : {
@@ -239522,7 +239522,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan de soins"
+            "value" : "Programme de soins"
           }
         },
         "hi" : {
@@ -240788,7 +240788,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पता सेव करें"
+            "value" : "पता सहेजें"
           }
         },
         "id" : {
@@ -240878,7 +240878,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव हो गया"
+            "value" : "सहेज लिया गया"
           }
         },
         "id" : {
@@ -256580,7 +256580,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सिर्फ़ खाली फ़ील्ड भरता है: तकनीक, प्रोडक्ट और आपकी अपनी फ़ील्ड। जब तक आप सेव नहीं करते, कुछ सेव नहीं होता।"
+            "value" : "सिर्फ़ खाली फ़ील्ड भरता है: तकनीक, प्रोडक्ट और आपकी अपनी फ़ील्ड। जब तक आप नहीं सहेजते, कुछ भी सहेजा नहीं जाता।"
           }
         },
         "id" : {
@@ -272054,7 +272054,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aucun plan"
+            "value" : "Aucun programme"
           }
         },
         "hi" : {
@@ -272234,7 +272234,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Plan de soins"
+            "value" : "Programme de soins"
           }
         },
         "hi" : {
@@ -279530,7 +279530,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "पता सेव करें"
+            "value" : "पता सहेजें"
           }
         },
         "id" : {
@@ -279620,7 +279620,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सेव हो गया"
+            "value" : "सहेज लिया गया"
           }
         },
         "id" : {
