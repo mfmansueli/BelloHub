@@ -57,31 +57,38 @@ struct MailboxMatchingTests {
         #expect(rig.notifier.posts.count == 1, "announced once per item")
     }
 
-    @Test("A request names her by the phone she typed; with no match she chooses the client herself")
-    func requestByTypedPhoneOrChosen() async throws {
-        let rig = try await MailboxRig.make(withVisit: false)
+    @Test("SEC-04: her visit of the request's booking names her when the typed phone is hers; the phone alone, never")
+    func requestByVisitNeverByTypedPhone() async throws {
+        let rig = try await MailboxRig.make()
         defer { rig.cleanUp() }
         var ana = try #require(try await rig.vaultRepository().client(id: rig.clientID))
         ana.phoneE164 = "+5511981234410"
         _ = try await rig.vaultRepository().save(ana)
-        let typed: [String: Any] = ["request": "delete", "name": "Ana", "phone": "(11) 98123-4410"]
-        let stranger: [String: Any] = ["request": "copy", "name": "Who", "phone": "+44 7700 900000"]
+        let own: [String: Any] = ["request": "delete", "name": "Ana", "phone": "+55 11 98123-4410"]
+        let other: [String: Any] = ["request": "delete", "name": "Ana", "phone": "+44 7700 900000"]
+        let elsewhere: [String: Any] = ["request": "copy", "name": "Ana", "phone": "+5511981234410"]
         await rig.repository.setMailbox([
+            MailboxRig.item(try rig.keys.seal(own, kind: .datarequest, itemId: "dr-1"), kind: .datarequest, id: "dr-1"),
             MailboxRig.item(
-                try rig.keys.seal(typed, kind: .datarequest, itemId: "dr-1"), kind: .datarequest, id: "dr-1"
+                try rig.keys.seal(other, kind: .datarequest, itemId: "dr-2"), kind: .datarequest, id: "dr-2"
             ),
             MailboxRig.item(
-                try rig.keys.seal(stranger, kind: .datarequest, itemId: "dr-2"), kind: .datarequest, id: "dr-2"
+                try rig.keys.seal(elsewhere, kind: .datarequest, itemId: "dr-3"), kind: .datarequest, id: "dr-3",
+                bookingID: "bk-somebody-else"
             )
         ])
         await rig.start()
+        func message(_ id: String) -> MailboxMessage? { rig.mailbox.messages.first { $0.id == id } }
 
-        #expect(rig.mailbox.messages.first { $0.id == "dr-1" }?.match?.clientID == rig.clientID)
-        #expect(rig.mailbox.messages.first { $0.id == "dr-2" }?.match == nil)
+        #expect(message("dr-1")?.match?.clientID == rig.clientID)
+        #expect(message("dr-2")?.match == nil, "another number on her booking: no answer from here")
+        #expect(message("dr-2")?.numberMismatch == true)
+        #expect(message("dr-3")?.match == nil, "her number typed on somebody else's booking names nobody")
+        #expect(message("dr-3")?.likely == nil)
 
-        rig.mailbox.assign(messageID: "dr-2", to: rig.clientID)
+        rig.mailbox.assign(messageID: "dr-3", to: rig.clientID)
 
-        #expect(rig.mailbox.messages.first { $0.id == "dr-2" }?.match == MailboxClientMatch(clientID: rig.clientID))
+        #expect(message("dr-3")?.match == MailboxClientMatch(clientID: rig.clientID))
     }
 
     @Test("A check-in that came before its visit is named on a later sync")

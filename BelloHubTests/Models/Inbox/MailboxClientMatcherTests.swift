@@ -7,9 +7,9 @@
 import Foundation
 import Testing
 
-/// Naming the client of a sealed item: the visit of its booking first, then the booking's phone, then the phone the
-/// client typed (exact, or a unique ending when the country code is missing), then, for an older form only, a unique
-/// name. Anything unsure is nil.
+/// Naming the client of a sealed item (D82, SEC-03, SEC-04): only her own visit of the item's booking is sure; the
+/// booking's phone or an older form's name only makes a client likely, for her to confirm; a data request's typed
+/// phone has to be the client's number or the booking's, the same digits, or nobody is named.
 @Suite("MailboxClientMatcher")
 struct MailboxClientMatcherTests {
     private let ana = Client(id: UUID(), name: "Ana Costa", phoneE164: "+5511981234410", createdAt: TestClock.now)
@@ -25,61 +25,84 @@ struct MailboxClientMatcherTests {
         makeIncomingBooking(id: "bk-1", phone: phone)
     }
 
-    @Test("The visit of the item's booking names the client and the visit, the newest when the booking has several")
+    @Test("The visit of the item's booking is sure: the client and the visit, the newest when the booking has several")
     func byVisit() {
         let older = visit(for: ana, bookingID: "bk-1", daysFromNow: -8)
         let newer = visit(for: ana, bookingID: "bk-1", daysFromNow: -1)
-        let match = MailboxClientMatcher.match(
+        let finding = MailboxClientMatcher.find(
             bookingID: "bk-1", booking: nil, appointments: [older, newer, visit(for: bia, bookingID: "bk-2")],
             clients: [ana, bia]
         )
-        #expect(match == MailboxClientMatch(visit: newer))
-        #expect(match?.serviceName == newer.serviceName)
+        #expect(finding == MailboxClientFinding(match: MailboxClientMatch(visit: newer)))
+        #expect(finding.match?.serviceName == newer.serviceName)
     }
 
-    @Test("Without a visit, the booking's phone names her; a request whose phone is no client names nobody")
-    func byBookingPhone() {
-        #expect(MailboxClientMatcher.match(
+    @Test("Without a visit, the booking's phone only makes a client likely (D82); a phone that is no client, nobody")
+    func byBookingPhoneIsLikely() {
+        #expect(MailboxClientMatcher.find(
             bookingID: "bk-1", booking: booking(phone: "+55 11 97777-0007"), appointments: [], clients: [ana, bia]
-        ) == MailboxClientMatch(clientID: bia.id))
-        #expect(MailboxClientMatcher.match(
+        ) == MailboxClientFinding(likely: MailboxClientMatch(clientID: bia.id)))
+        #expect(MailboxClientMatcher.find(
             bookingID: "bk-1", name: "Ana Costa", booking: booking(phone: "+5511900000000"), appointments: [],
             clients: [ana, bia]
-        ) == nil, "a booking with no client never falls back to the name")
+        ) == MailboxClientFinding(), "a booking with no client never falls back to the name")
     }
 
-    @Test("A typed phone matches exactly, or by its ending without the country code when only one client ends so")
-    func byTypedPhone() {
-        func match(_ phone: String, clients: [Client]) -> MailboxClientMatch? {
-            MailboxClientMatcher.match(
-                bookingID: "", typedPhone: phone, booking: nil, appointments: [], clients: clients
+    @Test("SEC-03: an older form's name is never sure; it makes the only client with it likely, never one of two")
+    func byNameIsLikely() {
+        let accented = Client(id: UUID(), name: "Júlia Mendes", createdAt: TestClock.now)
+        let finding = MailboxClientMatcher.find(
+            bookingID: "gone", name: "julia mendes", booking: nil, appointments: [], clients: [ana, accented]
+        )
+        #expect(finding.match == nil)
+        #expect(finding.likely == MailboxClientMatch(clientID: accented.id))
+        let other = Client(id: UUID(), name: "Ana Costa", createdAt: TestClock.now)
+        #expect(MailboxClientMatcher.find(
+            bookingID: "gone", name: "Ana Costa", booking: nil, appointments: [], clients: [ana, other]
+        ) == MailboxClientFinding())
+    }
+
+    @Test("SEC-04: a typed phone alone names nobody, by its digits or by its ending")
+    func typedPhoneAloneNamesNobody() {
+        for typed in ["+55 (11) 98123-4410", "11 98123-4410", "+5511981234410"] {
+            #expect(MailboxClientMatcher.find(
+                bookingID: "", typedPhone: typed, booking: nil, appointments: [], clients: [ana, bia]
+            ) == MailboxClientFinding(), "\(typed)")
+        }
+    }
+
+    @Test("SEC-04: a request's typed phone counts only when it is the client's number or the booking's")
+    func typedPhoneMustAgree() {
+        let ownVisit = visit(for: ana, bookingID: "bk-1")
+        func find(_ typed: String, booking: IncomingBooking? = nil) -> MailboxClientFinding {
+            MailboxClientMatcher.find(
+                bookingID: "bk-1", typedPhone: typed, booking: booking, appointments: [ownVisit], clients: [ana, bia]
             )
         }
-        #expect(match("+55 (11) 98123-4410", clients: [ana, bia]) == MailboxClientMatch(clientID: ana.id))
-        #expect(match("11 98123-4410", clients: [ana, bia]) == MailboxClientMatch(clientID: ana.id))
-        #expect(match("4410", clients: [ana, bia]) == nil, "too short to be sure")
-        let twin = Client(id: UUID(), name: "Ana Twin", phoneE164: "+351981234410", createdAt: TestClock.now)
-        #expect(match("981234410", clients: [ana, twin]) == nil, "two numbers end the same")
-        #expect(match("", clients: [ana]) == nil)
+        #expect(find("+55 11 98123-4410").match == MailboxClientMatch(visit: ownVisit), "her number on file")
+        #expect(find("+5511900000001", booking: booking(phone: "+5511900000001")).match != nil, "the booking's number")
+        #expect(find("+5511977770007") == MailboxClientFinding(numberMismatch: true), "another client's number")
+        #expect(find("11981234410") == MailboxClientFinding(numberMismatch: true), "never by its ending")
+        let likely = MailboxClientMatcher.find(
+            bookingID: "bk-1", typedPhone: "+5511999999999", booking: booking(phone: "+5511977770007"),
+            appointments: [], clients: [ana, bia]
+        )
+        #expect(likely == MailboxClientFinding(numberMismatch: true), "a likely client is let go too")
     }
 
-    @Test("An older form's name matches only one client, ignoring case and accents; never two")
-    func byName() {
-        let accented = Client(id: UUID(), name: "Júlia Mendes", createdAt: TestClock.now)
-        #expect(MailboxClientMatcher.match(
-            bookingID: "gone", name: "julia mendes", booking: nil, appointments: [], clients: [ana, accented]
-        ) == MailboxClientMatch(clientID: accented.id))
-        let other = Client(id: UUID(), name: "Ana Costa", createdAt: TestClock.now)
-        #expect(MailboxClientMatcher.match(
-            bookingID: "gone", name: "Ana Costa", booking: nil, appointments: [], clients: [ana, other]
-        ) == nil)
+    @Test("The same phone: the same digits, both present")
+    func samePhone() {
+        #expect(MailboxClientMatcher.samePhone("+55 (11) 98123-4410", "+5511981234410"))
+        #expect(!MailboxClientMatcher.samePhone("11981234410", "+5511981234410"))
+        #expect(!MailboxClientMatcher.samePhone("", ""))
+        #expect(!MailboxClientMatcher.samePhone("+5511981234410", nil))
     }
 
     @Test("A visit of a client who is no longer on the phone does not count")
     func visitOfUnknownClient() {
         let stranger = Client(id: UUID(), name: "Gone", createdAt: TestClock.now)
         #expect(MailboxClientMatcher.match(
-            bookingID: "bk-1", booking: nil, appointments: [visit(for: stranger, bookingID: "bk-1")], clients: [ana]
+            bookingID: "bk-1", appointments: [visit(for: stranger, bookingID: "bk-1")], clients: [ana]
         ) == nil)
     }
 }

@@ -14599,6 +14599,186 @@
         }
       }
     },
+    "alerts.mailbox.likely" : {
+      "comment" : "Alerts, a client check-in, data request or health form that only looks like one of her clients (D82): the phone number on the booking or the name matches, nothing more. %@ is the client name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "يبدو أن هذا يخص %@. يتطابق رقم الهاتف أو الاسم فقط: يُرجى التأكد أولًا من أنه العميل الصحيح."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sieht nach %@ aus. Nur die Telefonnummer oder der Name stimmt überein: Prüfe zuerst, ob es die richtige Person ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looks like %@. Only the phone number or the name matches: check it's the right client first."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Looks like %@. Only the phone number or the name matches: check it's the right client first."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parece ser %@. Solo coincide el número de teléfono o el nombre: comprueba primero que sea el cliente correcto."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parece ser %@. Solo coincide el número de teléfono o el nombre: revisa primero que sea el cliente correcto."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parece ser %@. Solo coincide el número de teléfono o el nombre: revisa primero que sea el cliente correcto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "On dirait %@. Seuls le numéro de téléphone ou le nom correspondent : vérifiez d'abord qu'il s'agit du bon client."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह %@ लगता है। सिर्फ़ फ़ोन नंबर या नाम मेल खाता है: पहले जाँच लें कि यह सही क्लाइंट है।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sepertinya %@. Hanya nomor telepon atau namanya yang cocok: pastikan dulu itu klien yang benar."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sembra %@. Corrisponde solo il numero di telefono o il nome: controlla prima che sia il cliente giusto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parece ser %@. Só o número de telefone ou o nome coincide: confira se é o cliente certo antes."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Parece ser %@. Só o número de telefone ou o nome coincide: confirme primeiro se é o cliente certo."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ gibi görünüyor. Yalnızca telefon numarası veya ad eşleşiyor: önce doğru müşteri olduğunu kontrol edin."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.likely.confirm" : {
+      "comment" : "Alerts, button: she confirms the item is from the client it looks like (D82), so it can be filed in that record. %@ is the client name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "هذا يخص %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das ist %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It's %@"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "It's %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Es %@"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Es %@"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Es %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "C'est %@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह %@ है"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ini %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "È %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "É %@"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "É %@"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bu %@"
+          }
+        }
+      }
+    },
     "alerts.mailbox.openRecord" : {
       "comment" : "Button on a card from a client: open her client record.",
       "extractionState" : "manual",
@@ -15229,6 +15409,96 @@
         }
       }
     },
+    "alerts.mailbox.request.from" : {
+      "comment" : "Alerts, a data request that only looks like one of her clients: the line with the name and phone typed; the \"Looks like\" line follows. %1$@ is the name, %2$@ the phone.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من %1$@، %2$@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Von %1$@, %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %1$@, %2$@."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "From %1$@, %2$@."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ की ओर से।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dari %1$@, %2$@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da %1$@, %2$@."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gönderen: %1$@, %2$@."
+          }
+        }
+      }
+    },
     "alerts.mailbox.request.matched" : {
       "comment" : "Data request card: %1$@ the name and %2$@ the phone the client typed; the buttons below answer it.",
       "extractionState" : "manual",
@@ -15315,6 +15585,186 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Gönderen: %1$@, %2$@. Buradan yanıtlayın, ardından işlendi olarak işaretleyin."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.noClient" : {
+      "comment" : "Alerts, a data request no visit on the iPhone names a client for (a typed phone never names one, SEC-04): she chooses the client. %1$@ is the name typed, %2$@ the phone typed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من %1$@، %2$@. لا يوجد موعد على هذا الـ iPhone يحدد العميل: يُرجى اختيار العميل للرد."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Von %1$@, %2$@. Kein Termin auf diesem iPhone nennt die Person: Wähle die Person aus, um zu antworten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %1$@, %2$@. No visit on this iPhone names the client: choose the client to answer."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "From %1$@, %2$@. No visit on this iPhone names the client: choose the client to answer."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Ninguna cita en este iPhone indica el cliente: elige al cliente para responder."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Ninguna cita en este iPhone indica el cliente: elige al cliente para responder."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Ninguna cita en este iPhone indica el cliente: elige al cliente para responder."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Aucun rendez-vous sur cet iPhone n'indique le client : choisissez le client pour répondre."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ की ओर से। इस iPhone पर कोई विज़िट क्लाइंट नहीं बताती: जवाब देने के लिए क्लाइंट चुनें।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dari %1$@, %2$@. Tidak ada kunjungan di iPhone ini yang menyebut kliennya: pilih kliennya untuk menanggapi."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da %1$@, %2$@. Nessun appuntamento su questo iPhone indica il cliente: sceglilo per rispondere."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Nenhum agendamento neste iPhone indica o cliente: escolha o cliente para responder."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Nenhuma marcação neste iPhone indica o cliente: escolha o cliente para responder."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gönderen: %1$@, %2$@. Bu iPhone'daki hiçbir randevu müşteriyi belirtmiyor: yanıtlamak için müşteriyi seçin."
+          }
+        }
+      }
+    },
+    "alerts.mailbox.request.numberMismatch" : {
+      "comment" : "Alerts, a data request (copy or deletion) whose typed phone is not the number on the booking (SEC-04): the card offers no answer, only Mark as handled. %1$@ is the name typed, %2$@ the phone typed.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "من %1$@، %2$@. هذا الرقم ليس رقم الحجز، لذا لا يمكن إرسال أي شيء أو حذفه من هنا."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Von %1$@, %2$@. Diese Nummer ist nicht die der Buchung, deshalb kann von hier nichts gesendet oder gelöscht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "From %1$@, %2$@. This number is not the one on the booking, so nothing can be sent or deleted from here."
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "From %1$@, %2$@. This number is not the one on the booking, so nothing can be sent or deleted from here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Este número no es el de la reserva, así que desde aquí no se puede enviar ni borrar nada."
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Este número no es el de la reserva, así que desde aquí no se puede enviar ni borrar nada."
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Este número no es el de la reserva, así que desde aquí no se puede enviar ni borrar nada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Ce numéro n'est pas celui de la réservation : rien ne peut être envoyé ni supprimé d'ici."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ की ओर से। यह नंबर बुकिंग वाला नंबर नहीं है, इसलिए यहाँ से कुछ भी भेजा या मिटाया नहीं जा सकता।"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dari %1$@, %2$@. Nomor ini bukan nomor di pemesanan, jadi tidak ada yang bisa dikirim atau dihapus dari sini."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Da %1$@, %2$@. Questo numero non è quello della prenotazione, quindi da qui non si può inviare né eliminare nulla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Este número não é o do agendamento, então nada pode ser enviado ou apagado por aqui."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "De %1$@, %2$@. Este número não é o da marcação, por isso nada pode ser enviado ou apagado aqui."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Gönderen: %1$@, %2$@. Bu numara randevudaki numara değil, bu yüzden buradan hiçbir şey gönderilemez veya silinemez."
           }
         }
       }

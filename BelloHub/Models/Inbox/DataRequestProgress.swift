@@ -36,6 +36,9 @@ struct DataRequestProgress: Codable, Equatable, Sendable {
     /// D74: those of `serverDeletionIDs` the server refused for good (learned from the queue's outcome), until she
     /// tries again. Optional so a progress saved before still reads (nil: none refused).
     var failedDeletionIDs: [UUID]?
+    /// SEC-04: at the deletion the phone the client typed was her number on file, so "Tell {name}" can still use it
+    /// once she is gone from the phone. Optional so a progress saved before still reads (nil: not known, no Tell).
+    var typedPhoneOnFile: Bool?
 
     mutating func note(_ step: Step, at date: Date) {
         switch step {
@@ -47,8 +50,9 @@ struct DataRequestProgress: Codable, Equatable, Sendable {
 
     /// She deleted the client on this iPhone; `serverActions` are the queued server deletions (none when the server
     /// never had her).
-    mutating func noteDeletion(at date: Date, serverActions: [UUID]) {
+    mutating func noteDeletion(at date: Date, serverActions: [UUID], typedPhoneOnFile: Bool = false) {
         deletedAt = date
+        self.typedPhoneOnFile = typedPhoneOnFile
         serverDeletionIDs = serverActions.isEmpty ? nil : serverActions
         failedDeletionIDs = nil
     }

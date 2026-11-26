@@ -19,16 +19,16 @@ struct MailboxCheckinCard: View {
     @State private var confirmsHandled = false
 
     var body: some View {
-        if case .checkin(let id, let feeling, let note, let photo, let who) = item {
+        if case .checkin(let id, let feeling, let note, let photo, let who, let likely) = item {
             AlertCard(
                 icon: .chat, tone: feeling.needsAttention ? .rose : .sage,
                 title: Text("alerts.mailbox.checkin.title"),
-                message: Text(verbatim: lines([whoText(who), feelingText(feeling), quoted(note)])),
+                message: Text(verbatim: lines([whoText(who, likely: likely), feelingText(feeling), quoted(note)])),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     if let photo { checkinPhoto(photo, id: id) }
-                    actions(id: id, feeling: feeling, who: who)
+                    actions(id: id, feeling: feeling, who: who, likely: likely)
                 }
             }
         }
@@ -37,7 +37,9 @@ struct MailboxCheckinCard: View {
     // MARK: - Actions
 
     @ViewBuilder
-    private func actions(id: String, feeling: MailboxAlerts.Feeling, who: MailboxAlerts.Who?) -> some View {
+    private func actions(
+        id: String, feeling: MailboxAlerts.Feeling, who: MailboxAlerts.Who?, likely: MailboxAlerts.Who?
+    ) -> some View {
         if let who {
             if feeling.needsAttention {
                 Button {
@@ -62,6 +64,8 @@ struct MailboxCheckinCard: View {
                 .buttonStyle(.belloTertiary)
                 .accessibilityIdentifier("alerts.mailbox.\(id).openRecord")
             }
+        } else if let likely {
+            MailboxLikelyClient(itemID: id, likely: likely, isForm: false, onAction: onAction)
         } else {
             Button { onAction(.chooseClient(itemID: id, isForm: false)) } label: {
                 Text("alerts.mailbox.chooseClient")
@@ -122,7 +126,8 @@ struct MailboxCheckinCard: View {
 
     // MARK: - Words
 
-    private func whoText(_ who: MailboxAlerts.Who?) -> String {
+    private func whoText(_ who: MailboxAlerts.Who?, likely: MailboxAlerts.Who?) -> String {
+        if who == nil, let likely { return MailboxLikelyClient.line(likely, locale: locale) }
         guard let who else {
             return LocalizedStringResource("alerts.mailbox.who.unknown", defaultValue: "Not linked to a client yet.")
                 .resolved(in: locale)

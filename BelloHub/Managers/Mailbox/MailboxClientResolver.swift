@@ -14,19 +14,20 @@ struct MailboxClientResolver {
 
     private static let anyTime = DateInterval(start: Date(timeIntervalSince1970: 0), end: .distantFuture)
 
-    /// Nil when nothing is sure, or the vault is closed.
-    func match(bookingID: String, typedPhone: String? = nil, name: String? = nil) async throws -> MailboxClientMatch? {
-        guard let repository = vault.repository else { return nil }
-        return MailboxClientMatcher.match(
+    /// `bookingID` is the one the server tied to the item (SEC-03). Nothing found while the vault is closed.
+    func find(bookingID: String, typedPhone: String? = nil, name: String? = nil) async throws -> MailboxClientFinding {
+        guard let repository = vault.repository else { return MailboxClientFinding() }
+        return MailboxClientMatcher.find(
             bookingID: bookingID, typedPhone: typedPhone, name: name, booking: bookings.snapshot.booking(id: bookingID),
             appointments: try await repository.loadAppointments(in: Self.anyTime),
             clients: try await repository.allClients()
         )
     }
 
-    /// Whose a check-in or a request is: the visit of its booking, or the phone the client typed.
-    func match(for message: MailboxMessage) async throws -> MailboxClientMatch? {
+    /// Whose a check-in or a request is: the visit of its booking for sure, else who it looks like; a request's typed
+    /// phone has to agree (SEC-04).
+    func find(for message: MailboxMessage) async throws -> MailboxClientFinding {
         let typedPhone: String? = if case .dataRequest(_, _, let phone, _) = message.content { phone } else { nil }
-        return try await match(bookingID: message.bookingId, typedPhone: typedPhone)
+        return try await find(bookingID: message.bookingId, typedPhone: typedPhone)
     }
 }

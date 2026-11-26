@@ -178,10 +178,10 @@ struct AlertsContentView: View {
                 clientID: clientID, startsAt: nil,
                 prefill: NewAppointmentPrefill(serviceID: serviceID, visitType: .reactionCheck)
             )
-        case .message(let clientID):
-            agendaSheet = .clientMessage(ClientMessageRequest(clientID: clientID, kind: .general))
+        case let .message(id): agendaSheet = .clientMessage(ClientMessageRequest(clientID: id, kind: .general))
         case .exportData(let clientID): recordSheet = .exportRecord(clientID: clientID)
         case .chooseClient(let itemID, let isForm): clientChoice = ClientChoice(itemID: itemID, isForm: isForm)
+        case let .confirmClient(id, client, isForm): viewModel.choose(clientID: client, for: id, isForm: isForm)
         }
     }
 

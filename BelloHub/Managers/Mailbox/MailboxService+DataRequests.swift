@@ -17,9 +17,10 @@ extension MailboxService {
     }
 
     /// She deleted the client from the request's card; `serverActions` are the queued server deletions (D74).
-    func noteDeletion(itemID: String, serverActions: [UUID]) {
+    /// `typedPhoneOnFile`: the number the client typed was her number on file (SEC-04), so Tell can still use it.
+    func noteDeletion(itemID: String, serverActions: [UUID], typedPhoneOnFile: Bool = false) {
         var progress = dataRequests[itemID] ?? DataRequestProgress()
-        progress.noteDeletion(at: currentDate(), serverActions: serverActions)
+        progress.noteDeletion(at: currentDate(), serverActions: serverActions, typedPhoneOnFile: typedPhoneOnFile)
         dataRequests[itemID] = progress
         persist()
     }

@@ -119,6 +119,14 @@ final class AlertsViewModel {
         inbox?.markAttemptSeen(id: id)
     }
 
+    /// Her clients' numbers on file, the only ones a data request's answer goes to (SEC-04).
+    private var clientPhones: [UUID: String] {
+        Dictionary(
+            source.service.clients.compactMap { client in client.phoneE164.map { (client.id, $0) } },
+            uniquingKeysWith: { first, _ in first }
+        )
+    }
+
     /// Her clients by phone, to match what the server knows only by phone.
     private var clientIDsByPhone: [String: UUID] {
         Dictionary(
@@ -133,7 +141,7 @@ final class AlertsViewModel {
         guard let mailbox else { return .empty }
         return MailboxAlerts.make(
             messages: mailbox.messages, undecryptable: mailbox.undecryptable, imports: mailbox.imports,
-            clientNames: clientNames
+            clientNames: clientNames, clientPhones: clientPhones
         )
     }
 
@@ -209,7 +217,7 @@ final class AlertsViewModel {
     }
 
     func keepAsync(_ item: MailboxAlerts.Item) async {
-        guard keepingID == nil, case .checkin(let id, _, _, let photo, let match) = item, let who = match,
+        guard keepingID == nil, case .checkin(let id, _, _, let photo, let match, _) = item, let who = match,
               let message = mailbox?.messages.first(where: { $0.id == id }), let repository = vault?.repository
         else { return }
         keepingID = id

@@ -25,4 +25,6 @@ enum MailboxAlertAction: Equatable, Sendable {
     case exportData(clientID: UUID)
     /// Nothing named the client: she picks her. A health form is then put into that record.
     case chooseClient(itemID: String, isForm: Bool)
+    /// D82: she confirms the client the item looked like; a health form is then put into that record.
+    case confirmClient(itemID: String, clientID: UUID, isForm: Bool)
 }

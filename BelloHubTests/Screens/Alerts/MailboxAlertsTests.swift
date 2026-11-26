@@ -99,6 +99,41 @@ struct MailboxAlertsTests {
         #expect(who.firstName == "Ana")
     }
 
+    @Test("D82, SEC-04: a likely client is offered apart from a sure one; a number that does not agree names nobody")
+    func likelyAndMismatch() {
+        let ana = UUID()
+        var looksLike = checkin("ck-1", minutesAgo: 5)
+        looksLike.likely = MailboxClientMatch(clientID: ana)
+        var request = MailboxMessage(
+            id: "dr-1", bookingId: "bk-2",
+            content: .dataRequest(request: "copy", name: "Ana", phone: "+5511900000000", note: nil),
+            receivedAt: TestClock.now, submittedAt: nil
+        )
+        request.numberMismatch = true
+        var sure = request
+        sure = MailboxMessage(
+            id: "dr-2", bookingId: "bk-1", content: request.content, receivedAt: TestClock.now, submittedAt: nil
+        )
+        sure.match = MailboxClientMatch(clientID: ana)
+
+        let alerts = MailboxAlerts.make(
+            messages: [looksLike, request, sure], undecryptable: [], imports: [], clientNames: [ana: "Ana Costa"],
+            clientPhones: [ana: "+5511981234410"]
+        )
+
+        let who = MailboxAlerts.Who(clientID: ana, name: "Ana Costa", phoneE164: "+5511981234410")
+        #expect(alerts.items[0] == .checkin(
+            id: "ck-1", feeling: .irritated, note: "Red", photo: nil, who: nil, likely: who
+        ))
+        #expect(alerts.items.contains(.dataRequest(
+            id: "dr-1", isDeletion: false, name: "Ana", phone: "+5511900000000", note: nil, who: nil,
+            numberMismatch: true
+        )))
+        #expect(alerts.items.contains(.dataRequest(
+            id: "dr-2", isDeletion: false, name: "Ana", phone: "+5511900000000", note: nil, who: who
+        )), "Tell writes to her number on file, not the typed one")
+    }
+
     @Test("Each imported form is its own card with the client's name, oldest first")
     func importedForms() {
         let ana = UUID()
@@ -171,7 +206,7 @@ struct MailboxAlertsTests {
         let viewModel = makeAlerts(vault: rig.inbox.vault, mailbox: rig.mailbox)
         viewModel.start()
         await Wait.untilMain {
-            if case .checkin(_, _, _, _, let who)? = viewModel.mailboxAlerts.items.first { return who != nil }
+            if case .checkin(_, _, _, _, let who, _)? = viewModel.mailboxAlerts.items.first { return who != nil }
             return false
         }
         let item = try #require(viewModel.mailboxAlerts.items.first)
@@ -207,7 +242,7 @@ struct MailboxAlertsTests {
         )
         viewModel.start()
         await Wait.untilMain {
-            if case .checkin(_, _, _, _, let who)? = viewModel.mailboxAlerts.items.first { return who != nil }
+            if case .checkin(_, _, _, _, let who, _)? = viewModel.mailboxAlerts.items.first { return who != nil }
             return false
         }
         let item = try #require(viewModel.mailboxAlerts.items.first)

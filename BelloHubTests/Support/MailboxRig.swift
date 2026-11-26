@@ -94,9 +94,10 @@ struct MailboxRig {
         try keys.seal(Self.intake(), kind: .intake, itemId: Self.itemID)
     }
 
-    /// The server's listing of one item for `bk-1`, with its envelope or (nil) kept in Storage.
+    /// The server's listing of one item (for `bk-1` unless told), with its envelope or (nil) kept in Storage.
     static func item(
-        _ envelope: SealedEnvelope?, kind: MailboxKind = .intake, id: String = itemID, storagePath: String? = nil
+        _ envelope: SealedEnvelope?, kind: MailboxKind = .intake, id: String = itemID, storagePath: String? = nil,
+        bookingID: String = bookingID
     ) -> MailboxItem {
         MailboxItem(
             id: id, kind: kind, bookingId: bookingID, keyId: envelope?.keyId, sizeBytes: 900,
