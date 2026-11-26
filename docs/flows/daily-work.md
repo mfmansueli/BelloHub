@@ -47,7 +47,7 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
 States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
 Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid.
-Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance; `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title. Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
+Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title. Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
 
 ### 2.6 This week  (Calendar/WeekGlance/)
 Reached from: Calendar toolbar sparkle; Home (`AgendaRoute.weekGlance`).
@@ -265,7 +265,7 @@ Taps from Home / appointment / client: - / 1 (plan row) / 1 (plan card) or 2 (me
 | Book session n | New appointment with service, plan and day (a past day opens today) | yes | 🔧 | 15bdb651 |
 | ... menu: Mark as finished / Stop plan (confirmation) / Resume plan | stores the ending (`SessionPlanRules.ended/resumed`) | yes | 🔧 | 15bdb651: an ended plan sends no reminder and is not offered when booking; its visits stay |
 States: loading / error - `VisitStateView` with Try again; missing plan - "Plan not found"; save error - inline with Dismiss; saved - "Saved" until the next edit; all done / ended - info notice with its one action.
-Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can); Export all (PRIV-04) has no plans yet.
+Friction: Edit appointment cannot move a visit into or out of a plan (New appointment and the visit form can) (🔧 w5-japp1 ac80c307, FT-02: the same plan picker in Edit appointment); Export all (PRIV-04) has no plans yet (FT-02 rest, Managers/Export: J-app2's files).
 Copy issues: 15bdb651 ("Skin barrier repair" prompt replaced by "Legs, spring"; tr and ar titles without a clinical word); copywriter review pending (docs/agent-notes/w4-plans.md).
 
 ## Visit record flow
@@ -306,7 +306,7 @@ Next step shown: "Take photo", then "Save photo" / "Retake" (`CameraStepView.swi
 | Flash toggle | (`:109`) | yes | ✅ | |
 | Show previous photo + How visible | overlay of the last photo (`:130-145`) | yes | ✅ | |
 | Who can see this photo | visibility, consent-gated (`:163`) | yes | 🟡 | "needs the client's photo consent, which is not signed yet" with no way to record it |
-| Denied: Open Settings / Back | Settings / form (`:207-213`) | partly | 🟡 | RT-13: coming back from Settings needs a relaunch; the text does not say the visit is kept as a draft |
+| Denied: Open Settings / Back | Settings / form (`:207-213`) | yes | 🔧 | RT-13 w5-japp1 daed268c: the permission is read again when she comes back; Open Settings saves the visit first and the text says it stays as a draft even if Bello Hub restarts |
 | No camera: message | form back | yes | ✅ | |
 States: as above. Copy issues: "Bello" brand (see 5.5).
 

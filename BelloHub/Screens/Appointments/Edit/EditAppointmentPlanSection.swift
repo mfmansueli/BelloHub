@@ -17,6 +17,7 @@ struct EditAppointmentPlanSection: View {
             Section {
                 Picker(selection: $viewModel.sessionPlanID) {
                     Text("newAppointment.plan.none").tag(UUID?.none)
+                        .accessibilityIdentifier("appointmentEdit.plan.none")
                     ForEach(viewModel.planChoices) { choice in
                         Text(verbatim: label(choice)).tag(UUID?.some(choice.id))
                     }
