@@ -5,6 +5,7 @@
 
 @testable import BelloHub
 import Foundation
+import SwiftUI
 import Testing
 
 @Suite("NotificationRoute")
@@ -56,6 +57,7 @@ struct NotificationRouteTests {
     }
 
     @Test("A check-in reminder set from a note opens that note over the client's record (JOURNEY-14)")
+    @MainActor
     func checkInReminderOpensTheNote() {
         let client = UUID(), note = UUID()
         let planned = PlannedNotification(
