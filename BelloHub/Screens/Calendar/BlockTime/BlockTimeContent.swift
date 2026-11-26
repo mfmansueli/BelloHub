@@ -101,14 +101,20 @@ struct BlockTimeContent: View {
                 }
                 SectionHeader(title: "blockTime.section.days")
                 rangeToggle
-                if viewModel.usesRange { rangePickers } else { daysChips }
+                if viewModel.usesRange {
+                    BlockTimeRangePickers(viewModel: viewModel, formatters: formatters)
+                } else {
+                    daysChips
+                }
                 SectionHeader(title: "blockTime.section.how")
                 scopeSection
                 SectionHeader(title: "blockTime.section.reason")
                 Text("blockTime.reason.private")
                     .font(Typography.meta).foregroundStyle(Palette.ink2).padding(.bottom, Spacing.sm)
                 reasonChips
-                if !viewModel.affectedVisits.isEmpty { visitsSection }
+                if !viewModel.affectedVisits.isEmpty {
+                    BlockTimeVisitsSection(viewModel: viewModel, formatters: formatters)
+                }
             }
             .padding(.horizontal, Spacing.gutter)
             .padding(.bottom, Spacing.lg)
@@ -137,41 +143,6 @@ struct BlockTimeContent: View {
         .frame(minHeight: Spacing.touchTarget)
         .padding(.bottom, Spacing.sm)
         .accessibilityIdentifier("blockTime.rangeToggle")
-    }
-
-    private var rangePickers: some View {
-        VStack(spacing: 0) {
-            DatePicker(
-                selection: Binding(
-                    get: { viewModel.rangeStart }, set: { viewModel.setRange(start: $0, end: viewModel.rangeEnd) }
-                ),
-                displayedComponents: .date
-            ) { Text("blockTime.from").font(Typography.body).foregroundStyle(Palette.ink) }
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("blockTime.rangeFrom")
-            Divider().overlay(Palette.hairline)
-            DatePicker(
-                selection: Binding(
-                    get: { viewModel.rangeEnd }, set: { viewModel.setRange(start: viewModel.rangeStart, end: $0) }
-                ),
-                in: viewModel.rangeStart...,
-                displayedComponents: .date
-            ) { Text("blockTime.until").font(Typography.body).foregroundStyle(Palette.ink) }
-            .frame(minHeight: Spacing.touchTarget)
-            .accessibilityIdentifier("blockTime.rangeUntil")
-            Text(LocalizedStringResource(
-                "blockTime.range.count", defaultValue: "\(viewModel.chosenDays.count) days"
-            ).localized(in: locale))
-            .font(Typography.meta).foregroundStyle(Palette.ink2)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.vertical, Spacing.sm)
-            .accessibilityIdentifier("blockTime.rangeCount")
-        }
-        .environment(\.timeZone, formatters.timeZone)
-        .environment(\.calendar, formatters.calendar)
-        .tint(Palette.roseText)
-        .padding(.horizontal, Spacing.md)
-        .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
     }
 
     private var scopeSection: some View {
@@ -232,59 +203,6 @@ struct BlockTimeContent: View {
                 .accessibilityIdentifier("blockTime.reason.\(option.rawValue)")
             }
         }
-    }
-
-    private var visitsSection: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SectionHeader(title: "blockTime.section.visits")
-            VStack(spacing: 0) {
-                ForEach(Array(viewModel.affectedVisits.enumerated()), id: \.element.id) { index, visit in
-                    if index > 0 { Divider().overlay(Palette.hairline) }
-                    visitRow(visit, index: index)
-                }
-            }
-            .background(Palette.surface, in: RoundedRectangle(cornerRadius: Radius.tile, style: .continuous))
-            VStack(spacing: Spacing.sm) {
-                ChoiceCard(
-                    title: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.title", defaultValue: "Keep them for now", locale: locale
-                    )),
-                    subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.keep.subtitle", defaultValue: "The visits stay booked. You decide later.",
-                        locale: locale
-                    )),
-                    isSelected: viewModel.visitChoice == .keep, identifier: "blockTime.choice.keep"
-                ) { viewModel.visitChoice = .keep }
-                ChoiceCard(
-                    title: String(localized: LocalizedStringResource(
-                        "blockTime.choice.cancel.title", defaultValue: "Cancel and invite to rebook", locale: locale
-                    )),
-                    subtitle: String(localized: LocalizedStringResource(
-                        "blockTime.choice.cancel.subtitle",
-                        defaultValue: "Cancelled by you, so it never counts against a client.", locale: locale
-                    )),
-                    isSelected: viewModel.visitChoice == .cancelAndInvite,
-                    identifier: "blockTime.choice.cancelAndInvite"
-                ) { viewModel.visitChoice = .cancelAndInvite }
-            }
-            .padding(.top, Spacing.row)
-        }
-    }
-
-    private func visitRow(_ visit: Appointment, index: Int) -> some View {
-        HStack(spacing: Spacing.row) {
-            Avatar(name: viewModel.clientName(for: visit), id: visit.clientID.uuidString, size: 40)
-            VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(verbatim: viewModel.clientName(for: visit))
-                    .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(visit.serviceName) · \(formatters.dateTime(visit.startsAt))")
-                    .font(Typography.meta).foregroundStyle(Palette.ink2)
-            }
-            Spacer(minLength: 0)
-        }
-        .padding(Spacing.md)
-        .accessibilityElement(children: .combine)
-        .accessibilityIdentifier("blockTime.visit.\(index)")
     }
 
     private var saveBar: some View {

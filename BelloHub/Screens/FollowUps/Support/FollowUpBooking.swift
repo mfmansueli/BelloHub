@@ -10,6 +10,8 @@ import Foundation
 /// due one was removed or switched off.
 enum FollowUpBooking {
     static func sheet(for item: FollowUpItem) -> AgendaSheet {
-        .newAppointment(clientID: item.clientID, startsAt: nil, prefill: NewAppointmentPrefill(serviceID: item.serviceID))
+        .newAppointment(
+            clientID: item.clientID, startsAt: nil, prefill: NewAppointmentPrefill(serviceID: item.serviceID)
+        )
     }
 }

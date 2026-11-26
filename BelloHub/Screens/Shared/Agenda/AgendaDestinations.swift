@@ -36,26 +36,38 @@ extension View {
 
     /// Presents the sheet an `AgendaSheet` names.
     func agendaSheet(item: Binding<AgendaSheet?>) -> some View {
-        sheet(item: item) { sheet in
-            switch sheet {
-            case .newAppointment(let clientID, let startsAt, let prefill):
-                NewAppointmentView(clientID: clientID, startsAt: startsAt, prefill: prefill)
-            case .reschedule(let id): RescheduleView(appointmentID: id)
-            case .editAppointment(let id):
-                // "Change time" hands over to Reschedule: one sheet at a time.
-                EditAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
-            case .cancel(let id):
-                // "Reschedule instead" hands over to Reschedule: one sheet at a time (WORK-09).
-                CancelAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
-            case .message(let id, let suggested): MessageClientView(appointmentID: id, suggested: suggested)
-            case .noShowMark(let id): NoShowMarkView(appointmentID: id)
-            case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
-            case .runningLate(let id): RunningLateView(appointmentID: id)
-            case .blockTime(let day): BlockTimeView(day: day)
-            case .editBlock(let block): BlockTimeView(day: nil, editing: block)
-            case .blockList: BlockListView()
-            case .clientMessage(let request): ClientMessageView(request: request)
-            }
+        sheet(item: item) { sheet in agendaSheetContent(sheet, item: item) }
+    }
+
+    /// The visit's own sheets; the rest in `otherAgendaSheet` (two switches keep each one readable).
+    @ViewBuilder
+    private func agendaSheetContent(_ sheet: AgendaSheet, item: Binding<AgendaSheet?>) -> some View {
+        switch sheet {
+        case .newAppointment(let clientID, let startsAt, let prefill):
+            NewAppointmentView(clientID: clientID, startsAt: startsAt, prefill: prefill)
+        case .reschedule(let id): RescheduleView(appointmentID: id)
+        case .editAppointment(let id):
+            // "Change time" hands over to Reschedule: one sheet at a time.
+            EditAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
+        case .cancel(let id):
+            // "Reschedule instead" hands over to Reschedule: one sheet at a time (WORK-09).
+            CancelAppointmentView(appointmentID: id) { item.wrappedValue = .reschedule(appointmentID: id) }
+        case .message(let id, let suggested): MessageClientView(appointmentID: id, suggested: suggested)
+        case .noShowMark(let id): NoShowMarkView(appointmentID: id)
+        default: otherAgendaSheet(sheet)
+        }
+    }
+
+    @ViewBuilder
+    private func otherAgendaSheet(_ sheet: AgendaSheet) -> some View {
+        switch sheet {
+        case .beforeYouStart(let id): BeforeYouStartView(appointmentID: id)
+        case .runningLate(let id): RunningLateView(appointmentID: id)
+        case .blockTime(let day): BlockTimeView(day: day)
+        case .editBlock(let block): BlockTimeView(day: nil, editing: block)
+        case .blockList: BlockListView()
+        case .clientMessage(let request): ClientMessageView(request: request)
+        default: EmptyView()
         }
     }
 }

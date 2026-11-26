@@ -108,7 +108,9 @@ struct BlockListContent: View {
         let dayStart = viewModel.days.start(of: block.startsAt)
         let wholeDay = block.startsAt == dayStart && block.endsAt >= viewModel.days.adding(days: 1, to: dayStart)
         let span = wholeDay
-            ? String(localized: LocalizedStringResource("blockList.allDay", defaultValue: "All day", locale: formatters.locale))
+            ? String(localized: LocalizedStringResource(
+                "blockList.allDay", defaultValue: "All day", locale: formatters.locale
+            ))
             : (block.startsAt..<block.endsAt).formatted(
                 Date.IntervalFormatStyle(locale: formatters.locale, calendar: formatters.calendar,
                                          timeZone: formatters.timeZone).hour().minute()

@@ -10,8 +10,8 @@ import Foundation
 /// a choice of one of her fields created without leaving the visit. "Use only this time" writes it into this record;
 /// "Save to reuse" also keeps it in its own list (techniques, reactions and aftercare in her saved options, products in
 /// her product list, a field's answers and choices in her template). The same name with other spaces or letter case is
-/// the existing one, never a second (`OptionNameRules`). A save for reuse that fails says so (`Failure.reuse`, WORK-19):
-/// the answer stays in this visit, only the list did not keep it.
+/// the existing one, never a second (`OptionNameRules`). A save for reuse that fails says so (`Failure.reuse`,
+/// WORK-19): the answer stays in this visit, only the list did not keep it.
 extension TreatmentFlowViewModel {
     /// The quick answers a written field offers: her profession's (or her template's) first, then the ones she saved
     /// for this kind of answer (techniques, reactions, aftercare), each once.

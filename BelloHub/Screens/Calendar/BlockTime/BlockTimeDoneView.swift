@@ -5,9 +5,9 @@
 
 import SwiftUI
 
-/// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (one list,
-/// one tap per chat, each row saying when its chat was opened: WORK-14), and a notice for visits that were kept or could
-/// not be cancelled.
+/// What the Block time sheet shows once the time is closed: a seal, the clients whose visits were cancelled (one
+/// list, one tap per chat, each row saying when its chat was opened: WORK-14), and a notice for visits that were kept
+/// or could not be cancelled.
 struct BlockTimeDoneView: View {
     let outcome: BlockTimeViewModel.Outcome
     let formatters: Formatters

@@ -142,7 +142,8 @@ final class CancelAppointmentViewModel {
     /// server knows; the waitlist screen then holds the time for whoever she picks.
     private func waitlistOffer(for done: Done, visit: VisitContext, now: Date) -> Done {
         guard let sync, setup.setup.slug != nil,
-              let freed = WaitlistBoard.freedTime(by: visit.appointment, clientName: visit.client.name) else { return done }
+              let freed = WaitlistBoard.freedTime(by: visit.appointment, clientName: visit.client.name)
+        else { return done }
         let board = WaitlistBoard.make(snapshot: sync.snapshot, timeZone: business.timeZone, now: now, freed: freed)
         var offered = done
         offered.waiting = board.offerable.count

@@ -97,7 +97,8 @@ struct WaitlistBoardTests {
     @Test("A visit with no service frees nothing the waitlist can take")
     func noServiceNoOffer() {
         let visit = Appointment(
-            clientID: UUID(), serviceName: "Walk-in", startsAt: TestClock.now, endsAt: TestClock.now, createdAt: TestClock.now
+            clientID: UUID(), serviceName: "Walk-in", startsAt: TestClock.now, endsAt: TestClock.now,
+            createdAt: TestClock.now
         )
         #expect(WaitlistBoard.freedTime(by: visit, clientName: "Ana") == nil)
     }

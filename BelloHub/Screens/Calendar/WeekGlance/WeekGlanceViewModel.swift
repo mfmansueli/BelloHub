@@ -87,32 +87,18 @@ final class WeekGlanceViewModel {
             let week = weekInterval
             let visits = try await appointments.appointments(in: week)
             let blocks = try await timeBlocks.blocks(in: week)
-            var shortest = 60
-            var everyone: [Appointment] = []
-            var clients: [Client] = []
-            var marks: [RecordMark] = []
-            var services: [Service] = []
-            if let repository = vault.repository {
-                services = try await repository.services()
-                shortest = services.filter(\.isActive).map(\.durationMinutes).min() ?? 60
-                clients = try await repository.allClients()
-                let history = DateInterval(
-                    start: Date(timeIntervalSince1970: 0), end: week.end.addingTimeInterval(31_536_000)
-                )
-                everyone = try await appointments.appointments(in: history)
-                marks = try await repository.recordMarks()
-            }
+            let vaultData = try await readVault(until: week.end)
             summary = WeekSummary.make(
                 WeekSummary.Input(
                     now: now(), settings: bookingSetup.availability.inTimeZone(days.calendar.timeZone),
                     appointments: visits, blocks: blocks,
-                    shortestServiceMinutes: shortest, weekOf: shownDay
+                    shortestServiceMinutes: vaultData.shortestServiceMinutes, weekOf: shownDay
                 ),
                 days: days
             )
             notReturnedCount = FollowUpPlanner.winBack(
-                clients: clients, appointments: everyone, services: services, marks: marks, now: now(),
-                calendar: days.calendar
+                clients: vaultData.clients, appointments: vaultData.everyone, services: vaultData.services,
+                marks: vaultData.marks, now: now(), calendar: days.calendar
             ).count
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
@@ -120,5 +106,29 @@ final class WeekGlanceViewModel {
                 defaultValue: "We could not read your week. Check that your iPhone is unlocked and try again."
             ))
         }
+    }
+
+    // MARK: - Vault
+
+    /// What the week's numbers need from the vault: her services (the shortest active one sizes the open slots), and
+    /// every client, visit and record mark for "not back". Empty without a vault.
+    private struct VaultData {
+        var shortestServiceMinutes = 60
+        var everyone: [Appointment] = []
+        var clients: [Client] = []
+        var marks: [RecordMark] = []
+        var services: [Service] = []
+    }
+
+    private func readVault(until end: Date) async throws -> VaultData {
+        guard let repository = vault.repository else { return VaultData() }
+        var data = VaultData()
+        data.services = try await repository.services()
+        data.shortestServiceMinutes = data.services.filter(\.isActive).map(\.durationMinutes).min() ?? 60
+        data.clients = try await repository.allClients()
+        let history = DateInterval(start: Date(timeIntervalSince1970: 0), end: end.addingTimeInterval(31_536_000))
+        data.everyone = try await appointments.appointments(in: history)
+        data.marks = try await repository.recordMarks()
+        return data
     }
 }

@@ -14,24 +14,6 @@ import Observation
 @MainActor
 @Observable
 final class BlockTimeViewModel {
-    /// What a finished block did, for the confirmation.
-    struct Outcome: Equatable {
-        var blockedDays: Int
-        /// The visits cancelled, so each client can be told.
-        var cancelled: [Appointment]
-        /// Visits that could not be cancelled (the block itself was saved).
-        var failedCancellations: Int
-        /// The visits that stay booked inside the blocked time.
-        var kept: [Appointment]
-    }
-
-    enum Phase: Equatable {
-        case editing
-        case done(Outcome)
-        /// The block she opened was removed (edit mode).
-        case removed
-    }
-
     private(set) var phase = Phase.editing
     private(set) var candidateDays: [Date] = []
     private(set) var selectedDays: Set<Date>
@@ -51,13 +33,6 @@ final class BlockTimeViewModel {
     private(set) var opened: Set<UUID> = []
     /// Neither WhatsApp nor Messages could open: the text waits in the share card.
     private(set) var share: SharePayload?
-
-    /// "Whole day" or "Some hours" of the segmented control.
-    enum ScopeChoice: String, CaseIterable, Identifiable {
-        case wholeDay
-        case someHours
-        var id: String { rawValue }
-    }
 
     static let candidateDayCount = 14
     /// The longest stretch "Several days in a row" closes in one go (a long holiday, a leave).
@@ -334,8 +309,8 @@ final class BlockTimeViewModel {
             localization: business.localization, formatters: business.messageFormatters
         )
         let outcome = await messages.send(
-            text: text, to: client.id, phoneE164: client.phoneE164, template: AppointmentMessageKind.cancelled.logTemplate,
-            preferred: business.preferredChannel, now: now()
+            text: text, to: client.id, phoneE164: client.phoneE164,
+            template: AppointmentMessageKind.cancelled.logTemplate, preferred: business.preferredChannel, now: now()
         )
         opened.insert(visit.id)
         if case .needsShareSheet(let shared) = outcome { share = SharePayload(text: shared) } else { share = nil }
