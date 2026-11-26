@@ -172,12 +172,20 @@ export function useDocumentTitle(title: string | null): void {
   }, [title]);
 }
 
+/** The brand line, then the accessibility statement (EAA: every client page reaches it, wave 5 AX-S, D95). */
 export function Footer(): JSX.Element {
   const t = useT();
   return (
-    <div class="by">
-      <BrandMark />
-      <span>{t('common.by')}</span>
-    </div>
+    <>
+      <div class="by">
+        <BrandMark />
+        <span>{t('common.by')}</span>
+      </div>
+      <p class="center">
+        <Link to={{ kind: 'accessibility' }} class="link-button" testId="footer-accessibility">
+          {t('info.link.accessibility')}
+        </Link>
+      </p>
+    </>
   );
 }
