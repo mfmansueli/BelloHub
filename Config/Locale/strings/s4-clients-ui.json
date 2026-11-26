@@ -1070,9 +1070,9 @@
    "Lien de réservation",
    "Buchungslink",
    "Randevu bağlantısı",
-   "Tautan janji temu",
-   "अपॉइंटमेंट लिंक",
-   "رابط المواعيد"
+   "Tautan pemesanan",
+   "बुकिंग लिंक",
+   "رابط الحجز"
   ],
   [
    "clientProfile.source.import",

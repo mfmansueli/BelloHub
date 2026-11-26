@@ -1004,7 +1004,7 @@
    "Randevu almadan önce güven oluşturun. İsterseniz randevu sayfanızda gösterilir.",
    "Bangun kepercayaan sebelum klien memesan. Tampil di halaman pemesanan kamu jika kamu mau.",
    "बुकिंग से पहले भरोसा बनाएँ। आप चाहें तो यह आपके बुकिंग पेज पर दिखता है।",
-   "ابنِ الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز إذا اخترت ذلك."
+   "لبناء الثقة قبل أن يحجز العميل. تظهر في صفحة الحجز عند اختيار ذلك."
   ],
   [
    "credentials.title",
@@ -2083,7 +2083,7 @@
    "Silmeden ajandanızdan ve randevu sayfanızdan gizlemek için kapatın.",
    "Nonaktifkan untuk menyembunyikannya dari agenda dan halaman pemesanan tanpa menghapus.",
    "हटाए बिना इसे अपने एजेंडा और बुकिंग पेज से छिपाने के लिए बंद करें।",
-   "أوقفها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
+   "يمكن إيقافها لإخفائها من الأجندة وصفحة الحجز دون حذفها."
   ],
   [
    "services.editor.priceInvalid",

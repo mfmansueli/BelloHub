@@ -160,16 +160,21 @@ function darkStyles(): string {
   ].join('');
 }
 
-/** The first paragraph as plain words: no address, no line breaks. */
-function defaultPreheader(text: string): string {
+/**
+ * The first paragraph as plain words: no address, no line breaks. Four templates lead into their link with a colon
+ * ("You can choose another time here:"); without the address the colon would dangle in the inbox preview, so it
+ * becomes the language's full stop (copywriter, w5-copy3: no template needs a preheader of its own).
+ */
+function defaultPreheader(text: string, lang: string): string {
   const first = text.trim().split(/\n{2,}/)[0] ?? '';
-  return first
+  const words = first
     .split(/\r?\n/)
     .filter((line) => addressLine(line) === null)
     .join(' ')
     .replace(URL_PATTERN, '')
     .replace(/\s+/g, ' ')
     .trim();
+  return words.replace(/\s*:$/, lang === 'hi' ? '।' : '.');
 }
 
 export function emailHtml(subject: string, text: string, lang = 'en', extras: EmailHtmlExtras = {}): string {
@@ -183,7 +188,7 @@ export function emailHtml(subject: string, text: string, lang = 'en', extras: Em
     });
   const direction = lang === 'ar' ? ' dir="rtl"' : '';
   const language = escapeHtml(lang);
-  const preheader = (extras.preheader ?? defaultPreheader(text)).trim();
+  const preheader = (extras.preheader ?? defaultPreheader(text, lang)).trim();
   return [
     '<!doctype html>',
     `<html lang="${language}"${direction}><head><meta charset="utf-8">`,

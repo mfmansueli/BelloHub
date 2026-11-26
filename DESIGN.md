@@ -509,8 +509,9 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   (`DiagnosticsArchive`, `BelloHub-problem-reports.json`). Shown only when there is at least one report, so it is
   never a row that does nothing; no empty, loading or error state of its own. Identifier `help.diagnosticsButton`;
   UI tests seed a report with `-uiDiagnostics`.
-- **7.10 Help, Accessibility feedback** (wave 5 AX-S, D95): between Send feedback and Send problem reports, a
-  `MoreRow` (`.accessibility`, peach tint, "Accessibility feedback", subtitle with the 5-working-day answer promise)
+- **7.10 Help, Report an accessibility problem** (wave 5 AX-S, D95; words by the copywriter, w5-copy3): between Send
+  feedback and Send problem reports, a `MoreRow` (`.accessibility`, peach tint, "Report an accessibility problem",
+  subtitle "Tell us what got in your way. We reply within 5 business days.", the accessibility statement's promise)
   that opens a `mailto:` to the support address with a body she sees and edits in Mail: a question to answer, then
   the app version, the iPhone model, the iOS version, the interface language and the accessibility settings the app can
   read (iOS's own names, joined by the locale's list format; `AccessibilitySettingsSnapshot`,

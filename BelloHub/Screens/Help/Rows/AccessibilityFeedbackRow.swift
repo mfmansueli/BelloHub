@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// Help's "Accessibility feedback" row (accessibility excellence plan §2.9, wave 5 AX-S): it reads the accessibility
+/// Help's "Report an accessibility problem" row (accessibility excellence plan §2.9, wave 5 AX-S): it reads the accessibility
 /// settings in use from the environment at the moment she taps it and hands the pre-filled body to `onSend`. Its own
 /// view so HelpView does not carry a dozen environment values it never shows.
 struct AccessibilityFeedbackRow: View {

@@ -1082,9 +1082,9 @@
    "Cet iPhone n’a encore aucun dossier. Ils ne reviennent qu’avec une sauvegarde de l’iPhone où ils étaient : restaurez cette sauvegarde pour les retrouver ici, ou recommencez ci-dessous. Votre lien de réservation %@ reste le vôtre.",
    "Auf diesem iPhone sind noch keine Akten. Sie kommen nur mit einem Backup des iPhones zurück, auf dem sie waren: Stell dieses Backup wieder her, um sie hierher zu holen, oder fang unten neu an. Dein Buchungslink %@ bleibt deiner.",
    "Bu iPhone’da henüz müşteri dosyası yok. Dosyalar yalnızca bulundukları iPhone’un yedeğiyle geri gelir: buraya getirmek için o yedeği geri yükleyin ya da aşağıdan yeniden başlayın. Randevu bağlantınız %@ sizde kalır.",
-   "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan janji temumu %@ tetap milikmu.",
-   "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका अपॉइंटमेंट लिंक %@ आपका ही रहेगा।",
-   "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط المواعيد %@ خاصًا بهذا الحساب."
+   "iPhone ini belum punya berkas klien. Berkasnya hanya kembali lewat cadangan iPhone tempat berkas itu tersimpan: pulihkan cadangan itu untuk membawanya ke sini, atau mulai lagi di bawah. Tautan pemesananmu %@ tetap milikmu.",
+   "इस iPhone में अभी कोई रिकॉर्ड नहीं है। वे सिर्फ़ उस iPhone के बैकअप से वापस आते हैं जिसमें वे थे: उन्हें यहाँ लाने के लिए वह बैकअप रिस्टोर करें, या नीचे फिर से शुरू करें। आपका बुकिंग लिंक %@ आपका ही रहेगा।",
+   "لا توجد سجلات عملاء على هذا الـ iPhone بعد. لا تعود السجلات إلا بنسخة احتياطية من الـ iPhone الذي كانت عليه: يمكن استعادة تلك النسخة لنقلها إلى هنا، أو البدء من جديد أدناه. يبقى رابط الحجز %@ خاصًا بهذا الحساب."
   ],
   [
    "onb.welcomeBack.restore",
