@@ -1,6 +1,6 @@
 # w4-home (wave 4): Home, Alerts, Inbox, Privacy, Export, entry
 
-Branch `flow/w4-home` (merged `flow-completeness` at da158c22 and again at bc32c5a0). Not pushed, nothing deployed
+Branch `flow/w4-home` (merged `flow-completeness` at da158c22, bc32c5a0 and 1d79a155). Not pushed, nothing deployed
 (the JOURNEY-03 server change needs a functions deploy to take effect).
 
 ## Done
@@ -8,7 +8,7 @@ Branch `flow/w4-home` (merged `flow-completeness` at da158c22 and again at bc32c
 | Item | Commit | Tests |
 |---|---|---|
 | HOME-05: hold key of a suggested time and of a waitlist offer survives leaving the screen | 0fbadc6d | `InboxSnapshotOffersTests` (new), `WaitlistViewModelTests.offerSurvivesLeaving/offerAgain`, `BookingRequestSuggestionTests.suggestionSurvivesLeaving`; run green (`only`, 22 tests) |
-| HOME-08: every open time, the person's own service, Offer a time for people no open time fits, Home "Today" row | 789d675d | `WaitlistBoardTests.everyOpenTime/ownService`, `WaitlistViewModelTests.offersOwnService/choosesTime/chosenTimeTaken`, `HomePendingTests.waitlistRow`: **written, not run** (the `only` run sat in the xcodebuild queue behind w4-clients and was stopped). First thing on restart: `scripts/test.sh only BelloHubTests/WaitlistViewModelTests BelloHubTests/WaitlistBoardTests BelloHubTests/HomePendingTests BelloHubTests/BookingRequestSuggestionTests BelloHubTests/HomeViewModelTests`, then `fast`. SwiftLint clean on the touched folders. |
+| HOME-08: every open time, the person's own service, Offer a time for people no open time fits, Home "Today" row | 789d675d | `WaitlistBoardTests.everyOpenTime/ownService`, `WaitlistViewModelTests.offersOwnService/choosesTime/chosenTimeTaken`, `HomePendingTests.waitlistRow`; green in `fast` (2875, then 2923 after the merge) once the tests used the fixed clock (5bcd86d7) |
 
 How it works: `HeldOffer` (Models/Inbox) is kept in `InboxSnapshot.offers` (per-user cache, hand-written decoder so
 an older cache still opens) by `BookingSyncService+Offers` (offer/suggest moved out of the main file, which now has
