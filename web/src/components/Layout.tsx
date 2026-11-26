@@ -176,16 +176,14 @@ export function useDocumentTitle(title: string | null): void {
 export function Footer(): JSX.Element {
   const t = useT();
   return (
-    <>
-      <div class="by">
-        <BrandMark />
-        <span>{t('common.by')}</span>
-      </div>
-      <p class="center">
-        <Link to={{ kind: 'accessibility' }} class="link-button" testId="footer-accessibility">
-          {t('info.link.accessibility')}
-        </Link>
-      </p>
-    </>
+    // One brand line, so the help slot stays the last thing before it (3.2.6, help-slot.spec.ts); it wraps when narrow.
+    <div class="by">
+      <BrandMark />
+      <span>{t('common.by')}</span>
+      <span aria-hidden="true">·</span>
+      <Link to={{ kind: 'accessibility' }} class="by-link" testId="footer-accessibility">
+        {t('info.link.accessibility')}
+      </Link>
+    </div>
   );
 }

@@ -25,7 +25,8 @@ async function placement(page: Page): Promise<Placement> {
     const slot = main.querySelector('.help-slot');
     const outsideDialogs = (selector: string): Element[] => [...main.querySelectorAll(selector)].filter((element) => element.closest('dialog') === null);
     const ways = outsideDialogs('[data-testid="message-pro"], [data-testid="no-number"]');
-    const links = outsideDialogs('a[href]');
+    // The brand line's own link (the accessibility statement, on every page) is the page frame, not a way to get help.
+    const links = outsideDialogs('a[href]').filter((link) => link.closest('.by') === null);
     const last = links.at(-1);
     const after: Element[] = [];
     for (let next = slot?.nextElementSibling ?? null; next !== null; next = next.nextElementSibling) if (next.tagName !== 'DIALOG') after.push(next);
