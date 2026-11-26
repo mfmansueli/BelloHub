@@ -15,7 +15,23 @@ an older cache still opens) by `BookingSyncService+Offers` (offer/suggest moved 
 `changeSnapshot`). Expired holds are dropped on every sync. `WaitlistBoard` now has `openTimes` and `matches`
 (`openTime` = the first, kept for callers).
 
-## In progress when stopped
+## Resumed 2026-11-26 ~02:00 (second session)
+
+| Item | Commit | Tests |
+|---|---|---|
+| HOME-05 fix: the Alerts booking request card was deleted by the HOME-05 edit (build error) | f698bcd3 | build |
+| HOME-08 strings: en-GB "waiting list", inline title measured | f4ba2796 | check-strings --final |
+| HOME-06 + JOURNEY-16 app part | 905592a0 | RescheduleRequestViewModelTests, InboxRequestPhaseTests, RequestedTimeCheckTests, RescheduleRequestOutlivedTests |
+| HOME-07 activity cards act | 41c4c131 | BookingActivityFollowUpTests |
+| HOME-09 small hand-offs | a13554ed | InboxAlertsTests.singleRequestRoute |
+| JOURNEY-12 check-in words | 9535a6d2 | CheckinWordsTests |
+| PRIV-04 Export all holds the whole account | e5f0d567 | DataExportServiceTests.holdsTheWholeAccount, HealthAnswerSummaryTests |
+| JOURNEY-01 data request round trip | 8f20ff80 | DataRequestDeadlineTests, MailboxServiceTests (dataRequestRoundTrip, checkinIsNotLogged), MailboxFlowUITests.testADeletionRequestLeadsToTheExport |
+
+In progress: ENTRY-05, then StoreKit edge states, JOURNEY-03. Tests queued (only run of the HOME-05..09 suites), fast
+after it.
+
+## In progress when stopped (first session, done since: JOURNEY-01 8f20ff80)
 
 Nothing half-done in the tree. I was reading for JOURNEY-01 (data request round trip; MailboxRequestCard,
 MailboxService). Plan sketched: a deadline line on the data-request card ("Received …, answer by …": LGPD 15 days in
