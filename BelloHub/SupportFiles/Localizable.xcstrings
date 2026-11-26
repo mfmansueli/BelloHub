@@ -34136,7 +34136,7 @@
       }
     },
     "blockTime.reason.holiday" : {
-      "comment" : "Block time: reason chip for her own time off; the same word as availability.dayOff.kind.vacation in every localization (en-GB says Holiday).",
+      "comment" : "Block time: reason chip for her own time off; the same word as availability.dayOff.kind.vacation in every localization (en-GB says Holiday). Sits next to blockTime.reason.publicHoliday, so the two must read as different things.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -34491,6 +34491,96 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "Bunu yalnızca siz görürsünüz."
+          }
+        }
+      }
+    },
+    "blockTime.reason.publicHoliday" : {
+      "comment" : "Block time: reason chip for a public holiday she closes on (D72); next to blockTime.reason.holiday (her own vacation). en-GB keeps Public holiday: it also serves Australia, New Zealand, South Africa and India, where Bank holiday is not said.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "عطلة رسمية"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feiertag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Public holiday"
+          }
+        },
+        "en-GB" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Public holiday"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Festivo"
+          }
+        },
+        "es-419" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Día festivo"
+          }
+        },
+        "es-MX" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Día festivo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Jour férié"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सार्वजनिक अवकाश"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Libur nasional"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Giorno festivo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feriado"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Feriado"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Resmî tatil"
           }
         }
       }
