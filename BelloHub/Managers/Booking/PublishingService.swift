@@ -292,6 +292,36 @@ final class PublishingService {
         }
     }
 
+    private func fail(with failure: PublishFailure) {
+        if failure == .keyMismatch { keyMismatch = true }
+        state = .error(failure, wasOnline: isLive)
+        if failure == .addressTaken { claimedSlug = nil }
+        guard failure.isRetryable, wantsOnline else { return }
+        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
+        attempt += 1
+        retryTask = Task { [weak self, sleeper] in
+            try? await sleeper(delay)
+            guard !Task.isCancelled else { return }
+            Task { await self?.syncNow() }
+        }
+    }
+
+    /// She took this page offline from this phone, and has not gone online since.
+    private var wasStopped: Bool {
+        guard let userID else { return false }
+        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
+    }
+
+    private func forgetWanting() {
+        wantsOnline = false
+        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
+    }
+}
+
+// MARK: - Account, address and served key
+
+/// In the same file as the class so these reach its private state (what the server already has this session).
+extension PublishingService {
     /// The server account as the setup starts (ENTRY-05): idempotent, so a returning professional is recognized and
     /// keeps her address. Nil offline or on any failure: the setup then goes on as a first day.
     func setupAccount(countryCode: String, locale: String) async -> AccountInfo? {
@@ -324,31 +354,6 @@ final class PublishingService {
             try await repository.publishProfile(profile)
         }
         keyVerified = true
-    }
-
-    private func fail(with failure: PublishFailure) {
-        if failure == .keyMismatch { keyMismatch = true }
-        state = .error(failure, wasOnline: isLive)
-        if failure == .addressTaken { claimedSlug = nil }
-        guard failure.isRetryable, wantsOnline else { return }
-        let delay = retryDelays[min(attempt, retryDelays.count - 1)]
-        attempt += 1
-        retryTask = Task { [weak self, sleeper] in
-            try? await sleeper(delay)
-            guard !Task.isCancelled else { return }
-            Task { await self?.syncNow() }
-        }
-    }
-
-    /// She took this page offline from this phone, and has not gone online since.
-    private var wasStopped: Bool {
-        guard let userID else { return false }
-        return defaults.string(forKey: DefaultsKey.publishingStoppedUserID) == userID
-    }
-
-    private func forgetWanting() {
-        wantsOnline = false
-        defaults.removeObject(forKey: DefaultsKey.publishingOnlineUserID)
     }
 }
 

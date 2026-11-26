@@ -24,7 +24,8 @@ final class InboxKeyRotationUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(replaceRow), "no Replace form key row")
         app.bringIntoView(replaceRow)
         replaceRow.tap()
-        let confirm = app.buttons["privacy.replaceInboxKeyConfirmButton"]
+        // A confirmation dialog button reports itself twice (the action and its label), so take the first.
+        let confirm = app.buttons["privacy.replaceInboxKeyConfirmButton"].firstMatch
         XCTAssertTrue(confirm.waitForExistence(timeout: 5), "the replacement was not asked first")
         confirm.tap()
 
