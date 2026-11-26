@@ -79,14 +79,18 @@ struct ExportBundleBuilderTests {
         #expect(!records.text.contains(snapshot.clients[1].id.uuidString))
     }
 
-    @Test("The archive holds the three spreadsheets and the PDF, photos only when asked, under a dated name")
+    @Test("The archive holds the record and account spreadsheets and the PDF, photos only when asked, under a dated name")
     func entriesAndName() throws {
         let snapshot = makeSnapshot()
         let pdf = Data("%PDF-1.4 test".utf8)
 
         let entries = builder.entries(snapshot, pdf: pdf, contents: ExportContents(includesPhotos: false))
 
-        #expect(entries.map(\.name) == ["clients.csv", "appointments.csv", "records.csv", "summary.pdf"])
+        // PRIV-04: the account's tables follow the summary, each with its header even when empty.
+        #expect(entries.map(\.name) == [
+            "clients.csv", "appointments.csv", "records.csv", "summary.pdf", "health_forms.csv", "consents.csv",
+            "patch_tests.csv", "reactions.csv", "services.csv", "products.csv", "credentials.csv", "messages.csv"
+        ])
         #expect(entries[3].data == pdf)
         #expect(builder.archiveName().hasPrefix("bellohub-export-20"))
         #expect(builder.archiveName().hasSuffix(".zip"))

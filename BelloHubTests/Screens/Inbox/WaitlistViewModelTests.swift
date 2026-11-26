@@ -19,7 +19,8 @@ struct WaitlistViewModelTests {
     ) async -> (WaitlistViewModel, InboxRig) {
         let rig = InboxRig(repository: FakeInboxRepository(bookings: [cancelled], waitlist: waitlist))
         await rig.start()
-        return (WaitlistViewModel(sync: rig.sync, timeZone: TestClock.saoPaulo), rig)
+        // The fixed clock: a chosen time is checked against the model's own "now" (HOME-08).
+        return (WaitlistViewModel(sync: rig.sync, timeZone: TestClock.saoPaulo, now: { TestClock.now }), rig)
     }
 
     @Test("Offering sends the open time's service and start, and the person shows as offered")
