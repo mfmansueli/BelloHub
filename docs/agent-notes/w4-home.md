@@ -168,8 +168,37 @@ localization: "go online" is the app's words for putting the booking page live (
 line now names the connection, as `syncNotice.offline` does, and first says what is already done. `received` keeps
 the English; pt, es and it now say "o quanto antes" / "cuanto antes" / "al più presto" (the earlier "assim que puder"
 read as "whenever you get a chance", which suggests no deadline). The four comments say when each line shows and
-what it must not say. Open for the developer: a server deletion refused for good leaves the queue as `.failed`, so
-`deletionWaits` turns false and the card shows "Data deleted" and Tell although the server kept the data (D74 hole).
+what it must not say. The open D74 gap (a deletion refused for good read as done) is closed: see "D74 failure" below.
+
+## D74 failure: a deletion the server refused for good (2026-11-26, fourth session)
+
+Merged `flow-completeness` (w4-web, w4-clients) at e91d1fb5: conflict in `ClientDataDeletionService` (kept w4-clients'
+`appointments(of:)` for CLI-12 and my `deleteClientData` returning the queued ids).
+
+| Item | Commit | Tests |
+|---|---|---|
+| A refused server deletion stays tracked: "Data deleted from this iPhone · the server did not delete it" + Try again; Tell only once every deletion is confirmed | see git log (D74 failure) | `DataRequestProgressTests` (failedRetriedConfirmed, refusalOutweighsWait, progressWithoutFailuresReads), `MailboxDataRequestTests` (refusedDeletionIsTriedAgain: fake server refuses, relaunch, retry, confirmed; handledLetsTheRefusedDeletionGo), `MailboxFlowUITests.testARefusedDeletionCanBeTriedAgain` (`-uiInbox mailboxRefusesDeletion`) |
+
+How it works: `MailboxService` observes the queue's outcomes while listening (started right after
+`BookingSyncService` starts the queue, so no outcome is missed). A `.failed` `deleteClientServerData` whose id is in a
+request's `serverDeletionIDs` is noted in `DataRequestProgress.failedDeletionIDs` (optional: a progress saved before
+still reads, none refused) and handed back to `OutboundQueue.keepRefused`, which keeps the action (with its phone and
+booking ids, as the pending ones are kept) under `outboundQueue.refused.<uid>`, cleared at sign-out. The mailbox store
+keeps ids only, as before. `DataRequestProgress.deletion(pending:)` is `.notDeleted / .waiting / .failed /
+.confirmed` (a refusal outweighs a wait); `canTell` needs `.confirmed`. Try again calls
+`MailboxService.retryDeletion` → `OutboundQueue.retryRefused` (same ids back in the queue, attempts reset), so the
+card waits for the server again. Mark as handled lets a kept refusal go (`discardRefused`). A deletion from the edit
+screen (no request) is not kept: nothing would show it.
+
+## Keys for the copywriter (D74 failure)
+
+New in w4-home.json (English plus the 12 hand-written localizations; merged, check-strings --final passed):
+`alerts.mailbox.request.deletionFailed` ("Data deleted from this iPhone · the server did not delete it", in place of
+"Data deleted {day}" once the server refused for good; must not blame her connection), `alerts.mailbox.request.retryDeletion`
+("Try again", the button under it).
+
+Runs: `check-strings --final` passed (3013 keys); `fast` 3022 passed, no warnings; `only
+BelloHubUITests/MailboxFlowUITests` 6 passed.
 
 ## Shared files touched
 
@@ -181,7 +210,7 @@ after TestClock.now), `Models/Inbox/RescheduleRequest.swift` (`isOutlived`), `In
 `HealthAnswerSummary` moved from Screens/Health/Support to Models/Health, `NavigationTitleFitTests`
 (`waitlist.chooseTime.title`), `TimeZoneNoticeContent`, `Managers/Mailbox/MailboxService.swift` (+Store,
 +DataRequests, `pendingWriteIDs`), `Managers/Clients/ClientDataDeletionService.swift` (returns the queued ids),
-`Screens/Clients/Form/ClientDeleteDataRow.swift` (`onDeleted` takes them; `ClientEditView` ignores them), `Managers/Booking/PublishingService.swift` (`setupAccount`), `UITestBookingRepository`
+`Screens/Clients/Form/ClientDeleteDataRow.swift` (`onDeleted` takes them; `ClientEditView` ignores them), `Managers/Inbox/OutboundQueue.swift` (`refused`, `keepRefused` / `retryRefused` / `discardRefused`, D74), `UITestInboxRepository` (`mailboxRefusesDeletion`), `Managers/Booking/PublishingService.swift` (`setupAccount`), `UITestBookingRepository`
 (`init(slug:)`), `AppDependencies` (`-uiOnline returning`, `-uiPlan` scenarios, subscription defaults),
 `LaunchOptions` docs, `DefaultsKey` (`planPendingPurchaseAt`), `Models/Plan/*`, `Managers/Subscription/*`,
 `Screens/Plan/*`, `SettingsSubtitles`, `FakeSubscriptionProvider`, `Models/Notifications/PlannedNotification` /
