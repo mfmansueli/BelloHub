@@ -12,10 +12,7 @@ import XCTest
 @MainActor
 final class BookingSetupAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "pt-BR", "de", "ar", "hi"]
-    }()
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -230,44 +227,9 @@ final class BookingSetupAuditUITests: XCTestCase {
 
     // MARK: - Audit
 
-    /// Clipped text and missing descriptions only, as in the other audits: contrast is measured exactly by the unit
-    /// tests (`BookingSetupContrastTests`, `PaletteContrastTests`), not by sampling pixels (CLAUDE.md section 5).
-    /// Ignored as false positives, each checked by eye on the simulator:
-    /// - Devanagari and Arabic text, whose fallback fonts the "may be clipped at larger Dynamic Type sizes" heuristic
-    /// measures with Latin metrics, though the screens scroll and nothing is cut;
-    /// - an issue with no element, or an element with no frame and no label, which is not on screen;
-    /// - the text fields, which the same heuristic flags in some languages although they grow with their text;
-    /// - the keyboard's own buttons and prediction cells, which are the system's, not the app's.
+    /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
+    /// positives every suite shares (`XCUIApplication.auditAccessibility`, `AuditIssueFilter`).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            let systemKeyboard = ["TUIPredictionViewCell", "UIAlternativeCandidatesButton", "UIScriptSwitcherButton"]
-            if systemKeyboard.contains(where: { issue.detailedDescription.contains($0) }) { return true }
-            // An element with no frame and no label is not on screen, whatever the audit says about it.
-            if let element, element.frame.isEmpty, element.label.isEmpty { return true }
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element) { return true }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            XCTFail(
-                "[\(screen)] \(issue.compactDescription): \(names.joined(separator: " | ")) \(frame) -- " +
-                    issue.detailedDescription
-            )
-            return true // reported above; keep auditing the rest of the screen
-        }
-    }
-
-    private static let growingFields = [
-        "availability.breakSheet.nameField", "shareLink.addressField", "quickReplyEditor.nameField",
-        "quickReplyEditor.messageField"
-    ]
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?) -> Bool {
-        // An issue with no element, or one with no frame and no label, is not on screen: it cannot be clipped.
-        guard let element, !element.frame.isEmpty || !element.label.isEmpty else { return true }
-        if growingFields.contains(element.identifier) { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
+        try app.auditAccessibility(screen)
     }
 }

@@ -10,10 +10,8 @@ import XCTest
 /// plan and is skipped by UISmoke. `AUDIT_LOCALES=en,ar` narrows the run while iterating.
 @MainActor
 final class InboxAuditUITests: XCTestCase {
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "pt-BR", "de", "ar", "hi"]
-    }()
+    /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -63,31 +61,9 @@ final class InboxAuditUITests: XCTestCase {
         app.swipeDown()
     }
 
-    /// Clipped text and missing descriptions only, with the false positives `HomeAuditUITests` documents: Devanagari
-    /// and Arabic fallback fonts measured with Latin metrics, the navigation bar title, the system's text editors.
+    /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
+    /// positives every suite shares (`XCUIApplication.auditAccessibility`, `AuditIssueFilter`).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element, in: app) { return true }
-            if issue.auditType == .textClipped, element == nil { return true }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            XCTFail("[\(screen)] \(issue.compactDescription): \(names.joined(separator: " | ")) \(frame) -- "
-                    + issue.detailedDescription)
-            return true
-        }
-    }
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
-        guard let element else { return false }
-        if element.elementType == .textView || element.elementType == .textField { return true }
-        if element.label.isEmpty, element.frame == .zero { return true }
-        let bar = app.navigationBars.firstMatch.frame
-        let center = CGPoint(x: element.frame.midX, y: element.frame.midY)
-        if element.elementType == .staticText, !bar.isEmpty, bar.contains(center) { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
+        try app.auditAccessibility(screen)
     }
 }

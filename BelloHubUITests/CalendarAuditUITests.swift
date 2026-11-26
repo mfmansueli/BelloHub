@@ -11,10 +11,7 @@ import XCTest
 @MainActor
 final class CalendarAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "pt-BR", "de", "ar", "hi"]
-    }()
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -135,44 +132,21 @@ final class CalendarAuditUITests: XCTestCase {
         XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 5))
     }
 
-    /// Clipped text and missing descriptions only, as in the other audits (contrast is measured exactly by the unit
-    /// tests). The same false positives are ignored, and for the same reasons: Devanagari and Arabic text, whose
-    /// fallback fonts the "may be clipped at larger Dynamic Type sizes" heuristic measures with Latin metrics even
-    /// though the screens scroll and nothing is cut; the one-line fields; and the system's own date pickers.
+    /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`). Also left: the
+    /// clipped lines of a block on the timeline, which has the height of the visit, so its lines truncate by design;
+    /// the whole text is the block's VoiceOver label, and at accessibility sizes the screens show lists instead of the
+    /// timeline. The week grid's blocks answer in 24 pt, with the 44 pt week list one tap away (`ReachSize.grid`).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element, in: app) { return true }
-            if issue.auditType == .textClipped, element == nil { return true }
-            if issue.auditType == .textClipped, Self.isInsideTimelineBlock(element, in: app) { return true }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            let what = names.joined(separator: " | ")
-            XCTFail("[\(screen)] \(issue.compactDescription): \(what) \(frame) -- \(issue.detailedDescription)")
-            return true
+        var options = AuditOptions()
+        options.reachByPrefix = ["calendar.visit.": .grid]
+        options.exceptions.custom = { kind, element in
+            kind == .clipped && Self.isInsideTimelineBlock(element, in: app)
         }
+        try app.auditAccessibility(screen, options)
     }
 
-    /// A block on the timeline has the height of the visit, so its lines truncate by design; the whole text is the
-    /// block's VoiceOver label, and at accessibility sizes the screens show lists instead of the timeline.
-    private static func isInsideTimelineBlock(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
-        guard let element, element.elementType == .staticText, !element.frame.isEmpty else { return false }
+    private static func isInsideTimelineBlock(_ element: AuditedElement, in app: XCUIApplication) -> Bool {
+        guard element.type == .staticText, !element.frame.isEmpty else { return false }
         return app.calendarVisits.allElementsBoundByIndex.contains { $0.frame.contains(element.frame) }
-    }
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?, in app: XCUIApplication) -> Bool {
-        guard let element else { return false }
-        if element.elementType == .searchField || element.elementType == .datePicker { return true }
-        if element.label.isEmpty, element.frame == .zero { return true }
-        let bar = app.navigationBars.firstMatch.frame
-        let center = CGPoint(x: element.frame.midX, y: element.frame.midY)
-        if element.elementType == .staticText, !bar.isEmpty, bar.contains(center) { return true }
-        // One line by nature: a guest's name, the search field of the client list.
-        let oneLineFields = ["searchField", "nameField"]
-        if oneLineFields.contains(where: { element.identifier.contains($0) }) { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
     }
 }

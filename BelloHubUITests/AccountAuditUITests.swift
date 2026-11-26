@@ -12,10 +12,7 @@ import XCTest
 @MainActor
 final class AccountAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
-    private static let locales: [String] = {
-        let chosen = ProcessInfo.processInfo.environment["AUDIT_LOCALES"]?.split(separator: ",").map(String.init)
-        return chosen ?? ["en", "ar"]
-    }()
+    private static let locales = AuditRun.locales
 
     override func setUp() async throws {
         continueAfterFailure = true
@@ -127,31 +124,9 @@ final class AccountAuditUITests: XCTestCase {
         app.navigationBars.buttons.element(boundBy: 0).tap()
     }
 
-    /// Clipped text and missing descriptions only, as in the other audits: contrast is measured exactly by the unit
-    /// tests (`PaletteContrastTests`), not by sampling pixels (CLAUDE.md section 5). The same false positives as
-    /// `MoreAuditUITests` are ignored: Arabic text measured with Latin metrics, issues with no element on screen, and
-    /// the system keyboard's own cells.
+    /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false
+    /// positives every suite shares (`XCUIApplication.auditAccessibility`, `AuditIssueFilter`).
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
-        try app.performAccessibilityAudit(for: [.textClipped, .sufficientElementDescription]) { issue in
-            let element = issue.element
-            let systemKeyboard = ["TUIPredictionViewCell", "UIAlternativeCandidatesButton", "UIScriptSwitcherButton"]
-            if systemKeyboard.contains(where: { issue.detailedDescription.contains($0) }) { return true }
-            if issue.auditType == .textClipped, Self.isKnownFalsePositive(element) { return true }
-            let names = [element?.identifier, element?.label].compactMap { $0 }.filter { !$0.isEmpty }
-            let frame = element?.frame ?? .zero
-            XCTFail(
-                "[\(screen)] \(issue.compactDescription): \(names.joined(separator: " | ")) \(frame) -- " +
-                    issue.detailedDescription
-            )
-            return true // reported above; keep auditing the rest of the screen
-        }
-    }
-
-    private static func isKnownFalsePositive(_ element: XCUIElement?) -> Bool {
-        guard let element, !element.frame.isEmpty || !element.label.isEmpty else { return true }
-        let fallbackFontScripts = [0x0600...0x06FF, 0x0900...0x097F]
-        return element.label.unicodeScalars.contains { scalar in
-            fallbackFontScripts.contains { $0.contains(Int(scalar.value)) }
-        }
+        try app.auditAccessibility(screen)
     }
 }
