@@ -75,7 +75,10 @@ row AX-D; docs/plans/accessibility-excellence.md §2.2, §2.3, §5 round 1 D; do
 - `Config/App-Info.plist` (Assistive Access key).
 - `BelloHubUITests/AccessibilitySettingsUITests.swift`: new file in AX-A's folder (no shared helper changed).
 - TS-01 (after the merge): `ToastMotion.entrance` reads `allowsTravel` (the drop fades with Prefer Cross-Fade); `ToastGlyph`
-  uses `.scaledIconFont` (its size is already a `@ScaledMetric`) so the `loose_font_size` rule stays clean.
+  uses `.scaledIconFont` (its size is already a `@ScaledMetric`) so the `loose_font_size` rule stays clean;
+  `ToastPalette.action` / `onAction` (the dark-appearance orange in every appearance) for the button and spinner,
+  because the enhanced light `Palette.action` is 2.3:1 on the graphite pill (ToastContrastTests caught it);
+  ToastPill, ToastGlyph, ToastContrastTests and docs/plans/toasts.md follow.
 - Web: only `web/scripts/check-contrast.ts` (AX-D's per the plan). **For AX-W:** the generated tokens change by
   themselves (`gen-tokens.ts` reads Palette.swift): under `prefers-contrast: more` the light primary button is
   0xA33000 with a white label, links 0x8A2C06, `--ink-3` and `--sage` deeper. No CSS change needed; if a web style puts

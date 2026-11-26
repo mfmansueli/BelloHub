@@ -24,7 +24,7 @@ struct ToastGlyph: View {
         Group {
             if glyph == .working {
                 ProgressView()
-                    .tint(Palette.action)
+                    .tint(ToastPalette.action)
             } else {
                 ZStack {
                     Circle().fill(disc)
