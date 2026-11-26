@@ -9,7 +9,8 @@ import Foundation
 /// inbox can open her record. A phone number or a name typed on a page is a hint, never an identity (D82, SEC-03,
 /// SEC-04):
 /// - **sure** (`match`): her own visit of the item's booking, by the booking id the server tied to the item (never one
-///   written inside the envelope); a check-in also names that visit;
+///   written inside the envelope); a check-in also names that visit. Not while that booking's phone is unproven and
+///   she has not said whose it is (`unconfirmed`, `UnprovenBookings`): then the visit's client is only likely;
 /// - **likely** (`likely`): the client whose phone is the booking's (the booking she has from the server, still a
 ///   request or not yet on her calendar), or, for an older form whose booking is gone from the phone, the only client
 ///   with its name. The card says "Looks like {name}" and nothing is filed until she confirms;
@@ -17,13 +18,15 @@ import Foundation
 ///   same digits (never by its ending): otherwise the request names nobody and its card offers no answer.
 /// Pure.
 enum MailboxClientMatcher {
-    /// Everything the inbox needs to know about one item. `typedPhone` is a data request's; `name` an older form's.
+    /// Everything the inbox needs to know about one item. `typedPhone` is a data request's; `name` an older form's;
+    /// `unconfirmed`: the booking's phone is unproven and she has not answered whose it is (D82).
     static func find(
         bookingID: String, typedPhone: String? = nil, name: String? = nil, booking: IncomingBooking?,
-        appointments: [Appointment], clients: [Client]
+        appointments: [Appointment], clients: [Client], unconfirmed: Bool = false
     ) -> MailboxClientFinding {
-        let sure = match(bookingID: bookingID, appointments: appointments, clients: clients)
-        let likely = sure == nil ? likely(name: name, booking: booking, clients: clients) : nil
+        let visit = match(bookingID: bookingID, appointments: appointments, clients: clients)
+        let sure = unconfirmed ? nil : visit
+        let likely = sure == nil ? (visit ?? likely(name: name, booking: booking, clients: clients)) : nil
         guard let typedPhone, let found = sure ?? likely else {
             return MailboxClientFinding(match: sure, likely: likely)
         }

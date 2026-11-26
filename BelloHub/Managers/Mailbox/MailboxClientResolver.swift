@@ -17,10 +17,12 @@ struct MailboxClientResolver {
     /// `bookingID` is the one the server tied to the item (SEC-03). Nothing found while the vault is closed.
     func find(bookingID: String, typedPhone: String? = nil, name: String? = nil) async throws -> MailboxClientFinding {
         guard let repository = vault.repository else { return MailboxClientFinding() }
+        let booking = bookings.snapshot.booking(id: bookingID)
         return MailboxClientMatcher.find(
-            bookingID: bookingID, typedPhone: typedPhone, name: name, booking: bookings.snapshot.booking(id: bookingID),
+            bookingID: bookingID, typedPhone: typedPhone, name: name, booking: booking,
             appointments: try await repository.loadAppointments(in: Self.anyTime),
-            clients: try await repository.allClients()
+            clients: try await repository.allClients(),
+            unconfirmed: UnprovenBookings.isUnconfirmed(booking, answered: bookings.snapshot.identityAnswered)
         )
     }
 

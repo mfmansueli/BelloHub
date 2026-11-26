@@ -115,6 +115,15 @@ final class AlertsViewModel {
         return BookingAttemptAlert.make(inbox.snapshot.unseenAttempts, clientIDs: clientIDsByPhone)
     }
 
+    /// D82: link bookings from a phone nobody proved that look like one of her clients, until she answers.
+    func identityQuestions(now: Date) -> [UnprovenBookings.Question] {
+        guard let inbox else { return [] }
+        return UnprovenBookings.questions(
+            bookings: inbox.snapshot.bookings, answered: inbox.snapshot.identityAnswered,
+            clients: source.service.clients, now: now
+        )
+    }
+
     func markAttemptSeen(_ id: String) {
         inbox?.markAttemptSeen(id: id)
     }
@@ -160,6 +169,7 @@ final class AlertsViewModel {
             isEmpty: list(now: now).isEmpty && reachOutCount(now: now) == 0 && inboxAlerts(now: now).isEmpty
                 && mailboxAlerts.isEmpty && records(now: now).isEmpty && toClose(now: now).isEmpty
                 && attentionAlerts.isEmpty && activity(now: now).isEmpty && attempts.isEmpty
+                && identityQuestions(now: now).isEmpty
         )
     }
 

@@ -106,7 +106,7 @@ struct AlertsContentView: View {
         return VStack(alignment: .leading, spacing: Spacing.row) {
             if !attention.isEmpty { BookingAttentionCards(alerts: attention, formatters: formatters) }
             if !inbox.isEmpty { inboxSection(inbox) }
-            bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime)
+            bookingNews(activity: activity, attempts: attempts, hasWaitlist: inbox.hasOpenTime, now: now)
             if !mailbox.isEmpty {
                 MailboxAlertCards(alerts: mailbox, formatters: formatters, onAction: handle)
             }
@@ -138,27 +138,9 @@ struct AlertsContentView: View {
         }
         .motionRows(ids: AlertBlockIDs.make(
             list: list, inbox: inbox, mailbox: mailbox, records: records, reachOut: count, toClose: toClose,
-            attention: attention, activity: activity, attempts: attempts
+            attention: attention, activity: activity, attempts: attempts,
+            identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
-    }
-
-    /// What happened to her bookings online: the clients' own changes, then paused clients' tries (JOURNEY-07).
-    @ViewBuilder
-    private func bookingNews(activity: BookingActivity, attempts: [BookingAttemptAlert], hasWaitlist: Bool)
-        -> some View {
-        if !activity.isEmpty {
-            BookingActivityCards(
-                activity: activity, formatters: formatters, hasWaitlist: hasWaitlist,
-                onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
-                onMessage: { agendaSheet = .message(appointmentID: $0) }
-            )
-        }
-        if !attempts.isEmpty {
-            BookingAttemptCards(
-                alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
-                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
-            )
-        }
     }
 
     // MARK: - From your clients
@@ -294,6 +276,33 @@ struct AlertsContentView: View {
             NavigationLink(value: AgendaRoute.followUps(.all)) { Text("home.reachOut.open") }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("alerts.reachOut.action")
+        }
+    }
+}
+
+// MARK: - Booking news
+
+private extension AlertsContentView {
+    /// What happened to her bookings online: "Is this {client}?" for a phone nobody proved (D82), the clients' own
+    /// changes, then paused clients' tries (JOURNEY-07). Outside the type's body: it is long enough.
+    @ViewBuilder
+    func bookingNews(
+        activity: BookingActivity, attempts: [BookingAttemptAlert], hasWaitlist: Bool, now: Date
+    ) -> some View {
+        let identities = viewModel.identityQuestions(now: now)
+        if !identities.isEmpty { UnprovenBookingCards(questions: identities, formatters: formatters) }
+        if !activity.isEmpty {
+            BookingActivityCards(
+                activity: activity, formatters: formatters, hasWaitlist: hasWaitlist,
+                onSeen: viewModel.markSeen, onAllSeen: viewModel.markAllActivitySeen,
+                onMessage: { agendaSheet = .message(appointmentID: $0) }
+            )
+        }
+        if !attempts.isEmpty {
+            BookingAttemptCards(
+                alerts: attempts, formatters: formatters, onSeen: viewModel.markAttemptSeen,
+                onMessage: { agendaSheet = .clientMessage(ClientMessageRequest(clientID: $0, kind: .general)) }
+            )
         }
     }
 }

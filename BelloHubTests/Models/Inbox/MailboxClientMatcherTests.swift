@@ -90,6 +90,15 @@ struct MailboxClientMatcherTests {
         #expect(likely == MailboxClientFinding(numberMismatch: true), "a likely client is let go too")
     }
 
+    @Test("D82: her visit of a booking whose phone is unproven and unanswered only makes its client likely")
+    func unconfirmedVisitIsLikely() {
+        let ownVisit = visit(for: ana, bookingID: "bk-1")
+        let finding = MailboxClientMatcher.find(
+            bookingID: "bk-1", booking: nil, appointments: [ownVisit], clients: [ana], unconfirmed: true
+        )
+        #expect(finding == MailboxClientFinding(likely: MailboxClientMatch(visit: ownVisit)))
+    }
+
     @Test("The same phone: the same digits, both present")
     func samePhone() {
         #expect(MailboxClientMatcher.samePhone("+55 (11) 98123-4410", "+5511981234410"))

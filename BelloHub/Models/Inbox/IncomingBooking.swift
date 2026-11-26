@@ -66,6 +66,10 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
     var pendingExpiresAt: Date?
     /// JOURNEY-07: the client had reached her no-show limit when this booking was made (set once by the server).
     var noShowLimitReached: Bool
+    /// D82 (SEC-05): the phone was typed on the page and nobody proved it (no SMS, no proven link, no known address):
+    /// the server answered as for a new client. On the iPhone the booking only looks like the client with that phone
+    /// until she says so (`UnprovenBookings`). Set by the server only.
+    var phoneUnproven: Bool
     var createdAt: Date
     var updatedAt: Date
 
@@ -102,6 +106,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         reference: String? = nil,
         pendingExpiresAt: Date? = nil,
         noShowLimitReached: Bool = false,
+        phoneUnproven: Bool = false,
         createdAt: Date,
         updatedAt: Date? = nil
     ) {
@@ -137,6 +142,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         self.reference = reference
         self.pendingExpiresAt = pendingExpiresAt
         self.noShowLimitReached = noShowLimitReached
+        self.phoneUnproven = phoneUnproven
         self.createdAt = createdAt
         self.updatedAt = updatedAt ?? createdAt
     }
@@ -201,6 +207,7 @@ struct IncomingBooking: Identifiable, Hashable, Codable, Sendable {
         reference = try container.decodeIfPresent(String.self, forKey: .reference)
         pendingExpiresAt = try container.decodeIfPresent(Date.self, forKey: .pendingExpiresAt)
         noShowLimitReached = try container.decodeIfPresent(Bool.self, forKey: .noShowLimitReached) ?? false
+        phoneUnproven = try container.decodeIfPresent(Bool.self, forKey: .phoneUnproven) ?? false
         createdAt = try container.decodeIfPresent(Date.self, forKey: .createdAt) ?? startsAt
         updatedAt = try container.decodeIfPresent(Date.self, forKey: .updatedAt) ?? createdAt
     }

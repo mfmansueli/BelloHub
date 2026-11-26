@@ -23,6 +23,8 @@ struct InboxSnapshot: Equatable, Codable, Sendable {
     var movedFrom: [String: Date] = [:]
     /// JOURNEY-07: clients she paused who tried to book, as the server keeps them.
     var attempts: [BookingAttempt] = []
+    /// D82: bookings from an unproven phone she answered "Is this {client}?" for (yes, or somebody else).
+    var identityAnswered: Set<String> = []
 
     var pendingRequests: [IncomingBooking] {
         bookings.filter(\.isPendingRequest).sorted { $0.createdAt < $1.createdAt }
@@ -114,7 +116,8 @@ extension InboxSnapshot {
             seenUpdates: try container.decodeIfPresent([String: Date].self, forKey: .seenUpdates) ?? [:],
             offers: try container.decodeIfPresent([HeldOffer].self, forKey: .offers) ?? [],
             movedFrom: try container.decodeIfPresent([String: Date].self, forKey: .movedFrom) ?? [:],
-            attempts: try container.decodeIfPresent([BookingAttempt].self, forKey: .attempts) ?? []
+            attempts: try container.decodeIfPresent([BookingAttempt].self, forKey: .attempts) ?? [],
+            identityAnswered: try container.decodeIfPresent(Set<String>.self, forKey: .identityAnswered) ?? []
         )
     }
 }
