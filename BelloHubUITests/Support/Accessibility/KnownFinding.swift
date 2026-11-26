@@ -46,8 +46,9 @@ struct KnownFinding {
         }
     }
 
+    /// Empty: anything (`String.contains("")` is false, so an empty alternative never reaches `test`).
     private static func any(_ alternatives: String, _ test: (String) -> Bool) -> Bool {
-        alternatives.split(separator: "|", omittingEmptySubsequences: false).map(String.init).contains(where: test)
+        alternatives.isEmpty || alternatives.split(separator: "|").map(String.init).contains(where: test)
     }
 
     private static func isClose(_ size: CGSize, _ other: CGSize) -> Bool {
