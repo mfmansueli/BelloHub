@@ -45,7 +45,8 @@ struct RecordTemplateView: View {
             }
             .sheet(item: $choosingServices) { field in
                 FieldServicesSheet(
-                    fieldName: viewModel.name(of: field), services: viewModel.services, selected: field.serviceIDs
+                    fieldName: viewModel.name(of: field), services: viewModel.sheetServices(for: field),
+                    selected: field.serviceIDs
                 ) { ids in viewModel.setServices(field.key, ids) }
             }
             .sheet(item: $editingAnswers) { field in

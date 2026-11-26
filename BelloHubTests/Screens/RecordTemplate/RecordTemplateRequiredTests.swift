@@ -39,9 +39,11 @@ struct RecordTemplateRequiredTests {
         #expect(field?.applies(toService: UUID()) == false)
         #expect(field?.applies(toService: nil) == true, "no service known yet: every field is asked")
         #expect(RecordFieldSetting(profession: .esthetician, key: "x", isOn: true).applies(toService: brow))
-        // Her only chosen services were switched off or deleted: the field is asked everywhere again.
+        // Her only chosen services were deleted: the field is asked everywhere again.
         #expect(field?.applies(toService: UUID(), existing: [UUID()]) == true)
+        // `existing` holds her services on and off: a switched-off one still narrows the field (FT-03).
         #expect(field?.applies(toService: UUID(), existing: [brow]) == false)
+        #expect(field?.applies(toService: brow, existing: [brow]) == true)
     }
 
     @Test("A field saved before these settings existed reads as optional and asked for every service")

@@ -20,6 +20,7 @@ struct CameraStepView: View {
     @Environment(PermissionService.self) private var permissions
     @Environment(\.cameraCapture) private var camera
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     @State private var settings = SystemSettingsOpener()
     @State private var shot: Data?
     @State private var visibility = PhotoVisibility.professionalOnly
@@ -46,6 +47,12 @@ struct CameraStepView: View {
             .navigationTitle(Text(kind.title))
             .task { await prepare() }
             .task { reference = await viewModel.framingReference(for: kind) }
+            // RT-13: back from Settings the permission is read again, so a camera she allowed opens without a relaunch
+            // (when iOS did not restart Bello Hub for the change, which it may do).
+            .onChange(of: scenePhase) { _, phase in
+                guard phase == .active, !isReady else { return }
+                Task { await prepare() }
+            }
             .onDisappear { camera.stop() }
     }
 
@@ -204,7 +211,7 @@ struct CameraStepView: View {
                 icon: .camera, title: "treatmentFlow.camera.denied.title",
                 message: "treatmentFlow.camera.denied.message"
             )
-            Button { settings.openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
+            Button { openSettings() } label: { Text("treatmentFlow.camera.denied.settings") }
                 .buttonStyle(.belloPrimary)
                 .padding(.horizontal, Spacing.gutter)
                 .accessibilityIdentifier("treatmentFlow.camera.settingsButton")
@@ -224,6 +231,15 @@ struct CameraStepView: View {
         guard permissions.status(of: .camera) == .granted else { return }
         await camera.start()
         isReady = true
+    }
+
+    /// The visit is saved first: iOS may restart Bello Hub when she changes the camera permission, and the draft is
+    /// what she comes back to.
+    private func openSettings() {
+        Task {
+            await viewModel.autosaveNow()
+            settings.openSettings()
+        }
     }
 
     private func take() async {

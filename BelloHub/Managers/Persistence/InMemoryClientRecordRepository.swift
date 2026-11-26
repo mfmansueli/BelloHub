@@ -200,7 +200,9 @@ actor InMemoryClientRecordRepository: ClientRecordRepository {
     }
 
     func recordMarks() -> [RecordMark] {
-        recordsByID.values.map(RecordMark.init)
+        RecordMark.applying(
+            correctionsByID.values.map(RecordCorrectionMark.init), to: recordsByID.values.map(RecordMark.init)
+        )
     }
 
     func deleteDraft(id: UUID) throws {

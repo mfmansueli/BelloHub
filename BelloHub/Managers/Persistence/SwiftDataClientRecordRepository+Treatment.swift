@@ -9,7 +9,14 @@ extension SwiftDataClientRecordRepository {
     /// Reads the clear part only: Home, Alerts and the notifications ask on every change, and none of them needs (or
     /// may hold) the clinical text. An item whose clear part cannot be read is left out.
     func recordMarks() throws -> [RecordMark] {
-        try items(kind: .treatmentRecord).compactMap { try? VaultCoding.plainPart(RecordMark.self, from: $0.plain) }
+        let marks = try items(kind: .treatmentRecord).compactMap {
+            try? VaultCoding.plainPart(RecordMark.self, from: $0.plain)
+        }
+        // Clear parts only: a visit-day correction keeps its new day in the clear (FT-03).
+        let corrections = try items(kind: .correction).compactMap {
+            try? VaultCoding.plainPart(RecordCorrectionMark.self, from: $0.plain)
+        }
+        return RecordMark.applying(corrections, to: marks)
     }
 
     func records(for clientID: UUID) throws -> [TreatmentRecord] {

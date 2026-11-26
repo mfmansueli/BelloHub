@@ -74,6 +74,8 @@ struct VisitDetailViewModelTests {
 
         #expect(world.model.visitDate == RecordVisitDate(date: day, source: .recorded))
         #expect(world.model.record?.performedAt == nil, "the stored record is untouched")
+        let mark = try #require(try await world.repository.recordMarks().first)
+        #expect(mark.visitDate == day, "Home and the reminders read the corrected day too (FT-03)")
     }
 
     @Test("A draft's visit day is stored on the record directly")
