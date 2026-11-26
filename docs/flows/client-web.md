@@ -21,51 +21,50 @@ the person using these pages is "the client".
 | A message she sends from the app ("Message", quick replies) | `/m/{token}` while the visit holds time and has not ended, else `/{slug}` (`BelloHub/Models/Messages/ClientLinkPlan.swift:21-24`) | 1 |
 | Reminder | WhatsApp automation only (`firebase/functions/src/jobs/sendReminders.ts:46-49`); off in v1, so only what she sends by hand | - |
 | Waiting-list offer she sends | `/{slug}/time?offer=…` → Offer → Bk-5 | 1 |
-| Portal `/p/{token}` | no app code ever publishes it (WEB-CLIENT-01) | ⛔ |
+| Portal `/p/{token}` | hidden in v1 by D62-5: no app code, e-mail or page builds the link; the pages stay dormant (WEB-14) | ✅ |
 | Lost her link | Bk-1 "Already booked? Find my appointment" → Bk-11 (upcoming only) | 4 + e-mail code |
 
 ## How the client reaches the professional (cross-cutting, read first)
 Every "message her" exit on these pages is a `wa.me` link built by `whatsAppUrl(profile.whatsappE164, …)`
-(`lib/whatsapp.ts`), which returns `null` when the public page has no number, and each page then renders nothing.
-No Swift code reads or writes `whatsappE164`: the app never publishes her WhatsApp number (T11 / BUSINESS-SETUP-03
-still open), so today **every** one of these exits is missing:
+(`lib/whatsapp.ts`), which returns `null` when the public page has no number. The app publishes her "WhatsApp for
+clients" number with the page (WEB-01, 🔧 1a7e0100), and a page with no number says so calmly ("This page has no number
+to message {name}", `components/MessagePro.tsx`, 🔧 5f9e935) instead of showing nothing:
 
 | Page | What the client is told | What she gets without the number | Status |
 |---|---|---|---|
-| Bk-1 paused (`routes/booking/BookingHome.tsx:42-50`) | "Send a message and you will get an answer" | no bar at all, service rows disabled; only "Find my appointment" left | ⛔ |
-| Bk-6 "I didn't get the code" (`VerifyStep.tsx:58,202-211`) | "Still nothing? Confirm with {name} on WhatsApp" | the WhatsApp block is gone: spam hint and "Change email" only | ⛔ (WEB-CLIENT-06) |
-| Bk-10 paused for her (`ReviewStep.tsx:46-56`) | "Send a message and you will be back on the calendar quickly" | no button | ⛔ |
-| Bk-10 unverified request (`ReviewStep.tsx:86-106`) | "Now message {name} on WhatsApp" | cannot be reached: Bk-6 never offers it | ⛔ |
-| Bk-11 "Not the appointment you expected? … message {name}" (`FindPage.tsx:123,154`) | message button | none | 🟡 |
-| Bk-9 Reschedule / Cancel rows when the policy says "message" (`routes/manage/ManagePage.tsx:213-216,268,274`) | "Message {name} to move it / to cancel" | an inert row with a chevron that does nothing | ⛔ (WEB-CLIENT-02) |
-| Bk-9 "Questions for {name}?" (`ManagePage.tsx:429-441`) | message row | hidden | 🟡 |
-| Cl-9 message mode (`ReschedulePage.tsx:134-147`) | "Rescheduling goes through {name}. Send {name} a message" | no bar, back arrow only | ⛔ |
-| Cl-6 message mode (`CancelPage.tsx:91-100`) | "Please message {name}" | no bar, back arrow only | ⛔ |
-| Cl-3 paused / offer gone (`RebookPage.tsx:152-156,207-211`) | "Message {name} and you will be booked in" | no button | ⛔ |
-| Cl-4 / Cl-5 / Cl-7 seal failed (`cl4.err.key`) | "Please message {name}" | no button on any of them | ⛔ (WEB-CLIENT-10) |
-| `err.notAllowed` anywhere | "Send a message to ask for help" | no button | 🟡 (WEB-CLIENT-15) |
+| Bk-1 paused (`routes/booking/BookingHome.tsx`) | "Send a message and you will get an answer" | the WhatsApp bar with her number, else the calm no-number line | 🔧 5f9e935 |
+| Bk-6 "I didn't get the code" (`VerifyStep.tsx`) | "Still nothing? Confirm with {name} on WhatsApp" | the WhatsApp block with her number, else the calm no-number line (WEB-04) | 🔧 5f9e935 |
+| Bk-10 paused for her (`ReviewStep.tsx`) | "Send a message and you will be back on the calendar quickly" | the WhatsApp bar with her number, else the calm no-number line | 🔧 5f9e935 |
+| Bk-10 unverified request (`ReviewStep.tsx`) | "Now message {name} on WhatsApp" | reached from Bk-6 once her number is published; the calm no-number line if it is gone | 🔧 1a7e0100 |
+| Bk-11 "Not the appointment you expected? … message {name}" (`FindPage.tsx`) | message button | the WhatsApp button with her number; no button without one | 🔧 1a7e0100 |
+| Bk-9 Reschedule / Cancel rows when the policy says "message" (`routes/manage/ManagePage.tsx`) | "Message {name} to move it / to cancel" | a WhatsApp row with her number, else a row saying she has no number here, with no chevron (WEB-02) | 🔧 5f9e935 |
+| Bk-9 "Questions for {name}?" (`ManagePage.tsx`) | message row | the WhatsApp row with her number; hidden without one | 🔧 1a7e0100 |
+| Cl-9 message mode (`ReschedulePage.tsx`) | "Rescheduling goes through {name}. Send {name} a message" | the WhatsApp bar with her number, else the calm no-number line | 🔧 5f9e935 |
+| Cl-6 message mode (`CancelPage.tsx`) | "Please message {name}" | the WhatsApp bar with her number, else the calm no-number line | 🔧 5f9e935 |
+| Cl-3 paused / offer gone (`RebookPage.tsx`) | "Message {name} and you will be booked in" | the WhatsApp button with her number, else the calm no-number line; an ended offer also has "Book appointment" | 🔧 5f9e935 |
+| Cl-4 / Cl-5 / Cl-7 seal failed (`cl4.err.key`) | "Please message {name}" | the page first seals again to her current key (WEB-09); only then the WhatsApp button, or the calm no-number line | 🔧 a5d844ca |
+| `err.notAllowed` anywhere | "Send a message to ask for help" | on Bk-9, Cl-6 and Cl-9 the booking reloads and says it changed (WEB-18) | 🔧 c18d934f |
 
-This is the single largest gap of the area (WEB-01 below). Two ways out, both owner decisions: the app publishes her
-WhatsApp number (Business setup, T11), and/or the server takes a "message request" from the page into her Alerts so
-the pages never depend on a phone number.
+This was the largest gap of the area (WEB-01 below, 🔧 5f9e935 + 1a7e0100): she publishes the number from Booking
+page (D62-1), and every exit handles a missing one. The server-side "message request" into her Alerts was not built.
 
 ---
 
 ### Bk-1 Her page  (`routes/booking/BookingHome.tsx`)
 Reached from: her booking link; e-mails for declined and cancelled-by-her visits; "Back to {name}'s page" everywhere.
 Purpose: see who she is and what she offers, and start a booking.
-Next step shown: "Book appointment" bar (`:43`) - ✅ while accepting; when paused the bar becomes the WhatsApp button, which is absent (see the table above) ⛔.
+Next step shown: "Book appointment" bar - ✅ while accepting; when paused the bar becomes the WhatsApp button, or the calm no-number line shows (🔧 5f9e935) ✅.
 Taps from her page / her link: 0 / -
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Bar "Book appointment" (`:43`) | Bk-2 | yes | ✅ | |
 | Service row (`:105-121`) | Bk-2 with that service preselected | yes | ✅ | Disabled while paused, with no explanation on the row |
-| Bar "Message {name} on WhatsApp" when paused (`:47`) | `wa.me` | no | ⛔ | Never rendered today (no published number) |
+| Bar "Message {name} on WhatsApp" when paused | `wa.me` | yes | 🔧 5f9e935 | Shown with her published number (1a7e0100); without one, the calm no-number line (WEB-01) |
 | Credentials (`:86`, sheet `:150`) | sheet | yes | ✅ | |
 | Cancellations and changes (rule list) | read only | yes | ✅ | |
 | "Already booked? Find my appointment" (`:138`) | Bk-11 | yes | ✅ | |
 | Notice / legal (`:144`, sheet `:165`) | sheet | yes | ✅ | |
-States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date ✅ but no contact ⛔ · first visit needs approval - "New here? {name} confirms your first booking personally" (`:80`) ✅ · zero services while accepting - an empty list and an enabled bar that leads to an empty Bk-2 🟡 (audit P3 note, still open).
+States: loading - skeleton ✅ · not found - "We could not find this page" ✅ · load failed - Retry ✅ · paused - notice with the return date and the WhatsApp bar or the calm no-number line (🔧 5f9e935) ✅ · first visit needs approval - "New here? {name} confirms your first booking personally" ✅ · zero services - "{name} has no services to book online yet" and no Book bar (WEB-19, 🔧 dba8b44a) ✅.
 Friction: none on the main path.
 Copy issues: `bk1.paused.back` / `bk1.paused.unsure` promise "Send a message" with no way to send one.
 
@@ -78,9 +77,9 @@ Taps from her page: 1
 |---|---|---|---|---|
 | Service options | selection | yes | ✅ | |
 | Add-ons ("Add to your visit") | selection | yes | ✅ | |
-| Guests chips "Just me / +1 / +2" (`:126-137`) | count | yes | 🟡 | Hidden when she allows none; capped at +2 even when her `maxGuests` is higher (`:131`) |
+| Guests chips "Just me / +1 / +2" | count | yes | ✅ | Hidden when she allows none; +2 is the most the contract allows (`maxGuests` 0-2), kept by decision in WEB-19 |
 | Summary (`:35`) | read only | yes | ✅ | Totals aligned with the server (🔧 e034e8d) |
-| "Continue" (`:51`) | Bk-4 | yes | 🟡 | Disabled until a service is chosen; the "Choose a service first" notice (`:49-60,74`) can never show because a disabled `Button` swallows the tap (WEB-CLIENT-14) |
+| "Continue" | Bk-4 | yes | 🔧 4eb12ef2 | Dimmed until a service is chosen; a tap on it shows "Choose a service first" (WEB-17) |
 States: nothing to load (page data already there) ✅.
 Copy issues: none.
 
@@ -93,7 +92,7 @@ Taps from her page: 2
 |---|---|---|---|---|
 | Month calendar + day | times of that day | yes | ✅ | |
 | Time chips, "Show all times" | selection | yes | ✅ | |
-| "Continue" (`:191`) | Bk-5 | yes | 🟡 | Same dead "Choose a time first" notice (`:265`, WEB-CLIENT-14) |
+| "Continue" | Bk-5 | yes | 🔧 4eb12ef2 | Dimmed until a time is picked; a tap on it shows "Choose a time first" (WEB-17) |
 | Slot taken banner (`:209`) | next free times | yes | ✅ | |
 | Time zone note (`:187,259`) | read only | yes | ✅ | |
 | "Not seeing a time that works?" → waitlist (`:271`) | Waitlist sheet | yes | ✅ | Always shown, even when the day has plenty of times |
@@ -106,7 +105,7 @@ Purpose: take the time she kept, without choosing again.
 Next step shown: goes straight to Bk-5 with the service, add-ons, guests and time filled (`:36`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Offer ended → "See free times" (`:49-51`) | Bk-2 (service choice), not Bk-4 | yes | 🟡 | The label says "times" and lands on services |
+| Offer ended → "Choose another time" | Bk-2 (service choice) | yes | 🔧 d5c76d3b | The label now says what it opens (WEB-20) |
 | Error → Retry (`:55`) | reload | yes | ✅ | |
 States: loading ✅ · gone ✅ · error ✅.
 
@@ -136,7 +135,7 @@ Next step shown: "Verify" (`:129`) - ✅
 | Code + "Verify" (`:129`) | Bk-7 (first visit) or the result | yes | ✅ | |
 | "Change email" (`:140-160`) | inline edit, "Send the code to this email" | yes | ✅ | |
 | "Send a new code" / countdown | resend | yes | ✅ | |
-| "I didn't get the code" (`:182`) → sheet (`:193`) | spam hint, Change email, WhatsApp fallback (`:203-211`) | partly | ⛔ | Without a published number the fallback never shows: a client whose code does not arrive cannot book at all (WEB-CLIENT-06) |
+| "I didn't get the code" → sheet | spam hint, Change email, and "Confirm with {name} on WhatsApp" with her number, else the calm no-number line | yes | 🔧 5f9e935 | Her number comes from Booking page (1a7e0100); without one the client is told to reach her as usual (WEB-04) |
 States: invalid / expired / too many tries ✅ · sending ✅.
 
 ### Bk-7 First visit  (`routes/booking/FirstVisitStep.tsx`)
@@ -153,19 +152,19 @@ Next step shown: "View appointment" (`:130`) - ✅
 | "Complete your health form" (`:140`) | Cl-4 | yes | ✅ | Only here and on Bk-9: no e-mail mentions the form |
 | Personal link + "Copy link" | clipboard, manual fallback | yes | ✅ | |
 | "Back to {name}'s page" (`:166`) | Bk-1, draft reset | yes | ✅ | |
-States: subtitle is honest about delivery (`:74`: WhatsApp automation / "We emailed you the link" / "Save your link below") ✅ · refresh or back-and-forward → silently sent to Bk-1 (`:64-70`, WEB-CLIENT-13) 🟡: the confirmation e-mail still has the link, but a client without e-mail loses it.
+States: subtitle is honest about delivery (WhatsApp automation / "We emailed you the link" / "Save your link below") ✅ · refresh or Back then Forward keeps the result and its link (history.state, WEB-16, 🔧 ede5c96c) ✅.
 
 ### Bk-10 She will confirm / paused for you  (`routes/booking/ReviewStep.tsx`)
 Reached from: a pendingApproval or a client-scope paused result; an unverified request.
 Purpose: know what happens next.
-Next step shown: pending - none beyond "Back to {name}'s page" (`:169`) 🟡; paused - WhatsApp button, absent ⛔.
+Next step shown: pending - the request's personal link and "View your request" (🔧 6d77038) ✅; paused - the WhatsApp button or the calm no-number line (🔧 5f9e935) ✅.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Pending "Request sent" (`:148-169`) | Back to her page | partly | 🟡 | No personal link and no status on screen; `bk10.sentText` says the answer and the link come "on WhatsApp" while v1 sends e-mail (the pending e-mail does carry `/m/{token}`). WEB-CLIENT-08 open |
-| Paused "Message {name}" (`:52`) | `wa.me` | no | ⛔ | Absent |
+| Pending "Request sent" | "View your request" → Bk-9; Back to her page | yes | 🔧 6d77038 | Shows the request's personal link; `bk10.sentText` says the answer comes by e-mail (WEB-08, daa7f55) |
+| Paused "Message {name}" | `wa.me` | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 | "Why am I seeing this?" (`:63-68`) | inline text | yes | ✅ | |
-| Unverified "Send the message on WhatsApp" (`:102`) + reference, expiry (`:116-131`) | `wa.me` | no | ⛔ | Unreachable today |
-States: refresh → Bk-1 (`:34-38`, WEB-CLIENT-13) 🟡.
+| Unverified "Send the message on WhatsApp" + reference, expiry | `wa.me` | yes | 🔧 1a7e0100 | Reached from Bk-6 once her number is published; the calm no-number line if it is gone (5f9e935) |
+States: refresh or Back then Forward keeps the result (WEB-16, 🔧 ede5c96c) ✅.
 
 ### Bk-11 Find my appointment  (`routes/booking/FindPage.tsx`)
 Reached from: Bk-1 link.
@@ -174,24 +173,24 @@ Next step shown: "Send code" (`:62`) → "Find my appointment" (`:112`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | E-mail → code → list (`:57-135`) | each row "Confirm, reschedule or cancel" → Bk-9 with a fresh token | yes | ✅ | Upcoming only: a finished visit (check-in, book again) cannot be found |
-| "Nothing found" | text | partly | 🟡 | No "book a new one" button next to it |
-| "Message {name}" (`:154-155`) | `wa.me` | no | 🟡 | Absent |
+| "Nothing found" | "Book appointment" → Bk-2 | yes | 🔧 dba8b44a | The Book button shows while she takes bookings and has services (WEB-19) |
+| "Message {name}" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number; without one there is no button (WEB-01) |
 | "Back to {name}'s page" (`:167`) | Bk-1 | yes | ✅ | |
-States: code errors ✅ · no status chip on a pending item (audit P3 note, open) 🟡.
-Copy issues: es-419 still asks for the phone number on an e-mail field (`i18n/overrides/es-419.json`: `bk11.sub`, `bk11.none`, `bk11.notExpected`), WEB-CLIENT-07 open.
+States: code errors ✅ · a request still waiting shows "Waiting for approval" (WEB-19, 🔧 dba8b44a) ✅.
+Copy issues: none. es-419 asks for the e-mail on Find my appointment (WEB-11, 🔧 d5a672f8).
 
 ### Bk-9 Your appointment  (`routes/manage/ManagePage.tsx`, `/m/{token}`)
 Reached from: every e-mail with a personal link, Bk-8, Bk-11, the link she sends from the app.
 Purpose: change or cancel, confirm she is coming, say she is late; after the visit, check in or book again.
-Next step shown: "Change or cancel" with Reschedule and Cancel right under the booking (`:257-281`) - ✅ while active; after the visit only "How did it go?" (`:407-415`) 🟡; after a no-show nothing ⛔.
+Next step shown: "Change or cancel" with Reschedule and Cancel right under the booking - ✅ while active; after the visit "How did it go?" and "Book again", after a no-show "Book again" (WEB-06, 🔧 9d72f9f8) ✅.
 Taps from her link: 0
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Reschedule row (`:263-271`) | Cl-9 (direct / request) or `wa.me` (message) | partly | ⛔ | Message mode without a number is an inert `<span>` with a chevron (`:213-216`). WEB-CLIENT-02 open |
-| Cancel row (`:273-275`) | Cl-6 (free / late) or `wa.me` | partly | ⛔ | Same inert row |
+| Reschedule row | Cl-9 (direct / request) or `wa.me` (message) | yes | 🔧 5f9e935 | Message mode without a number is a row saying she has none here, with no chevron (WEB-02) |
+| Cancel row | Cl-6 (free / late) or `wa.me` | yes | 🔧 5f9e935 | Same as Reschedule (WEB-02) |
 | Policy note (`:277-279`) | read only | yes | ✅ | |
-| "Will you be there?" (`:291-357`) | Yes → "Thank you" / "I cannot make it" → "Please reschedule or cancel above" | yes | 🟡 | Four optional fields (e-mail + confirm, phone + confirm) sit above "Yes, I will be there" even when the booking already has both. Show them only when the booking lacks that contact; the double entry itself stays |
-| "Running late on the day?" chips (`:369-387`) | `reportLate`, held / over-grace text | yes | ✅ | Chips not disabled while sending (audit P3 note, open) |
+| "Will you be there?" | Yes → "Thank you" / "I cannot make it" → "Please reschedule or cancel above" | yes | 🔧 1537a48d | Asks only for a contact the booking lacks, each still typed twice (WEB-12) |
+| "Running late on the day?" chips | `reportLate`, held / over-grace text | yes | ✅ | Chips wait while a report is on its way (WEB-19, dba8b44a) |
 | Cancelled / declined card → "Book another time" (`:391-399`) | Cl-3 | yes | ✅ | 🔧 1fb17d9: the offer is re-checked against what she publishes now |
 | "Add to calendar" (`:401-405`) | CalendarSheet | yes | ✅ | |
 | "How did it go?" after the visit (`:407-415`) | Cl-5 | yes | ✅ | Only while the original token lives (visit end + 7 days, `firebase/functions/src/lib/bookingAccess.ts:22-33`) |
@@ -211,13 +210,13 @@ Next step shown: "Move to {when}" / "Ask for {when}" bar (`:154-156`) - ✅
 Taps from her link: 1
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Day strip + time chips (`:190-198`) | selection | yes | 🟡 | First 10 days with free time out of 28 (`:26-27,81`): a client who wants a date two weeks out may not see it. WEB-CLIENT-12 open |
+| Month calendar + time chips | selection | yes | 🔧 b35d1831 | Every free day of the 28-day window, on the Bk-4 month calendar (WEB-10) |
 | Note for her (request mode, `:201`) | sent with the request | yes | ✅ | |
 | Confirm (`:154`) | done screen "Your appointment moved" / "Request sent" + "Back to my appointment" (`:106-128`) | yes | ✅ | slotTaken reloads the times (`:96-99`) ✅ |
-| Message mode (`:134-147`) | `wa.me` bar | no | ⛔ | No bar without a number |
+| Message mode | `wa.me` bar | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 | Not editable (cancelled, completed…) | back to Bk-9 (`:43-45`) | yes | ✅ | |
-States: loading skeleton ✅ · no times - "Try again later, or message {name}" (`:187`) 🟡 no button · error + Retry ✅.
-Copy issues: `cl9.doneAskedText` "{name} will answer on WhatsApp" (v1 answers by e-mail only when she accepts, and a "no" is never sent).
+States: loading skeleton ✅ · no times - "Try again later, or message {name}" with the WhatsApp button or the calm no-number line (🔧 5f9e935) ✅ · error + Retry ✅.
+Copy issues: none. `cl9.doneAskedText` says the answer shows on her appointment page and comes by e-mail (WEB-07, 🔧 daa7f55).
 
 ### Cl-6 Cancel  (`routes/manage/CancelPage.tsx`, `/m/{token}/cancel`)
 Reached from: Bk-9 Cancel row.
@@ -227,11 +226,11 @@ Next step shown: "Cancel appointment" / "Cancel anyway" (`:117-119`), with "Resc
 |---|---|---|---|---|
 | Reason chips (`:145-155`) | optional key | yes | ✅ | |
 | Reschedule instead (`:104-111`) | Cl-9 | yes | ✅ | |
-| "Message {name} to reschedule" (`:112-116`) | `wa.me` | no | 🟡 | Absent |
+| "Message {name} to reschedule" | `wa.me` | yes | 🔧 1a7e0100 | Shown with her published number when she cannot reschedule herself |
 | Confirm (`:117`) | done "Your appointment was cancelled" + "Book another time" → Cl-3 (`:67-85`) | yes | ✅ | |
-| Message mode (`:91-100`) | `wa.me` bar | no | ⛔ | Title "Please message {name}." and nothing to tap |
+| Message mode | `wa.me` bar | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 States: warning only when her policy states the consequence (D47, `:37-39`) ✅ · error notice ✅.
-Copy issues: `cl6.doneText.counts` is appended whenever the server marks the cancellation late (`:76`), even when the policy carries no count (D47 says the page words only stated consequences); check with the copywriter.
+Copy issues: none. `cl6.doneText.counts` shows only when the booking's rule counts a late cancellation (D47, JOURNEY-15, 🔧 790a6c7c).
 
 ### Cl-3 Book again  (`routes/portal/RebookPage.tsx`, `/m/{token}/rebook`, `/p/{token}/rebook`)
 Reached from: Bk-9 cancelled / declined card, Cl-6 done, the portal.
@@ -240,14 +239,14 @@ Next step shown: "Rebook {when}" bar (`:229-233`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Offer no longer bookable (`:140-160`) | "Book appointment" → Bk-1; "Message" | yes | ✅ | 🔧 1fb17d9 (WEB-CLIENT-04 fixed); guests kept (🔧 e034e8d, WEB-CLIENT-05 fixed) |
-| Day strip with "Best" + times (`:260-270`) | selection | yes | 🟡 | First 12 days with free time out of 35 (`:39-40,135`), WEB-CLIENT-12 |
+| Month calendar + times, recommended day named | selection | yes | 🔧 b35d1831 | Every free day of the 35-day window (WEB-10) |
 | Confirmed (`:182-201`) | "View appointment" → Bk-9 of the new booking | yes | ✅ | |
-| Pending (`:202-222`) | "Back" | yes | 🟡 | Same "on WhatsApp" promise as Bk-10 |
-| Paused (`:202-222`) | `wa.me` bar | no | ⛔ | No bar without a number |
+| Pending | "Back" | yes | 🔧 daa7f55 | `cl3.sentText` says the answer comes by e-mail (WEB-08) |
+| Paused | `wa.me` bar | yes | 🔧 5f9e935 | Bar with her published number, else the calm no-number line |
 States: loading / no times / error + Retry ✅ · a portal without a rebook offer opened by URL → "This link has expired" (`:48`) 🟡 (the portal hides the button, so only a typed URL).
 
 ### Cl-2 Portal  (`routes/portal/PortalPage.tsx`, `/p/{token}`)
-Reached from: nowhere: `publishPortal` has no caller in the app (WEB-CLIENT-01 open). Mapped for completeness.
+Reached from: nowhere: hidden in v1 by D62-5 (WEB-14 ✅). Mapped for completeness.
 Purpose: next session, past visits, shared aftercare and products.
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -267,10 +266,10 @@ Next step shown: "Submit to {name}" (`:146`) - ✅
 | Submit | sealed → "Thank you" + "Back to my appointment" (`:79-91`) | yes | ✅ | |
 | Already sent in 12 months (`:93-107`) | "Back" / "Send it again" | yes | ✅ | |
 | Closed (`:71-77`) | "Back to my appointment" | yes | ✅ | |
-States: sealing ✅ · send failed - "Your answers are still here: try again" ✅ · **key rotated**: the envelope and the cached page are dropped but the retry seals to `context.inboxKey` again, which came from the same loaded form context (`:122,131-136`), so it fails the same way until a reload, and `cl4.err.key` "Please message {name}" has no button (WEB-CLIENT-10 open) ⛔ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
+States: sealing ✅ · send failed - "Your answers are still here: try again" ✅ · key rotated: the page reads her current key and seals the same answers again; only a key that still fails shows "Please message {name}" with the WhatsApp button or the calm no-number line (WEB-09, 🔧 a5d844ca) ✅ · leaving the page loses the answers (deliberate: nothing is stored) ✅.
 
 ### Cl-5 Check-in after the visit  (`routes/checkin/CheckInPage.tsx`, `/m/{token}/checkin`)
-Reached from: Bk-9 "How did it go?" only, while the original token lives. The check-in quick reply she sends after the visit carries her booking page instead, because the app (`ClientLinkPlan.swift:23`) and the server (`firebase/functions/src/owner/mintManageLink.ts:36-38`) refuse ended visits and never add `/checkin` (WEB-CLIENT-03 open) ⛔.
+Reached from: Bk-9 "How did it go?" while the token lives (visit end + 7 days), and the check-in or aftercare reply she sends from the app up to six days after the visit, which opens `/m/{token}/checkin` (WEB-03, 🔧 6a000bc) ✅.
 Purpose: one tap on how the skin feels, optional note and photo, sealed.
 Next step shown: "Send to {name}" (`:138`) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
@@ -278,8 +277,8 @@ Next step shown: "Send to {name}" (`:138`) - ✅
 | Feeling options (`:145-157`) | state | yes | ✅ | "Tap how your skin feels first" when missing ✅ |
 | Irritated / reaction → safety notice (`:159-163`) | read only | yes | ✅ | Signals, does not judge |
 | Note, Add / Remove photo (`:165-200`) | re-encoded JPEG, EXIF dropped | yes | ✅ | |
-| Send | "Thank you" + reply + "Back to my appointments" (`:67-80`) | yes | 🟡 | `cl5.reply.care` promises "{name} … will get in touch with you today", but in the app the check-in lands on a card with no client name and only "Handled" (clients.md CLI-01) |
-States: closed ✅ · seal / key failure - same stuck retry as Cl-4 ⛔ · photo error ✅.
+| Send | "Thank you" + reply + "Back to my appointment" | yes | 🟡 | 🔧 d1463521 did `cl5.reply.care` "{name} has your message." (JOURNEY-11) and b509ce8f names the client on the app card; left: the check-in never reaches her record (CLI-01, wave 5 FT-10) |
+States: closed ✅ · seal / key failure - sealed again to her current key, as Cl-4 (🔧 a5d844ca) ✅ · photo error ✅.
 
 ### Cl-7 Your information  (`routes/data/MyDataPage.tsx`, `/m/{token}/data`)
 Reached from: Bk-9 "Your information".
@@ -288,16 +287,16 @@ Next step shown: "Ask {name} for a copy of my data" / "Ask {name} to delete my d
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | "What {name} keeps" rows (`:62-72`) | read only | yes | ✅ | |
-| Copy / delete → sheet (name, phone booked with, note) (`:129-197`) | sealed request → button turns into "Request sent…" | yes | 🟡 | "Sent" lives in memory: a reload shows both buttons again (audit P3 note, open) |
+| Copy / delete → sheet (name, phone booked with, note) | sealed request → button turns into "Request sent…" | yes | 🔧 dba8b44a | "Sent" survives a reload and Back then Forward (history.state, WEB-19) |
 | "How requests work" (`:92-97`) | legal text | yes | ✅ | |
 | "Back to my appointment" (`:105`) | Bk-9 | yes | ✅ | |
-States: key failure stuck retry ⛔ (WEB-CLIENT-10) · network error ✅.
-Friction: in the app the request lands on a card with no button to that client's Export or Delete (clients.md CLI-10), and the export leaves out health forms and patch tests (CLI-06).
+States: key failure - sealed again to her current key (WEB-09, 🔧 a5d844ca) ✅ · network error ✅.
+Friction: none left: in the app the request card leads to that client's Export or Delete (CLI-10), and the export holds health forms and patch tests (CLI-06), 🔧 b509ce8f.
 
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |
 |---|---|---|---|
-| Unknown or expired link (`TokenLayout.tsx:39-40,62-65`) | "This link has expired. Links work until the visit is over, and a few days after. Ask the person who sent it for a new one." | none: no button, not even to her page | ⛔ After the visit she cannot mint a new link (`mintManageLink.ts:36-38`) and Bk-11 finds upcoming visits only, so the advice leads nowhere. The audit's idea stands: the server can return the public slug (not personal) so the page offers "Book with {name}" |
+| Unknown or expired link | expired: "This link was for a visit that is over" with "Book with {name}" and "Find your appointment"; unknown: "open the booking page you used, or message the person you book with" | her page and Bk-11 when the link expired; none for an unknown token | 🔧 6f3b3063: the server names only her public address, also after the booking was purged; an unknown token names nobody (WEB-05) |
 | Load failed (`TokenLayout.tsx:42`) | "This page did not load" + "Try again" | Retry | ✅ |
 | Crash (error boundary) | "Something went wrong. Reload it and try again. Nothing you typed has been sent." | reload | ✅ |
 | Page not found (`/{slug}` unknown) | "We could not find this page" | none | 🟡 acceptable |
@@ -311,12 +310,12 @@ Friction: in the app the request lands on a card with no button to that client's
 | Request received | pending approval | `/m/{token}` | ✅ | Bk-10 shows that link too (6d77038) |
 | Approved | she approves | `/m/{token}` | ✅ | |
 | Declined | she declines | `/{slug}` | ✅ | |
-| Cancelled by her | she cancels (`owner/cancelBookingByOwner.ts:45-50`) | `/{slug}` | 🟡 | Could carry `/m/{token}/rebook` so the client keeps her details |
+| Cancelled by her | she cancels | `/{slug}` | ✅ | Kept by decision: her cancel cannot recover the client's token (WEB-19) |
 | Moved | she moves it, or accepts a requested change | `/m/{token}` | ✅ | |
-| Reschedule request declined | - | - | ⛔ | Nothing is sent (`owner/respondRescheduleRequest.ts:80-87`), WEB-CLIENT-11 |
-| Reminder | - | - | ❓ | WhatsApp automation only; no e-mail reminder exists while v1 is e-mail only |
-| After the visit (check-in, aftercare, book again) | - | - | ⛔ | No template; tied to WEB-CLIENT-03 |
-| Client cancelled / rescheduled herself | - | - | 🟡 | No confirmation e-mail to the client; the done screen is the only trace |
+| Reschedule request declined | she declines a requested move | `/m/{token}` | 🔧 daa7f55 | `rescheduleDeclined`; Bk-9 says so too (WEB-07) |
+| Reminder | the day before at her reminder hour, when WhatsApp automation is off | `/m/{token}` | 🔧 c3f8385 | `bookingReminder`, one per visit (WEB-13, D62-4) |
+| After the visit (check-in, aftercare, book again) | she sends it from the app | `/m/{token}/checkin` | 🔧 6a000bc | No server e-mail by design: the link in her reply opens Cl-5 (WEB-03) |
+| Client cancelled / rescheduled herself | she moves, cancels or asks to move her own visit | `/m/{token}` (after a cancel, `/m/{token}/rebook`) | 🔧 56d8ef01 | `clientMoved`, `clientCancelled`, `clientAskedMove` (JOURNEY-17) |
 All e-mails are best-effort (a booking never fails on e-mail, D31) and capped per professional per day; Bk-8 words what really happened (`ConfirmedStep.tsx:74`) ✅.
 
 ---

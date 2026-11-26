@@ -38,9 +38,9 @@ Taps from Home / appointment / client: 1 (tab).
 | Personalization (172) | Personalization (option lists) | yes | ✅ | |
 | Tags (178) | 6.12 Tags | yes | ✅ | |
 | Quick replies (147) | 6.9 Quick replies | yes | ✅ | |
-| Plan (75) | 7.3 Plan | yes | ✅ | Subtitle shows the plan state, not "x of 10 used" 💡 |
+| Plan (75) | 7.3 Plan | yes | 🔧 d939ba0 | Without a plan the subtitle says "x of 10 free registrations used" (SET-07) |
 | Notifications (81) | 7.4 | yes | 🔧 782fa3b | Every switch acts (see 7.4) |
-| AI assistant (84) | 7.5 | partly | ❓ | Switches nothing reads (see 7.5) |
+| AI assistant (84) | 7.5 | yes | 🔧 3500a6b | The switches nothing read are hidden (SET-09, D62-11) |
 | Integrations (92) | 7.6 | yes | ✅ | Also the only path to Import contacts from More |
 | Privacy (95), Lock now (198) | out of scope | | | |
 | Help (101) | 7.10 | yes | ✅ | |
@@ -73,7 +73,7 @@ Copy issues: "WhatsApp number" for a field that is only her sign-in phone and ne
 ## Catalog
 
 ### 6.1 Services  (Services/)
-Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Not from New appointment "No active services" (WORK-05) nor from the readiness services row (see 6.7).
+Reached from: More, Services; PublishBlockedNotice "Services" (BookingSettings/Cards/PublishBlockedNotice.swift:20). Also from New appointment "No active services" (WORK-05, 🔧 dadc9ba, Open Services) and the readiness services row (SET-03, 🔧 1a7e010).
 Purpose: the list of what she sells, with price and duration, on and off.
 Next step shown: + in the toolbar (Services/ServicesContentView.swift:220); empty state CTA (95) - ✅
 Taps from Home / appointment / client: 2.
@@ -87,7 +87,7 @@ Taps from Home / appointment / client: 2.
 | Add-ons link (172) | 6.3 | yes | ✅ | |
 | Products link (179) | 6.4 | yes | ✅ | |
 States: empty: EmptyState with CTA ✅ · loading: skeleton · error: retry notice · offline: local, published later · done n/a.
-Friction: no limit shown while the server rejects more than 60 services with a generic "could not be published" (BS-14; no `prefix` for services in Models/Booking/Publishing/PublishPayloads.swift).
+Friction: none for the cap: a page lists at most 60 services and Booking page says so (SET-15, 🔧 b5640281).
 Copy issues: none found.
 
 ### 6.2 Service editor  (Services/Sheets/)
@@ -103,10 +103,10 @@ Next step shown: Save at the bottom (Services/Sheets/ServiceEditorSheet.swift:12
 | Timing: prep, clean-up, processing (ServiceTimingSection) | slots | yes | ✅ | |
 | Category + New (ServiceCategorySection) | grouping | yes | ✅ | |
 | Contraindications picker (ServiceContraindicationsSection, ContraindicationPickerView) | pre-visit check | partly | 🟡 | Lines show in Before you start as text only (WORK-15) |
-| Remind me to take photos (ServiceRemindersSection.swift:19) | nothing | no | ⛔ | `remindBeforeAfterPhotos` is read only by the row badge (ServiceRow.swift:72) (BS-05, WORK-17) |
-| Share aftercare + template (23, 35) | her record only | no | ⛔ | Never reaches the client: no `{aftercare}` word, no send step (BS-06, WORK-04) |
-| Requires patch test + hours (27, 48) | pre-visit check in the app | partly | ❓ | Not published to the web (BS-11): new clients book without knowing |
-| Delete (121) | confirm, delete | yes | 🟡 | Same as swipe delete |
+| Remind me to take photos (ServiceRemindersSection.swift) | notice in Before you start | yes | 🔧 b39df6d8 | Shows as a photo reminder in Before you start, where the photos are taken (BS-05, WORK-17) |
+| Share aftercare + template (23, 35) | the Aftercare message (`{aftercare}`) | yes | 🔧 ded76e96 | The Aftercare reply carries the service's text, and Saved offers Send aftercare (BS-06, WORK-04) |
+| Requires patch test + hours (27, 48) | pre-visit check in the app; information on the booking page | yes | 🔧 9d0f432 | Published with the service: the page tells new clients about the patch test and never blocks (BS-11, SET-10, D62-12) |
+| Delete (121) | confirm, delete | yes | 🟡 | Same dialog as swipe delete; 🔧 5a9f92b did the count of upcoming appointments (SET-14); left: waitlist entries are not counted (wave 5 FT-09) |
 | Cancel (61) | dismiss | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" and swipe-down is off (`discardChangesDialog`, SET-14) |
 States: empty n/a · loading n/a · error: save error notice · offline: local · done: sheet closes.
 Friction: long single sheet; reminders that do nothing look like features.
@@ -160,7 +160,7 @@ Taps from Home / appointment / client: 2.
 | PublishBlockedNotice (91; Cards/PublishBlockedNotice.swift:18-23) + Services button | 6.1 | yes | 🔧 308dfd9 | |
 | Link card: Copy (BookingLinkCard.swift:61) | clipboard | yes | ✅ | |
 | Link card: Share (66) | share sheet with message | yes | ✅ | |
-| Link card: Go online (87) | publish | yes | ✅ | Enabled even when the checklist is not ready; then the failure notice explains (`publish.error.needsService`) 🟡 |
+| Link card: Go online (87) | publish | yes | 🔧 1a7e010 | While no service is active, "Add a service" (to Services) takes its place (SET-16) |
 | Link card: Choose your address (73) | 6.8 | yes | ✅ | |
 | View my page | missing | no | 🔧 1a7e010 | Link card (once live) and Share your link open her page in an in-app browser (SafariView) |
 | Share your link row (112) | 6.8 | yes | ✅ | |
@@ -168,7 +168,7 @@ Taps from Home / appointment / client: 2.
 | Readiness: Booking link address row (Cards/BookingReadinessSection.swift:39) | 6.8 | yes | ✅ | |
 | Readiness: Store location row (69) | Workplace | yes | 🔧 8577195 | Optional now |
 | Readiness: Offered services row (98-121) | none | no | 🔧 1a7e010 | Opens Services; new "Your hours" row opens Availability (says "Suggested hours" for the starter week) |
-| Readiness: hours | missing | no | 💡 | The page can go online with the unconfirmed Mon-Fri 09-18 starter week (BS-18) |
+| Readiness: hours | 6.5 Availability | yes | 🔧 1a7e010 | The "Your hours" row says "Suggested hours" for the unconfirmed starter week; it does not block going online (BS-18, SET-03) |
 | Accepting bookings toggle (153-164) | PauseSheet | yes | ✅ | |
 | Pause details: return date, clear, choose date, Open bookings again (206-256) | publish | yes | ✅ | |
 | Confirm new clients first (166) | approvals in Inbox | yes | ✅ | |
@@ -184,7 +184,7 @@ Copy issues: `bookingSettings.requirements.readyMessage` says "Your store has al
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Availability (70) | 6.5 | yes | ✅ | |
-| Buffer between clients (81) | menu | yes | ✅ | Same value as Availability's buffer picker: two places 🟡 |
+| Buffer between clients (81) | menu | yes | ✅ | Same value as Availability's buffer picker, kept in both places on purpose (SET-21) |
 | Start times (92) | menu | yes | ✅ | |
 | Keep my day compact (104) | toggle | yes | ✅ | |
 | More options (58) | shows notice and window | yes | ✅ | |
@@ -242,8 +242,8 @@ Next step shown: none; autosave - ✅
 |---|---|---|---|---|
 | Free cancellation window (65) | page rule | yes | ✅ | |
 | Let them reschedule + times (77-88) | page | yes | ✅ | |
-| After the window, cancelling: Let them cancel / Ask them to message me (105-112) | page | partly | ⛔ | "Ask them to message me" opens WhatsApp only if her number is published; it never is, so the web shows "Please message {name}." with no button (BS-03) |
-| After the window, moving: request / message me (121-130) | page | partly | ⛔ | Same for "message me"; the request path works |
+| After the window, cancelling: Let them cancel / Ask them to message me (105-112) | page; WhatsApp with her published number | yes | 🔧 1a7e010 | "Ask them to message me" opens WhatsApp with the number she publishes; with none the page says so (BS-03, SET-01) |
+| After the window, moving: request / message me (121-130) | page; WhatsApp with her published number | yes | 🔧 1a7e010 | "Message me" opens WhatsApp with her published number; the request path works (SET-01) |
 | Ask clients to confirm (139) | reminder text | yes | ✅ | |
 | Grace period (152) | rule | yes | ✅ | |
 | Read as a client (162-173) | rule text | yes | ✅ | |
@@ -301,13 +301,13 @@ Next step shown: none; toggles save at once - ✅
 | Field switches (138) | record form | yes | ✅ | Off note (164) ✅ |
 | Swipe "Services" (145, 181, 230) | Field services sheet | yes | 🔧 b0aa7d4 | AI settings now passes her services too (SET-17) |
 | Add your own field (198) | Field editor sheet | yes | ✅ | Limit note (192) |
-| Field editor: name, kind, options, unit, delete, save (RecordTemplate/Sheets/FieldEditorSheet.swift:36-148) | saved | yes | ✅ | Cancel (55) has no discard check 🟡 |
+| Field editor: name, kind, options, unit, delete, save (RecordTemplate/Sheets/FieldEditorSheet.swift) | saved | yes | 🔧 5a9f92b | With changes, Cancel asks "Discard your changes?" (SET-14) |
 | Needed to finalize switches (247-258) | finalize rule | yes | ✅ | |
 | Intake switches (267-280) | intake | yes | ✅ | |
 | Edit forms (287) | 6.14 | yes | ✅ | |
 | Edit (reorder) (92) | order | yes | ✅ | |
-States: empty: "Nothing to set up yet" (60) with no action ⛔ (only when the workspace is not ready; she cannot do anything about it here) · loading · error: dismiss notice (74) · offline local.
-Friction: quick answers that come from the catalog cannot be removed, only her own fields can be deleted.
+States: empty: "Nothing to set up yet" with Try again, only while the workspace is not read yet (🔧 073778f, SET-23) · loading · error: dismiss notice (74) · offline local.
+Friction: none; catalog quick answers can be removed too (SET-23, 🔧 073778f7).
 Copy issues: none found.
 
 ### 6.14 Client forms  (Health/FormTemplates/)
@@ -362,10 +362,10 @@ Next step shown: New (QuickReplies/QuickRepliesContentView.swift:59) - ✅
 |---|---|---|---|---|
 | Row (51) | editor | yes | ✅ | |
 | New (59) | editor | yes | ✅ | |
-| Editor: name, message, insert word, preview, reset, delete + confirm, save (QuickReplies/Sheets/QuickReplyEditorSheet.swift:41-163) | saved | yes | ✅ | Close (59) has no discard check 🟡 |
+| Editor: name, message, insert word, preview, reset, delete + confirm, save (QuickReplies/Sheets/QuickReplyEditorSheet.swift) | saved | yes | 🔧 5a9f92b | With changes, Close asks "Discard your changes?" (SET-14) |
 States: error retry (32), save dismiss (39) ✅ · empty n/a (built-ins) · offline local.
 Friction: none since 62523e1: the preview and the messages carry her link only while the page is online, never a made-up one, and say so when they go without it (BS-10, SET-08).
-Copy issues: no `{aftercare}` word, so the built-in Aftercare reply cannot carry the service template (BS-06).
+Copy issues: none; the `{aftercare}` word carries the service's aftercare text and its line disappears when there is none (WORK-04, 🔧 ded76e96).
 
 ### 6.10 Credentials  (Credentials/)
 Reached from: More, Credentials.
@@ -375,7 +375,7 @@ Next step shown: Add (Credentials/CredentialsContentView.swift:161) - ✅
 |---|---|---|---|---|
 | Show on my booking page (99) | page | yes | ✅ | Published (Models/Booking/Publishing/PublishPayloads.swift:243-262) |
 | Row (136) / swipe delete (143) + confirm (63-68) | editor / delete | yes | ✅ | |
-| Add (161) | editor | yes | ✅ | Editor Cancel has no discard check 🟡 |
+| Add (161) | editor | yes | 🔧 5a9f92b | With changes, the editor asks "Discard your changes?" before closing (SET-14) |
 | Registration number (187-212) | page | yes | ✅ | |
 | Preview (222) | Credentials preview sheet | yes | ✅ | Shows hidden and empty states |
 States: empty text (129) ✅ · error retry (80) · save error (88) ✅.
@@ -389,7 +389,7 @@ Next step shown: none (static) - ✅ honest
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | Plan cards (20-23, 72) | none | n/a | ✅ | Informational |
-Copy issues: none found. ❓ whether the row belongs in More at all before teams exist.
+Copy issues: none found. 🔧 3500a6b: the Team row is hidden from More until teams exist (SET-25, D62-13).
 
 ---
 
@@ -404,7 +404,7 @@ Next step shown: Save (toolbar, LanguageRegion/LanguageRegionContentView.swift:4
 | Region presets (75, Rows/RegionPresetRow) | draft | yes | ✅ | |
 | Message and page language (95) | page, messages | yes | ✅ | |
 | What this sets (113-125) | info | yes | ✅ | |
-| Currency (139) | prices | yes | ✅ | Many settings screens format with a fixed `currencyCode: "EUR"` (BookingSettingsContentView.swift:34, QuickRepliesViewModel.swift:67, Shared/Settings/SettingsSubtitles.swift:34, 44) 💡 check none shows money |
+| Currency (139) | prices | yes | ✅ | The settings formatters with a fixed `currencyCode: "EUR"` format dates, hours and minutes, never money (SET-24) |
 | Week and clock (157, Cards/WeekClockCard) | formats | yes | ✅ | |
 | Messages preview (165-188) | sample | yes | ✅ | |
 | Word for clients (198) | app terms | yes | ✅ | |
@@ -412,7 +412,7 @@ Next step shown: Save (toolbar, LanguageRegion/LanguageRegionContentView.swift:4
 | App language (Cards/AppLanguageSection.swift:22) | interface | yes | ✅ | |
 | Business time zone | Time zone section | yes | 🔧 747c004 | Shown and changed with a native menu (the region's zones, the iPhone's, hers); a new region keeps a zone it uses; saving moves her stored hours to the new zone (SET-12) |
 States: error (61) ✅ · saved notice (64) ✅.
-Friction: Save in the toolbar on a long screen; unsaved changes are lost when she goes back with no warning 🟡. 🔧 747c004: with changes not saved, Back becomes Cancel with "Discard your changes?" (SET-22).
+Friction: Save in the toolbar on a long screen 🟡. 🔧 747c004: with changes not saved, Back becomes Cancel with "Discard your changes?" (SET-22).
 Copy issues: none found.
 
 ### 7.3 Plan and paywall  (Plan/, Shared/Registration/)
@@ -426,8 +426,8 @@ Next step shown: "Continue with <period>" (Plan/PlanContentView.swift:150) - ✅
 | Restore (161) | restore | yes | ✅ | Notices: restored / nothing to restore (224-225) |
 | Manage (146) | App Store subscriptions | yes | ✅ | |
 | Legal section (PlanLegalSection) | legal sheet | yes | ✅ | |
-| Paywall Close (Shared/Registration/PaywallSheet.swift:20) | back to the form | yes | 🟡 | After a purchase the sheet stays open with "purchased"; she closes it and must tap Save (or Approve) again: the interrupted action is not continued (ENTRY-ACCOUNT-06, T17) |
-| "x of 10 used" | New client and Import only (Shared/Registration/RegistrationLimitNote.swift:19) | partly | 💡 | Not on the Plan screen or the More Plan row |
+| Paywall Close (Shared/Registration/PaywallSheet.swift) | back to the form | yes | 🔧 d939ba0, 0b3c3a1 | The sheet closes itself once a plan is active, so the save, import or approval goes on (ENTRY-ACCOUNT-06, SET-07) |
+| "x of 10 used" | New client, Import, Plan screen and More Plan row (Shared/Registration/RegistrationLimitNote.swift) | yes | 🔧 d939ba0 | Also on the Plan screen and the More Plan row while she has no plan (SET-07) |
 States: loading (107) ✅ · error + retry (74) ✅ · pending, failed notices (226-227) ✅.
 Copy issues: none found.
 
@@ -437,9 +437,9 @@ Purpose: choose which alerts reach her and when, and the client reminder list.
 Next step shown: Allow (when not asked yet, NotificationSettings/NotificationSettingsContentView.swift:55); Open Settings when denied (67) - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | server pushes (bookings, cancellations: `setNotificationPrefs`); local alerts (check-ins, follow-ups) | yes | 🔧 b07b872 + 782fa3b | `newBookings`, `cancellations`, `clientCheckIns`, `followUpsDue` are read nowhere outside the model (Models/Policy/NotificationPrefs.swift); server pushes ignore them (ENTRY-ACCOUNT-05) |
+| New bookings (79), Cancellations (81), Client check-ins (83), Follow-ups due (85) | server pushes (bookings, cancellations: `setNotificationPrefs`); local alerts (check-ins, follow-ups) | yes | 🔧 b07b872 + 782fa3b | The app sends the choices with `setNotificationPrefs` and the server's pushes follow them (`pushDelivery` in `firebase/functions/src/lib/notificationPrefs.ts`; Client check-ins off makes a check-in push silent, D67) (SET-02, 782fa3bf) |
 | Birthdays (87), Daily summary (89), Records to complete (91) | local notifications | yes | ✅ | Read by Models/Notifications/NotificationPlanner.swift:43-132 |
-| Quiet hours + from / until (100-115) | local notifications; server pushes arrive passive (no sound) | yes | 🔧 b07b872 + 782fa3b | Server pushes do not know them (only "running late" is marked urgent, firebase/functions/src/push/fcmMessage.ts:36); the text says everything else waits (ENTRY-ACCOUNT-13) |
+| Quiet hours + from / until (100-115) | local notifications; server pushes arrive passive (no sound) | yes | 🔧 b07b872 + 782fa3b | The server knows them too: a push inside quiet hours arrives passive, a visit today still rings (`inQuietHours`, SET-02, 782fa3bf) |
 | Reminders sent to clients + time (123-127) | "Reminders ready" list | yes | 🟡 | The app never sends by itself (Models/Agenda/RemindersReady.swift:8-10): she opens each chat |
 | Open Privacy and security (136) | 7.7 | out of scope | | |
 States: permission ask / denied / granted ✅ · error (27) ✅.
@@ -457,7 +457,7 @@ Next step shown: none - 🟡
 | Voice notes (130), Organize with the assistant (134), Delete recordings (139) | UserDefaults only | no | 🔧 3500a6b | Hidden until something reads them (D62-11); values stay in `AIPreferences` |
 | Review before saving (157, constant) | info | yes | ✅ | Locked on, honest |
 | Voice language (175-186) | info | yes | ✅ | |
-| Record fields (144) | 6.13 without services | partly | 🟡 | See 6.13 |
+| Record fields (144) | 6.13 with her services | yes | 🔧 b0aa7d4 | Opened from here it gets her services, so "Only for these services" works (SET-17) |
 States: checking ✅ · denied / language / not yet chips ✅.
 Copy issues: `aiSettings.does.2` "Suggests the products and steps you mentioned" and `aiSettings.does.3` "Drafts a follow-up when you ask": check against what the visit form really does.
 
@@ -482,8 +482,8 @@ Purpose: quick answers and a person.
 Next step shown: questions, then "Write to support" - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Question rows (Help/HelpView.swift:42-67) | answer expands | yes | ✅ | Answers name screens but do not link to them 💡 (e.g. "More, Booking page", "Privacy and security") |
-| Write to support (80), Send feedback (87) | Mail | yes | 🟡 | `openURL(mailto:)` (98-101) with no fallback if Mail is not set up: nothing happens or the restore-Mail prompt |
+| Question rows (Help/HelpView.swift) | answer expands, with a link to the screen it names | yes | 🔧 2adf1fb | An answer that names a screen opens it (SET-20) |
+| Write to support, Send feedback | Mail | yes | 🔧 6fcc3d2 | With no mail app an alert gives the address to copy (SET-20) |
 States: n/a.
 Copy issues: `help.topic.whereData.answer` 🔧 c55d1bb. `help.topic.deleteClient.answer` matches the client edit screen (Export data, Delete data) ✅.
 
@@ -509,7 +509,7 @@ The photo reminder switch and the aftercare template of the service editor are t
 | SET-11 | Catalog | Product "Share with clients" has no effect; the client portal is never published (BS-04, Q3: portal in v1 or hide the switch) | P2 | 🔧 3500a6b (D62-5: hidden; the app never offered the portal) | docs/flows/business-settings.md |
 | SET-12 | Language | Business time zone is never shown or editable (ENTRY-ACCOUNT-12) | P2 | 🔧 747c004 | docs/flows/business-settings.md |
 | SET-13 | Copy | Copy issues listed per screen for the copywriter: "WhatsApp number" (7.1), "store" / "Store location" (6.7), "can write to you" and "opens WhatsApp" (6.7, 6.15, 6.16), `addOns.footer` (BS-13), `products.editor.shareHint` / `products.footer`, client reminders read as automatic, quiet hours urgent note (7.4), `aiSettings.does.*` (7.5), unused `formTemplates.placeholder.*` | P2 | 🔧 138adff (addOns.footer, aiSettings.does.3, ar of does.1/2; unused keys pruned); stale and already fixed: WhatsApp number 1a7e010, store / Store location, reminders, quiet hours (flow-settings), can write to you / opens WhatsApp (D62-1) | docs/flows/business-settings.md |
-| SET-14 | Catalog | Editors close without a discard check (service, add-on, product, credential, quick reply, record field); deleting a service does not say how many future visits or waitlist entries use it (BS-17) | P3 | 🔧 5a9f92b (discard check in the six editors; delete counts upcoming appointments); waitlist entries not counted (the waitlist names a service by text) | docs/flows/business-settings.md |
+| SET-14 | Catalog | Editors close without a discard check (service, add-on, product, credential, quick reply, record field); deleting a service does not say how many future visits or waitlist entries use it (BS-17) | P3 | partly 🔧 5a9f92b (discard check in the six editors; delete counts upcoming appointments); left: waitlist entries are not counted (the waitlist names a service by text; wave 5 FT-09) | docs/flows/business-settings.md |
 | SET-15 | Catalog | Silent caps: services not capped while the server rejects more than 60 with a generic error; add-ons cut to 30 and credentials to 20 without a word (BS-14) | P3 | 🔧 b564028 (services), ad48cfc + eddd9ce (add-ons 30, credentials 20: notice on each screen) | docs/flows/business-settings.md |
 | SET-16 | Booking page | "Go online" is enabled while the checklist is not ready; it fails into a notice instead of pointing at the missing item | P3 | 🔧 1a7e010 ("Add a service" replaces Go online while no service is active) | docs/flows/business-settings.md |
 | SET-17 | Record fields | Opened from AI settings, Record fields has no services list, so "Only for these services" cannot be set there | P3 | 🔧 b0aa7d4 | docs/flows/business-settings.md |
