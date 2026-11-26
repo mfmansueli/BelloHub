@@ -21,6 +21,7 @@ struct TreatmentFlowWorld {
         photoProcessing: any PhotoProcessing = FakePhotoProcessing(),
         withPhotoConsent: Bool = false,
         withAppointments: Bool = false,
+        toasts: ToastProbe = ToastProbe(),
         seed: (any ClientRecordRepository, Client) async throws -> Void = { _, _ in }
     ) async throws -> TreatmentFlowWorld {
         let world = try await ClientsWorld.make()
@@ -38,6 +39,7 @@ struct TreatmentFlowWorld {
             request: request?(client.id) ?? TreatmentFlowRequest(clientID: client.id), repository: world.repository,
             profile: world.profile, voice: voice, structuring: structuring, photoProcessing: photoProcessing,
             appointments: withAppointments ? AppointmentService(repository: world.repository) : nil,
+            toasts: toasts.service,
             names: .init(serviceFallback: "Treatment", notes: "Observations", recommendation: "Recommendation"),
             autosaveDelay: .zero, now: { TestClock.now }, makeID: { recordID }
         )

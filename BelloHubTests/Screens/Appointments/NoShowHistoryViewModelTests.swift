@@ -10,11 +10,35 @@ import Testing
 @Suite("NoShowHistoryViewModel")
 @MainActor
 struct NoShowHistoryViewModelTests {
-    private func makeModel(_ store: AppointmentTestStore, clientID: UUID? = nil) -> NoShowHistoryViewModel {
+    private func makeModel(
+        _ store: AppointmentTestStore, clientID: UUID? = nil, toasts: ToastProbe = ToastProbe()
+    ) -> NoShowHistoryViewModel {
         NoShowHistoryViewModel(
             clientID: clientID ?? store.client.id, vault: store.vault, appointments: store.appointments,
-            profile: store.profile, setup: store.setup, now: { [now = store.now] in now }
+            profile: store.profile, setup: store.setup, toasts: toasts.service, now: { [now = store.now] in now }
         )
+    }
+
+    @Test("Forgiving is said to VoiceOver, and a retry with no phone number says to add one (W26, W28)")
+    func forgiveAndRetryToasts() async throws {
+        let store = await AppointmentTestStore()
+        await store.save(hoursFromNow: -24 * 10, status: .noShow)
+        let toasts = ToastProbe()
+        let model = makeModel(store, toasts: toasts)
+        await model.loadAsync()
+        let entry = try #require(model.entries.first { $0.canForgive })
+
+        await model.forgiveAsync(entry)
+        #expect(toasts.lastLine == AgendaToast.forgiven)
+        #expect(toasts.current == nil, "the chip shows it; no pill")
+
+        let noPhone = Client(name: "Carla Dias", phoneE164: nil, createdAt: store.now)
+        await store.repository.save(noPhone)
+        let other = makeModel(store, clientID: noPhone.id, toasts: toasts)
+        await other.loadAsync()
+        other.retryOnlineBooking()
+        #expect(toasts.current?.kind == .problem)
+        #expect(toasts.current?.message == AgendaToast.needsPhone)
     }
 
     @Test("Her misses are listed newest first, counted under the rule")
