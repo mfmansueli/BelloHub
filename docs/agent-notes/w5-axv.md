@@ -12,7 +12,8 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 | Calendar read in time order (day timeline layers; week heading then its column) + day summary with free hours | done | 9d55cc80 | CalendarReadingOrderTests, CalendarVisitTextTests (daySummary, Arabic label) |
 | SpokenLabel adopted (Home, Calendar, Alerts, Inbox, visit screens, follow-up queue, shared to-close and message title) | done | 9d55cc80 | CalendarVisitTextTests; the audits (coordinator's run) |
 | Audit guards "·" and isolates (deferredRules removed; F2/TS-06 screens listed V-01..V-04) | done | 9d55cc80 | AccessibilityAuditRulesTests (unchanged rules); audits at the coordinator's run |
-| `.textSelection` on long read-only text | in progress | | build |
+| `.textSelection` on long read-only text (legal notices, the client's request note) | done | 267da3aa, merge | build |
+| Reschedule request times, Before you start's result: spoken | done | 0791f963 | fast |
 | Clients and client profile rotors | plan only (AX-F2 running) | | |
 
 ## What was built
@@ -56,6 +57,11 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
   Language and region, Plan, Privacy, V-04 the masked recovery-key words, whose "••••••" is the bullet the separator rule
   reads): every other screen is now guarded.
 
+- **No selection on private or clinical text**: her private note on a visit and Before you start's note, "remember
+  today" and record details are not selectable (first added in 267da3aa, taken out at the merge with AX-F2's SEC-32:
+  docs/06 §4.4 keeps clinical text off the pasteboard). Selectable: the legal notices and the client's own request
+  note. The record's non-private fields were already selectable (`VisitFieldsCard`, F2's).
+
 ## Files touched outside Home, Calendar, Alerts, Inbox (one line each)
 
 - `Screens/Appointments/` (AppointmentContentView, VisitSummaryRow, RunningLateContentView, BeforeYouStartContentView,
@@ -91,7 +97,8 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 
 ## Test runs
 
-- `scripts/test.sh fast`: running.
+- `scripts/test.sh fast` (at 0791f963): 3405 passed, 0 failed (test-Fast-20261127-024756).
+- `scripts/test.sh only` AccessibilityAuditRulesTests, CalendarUITests, HomeUITests, InboxUITests: running.
 
 ## Left
 

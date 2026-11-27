@@ -40,7 +40,6 @@ struct BeforeYouStartLastVisit: View {
                 .font(Typography.metaStrong)
                 .foregroundStyle(Palette.roseText)
             Text(verbatim: text).font(Typography.body).foregroundStyle(Palette.ink)
-                .textSelection(.enabled)
         }
         .padding(Spacing.md)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -55,7 +54,6 @@ struct BeforeYouStartLastVisit: View {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: detail.label).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
                     Text(spoken: detail.value, locale: locale).font(Typography.body).foregroundStyle(Palette.ink)
-                        .textSelection(.enabled)
                 }
                 .accessibilityElement(children: .combine)
             }

@@ -1415,9 +1415,10 @@ states, Personalization has an empty line per list and an error alert for a dupl
   (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,
   then the band, then the hour row). The week grid reads a day's heading, then its column, then the next day; the
   heading says "Thursday, November 26, 3 appointments, 2 free hours" (free hours only when there are some).
-- **Selectable text**: long read-only text she may want to copy or have spoken (the legal notices, a client's note on
-  a request, her private note on a visit, Before you start's note, "remember today" and last-visit details) has
-  `.textSelection(.enabled)`.
+- **Selectable text**: the legal notices and a client's note on a booking or reschedule request have
+  `.textSelection(.enabled)`. Her private note on a visit and Before you start (the important note, "remember today",
+  the last visit's record text) are not selectable: the pasteboard never holds clinical or private text (docs/06
+  §4.4, SEC-32); Speak Screen still reads them.
 - **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
   the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
   sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times
