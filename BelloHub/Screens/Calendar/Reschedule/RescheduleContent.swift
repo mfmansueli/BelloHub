@@ -127,9 +127,9 @@ struct RescheduleContent: View {
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("reschedule.done.time")
             Button { agendaSheet = .message(appointmentID: moved.id) } label: {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "messageClient.title", defaultValue: "Message \(firstName)"
-                ).localized(in: locale))
+                ), locale: locale)
             }
             .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("reschedule.done.messageButton")

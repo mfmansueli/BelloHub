@@ -130,7 +130,7 @@ struct AccountContentView: View {
                 NavigationLink(value: MoreRoute.languageRegion) {
                     MoreRow(
                         icon: .globe, tint: .sage, title: Text("account.row.languageRegion"),
-                        subtitle: Text(verbatim: regionText), showsChevron: true
+                        subtitle: Text(spoken: regionText, locale: locale), showsChevron: true
                     )
                 }
                 .buttonStyle(.plain)

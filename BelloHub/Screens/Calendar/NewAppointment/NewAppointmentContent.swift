@@ -149,7 +149,7 @@ extension NewAppointmentContent {
             SectionHeader(title: "newAppointment.section.visitType")
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                 ForEach(VisitType.allCases, id: \.self) { type in
-                    Button { viewModel.visitType = type } label: { Text(type.schedulingTitle.localized(in: locale)) }
+                    Button { viewModel.visitType = type } label: { Text(spoken: type.schedulingTitle, locale: locale) }
                         .buttonStyle(.belloChip(selected: viewModel.visitType == type))
                         .accessibilityAddTraits(viewModel.visitType == type ? .isSelected : [])
                         .accessibilityIdentifier("newAppointment.visitType.\(type.rawValue)")

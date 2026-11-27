@@ -76,10 +76,10 @@ struct BookingRequestContentView: View {
         let name = BidiIsolate.wrap(booking.client.name)
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingRequest.subtitle",
                     defaultValue: "\(name) asked for this time. Nothing is booked until you say yes."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 RequestSummaryCard(
                     clientName: booking.client.name,
@@ -141,13 +141,13 @@ struct BookingRequestContentView: View {
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             InlineNotice(
                 style: .info,
-                title: Text(LocalizedStringResource(
+                title: Text(spoken: LocalizedStringResource(
                     "bookingRequest.suggest.inFlight.title", defaultValue: "Time suggested: \(when)"
-                ).localized(in: locale)),
-                message: Text(LocalizedStringResource(
+                ), locale: locale),
+                message: Text(spoken: LocalizedStringResource(
                     "bookingRequest.suggest.inFlight.message",
                     defaultValue: "Held for \(name) until \(until). Send the link again if they did not get it."
-                ).localized(in: locale))
+                ), locale: locale)
             )
             .accessibilityIdentifier("bookingRequest.suggest.inFlight")
             SuggestionShareButton(
@@ -200,10 +200,10 @@ struct BookingRequestContentView: View {
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 InlineNotice(
                     style: .safety,
-                    title: Text(LocalizedStringResource(
+                    title: Text(spoken: LocalizedStringResource(
                         "bookingRequest.reason.noShowLimit.title",
                         defaultValue: "You asked to confirm \(name)'s bookings."
-                    ).localized(in: locale)),
+                    ), locale: locale),
                     message: Text("bookingRequest.reason.noShowLimit.message")
                 )
                 .accessibilityIdentifier("bookingRequest.reason")
@@ -219,13 +219,13 @@ struct BookingRequestContentView: View {
             // Says what Approve does now: it opens the plan, and the approval follows once she has it.
             InlineNotice(
                 style: .warning, title: Text("bookingRequest.reason.planNeeded.title"),
-                message: Text(LocalizedStringResource(
+                message: Text(spoken: LocalizedStringResource(
                     "bookingRequest.reason.planNeeded.message",
                     defaultValue: """
                     Bello Hub Pro lets you accept \(name) and every new client from now on. \
                     Tap Approve to see the plan; once you subscribe, the request is approved.
                     """
-                ).localized(in: locale))
+                ), locale: locale)
             )
             .accessibilityIdentifier("bookingRequest.reason.planNeeded")
         case .heldForPlan:
@@ -247,29 +247,29 @@ struct BookingRequestContentView: View {
     private func unverified(_ badge: UnverifiedRequestBadge) -> some View {
         let phone = BidiIsolate.wrapLeftToRight(badge.phone)
         let message: Text = if let reference = badge.reference.map(BidiIsolate.wrapLeftToRight) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.message",
                 defaultValue: """
                 The client could not receive the code. Check that the WhatsApp message came from \(phone) \
                 and quotes the reference \(reference).
                 """
-            ).localized(in: locale))
+            ), locale: locale)
         } else {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "bookingRequest.unverified.messageNoReference",
                 defaultValue: """
                 The client could not receive the code. Check that the WhatsApp message came from \(phone).
                 """
-            ).localized(in: locale))
+            ), locale: locale)
         }
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             InlineNotice(style: .safety, title: Text("bookingRequest.unverified.title"), message: message)
                 .accessibilityIdentifier("bookingRequest.unverified")
             if let releasedAt = badge.releasedAt {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "bookingRequest.unverified.releases",
                     defaultValue: "If you do not answer, the time opens up again on \(formatters.dateTime(releasedAt))."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("bookingRequest.unverified.releases")
             }

@@ -86,7 +86,7 @@ struct DayOffSheet: View {
             titleFont: Typography.body
         ) {
             ForEach(DayOffKind.allCases, id: \.self) { option in
-                Text(option.name.localized(in: locale)).tag(option)
+                Text(spoken: option.name, locale: locale).tag(option)
             }
         }
         .accessibilityIdentifier("availability.dayOffSheet.kindPicker")

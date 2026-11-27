@@ -248,16 +248,16 @@ struct MoreView: View {
     }
 
     private var tagsSubtitle: Text {
-        Text(LocalizedStringResource(
+        Text(spoken: LocalizedStringResource(
             "more.row.tags.count", defaultValue: "\(summary.tagCount) tags"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var recordFieldsSubtitle: Text? {
         guard let on = summary.fieldsOn else { return nil }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "more.row.recordFields.count", defaultValue: "\(on) fields on"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private var bookingPageSubtitle: Text? { subtitles.bookingPage() }

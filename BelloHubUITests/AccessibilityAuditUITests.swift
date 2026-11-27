@@ -210,6 +210,9 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func audit(_ app: XCUIApplication, _ screen: String) throws {
         var options = AuditOptions()
         options.exceptions.dynamicType = ["services.addRow", "services.productsLink"]
+        // The week grid's visit blocks answer in 24 pt, with the 44 pt week list one tap away, as in
+        // CalendarAuditUITests (`ReachSize.grid`, F1-02): two overlapping visits split a 48 pt column in two.
+        options.reachByPrefix = ["calendar.visit.": .grid]
         try app.auditAccessibility(screen, options)
     }
 }

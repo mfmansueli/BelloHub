@@ -107,18 +107,22 @@ struct NoShowPolicyView: View {
         }
     }
 
+    /// "Canceled inside 24 h". In Arabic the hours come wrapped in isolates, which stay on screen and not in speech.
+    private var lateTitle: String {
+        LocalizedStringResource(
+            "noShowPolicy.counts.late.title",
+            defaultValue: "Canceled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
+        ).resolved(in: locale)
+    }
+
     private var counts: some View {
         SettingsSection(title: "noShowPolicy.counts.section") {
             ListCard(dividerInset: Spacing.md) {
                 missedRow
                 ToggleRow(
-                    title: LocalizedStringResource(
-                        "noShowPolicy.counts.late.title",
-                        defaultValue: "Canceled inside \(formatters.hours(viewModel.cancellation.freeWindowHours))"
-                    ).resolved(in: locale),
-                    subtitle: text("noShowPolicy.counts.late.subtitle"),
+                    title: lateTitle, subtitle: text("noShowPolicy.counts.late.subtitle"),
                     isOn: Binding(get: { viewModel.policy.lateCancelCounts }, set: viewModel.setLateCancelCounts),
-                    identifier: "noShowPolicy.lateSwitch"
+                    identifier: "noShowPolicy.lateSwitch", spokenTitle: SpokenLabel.clean(lateTitle)
                 )
                 switch PolicyNavigation.relatedLink(on: .noShow, openedFrom: openedFrom) {
                 case .push:

@@ -50,6 +50,9 @@ final class MoreAuditUITests: XCTestCase {
         XCTAssertTrue(scrollTo(app.buttons["tags.newButton"], in: app), "\(tag) tags")
         try audit(app, "\(tag) tags")
 
+        // At AX5 in Arabic the last row came to rest under the tab bar, half off the screen, where it has no point to
+        // tap (AUD-1 run 2026-11-27): bring it up into the screen first.
+        app.bringIntoView(app.buttons["tags.newButton"])
         app.tapButton("tags.newButton")
         XCTAssertTrue(app.textFields["tagEditor.nameField"].waitToExist(timeout: 5), "\(tag) tag sheet")
         try audit(app, "\(tag) tag sheet")
@@ -93,7 +96,14 @@ final class MoreAuditUITests: XCTestCase {
         }
 
         addField.tap()
-        XCTAssertTrue(app.textFields["fieldEditor.nameField"].waitToExist(timeout: 5), "\(tag) field sheet")
+        let nameField = app.textFields["fieldEditor.nameField"]
+        if !nameField.waitToExist(timeout: 5) {
+            // In Arabic at AX5 the tap once found the screen unchanged (Full run 2026-11-27): the audit's re-layout
+            // was still moving the lazy list. Bring the row back and tap it once more.
+            _ = scrollTo(addField, in: app)
+            if addField.exists { addField.tap() }
+        }
+        XCTAssertTrue(nameField.waitToExist(timeout: 5), "\(tag) field sheet")
         try audit(app, "\(tag) field sheet")
         // The second kind is "pick from options": its options input appears.
         app.tapButton("fieldEditor.kindPicker")

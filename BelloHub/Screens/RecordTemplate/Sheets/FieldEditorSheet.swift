@@ -85,7 +85,7 @@ struct FieldEditorSheet: View {
             Text("fieldEditor.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
             Picker(selection: $draft.kind) {
                 ForEach(RecordFieldKind.allCases) { kind in
-                    Text(kind.title.localized(in: locale)).tag(kind)
+                    Text(spoken: kind.title, locale: locale).tag(kind)
                 }
             } label: { Text("fieldEditor.kind") }
                 .pickerStyle(.menu)

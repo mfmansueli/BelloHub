@@ -63,12 +63,12 @@ struct ImportResultView: View {
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("importClients.result.title")
             if result.registered > 0 {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "import.result.subtitle",
                     defaultValue: """
                     Your \(term.pluralText(in: locale)) list is up to date. Add tags and notes whenever you like.
                     """
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.body).foregroundStyle(Palette.ink2)
             }
         }
@@ -76,9 +76,9 @@ struct ImportResultView: View {
 
     private var title: Text {
         if result.registered > 0 {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.result.title", defaultValue: "\(result.registered) new registrations"
-            ).localized(in: locale))
+            ), locale: locale)
         } else {
             Text("import.result.titleNone")
         }
@@ -119,7 +119,7 @@ struct ImportResultView: View {
                 .background(Palette.sunken, in: Circle())
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(text.localized(in: locale)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(spoken: text, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(detail).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             .multilineTextAlignment(.leading)
@@ -135,9 +135,9 @@ struct ImportResultView: View {
     private var paywallOffer: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             VStack(alignment: .leading, spacing: Spacing.xs) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "import.result.blocked", defaultValue: "\(result.blocked) more need a plan"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.sageText)
                 Text("import.result.blocked.detail").font(Typography.meta).foregroundStyle(Palette.sageText)
             }
@@ -151,9 +151,9 @@ struct ImportResultView: View {
             }
             if viewModel.canImportRest {
                 Button { viewModel.importRestOfSelection() } label: {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "import.result.importRest", defaultValue: "Import the rest (\(result.blocked))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 }
                 .buttonStyle(.belloSecondary)
                 .accessibilityIdentifier("importClients.result.importRestButton")
@@ -170,9 +170,9 @@ struct ImportResultView: View {
 
     private var actionBar: some View {
         Button(action: onViewClients) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.result.viewClients", defaultValue: "View \(term.pluralText(in: locale))"
-            ).localized(in: locale))
+            ), locale: locale)
         }
         .buttonStyle(.belloPrimary)
         .padding(.horizontal, Spacing.gutter)

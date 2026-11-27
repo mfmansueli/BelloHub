@@ -166,9 +166,9 @@ struct SignInView: View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if let number = viewModel.e164 {
                 let shown = BidiIsolate.wrapLeftToRight(PhoneFormatter(catalog: catalog).international(number))
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "onb.signIn.code.sent", defaultValue: "We sent a 6-digit code to \(shown)."
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             // The label sits above the field, not inside it: a long placeholder at 28 pt would be cut off in a

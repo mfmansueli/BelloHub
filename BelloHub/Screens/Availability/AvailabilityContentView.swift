@@ -247,7 +247,7 @@ extension AvailabilityContentView {
                 } else if let titleResource {
                     Text(titleResource).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 }
-                Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: 0)
             Image(icon: .forward).iconFont(14, weight: .semibold).foregroundStyle(Palette.ink3)

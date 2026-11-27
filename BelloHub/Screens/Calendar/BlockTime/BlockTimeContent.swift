@@ -197,7 +197,7 @@ struct BlockTimeContent: View {
             ForEach(BlockReason.allCases) { option in
                 let selected = viewModel.reason == option
                 Button { viewModel.reason = selected ? nil : option } label: {
-                    Text(option.title.localized(in: locale))
+                    Text(spoken: option.title, locale: locale)
                 }
                 .buttonStyle(.belloChip(selected: selected))
                 .accessibilityAddTraits(selected ? .isSelected : [])
@@ -245,9 +245,9 @@ struct BlockTimeContent: View {
             return Text(viewModel.editing == nil ? "blockTime.save" : "blockTime.saveChanges")
         }
         let count = viewModel.affectedVisits.count
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "blockTime.saveAndCancel", defaultValue: "Block and cancel \(count) appointments"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     /// A block opened to change shows its reason chip again: the text was stored in her words, so it is matched back.

@@ -47,10 +47,10 @@ struct ReadyStepView: View {
             formatter: Formatters(locale: locale, timeZone: .current, currencyCode: draft.currencyCode)
         )
         let name = OnboardingRules.cleaned(draft.displayName).split(separator: " ").first.map(String.init) ?? ""
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "onb.ready.subtitle",
             defaultValue: "\(name), your workspace is set up for \(professions). It will fill up as clients book."
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     /// Side by side at normal sizes, stacked once the text is large enough that three tiles would not fit.
@@ -115,9 +115,9 @@ struct ReadyStepView: View {
                     )
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "import.title", defaultValue: "Import \(viewModel.draft.clientTerm.pluralText(in: locale))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     Text("import.entry.subtitle").font(Typography.footnote).foregroundStyle(Palette.ink2)
                 }

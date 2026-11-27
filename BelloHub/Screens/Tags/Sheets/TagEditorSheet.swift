@@ -71,7 +71,11 @@ struct TagEditorSheet: View {
             .onAppear { isFocused = mode.tag == nil }
             .onDisappear { viewModel.dismissSaveError() }
         }
-        .presentationDetents([.medium, .large])
+        // Large, like every other editor sheet: a new tag opens with the keyboard up, which covered the colors at the
+        // medium height, and there iOS 26 drew the sheet as an inset card whose frames came at 96 % of their size,
+        // so the audit read the field's error and the long color names ("Verde-sálvia") as clipped (Full run
+        // 2026-11-27).
+        .presentationDetents([.large])
         .presentationBackground(Palette.bg)
         .discardChangesDialog(
             isPresented: $asksDiscard, hasChanges: hasChanges, identifier: "tagEditor.discardButton",
@@ -104,7 +108,7 @@ struct TagEditorSheet: View {
         return Button { color = option } label: {
             HStack(spacing: Spacing.row) {
                 TagDot(color: option, size: 24)
-                Text(option.name.localized(in: locale)).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
+                Text(spoken: option.name, locale: locale).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Spacer(minLength: 0)
                 // Kept in place when off: a choice never changes the button's width, so the grid stays put.
                 Image(icon: .check)

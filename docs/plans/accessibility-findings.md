@@ -58,6 +58,8 @@ Calendar, Alerts, the inbox, the visit screens and the follow-up queue read clea
 its screens, and the slice that adopts `Text(spoken:locale:)` there deletes it (plan in docs/agent-notes/w5-axv.md).
 After AX-F2 merged, w5-axv (c51d07e6) adopted it on the client row, plans, the hero's contact line, photos, documents,
 the incident row and the visit plan row and status; V-01 and V-02 stay until an audit run shows those screens clean.
+AUD-1 (w5-aud1) made the Clients search prompt and win-back strip read clean (the S12 audit's "clients" screen, which
+V-01's screen names do not cover); the rows and titles of V-01..V-04 are unchanged, so the four entries stay.
 
 | Id | Screen | Issue | Size | Where to fix |
 |---|---|---|---|---|

@@ -121,10 +121,10 @@ struct RecordTemplateContentView: View {
     private var introSection: some View {
         let term = viewModel.clientTerm.singularText(in: locale)
         return Section {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "recordTemplate.subtitle",
                 defaultValue: "What you want to remember about each \(term). Start with these and adjust any time."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink2)
                 .listRowBackground(Color.clear)
                 .listRowSeparator(.hidden)
@@ -184,9 +184,9 @@ struct RecordTemplateContentView: View {
             layout {
                 sectionTitle("onb.record.fields")
                 if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "onb.record.count", defaultValue: "\(counts.on) of \(counts.total) on"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.footnote).foregroundStyle(Palette.ink2).textCase(nil)
             }
         } footer: {

@@ -32,9 +32,9 @@ struct ImportSourcesView: View {
 
     private var header: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "import.sources.title", defaultValue: "Bring your \(term.pluralText(in: locale)) with you."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.screenTitle)
                 .foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)

@@ -98,6 +98,10 @@ final class CalendarAuditUITests: XCTestCase {
         app.swipeUp()
         try audit(app, "\(tag) new appointment, lower half")
         app.tapButton("newAppointment.cancelButton")
+        // The chosen client is a change, so Cancel asks before dropping it (TS-02's discard question). Without this
+        // tap the sheet stayed up and the reschedule step long-pressed a visit under it (Full run 2026-11-27).
+        app.tapButton("newAppointment.discardButton")
+        XCTAssertTrue(confirm.waitToVanish(timeout: 5), "\(tag) new appointment closed")
         XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 5))
     }
 
