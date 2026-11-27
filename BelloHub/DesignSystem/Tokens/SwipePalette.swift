@@ -5,7 +5,7 @@
 
 import SwiftUI
 
-/// The fills of list swipe actions (`.swipeActions { Button … .tint(…) }`). The system draws a swipe action's title
+/// The fills of list swipe actions (a swipe action's `Button` with `.tint(…)`). The system draws a swipe action's title
 /// and icon in white on its tint in both appearances, so each fill is one deep tone that keeps white at 4.5:1 in light
 /// and dark (7:1 with Increase Contrast). The text tokens they replace failed that: the light brand orange left white
 /// at 3.9:1, and in dark mode the text tokens turn light (white on dark-mode sage was 1.6:1). Measured in

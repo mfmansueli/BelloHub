@@ -20,9 +20,12 @@ struct PlanLegalSection: View {
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("plan.legal.renewal")
             ViewThatFits(in: .horizontal) {
-                HStack(spacing: Spacing.md) { links }
+                HStack(spacing: Spacing.xs) { links }
                 VStack(alignment: .leading, spacing: 0) { links }
             }
+            // The links' inner padding (room for the Show Borders outline) reaches into the margin, so their words
+            // still line up with the renewal text above.
+            .padding(.horizontal, -Spacing.row)
             if let errorMessage {
                 Text(verbatim: errorMessage).font(Typography.footnote).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("plan.legal.error")
@@ -45,6 +48,7 @@ struct PlanLegalSection: View {
                 .font(Typography.metaStrong)
                 .foregroundStyle(Palette.roseText)
                 .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Spacing.row)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget, alignment: .leading)
                 .contentShape(Rectangle())
         }

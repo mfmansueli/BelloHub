@@ -120,7 +120,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 
 | Id | Item | Where | When |
 |---|---|---|---|
-| R2-01 | Flaky e2e: `display-settings.spec.ts` forced-colours axe flags `target-size` on time slots hidden under the sticky Continue bar; depends on the time of day the test runs (fails on the pre-R2 tree too) | web/test/e2e/display-settings.spec.ts:54 | R4 (AX-F2) |
+| R2-01 | Flaky e2e: `display-settings.spec.ts` forced-colours axe flags `target-size` on time slots hidden under the sticky Continue bar; depends on the time of day the test runs (fails on the pre-R2 tree too) | web/test/e2e/display-settings.spec.ts:54 | R4 (AX-F2) · 🔧 w5-axf2 (the Bk-4 axe pass runs in a viewport as tall as the page, so no time is under the bar; 6 of 6 green, Chromium x3) |
 | R2-02 | Notification-settings defaults leak between UI-test launches like the FT-12 dismissals did (HomeViewModel, AlertsViewModel, FollowUpsViewModel, AgendaDigestSource read `UserDefaults.standard`) | Screens/Home, Alerts, FollowUps | R4 |
 | R2-03 | SEC-25 CSP report endpoint (optional) | firebase/functions, web/hosting.json | R5 |
 | R2-04 | "Show Borders" (iOS 26 name) still written "Button Shapes" in DESIGN.md, the accessibility plan and code comments | DESIGN.md, docs/plans/accessibility-excellence.md | R4 · ✅ w5-axf2 (DESIGN.md, the plan, docs/14, plan.md and the comments say Show Borders; the hook `-uiButtonShapes` and `showsButtonShapes` keep their names) |
