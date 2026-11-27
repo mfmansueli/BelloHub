@@ -184,9 +184,17 @@ run_xcodebuild() {
     local status=0
     wait "$build_pid" 2>/dev/null || status=$?
     if [[ "$hung" == 1 ]]; then
+        # A Swift Testing test that started and never ended (a stuck await) is a failure, not a quiet success (QA-01).
+        local started ended
+        # grep -o: parallel output interleaves lines and prefixes some with a zero-width space.
+        started="$(grep -oE '◇ Test "' "$LAST_LOG" | wc -l | tr -d ' ')"
+        ended="$(grep -oE '(✔|✘|➜) Test "' "$LAST_LOG" | wc -l | tr -d ' ')"
         if grep -qE '✘ Test run|Test Case .* failed|\*\* TEST FAILED \*\*' "$LAST_LOG"; then
             status=1
             echo "** TEST FAILED ** (xcodebuild did not exit after the run; stopped by the watchdog)"
+        elif (( started > ended )); then
+            status=1
+            echo "** TEST FAILED ** ($((started - ended)) test(s) started and never ended; stopped by the watchdog)"
         else
             status=0
             echo "** TEST SUCCEEDED ** (xcodebuild did not exit after the run; stopped by the watchdog)"
