@@ -56,7 +56,8 @@ final class FakeCalendarEventWriter: CalendarEventWriting, Sendable {
     }
 
     func removeCalendar() async throws {
-        state.withLock { state in
+        try state.withLock { state in
+            if state.fails { throw CalendarWriteError.noSource }
             state.removals += 1
             state.events = [:]
         }

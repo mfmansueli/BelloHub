@@ -17,6 +17,16 @@ import Observation
 @MainActor
 @Observable
 final class CalendarIntegrationService {
+    /// What switching on came to, so the screen can say it (toasts.md S35).
+    enum ConnectOutcome: Equatable, Sendable {
+        /// On, and her visits were written (or there was nothing to write).
+        case connected
+        /// The iPhone does not allow it: the switch stays off and the row points to Settings.
+        case notAllowed
+        /// On, but the calendar refused the write; the next change in her calendar tries again.
+        case notWritten
+    }
+
     private(set) var access: CalendarAccessStatus
     private(set) var isEnabled: Bool
 
@@ -56,28 +66,30 @@ final class CalendarIntegrationService {
 
     // MARK: - Switch
 
-    /// Switches the sync on: asks the iPhone first when it never did, then writes her visits. Returns whether it is
-    /// connected afterwards.
+    /// Switches the sync on: asks the iPhone first when it never did, then writes her visits. The outcome tells a
+    /// refusal from a write that failed, which used to pass in silence.
     @discardableResult
-    func connect() async -> Bool {
+    func connect() async -> ConnectOutcome {
         if access == .notDetermined { access = await provider.requestFullAccess() }
         guard access.canWrite else {
             isEnabled = false
-            return false
+            return .notAllowed
         }
         isEnabled = true
         defaults.set(true, forKey: DefaultsKey.appleCalendarEnabled)
-        await sync()
+        let written = await sync()
         // Switching off stopped the watch (`removeMirror`); switching on again resumes it without a relaunch.
         startListening()
-        return true
+        return written ? .connected : .notWritten
     }
 
-    /// Switches the sync off and takes the "Bello Hub" calendar away.
-    func disconnect() {
+    /// Switches the sync off and takes the "Bello Hub" calendar away. Returns false when the calendar could not be
+    /// removed (the switch stays off; she can delete it in Calendar, or switch on and off again).
+    @discardableResult
+    func disconnect() async -> Bool {
         isEnabled = false
         defaults.set(false, forKey: DefaultsKey.appleCalendarEnabled)
-        Task { await removeMirror() }
+        return await removeMirror()
     }
 
     // MARK: - Write-through
@@ -103,36 +115,44 @@ final class CalendarIntegrationService {
     }
 
     /// Brings the "Bello Hub" calendar in line with her visits. A call while one runs asks for one more pass after
-    /// it, so two quick changes never leave the older state in the calendar.
-    func sync() async {
+    /// it, so two quick changes never leave the older state in the calendar. Returns whether the last pass it ran
+    /// left the calendar in line; a call folded into a running pass returns true, as that pass reports its own.
+    @discardableResult
+    func sync() async -> Bool {
         if isSyncing {
             needsAnother = true
-            return
+            return true
         }
         isSyncing = true
         defer { isSyncing = false }
+        var inLine = true
         repeat {
             needsAnother = false
-            await syncOnce()
+            inLine = await syncOnce()
         } while needsAnother
+        return inLine
     }
 
-    /// Removes the "Bello Hub" calendar and its events (switched off, signed out, account deleted).
-    func removeMirror() async {
+    /// Removes the "Bello Hub" calendar and its events (switched off, signed out, account deleted). Returns false
+    /// when the calendar refused: it stays until the next removal, and she can delete it in Calendar.
+    @discardableResult
+    func removeMirror() async -> Bool {
         stopListening()
         do {
             try await writer.removeCalendar()
+            return true
         } catch {
-            // Nothing to undo: the calendar stays until the next removal, and she can delete it in Calendar.
+            return false
         }
     }
 
     // MARK: - Private
 
-    private func syncOnce() async {
+    /// False only when the vault or the calendar refused; nothing to write (off, no full access, locked) is true.
+    private func syncOnce() async -> Bool {
         refresh()
         // Full access only: a mirror must read back what it wrote, or every pass would add the visits again.
-        guard isEnabled, access == .full, let appointments, let repository = vault?.repository else { return }
+        guard isEnabled, access == .full, let appointments, let repository = vault?.repository else { return true }
         let window = CalendarEventPlanner.window(now: now())
         do {
             let visits = try await appointments.appointments(in: window)
@@ -146,9 +166,11 @@ final class CalendarIntegrationService {
             )
             let existing = try await writer.events(in: window)
             try await writer.apply(CalendarEventPlanner.changes(drafts: drafts, existing: existing))
+            return true
         } catch {
             // The vault is locked or the calendar refused the write: nothing is half-applied (one commit), and the
             // next change in her calendar tries again.
+            return false
         }
     }
 }

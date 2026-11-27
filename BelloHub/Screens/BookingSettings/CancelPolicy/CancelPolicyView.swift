@@ -14,6 +14,7 @@ struct CancelPolicyView: View {
     private let editor: BookingSetupEditor
     private let localization: AppLocalization
     private let professionalName: String
+    private let toasts: ToastService?
     /// The screen below this one when it is one of the two policy screens (`PolicyNavigation`).
     private let openedFrom: PolicyNavigation.Screen?
 
@@ -22,14 +23,15 @@ struct CancelPolicyView: View {
 
     init(
         editor: BookingSetupEditor, localization: AppLocalization, professionalName: String,
-        openedFrom: PolicyNavigation.Screen? = nil
+        openedFrom: PolicyNavigation.Screen? = nil, toasts: ToastService? = nil
     ) {
         self.openedFrom = openedFrom
+        self.toasts = toasts
         self.editor = editor
         self.localization = localization
         self.professionalName = professionalName
         _viewModel = State(initialValue: CancelPolicyViewModel(
-            editor: editor, localization: localization, professionalName: professionalName
+            editor: editor, localization: localization, professionalName: professionalName, toasts: toasts
         ))
     }
 
@@ -189,7 +191,7 @@ struct CancelPolicyView: View {
                     NavigationLink {
                         NoShowPolicyView(
                             editor: editor, localization: localization, professionalName: professionalName,
-                            openedFrom: .cancellation
+                            openedFrom: .cancellation, toasts: toasts
                         )
                     } label: { noShowLabel }
                     .buttonStyle(.plain)

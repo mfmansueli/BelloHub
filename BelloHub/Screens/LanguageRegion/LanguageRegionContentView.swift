@@ -16,9 +16,11 @@ struct LanguageRegionContentView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
 
-    init(profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog) {
+    init(
+        profile: ProfileService, bookingSetup: BookingSetupService, regions: RegionCatalog, toasts: ToastService? = nil
+    ) {
         _viewModel = State(initialValue: LanguageRegionViewModel(
-            profile: profile, bookingSetup: bookingSetup, regions: regions
+            profile: profile, bookingSetup: bookingSetup, regions: regions, toasts: toasts
         ))
     }
 

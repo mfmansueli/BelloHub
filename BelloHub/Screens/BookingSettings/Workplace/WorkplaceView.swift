@@ -15,8 +15,10 @@ struct WorkplaceView: View {
 
     @Environment(\.locale) private var locale
 
-    init(editor: BookingSetupEditor, businessRegion: String) {
-        _viewModel = State(initialValue: WorkplaceViewModel(editor: editor, businessRegion: businessRegion))
+    init(editor: BookingSetupEditor, businessRegion: String, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: WorkplaceViewModel(
+            editor: editor, businessRegion: businessRegion, toasts: toasts
+        ))
     }
 
     private var countries: [String] {

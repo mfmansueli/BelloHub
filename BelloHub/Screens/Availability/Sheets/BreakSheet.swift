@@ -83,6 +83,8 @@ struct BreakSheet: View {
             .safeAreaInset(edge: .bottom) { saveButton }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -112,7 +114,7 @@ struct BreakSheet: View {
         Button {
             Task {
                 await viewModel.deleteBreak(at: index)
-                if viewModel.saveErrorMessage == nil { dismiss() }
+                if !viewModel.lastSaveFailed { dismiss() }
             }
         } label: { Text("availability.breakSheet.delete") }
             .buttonStyle(.belloDestructive)
@@ -142,7 +144,7 @@ struct BreakSheet: View {
         Task {
             issue = await viewModel.saveBreak(rule, at: index, fallbackLabel: fallback)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

@@ -24,6 +24,9 @@ final class AccountViewModel {
     private(set) var deletion = AccountDeletionFlow.idle
     /// The online visits deleting would cancel, read when the offer step opens (ENTRY-04); nil until known.
     private(set) var upcomingBookingsToCancel: Int?
+    /// The server could not say how many online visits deleting would cancel: the offer step says it could not check,
+    /// instead of reading as none (toasts.md 4.3, S03).
+    private(set) var upcomingBookingsUnknown = false
     /// Apple did not confirm her (a failure, or an authorization without a code). A cancelled sheet leaves nothing.
     private(set) var appleErrorMessage: String?
     /// The booking link was just copied (long press on its row); the row says so for a moment.
@@ -40,6 +43,8 @@ final class AccountViewModel {
     private let copiedDuration: Duration
     private var copiedTask: Task<Void, Never>?
     private let signOut: () -> Void
+    /// VoiceOver hears what the screen shows in place ("Saved", "Copied"), toasts.md S01, S02; nil in tests.
+    private let toasts: ToastService?
 
     init(
         profile: ProfileService,
@@ -48,8 +53,10 @@ final class AccountViewModel {
         credentials: any AppleCredentialProviding = SystemAppleCredentialProvider(),
         clipboard: any ClipboardWriting = SystemClipboard(),
         copiedDuration: Duration = .seconds(2),
+        toasts: ToastService? = nil,
         signOut: @escaping () -> Void
     ) {
+        self.toasts = toasts
         self.profile = profile
         self.account = account
         self.credentials = credentials
@@ -69,6 +76,8 @@ final class AccountViewModel {
     func copyBookingLink(_ link: BookingLink) {
         clipboard.write(link.url.absoluteString)
         copiedLink = true
+        // The row's own haptic plays (sensoryFeedback), so the announcement adds none.
+        toasts?.announce(SettingsToastText.linkCopied)
         copiedTask?.cancel()
         copiedTask = Task { [copiedDuration] in
             try? await Task.sleep(for: copiedDuration)
@@ -117,6 +126,7 @@ final class AccountViewModel {
             displayName = updated.displayName
             businessName = updated.businessName
             saved = true
+            toasts?.announce(SettingsToastText.saved, haptic: true)
         } catch {
             errorMessage = String(interface: LocalizedStringResource(
                 "account.error.save",
@@ -144,7 +154,9 @@ final class AccountViewModel {
 
     /// The offer step opened: asks the server how many visits deleting would cancel.
     func loadDeletionPreviewAsync() async {
-        upcomingBookingsToCancel = await account.upcomingBookingsToCancel()
+        let count = await account.upcomingBookingsToCancel()
+        upcomingBookingsToCancel = count
+        upcomingBookingsUnknown = count == nil
     }
 
     /// The last step: the server first, then this iPhone, then the session ends. Only reachable from `.deleting`.

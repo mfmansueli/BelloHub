@@ -111,6 +111,17 @@ enum AvailabilityEditor {
         return updated
     }
 
+    /// Undo of `removingBreak`: the break back at `index` (at the end when the list got shorter meanwhile), unless the
+    /// list is full or it is already there.
+    static func restoringBreak(
+        _ rule: BreakRule, at index: Int, in settings: AvailabilitySettings
+    ) -> AvailabilitySettings {
+        guard settings.breaks.count < maxBreaks, !settings.breaks.contains(rule) else { return settings }
+        var updated = settings
+        updated.breaks.insert(rule, at: min(max(index, 0), updated.breaks.count))
+        return updated
+    }
+
     // MARK: - Days off
 
     /// Days off that are not over yet, soonest first. A past one is not shown and is dropped the next time days off

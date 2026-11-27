@@ -33,6 +33,7 @@
         "OnboardingAuditUITests",
         "RecordAuditUITests",
         "ServicesAuditUITests",
+        "ServicesDeleteToastUITests",
         "TimeZoneNoticeAuditUITests",
         "TreatmentFlowAuditUITests"
       ]

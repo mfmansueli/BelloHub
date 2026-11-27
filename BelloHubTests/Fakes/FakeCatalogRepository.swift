@@ -28,6 +28,10 @@ actor FakeCatalogRepository: AgendaRepository, CatalogRepository {
     /// While true, every write throws `Failure` and changes nothing.
     func setFailsWrites(_ value: Bool) { failsWrites = value }
 
+    private var failsAppointmentReads = false
+    /// While true, only reading the visits throws: the list still loads, the visit counts are unknown.
+    func setFailsAppointmentReads(_ value: Bool) { failsAppointmentReads = value }
+
     /// Puts values in as if they were already stored, without counting a write.
     func seed(
         services: [Service] = [], addOns: [AddOn] = [], products: [Product] = [], credentials: [Credential] = []
@@ -59,7 +63,10 @@ actor FakeCatalogRepository: AgendaRepository, CatalogRepository {
         AsyncStream { $0.finish() }
     }
 
-    func loadAppointments(in range: DateInterval) -> [Appointment] { [] }
+    func loadAppointments(in range: DateInterval) throws -> [Appointment] {
+        if failsAppointmentReads { throw Failure() }
+        return []
+    }
     func appointments(for clientID: UUID) -> [Appointment] { [] }
     func appointment(id: UUID) -> Appointment? { nil }
     func save(_ appointment: Appointment) throws { try beginWrite() }

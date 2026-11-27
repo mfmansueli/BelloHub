@@ -10,11 +10,12 @@ import SwiftUI
 struct LanguageRegionView: View {
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var bookingSetup
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
         LanguageRegionContentView(
             profile: profile, bookingSetup: bookingSetup,
-            regions: (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: [])
+            regions: (try? RegionCatalog.loadBundled()) ?? RegionCatalog(presets: []), toasts: toasts
         )
     }
 }
@@ -25,4 +26,5 @@ struct LanguageRegionView: View {
         .environment(ProfileService(vault: vault))
         .environment(BookingSetupService(vault: vault))
         .environment(InterfaceLanguageService(defaults: .standard, systemDefaults: nil))
+        .environment(ToastService())
 }

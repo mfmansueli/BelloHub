@@ -11,8 +11,8 @@ struct QuickRepliesContentView: View {
     @State private var viewModel: QuickRepliesViewModel
     @State private var editor: QuickReplyEditorMode?
 
-    init(service: BookingSetupService, profile: ProfessionalProfile?) {
-        _viewModel = State(initialValue: QuickRepliesViewModel(service: service, profile: profile))
+    init(service: BookingSetupService, profile: ProfessionalProfile?, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: QuickRepliesViewModel(service: service, profile: profile, toasts: toasts))
     }
 
     private var rowInsets: EdgeInsets {

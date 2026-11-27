@@ -17,8 +17,11 @@ struct PlanContentView: View {
     /// Her free registrations, for "4 of 10 free registrations used" in the hero without a plan (SET-07).
     private let registrations: RegistrationUsage?
 
-    init(subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil) {
-        _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode))
+    init(
+        subscription: SubscriptionService, mode: PlanViewModel.Mode, registrations: RegistrationUsage? = nil,
+        toasts: ToastService? = nil
+    ) {
+        _viewModel = State(initialValue: PlanViewModel(subscription: subscription, mode: mode, toasts: toasts))
         self.registrations = registrations
     }
 

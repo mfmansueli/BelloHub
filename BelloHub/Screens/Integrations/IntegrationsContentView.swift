@@ -13,8 +13,10 @@ struct IntegrationsContentView: View {
 
     @Environment(ProfileService.self) private var profile
 
-    init(calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?) {
-        _viewModel = State(initialValue: IntegrationsViewModel(calendar: calendar, messagingChannel: messagingChannel))
+    init(calendar: CalendarIntegrationService, messagingChannel: MessagingChannel?, toasts: ToastService? = nil) {
+        _viewModel = State(initialValue: IntegrationsViewModel(
+            calendar: calendar, messagingChannel: messagingChannel, toasts: toasts
+        ))
     }
 
     // MARK: - Body

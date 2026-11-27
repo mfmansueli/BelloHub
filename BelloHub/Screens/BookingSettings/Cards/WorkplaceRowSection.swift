@@ -15,7 +15,9 @@ struct WorkplaceRowSection: View {
         SettingsSection(title: "workplace.section.title") {
             ListCard(dividerInset: 72) {
                 NavigationLink {
-                    WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode)
+                    WorkplaceView(
+                        editor: viewModel.editor, businessRegion: viewModel.regionCode, toasts: viewModel.toasts
+                    )
                 } label: {
                     MoreRow(
                         icon: .mapPin, tint: .rose, title: Text("workplace.row.title"),

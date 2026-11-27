@@ -22,16 +22,21 @@ struct BookingSettingsContentView: View {
 
     init(
         service: BookingSetupService, publishing: PublishingService, profile: ProfessionalProfile?,
-        services: (any AgendaRepository)? = nil, signInPhone: String? = nil
+        services: (any AgendaRepository)? = nil, signInPhone: String? = nil, toasts: ToastService? = nil
     ) {
         self.publishing = publishing
         self.signInPhone = signInPhone
         _viewModel = State(initialValue: BookingSettingsViewModel(
-            service: service, profile: profile, services: services
+            service: service, profile: profile, services: services, toasts: toasts
         ))
     }
 
     // MARK: - Helpers
+
+    /// Go online, Try again and Take page offline, with what VoiceOver hears once the server answered (S17).
+    private var pagePublish: PagePublishActions {
+        PagePublishActions(publishing: publishing, toasts: viewModel.toasts)
+    }
 
     private var formatters: Formatters {
         Formatters(locale: locale, timeZone: viewModel.timeZone, currencyCode: "EUR")
@@ -63,6 +68,8 @@ struct BookingSettingsContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("bookingSettings.title"))
         .navigationBarTitleDisplayMode(.inline)
+        // The publish failure is shown here in place, so the app-wide toaster stays quiet (toasts.md S69).
+        .publishFailureShownInPlace()
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .onAppear { viewModel.appear() }
@@ -72,7 +79,7 @@ struct BookingSettingsContentView: View {
         .confirmationDialog(
             Text("publish.stop.confirmTitle"), isPresented: $confirmsStop, titleVisibility: .visible
         ) {
-            Button("publish.stop.confirm", role: .destructive) { Task { await publishing.stop() } }
+            Button("publish.stop.confirm", role: .destructive) { pagePublish.stop() }
                 .accessibilityIdentifier("bookingSettings.stopConfirmButton")
             Button("common.cancel", role: .cancel) {}
         } message: {
@@ -93,7 +100,7 @@ struct BookingSettingsContentView: View {
                 .accessibilityIdentifier("bookingSettings.saveError")
         }
         if case .error(let failure, let wasOnline) = publishing.state {
-            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: publishing.retry)
+            PublishFailureNotice(failure: failure, wasOnline: wasOnline, onRetry: pagePublish.retry)
                 .accessibilityIdentifier("bookingSettings.publishError")
         }
         if case .blocked(let reason) = publishing.state {
@@ -112,7 +119,7 @@ struct BookingSettingsContentView: View {
                     displayLink: viewModel.link?.display ?? ""
                 ).shareMessage,
                 isCopied: viewModel.copiedLink, state: publishing.state, onCopy: viewModel.copyLink,
-                onGoOnline: publishing.goOnline, needsService: viewModel.needsServiceToGoOnline
+                onGoOnline: pagePublish.goOnline, needsService: viewModel.needsServiceToGoOnline
             ) {
                 NavigationLink { shareLinkScreen } label: { Text("bookingSettings.link.noAddress") }
             }
@@ -136,7 +143,7 @@ struct BookingSettingsContentView: View {
     private var shareLinkScreen: some View {
         ShareLinkView(
             editor: viewModel.editor, publishing: publishing, displayName: viewModel.displayName,
-            businessName: viewModel.businessName, localization: viewModel.localization
+            businessName: viewModel.businessName, localization: viewModel.localization, toasts: viewModel.toasts
         )
     }
 
@@ -153,7 +160,7 @@ struct BookingSettingsContentView: View {
             shareLinkScreen
         }
         .navigationDestination(isPresented: $showsWorkplace) {
-            WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode)
+            WorkplaceView(editor: viewModel.editor, businessRegion: viewModel.regionCode, toasts: viewModel.toasts)
         }
     }
 
