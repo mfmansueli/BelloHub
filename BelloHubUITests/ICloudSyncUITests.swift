@@ -60,7 +60,9 @@ final class ICloudSyncUITests: XCTestCase {
         XCTAssertTrue(app.element("onboarding.welcomeBack.looking").waitForExistence(timeout: 5))
         XCTAssertTrue(app.element("onboarding.welcomeBack").label.contains("iCloud"))
 
-        let signedOut = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning", "-uiSync", "signedOut"])
+        let signedOut = XCUIApplication.launchedForUITests(
+            arguments: ["-uiOnline", "returning", "-uiSync", "signedOut"]
+        )
         signedOut.createAccount()
         XCTAssertTrue(signedOut.element("onboarding.welcomeBack").waitForExistence(timeout: 10))
         XCTAssertFalse(signedOut.element("onboarding.welcomeBack.looking").exists)
