@@ -8,9 +8,9 @@ Branch `flow/w5-lg1` from `flow-completeness` 38304bd0. Scope: docs/plans/wave-5
 | Item | State | Commit |
 |---|---|---|
 | D73 per-market deadlines in the app (`DataRequestDeadline`, D99) | done | eecc10d7 |
-| Legal texts `2026-12` (D100), STATUS, README, LEGAL_EXEMPT hi line dropped, bundled copies synced | done | see git log |
-| plan row LG-01, journeys.md J-row, home-and-alerts.md row | done | same |
-| merge flow-completeness, `fast` | see final report | |
+| Legal texts `2026-12` (D100), STATUS, README, LEGAL_EXEMPT hi line dropped, bundled copies synced | done | c954e52c |
+| plan row LG-01, journeys.md J-row, home-and-alerts.md row | done | eecc10d7, c954e52c |
+| merge flow-completeness (already up to date at 38304bd0), `fast` 3447/3447, `test-web.sh quick`, check-legal-status, check-legal-resources | done | c954e52c |
 
 No screen changed, so no UI test was run (speed rules). No String Catalog key was added, changed or removed.
 
