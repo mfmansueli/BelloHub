@@ -1,8 +1,6 @@
 {
   "projects": {
     "default": "demo-bellohub",
-    "bello-hub-deny-all": "bello-hub",
-    "dev": "bello-hub",
-    "prod": "demo-production-project-not-set"
+    "prod": "bello-hub"
   }
 }

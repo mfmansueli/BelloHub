@@ -27,7 +27,7 @@ struct GoogleServiceInfoTests {
     }
 
     /// The SDK (Auth, Messaging) and the app's own REST reads (`ServerConfig.projectID`, the functions address) must
-    /// talk to the same project; a production switch that changes one and not the other fails here (D78).
+    /// talk to the same project; a project change that moves one and not the other fails here (D106).
     @Test("The options file names the same project as ServerConfig")
     func plistMatchesServerConfig() throws {
         #expect(try options()["PROJECT_ID"] as? String == ServerConfig.current.projectID)

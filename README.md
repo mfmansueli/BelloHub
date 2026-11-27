@@ -33,9 +33,9 @@ scripts/e2e-local.sh                  # the web app against the real functions o
 scripts/run-device.sh                 # Debug build installed and launched on the test iPhone
 ```
 
-Deploys go to the development project `bello-hub` only (D43): `scripts/deploy-hosting-dev.sh` for the web page and
-`cd firebase && firebase deploy --project dev --only functions` for the functions. Never turn on App Check
-enforcement from here (H5).
+Deploys go to `bello-hub`, the one Firebase project, which is production (D106), only through
+`scripts/deploy-firebase.sh <all|functions|hosting|rules|indexes> --yes` (clean tree, tagged; rollback in
+`firebase/README.md`). Never turn on App Check enforcement from here (H5).
 
 ## Handoff
 

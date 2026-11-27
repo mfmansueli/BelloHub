@@ -7,9 +7,8 @@ import Foundation
 
 /// Where this build talks to: the functions it calls, the web address of her booking page, the Firebase project whose
 /// Firestore the inbox reads and the client options file of that project. All four come from `Config/App.xcconfig`
-/// through the Info.plist, per configuration, so no screen holds an address, a custom domain later is a one-line
-/// change (D54) and Release can move to a production project in one change (D78: today every configuration uses the
-/// dev project `bello-hub`).
+/// through the Info.plist, so no screen holds an address and a custom domain later is a one-line change (D54). Every
+/// configuration uses `bello-hub`, the one Firebase project, production included (D106).
 struct ServerConfig: Equatable, Sendable {
     /// `https://europe-west1-<project>.cloudfunctions.net`: a function lives at `<base>/<name>`.
     let functionsBaseURL: URL
@@ -27,18 +26,13 @@ struct ServerConfig: Equatable, Sendable {
     static let projectKey = "BelloFirebaseProjectID"
     static let optionsFileKey = "BelloFirebaseOptionsFile"
 
-    /// The placeholder `Config/App.xcconfig` holds for the production project until the owner sends it (D78). It is
-    /// never a value: a build setting that resolves to it is treated as missing here, and
-    /// `scripts/check-backend-config.sh` fails the checks before such a build is used.
-    static let unsetProductionProject = "PRODUCTION_PROJECT_NOT_SET"
-
     /// Used only when the Info.plist has no usable value (a broken build setting must not crash the app or invent a
-    /// domain we do not own): the dev project of D43/D54.
+    /// domain we do not own): `bello-hub` and its domain (D54, D106).
     static let fallback = ServerConfig(
         functionsBaseURL: URL(string: "https://europe-west1-bello-hub.cloudfunctions.net") ?? URL(filePath: "/"),
         webBaseURL: URL(string: "https://bellohub.app") ?? URL(filePath: "/"),
         projectID: "bello-hub",
-        firebaseOptionsFile: "GoogleService-Info-Dev"
+        firebaseOptionsFile: "GoogleService-Info-BelloHub"
     )
 
     /// What this build was configured with.
@@ -46,7 +40,7 @@ struct ServerConfig: Equatable, Sendable {
 
     init(
         functionsBaseURL: URL, webBaseURL: URL, projectID: String = "bello-hub",
-        firebaseOptionsFile: String = "GoogleService-Info-Dev"
+        firebaseOptionsFile: String = "GoogleService-Info-BelloHub"
     ) {
         self.functionsBaseURL = functionsBaseURL
         self.webBaseURL = webBaseURL
@@ -54,7 +48,7 @@ struct ServerConfig: Equatable, Sendable {
         self.firebaseOptionsFile = firebaseOptionsFile
     }
 
-    /// Reads the keys of an Info.plist dictionary; a missing, malformed or placeholder value falls back one by one.
+    /// Reads the keys of an Info.plist dictionary; a missing or malformed value falls back one by one.
     init(info: [String: Any]) {
         functionsBaseURL = Self.url(info[Self.functionsKey]) ?? Self.fallback.functionsBaseURL
         webBaseURL = Self.url(info[Self.webKey]) ?? Self.fallback.webBaseURL
@@ -75,9 +69,7 @@ struct ServerConfig: Equatable, Sendable {
     }
 
     private static func text(_ value: Any?) -> String? {
-        guard let text = (value as? String)?.trimmingCharacters(in: .whitespaces), !text.isEmpty,
-              !text.contains(unsetProductionProject)
-        else { return nil }
+        guard let text = (value as? String)?.trimmingCharacters(in: .whitespaces), !text.isEmpty else { return nil }
         return text
     }
 
