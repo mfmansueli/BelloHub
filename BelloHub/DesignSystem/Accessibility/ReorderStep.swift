@@ -50,6 +50,15 @@ enum ReorderStep: CaseIterable, Hashable {
         }
     }
 
+    /// The menu button's identifier, the same in every row ("reorder.moveDown"): UI tests open one row's menu at a time.
+    var identifier: String {
+        switch self {
+        case .up: "reorder.moveUp"
+        case .down: "reorder.moveDown"
+        case .toTop: "reorder.moveToTop"
+        }
+    }
+
     var icon: Icon {
         switch self {
         case .up: .moveUp

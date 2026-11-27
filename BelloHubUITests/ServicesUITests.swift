@@ -76,6 +76,35 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Hand massage").waitForExistence(timeout: 5))
     }
 
+    /// WCAG 2.5.7 (AX-M): a service moves with its long-press menu, no drag and no Edit mode, and the order is kept when
+    /// she comes back to the screen.
+    func testMovingAServiceWithTheLongPressMenuKeepsTheOrder() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
+        app.openBusinessScreen(row: "more.servicesRow")
+        let glow = app.button(prefix: "services.row.", containing: "Glow Facial")
+        let deep = app.button(prefix: "services.row.", containing: "Deep Cleansing")
+        XCTAssertTrue(glow.waitForExistence(timeout: 5))
+        XCTAssertTrue(deep.exists)
+        let glowWasFirst = glow.frame.minY < deep.frame.minY
+        let first = glowWasFirst ? glow : deep
+
+        first.press(forDuration: 1.2)
+        let moveUp = app.buttons["reorder.moveUp"]
+        XCTAssertTrue(moveUp.waitForExistence(timeout: 5), "no Move up in the row's menu")
+        XCTAssertFalse(moveUp.isEnabled, "Move up on the first row should do nothing")
+        app.tapButton("reorder.moveDown")
+
+        XCTAssertTrue(app.waitUntilGone(moveUp, timeout: 5))
+        let swapped = { (glow.frame.minY < deep.frame.minY) != glowWasFirst }
+        XCTAssertTrue(waitUntil(swapped), "Move down did not move the row")
+
+        // Away and back: the new order was saved.
+        app.goBack()
+        app.tapButton("more.servicesRow")
+        XCTAssertTrue(glow.waitForExistence(timeout: 5))
+        XCTAssertTrue(waitUntil(swapped), "the order was not kept")
+    }
+
     /// D56: prep, clean-up and processing time live in the service form, are kept, and the processing menus appear
     /// only while the switch is on.
     func testExtraAndProcessingTime() {
@@ -110,5 +139,17 @@ final class ServicesUITests: XCTestCase {
         XCTAssertEqual(kept.value as? String, "1", "the processing time was kept")
         XCTAssertTrue(app.buttons["serviceEditor.processingMenu"].exists)
         app.tapButton("serviceEditor.cancelButton")
+    }
+
+    // MARK: - Helpers
+
+    /// Waits on a condition the element queries cannot express (the rows' order), checking it every tenth of a second.
+    private func waitUntil(_ condition: () -> Bool, timeout: TimeInterval = 5) -> Bool {
+        let end = Date().addingTimeInterval(timeout)
+        while Date() < end {
+            if condition() { return true }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.1))
+        }
+        return condition()
     }
 }

@@ -6,7 +6,7 @@
 #if DEBUG
 import os
 
-/// A Face ID that answers the way a UI test tells it to (`-uiBiometrics success|fail|cancelFirst`), because a test
+/// A Face ID that answers the way a UI test tells it to (`-uiBiometrics success|fail|cancelFirst|successOnce|cancelSecond`), because a test
 /// cannot show its face. DEBUG only: a Release build must never skip the real check.
 final class UITestBiometrics: BiometricAuthenticating, Sendable {
     enum Mode: String, Sendable {
@@ -18,6 +18,9 @@ final class UITestBiometrics: BiometricAuthenticating, Sendable {
         /// The first prompt succeeds and every later one is dismissed: how a test opens the app and then sees it lock
         /// again and stay locked.
         case successOnce
+        /// The first prompt succeeds, the second is dismissed and every later one succeeds: how a test opens the app,
+        /// sees it lock over an open sheet and unlocks it with a tap.
+        case cancelSecond
     }
 
     let kind = BiometryKind.faceID
@@ -38,6 +41,7 @@ final class UITestBiometrics: BiometricAuthenticating, Sendable {
         case .fail: return .failed
         case .cancelFirst: return attempt == 1 ? .cancelled : .success
         case .successOnce: return attempt == 1 ? .success : .cancelled
+        case .cancelSecond: return attempt == 2 ? .cancelled : .success
         }
     }
 }

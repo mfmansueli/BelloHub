@@ -194,6 +194,8 @@ struct EditAppointmentContent: View {
                             }
                             .buttonStyle(.borderless)
                             .accessibilityLabel(Text("newAppointment.guests.remove"))
+                            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                            .accessibilityInputLabels([Text("newAppointment.guests.remove"), Text("common.remove")])
                             .accessibilityIdentifier("appointmentEdit.removeGuest.\(index)")
                         }
                     }

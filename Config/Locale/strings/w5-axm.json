@@ -61,6 +61,38 @@
    "Pindahkan ke paling atas",
    "सबसे ऊपर ले जाएँ",
    "نقل إلى أول القائمة"
+  ],
+  [
+   "voiceControl.add",
+   "Voice Control only (never shown): the short word she can say to press a + button whose full name is longer ('Add a service', 'New product'). Say 'Tap Add'. One word, the plain verb people say for +.",
+   "Add",
+   "Adicionar",
+   "Adicionar",
+   "Agregar",
+   "Añadir",
+   "Aggiungi",
+   "Ajouter",
+   "Hinzufügen",
+   "Ekle",
+   "Tambah",
+   "जोड़ें",
+   "إضافة"
+  ],
+  [
+   "voiceControl.more",
+   "Voice Control only (never shown): the short word she can say to open a ⋯ menu whose full name is longer ('Plan actions', 'More options'). Say 'Tap More'.",
+   "More",
+   "Mais",
+   "Mais",
+   "Más",
+   "Más",
+   "Altro",
+   "Plus",
+   "Mehr",
+   "Daha fazla",
+   "Lainnya",
+   "और",
+   "المزيد"
   ]
  ]
 }

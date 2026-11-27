@@ -26,6 +26,8 @@ struct ProductsContentView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
                         .accessibilityLabel(Text("products.new"))
+                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                        .accessibilityInputLabels([Text("products.new"), Text("voiceControl.add")])
                         .accessibilityIdentifier("products.addButton")
                 }
             }

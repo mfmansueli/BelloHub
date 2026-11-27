@@ -29,4 +29,23 @@ enum RootGate {
             return hasCompletedSetup ? .app : .setup
         }
     }
+
+    // MARK: - The lock over the open app
+
+    /// Whether the app is built: open, or locked after it was open in this session, when the Locked screen covers it
+    /// in a window of its own (`LockCoverPresenter`) so an open sheet keeps what she typed (WCAG 2.2.5). A cold launch
+    /// locks with no app under it.
+    static func showsApp(stage: RootStage, appWasOpen: Bool) -> Bool {
+        stage == .app || (stage == .locked && appWasOpen)
+    }
+
+    /// Whether the app counts as open after a move to `stage`: opening it sets it, a lock keeps it, any other stage
+    /// (a sign-out, the other workspace) ends it.
+    static func appWasOpen(after stage: RootStage, before: Bool) -> Bool {
+        switch stage {
+        case .app: true
+        case .locked: before
+        case .loading, .welcome, .signIn, .setup, .otherWorkspace: false
+        }
+    }
 }

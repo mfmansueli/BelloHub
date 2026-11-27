@@ -1403,6 +1403,31 @@ states, Personalization has an empty line per list and an error alert for a dupl
 - Composed VoiceOver labels are built with `SpokenLabel.join(_:locale:)` (Models/Locale): the locale's list separator,
   no " · " and no bidi isolate marks, durations spelled out by `Formatters.spokenDuration(minutes:)`. Adoption in the
   screens is slice V's (R4).
+- **Motor and voice (w5-axm, accessibility-excellence.md section 2.1):**
+  - **Reorder without dragging** (WCAG 2.5.7): every reorderable list (Services, Add-ons, Tags, Record fields,
+    Suggested answers, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`
+    (`DesignSystem/Accessibility/ReorderActions`, pure `ReorderStep`): Move up, Move down and, from three rows, Move to
+    top in the row's long-press menu under the row's own actions (disabled where they do nothing; identifiers
+    `reorder.moveUp`, `.moveDown`, `.moveToTop`), and the same steps as named accessibility actions (VoiceOver
+    actions, Switch Control, Voice Control). A row that is a text field (Client knowledge) gets only the named actions:
+    a long press there places the cursor. The drag handle in Edit stays.
+  - **Swipe twins**: every swipe action is also in the row's long-press menu (`.contextMenu`, or `.reorderActions`'s
+    menu), with the same identifier. `scripts/check-accessibility.sh` fails a file with `.onMove` and no reorder actions,
+    or `.swipeActions` with no menu or named action.
+  - **Keyboard**: a sheet's toolbar Cancel / Close answers Escape (`.keyboardShortcut(.cancelAction)`, also the
+    `SheetHeader` close button) and its Save / Add / Done answers Return (`.defaultAction`); a text field keeps its own
+    Return.
+  - **Voice Control names** (P4): a control's spoken name starts with its visible text (`MenuRow`: title then value).
+    An icon button whose name is long also answers a short word through `accessibilityInputLabels`: "Add" on the +
+    of Services, Add-ons, Products and the treatment flow's products, "More" on the ⋯ menus of a visit and a session
+    plan and on a follow-up, "Remove" on a guest's remove.
+  - **The lock keeps what is open** (WCAG 2.2.5): a lock while the app is open (the time lock or Lock now) shows Locked
+    in a window of its own above everything (`Screens/Main/Support/LockCoverPresenter`); the app under it, open
+    sheets and what she typed included, is not built again, and it is hidden from VoiceOver and the keyboard until she
+    unlocks. A cold launch still shows Locked as its own stage. The vault keys leave memory at the lock as before.
+  - Sign in at the accessibility sizes shows the mark alone (named "Bello Hub"), not the fixed-size wordmark (F2-04);
+    the region menu on About you has no flags (F2-10); the first service's Service and Duration menus are `MenuRow`s
+    (F2-09).
 - **Toasts (w5-toast1, D76):** one at a time at the top of the safe area, drawn by the topmost `ToastHost` (the root under
   the privacy cover, then sheets and covers with `.toastHost(inPresentation: true)`); cleared on background, lock and
   sign-out. Every toast is announced with high priority ("Archived, Undo"); focus is never moved to it. Times

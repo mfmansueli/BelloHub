@@ -224,6 +224,8 @@ struct ServicesContentView: View {
         ToolbarItem(placement: .primaryAction) {
             Button { editor = .add } label: { Image(icon: .plus) }
                 .accessibilityLabel(Text("services.add"))
+                // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                .accessibilityInputLabels([Text("services.add"), Text("voiceControl.add")])
                 .accessibilityIdentifier("services.addButton")
         }
     }

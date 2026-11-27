@@ -21,6 +21,7 @@ struct ReorderMenuItems: View {
                 Label { Text(step.title) } icon: { Image(icon: step.icon) }
             }
             .disabled(destination == nil)
+            .accessibilityIdentifier(step.identifier)
         }
     }
 }
