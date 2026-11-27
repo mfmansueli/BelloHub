@@ -11,6 +11,12 @@ Branch `flow/w5-imp` (from `flow-completeness` fd8b334b). Scope: owner D105 (b) 
 | 2. Impressum (DE: DDG § 5; AT: ECG § 5, MedienG § 25), `legal/impressum/de/2026-12.md`, German only: web `/impressum`, linked from the brand line (`footer-impressum`) and `info-links` on German pages; app: the de localization's Legal texts (`privacy.legal.impressum`, `LegalNotice.offered(in:)`); `impressum` reserved as a slug (web router, server `contracts/common.ts`, `BookingSlug`) | 73c1a941 | check-legal-status.py, check-legal-resources.sh, test-web quick (unit `info-pages.test.ts`), test-firebase static + unit (1092), fast (`LegalNoticeTests`, `PrivacyViewModelTests`, `LegalTextValuesTests`, `BookingSlugTests`) |
 | 3. Appolium Labs /bello pages (`~/Desktop/Projects/AppoliumLabs/site-bello`, branch `bello-hub-pages`): only the language-fix keys of docs/MARKETING.md "The /bello page on launch day" (pt-BR 9 keys, tr 4, id 9, hi 6, ar `f3_t`); built with tools/build.py (passes); NOT pushed, NOT deployed (D80) | site e751b0b | the app's STYLE_RULES over the site texts: only the expected de/id `a7` hits left (that answer speaks to a client) |
 
+Test runs (after the merge of flow-completeness 81b2a848, docs only, dcf7d61d): `scripts/test.sh fast` 3456 passed (a9444dbb; the
+first run had one SwiftLint line-length warning in `LegalTextValuesTests`, fixed in a9444dbb, and one StoreKit
+`billingRetryWithoutGrace` timeout unrelated to this slice that passed on the rerun); `scripts/test-web.sh quick` green;
+Playwright `info-pages`, `help-slot`, `languages`, `rtl` specs on chromium + webkit green (20 + 19);
+`scripts/test-firebase.sh static` + `unit` (1092) green; check-legal-status.py, check-legal-resources.sh, check-strings --final green.
+
 ## Decisions (small, reversible; owner delegates)
 
 - The Impressum is **German only** and serves both Germany and Austria (one text, the Austrian Offenlegung as its own section).
