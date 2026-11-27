@@ -35,11 +35,12 @@ struct CalendarVisitText {
         )) : clientName
         let status = String(localized: statusTitle(appointment.status).localized(in: formatters.locale))
         let day = formatters.weekdayDayMonth(appointment.startsAt)
-        return String(localized: LocalizedStringResource(
+        // Cleaned: in right-to-left languages the system wraps each argument in isolate marks (SpokenLabel).
+        return SpokenLabel.clean(String(localized: LocalizedStringResource(
             "calendar.visit.accessibility",
             defaultValue: "\(name), \(appointment.serviceName), \(day), \(span(appointment)), \(status)",
             locale: formatters.locale
-        ))
+        )))
     }
 
     /// What a visit block flags with its badge (WORK-20): the booking page refused her last move, or never received or
@@ -63,9 +64,24 @@ struct CalendarVisitText {
 
     /// What the free hour says to VoiceOver: "Add an appointment at 10:00".
     func addLabel(at date: Date) -> String {
-        String(localized: LocalizedStringResource(
+        SpokenLabel.clean(String(localized: LocalizedStringResource(
             "calendar.slot.add", defaultValue: "Add an appointment at \(formatters.time(date))",
             locale: formatters.locale
+        )))
+    }
+
+    /// "Wednesday, September 30, 3 appointments, 2 free hours": the heading VoiceOver reads for a day of the week
+    /// grid, right before that day's column. The free hours are the whole working hours still free
+    /// (`CalendarDayLayout.freeHourIndices`); a day with none, or closed, does not mention them.
+    func daySummary(_ layout: CalendarDayLayout, now: Date) -> String {
+        let count = layout.visits.count
+        let visits = String(localized: LocalizedStringResource(
+            "calendar.week.visitCount", defaultValue: "\(count) appointments", locale: formatters.locale
         ))
+        let freeCount = layout.isClosed ? 0 : layout.freeHourIndices(now: now).count
+        let free = freeCount > 0 ? String(localized: LocalizedStringResource(
+            "calendar.week.freeHours", defaultValue: "\(freeCount) free hours", locale: formatters.locale
+        )) : nil
+        return SpokenLabel.join([formatters.weekdayDayMonth(layout.day), visits, free], locale: formatters.locale)
     }
 }

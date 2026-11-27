@@ -28,6 +28,8 @@ struct LegalNoticeSheet: View {
                     }
                 }
                 .foregroundStyle(Palette.ink)
+                // Speak Selection and the system's reader need selectable text on a long policy (excellence §2).
+                .textSelection(.enabled)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(Spacing.gutter)
                 .accessibilityElement(children: .contain)

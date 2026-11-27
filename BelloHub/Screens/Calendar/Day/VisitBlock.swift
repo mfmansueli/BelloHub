@@ -49,6 +49,7 @@ struct VisitBlock: View {
             Text(verbatim: text.accessibilityLabel(withAttentionFor: appointment, clientName: clientName))
         )
         .accessibilityIdentifier("calendar.visit.\(appointment.id.uuidString)")
+        .rotorStop(appointment.id.uuidString)
         .contextMenu {
             // A completed visit or a no-show is history: no menu brings it back to "booked".
             if AppointmentTransitions.canMoveOrCancel(appointment) {

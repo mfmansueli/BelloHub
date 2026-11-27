@@ -22,7 +22,7 @@ struct BookingRequestAlertCard: View {
         AlertCard(
             icon: .calendar, tone: booking.pendingReason == .noShowLimit ? .rose : .sage,
             title: Text("alerts.request.title"),
-            message: Text(verbatim: ([asks] + facts).joined(separator: " ")),
+            message: Text(spoken: ([asks] + facts).joined(separator: " "), locale: locale),
             identifier: "alerts.request.\(booking.id)"
         ) {
             NavigationLink(value: AgendaRoute.bookingRequest(id: booking.id)) { Text("alerts.request.action") }

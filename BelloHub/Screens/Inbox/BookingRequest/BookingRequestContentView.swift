@@ -177,14 +177,14 @@ struct BookingRequestContentView: View {
     private func timeLine(_ booking: IncomingBooking) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.row) {
             Image(icon: .calendar).foregroundStyle(Palette.ink2).accessibilityHidden(true)
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "inbox.timeRange",
                 defaultValue: """
                 \(formatters.weekdayDayMonth(booking.startsAt)) · \
                 \(BidiIsolate.wrapLeftToRight(formatters.time(booking.startsAt))) to \
                 \(BidiIsolate.wrapLeftToRight(formatters.time(booking.endsAt)))
                 """
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
         }
         .accessibilityElement(children: .combine)

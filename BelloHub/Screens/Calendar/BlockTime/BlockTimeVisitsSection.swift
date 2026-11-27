@@ -55,7 +55,7 @@ struct BlockTimeVisitsSection: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.clientName(for: visit))
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(visit.serviceName) · \(formatters.dateTime(visit.startsAt))")
+                Text(spoken: "\(visit.serviceName) · \(formatters.dateTime(visit.startsAt))", locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: 0)

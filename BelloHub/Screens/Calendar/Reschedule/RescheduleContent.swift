@@ -150,13 +150,16 @@ struct RescheduleContent: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: viewModel.client?.name ?? "")
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(appointment.serviceName) · "
-                    + formatters.duration(minutes: appointment.totalMinutes))
+                Text(
+                    verbatim: "\(appointment.serviceName) · " + formatters.duration(minutes: appointment.totalMinutes),
+                    spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 Text(
-                    LocalizedStringResource(
+                    spoken: LocalizedStringResource(
                         "reschedule.now", defaultValue: "Now: \(formatters.dateTime(appointment.startsAt))"
-                    ).localized(in: locale)
+                    ), locale: locale
                 )
                 .font(Typography.footnoteStrong).foregroundStyle(Palette.neutralText)
                 .padding(.horizontal, Spacing.row).padding(.vertical, Spacing.xs)

@@ -25,6 +25,7 @@ struct HomeContentView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Namespace private var rotorSpace
 
     init(viewModel: HomeViewModel, settings: CalendarSettings) {
         _viewModel = State(initialValue: viewModel)
@@ -54,7 +55,9 @@ struct HomeContentView: View {
                     ScreenStateView(phase: viewModel.phase, prefix: "home", rows: 3, retry: viewModel.retry) {
                         EmptyView()
                     } content: {
-                        sections(viewModel.digest(now: context.date), now: context.date)
+                        let digest = viewModel.digest(now: context.date)
+                        sections(digest, now: context.date)
+                            .rotors([visitsRotor(digest)], in: rotorSpace, locale: locale)
                     }
                 }
             }
@@ -132,23 +135,6 @@ struct HomeContentView: View {
         .accessibilityLabel(Text("quickAccess.title"))
         .accessibilityHint(Text("quickAccess.hint"))
         .accessibilityIdentifier("home.avatarButton")
-    }
-
-    private func greeting(now: Date) -> Text {
-        let name = profile.profile?.firstName ?? ""
-        var calendar = Calendar(identifier: .gregorian)
-        calendar.timeZone = settings.timeZone
-        switch DayGreeting.at(now, calendar: calendar) {
-        case .morning:
-            return Text(LocalizedStringResource("home.greeting.morning", defaultValue: "Good morning, \(name)")
-                .localized(in: locale))
-        case .afternoon:
-            return Text(LocalizedStringResource("home.greeting.afternoon", defaultValue: "Good afternoon, \(name)")
-                .localized(in: locale))
-        case .evening:
-            return Text(LocalizedStringResource("home.greeting.evening", defaultValue: "Good evening, \(name)")
-                .localized(in: locale))
-        }
     }
 
     // MARK: - Sections
@@ -297,5 +283,37 @@ struct HomeContentView: View {
             .buttonStyle(.plain)
             .accessibilityIdentifier("home.quick.weekGlance")
         }
+    }
+}
+
+// MARK: - Spoken words
+
+private extension HomeContentView {
+    func greeting(now: Date) -> Text {
+        let name = profile.profile?.firstName ?? ""
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = settings.timeZone
+        switch DayGreeting.at(now, calendar: calendar) {
+        case .morning:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.morning", defaultValue: "Good morning, \(name)"
+            ), locale: locale)
+        case .afternoon:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.afternoon", defaultValue: "Good afternoon, \(name)"
+            ), locale: locale)
+        case .evening:
+            return Text(spoken: LocalizedStringResource(
+                "home.greeting.evening", defaultValue: "Good evening, \(name)"
+            ), locale: locale)
+        }
+    }
+
+    /// "Appointments" (`HomeRotorEntries`): the next visit, then the rest of today.
+    func visitsRotor(_ digest: AgendaDigest) -> ScreenRotor {
+        ScreenRotor(
+            title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+            entries: HomeRotorEntries.visits(digest, formatters: formatters)
+        )
     }
 }

@@ -19,6 +19,7 @@ struct AlertsContentView: View {
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(\.locale) private var locale
     @Environment(\.motionPolicy) private var policy
+    @Namespace private var rotorSpace
 
     /// A mailbox item whose client she is choosing.
     private struct ClientChoice: Identifiable {
@@ -141,6 +142,20 @@ struct AlertsContentView: View {
             attention: attention, activity: activity, attempts: attempts,
             identities: viewModel.identityQuestions(now: now).map(\.id)
         ))
+        .rotors([needsAnswerRotor(attention: attention, inbox: inbox, mailbox: mailbox, now: now)], in: rotorSpace,
+                locale: locale)
+    }
+
+    /// "Needs your answer" (`AlertsRotorEntries`): card to card through what waits for her decision.
+    private func needsAnswerRotor(
+        attention: BookingAttentionAlerts, inbox: InboxAlerts, mailbox: MailboxAlerts, now: Date
+    ) -> ScreenRotor {
+        ScreenRotor(
+            title: LocalizedStringResource("rotor.needsAnswer", defaultValue: "Needs your answer"),
+            entries: AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
+                attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox
+            ), locale: locale)
+        )
     }
 
     // MARK: - From your clients
@@ -210,9 +225,9 @@ struct AlertsContentView: View {
         let when = whenText(request.requestedStart)
         return AlertCard(
             icon: .repeatArrows, tone: .peach, title: Text("alerts.reschedule.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.reschedule.message", defaultValue: "\(who) asks to move a visit to \(when)."
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.reschedule.\(request.id)"
         ) {
             NavigationLink(value: AgendaRoute.rescheduleRequest(id: request.id)) { Text("alerts.request.action") }
@@ -225,9 +240,9 @@ struct AlertsContentView: View {
         AlertCard(
             icon: .clock, tone: .sage,
             title: Text(inbox.hasOpenTime ? "alerts.waitlist.openTitle" : "alerts.waitlist.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.waitlist.message", defaultValue: "People waiting: \(inbox.waitingCount)"
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.waitlist"
         ) {
             NavigationLink(value: AgendaRoute.waitlist) { Text("alerts.waitlist.action") }
@@ -248,10 +263,10 @@ struct AlertsContentView: View {
         let time = BidiIsolate.wrapLeftToRight(formatters.time(visit.appointment.startsAt))
         return AlertCard(
             icon: .clock, tone: .sage, title: Text("alerts.upcoming.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.upcoming.message",
                 defaultValue: "\(who) at \(time). Review what matters before you start."
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.upcoming"
         ) {
             Button { agendaSheet = .beforeYouStart(appointmentID: visit.appointment.id) } label: {
@@ -268,9 +283,9 @@ struct AlertsContentView: View {
         let counted = BidiIsolate.wrap(profile.clientTerm.countText(count, in: locale))
         return AlertCard(
             icon: .repeatArrows, tone: .peach, title: Text("home.reachOut.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.reachOut.message", defaultValue: "Waiting for a message or a decision: \(counted)"
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.reachOut"
         ) {
             NavigationLink(value: AgendaRoute.followUps(.all)) { Text("home.reachOut.open") }

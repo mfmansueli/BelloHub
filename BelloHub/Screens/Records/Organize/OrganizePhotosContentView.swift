@@ -73,7 +73,9 @@ struct OrganizePhotosContentView: View {
             Spacer(minLength: Spacing.sm)
             Menu {
                 ForEach(viewModel.visits) { visit in
-                    Button { viewModel.link(photo, to: visit) } label: { Text(verbatim: title(of: visit)) }
+                    Button { viewModel.link(photo, to: visit) } label: {
+                        Text(spoken: title(of: visit), locale: locale)
+                    }
                 }
             } label: {
                 Text("organizePhotos.place")

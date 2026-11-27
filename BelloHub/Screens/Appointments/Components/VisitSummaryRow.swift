@@ -20,7 +20,7 @@ struct VisitSummaryRow: View {
                 Text(verbatim: visit.client.name)
                     .font(Typography.subtitle)
                     .foregroundStyle(Palette.ink)
-                Text(verbatim: subtitle)
+                Text(spoken: subtitle, locale: locale)
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
             }

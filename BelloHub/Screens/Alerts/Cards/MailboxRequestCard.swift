@@ -35,14 +35,14 @@ struct MailboxRequestCard: View {
             AlertCard(
                 icon: .shield, tone: .peach,
                 title: Text(isDeletion ? "alerts.mailbox.delete.title" : "alerts.mailbox.copy.title"),
-                message: Text(verbatim: lines([
+                message: Text(spoken: lines([
                     requestText(
                         name: name, phone: phone, matched: who != nil || progress.deletedAt != nil,
                         mismatch: mismatch, looksLike: likely != nil
                     ),
                     likely.map { MailboxLikelyClient.line($0, locale: locale) },
                     quoted(note), deadlineText(id: id)
-                ] + progressLines(progress, deletion: mailbox?.deletion(itemID: id) ?? .notDeleted))),
+                ] + progressLines(progress, deletion: mailbox?.deletion(itemID: id) ?? .notDeleted)), locale: locale),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {

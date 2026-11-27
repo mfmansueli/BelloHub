@@ -1401,8 +1401,28 @@ states, Personalization has an empty line per list and an error alert for a dupl
     avatars and the brand mark ignore it.
   - **Assistive Access**: `UISupportsFullScreenInAssistiveAccess` (Config/App-Info.plist); no dedicated scene.
 - Composed VoiceOver labels are built with `SpokenLabel.join(_:locale:)` (Models/Locale): the locale's list separator,
-  no " · " and no bidi isolate marks, durations spelled out by `Formatters.spokenDuration(minutes:)`. Adoption in the
-  screens is slice V's (R4).
+  no " · " and no bidi isolate marks, durations spelled out by `Formatters.spokenDuration(minutes:)`. A visible line
+  with " · " is `Text(spoken:locale:)` (or `Text(verbatim:spokenAs:locale:)` when the spoken parts differ, such as a
+  wide duration; `Screens/Shared/Accessibility/Text+Spoken.swift`): it shows the dot and reads the clean label, so a
+  combined card reads clean too. The audit fails on "·" and isolate marks in a label (`label.separator`,
+  `label.isolateMarks`) except on the screens listed as V-01..V-04 in docs/plans/accessibility-findings.md.
+- **VoiceOver rotors (w5-axv, accessibility-excellence §3 item 1)**: `View.rotors(_:in:locale:)` with
+  `View.rotorStop(_:)` on each target (`Screens/Shared/Accessibility/`); the entries come from pure builders in each
+  feature's `Support/`. Calendar day: **Appointments** and **Free times** (the whole working hours still free, stops
+  on the hour row). Week grid, day and week lists, Home: **Appointments** (Home: the next visit, then the rest of today;
+  the week says each stop's day). Alerts: **Needs your answer** (refused moves, overlaps, booking and reschedule
+  requests, "Is this {client}?", mailbox copy, deletion and unmatched items). Clients: **Allergies** and **Cancels
+  often**; a client's record: **History** (the last visit, then every line newest first); these two are lazy lists,
+  so they use `View.lazyRotor` (stop ids = row ids, VoiceOver scrolls to rows not drawn yet). A rotor with no stop is
+  not offered.
+- **Calendar reading order (§3 item 2)**: the day timeline reads hour rows, breaks and blocks, and visits in time order
+  (`CalendarReadingOrder`, `accessibilitySortPriority` inside a `.contain` container; at the same minute the visit,
+  then the band, then the hour row). The week grid reads a day's heading, then its column, then the next day; the
+  heading says "Thursday, November 26, 3 appointments, 2 free hours" (free hours only when there are some).
+- **Selectable text**: the legal notices and a client's note on a booking or reschedule request have
+  `.textSelection(.enabled)`. Her private note on a visit and Before you start (the important note, "remember today",
+  the last visit's record text) are not selectable: the pasteboard never holds clinical or private text (docs/06
+  §4.4, SEC-32); Speak Screen still reads them.
 - **Motor and voice (w5-axm, accessibility-excellence.md section 2.1):**
   - **Reorder without dragging** (WCAG 2.5.7): every reorderable list (Services, Add-ons, Tags, Record fields,
     Suggested answers, Personalization, Client knowledge) gives each row `.reorderActions(index:count:move:)`

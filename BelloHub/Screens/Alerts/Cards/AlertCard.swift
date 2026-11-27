@@ -58,6 +58,8 @@ struct AlertCard<Action: View>: View {
             }
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier(identifier)
+            // A stop of the "Needs your answer" rotor when the screen lists it there (`AlertsRotorEntries`).
+            .rotorStop(identifier)
             action
         }
         .padding(Spacing.md)

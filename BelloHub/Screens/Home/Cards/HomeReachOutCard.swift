@@ -58,7 +58,7 @@ struct HomeReachOutCard: View {
             Avatar(name: row.client.name, id: row.client.id.uuidString, size: 40)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: row.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: FollowUpReasonText(formatters: formatters).why(row.primary.reason))
+                Text(spoken: FollowUpReasonText(formatters: formatters).why(row.primary.reason), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .fixedSize(horizontal: false, vertical: true)
             }

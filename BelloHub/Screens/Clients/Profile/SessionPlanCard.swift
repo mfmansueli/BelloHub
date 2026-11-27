@@ -23,7 +23,7 @@ struct SessionPlanCard: View {
                     Text(verbatim: entry.plan.title)
                         .font(Typography.bodyStrong)
                         .multilineTextAlignment(.leading)
-                    Text(progress)
+                    Text(spoken: progress, locale: locale)
                         .font(Typography.meta)
                         .multilineTextAlignment(.leading)
                 }
