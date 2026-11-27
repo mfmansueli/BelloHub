@@ -15,8 +15,8 @@ deployed.
 | Design catalog: greeting, tertiary sample, hero line spoken; `View.plainLinkTarget()` (catalog.button.plainLink 44 pt) | done | 2e052aa2 | DesignCatalogAuditUITests |
 | `appointment.service` clipped: audit false positive, `AuditIssueFilter.spokenLongerThanShown` | done | 2e052aa2 | AccessibilityAuditRulesTests (new test) |
 | Services audit walk: picker before the settings (de AX5 closed the sheet) | done | 2e052aa2 | ServicesAuditUITests |
-| UI batch (six audit classes + rules tests, en, de, ar) | in progress | | |
-| Merge flow-completeness, fast | left | | |
+| UI batch (six audit classes + rules tests, en, de, ar) | done | f8fcae8d | 38 passed, 0 failed (test-Full-20261127-193007) |
+| Merge flow-completeness | done (already contained: 14318b37) | | fast at the end |
 
 ## What was done
 
@@ -76,6 +76,13 @@ separate functions.
 
 - `scripts/test.sh fast` at 432fef74 (ebe978ae only trims a line): 3478 passed, 0 failed (test-Fast-20261127-192517).
 
+- `TEST_RUNNER_AUDIT_LOCALES=en,de,ar scripts/test.sh only` RecordAuditUITests, AppointmentAuditUITests,
+  TreatmentFlowAuditUITests, HealthAuditUITests, ServicesAuditUITests, DesignCatalogAuditUITests,
+  AccessibilityAuditRulesTests --parallel 2 (at f8fcae8d): 38 passed, 0 failed in 2422 s
+  (test-Full-20261127-193007); every audit test of the six classes passed first time, so no rerun.
+
 ## Left
 
-- Merge flow-completeness, rerun fast.
+- pt-BR and hi were not walked in this slice's run (same elements as en in the Full run); the coordinator's wave-end
+  audit run covers them.
+- Merging with flow/w5-aud1: two expected one-line conflicts (see Overlap).
