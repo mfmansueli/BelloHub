@@ -59,6 +59,7 @@ struct HomeNextVisitCard: View {
                     .font(Typography.metaStrong)
                     .foregroundStyle(HeroPalette.ink2)
                     .motionNumber(digest.minutesUntilNext, countsDown: true)
+                    .accessibilityIdentifier("home.next.when")
             }
             Spacer(minLength: Spacing.sm)
             Text(verbatim: formatters.time(appointment.startsAt))

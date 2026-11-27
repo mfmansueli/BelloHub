@@ -198,11 +198,16 @@ final class LocalizationScreenshotUITests: XCTestCase {
             // The system search field's prompt is reported clipped although it fits (a 370 pt field in every language).
             if element.identifier.isEmpty, element.frame.minY < 260, element.frame.width > 300 { return true }
             if Self.usesFallbackFont(element.label) { return true }
+            // These say a duration in full to VoiceOver ("31 minutes") and abbreviated on screen ("31 min"); the audit
+            // measures the longer spoken label, so it reports a line the screenshot shows whole.
+            if Self.spokenLongerThanShown.contains(element.identifier) { return true }
             XCTFail("[\(locale) \(screen)] \(issue.compactDescription): \(element.identifier) | \(element.label) "
                     + "\(element.frame)")
             return true
         }
     }
+
+    private static let spokenLongerThanShown: Set<String> = ["home.next.when"]
 
     private static func usesFallbackFont(_ text: String) -> Bool {
         let scripts = [0x0600...0x06FF, 0x0900...0x097F]
