@@ -201,6 +201,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
             // These say a duration in full to VoiceOver ("31 minutes") and abbreviated on screen ("31 min"); the audit
             // measures the longer spoken label, so it reports a line the screenshot shows whole.
             if Self.spokenLongerThanShown.contains(element.identifier) { return true }
+            if screen == "calendar", Self.isBarTitle(element, in: app) { return true }
             XCTFail("[\(locale) \(screen)] \(issue.compactDescription): \(element.identifier) | \(element.label) "
                     + "\(element.frame)")
             return true
@@ -208,6 +209,15 @@ final class LocalizationScreenshotUITests: XCTestCase {
     }
 
     private static let spokenLongerThanShown: Set<String> = ["home.next.when"]
+
+    /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
+    /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it whole.
+    /// The title's fit in every localization is measured by NavigationTitleFitTests (main.tab.calendar).
+    private static func isBarTitle(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
+        let bar = app.navigationBars.firstMatch
+        guard element.identifier.isEmpty, bar.exists else { return false }
+        return bar.frame.contains(CGPoint(x: element.frame.midX, y: element.frame.midY))
+    }
 
     private static func usesFallbackFont(_ text: String) -> Bool {
         let scripts = [0x0600...0x06FF, 0x0900...0x097F]
