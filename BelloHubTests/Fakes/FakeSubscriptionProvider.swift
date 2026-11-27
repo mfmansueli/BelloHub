@@ -22,6 +22,8 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
         var purchases: [PlanPeriod] = []
         var syncCount = 0
         var manageCount = 0
+        var holdsNextRead = false
+        var heldRead: CheckedContinuation<Void, Never>?
     }
 
     static let products = PlanProducts.fallback
@@ -103,6 +105,21 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
     var syncCount: Int { state.withLock { $0.syncCount } }
     var manageCount: Int { state.withLock { $0.manageCount } }
 
+    /// The next `entitlements()` reads the store as it is now, then waits for `releaseHeldRead()` before answering:
+    /// a slow read that finishes after a newer one.
+    func holdNextRead() {
+        state.withLock { $0.holdsNextRead = true }
+    }
+
+    var isHoldingRead: Bool { state.withLock { $0.heldRead != nil } }
+
+    func releaseHeldRead() {
+        state.withLock { state -> CheckedContinuation<Void, Never>? in
+            defer { state.heldRead = nil }
+            return state.heldRead
+        }?.resume()
+    }
+
     /// A renewal or a refund arriving from the store while the app runs: the new entitlements, then the signal.
     func push(_ entitlements: [StoreEntitlement]) {
         state.withLock { $0.entitlements = entitlements }
@@ -136,10 +153,17 @@ final class FakeSubscriptionProvider: SubscriptionProviding, Sendable {
     }
 
     func entitlements() async throws -> [StoreEntitlement] {
-        try state.withLock { state in
+        let (read, holds) = try state.withLock { state in
             if let error = state.entitlementsError { throw error }
-            return state.entitlements
+            defer { state.holdsNextRead = false }
+            return (state.entitlements, state.holdsNextRead)
         }
+        if holds {
+            await withCheckedContinuation { continuation in
+                state.withLock { $0.heldRead = continuation }
+            }
+        }
+        return read
     }
 
     func updates() -> AsyncStream<Void> {

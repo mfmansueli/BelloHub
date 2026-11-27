@@ -52,8 +52,9 @@ final class HomeUITests: XCTestCase {
         // Choose the suggested address and go online, as on the booking page settings.
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
+        // Save stays off while the address is checked; a tap then does nothing (QA-04a).
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(save.waitToExist(timeout: 5))
+        XCTAssertTrue(save.waitToBeEnabled(timeout: 5), "Save address stays off")
         save.tap()
         app.tapButton("shareLink.goOnlineButton")
         XCTAssertTrue(app.element("shareLink.online").waitToExist(timeout: 10))

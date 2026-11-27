@@ -72,9 +72,11 @@ final class HealthUITests: XCTestCase {
         XCTAssertFalse(app.buttons["patch.saveButton"].isEnabled, "nothing changed yet")
         app.selectChip("patch.result.noReaction")
         app.tapButton("patch.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitToExist(timeout: 20))
+        // The row was already there with the old result: wait for its label, not for the row (QA-04a: the label was
+        // read a moment before it changed).
         let edited = app.element(withPrefix: "health.patchTest.")
-        XCTAssertTrue(edited.label.contains("No reaction"), edited.label)
+        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.contains("No reaction") },
+                      edited.label)
         XCTAssertEqual(app.descendants(matching: .any).matching(
             NSPredicate(format: "identifier BEGINSWITH 'health.patchTest.'")
         ).count, 1, "the same test, not a second one")

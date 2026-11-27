@@ -28,6 +28,8 @@ final class SubscriptionService: SubscriptionStatusProviding {
     private let now: @Sendable () -> Date
     private let defaults: UserDefaults?
     private var updates: Task<Void, Never>?
+    /// Counts the store reads, so a read that finishes after a newer one started is dropped (see `refreshState`).
+    private var readGeneration = 0
 
     /// The app passes `StoreKitSubscriptionProvider` and `DeviceSubscriptionVerifier`; DEBUG launches pass a scripted
     /// store (`preview`, UI tests).
@@ -71,14 +73,25 @@ final class SubscriptionService: SubscriptionStatusProviding {
 
     /// The store's verified entitlements through the verifier; when the store cannot be read, the last proven state
     /// (or none).
+    ///
+    /// Reads overlap: the store's updates, a purchase and the Plan screen each start one, and StoreKit answers them in
+    /// any order. The newest read wins; an older one that finishes late is dropped, or a purchase's read could put a
+    /// plan back after the renewal that failed a moment later (QA-04a: the billing-retry test stayed on an active plan).
     func refreshState() async {
+        readGeneration += 1
+        let generation = readGeneration
+        let next: SubscriptionState
         do {
             let entitlements = try await provider.entitlements()
-            state = await verifier.verify(entitlements, now: now())
-            if state.hasActivePlan { notePending(nil) }
+            guard generation == readGeneration else { return }
+            next = await verifier.verify(entitlements, now: now())
         } catch {
-            state = await verifier.cachedState(now: now()) ?? .none
+            guard generation == readGeneration else { return }
+            next = await verifier.cachedState(now: now()) ?? .none
         }
+        guard generation == readGeneration else { return }
+        state = next
+        if next.hasActivePlan { notePending(nil) }
     }
 
     // MARK: - Offers

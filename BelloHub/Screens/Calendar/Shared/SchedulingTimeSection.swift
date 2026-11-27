@@ -47,6 +47,7 @@ struct SchedulingTimeSection: View {
                 Text("scheduling.time.noSlots")
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("\(idPrefix).noSlots")
+                if offeredDays == nil { nextDayButton }
             } else {
                 FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm) {
                     ForEach(Array(chips.enumerated()), id: \.element) { index, slot in
@@ -71,6 +72,16 @@ struct SchedulingTimeSection: View {
         }
         .accessibilityHint(Text("scheduling.time.showAllHint"))
         .accessibilityIdentifier("\(idPrefix).showAllTimesButton")
+    }
+
+    /// Late in the evening, or on a full day, the next step is the next day: one tap instead of the date picker.
+    private var nextDayButton: some View {
+        Button { onSelectDay(formatters.calendar.date(byAdding: .day, value: 1, to: day) ?? day) } label: {
+            Text("scheduling.time.nextDay")
+                .font(Typography.metaStrong).foregroundStyle(Palette.roseText)
+                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+        }
+        .accessibilityIdentifier("\(idPrefix).nextDayButton")
     }
 
     // MARK: - Parts

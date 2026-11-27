@@ -51,21 +51,20 @@ final class TreatmentPlanUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// Picks the first open time of the day New appointment opened on, or of the next days that have one.
+    /// Picks the first open time of the day New appointment opened on, or of the next days that have one. Late in the
+    /// evening today has none left (QA-04a: the 23:13 Full run), so "Next day" moves on until a day has a time.
     private func chooseFirstOpenTime(in app: XCUIApplication) -> Bool {
-        for index in 0..<7 {
-            if index > 0 {
-                let day = app.buttons["newAppointment.day.\(index)"]
-                guard day.waitToExist(timeout: 3) else { return false }
-                app.scrollAboveBottomBar(day)
-                day.tap()
-            }
+        for _ in 0..<7 {
             let slot = app.buttons["newAppointment.slot.0"]
             if slot.waitToExist(timeout: 3) {
                 app.scrollAboveBottomBar(slot)
                 slot.tap()
                 return true
             }
+            let nextDay = app.buttons["newAppointment.nextDayButton"]
+            guard nextDay.exists else { return false }
+            app.scrollAboveBottomBar(nextDay)
+            nextDay.tap()
         }
         return false
     }
