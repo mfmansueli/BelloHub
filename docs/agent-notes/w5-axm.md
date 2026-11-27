@@ -95,8 +95,10 @@ Changed: none. Removed: none. Reused: `common.remove` (Suggested answers' Remove
   `ServicesUITests.testMovingAServiceWithTheLongPressMenuKeepsTheOrder` (147 s: XCUITest waited its 60 s for "app
   animations complete" after the long press and again after Move down; the simulator's context-menu animation never
   reports idle. Worth a look if the suite time matters; the calendar's long-press helper probably meets the same).
-- Final merge of flow-completeness 2b0c3b5f: it brought one UI test file (ClientArchiveToastUITests), no app or unit
-  test code, so fast was not run again (speed rules); SwiftLint clean on it.
+- Final merge of flow-completeness 2b0c3b5f (one UI test file, ClientArchiveToastUITests; its 121-character comment
+  line shortened). The accessibility gate then caught `LockCoverPresenter`'s `.onMoveToWindow` as a drag reorder (the
+  first fast run's gates ran before that file existed, its build waited 28 minutes for the Mac lock): renamed
+  `windowDidAttach`. `scripts/test.sh fast` on that head: **3412 passed, 0 failed**, every gate green.
 - Not run here (the coordinator's wave-end runs): the audit suites (the removed F2-04, F2-09, F2-10 entries are proven
   there: OnboardingAudit, the sign-in audit at AX5), ClientsUITests, smoke, full, check-warnings.
 
