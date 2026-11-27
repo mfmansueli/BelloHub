@@ -21,7 +21,7 @@ struct SavedStepView: View {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 // The visit is saved: the one confirmation the clinical steps allow (docs/09-MOTION.md section 3.6).
                 // It is small, takes no touch and never delays the buttons below.
-                SuccessSeal(size: 56)
+                SuccessSeal(size: 56).announcesScreen("visitForm.saved.title")
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("visitForm.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)

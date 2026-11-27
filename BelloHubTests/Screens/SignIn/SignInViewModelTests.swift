@@ -17,6 +17,7 @@ struct SignInViewModelTests {
         let signedIn: SignInCounter
         let defaults: UserDefaults
         let suite: String
+        var toasts: ToastRig?
     }
 
     @MainActor
@@ -24,7 +25,7 @@ struct SignInViewModelTests {
         var calls = 0
     }
 
-    private func makeRig(region: String = "BR") throws -> Rig {
+    private func makeRig(region: String = "BR", toasts: ToastRig? = nil) throws -> Rig {
         let suite = "test.signin.\(UUID().uuidString)"
         let defaults = UserDefaults(suiteName: suite) ?? .standard
         let provider = FakeAuthProvider()
@@ -34,9 +35,12 @@ struct SignInViewModelTests {
         let counter = SignInCounter()
         let model = SignInViewModel(
             session: session, catalog: regions, initialRegion: try #require(regions.preset(for: region)),
-            now: { clock.now }, onSignedIn: { counter.calls += 1 }
+            now: { clock.now }, toasts: toasts?.service, onSignedIn: { counter.calls += 1 }
         )
-        return Rig(model: model, provider: provider, clock: clock, signedIn: counter, defaults: defaults, suite: suite)
+        return Rig(
+            model: model, provider: provider, clock: clock, signedIn: counter, defaults: defaults, suite: suite,
+            toasts: toasts
+        )
     }
 
     @Test("A Brazilian number typed the local way is sent in international form")
@@ -138,6 +142,20 @@ struct SignInViewModelTests {
         rig.model.resend()
         #expect(await Wait.untilMain { rig.provider.requestedPhones.count == 2 })
         #expect(rig.model.secondsUntilResend == SignInRules.resendSeconds)
+    }
+
+    @Test("E04: a code sent again says so in a toast; a failed one keeps the inline error and no toast")
+    func resendToast() async throws {
+        let rig = try makeRig(toasts: ToastRig())
+        defer { rig.defaults.removePersistentDomain(forName: rig.suite) }
+        rig.model.phoneInput = "11912345678"
+        await rig.model.sendCodeAsync()
+        #expect(rig.toasts?.current == nil, "the first code moves to the code step, which shows it")
+
+        rig.clock.advance(by: 31)
+        await rig.model.resendAsync()
+        #expect(rig.toasts?.message == SignInViewModel.codeSentAgainText)
+        #expect(rig.toasts?.kind == .done)
     }
 
     @Test("Using a different number goes back and forgets the code")

@@ -7,12 +7,15 @@ import SwiftUI
 
 /// Shown instead of the app when the vault could not be opened on this phone. It never offers to wipe anything: her
 /// records may be intact and only unreachable for now. Try again opens the store again without a relaunch, and the
-/// support address is there when it keeps failing (ENTRY-08).
+/// support address is there when it keeps failing (ENTRY-08). A Try again that still fails, or a mail link no app
+/// takes, says so in a toast (toasts.md E12, E13): before, the spinner just stopped.
 struct StorageUnavailableView: View {
-    /// Nil where opening again cannot help (the bundled catalog of the setup did not load): then only support.
-    var onRetry: (() async -> Void)?
+    /// Nil where opening again cannot help (the bundled catalog of the setup did not load): then only support. Returns
+    /// whether the store opened.
+    var onRetry: (() async -> Bool)?
 
     @Environment(\.openURL) private var openURL
+    @Environment(ToastService.self) private var toasts: ToastService?
     @State private var isRetrying = false
 
     var body: some View {
@@ -20,11 +23,7 @@ struct StorageUnavailableView: View {
             EmptyState(icon: .alert, title: "storage.unavailable.title", message: "storage.unavailable.message")
             if let onRetry {
                 Button {
-                    Task {
-                        isRetrying = true
-                        await onRetry()
-                        isRetrying = false
-                    }
+                    Task { await retry(onRetry) }
                 } label: {
                     if isRetrying { ProgressView() } else { Text("bookingSetup.retry") }
                 }
@@ -50,13 +49,33 @@ struct StorageUnavailableView: View {
         .accessibilityIdentifier("storage.unavailable")
     }
 
+    private func retry(_ onRetry: () async -> Bool) async {
+        isRetrying = true
+        let opened = await onRetry()
+        isRetrying = false
+        if !opened { toasts?.show(Self.stillClosedText, kind: .problem) }
+    }
+
     private func writeToSupport() {
         let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
-        guard let url = SupportContact.mailURL(subject: subject) else { return }
-        openURL(url)
+        guard let url = SupportContact.mailURL(subject: subject) else {
+            toasts?.show(SupportContact.mailFailedText, kind: .problem)
+            return
+        }
+        openURL(url) { accepted in
+            if !accepted { toasts?.show(SupportContact.mailFailedText, kind: .problem) }
+        }
+    }
+
+    static var stillClosedText: String {
+        String(interface: LocalizedStringResource(
+            "toast.storage.stillClosed", defaultValue: "Couldn't open your records"
+        ))
     }
 }
 
 #Preview {
-    StorageUnavailableView(onRetry: {})
+    StorageUnavailableView(onRetry: { false })
+        .environment(ToastService())
+        .toastHost()
 }

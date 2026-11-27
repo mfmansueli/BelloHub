@@ -31,7 +31,7 @@ struct ServicesStepView: View {
             }
         }
         .sheet(isPresented: $showsCustomService) {
-            CustomServiceSheet(currencyCode: viewModel.draft.currencyCode) { _ = viewModel.addCustomService($0) }
+            CustomServiceSheet(currencyCode: viewModel.draft.currencyCode) { viewModel.addCustomService($0) }
         }
         .onAppear(perform: showStoredPrice)
         .onChange(of: viewModel.draft.firstServiceKey) { showStoredPrice() }

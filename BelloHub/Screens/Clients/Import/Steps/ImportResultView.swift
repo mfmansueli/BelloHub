@@ -46,7 +46,9 @@ struct ImportResultView: View {
     private var hero: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
             if result.registered > 0 {
-                SuccessSeal(size: 64)
+                SuccessSeal(size: 64).announcesScreen(LocalizedStringResource(
+                    "import.result.title", defaultValue: "\(result.registered) new registrations"
+                ))
             } else {
                 Image(icon: .info)
                     .iconFont(28, weight: .medium)

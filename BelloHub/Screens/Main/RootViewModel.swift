@@ -101,6 +101,20 @@ final class RootViewModel {
         session.completeSetup()
     }
 
+    /// The setup saved her workspace but not its booking-page part (E11). Held here because the setup's screen is gone
+    /// by the time Home appears, and the stage change clears every toast; `RootView` takes it on arrival.
+    private(set) var bookingSetupNotSaved = false
+
+    func noteBookingSetupNotSaved() {
+        bookingSetupNotSaved = true
+    }
+
+    /// True once, on the arrival in the app after a setup whose booking-page part did not save.
+    func takeBookingSetupNotice() -> Bool {
+        defer { bookingSetupNotSaved = false }
+        return bookingSetupNotSaved
+    }
+
     /// The Locked screen opened the vault.
     func didUnlock() async {
         await profile.load()

@@ -20,7 +20,7 @@ struct ReadyStepView: View {
             isWorking: viewModel.isSaving, identifier: "ready", onContinue: viewModel.finish
         ) {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal(size: 64)
+                SuccessSeal(size: 64).announcesScreen("onb.ready.title")
                 tiles
                 FooterNote(text: "onb.ready.later", icon: .info)
                     .accessibilityIdentifier("onboarding.ready.later")

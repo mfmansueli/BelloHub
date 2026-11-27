@@ -140,15 +140,16 @@ the same curve; search, filters and loads are other contexts).
 
 ### 8.3 Confirmations you can feel
 `SuccessSeal` (unchanged: pop 0.62 s with the soft overshoot after 0.1 s, check drawn in 0.5 s after 0.38 s, one ring,
-`.success` haptic at the peak) now also confirms: the saved step of the treatment flow (size 56 above the badge). A brief
-seal (`.confirmationSeal(whenIncreases:)`, `.confirmationSeal(whenTrue:)`, 56 pt, top of the screen, 1.5 s, fades in 0.28 s,
-never takes a touch, hidden from VoiceOver) confirms a photo saved (the photos step), a message marked as sent (the
-follow-up queue), an offer sent (the waitlist), and a booking or reschedule request accepted. The smaller inline
-variant, `InlineCheck` (a check that draws in 0.5 s beside a label, `.success` haptic once), is next to "opened WhatsApp"
-in the client message sheet and in the Save button of New client as it closes; Edit client has the haptic. Finishing the
-closing path gives a `.success` haptic (the flow closes at once, so no seal). `ConfirmationCue` decides when (a count
-that goes up, a flag that turns on, never the value a screen starts with). Reduce Motion: the check shows drawn at once,
-no pop, no ring; haptics stay.
+`.success` haptic at the peak) confirms the result steps (the saved step of the treatment flow at 56 pt above the badge,
+Booking confirmation, Reschedule, Cancel, No-show, Block time, Incident, Export, Import, Ready, Account deleted); each
+step also posts VoiceOver's screen-changed with its title as it appears (`.announcesScreen`, wave 5 TS-06). The brief
+seal over a screen (`.confirmationSeal`, 1.5 s, hidden from VoiceOver) was removed in wave 5 (TS-06): it had no words,
+and its moments (a message marked as sent, an offer sent, a request accepted) are toasts or VoiceOver announcements now
+(docs/plans/toasts.md 1.16, the toast's own motion is in DESIGN.md "Toasts"). The smaller inline variant, `InlineCheck`
+(a check that draws in 0.5 s beside a label, `.success` haptic once), stays next to "opened WhatsApp" in the client
+message sheet; New client keeps only the haptic (the profile that opens is the result), as Edit client does. Finishing
+the closing path gives a `.success` haptic (the flow closes at once, so no seal). `ConfirmationCue` now only times the
+inline check. Reduce Motion: the check shows drawn at once, no pop, no ring; haptics stay.
 
 ### 8.4 Camera and before/after
 `.captureFlash(trigger:)`: 20 % white over the whole camera screen, fading out in 0.12 s (`easeOut`), with `.impact(.medium)`
