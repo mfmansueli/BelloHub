@@ -23,8 +23,12 @@ const outRoot = resolve(here, '../src/legal/generated');
  * (/privacy, /terms, /accessibility; wave 5 AX-S) and the two notices inside the flows. D55: no consent, photo or
  * guardian text exists on the web; consents are the professional's own business. The terms are shown to read, never
  * to accept: the professional accepts them in the app. */
-export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy', 'terms-dpa', 'accessibility-statement'] as const;
+export const DOCUMENTS = ['client-notice', 'data-requests', 'privacy-policy', 'terms-dpa', 'accessibility-statement', 'impressum'] as const;
 export type LegalDocument = (typeof DOCUMENTS)[number];
+
+/** The documents written for some localizations only (scripts/check-legal-status.py ONLY_IN): the Impressum (/impressum,
+ * DDG § 5 and ECG § 5 / MedienG § 25, D105) is the German and Austrian provider notice and exists in German only. */
+const ONLY_IN: Partial<Record<LegalDocument, readonly string[]>> = { impressum: ['de'] };
 
 export const LOCALIZATIONS = ['pt-BR', 'pt-PT', 'es-MX', 'es-419', 'es', 'en', 'en-GB', 'it', 'fr', 'de', 'tr', 'id', 'hi', 'ar'] as const;
 
@@ -38,6 +42,8 @@ export type Block =
 
 export interface LegalFile {
   version: string;
+  /** The language the text is written in, so a page in another language marks it (WCAG 3.1.2). */
+  localization: string;
   blocks: Block[];
 }
 
@@ -110,7 +116,7 @@ function inlines(text: string): Inline[] {
   return out;
 }
 
-function parse(markdown: string, fill: (text: string) => string): LegalFile {
+function parse(markdown: string, fill: (text: string) => string, localization: string): LegalFile {
   const match = markdown.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   if (match === null) throw new Error('missing front matter');
   const version = /^version:\s*(\S+)/m.exec(match[1] ?? '')?.[1] ?? '';
@@ -146,7 +152,7 @@ function parse(markdown: string, fill: (text: string) => string): LegalFile {
       blocks.push({ type: 'p', text: inlines(line) });
     }
   }
-  return { version, blocks };
+  return { version, localization, blocks };
 }
 
 function main(): void {
@@ -155,7 +161,7 @@ function main(): void {
   rmSync(outRoot, { recursive: true, force: true });
   let files = 0;
   for (const document of DOCUMENTS) {
-    for (const localization of LOCALIZATIONS) {
+    for (const localization of ONLY_IN[document] ?? LOCALIZATIONS) {
       const directory = join(legalRoot, document, localization);
       // Compared as numbers, so 2026-10-2 comes after 2026-10 (the app picks the newest the same way).
       const versions = readdirSync(directory)
@@ -171,7 +177,7 @@ function main(): void {
           .replaceAll('{{OPERATOR_EMAIL}}', values.email)
           .replaceAll('{{OPERATOR_ADDRESS}}', values.address)
           .replaceAll('{{EFFECTIVE_DATE}}', effectiveDate(version, localization));
-      const parsed = parse(readFileSync(join(directory, latest), 'utf8'), fill);
+      const parsed = parse(readFileSync(join(directory, latest), 'utf8'), fill, localization);
       const unresolved = JSON.stringify(parsed).match(/\{\{[A-Z_]+\}\}/);
       if (unresolved !== null) throw new Error(`${document}/${localization}: unresolved ${unresolved[0]}`);
       mkdirSync(join(outRoot, document), { recursive: true });

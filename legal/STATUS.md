@@ -244,4 +244,5 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | accessibility-statement | id | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | hi | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | ar | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
+| impressum | de | DE, AT | 2026-12 | draft | DDG § 5 (DE); ECG § 5 and MedienG § 25 (AT) |
 <!-- table:end -->

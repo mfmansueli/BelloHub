@@ -51,7 +51,7 @@ struct LegalTextValuesTests {
         let library = BundleLegalNoticeLibrary()
         let site = try makeURL("https://bellohub.app")
         for localization in AppLocalization.allCases {
-            for notice in LegalNotice.allCases {
+            for notice in LegalNotice.offered(in: localization) {
                 let text = try library.latest(notice, localization: localization)
                 let filled = LegalTextRenderer.fill(
                     text.body, values: .forNotice(text, webBaseURL: site), pending: .visible

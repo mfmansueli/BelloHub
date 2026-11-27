@@ -3,8 +3,9 @@
 
 import type { JSX } from 'preact';
 
-import { useT } from '../i18n';
+import { useI18n, useT } from '../i18n';
 import { useLegal, type Block, type Inline, type LegalDocument } from '../legal';
+import { directionOf, isLocaleId } from '../lib/locales';
 
 export function InlineText({ nodes, professionalName }: { nodes: readonly Inline[]; professionalName: string }): JSX.Element {
   return (
@@ -51,9 +52,21 @@ export function inlineString(nodes: readonly Inline[], professionalName: string)
 }
 
 /** The blocks of a text, except the ones the surrounding page already shows (`skip`, for example the title). */
-export function LegalBlocks({ blocks, professionalName, skip = [] }: { blocks: readonly Block[]; professionalName: string; skip?: readonly Block['type'][] }): JSX.Element {
+export function LegalBlocks({
+  blocks,
+  professionalName,
+  skip = [],
+  lang,
+}: {
+  blocks: readonly Block[];
+  professionalName: string;
+  skip?: readonly Block['type'][];
+  /** Only when the text's language differs from the page's (the German Impressum on an English page, WCAG 3.1.2). */
+  lang?: string;
+}): JSX.Element {
+  const dir = lang !== undefined && isLocaleId(lang) ? directionOf(lang) : undefined;
   return (
-    <div class="legal">
+    <div class="legal" lang={lang} dir={dir}>
       {blocks.map((block, index) => {
         if (skip.includes(block.type)) return null;
         switch (block.type) {
@@ -90,8 +103,10 @@ export function LegalBlocks({ blocks, professionalName, skip = [] }: { blocks: r
 /** A whole document, with its own loading and error line. Inside a sheet the sheet already carries the title. */
 export function LegalDocumentView({ document, professionalName, withTitle = false }: { document: LegalDocument; professionalName: string; withTitle?: boolean }): JSX.Element {
   const t = useT();
+  const { locale } = useI18n();
   const state = useLegal(document);
   if (state.status === 'loading') return <p class="meta" aria-busy="true">{t('common.loading')}</p>;
   if (state.status === 'error') return <p class="meta">{t('err.generic')}</p>;
-  return <LegalBlocks blocks={state.file.blocks} professionalName={professionalName} skip={withTitle ? [] : ['h1']} />;
+  const lang = state.file.localization === locale ? undefined : state.file.localization;
+  return <LegalBlocks blocks={state.file.blocks} professionalName={professionalName} skip={withTitle ? [] : ['h1']} lang={lang} />;
 }
