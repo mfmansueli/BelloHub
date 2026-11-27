@@ -98,15 +98,15 @@ struct WaitlistContentView: View {
                 .font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                 Text(verbatim: BidiIsolate.wrapLeftToRight(formatters.time(open.startsAt)))
                     .font(Typography.numeral).foregroundStyle(HeroPalette.ink)
-                Text(verbatim: "\(formatters.weekdayDayMonth(open.startsAt)) · \(open.serviceName)")
+                Text(spoken: "\(formatters.weekdayDayMonth(open.startsAt)) · \(open.serviceName)", locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(HeroPalette.ink)
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "waitlist.until",
                     defaultValue: """
                     \(formatters.minutes(open.minutes)) · until \
                     \(BidiIsolate.wrapLeftToRight(formatters.time(open.endsAt)))
                     """
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.meta).foregroundStyle(HeroPalette.ink2)
             }
             .accessibilityElement(children: .combine)
@@ -144,7 +144,7 @@ struct WaitlistContentView: View {
                         Text(verbatim: "\(formatters.weekdayDayMonth(open.startsAt)), \(formatters.time(open.startsAt))"
                         )
                             .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        Text(verbatim: "\(formatters.minutes(open.minutes)) · \(open.serviceName)")
+                        Text(spoken: "\(formatters.minutes(open.minutes)) · \(open.serviceName)", locale: locale)
                             .font(Typography.meta).foregroundStyle(Palette.ink2)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)

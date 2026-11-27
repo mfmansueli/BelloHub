@@ -52,7 +52,7 @@ struct HomeRecordsCard: View {
             icon: item.kind == .draft ? .compose : .document,
             tone: item.kind == .draft ? .rose : .peach,
             title: Text(verbatim: clientNames[item.clientID] ?? ""),
-            subtitle: Text(verbatim: subtitle(item))
+            subtitle: Text(spoken: subtitle(item), locale: locale)
         )
     }
 

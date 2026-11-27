@@ -52,7 +52,7 @@ struct MailboxUnmatchedCard: View {
     }
 
     private func message(isForm: Bool, likely: MailboxAlerts.Who?) -> Text {
-        if let likely { return Text(verbatim: MailboxLikelyClient.line(likely, locale: locale)) }
+        if let likely { return Text(spoken: MailboxLikelyClient.line(likely, locale: locale), locale: locale) }
         return Text(isForm ? "alerts.mailbox.unmatched.chooseMessage" : "alerts.mailbox.unmatched.message")
     }
 }

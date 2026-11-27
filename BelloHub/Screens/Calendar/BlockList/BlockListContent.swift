@@ -87,7 +87,7 @@ struct BlockListContent: View {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: formatters.weekdayDayMonth(block.startsAt))
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: detail(block)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(spoken: detail(block), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward).iconFont(13, weight: .semibold)

@@ -19,12 +19,12 @@ struct SuggestionAlertCard: View {
         let until = formatters.time(suggestion.expiresAt)
         AlertCard(
             icon: .clock, tone: .sage,
-            title: Text(LocalizedStringResource(
+            title: Text(spoken: LocalizedStringResource(
                 "alerts.suggestion.title", defaultValue: "Time suggested to \(who)"
-            ).localized(in: locale)),
-            message: Text(LocalizedStringResource(
+            ), locale: locale),
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.suggestion.message", defaultValue: "\(when). Held until \(until)."
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.suggestion.\(suggestion.id)"
         ) {
             NavigationLink(value: AgendaRoute.bookingRequest(id: suggestion.id)) { Text("home.next.open") }

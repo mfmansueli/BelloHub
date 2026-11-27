@@ -31,9 +31,9 @@ struct HomeNextVisitCard: View {
                 actions
                 if showsRunningLate, visit.client != nil {
                     Button(action: onRunningLate) {
-                        Text(LocalizedStringResource(
+                        Text(spoken: LocalizedStringResource(
                             "home.next.runningLate", defaultValue: "Running late? Tell \(firstName)"
-                        ).localized(in: locale))
+                        ), locale: locale)
                             .font(Typography.metaStrong)
                             .foregroundStyle(HeroPalette.ink)
                             .frame(maxWidth: .infinity, minHeight: Spacing.touchTarget)
@@ -73,11 +73,15 @@ struct HomeNextVisitCard: View {
         if digest.nextIsInProgress { return Text("home.next.now") }
         if digest.nextIsToday {
             let wait = formatters.duration(minutes: digest.minutesUntilNext)
-            return Text(LocalizedStringResource("home.next.in", defaultValue: "Next up · in \(wait)")
-                .localized(in: locale))
+            let spokenWait = formatters.spokenDuration(minutes: digest.minutesUntilNext)
+            let visible = LocalizedStringResource("home.next.in", defaultValue: "Next up · in \(wait)")
+            let spoken = LocalizedStringResource("home.next.in", defaultValue: "Next up · in \(spokenWait)")
+            return Text(
+                verbatim: visible.resolved(in: locale), spokenAs: [spoken.resolved(in: locale)], locale: locale
+            )
         }
         let day = formatters.weekdayDayMonth(appointment.startsAt)
-        return Text(LocalizedStringResource("home.next.on", defaultValue: "Next up · \(day)").localized(in: locale))
+        return Text(spoken: LocalizedStringResource("home.next.on", defaultValue: "Next up · \(day)"), locale: locale)
     }
 
     private var clientRow: some View {
@@ -88,13 +92,18 @@ struct HomeNextVisitCard: View {
                     .font(Typography.subtitle)
                     .foregroundStyle(HeroPalette.ink)
                     .accessibilityIdentifier("home.next.client")
-                Text(verbatim: "\(appointment.serviceName) · \(formatters.minutes(appointment.totalMinutes))")
+                Text(
+                    verbatim: "\(appointment.serviceName) · \(formatters.minutes(appointment.totalMinutes))",
+                    spokenAs: [appointment.serviceName, formatters.spokenDuration(minutes: appointment.totalMinutes)],
+                    locale: locale
+                )
                     .font(Typography.meta)
                     .foregroundStyle(HeroPalette.ink2)
             }
             Spacer(minLength: 0)
         }
         .accessibilityElement(children: .combine)
+        .rotorStop(HomeRotorEntries.stopID(appointment.id))
     }
 
     private var actions: some View {

@@ -26,7 +26,7 @@ struct BookingAttemptCards: View {
         let attempt = alert.attempt
         return AlertCard(
             icon: .alert, tone: .peach, title: Text(title(attempt).localized(in: locale)),
-            message: Text(verbatim: details(attempt)), identifier: "alerts.attempt.\(attempt.id)"
+            message: Text(spoken: details(attempt), locale: locale), identifier: "alerts.attempt.\(attempt.id)"
         ) {
             if let clientID = alert.clientID {
                 MailboxButtonPair {

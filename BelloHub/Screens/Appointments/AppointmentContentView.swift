@@ -159,7 +159,14 @@ struct AppointmentContentView: View {
                     .foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("appointment.clientName")
-                Text(verbatim: serviceLine(visit.appointment, formatters: formatters))
+                Text(
+                    verbatim: serviceLine(visit.appointment, formatters: formatters),
+                    spokenAs: [
+                        visit.appointment.serviceName,
+                        formatters.spokenDuration(minutes: visit.appointment.totalMinutes)
+                    ],
+                    locale: locale
+                )
                     .font(Typography.meta)
                     .foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("appointment.service")
@@ -178,10 +185,10 @@ struct AppointmentContentView: View {
         let appointment = visit.appointment
         return FlowLayout(spacing: Spacing.row, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             AppointmentStatusChip(status: appointment.status)
-            Text(verbatim: formatters.visitWhen(
+            Text(spoken: formatters.visitWhen(
                 appointment, now: now, today: LocalizedStringResource("appointment.today").resolved(in: locale),
                 tomorrow: LocalizedStringResource("appointment.tomorrow").resolved(in: locale)
-            ))
+            ), locale: locale)
             .font(Typography.meta)
             .foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("appointment.when")

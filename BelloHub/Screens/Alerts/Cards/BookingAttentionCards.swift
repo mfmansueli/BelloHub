@@ -24,12 +24,12 @@ struct BookingAttentionCards: View {
         let when = "\(formatters.weekdayDayMonth(overlap.startsAt)), \(formatters.time(overlap.startsAt))"
         return AlertCard(
             icon: .calendar, tone: .rose, title: Text("alerts.overlap.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.overlap.message",
                 defaultValue: """
                 \(who) booked \(when) online, at the same time as a visit you added. Reschedule one of them.
                 """
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.overlap.\(overlap.id)"
         ) {
             NavigationLink(value: AgendaRoute.appointment(id: overlap.appointmentID)) { Text("home.next.open") }
@@ -43,10 +43,10 @@ struct BookingAttentionCards: View {
         let when = "\(formatters.weekdayDayMonth(move.attemptedStart)), \(formatters.time(move.attemptedStart))"
         return AlertCard(
             icon: .alert, tone: .rose, title: Text("alerts.moveRefused.title"),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "alerts.moveRefused.message",
                 defaultValue: "\(who): your booking page did not accept the move to \(when)."
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "alerts.moveRefused.\(move.id.uuidString)"
         ) {
             NavigationLink(value: AgendaRoute.appointment(id: move.id)) { Text("home.next.open") }

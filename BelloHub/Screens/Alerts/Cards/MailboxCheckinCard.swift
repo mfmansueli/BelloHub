@@ -23,7 +23,9 @@ struct MailboxCheckinCard: View {
             AlertCard(
                 icon: .chat, tone: feeling.needsAttention ? .rose : .sage,
                 title: Text("alerts.mailbox.checkin.title"),
-                message: Text(verbatim: lines([whoText(who, likely: likely), feelingText(feeling), quoted(note)])),
+                message: Text(
+                    spoken: lines([whoText(who, likely: likely), feelingText(feeling), quoted(note)]), locale: locale
+                ),
                 identifier: "alerts.mailbox.\(id)"
             ) {
                 VStack(alignment: .leading, spacing: Spacing.sm) {

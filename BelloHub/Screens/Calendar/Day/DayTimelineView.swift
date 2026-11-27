@@ -22,6 +22,8 @@ struct DayTimelineView: View {
     let onCancel: (UUID) -> Void
     let onEditBlock: (UUID) -> Void
 
+    @Namespace private var rotorSpace
+
     private static let gutterWidth: CGFloat = 60
     private static let columnGap: CGFloat = 4
 
@@ -29,6 +31,27 @@ struct DayTimelineView: View {
     private var totalHeight: CGFloat { hourHeight * CGFloat(layout.window.duration / 3_600) }
 
     private func y(_ date: Date) -> CGFloat { CGFloat(layout.fraction(of: date)) * totalHeight }
+
+    /// "Visits" and "Free times" (`CalendarRotorEntries`): visit to visit, or free hour to free hour.
+    private var rotors: [ScreenRotor] {
+        let shown = appointments.filter { visit in layout.visits.contains { $0.id == visit.id } }
+        return [
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+                entries: CalendarRotorEntries.visits(
+                    shown, clientName: clientName, formatters: formatters, withDay: false
+                )
+            ),
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free times"),
+                entries: CalendarRotorEntries.freeTimes(layout, now: now, formatters: formatters)
+            )
+        ]
+    }
+
+    private func order(_ start: Date, _ layer: CalendarReadingOrder.Layer) -> Double {
+        CalendarReadingOrder.priority(of: start, from: layout.window.start, layer: layer)
+    }
 
     var body: some View {
         HStack(alignment: .top, spacing: 0) {
@@ -40,6 +63,8 @@ struct DayTimelineView: View {
                     ForEach(layout.visits) { placed in visitView(placed, width: proxy.size.width) }
                     if layout.window.contains(now) { nowMarker }
                 }
+                // One container, read in time order: hour rows, breaks and visits are layers on screen.
+                .accessibilityElement(children: .contain)
                 // A visit that is booked, confirmed, cancelled or removed enters from above or leaves; one that is
                 // moved glides to its slot. The first day shown never animates (docs/09-MOTION.md section 3.10).
                 .motionRows(ids: layout.visits.map { $0.id.uuidString } + layout.bands.map(\.id), context: layout.day)
@@ -48,6 +73,7 @@ struct DayTimelineView: View {
         }
         .padding(.trailing, Spacing.gutter)
         .padding(.leading, Spacing.sm)
+        .rotors(rotors, in: rotorSpace, locale: formatters.locale)
     }
 
     // MARK: - Parts
@@ -81,11 +107,13 @@ struct DayTimelineView: View {
                     .gesture(SpatialTapGesture().onEnded { value in
                         onTapSlot(layout.time(atFraction: Double((top + value.location.y) / totalHeight)))
                     })
-                    .id("calendar.hour.\(index)")
+                    .id(CalendarRotorEntries.hourID(index))
                     .accessibilityElement()
                     .accessibilityLabel(Text(verbatim: text.addLabel(at: mark)))
                     .accessibilityAddTraits(.isButton)
                     .accessibilityAction { onTapSlot(mark) }
+                    .accessibilitySortPriority(order(mark, .hour))
+                    .rotorStop(CalendarRotorEntries.hourID(index))
                     .accessibilityIdentifier("calendar.slot.\(formatters.calendar.component(.hour, from: mark))")
             }
         }
@@ -105,7 +133,10 @@ struct DayTimelineView: View {
         return Group {
             switch band.kind {
             case .breakTime(let label):
-                bandBody(Text(verbatim: "\(label) · \(spanText(band.interval))"), fill: Palette.sunken)
+                bandBody(
+                    Text(spoken: "\(label) · \(spanText(band.interval))", locale: formatters.locale),
+                    fill: Palette.sunken
+                )
             case .blocked(let id):
                 Button { onEditBlock(id) } label: {
                     bandBody(
@@ -121,6 +152,7 @@ struct DayTimelineView: View {
         .offset(x: 0, y: y(band.interval.start))
         .motionSettle([y(band.interval.start), height])
         .motionRow()
+        .accessibilitySortPriority(order(band.interval.start, .band))
     }
 
     private func bandBody(_ label: Text, fill: Color, foreground: Color = Palette.ink2) -> some View {
@@ -135,7 +167,7 @@ struct DayTimelineView: View {
         let base = String(localized: LocalizedStringResource(
             "calendar.band.blocked", defaultValue: "Blocked · \(spanText(interval))", locale: formatters.locale
         ))
-        return Text(verbatim: reason.map { "\(base) · \($0)" } ?? base)
+        return Text(spoken: reason.map { "\(base) · \($0)" } ?? base, locale: formatters.locale)
     }
 
     private func spanText(_ interval: DateInterval) -> String {
@@ -158,6 +190,7 @@ struct DayTimelineView: View {
             .offset(x: columnWidth * CGFloat(placed.column), y: y(placed.interval.start))
             .motionSettle([columnWidth * CGFloat(placed.column), y(placed.interval.start), columnWidth, height])
             .motionRow()
+            .accessibilitySortPriority(order(placed.interval.start, .visit))
         }
     }
 

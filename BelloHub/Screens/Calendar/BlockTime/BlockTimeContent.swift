@@ -126,7 +126,7 @@ struct BlockTimeContent: View {
         FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
             ForEach(Array(viewModel.candidateDays.enumerated()), id: \.element) { index, day in
                 let selected = viewModel.selectedDays.contains(day)
-                Button { viewModel.toggleDay(day) } label: { Text(verbatim: dayTitle(day)) }
+                Button { viewModel.toggleDay(day) } label: { Text(spoken: dayTitle(day), locale: formatters.locale) }
                     .buttonStyle(.belloChip(selected: selected))
                     .accessibilityAddTraits(selected ? .isSelected : [])
                     .accessibilityIdentifier("blockTime.day.\(index)")

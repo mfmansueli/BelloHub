@@ -47,7 +47,7 @@ struct FollowUpRowCard: View {
 
     private func itemView(_ item: FollowUpItem, isMain: Bool) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(verbatim: text.why(item.reason))
+            Text(spoken: text.why(item.reason), locale: formatters.locale)
                 .font(Typography.meta).foregroundStyle(Palette.ink)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("followUps.reason.\(item.occurrence)")

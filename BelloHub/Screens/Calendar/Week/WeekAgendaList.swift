@@ -19,14 +19,25 @@ struct WeekAgendaList: View {
     let onReschedule: (UUID) -> Void
     let onCancel: (UUID) -> Void
 
+    @Namespace private var rotorSpace
+
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
 
+    // Not lazy: seven sections, and the "Visits" rotor can only reach rows that exist.
     var body: some View {
-        LazyVStack(alignment: .leading, spacing: Spacing.md) {
+        VStack(alignment: .leading, spacing: Spacing.md) {
             ForEach(days, id: \.self) { day in section(day) }
         }
         .motionRows(ids: days.flatMap { visits($0).map(\.id) }, context: days.first ?? Date.distantPast)
         .padding(.horizontal, Spacing.gutter)
+        .rotors([
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+                entries: CalendarRotorEntries.visits(
+                    days.flatMap(visits), clientName: clientName, formatters: formatters, withDay: true
+                )
+            )
+        ], in: rotorSpace, locale: formatters.locale)
     }
 
     private func section(_ day: Date) -> some View {

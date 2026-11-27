@@ -151,7 +151,7 @@ struct BookingConfirmationView: View {
         HStack(spacing: Spacing.row) {
             Image(icon: icon).foregroundStyle(Palette.ink2).frame(width: 20)
                 .accessibilityHidden(true)
-            Text(verbatim: text)
+            Text(spoken: text, locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink)
         }
     }

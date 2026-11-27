@@ -14,6 +14,7 @@ struct RequestSummaryCard<Times: View>: View {
     let note: String?
     let identifier: String
     @ViewBuilder var times: Times
+    @Environment(\.locale) private var locale
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.md) {
@@ -21,7 +22,7 @@ struct RequestSummaryCard<Times: View>: View {
                 Avatar(name: clientName, id: clientName, size: 52)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: clientName).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(verbatim: serviceLine).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(spoken: serviceLine, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 Spacer(minLength: 0)
             }
