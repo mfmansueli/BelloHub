@@ -10,7 +10,7 @@ import SwiftUI
 /// row only gives it the card's look. An optional `hint` under the row explains the setting with an example from her
 /// routine.
 struct MenuPickerRow: View {
-    let title: LocalizedStringKey
+    let title: LocalizedStringResource
     @Binding var selection: Int
     let options: [Int]
     let label: (Int) -> String
@@ -19,7 +19,7 @@ struct MenuPickerRow: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            MenuRow(title: Text(title), selection: $selection, value: Text(verbatim: label(selection))) {
+            MenuRow(title: title, selection: $selection, value: label(selection)) {
                 ForEach(options, id: \.self) { option in
                     Text(verbatim: label(option)).tag(option)
                 }

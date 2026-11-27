@@ -81,8 +81,8 @@ struct DayOffSheet: View {
 
     private var kindRow: some View {
         MenuRow(
-            title: Text("availability.dayOffSheet.kind"), selection: $kind,
-            value: Text(kind.name.localized(in: locale)), titleFont: Typography.body
+            title: "availability.dayOffSheet.kind", selection: $kind, value: kind.name.resolved(in: locale),
+            titleFont: Typography.body
         ) {
             ForEach(DayOffKind.allCases, id: \.self) { option in
                 Text(option.name.localized(in: locale)).tag(option)

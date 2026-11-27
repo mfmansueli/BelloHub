@@ -54,9 +54,9 @@ struct VisitDetailsCard: View {
         } else {
             // The whole row is the menu, at the flow's glove size (F2-15; the system capsule was 34 pt).
             MenuRow(
-                title: Text("visitForm.service"),
+                title: "visitForm.service",
                 selection: Binding(get: { viewModel.service?.id }, set: { viewModel.selectService($0) }),
-                value: Text(verbatim: viewModel.service?.name ?? viewModel.names.serviceFallback),
+                value: viewModel.service?.name ?? viewModel.names.serviceFallback,
                 titleFont: Typography.meta, titleColor: Palette.ink2, minHeight: Spacing.gloveTarget
             ) {
                 Text(verbatim: viewModel.names.serviceFallback).tag(UUID?.none)

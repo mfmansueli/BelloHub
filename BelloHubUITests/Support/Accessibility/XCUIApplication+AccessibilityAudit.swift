@@ -48,8 +48,9 @@ extension XCUIApplication {
     ) throws -> [AuditFinding] {
         let elements = AuditSnapshot.elements(of: try snapshot())
         var findings: [AuditFinding] = []
-        let onScreen = elements.filter {
-            geometry.isFullyVisible($0.frame) && !geometry.isUnderKeyboard($0.frame) && !geometry.isPredictionBarCell($0)
+        let onScreen = elements.filter { element in
+            geometry.isFullyVisible(element.frame) && !geometry.isUnderKeyboard(element.frame)
+                && !geometry.isPredictionBarCell(element)
         }
         for element in onScreen {
             for rule in LabelSweep.problems(of: element) {

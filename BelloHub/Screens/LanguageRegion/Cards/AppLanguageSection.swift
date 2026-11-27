@@ -10,13 +10,14 @@ import SwiftUI
 /// business, and every open screen follows it.
 struct AppLanguageSection: View {
     @Environment(InterfaceLanguageService.self) private var interfaceLanguage
+    @Environment(\.locale) private var locale
 
     var body: some View {
         SettingsSection(
             title: "languageRegion.section.appLanguage", subtitle: "languageRegion.section.appLanguage.subtitle"
         ) {
             ListCard(dividerInset: Spacing.md) {
-                MenuRow(title: Text("languageRegion.language"), selection: selection, value: chosenName) {
+                MenuRow(title: "languageRegion.language", selection: selection, value: chosenName) {
                     Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
                     ForEach(AppLocalization.allCases) { localization in
                         Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
@@ -31,10 +32,10 @@ struct AppLanguageSection: View {
     }
 
     /// The chosen language as the menu lists it.
-    private var chosenName: Text {
+    private var chosenName: String {
         switch interfaceLanguage.choice {
-        case .system: Text("languageRegion.appLanguage.system")
-        case .fixed(let localization): Text(verbatim: localization.nativeName)
+        case .system: LocalizedStringResource("languageRegion.appLanguage.system").resolved(in: locale)
+        case .fixed(let localization): localization.nativeName
         }
     }
 

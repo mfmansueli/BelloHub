@@ -172,8 +172,8 @@ struct AvailabilityContentView: View {
     private var bufferSection: some View {
         Section {
             MenuRow(
-                title: Text("availability.buffer.label"), selection: bufferBinding,
-                value: Text(verbatim: bufferLabel(bufferBinding.wrappedValue))
+                title: "availability.buffer.label", selection: bufferBinding,
+                value: bufferLabel(bufferBinding.wrappedValue)
             ) {
                 ForEach(bufferOptions, id: \.self) { minutes in
                     Text(verbatim: bufferLabel(minutes)).tag(minutes)

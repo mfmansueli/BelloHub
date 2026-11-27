@@ -76,9 +76,9 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
 
     private func fieldPicker(_ draft: RecordCorrectionDraft) -> some View {
         MenuRow(
-            title: Text("recordHistory.correction.field"),
+            title: "recordHistory.correction.field",
             selection: Binding(get: { draft.field }, set: { viewModel.selectField($0) }),
-            value: Text(verbatim: draft.field.title(in: locale)), titleFont: Typography.body
+            value: draft.field.title(in: locale), titleFont: Typography.body
         ) {
             ForEach(viewModel.editableFields) { field in
                 Text(verbatim: field.title(in: locale)).tag(field)

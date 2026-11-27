@@ -15,7 +15,7 @@ struct ImportColumnPickerRow: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
-        MenuRow(title: roleLabel, selection: $selection, value: chosenColumn, titleFont: Typography.body) {
+        MenuRow(title: roleTitle, selection: $selection, value: chosenColumn, titleFont: Typography.body) {
             Text("import.field.none").tag(Int?.none)
             ForEach(options) { option in
                 Text(verbatim: label(for: option)).tag(Int?.some(option.index))
@@ -25,19 +25,21 @@ struct ImportColumnPickerRow: View {
         .padding(.horizontal, Spacing.md)
     }
 
-    private var roleLabel: Text {
+    private var roleTitle: LocalizedStringResource {
         switch role {
-        case .name: Text("import.field.name")
-        case .lastName: Text("import.field.lastName")
-        case .phone: Text("import.field.phone")
-        case .email: Text("import.field.email")
+        case .name: "import.field.name"
+        case .lastName: "import.field.lastName"
+        case .phone: "import.field.phone"
+        case .email: "import.field.email"
         }
     }
 
     /// The column the field takes, as the menu lists it, or "None".
-    private var chosenColumn: Text {
-        guard let option = options.first(where: { $0.index == selection }) else { return Text("import.field.none") }
-        return Text(verbatim: label(for: option))
+    private var chosenColumn: String {
+        guard let option = options.first(where: { $0.index == selection }) else {
+            return LocalizedStringResource("import.field.none").resolved(in: locale)
+        }
+        return label(for: option)
     }
 
     /// The title the file gives the column, or "Column 3" with the first value so an untitled column can be told apart.

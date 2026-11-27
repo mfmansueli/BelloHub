@@ -89,8 +89,8 @@ struct WorkplaceView: View {
 
     private var countryRow: some View {
         MenuRow(
-            title: Text("workplace.country"), selection: $viewModel.countryCode,
-            value: Text(verbatim: WorkplaceCountries.name(viewModel.countryCode, locale: locale))
+            title: "workplace.country", selection: $viewModel.countryCode,
+            value: WorkplaceCountries.name(viewModel.countryCode, locale: locale)
         ) {
             ForEach(countries, id: \.self) { code in
                 Text(verbatim: WorkplaceCountries.name(code, locale: locale)).tag(code)

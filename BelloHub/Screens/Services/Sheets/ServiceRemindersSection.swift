@@ -47,9 +47,8 @@ struct ServiceRemindersSection: View {
         ListCard(dividerInset: Spacing.md) {
             LabeledFieldRow(label: "services.patch.hours") {
                 MenuRow(
-                    title: Text("services.patch.hours"), selection: $draft.patchTestHoursBefore,
-                    value: Text(verbatim: formatters.duration(minutes: draft.patchTestHoursBefore * 60)),
-                    showsTitle: false
+                    title: "services.patch.hours", selection: $draft.patchTestHoursBefore,
+                    value: formatters.duration(minutes: draft.patchTestHoursBefore * 60), showsTitle: false
                 ) {
                     ForEach(hourOptions, id: \.self) { hours in
                         Text(verbatim: formatters.duration(minutes: hours * 60)).tag(hours)

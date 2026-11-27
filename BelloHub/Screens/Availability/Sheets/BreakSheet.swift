@@ -93,8 +93,9 @@ struct BreakSheet: View {
 
     private var appliesRow: some View {
         MenuRow(
-            title: Text("availability.breakSheet.applies"), selection: $weekday,
-            value: weekday.map { Text(verbatim: formatters.weekdayName($0)) } ?? Text("availability.breakSheet.everyDay"),
+            title: "availability.breakSheet.applies", selection: $weekday,
+            value: weekday.map { formatters.weekdayName($0) }
+                ?? LocalizedStringResource("availability.breakSheet.everyDay").resolved(in: locale),
             titleFont: Typography.body
         ) {
             Text("availability.breakSheet.everyDay").tag(Int?.none)

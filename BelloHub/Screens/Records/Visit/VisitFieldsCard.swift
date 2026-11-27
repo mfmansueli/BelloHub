@@ -112,6 +112,21 @@ struct VisitFieldsCard: View {
             .accessibilityAddTraits(.isHeader)
     }
 
+    /// The answer. A private field cannot be selected, so it never reaches the clipboard, which Universal Clipboard
+    /// shares with her other devices (SEC-32, docs/06 §4.4); the others stay selectable to copy into a message.
+    @ViewBuilder
+    private func value(_ row: Row) -> some View {
+        let text = Text(verbatim: row.value)
+            .font(Typography.body)
+            .foregroundStyle(Palette.ink)
+            .fixedSize(horizontal: false, vertical: true)
+        if row.isPrivate {
+            text
+        } else {
+            text.textSelection(.enabled)
+        }
+    }
+
     private func rowView(_ row: Row) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             HStack(spacing: Spacing.xs) {
@@ -119,17 +134,14 @@ struct VisitFieldsCard: View {
                     .font(Typography.footnoteStrong)
                     .foregroundStyle(Palette.ink2)
                 if row.isPrivate {
+                    // Beside the label in one element: the lock follows the label's font at every size.
                     Image(icon: .lock)
-                        .iconFont(11, weight: .semibold)
+                        .font(Typography.footnoteStrong)
                         .foregroundStyle(Palette.ink2)
                         .accessibilityLabel(Text("visitDetail.privateField"))
                 }
             }
-            Text(verbatim: row.value)
-                .font(Typography.body)
-                .foregroundStyle(Palette.ink)
-                .fixedSize(horizontal: false, vertical: true)
-                .textSelection(.enabled)
+            value(row)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .accessibilityElement(children: .combine)

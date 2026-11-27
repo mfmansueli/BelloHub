@@ -36,8 +36,8 @@ struct ServiceBasicsSection: View {
                 }
                 LabeledFieldRow(label: "onb.service.duration") {
                     MenuRow(
-                        title: Text("onb.service.duration"), selection: $draft.minutes,
-                        value: Text(verbatim: formatters.minutes(draft.minutes)), showsTitle: false
+                        title: "onb.service.duration", selection: $draft.minutes,
+                        value: formatters.minutes(draft.minutes), showsTitle: false
                     ) {
                         ForEach(ServiceRules.durationOptions(including: draft.minutes), id: \.self) { minutes in
                             Text(verbatim: formatters.minutes(minutes)).tag(minutes)

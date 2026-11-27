@@ -21,6 +21,7 @@ struct CameraStepView: View {
     @Environment(\.cameraCapture) private var camera
     @Environment(\.dismiss) private var dismiss
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.locale) private var locale
     @State private var settings = SystemSettingsOpener()
     @State private var shot: Data?
     @State private var visibility = PhotoVisibility.professionalOnly
@@ -178,7 +179,8 @@ struct CameraStepView: View {
                 VStack(alignment: .leading, spacing: Spacing.sm) {
                     // One row that is the menu, at the glove size (F2-15; the system capsule was 34 pt).
                     MenuRow(
-                        title: Text("treatmentFlow.camera.who"), selection: $visibility, value: Text(visibility.title),
+                        title: "treatmentFlow.camera.who", selection: $visibility,
+                        value: visibility.title.resolved(in: locale),
                         titleFont: Typography.metaStrong, titleColor: Palette.ink2, minHeight: Spacing.gloveTarget
                     ) {
                         ForEach(viewModel.allowedVisibilities, id: \.self) { Text($0.title).tag($0) }

@@ -103,8 +103,8 @@ struct AddOnEditorSheet: View {
                 }
                 LabeledFieldRow(label: "addOns.editor.extraTime") {
                     MenuRow(
-                        title: Text("addOns.editor.extraTime"), selection: $draft.minutes,
-                        value: Text(verbatim: extra(draft.minutes)), showsTitle: false
+                        title: "addOns.editor.extraTime", selection: $draft.minutes, value: extra(draft.minutes),
+                        showsTitle: false
                     ) {
                         ForEach(AddOnRules.minuteOptions(including: draft.minutes), id: \.self) { minutes in
                             Text(verbatim: extra(minutes)).tag(minutes)

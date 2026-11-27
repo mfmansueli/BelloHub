@@ -138,7 +138,7 @@ struct IncidentContentView: View {
     /// The visit the note belongs to. "No visit" is a real choice: a reaction can be reported by phone days later.
     private var visit: some View {
         MenuRow(
-            title: Text("incident.visit"), selection: $viewModel.draft.recordID, value: chosenVisit,
+            title: "incident.visit", selection: $viewModel.draft.recordID, value: chosenVisit,
             titleFont: Typography.body
         ) {
             Text("incident.visit.none").tag(UUID?.none)
@@ -150,11 +150,11 @@ struct IncidentContentView: View {
     }
 
     /// The chosen visit as the menu lists it, or "No visit".
-    private var chosenVisit: Text {
+    private var chosenVisit: String {
         guard let record = viewModel.visits.first(where: { $0.id == viewModel.draft.recordID }) else {
-            return Text("incident.visit.none")
+            return LocalizedStringResource("incident.visit.none").resolved(in: locale)
         }
-        return Text(verbatim: visitTitle(record))
+        return visitTitle(record)
     }
 
     private func visitTitle(_ record: TreatmentRecord) -> String {
