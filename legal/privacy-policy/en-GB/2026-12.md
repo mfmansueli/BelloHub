@@ -61,7 +61,7 @@ Our servers are in the European Union. When a provider may access data from anot
 - The browser token for returning clients: 90 days. Verification codes: 30 minutes.
 - The returning-client fingerprint (A3): until the professional deletes that client or the account.
 - Security records: about 13 months.
-- Deleting a client removes that client's server data. Deleting the account removes everything within 30 days, and the server backups age out within 7 days after that. Server logs contain no personal data.
+- Deleting a client removes that client's server data. Deleting the account removes everything within 30 days, and from our server backups within 7 days after that. Server logs contain no personal data.
 - The professional decides how long to keep the records on the iPhone, subject to the rules of the profession.
 
 ## A10. Security
@@ -82,19 +82,19 @@ When we change this policy in a way that matters, we say so in the app and on th
 # Part B. National annex: United Kingdom (with notes for Ireland, Australia, New Zealand and South Africa)
 
 ## B1. United Kingdom
-The UK GDPR and the Data Protection Act 2018 apply. The supervisory authority is the Information Commissioner's Office (ico.org.uk). The United Kingdom recognises the European Union as adequate, so data held in the EU needs no further safeguard; for other countries we use the International Data Transfer Addendum. Professionals who process client information may need to pay the data protection fee to the ICO. In the United Kingdom a child can consent alone to an online service from the age of 13 (Data Protection Act 2018, section 9); Bello Hub is not aimed at minors, who are booked only by a parent or guardian.
+The UK GDPR and the Data Protection Act 2018 apply. The supervisory authority is the Information Commissioner's Office (ico.org.uk). The United Kingdom recognises the European Union as adequate, so data held in the EU needs no further safeguard; for other countries we use the International Data Transfer Addendum. Professionals who process client information may need to pay the data protection fee to the ICO. In the United Kingdom, a child can give their own consent to an online service from the age of 13 (Data Protection Act 2018, section 9). Bello Hub is not made for minors: a parent or guardian always books for them.
 
 ## B2. Ireland
-The GDPR and the Data Protection Act 2018 (Ireland) apply. The supervisory authority is the Data Protection Commission (dataprotection.ie). In Ireland the age at which a child can consent alone to an online service is 16 (Data Protection Act 2018, section 31).
+The GDPR and the Data Protection Act 2018 (Ireland) apply. The supervisory authority is the Data Protection Commission (dataprotection.ie). In Ireland, a child can give their own consent to an online service from the age of 16 (Data Protection Act 2018, section 31).
 
 ## B3. Australia
-The Privacy Act 1988 and the Australian Privacy Principles apply where relevant. Health information is sensitive information. You may complain to the Office of the Australian Information Commissioner (oaic.gov.au). Our servers are outside Australia, in the European Union. The Privacy Act sets no fixed age of consent: it depends on whether the young person understands what is asked.
+The Privacy Act 1988 and the Australian Privacy Principles apply where relevant. Health information is sensitive information. You may complain to the Office of the Australian Information Commissioner (oaic.gov.au). Our servers are outside Australia, in the European Union. The Privacy Act sets no fixed age for consent: what counts is whether the young person understands what they are agreeing to.
 
 ## B4. New Zealand
-The Privacy Act 2020 applies. You may complain to the Office of the Privacy Commissioner (privacy.org.nz). The Privacy Act sets no fixed age of consent: it depends on whether the young person understands what is asked.
+The Privacy Act 2020 applies. You may complain to the Office of the Privacy Commissioner (privacy.org.nz). The Privacy Act sets no fixed age for consent: what counts is whether the young person understands what they are agreeing to.
 
 ## B5. South Africa
-The Protection of Personal Information Act (POPIA) applies. You may complain to the Information Regulator (inforegulator.org.za). POPIA treats anyone under 18 as a child, whose information needs the consent of a competent person, such as a parent or guardian.
+The Protection of Personal Information Act (POPIA) applies. You may complain to the Information Regulator (inforegulator.org.za). Under POPIA, anyone under 18 is a child, and their information needs the consent of a competent person, such as a parent or guardian.
 
 ## B6. Contact
 {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}, {{OPERATOR_EMAIL}}.

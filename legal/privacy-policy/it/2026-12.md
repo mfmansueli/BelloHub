@@ -61,7 +61,7 @@ I nostri server sono nell'Unione europea. Quando un fornitore può accedere ai d
 - Token del browser per chi torna: 90 giorni. Codici di verifica: 30 minuti.
 - L'impronta di chi torna (A3): finché il professionista non elimina quel cliente o l'account.
 - Registri di sicurezza: circa 13 mesi.
-- Eliminare un cliente cancella i suoi dati dai server. Eliminare l'account cancella tutto entro 30 giorni, e i backup del server scadono entro i 7 giorni successivi. I registri tecnici del server non contengono dati personali.
+- Eliminare un cliente cancella i suoi dati dai server. Eliminare l'account cancella tutto entro 30 giorni, e dai backup dei nostri server entro i 7 giorni successivi. I registri tecnici del server non contengono dati personali.
 - Il professionista decide per quanto tempo conservare le schede sull'iPhone, secondo le regole della propria professione.
 
 ## A10. Sicurezza

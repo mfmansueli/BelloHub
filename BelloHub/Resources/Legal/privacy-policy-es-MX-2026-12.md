@@ -55,7 +55,7 @@ Nuestros servidores están en la Unión Europea, por lo que tus datos de cita se
 - Token del navegador para quien regresa: 90 días. Códigos de verificación: 30 minutos.
 - La huella de quien regresa (apartado 3): hasta que el profesional borra a ese cliente o la cuenta.
 - Registros de seguridad: unos 13 meses.
-- Borrar a un cliente elimina sus datos de los servidores. Borrar la cuenta elimina todo en 30 días, y los respaldos del servidor caducan como máximo 7 días después. Los registros técnicos del servidor no contienen datos personales.
+- Borrar a un cliente elimina sus datos de los servidores. Borrar la cuenta elimina todo en 30 días, y de los respaldos de nuestros servidores, a más tardar 7 días después. Los registros técnicos del servidor no contienen datos personales.
 - El profesional decide cuánto tiempo guarda las fichas en el iPhone, según las normas de su profesión.
 
 ## 10. Seguridad
@@ -65,10 +65,10 @@ Los campos sensibles se cifran en el dispositivo, las conexiones van cifradas, l
 Bello Hub no envía nada de las fichas a ningún servicio de inteligencia artificial. La app no hace diagnósticos ni da indicaciones sobre procedimientos.
 
 ## 12. Derechos ARCO y revocación
-Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, cancelación y oposición, limitar el uso o revocar tu consentimiento. Los clientes pueden usar la página "Tu información" de su cita o contactar al profesional, que es el responsable de sus datos; nosotros ayudamos al profesional a responder. Escribe a {{OPERATOR_EMAIL}} para cualquier otra cosa. Responderemos en un máximo de 20 días hábiles. Puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, la autoridad de protección de datos personales en México desde 2025 (asumió las funciones del INAI).
+Puedes ejercer en cualquier momento tus derechos de acceso, rectificación, cancelación y oposición, limitar el uso o revocar tu consentimiento. Los clientes pueden usar la página "Tu información" de su cita o contactar al profesional, que es el responsable de sus datos; nosotros ayudamos al profesional a responder. Escribe a {{OPERATOR_EMAIL}} para cualquier otra cosa. Responderemos en un máximo de 20 días hábiles. Puedes acudir a la Secretaría Anticorrupción y Buen Gobierno, que desde 2025 es la autoridad de protección de datos personales en México (asumió las funciones del INAI).
 
 ## 13. Menores
-El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor y llenar por ella la ficha de salud, con el nombre de la persona menor; el consentimiento para su tratamiento lo recaba el profesional en persona. En México, los datos de una persona menor de 18 años se tratan con el consentimiento de quien ejerce la patria potestad o la tutela; Bello Hub no está dirigido a menores: por ellos agenda siempre su padre, su madre o su tutor.
+El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor y llenar por ella la ficha de salud, con el nombre de la persona menor; el consentimiento para su tratamiento lo recaba el profesional en persona. En México, los datos de una persona menor de 18 años se tratan con el consentimiento de quien ejerce la patria potestad o la tutela. Bello Hub no está pensado para menores: por ellos agenda siempre su padre, su madre o su tutor.
 
 ## 14. Cambios al aviso
 Si cambiamos este aviso de forma relevante, te avisaremos en la app y en esta página antes de que aplique, y conservaremos las versiones anteriores.

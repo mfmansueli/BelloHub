@@ -61,7 +61,7 @@ Os nossos servidores estão na União Europeia. Quando um prestador puder aceder
 - Token do navegador para quem volta: 90 dias. Códigos de verificação: 30 minutos.
 - A impressão digital de quem volta (A3): até o profissional eliminar esse cliente ou a conta.
 - Registos de segurança: cerca de 13 meses.
-- Eliminar um cliente apaga os dados desse cliente nos servidores. Eliminar a conta apaga tudo em 30 dias, e as cópias de segurança do servidor expiram nos 7 dias seguintes. Os registos técnicos do servidor não contêm dados pessoais.
+- Eliminar um cliente apaga os dados desse cliente nos servidores. Eliminar a conta apaga tudo em 30 dias e, das cópias de segurança dos nossos servidores, nos 7 dias seguintes. Os registos técnicos do servidor não contêm dados pessoais.
 - O profissional decide durante quanto tempo guarda as fichas no iPhone, de acordo com as regras da profissão.
 
 ## A10. Segurança

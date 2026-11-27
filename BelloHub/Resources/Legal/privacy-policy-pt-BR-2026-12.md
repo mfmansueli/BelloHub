@@ -60,7 +60,7 @@ Nossos servidores ficam na União Europeia. Ao usar o Bello Hub no Brasil, os da
 - Token do navegador para quem volta: 90 dias. Códigos de verificação: 30 minutos.
 - A impressão digital de quem volta (item 3): até o profissional excluir o cliente ou a conta.
 - Registros de segurança: cerca de 13 meses.
-- Excluir um cliente apaga os dados dele nos servidores. Excluir a conta apaga tudo em até 30 dias, e as cópias de segurança do servidor expiram em até 7 dias depois disso. Os registros técnicos do servidor não têm dados pessoais.
+- Excluir um cliente apaga os dados dele nos servidores. Excluir a conta apaga tudo em até 30 dias e, das cópias de segurança dos nossos servidores, em até 7 dias depois disso. Os registros técnicos do servidor não têm dados pessoais.
 - O profissional decide por quanto tempo guarda as fichas no iPhone, conforme as regras da profissão (art. 16 da LGPD).
 
 ## 10. Segurança
@@ -73,7 +73,7 @@ O Bello Hub não envia nada das fichas a nenhum serviço de inteligência artifi
 Você pode pedir: confirmação de que tratamos seus dados; acesso; correção de dados incompletos, inexatos ou desatualizados; anonimização, bloqueio ou eliminação de dados desnecessários ou tratados em desconformidade; portabilidade; eliminação dos dados tratados com consentimento; informação sobre com quem compartilhamos; informação sobre a possibilidade de não consentir e suas consequências; e a revogação do consentimento. O cliente pode usar a página "Suas informações" do agendamento ou falar com o profissional, que é o controlador desses dados; nós ajudamos o profissional a responder. Os profissionais podem usar o aplicativo ou escrever para {{OPERATOR_EMAIL}}. A declaração completa de acesso é fornecida em até 15 dias (art. 19). Você também pode peticionar à Autoridade Nacional de Proteção de Dados (ANPD), www.gov.br/anpd. Nunca tratamos você pior por exercer seus direitos.
 
 ## 13. Crianças e adolescentes
-O serviço é para profissionais e para clientes maiores de 18 anos. O pai, a mãe ou o responsável legal pode agendar por uma pessoa menor, no melhor interesse dela (art. 14), e preenche por ela a ficha de saúde, informando o nome da pessoa menor; o consentimento para o atendimento é colhido pelo profissional, pessoalmente. Pela LGPD, os dados de uma criança (quem tem menos de 12 anos, como define o Estatuto da Criança e do Adolescente) só podem ser tratados com o consentimento específico de um dos pais ou do responsável legal (art. 14, § 1º); o Bello Hub não se dirige a menores de 18 anos, que só são agendados pelos pais ou responsáveis.
+O serviço é para profissionais e para clientes maiores de 18 anos. O pai, a mãe ou o responsável legal pode agendar por uma pessoa menor, no melhor interesse dela (art. 14), e preenche por ela a ficha de saúde, informando o nome da pessoa menor; o consentimento para o atendimento é colhido pelo profissional, pessoalmente. Pela LGPD, os dados de uma criança (quem tem menos de 12 anos, segundo o Estatuto da Criança e do Adolescente) só podem ser tratados com o consentimento específico de um dos pais ou do responsável legal (art. 14, § 1º). O Bello Hub não é feito para menores de 18 anos: quem agenda por eles é sempre o pai, a mãe ou o responsável legal.
 
 ## 14. Mudanças
 Quando mudarmos esta política de forma relevante, avisaremos no aplicativo e nesta página antes de valer, e manteremos as versões anteriores.
