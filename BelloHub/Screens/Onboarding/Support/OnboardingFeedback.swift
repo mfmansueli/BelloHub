@@ -45,7 +45,8 @@ enum OnboardingFeedback: CaseIterable, Equatable {
         switch self {
         case .servicesTakenOff:
             LocalizedStringResource("toast.onboarding.servicesTakenOff", defaultValue: "Its services were taken off")
-        case .serviceRemoved: LocalizedStringResource("toast.onboarding.serviceRemoved", defaultValue: "Service removed")
+        case .serviceRemoved:
+            LocalizedStringResource("toast.onboarding.serviceRemoved", defaultValue: "Service removed")
         case .putBack: LocalizedStringResource("toast.onboarding.putBack", defaultValue: "Put back")
         case .serviceNotAdded:
             LocalizedStringResource("toast.onboarding.serviceNotAdded", defaultValue: "Couldn't add this service")

@@ -22,7 +22,8 @@ struct OnboardingToastTests {
     ) -> OnboardingViewModel {
         let vault = VaultService(repository: vaultAvailable ? InMemoryClientRecordRepository() : nil)
         return OnboardingViewModel(
-            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(), profile: ProfileService(vault: vault),
+            draft: makeDraft(professions: [], name: "Maria"), catalog: makeCatalog(),
+            profile: ProfileService(vault: vault),
             now: { TestClock.now }, toasts: toasts.service,
             onBookingSetupNotSaved: { calls.bookingSetupNotSaved += 1 }, onFinished: { calls.finished += 1 }
         )
