@@ -9,7 +9,7 @@ Branch flow/w5-spd1 (from flow-completeness). Scope: docs/plans/wave-5.md SPD-1 
   `scripts/test.sh audit`; (5) attachments only on failure, as screenshots; (6, coordinator's extra item) live
   progress in every run. Docs: CLAUDE.md, AGENTS.md, docs/13, docs/00.
 - Tests: `only` ServicesUITests, BookingSetupUITests, PhotoFramingUITests 10/10 green and the Audit routing checked
-  (IPadCompatibilityUITests went to the Audit plan); `fast` 3478/3478 green before and after the progress change.
+  (IPadCompatibilityUITests went to the Audit plan); `fast` 3478/3478 green before and after the progress change, and again after merging flow-completeness (5c668013, aud2's batch, no conflict; the progress lines showed up as designed).
 - Not done: the measured Full run. It queued 70 minutes behind aud1's and aud2's audit runs and never started; the
   coordinator stopped it and runs the new Full after the merge. On the same tests, one simulator, the new waits took
   311 s against 452 s in the last Full (ServicesUITests 63 s vs 113, PhotoFraming 37 vs 85, BookingSetup 211 vs 299).
