@@ -64,17 +64,11 @@ struct BelloButtonStyle: ButtonStyle {
         }
     }
 
-    /// A chip's label keeps one line whenever the space it is offered holds that line, and wraps only when it does not
-    /// (a long label at a large text size). Why not plain Text: a chip placed at its natural width still wrapped "12 hr"
-    /// onto two lines and left "3 times" a fraction of a point short of its text (the accessibility audit called it
-    /// clipped), because the text was laid out again in a frame rounded a hair narrower than it measured (LS-1).
+    /// A chip's label keeps one line whenever the room holds it and wraps only when it does not (`OneLineFit`).
     @ViewBuilder
     private func fitted(_ content: some View) -> some View {
         if isChip {
-            ViewThatFits(in: .horizontal) {
-                content.fixedSize(horizontal: true, vertical: false)
-                content
-            }
+            OneLineFit { content }
         } else {
             content
         }

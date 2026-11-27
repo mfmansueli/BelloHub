@@ -211,8 +211,8 @@ final class LocalizationScreenshotUITests: XCTestCase {
     private static let spokenLongerThanShown: Set<String> = ["home.next.when"]
 
     /// The Calendar's title shares its bar with the "This week" button, so the system draws it small at the leading
-    /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it whole.
-    /// The title's fit in every localization is measured by NavigationTitleFitTests (main.tab.calendar).
+    /// edge in the room the button leaves; the audit reports "Agenda" (it) there although the screenshot shows it
+    /// whole. The title's fit in every localization is measured by NavigationTitleFitTests (main.tab.calendar).
     private static func isBarTitle(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
         let bar = app.navigationBars.firstMatch
         guard element.identifier.isEmpty, bar.exists else { return false }
