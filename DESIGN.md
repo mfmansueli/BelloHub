@@ -257,13 +257,13 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | `MenuRow` (`Screens/Shared/Fields`, w5-axf2; it reads `SpokenLabel`) | A native menu picker whose whole row is the button: title (`bodyStrong` `ink` by default), the chosen value (`body` `roseText`, or `bodyStrong` `ink` when `showsTitle` is off inside a `LabeledFieldRow`) and the up-down chevrons, at least 56 pt high; at the accessibility sizes the value goes under the title. The choices are the system menu with its check mark. Spoken and Voice Control name: the title, then the value as shown ("Lock after, 1 minute"). Every settings, record, import and treatment-flow menu uses it (`MenuPickerRow` too), never the system's 34 pt menu capsule (F2-09, F2-16, F2-18) |
 | `AddRowLabel` | The "+ New …" row that ends a list (Services, Add-ons, Products, Tags, Credentials, Record fields, Quick replies, Availability, the calendar): plus and title in `bodyStrong` `roseText`, 56 pt, the whole row answers |
 | `BrandMark`, `BrandLockup` | The app icon itself, stacked from its own two layers (`BrandMarkRelief` and `BrandMarkFront` in the asset catalog, copies of `BelloHub.icon/Assets/Relief.png` and `Front.png`) over the icon's background (`BrandPalette`: orange `#E84A10` in light and dark, like the icon; ivory "b" `#FAF5EB`) in the rounded square of the icon mask. The 2026-10-11 icon (orange background, ivory "b" with a sage relief) replaced the earlier sage tile. Used on Locked (64 pt), the privacy cover (72 pt) and the lockup. The layers come from raster cut-outs of the approved reference, not vector files. The wordmark is the brand name, never localized, and always left-to-right |
-| `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait |
+| `ChoiceCard` | A tappable card for a profession or suggested service: selected is `surface` with a 1.5 pt `selectionInk` outline and an `action` check disc, unselected is flat `sunken`. One element for VoiceOver with the selected trait. Title and line can be `Text`, for a screen's `Text(spoken:locale:)` |
 | `FittingRow` | Buttons side by side only while every label fits on one line, stacked otherwise; `fillsWidth` gives equal halves side by side and full width stacked. Decides by the labels, not the text size, so a word never breaks in the middle ("appointme / nt" on an iPhone 15 Pro at a large size). Follows the reading direction |
 | `FittingGrid` | Cards in equal columns while every label fits its column on one line, one per row otherwise (profession cards, tag colors) |
 | `FlowLayout` | Wraps chips into rows and follows the reading direction (rows start on the right in Arabic); `wrapsLongChildren` lets a chip with a long label wrap instead of overflowing |
 | `OneLineFit` | One-child layout around a chip label: one line while the offered width is within 1 pt of it (reports the line rounded up to whole points), wrapped below that (LS-1) |
 | `StepProgressBar` | One 4 pt segment per step, filled in `action` up to the current one (`hairline` after it); spoken as "Step n of m" |
-| `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage` |
+| `ToggleRow` | Title, optional line, the native `Toggle` tinted `sage`. `spokenTitle` and `spokenSubtitle` give what VoiceOver reads when it differs from what is shown (an argument's bidi isolates) |
 | `BelloNoteField` | Multi-line field with the same look as `BelloTextField` (S4) |
 | `TagDot` + `TagColor` | The tag color as a pastel fill inside a ring in the family's text tone; four tokens `rose`, `sage`, `peach`, `sand` (wash, text, dot, outline each), unknown tokens read as `sand`; the ring is 3:1 or more on `surface`, `bg` and `sunken` (`TagColorContrastTests`) |
 | `ErrorNotice` | An error line with an optional "Try again", for a read or save that failed (S4) |
@@ -1413,7 +1413,8 @@ states, Personalization has an empty line per list and an error alert for a dupl
   - **Bold Text** (`-uiBoldText`): the bundled fonts step up a weight (Typography above).
   - **Show Borders** (iOS 26's name for Button Shapes; `-uiButtonShapes`, `showsButtonShapes`): `belloTertiary` is
     underlined; a plain text link built with `.buttonStyle(.plain)` adds `.buttonShapeOutline()` (a `fieldBorder` capsule, 3:1). The other variants already
-    have a fill or a border; system styles draw their own shapes.
+    have a fill or a border; system styles draw their own shapes. Its label takes `.plainLinkTarget()` (side padding,
+    44 x 44 pt minimum and `contentShape`), because a plain button answers only where its label draws.
   - **Differentiate Without Color** (`-uiDifferentiateWithoutColor`, `differentiatesWithoutColor`): `StatusChip` swaps
     its dot for the status symbol (`StatusStyle.symbol`: confirmed `checkmark.circle`, pending `clock`, next up
     `arrow.forward.circle`, completed `checkmark`, attention `exclamationmark.triangle`), a selected chip gets a check

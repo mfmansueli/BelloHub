@@ -47,9 +47,9 @@ struct AddOnsContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { addOn in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
                 message: { _ in Text("addOns.delete.message") },
                 confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOns.deleteConfirmButton"),
@@ -123,13 +123,13 @@ struct AddOnsContentView: View {
             Section {
                 InlineNotice(
                     style: .info,
-                    title: Text(LocalizedStringResource(
+                    title: Text(spoken: LocalizedStringResource(
                         "addOns.limitNotice",
                         defaultValue: """
                         Your booking page offers only the first \(PublishPayloads.addOnsLimit) add-ons that are on. \
                         Drag the ones you want to the top.
                         """
-                    ).localized(in: locale))
+                    ), locale: locale)
                 )
                 .accessibilityIdentifier("addOns.limitNotice")
                 .listRowBackground(Color.clear)

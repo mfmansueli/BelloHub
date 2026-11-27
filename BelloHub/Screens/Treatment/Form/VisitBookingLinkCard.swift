@@ -22,9 +22,9 @@ struct VisitBookingLinkCard: View {
 
     private func linked(_ booking: Appointment) -> some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "treatmentFlow.booking.linked", defaultValue: "Linked to the appointment at \(label(booking))."
-            ).localized(in: locale))
+            ), locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink)
             if viewModel.canChangeBooking {
                 Button { viewModel.chooseBooking(nil) } label: { Text("treatmentFlow.booking.unlink") }
@@ -46,7 +46,7 @@ struct VisitBookingLinkCard: View {
                 .accessibilityAddTraits(.isHeader)
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(viewModel.bookingChoices) { booking in
-                    Button { viewModel.chooseBooking(booking) } label: { Text(verbatim: label(booking)) }
+                    Button { viewModel.chooseBooking(booking) } label: { Text(spoken: label(booking), locale: locale) }
                         .buttonStyle(.belloChip(selected: false))
                         .accessibilityIdentifier("treatmentFlow.booking.choice.\(booking.id.uuidString)")
                 }

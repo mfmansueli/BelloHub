@@ -76,7 +76,7 @@ struct ReviewStepView: View {
                 .background(Palette.roseDeepWash, in: Capsule())
             Text("treatmentFlow.review.title").font(Typography.title).foregroundStyle(Palette.ink)
                 .accessibilityAddTraits(.isHeader)
-            Text(verbatim: viewModel.visitSubtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: viewModel.visitSubtitle, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             Text("treatmentFlow.review.hint").font(Typography.meta).foregroundStyle(Palette.ink2)
         }
     }
@@ -86,10 +86,10 @@ struct ReviewStepView: View {
         let names = viewModel.notMentioned.filter { $0.role != .nextSession }.map(\.name)
         if !names.isEmpty {
             let list = names.formatted(.list(type: .and, width: .narrow).locale(locale))
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "treatmentFlow.review.notMentioned",
                 defaultValue: "Not mentioned, so they stay empty instead of guessed: \(list)."
-            ).localized(in: locale))
+            ), locale: locale)
             .font(Typography.footnote).foregroundStyle(Palette.ink2)
             .accessibilityIdentifier("treatmentFlow.review.notMentioned")
         }
@@ -98,10 +98,10 @@ struct ReviewStepView: View {
     private var saveBar: some View {
         FlowBottomBar {
             if viewModel.pendingCount > 0 {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "treatmentFlow.review.pending",
                     defaultValue: "Decide on \(viewModel.pendingCount) more to continue."
-                ).localized(in: locale))
+                ), locale: locale)
                 .font(Typography.footnote).foregroundStyle(Palette.ink2)
                 .accessibilityIdentifier("treatmentFlow.review.pending")
             }

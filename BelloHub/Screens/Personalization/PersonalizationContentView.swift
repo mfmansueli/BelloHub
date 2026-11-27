@@ -120,9 +120,7 @@ struct PersonalizationContentView: View {
                         Button { viewModel.restore(option.id) } label: {
                             Text("personalization.restore").font(Typography.metaStrong)
                                 .foregroundStyle(Palette.roseText)
-                                .padding(.horizontal, Spacing.row)
-                                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
-                                .contentShape(Rectangle())
+                                .plainLinkTarget()
                         }
                         .buttonStyle(.plain)
                         .buttonShapeOutline()

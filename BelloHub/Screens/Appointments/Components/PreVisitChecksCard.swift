@@ -183,6 +183,6 @@ struct PreVisitChecksCard: View {
     }
 
     private func text(_ key: StaticString, _ defaultValue: String.LocalizationValue) -> Text {
-        Text(LocalizedStringResource(key, defaultValue: defaultValue).localized(in: locale))
+        Text(spoken: LocalizedStringResource(key, defaultValue: defaultValue), locale: locale)
     }
 }

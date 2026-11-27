@@ -75,6 +75,23 @@ the incident row and the visit plan row and status; V-01 and V-02 stay until an 
 The catalog's Dynamic Type audit is off: the catalog sets its own text size (its size switch), so every sample reads
 as "unsupported"; the screens' own audits measure Dynamic Type.
 
+## AUD-2: the wave-end Full run (2026-11-27, w5-aud2)
+
+The Full run test-Full-ui-20261127-150810 failed 30 audit tests on `label.separator` and `label.isolateMarks`
+(guarded everywhere since AX-V), a few clipped texts and one hit region. Slice 2 owns the Record, Appointment,
+Treatment flow, Health, Services and Design catalog suites; none of their findings was a `known` entry, so nothing
+was removed from the list. What changed (docs/agent-notes/w5-aud2.md):
+
+| Screen | Finding | Fix |
+|---|---|---|
+| Record history, incident saved | "Created by ⁨Maria⁩", the trail detail, "Locks in ⁨23 h⁩", "⁨Ana⁩'s record now has this note" (ar) | `Text(spoken:locale:)` (`RecordTrailRow`, `RecordHistoryCard`, `IncidentContentView`) |
+| Visit, Before you start, Cancel | allergy notice, pre-visit lines, the plan row, the WhatsApp delivery line, "noted by you" (" · "), the cancel card, notices, message toggle and preview | `Text(spoken:locale:)`; `ChoiceCard(title: Text…)` |
+| Health | consent and form rows "Signed · ⁨date⁩", the review line, patch rows "date · 24 h" | `Text(spoken:locale:)` in the rows and `HealthReviewLine` |
+| Treatment flow | "⁨Treatment⁩ · date" on review and saved, the review card value, the autosave line | `Text(spoken:locale:)` |
+| Services, add-ons, products, credentials, More | "Facial · 60 min", badges and prices, contraindication badges and picker rows, the patch-test hours, "+15 min · R$20", "Acme · Serum", "Senac SP · 2019", More's "Esthetician · Brazil" and hours | `Text(spoken:locale:)`, `SpokenLabel.join`, `ToggleRow(subtitle: Text…)`, `MenuRow` value spoken, `SettingsSubtitles` |
+| Design catalog | the greeting and tertiary samples (ar), the hero line (" · "); `catalog.button.plainLink` answering in 168 x 20 pt | `SpokenLabel` labels; `View.plainLinkTarget()` (44 pt frame with `contentShape`) |
+| Visit | `appointment.service` "clipped" | audit false positive: the heuristic lays out the longer spoken label ("1 hour, 30 minutes") while the drawn line had room (185 x 20 pt, 220 x 172 pt at AX5, ~255 pt available, no line limit); `AuditIssueFilter.spokenLongerThanShown`, that identifier only |
+
 ## Withdrawn
 
 F1-01 (two calendar toolbar items with no name), F1-04 (unnamed 44 pt elements in the follow-up queue), F2-06
@@ -92,6 +109,9 @@ list names is therefore named for VoiceOver; whether its visible title is missin
 - Import suite: Ready's import shortcut is scrolled into view before the tap (back from an import it opened below
   the fold).
 - Health suite at AX5 in Arabic: the new consent row is below the fold; the walk scrolls to it.
+- Services suite in German at AX5 (wave-end run): climbing back from the bottom of the long service form to the
+  contraindications row failed and the swipes to the top pulled the sheet down; the picker is now audited right after
+  the contraindications row, the settings after it (AUD-2).
 - Still flaky, not changed: More at AX5, the record-field sheet after the "add field" row leaves the tree while the
   audit re-lays the lazy list out (run 4; passed in run 2; the suite already retries).
 

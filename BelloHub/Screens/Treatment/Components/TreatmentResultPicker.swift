@@ -20,7 +20,7 @@ struct TreatmentResultPicker: View {
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(RecordResult.choices, id: \.self) { option in
                     Button { result = result == option ? nil : option } label: {
-                        Text(option.title.localized(in: locale))
+                        Text(spoken: option.title, locale: locale)
                     }
                     .buttonStyle(.belloChip(selected: result == option))
                     .accessibilityAddTraits(result == option ? .isSelected : [])

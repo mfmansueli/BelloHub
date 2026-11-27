@@ -28,17 +28,18 @@ struct NoShowCountCard<Destination: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.row) {
             HStack(alignment: .firstTextBaseline) {
-                Text(LocalizedStringResource("noShowCount.title", defaultValue: "\(clientName)'s count")
-                    .localized(in: locale))
+                Text(spoken: LocalizedStringResource(
+                    "noShowCount.title", defaultValue: "\(clientName)'s count"
+                ), locale: locale)
                     .font(Typography.metaStrong)
                     .foregroundStyle(secondary)
                 Spacer(minLength: Spacing.sm)
                 if status.isProtectionOn { dots }
             }
             if status.isProtectionOn {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "noShowCount.value", defaultValue: "\(status.counted) of \(status.limit)"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.subtitle)
                     .foregroundStyle(foreground)
                     .accessibilityIdentifier("\(identifier).value")

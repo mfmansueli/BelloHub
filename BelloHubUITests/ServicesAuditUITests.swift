@@ -64,24 +64,25 @@ final class ServicesAuditUITests: XCTestCase {
         let contraindications = app.buttons["serviceEditor.contraindicationsButton"]
         XCTAssertTrue(app.scrollUntilVisible(contraindications), "\(tag) contraindications row")
         try audit(app, "\(tag) service form, contraindications")
-        let patch = app.switches["serviceEditor.patchTestToggle"]
-        XCTAssertTrue(app.scrollUntilVisible(patch), "\(tag) patch test")
-        try audit(app, "\(tag) service form, settings")
 
-        // The picker, pushed inside the form.
-        // Back up only as far as the row: at the default size a drag that reaches the top of the form pulls the sheet
-        // down and closes it (the S12 Full run lost the form that way). At AX5 the short drags never bring the row
-        // back while the long form is re-laid out, and there the swipes to the top are safe (the form is several
-        // screens long), so that is the fallback.
-        if !app.scrollUpUntilVisible(contraindications) {
-            app.scrollToTop()
-            XCTAssertTrue(app.scrollUntilVisible(contraindications), "\(tag) contraindications row again")
+        // The picker, pushed inside the form, before the settings further down: climbing back to the row from the
+        // bottom of the long form failed in German at AX5, and the swipes to the top that were the fallback pulled
+        // the sheet down and closed it (wave 5 Full run). The audit's own swipes may have moved the form a little, so
+        // the row is found again with short drags either way.
+        if !(contraindications.exists && contraindications.isHittable) {
+            let found = app.scrollUpUntilVisible(contraindications, limit: 4)
+                || app.scrollUntilVisible(contraindications)
+            XCTAssertTrue(found, "\(tag) contraindications row again")
         }
         contraindications.tap()
         let latex = app.buttons["contraindications.option.allergies.latex"]
         XCTAssertTrue(latex.waitToExist(timeout: 5), "\(tag) picker")
         try audit(app, "\(tag) contraindication picker")
         app.goBack()
+
+        let patch = app.switches["serviceEditor.patchTestToggle"]
+        XCTAssertTrue(app.scrollUntilVisible(patch), "\(tag) patch test")
+        try audit(app, "\(tag) service form, settings")
         app.tapButton("serviceEditor.cancelButton")
     }
 

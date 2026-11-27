@@ -149,9 +149,9 @@ struct BeforeYouStartContentView: View {
                 .accessibilityAddTraits(.isHeader)
             VStack(alignment: .leading, spacing: Spacing.sm) {
                 if !checklist.allergies.isEmpty {
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "appointment.allergy", defaultValue: "Allergy: \(formatters.list(checklist.allergies))"
-                    ).localized(in: locale))
+                    ), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.coralText)
                     .accessibilityIdentifier("beforeYouStart.allergies")
                 }
@@ -167,7 +167,9 @@ struct BeforeYouStartContentView: View {
                     Text(verbatim: formatters.list(checklist.preferences))
                         .font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
-                Label { Text("beforeYouStart.noted") } icon: { Image(icon: .lock) }
+                Label {
+                    Text(spoken: LocalizedStringResource("beforeYouStart.noted"), locale: locale)
+                } icon: { Image(icon: .lock) }
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
             .padding(Spacing.md)
@@ -180,10 +182,10 @@ struct BeforeYouStartContentView: View {
 
     /// The service's own reminder she switched on in Services (WORK-17): said here, where the photos are taken.
     private func photoReminder(serviceName: String) -> some View {
-        InlineNotice(style: .info, title: Text(LocalizedStringResource(
+        InlineNotice(style: .info, title: Text(spoken: LocalizedStringResource(
             "beforeYouStart.photoReminder",
             defaultValue: "Take the before and after photos. You set this reminder for \(serviceName)."
-        ).localized(in: locale)))
+        ), locale: locale))
         .accessibilityIdentifier("beforeYouStart.photoReminder")
     }
 
