@@ -18,13 +18,18 @@ Branch flow/w5-ls1, worktree .claude/worktrees/w5-ls1.
   bar). Its fit is measured in every localization by NavigationTitleFitTests (main.tab.calendar).
 
 ## Done
-- OneLineFit + chip style; test filter for the Calendar bar title.
+- 0fc3d18d first try (ViewThatFits) + the Calendar bar title filter in LocalizationScreenshotUITests.check().
+- b3578f37 `OneLineFit` around every chip label in `BelloButtonStyle` (replaces the ViewThatFits try), OneLineFitTests.
+- en,it with screenshots: "12 hr" / "12 h" on one line, nothing reported.
+- One batched run: OneLineFitTests, LocalizationScreenshotUITests (all 14 localizations, Arabic mirroring, double-length
+  pseudo-language) and BookingSetupUITests: 12/12 green (2250 s).
+- DESIGN.md (BelloButtonStyle chip line, OneLineFit row), wave-5.md LS-1 row, docs/flows/business-settings.md 6.16.
 
 ## In progress
-- en,it run with OneLineFitTests to confirm.
+- Merge flow-completeness, fast.
 
 ## Left
-- All 14 localizations once + BookingSettings UI tests in one run; merge flow-completeness; fast.
+- Nothing in scope.
 
 ## Decisions
 - Chip labels may be up to 1 pt wider than their text (whole-point rounding); not visible, keeps the line whole.

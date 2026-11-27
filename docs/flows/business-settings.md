@@ -240,8 +240,8 @@ Purpose: how and until when clients cancel or move by themselves.
 Next step shown: none; autosave - ✅
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
-| Free cancellation window (65) | page rule | yes | ✅ | |
-| Let them reschedule + times (77-88) | page | yes | ✅ | |
+| Free cancellation window (65) | page rule | yes | 🔧 b3578f37 | "12 hr" no longer breaks onto two lines in its chip (`OneLineFit`, LS-1) |
+| Let them reschedule + times (77-88) | page | yes | 🔧 b3578f37 | The times chips keep their one line whole in every localization (LS-1) |
 | After the window, cancelling: Let them cancel / Ask them to message me (105-112) | page; WhatsApp with her published number | yes | 🔧 1a7e010 | "Ask them to message me" opens WhatsApp with the number she publishes; with none the page says so (BS-03, SET-01) |
 | After the window, moving: request / message me (121-130) | page; WhatsApp with her published number | yes | 🔧 1a7e010 | "Message me" opens WhatsApp with her published number; the request path works (SET-01) |
 | Ask clients to confirm (139) | reminder text | yes | ✅ | |
