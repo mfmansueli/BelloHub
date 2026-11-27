@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import os
 import SwiftData
 
 extension SwiftDataClientRecordRepository {
