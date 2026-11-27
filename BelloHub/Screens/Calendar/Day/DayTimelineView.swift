@@ -32,7 +32,7 @@ struct DayTimelineView: View {
 
     private func y(_ date: Date) -> CGFloat { CGFloat(layout.fraction(of: date)) * totalHeight }
 
-    /// "Visits" and "Free times" (`CalendarRotorEntries`): visit to visit, or free hour to free hour.
+    /// "Appointments" and "Free hours" (`CalendarRotorEntries`): visit to visit, or free hour to free hour.
     private var rotors: [ScreenRotor] {
         let shown = appointments.filter { visit in layout.visits.contains { $0.id == visit.id } }
         return [
@@ -43,7 +43,7 @@ struct DayTimelineView: View {
                 )
             ),
             ScreenRotor(
-                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free times"),
+                title: LocalizedStringResource("rotor.freeTimes", defaultValue: "Free hours"),
                 entries: CalendarRotorEntries.freeTimes(layout, now: now, formatters: formatters)
             )
         ]

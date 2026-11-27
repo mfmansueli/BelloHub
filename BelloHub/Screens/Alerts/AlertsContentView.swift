@@ -146,12 +146,12 @@ struct AlertsContentView: View {
                 locale: locale)
     }
 
-    /// "Needs your answer" (`AlertsRotorEntries`): card to card through what waits for her decision.
+    /// "Waiting for you" (`AlertsRotorEntries`): card to card through what waits for her decision.
     private func needsAnswerRotor(
         attention: BookingAttentionAlerts, inbox: InboxAlerts, mailbox: MailboxAlerts, now: Date
     ) -> ScreenRotor {
         ScreenRotor(
-            title: LocalizedStringResource("rotor.needsAnswer", defaultValue: "Needs your answer"),
+            title: LocalizedStringResource("rotor.needsAnswer", defaultValue: "Waiting for you"),
             entries: AlertsRotorEntries.needsAnswer(AlertsRotorEntries.Input(
                 attention: attention, inbox: inbox, identities: viewModel.identityQuestions(now: now), mailbox: mailbox
             ), locale: locale)

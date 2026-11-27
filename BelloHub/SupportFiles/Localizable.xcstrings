@@ -227690,19 +227690,19 @@
       }
     },
     "reorder.moveDown" : {
-      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row one place down.",
+      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row one place down. iOS's own words for the same action (UIKit's VoiceOver action, iOS 27.2 strings).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نقل لأسفل"
+            "value" : "تحريك لأسفل"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nach unten"
+            "value" : "Nach unten bewegen"
           }
         },
         "en" : {
@@ -227720,19 +227720,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover abajo"
+            "value" : "Bajar"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover abajo"
+            "value" : "Bajar"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover abajo"
+            "value" : "Bajar"
           }
         },
         "fr" : {
@@ -227744,7 +227744,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "नीचे ले जाएँ"
+            "value" : "नीचे मूव करें"
           }
         },
         "id" : {
@@ -227756,7 +227756,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sposta giù"
+            "value" : "Sposta verso il basso"
           }
         },
         "pt-BR" : {
@@ -227780,19 +227780,19 @@
       }
     },
     "reorder.moveToTop" : {
-      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row to the first place of the list.",
+      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list: moves the row to the first place of the list. Shown in the same menu as Move up, so it must not read like it: iOS Reminders' Move to Top where that differs from Move up (pt, es, it, de, tr, hi), its own form where Reminders repeats Move up (fr, id, ar).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نقل إلى أول القائمة"
+            "value" : "تحريك إلى أول القائمة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ganz nach oben"
+            "value" : "Ganz nach oben bewegen"
           }
         },
         "en" : {
@@ -227816,25 +227816,25 @@
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover al principio"
+            "value" : "Poner hasta arriba"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover al principio"
+            "value" : "Poner hasta arriba"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Placer en tête"
+            "value" : "Déplacer tout en haut"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "सबसे ऊपर ले जाएँ"
+            "value" : "सबसे ऊपर मूव करें"
           }
         },
         "id" : {
@@ -227846,7 +227846,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sposta in cima"
+            "value" : "Sposta all’inizio"
           }
         },
         "pt-BR" : {
@@ -227870,19 +227870,19 @@
       }
     },
     "reorder.moveUp" : {
-      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list (services, add-ons, tags, record fields, saved options, client notes): moves the row one place up. The way to reorder without dragging (WCAG 2.5.7).",
+      "comment" : "Long-press menu item and VoiceOver / Voice Control action on a row of a reorderable list (services, add-ons, tags, record fields, saved options, client notes): moves the row one place up. The way to reorder without dragging (WCAG 2.5.7). Every language says what iOS says for the same action on its own reorderable lists (UIKit's VoiceOver action, iOS 27.2 strings), so it is the word she already hears and says.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "نقل لأعلى"
+            "value" : "تحريك لأعلى"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nach oben"
+            "value" : "Nach oben bewegen"
           }
         },
         "en" : {
@@ -227900,19 +227900,19 @@
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover arriba"
+            "value" : "Subir"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover arriba"
+            "value" : "Subir"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mover arriba"
+            "value" : "Subir"
           }
         },
         "fr" : {
@@ -227924,7 +227924,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऊपर ले जाएँ"
+            "value" : "ऊपर मूव करें"
           }
         },
         "id" : {
@@ -227936,7 +227936,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sposta su"
+            "value" : "Sposta verso l’alto"
           }
         },
         "pt-BR" : {
@@ -231920,85 +231920,85 @@
       }
     },
     "rotor.freeTimes" : {
-      "comment" : "VoiceOver rotor name on the calendar day: it moves to each whole working hour that is still free (where a tap adds an appointment). One to three words.",
+      "comment" : "VoiceOver rotor name on the calendar day: it moves to each whole working hour that is still free (where a tap adds an appointment). The same words as the day's hint ('Tap a free hour…') and the week heading ('2 free hours'). One to three words, a plural noun.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أوقات متاحة"
+            "value" : "ساعات متاحة"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Freie Zeiten"
+            "value" : "Freie Stunden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Free times"
+            "value" : "Free hours"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Free times"
+            "value" : "Free hours"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horarios libres"
+            "value" : "Horas libres"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horarios libres"
+            "value" : "Horas libres"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horarios libres"
+            "value" : "Horas libres"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Créneaux libres"
+            "value" : "Heures libres"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "खाली समय"
+            "value" : "खाली घंटे"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Waktu kosong"
+            "value" : "Jam kosong"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Orari liberi"
+            "value" : "Ore libere"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horários livres"
+            "value" : "Horas livres"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Horários livres"
+            "value" : "Horas livres"
           }
         },
         "tr" : {
@@ -232010,103 +232010,103 @@
       }
     },
     "rotor.needsAnswer" : {
-      "comment" : "VoiceOver rotor name on Alerts: it moves to each card that waits for the professional's decision (booking and reschedule requests, refused moves, data requests). Short; addresses the professional.",
+      "comment" : "VoiceOver rotor name on Alerts: it moves to each card that waits for the professional's decision (booking and reschedule requests, refused moves, overlaps, data requests), across the two sections 'Needs your attention' and 'Waiting for your answer', so it must not repeat either title. Short; addresses the professional.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "بانتظار ردّك"
+            "value" : "بانتظارك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Braucht deine Antwort"
+            "value" : "Warten auf dich"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Needs your answer"
+            "value" : "Waiting for you"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Needs your answer"
+            "value" : "Waiting for you"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necesita tu respuesta"
+            "value" : "Esperándote"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necesita tu respuesta"
+            "value" : "Esperándote"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Necesita tu respuesta"
+            "value" : "Esperándote"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Attend votre réponse"
+            "value" : "Vous attendent"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "आपका जवाब चाहिए"
+            "value" : "आपका इंतज़ार"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Perlu jawabanmu"
+            "value" : "Menunggu kamu"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Richiede la tua risposta"
+            "value" : "Ti aspettano"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precisa da sua resposta"
+            "value" : "Aguardando você"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Precisa da sua resposta"
+            "value" : "À sua espera"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Yanıtınızı bekliyor"
+            "value" : "Sizi bekliyor"
           }
         }
       }
     },
     "rotor.visits" : {
-      "comment" : "VoiceOver rotor name (the professional turns the rotor to it, then flicks appointment to appointment) on Home and the calendar day and week. One or two words, a plural noun, glossary term for appointment.",
+      "comment" : "VoiceOver rotor name (the professional turns the rotor to it, then flicks appointment to appointment) on Home and the calendar day and week. One or two words, a plural noun, glossary term for appointment. ar: indefinite, like iOS's own rotor names (روابط، عناوين).",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "المواعيد"
+            "value" : "مواعيد"
           }
         },
         "de" : {
@@ -299138,7 +299138,7 @@
       }
     },
     "voiceControl.more" : {
-      "comment" : "Voice Control only (never shown): the short word she can say to open a ⋯ menu whose full name is longer ('Plan actions', 'More options'). Say 'Tap More'.",
+      "comment" : "Voice Control only (never shown): the short word she can say to open a ⋯ menu whose full name is longer ('Plan actions', 'More options'). Say 'Tap More'. The name iOS itself gives a ⋯ button in each language (de Weitere, hi अधिक), which can differ from the More tab's word.",
       "extractionState" : "manual",
       "localizations" : {
         "ar" : {
@@ -299150,7 +299150,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mehr"
+            "value" : "Weitere"
           }
         },
         "en" : {
@@ -299192,7 +299192,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "और"
+            "value" : "अधिक"
           }
         },
         "id" : {

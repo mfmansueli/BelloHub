@@ -6,7 +6,7 @@
 import Foundation
 
 /// The stops of the calendar's custom VoiceOver rotors (accessibility-excellence.md section 3, item 1): "Visits" jumps
-/// visit to visit in time order, "Free times" jumps to the whole working hours still free, so she runs her day in a
+/// visit to visit in time order, "Free hours" jumps to the whole working hours still free, so she runs her day in a
 /// few flicks instead of swiping through every hour. Pure.
 enum CalendarRotorEntries {
     /// The visits shown, earliest first: "10:00, Camila Rocha, Glow Facial", with the day in front on the week

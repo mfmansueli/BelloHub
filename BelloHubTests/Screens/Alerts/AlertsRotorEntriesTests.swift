@@ -11,7 +11,7 @@ import Testing
 struct AlertsRotorEntriesTests {
     private let english = Locale(identifier: "en_US")
 
-    @Test("Needs your answer lists the cards that wait for her, in the screen's order, by their card ids")
+    @Test("Waiting for you lists the cards that wait for her, in the screen's order, by their card ids")
     func decisionsInOrder() {
         let moved = BookingAttentionAlerts.RefusedMove(
             id: UUID(), clientName: "Carla Dias", attemptedStart: TestClock.now, reason: .timeTaken

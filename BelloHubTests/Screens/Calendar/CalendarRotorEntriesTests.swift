@@ -58,7 +58,7 @@ struct CalendarRotorEntriesTests {
         #expect(entry.label.contains("Glow Facial"))
     }
 
-    @Test("Free times are the whole working hours still free, in order, each the hour row's id")
+    @Test("Free hours are the whole working hours still free, in order, each the hour row's id")
     func freeTimes() {
         let visit = makeVisit(start: friday("10:30"), minutes: 30)
         let result = layout(appointments: [visit])
