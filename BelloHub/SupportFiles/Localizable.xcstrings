@@ -251837,37 +251837,37 @@
               "few" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم تُرسَل %lld تغييرات بعد. يؤدي تسجيل الخروج الآن إلى حذفها."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               },
               "many" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم يُرسَل %lld تغييرًا بعد. يؤدي تسجيل الخروج الآن إلى حذفها."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               },
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم يُرسَل %lld تغيير بعد. يؤدي تسجيل الخروج الآن إلى حذفه."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم يُرسَل %lld تغيير بعد. يؤدي تسجيل الخروج الآن إلى حذفها."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               },
               "two" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم يُرسَل %lld تغييران بعد. يؤدي تسجيل الخروج الآن إلى حذفهما."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               },
               "zero" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "لم يُرسَل %lld من التغييرات بعد. يؤدي تسجيل الخروج الآن إلى حذفها."
+                  "value" : "عدد التغييرات التي لم تُرسَل بعد: %lld. يؤدي تسجيل الخروج الآن إلى حذفها."
                 }
               }
             }
@@ -251933,13 +251933,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borra."
+                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borrará."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borran."
+                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borrarán."
                 }
               }
             }
@@ -251951,13 +251951,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borra."
+                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borrará."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borran."
+                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borrarán."
                 }
               }
             }
@@ -251969,13 +251969,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borra."
+                  "value" : "%lld cambio aún no se ha enviado. Si cierras sesión ahora, se borrará."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borran."
+                  "value" : "%lld cambios aún no se han enviado. Si cierras sesión ahora, se borrarán."
                 }
               }
             }
@@ -251987,13 +251987,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modification n’a pas encore été envoyée. Vous déconnecter maintenant la supprime."
+                  "value" : "%lld modification n’a pas encore été envoyée. Si vous vous déconnectez maintenant, elle sera supprimée."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modifications n’ont pas encore été envoyées. Vous déconnecter maintenant les supprime."
+                  "value" : "%lld modifications n’ont pas encore été envoyées. Si vous vous déconnectez maintenant, elles seront supprimées."
                 }
               }
             }
@@ -252005,13 +252005,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld बदलाव अभी भेजा नहीं गया है। अभी साइन आउट करने पर यह हट जाएगा।"
+                  "value" : "%lld बदलाव अभी भेजा नहीं गया है। अभी साइन आउट करने पर यह मिट जाएगा।"
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld बदलाव अभी भेजे नहीं गए हैं। अभी साइन आउट करने पर ये हट जाएँगे।"
+                  "value" : "%lld बदलाव अभी भेजे नहीं गए हैं। अभी साइन आउट करने पर ये मिट जाएँगे।"
                 }
               }
             }
@@ -252035,13 +252035,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modifica non è ancora stata inviata. Se esci ora, viene eliminata."
+                  "value" : "%lld modifica non è ancora stata inviata. Se esci ora, verrà eliminata."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modifiche non sono ancora state inviate. Se esci ora, vengono eliminate."
+                  "value" : "%lld modifiche non sono ancora state inviate. Se esci ora, verranno eliminate."
                 }
               }
             }
@@ -252053,13 +252053,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld alteração ainda não foi enviada. Sair agora apaga essa alteração."
+                  "value" : "%lld alteração ainda não foi enviada. Se você sair agora, ela será apagada."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld alterações ainda não foram enviadas. Sair agora apaga essas alterações."
+                  "value" : "%lld alterações ainda não foram enviadas. Se você sair agora, elas serão apagadas."
                 }
               }
             }
@@ -252071,13 +252071,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld alteração ainda não foi enviada. Terminar sessão agora elimina-a."
+                  "value" : "%lld alteração ainda não foi enviada. Se terminar sessão agora, é eliminada."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld alterações ainda não foram enviadas. Terminar sessão agora elimina-as."
+                  "value" : "%lld alterações ainda não foram enviadas. Se terminar sessão agora, são eliminadas."
                 }
               }
             }
@@ -252089,13 +252089,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld değişiklik henüz gönderilmedi. Şimdi oturumu kapatırsanız silinir."
+                  "value" : "%lld değişiklik henüz gönderilmedi. Şimdi çıkış yaparsanız silinir."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld değişiklik henüz gönderilmedi. Şimdi oturumu kapatırsanız silinir."
+                  "value" : "%lld değişiklik henüz gönderilmedi. Şimdi çıkış yaparsanız silinir."
                 }
               }
             }
@@ -267818,7 +267818,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Angaben der Buchungsseite konnten nicht gespeichert werden"
+            "value" : "Angaben deiner Buchungsseite konnten nicht gespeichert werden"
           }
         },
         "en" : {
@@ -267860,7 +267860,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग पेज की जानकारी सहेजी नहीं जा सकी"
+            "value" : "आपके बुकिंग पेज की जानकारी सहेजी नहीं जा सकी"
           }
         },
         "id" : {
@@ -267872,19 +267872,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile salvare i dati della pagina di prenotazione"
+            "value" : "Impossibile salvare i dati della tua pagina di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível salvar os dados da página de agendamento"
+            "value" : "Não foi possível salvar os dados da sua página de agendamento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível guardar os dados da página de marcações"
+            "value" : "Não foi possível guardar os dados da sua página de marcações"
           }
         },
         "tr" : {
@@ -268034,7 +268034,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Rétabli"
+            "value" : "Restauré"
           }
         },
         "hi" : {
@@ -268064,7 +268064,7 @@
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Reposto"
+            "value" : "Restaurado"
           }
         },
         "tr" : {
@@ -268262,49 +268262,49 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أُزيلت خدماتها معها"
+            "value" : "تمت إزالة خدماتها أيضًا"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Leistungen mit entfernt"
+            "value" : "Zugehörige Leistungen ebenfalls entfernt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Services removed with it"
+            "value" : "Its services removed too"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Services removed with it"
+            "value" : "Its services removed too"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios quitados también"
+            "value" : "También se han quitado sus servicios"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios quitados también"
+            "value" : "También se quitaron sus servicios"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servicios quitados también"
+            "value" : "También se quitaron sus servicios"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prestations retirées aussi"
+            "value" : "Ses prestations ont aussi été retirées"
           }
         },
         "hi" : {
@@ -268322,19 +268322,19 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Servizi rimossi insieme"
+            "value" : "Rimossi anche i suoi servizi"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serviços removidos junto"
+            "value" : "Os serviços também foram removidos"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Serviços removidos também"
+            "value" : "Os serviços também foram removidos"
           }
         },
         "tr" : {
@@ -271562,13 +271562,13 @@
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Accesso eseguito di nuovo"
+            "value" : "Accesso effettuato di nuovo"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sessão iniciada de novo"
+            "value" : "Você entrou de novo"
           }
         },
         "pt-PT" : {
@@ -272042,85 +272042,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تمت إعادة إرسال الرمز"
+            "value" : "تم إرسال رمز جديد"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Code erneut gesendet"
+            "value" : "Neuer Code gesendet"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Code sent again"
+            "value" : "New code sent"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Code sent again"
+            "value" : "New code sent"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Código enviado de nuevo"
+            "value" : "Código nuevo enviado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Código enviado de nuevo"
+            "value" : "Código nuevo enviado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Código enviado de nuevo"
+            "value" : "Código nuevo enviado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Code renvoyé"
+            "value" : "Nouveau code envoyé"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कोड फिर से भेजा गया"
+            "value" : "नया कोड भेजा गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kode dikirim ulang"
+            "value" : "Kode baru dikirim"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Codice inviato di nuovo"
+            "value" : "Nuovo codice inviato"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Código enviado de novo"
+            "value" : "Novo código enviado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Código enviado novamente"
+            "value" : "Novo código enviado"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Kod yeniden gönderildi"
+            "value" : "Yeni kod gönderildi"
           }
         }
       }
@@ -272132,85 +272132,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّر فتح السجلات"
+            "value" : "لا يزال يتعذّر فتح سجلاتك"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten konnten nicht geöffnet werden"
+            "value" : "Akten konnten immer noch nicht geöffnet werden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't open your records"
+            "value" : "Still couldn't open your records"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't open your records"
+            "value" : "Still couldn't open your records"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se han podido abrir tus fichas"
+            "value" : "Aún no se han podido abrir tus fichas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir tus fichas"
+            "value" : "Aún no se pudieron abrir tus fichas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudieron abrir tus fichas"
+            "value" : "Aún no se pudieron abrir tus fichas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d’ouvrir vos dossiers"
+            "value" : "Toujours impossible d’ouvrir vos dossiers"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड नहीं खुल सके"
+            "value" : "आपके रिकॉर्ड अब भी नहीं खुल सके"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Berkas klien tidak bisa dibuka"
+            "value" : "Berkas klien masih tidak bisa dibuka"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile aprire le schede"
+            "value" : "Ancora impossibile aprire le tue schede"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir as fichas"
+            "value" : "Ainda não foi possível abrir suas fichas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível abrir as fichas"
+            "value" : "Ainda não foi possível abrir as suas fichas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri dosyaları açılamadı"
+            "value" : "Müşteri dosyalarınız hâlâ açılamadı"
           }
         }
       }

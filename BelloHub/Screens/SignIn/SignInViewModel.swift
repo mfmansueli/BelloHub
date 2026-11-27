@@ -152,6 +152,6 @@ final class SignInViewModel {
     // MARK: - Words
 
     static var codeSentAgainText: String {
-        String(interface: LocalizedStringResource("toast.signIn.codeSentAgain", defaultValue: "Code sent again"))
+        String(interface: LocalizedStringResource("toast.signIn.codeSentAgain", defaultValue: "New code sent"))
     }
 }

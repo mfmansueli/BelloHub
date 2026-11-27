@@ -69,7 +69,7 @@ struct StorageUnavailableView: View {
 
     static var stillClosedText: String {
         String(interface: LocalizedStringResource(
-            "toast.storage.stillClosed", defaultValue: "Couldn't open your records"
+            "toast.storage.stillClosed", defaultValue: "Still couldn't open your records"
         ))
     }
 }

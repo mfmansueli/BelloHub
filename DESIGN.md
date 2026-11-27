@@ -1540,17 +1540,17 @@ states, Personalization has an empty line per list and an error alert for a dupl
 
 ### Toasts on entry, setup and the root, wave 5 (w5-ts6, TS-06, 2026-11-27, `docs/agent-notes/w5-ts6.md`)
 
-- **Sign in (1.2)**: Send again ends with "Code sent again" (done); a failure stays the inline error under the field.
+- **Sign in (1.2)**: Send again ends with "New code sent" (done); a failure stays the inline error under the field.
   Send code, Verify, the steps and the country menu say nothing new (the step shows it).
 - **Setup (1.2-1.10)**: the words are `OnboardingFeedback`. Turning a profession off that drops its service picks
-  says "Services removed with it" with **Undo** (the draft as it was, or the profession and its picks when she
+  says "Its services removed too" with **Undo** (the draft as it was, or the profession and its picks when she
   changed something since). One tap on her own service removes it with "Service removed" and **Undo** (back in its
   place); Undo is announced "Restored". A service the rules refuse keeps the Add your service sheet open with "Couldn't
   add the service" over it (the sheet is a toast host). Go to Home that cannot save is a problem toast with Try again
   (the inline notice stays). A WhatsApp number or address that did not reach Booking page is a toast on Home, "Couldn't
   save your booking page details", with **Open** (More, Booking page); `RootViewModel` carries it across the
   stage change, which clears every other toast.
-- **Storage unavailable (1.12)**: a Try again that still fails says "Couldn't open your records"; Write to support
+- **Storage unavailable (1.12)**: a Try again that still fails says "Still couldn't open your records"; Write to support
   with no mail app says "Couldn't open a mail app" (Locked says the same, one owner: `SupportContact.mailFailedText`).
 - **Sign in again (7.11)**: "Signed in again" lands on the screen beneath once the sheet closes (the sheet is a toast
   host, so the pill waits for it).
