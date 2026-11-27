@@ -198,9 +198,9 @@ struct BeforeYouStartContentView: View {
                     .foregroundStyle(Palette.sageText).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: plan.name).font(Typography.bodyStrong).foregroundStyle(Palette.sageText)
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "clientProfile.plan.progress", defaultValue: "Session \(session) of \(total) · every \(every)"
-                    ).localized(in: locale))
+                    ), locale: locale)
                     .font(Typography.meta).foregroundStyle(Palette.sageText)
                 }
                 Spacer(minLength: Spacing.sm)
@@ -219,7 +219,7 @@ struct BeforeYouStartContentView: View {
     private func lastVisit(_ visit: Appointment, formatters: Formatters, now: Date) -> some View {
         VStack(alignment: .leading, spacing: Spacing.xxs) {
             Text("beforeYouStart.lastVisit").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-            Text(verbatim: "\(visit.serviceName) · \(formatters.recentDate(visit.startsAt, now: now))")
+            Text(spoken: "\(visit.serviceName) · \(formatters.recentDate(visit.startsAt, now: now))", locale: locale)
                 .font(Typography.body).foregroundStyle(Palette.ink)
         }
         .padding(Spacing.md)

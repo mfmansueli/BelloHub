@@ -340,8 +340,8 @@ repository), and keep a short e-mail for professionals ready (facts, data affect
 cannot turn the rotor, drive Switch Control or feel a glove, so these steps back the Accessibility Nutrition Labels
 (docs/store/README.md, D93) and the statement page (`bellohub.app/accessibility`, D95). The tasks T1 to T12 and C1 to C5
 are listed in docs/plans/accessibility-excellence.md section 2.0.
-1. **VoiceOver:** the rotor order of `docs/agent-notes/accessibility-audit.md` section 3 plus the new rotors (Visits,
-   Free times, Needs your answer, Flagged clients) in `en` and `pt-BR`.
+1. **VoiceOver:** the rotor order of `docs/agent-notes/accessibility-audit.md` section 3 plus the new rotors (Appointments,
+   Free hours, Waiting for you, Allergies, Cancels often, History) in `en` and `pt-BR`.
 2. **Voice Control** with "Show names" and "Show numbers" on T3, T4, T5, T9, in `en` and `pt-BR`.
 3. **Switch Control** (item and point scanning) on T4 and T9; an Undo toast is still there when the scan reaches it.
 4. **Full Keyboard Access** with a Bluetooth keyboard on T3, T4, T7.

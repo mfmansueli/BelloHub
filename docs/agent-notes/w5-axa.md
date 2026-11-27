@@ -40,6 +40,7 @@ accessibility-excellence.md section 5 A, parity items 2 and 9.
   `scripts/accessibility-report.py <bundle>` groups them).
 - **"·" and isolate marks are reported, not failing** (`deferredRules`) until AX-V adopts `SpokenLabel` (R4): today
   every composed label uses them on purpose, and the fix is AX-D's builder plus AX-V's adoption, not a screen fix.
+  (Superseded by w5-axv: `deferredRules` is gone; the screens not yet adopted are known findings V-01..V-04.)
 - **Reach**: 44 pt by default, 24 pt for `calendar.visit.` (week grid), 56 pt on every treatment-flow screen. Bar items
   and segmented-control segments are left to the hit-region audit: the system draws a 36 pt capsule (32 pt segment)
   and answers in more. Only fully visible, enabled controls are measured.

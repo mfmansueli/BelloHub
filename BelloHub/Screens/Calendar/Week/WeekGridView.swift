@@ -25,6 +25,8 @@ struct WeekGridView: View {
     /// the day view reach the same block.
     var onEditBlock: (UUID) -> Void = { _ in }
 
+    @Namespace private var rotorSpace
+
     private static let gutterWidth: CGFloat = 44
 
     private var text: CalendarVisitText { CalendarVisitText(formatters: formatters) }
@@ -38,12 +40,32 @@ struct WeekGridView: View {
             headings
             HStack(alignment: .top, spacing: 0) {
                 gutter
-                ForEach(layouts, id: \.day) { layout in column(layout) }
+                ForEach(Array(layouts.enumerated()), id: \.element.day) { index, layout in
+                    column(layout)
+                        .accessibilityElement(children: .contain)
+                        .accessibilitySortPriority(CalendarReadingOrder.weekPriority(day: index, isHeading: false))
+                }
             }
             .motionRows(ids: layouts.flatMap { $0.visits.map(\.id) }, context: layouts.first?.day ?? Date.distantPast)
             .padding(.top, Spacing.sm)
         }
         .padding(.horizontal, Spacing.sm)
+        // One container: each day's heading, then its column (`CalendarReadingOrder.weekPriority`).
+        .accessibilityElement(children: .contain)
+        .rotors([
+            ScreenRotor(
+                title: LocalizedStringResource("rotor.visits", defaultValue: "Appointments"),
+                entries: CalendarRotorEntries.visits(
+                    shownVisits, clientName: clientName, formatters: formatters, withDay: true
+                )
+            )
+        ], in: rotorSpace, locale: formatters.locale)
+    }
+
+    /// The visits the columns draw, for the "Visits" rotor.
+    private var shownVisits: [Appointment] {
+        let ids = Set(layouts.flatMap { $0.visits.map(\.id) })
+        return appointments.filter { ids.contains($0.id) }
     }
 
     // MARK: - Parts
@@ -51,7 +73,7 @@ struct WeekGridView: View {
     private var headings: some View {
         HStack(spacing: 0) {
             Color.clear.frame(width: Self.gutterWidth, height: 1).accessibilityHidden(true)
-            ForEach(layouts, id: \.day) { layout in
+            ForEach(Array(layouts.enumerated()), id: \.element.day) { index, layout in
                 let isToday = formatters.calendar.isDate(layout.day, inSameDayAs: now)
                 Button { onSelectDay(layout.day) } label: {
                     VStack(spacing: Spacing.xxs) {
@@ -67,10 +89,11 @@ struct WeekGridView: View {
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(Text(verbatim: headingLabel(layout)))
+                .accessibilityLabel(Text(verbatim: text.daySummary(layout, now: now)))
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityHint(Text("calendar.week.dayHint"))
                 .accessibilityIdentifier("calendar.week.day.\(formatters.calendar.component(.day, from: layout.day))")
+                .accessibilitySortPriority(CalendarReadingOrder.weekPriority(day: index, isHeading: true))
             }
         }
     }
@@ -137,6 +160,9 @@ struct WeekGridView: View {
             .offset(x: place.leading, y: y(placed.interval.start, in: layout))
             .motionSettle([place.leading, y(placed.interval.start, in: layout), place.width, blockHeight])
             .motionRow()
+            .accessibilitySortPriority(CalendarReadingOrder.priority(
+                of: placed.interval.start, from: layout.window.start, layer: .visit
+            ))
         }
     }
 
@@ -155,12 +181,4 @@ struct WeekGridView: View {
                                        timeZone: formatters.timeZone).weekday(.abbreviated))
     }
 
-    /// "Wednesday, September 30, 3 visits": the heading VoiceOver reads for a column.
-    private func headingLabel(_ layout: CalendarDayLayout) -> String {
-        let count = layout.visits.count
-        let visits = String(localized: LocalizedStringResource(
-            "calendar.week.visitCount", defaultValue: "\(count) appointments", locale: formatters.locale
-        ))
-        return "\(formatters.weekdayDayMonth(layout.day)), \(visits)"
-    }
 }

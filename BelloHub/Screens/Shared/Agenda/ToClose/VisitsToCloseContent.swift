@@ -66,9 +66,9 @@ struct VisitsToCloseContent: View {
         let isClosing = viewModel.closingIDs.contains(visit.id)
         return AlertCard(
             icon: .clock, tone: .peach, title: Text(verbatim: clientNames[visit.clientID] ?? ""),
-            message: Text(LocalizedStringResource(
+            message: Text(spoken: LocalizedStringResource(
                 "toClose.card.message", defaultValue: "\(service) · \(day), \(time). Still marked as booked."
-            ).localized(in: locale)),
+            ), locale: locale),
             identifier: "toClose.visit.\(id)"
         ) {
             FittingRow(fillsWidth: true) {

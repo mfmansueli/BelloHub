@@ -136,6 +136,10 @@ struct ClientsView: View {
     // MARK: - List
 
     private var list: some View {
+        withRotors(clientList)
+    }
+
+    private var clientList: some View {
         List {
             Section {
                 if viewModel.errorMessage != nil || viewModel.detailsFailed {
@@ -291,6 +295,26 @@ struct ClientsView: View {
     private var formatters: Formatters {
         let timeZone = profile.profile.flatMap { TimeZone(identifier: $0.timeZoneID) } ?? .current
         return Formatters(locale: locale, timeZone: timeZone, currencyCode: profile.profile?.currencyCode ?? "USD")
+    }
+}
+
+// MARK: - Rotors
+
+private extension ClientsView {
+    /// Client to client among those with an allergy noted, or who cancel often (`ClientsRotorEntries`). Offered
+    /// from the whole list, so a search never re-creates the list; the stops follow the search and the filter.
+    func withRotors(_ list: some View) -> some View {
+        let visible = viewModel.visible
+        let all = viewModel.list.entries
+        return list
+            .lazyRotor(
+                "clientKnowledge.section.allergies", entries: ClientsRotorEntries.allergies(visible, locale: locale),
+                label: \.label, isOffered: all.contains { !$0.client.allergies.isEmpty }, locale: locale
+            )
+            .lazyRotor(
+                "clients.badge.cancelsOften", entries: ClientsRotorEntries.cancelsOften(visible, locale: locale),
+                label: \.label, isOffered: all.contains(where: \.habits.cancelsOften), locale: locale
+            )
     }
 }
 

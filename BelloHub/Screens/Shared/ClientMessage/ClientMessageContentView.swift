@@ -55,8 +55,9 @@ struct ClientMessageContentView: View {
     private var title: Text {
         guard let client = viewModel.client else { return Text("messageClient.title.plain") }
         let name = client.firstName
-        return Text(LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)")
-            .localized(in: locale))
+        return Text(
+            spoken: LocalizedStringResource("messageClient.title", defaultValue: "Message \(name)"), locale: locale
+        )
     }
 
     // MARK: - States

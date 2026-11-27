@@ -38,6 +38,8 @@ struct ClientHistorySection: View {
                     visit: last, formatters: formatters, now: now, isHighlighted: true,
                     loadThumbnail: loadThumbnail, onOpen: { onOpenVisit(last) }
                 )
+                // The History rotor's first stop (`ClientHistoryRotorEntries`); the lazy rows are found by their ids.
+                .id(ClientTimelineEntry.visit(last).id)
             }
             if !timeline.unlinkedPhotos.isEmpty {
                 UnlinkedPhotosCard(photos: timeline.unlinkedPhotos, loadThumbnail: loadThumbnail,
@@ -59,14 +61,18 @@ struct ClientHistorySection: View {
         // last visit's card was renamed "clientRecord.history" and the UI tests could not find it.
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("clientRecord.history")
+        .lazyRotor(
+            "clientRecord.section.history", entries: rotorLines, label: \.label,
+            isOffered: !timeline.entries.isEmpty, locale: formatters.locale
+        )
+    }
+
+    private var rotorLines: [RotorEntry] {
+        ClientHistoryRotorEntries.lines(timeline, formatters: formatters, now: now)
     }
 
     /// Every line but the last visit, which is already on top.
-    private var rest: [ClientTimelineEntry] {
-        guard let last = timeline.lastVisit else { return timeline.entries }
-        let lastID = ClientTimelineEntry.visit(last).id
-        return timeline.entries.filter { $0.id != lastID }
-    }
+    private var rest: [ClientTimelineEntry] { timeline.linesAfterLastVisit }
 
     @ViewBuilder
     private func row(_ entry: ClientTimelineEntry) -> some View {

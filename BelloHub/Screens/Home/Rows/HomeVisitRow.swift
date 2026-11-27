@@ -40,6 +40,7 @@ struct HomeVisitRow: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.visit.\(appointment.id.uuidString)")
+        .rotorStop(HomeRotorEntries.stopID(appointment.id))
     }
 
     private var layout: AnyLayout {

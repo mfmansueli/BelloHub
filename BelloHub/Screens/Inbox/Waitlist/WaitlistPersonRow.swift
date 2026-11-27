@@ -35,7 +35,7 @@ struct WaitlistPersonRow: View {
             Avatar(name: entry.name, id: entry.id)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: entry.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: detail).font(Typography.meta).foregroundStyle(Palette.ink2)
+                Text(spoken: detail, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 if cancelsOften { CancelsOftenBadge(identifier: "waitlist.cancelsOften.\(entry.id)") }
                 if let fitsAt, result == nil, entry.isWaiting || canOfferAgain {
                     Text(LocalizedStringResource(

@@ -111,7 +111,7 @@ struct RescheduleRequestContentView: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("rescheduleRequest.now").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
-                Text(range(request.currentStart, request.currentEnd))
+                Text(spoken: range(request.currentStart, request.currentEnd), locale: locale)
                     .font(Typography.body).foregroundStyle(Palette.ink2)
                     .strikethrough(strikesCurrentTime)
             }
@@ -119,7 +119,7 @@ struct RescheduleRequestContentView: View {
             .accessibilityIdentifier("rescheduleRequest.current")
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text("rescheduleRequest.asksFor").font(Typography.metaStrong).foregroundStyle(Palette.sageText)
-                Text(range(request.requestedStart, request.requestedEnd))
+                Text(spoken: range(request.requestedStart, request.requestedEnd), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 if viewModel.phase == .open, let check = viewModel.requestedTime { calendarLine(check) }
             }

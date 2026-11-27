@@ -29,9 +29,10 @@ struct UnprovenBookingCards: View {
         let client = BidiIsolate.wrap(question.clientName)
         return AlertCard(
             icon: .shield, tone: .peach,
-            title: Text(LocalizedStringResource("alerts.identity.title", defaultValue: "Is this \(client)?")
-                .localized(in: locale)),
-            message: Text(verbatim: message(question)),
+            title: Text(spoken: LocalizedStringResource(
+                "alerts.identity.title", defaultValue: "Is this \(client)?"
+            ), locale: locale),
+            message: Text(spoken: message(question), locale: locale),
             identifier: "alerts.identity.\(question.id)"
         ) {
             MailboxButtonPair {

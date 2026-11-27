@@ -115,8 +115,10 @@ struct RunningLateContentView: View {
             Avatar(name: recipient.client.name, id: recipient.client.id.uuidString, size: 44)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: recipient.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Text(verbatim: "\(formatters.time(recipient.appointment.startsAt)) · "
-                    + recipient.appointment.serviceName)
+                Text(
+                    spoken: "\(formatters.time(recipient.appointment.startsAt)) · " + recipient.appointment.serviceName,
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
             }
             Spacer(minLength: Spacing.sm)

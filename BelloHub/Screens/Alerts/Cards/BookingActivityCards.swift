@@ -47,7 +47,7 @@ struct BookingActivityCards: View {
             icon: icon(item.kind),
             tone: item.kind == .cancelled || item.kind == .late || item.atNoShowLimit ? .peach : .sage,
             title: Text(message(item).localized(in: locale)),
-            message: Text(verbatim: when(item)),
+            message: Text(spoken: when(item), locale: locale),
             identifier: "alerts.activity.\(item.id)"
         ) {
             if let followUp = BookingActivity.followUp(for: item, hasWaitlist: hasWaitlist) {

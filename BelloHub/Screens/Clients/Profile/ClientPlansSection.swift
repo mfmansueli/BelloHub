@@ -49,7 +49,7 @@ struct ClientPlansSection: View {
             HStack(spacing: Spacing.row) {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: entry.plan.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                    Text(ended(entry)).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(spoken: ended(entry), locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
                 Spacer(minLength: Spacing.sm)
                 Image(icon: .forward)

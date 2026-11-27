@@ -31,4 +31,11 @@ struct ClientTimeline: Equatable, Sendable {
     }
 
     var drafts: [VisitSummary] { visits.filter { $0.state == .draft } }
+
+    /// Every line but the last visit, which the record already shows on top.
+    var linesAfterLastVisit: [ClientTimelineEntry] {
+        guard let lastVisit else { return entries }
+        let lastID = ClientTimelineEntry.visit(lastVisit).id
+        return entries.filter { $0.id != lastID }
+    }
 }
