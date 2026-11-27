@@ -26,16 +26,16 @@ final class AvailabilityUITests: XCTestCase {
         app.flipSwitch(
             "availability.dayToggle.\(weekday)", opens: app.buttons["availability.review.saveButton"]
         )
-        XCTAssertTrue(app.buttons["availability.review.saveButton"].waitForExistence(timeout: 5), "the review opens")
+        XCTAssertTrue(app.buttons["availability.review.saveButton"].waitToExist(timeout: 5), "the review opens")
         XCTAssertTrue(
-            app.element(withPrefix: "availability.review.visit.").waitForExistence(timeout: 5),
+            app.element(withPrefix: "availability.review.visit.").waitToExist(timeout: 5),
             "tomorrow's visit is listed before the day closes"
         )
         XCTAssertTrue(app.element(withPrefix: "availability.review.move.").exists, "it can be moved from here")
 
         app.tapButton("availability.review.cancelButton")
         XCTAssertTrue(app.waitUntilGone(app.buttons["availability.review.saveButton"]))
-        XCTAssertTrue(app.buttons["availability.day.\(weekday)"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["availability.day.\(weekday)"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["availability.day.\(weekday)"].isEnabled, "Cancel keeps the day open")
     }
 

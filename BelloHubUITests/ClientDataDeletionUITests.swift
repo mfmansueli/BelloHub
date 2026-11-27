@@ -16,7 +16,7 @@ final class ClientDataDeletionUITests: XCTestCase {
 
     func testDeletingAClientsDataRemovesHerFromTheList() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10))
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Ana Costa", intoField: "newClient.nameField")
@@ -25,25 +25,25 @@ final class ClientDataDeletionUITests: XCTestCase {
         app.type("ana@example.com", intoField: "newClient.emailField")
         app.type("ana@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
 
         app.tapButton("clientProfile.editAction")
         let export = app.buttons["clientEdit.exportDataRow"]
-        XCTAssertTrue(export.waitForExistence(timeout: 5), "no export row")
+        XCTAssertTrue(export.waitToExist(timeout: 5), "no export row")
         app.bringIntoView(export)
         export.tap()
-        XCTAssertTrue(app.element("exportRecord.form").waitForExistence(timeout: 5), "the export did not open")
+        XCTAssertTrue(app.element("exportRecord.form").waitToExist(timeout: 5), "the export did not open")
         app.tapButton("exportRecord.closeButton")
 
         let row = app.buttons["clientEdit.deleteDataRow"]
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "no delete-data row")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no delete-data row")
         app.bringIntoView(row)
         row.tap()
         // The system dialog exposes its button twice (sheet and popover forms): take the first.
         let confirm = app.buttons["clientEdit.deleteDataConfirmButton"].firstMatch
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "no confirmation")
+        XCTAssertTrue(confirm.waitToExist(timeout: 5), "no confirmation")
         confirm.tap()
 
-        XCTAssertTrue(app.element("clients.empty").waitForExistence(timeout: 10), "she is still in the list")
+        XCTAssertTrue(app.element("clients.empty").waitToExist(timeout: 10), "she is still in the list")
     }
 }

@@ -3,13 +3,13 @@
     {
       "id" : "A29049AD-F6E5-4FB7-A6EC-0AFCC85F58C8",
       "name" : "Configuration 1",
-      "options" : {
-
-      }
+      "options" : {}
     }
   ],
   "defaultOptions" : {
-
+    "systemAttachmentLifetime" : "deleteOnSuccess",
+    "userAttachmentLifetime" : "deleteOnSuccess",
+    "preferredScreenCaptureFormat" : "screenshots"
   },
   "testTargets" : [
     {

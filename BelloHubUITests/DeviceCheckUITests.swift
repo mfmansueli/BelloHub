@@ -63,7 +63,7 @@ final class DeviceCheckUITests: XCTestCase {
     func testEveryScreenOfMoreOpensAndComesBack() throws {
         let app = try launchSignedIn()
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 10), "no More")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 10), "no More")
         keep(app, "03.00 More")
         for (index, row) in moreRows.enumerated() {
             app.tab(4).tap()
@@ -76,14 +76,14 @@ final class DeviceCheckUITests: XCTestCase {
             sleepless(app)
             keep(app, String(format: "03.%02d %@", index + 1, row))
             leave(app)
-            XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 10), "\(row) left no way back")
+            XCTAssertTrue(app.tabBars.firstMatch.waitToExist(timeout: 10), "\(row) left no way back")
         }
     }
 
     func testTheBookingPageSaysWhatIsMissing() throws {
         let app = try launchSignedIn()
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.bookingPageRow"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["more.bookingPageRow"].waitToExist(timeout: 10))
         app.tapButton("more.bookingPageRow")
         sleepless(app)
         keep(app, "04.1 Booking page")
@@ -113,7 +113,7 @@ final class DeviceCheckUITests: XCTestCase {
         keep(app, "05.2 New client filled in")
         app.tapButton("newClient.saveButton")
         let profile = app.staticTexts["clientProfile.name"]
-        XCTAssertTrue(profile.waitForExistence(timeout: 10), "the new client did not save")
+        XCTAssertTrue(profile.waitToExist(timeout: 10), "the new client did not save")
         keep(app, "05.3 Her profile")
 
         app.tab(2).tap()
@@ -121,15 +121,15 @@ final class DeviceCheckUITests: XCTestCase {
         XCTAssertNotNil(new, "no New appointment on Calendar")
         guard let new else { return }
         app.tapButton(new)
-        XCTAssertTrue(app.element("newAppointment.confirmButton").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 10))
         keep(app, "05.4 New appointment")
         let search = app.descendants(matching: .any)["newAppointment.client.searchField"]
-        if search.waitForExistence(timeout: 3) {
+        if search.waitToExist(timeout: 3) {
             search.tap()
             search.typeText(name)
         }
         app.tapButton("newAppointment.client.0")
-        if app.buttons["newAppointment.service.0"].waitForExistence(timeout: 5) {
+        if app.buttons["newAppointment.service.0"].waitToExist(timeout: 5) {
             app.tapButton("newAppointment.service.0")
         } else {
             keep(app, "05.5 No service to book")
@@ -142,7 +142,7 @@ final class DeviceCheckUITests: XCTestCase {
         XCTAssertTrue(confirm.isEnabled, "Book stays off with a client and a service chosen")
         confirm.tap()
         let booked = app.element("newAppointment.booked.title")
-        XCTAssertTrue(booked.waitForExistence(timeout: 15), "the visit was not booked")
+        XCTAssertTrue(booked.waitToExist(timeout: 15), "the visit was not booked")
         keep(app, "05.6 Booked")
         if app.buttons["newAppointment.booked.doneButton"].exists { app.tapButton("newAppointment.booked.doneButton") }
         sleepless(app)
@@ -161,11 +161,11 @@ final class DeviceCheckUITests: XCTestCase {
     private func launchSignedIn() throws -> XCUIApplication {
         let app = XCUIApplication()
         app.launch()
-        if app.staticTexts["home.greeting"].waitForExistence(timeout: 8) { return app }
+        if app.staticTexts["home.greeting"].waitToExist(timeout: 8) { return app }
         if app.staticTexts["locked.title"].exists {
             keep(app, "00 Locked")
             if app.buttons["locked.unlockButton"].exists { app.buttons["locked.unlockButton"].tap() }
-            if app.staticTexts["home.greeting"].waitForExistence(timeout: 45) { return app }
+            if app.staticTexts["home.greeting"].waitToExist(timeout: 45) { return app }
             throw XCTSkip("Still locked: look at the iPhone for Face ID, or turn the lock off in More > Privacy.")
         }
         keep(app, "00 Not on Home")
@@ -181,7 +181,7 @@ final class DeviceCheckUITests: XCTestCase {
 
     /// Lets a pushed screen or sheet settle without a fixed sleep: waits for the app to go idle.
     private func sleepless(_ app: XCUIApplication) {
-        _ = app.navigationBars.firstMatch.waitForExistence(timeout: 5)
+        _ = app.navigationBars.firstMatch.waitToExist(timeout: 5)
     }
 
     /// Back to More from a pushed screen (its back button) or a sheet (swiped down). The phone may be in any of the
@@ -194,7 +194,7 @@ final class DeviceCheckUITests: XCTestCase {
         }
         for _ in 0..<2 where !app.tabBars.firstMatch.isHittable {
             app.swipeDown(velocity: .fast)
-            _ = app.tabBars.firstMatch.waitForExistence(timeout: 2)
+            _ = app.tabBars.firstMatch.waitToExist(timeout: 2)
         }
         let back = app.navigationBars.buttons.element(boundBy: 0)
         if app.tabBars.firstMatch.isHittable, back.exists, back.isHittable { back.tap() }

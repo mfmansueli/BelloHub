@@ -7,7 +7,7 @@ import XCTest
 
 /// Accessibility audit of the Design Catalog (every audit type but pixel contrast, and the sweeps) in the audit
 /// localizations, at the default size and at AX5
-/// (the largest Dynamic Type size). Slow, so it runs in the Full plan and is skipped by UISmoke.
+/// (the largest Dynamic Type size). Slow, so it runs in the Audit plan and is skipped by UISmoke.
 /// Exit criterion of stage S1: the catalog renders without clipped text at AX5 and in `ar` and `hi`.
 @MainActor
 final class DesignCatalogAuditUITests: XCTestCase {
@@ -39,7 +39,7 @@ final class DesignCatalogAuditUITests: XCTestCase {
                     locale: locale, largestText: largestText,
                     arguments: ["-designCatalog", "-catalogSection", section] + extraArguments
                 )
-                XCTAssertTrue(app.otherElements["catalog.root"].waitForExistence(timeout: 5),
+                XCTAssertTrue(app.otherElements["catalog.root"].waitToExist(timeout: 5),
                               "\(locale) \(section) did not render")
                 let tag = AuditRun.tag(locale: locale, largestText: largestText)
                 // The catalog is one long sample page under a debug launch flag, with no screen heading of its own.

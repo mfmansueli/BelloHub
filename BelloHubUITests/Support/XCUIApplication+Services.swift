@@ -9,9 +9,9 @@ extension XCUIApplication {
     /// Opens the More tab and, from it, one of the business screens by the identifier of its row.
     @MainActor
     func openBusinessScreen(row identifier: String, file: StaticString = #filePath, line: UInt = #line) {
-        XCTAssertTrue(staticTexts["home.greeting"].waitForExistence(timeout: 10), "no home", file: file, line: line)
+        XCTAssertTrue(staticTexts["home.greeting"].waitToExist(timeout: 10), "no home", file: file, line: line)
         tab(4).tap()
-        XCTAssertTrue(buttons[identifier].waitForExistence(timeout: 5), "no row \(identifier)", file: file, line: line)
+        XCTAssertTrue(buttons[identifier].waitToExist(timeout: 5), "no row \(identifier)", file: file, line: line)
         buttons[identifier].tap()
     }
 

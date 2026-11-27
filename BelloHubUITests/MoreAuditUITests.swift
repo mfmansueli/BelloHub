@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of More, the tag list and its sheet, the record fields and the field sheet (in its pick-from-
-/// options form), in several localizations, at the default size and at AX5. Slow, so it runs in the Full plan and is
+/// options form), in several localizations, at the default size and at AX5. Slow, so it runs in the Audit plan and is
 /// skipped by UISmoke. Exit criterion of stage S4: no clipped text and every element described, in `ar` and `hi` too.
 @MainActor
 final class MoreAuditUITests: XCTestCase {
@@ -33,9 +33,9 @@ final class MoreAuditUITests: XCTestCase {
                 locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded"]
             )
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8), "\(tag) home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "\(tag) home")
             app.tab(4).tap()
-            XCTAssertTrue(app.buttons["more.tagsRow"].waitForExistence(timeout: 5), "\(tag) more")
+            XCTAssertTrue(app.buttons["more.tagsRow"].waitToExist(timeout: 5), "\(tag) more")
             try audit(app, "\(tag) more")
 
             try walkTags(app, tag: tag)
@@ -51,7 +51,7 @@ final class MoreAuditUITests: XCTestCase {
         try audit(app, "\(tag) tags")
 
         app.tapButton("tags.newButton")
-        XCTAssertTrue(app.textFields["tagEditor.nameField"].waitForExistence(timeout: 5), "\(tag) tag sheet")
+        XCTAssertTrue(app.textFields["tagEditor.nameField"].waitToExist(timeout: 5), "\(tag) tag sheet")
         try audit(app, "\(tag) tag sheet")
         // "Regular" is one of the tags the seed saves (it always uses the English catalog), so the name is taken and
         // the sheet shows its error.
@@ -66,7 +66,7 @@ final class MoreAuditUITests: XCTestCase {
         // Coming back from the tags the list is where it was left, and at AX5 this row is above the screen: a tap on
         // an element outside it does not scroll to it here, so bring it back first.
         let row = app.buttons["more.recordFieldsRow"]
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "\(tag) record fields row")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "\(tag) record fields row")
         var drags = 0
         // The frame, not `isHittable`: XCUITest reports a row scrolled off the top of a list as hittable.
         let screenHeight = app.windows.firstMatch.frame.height
@@ -76,31 +76,31 @@ final class MoreAuditUITests: XCTestCase {
             drags += 1
         }
         row.tap()
-        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 5), "\(tag) record fields")
+        XCTAssertTrue(app.navigationBars.firstMatch.waitToExist(timeout: 5), "\(tag) record fields")
         try audit(app, "\(tag) record fields")
         // Any element type: at AX5 the list may expose this row as a cell, not as a button.
         let addField = app.element("recordTemplate.addFieldButton")
         XCTAssertTrue(scrollTo(addField, in: app), "\(tag) add field row")
         try audit(app, "\(tag) record fields, scrolled")
         // The audit re-lays the lazy list out at AX5 and the row can leave the tree (S12 Full run): find it again.
-        if !addField.waitForExistence(timeout: 2) {
+        if !addField.waitToExist(timeout: 2) {
             let top = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
             let lower = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-            for _ in 0..<8 where !addField.waitForExistence(timeout: 1) {
+            for _ in 0..<8 where !addField.waitToExist(timeout: 1) {
                 top.press(forDuration: 0.05, thenDragTo: lower)
             }
             if !addField.exists { _ = scrollTo(addField, in: app) }
         }
 
         addField.tap()
-        XCTAssertTrue(app.textFields["fieldEditor.nameField"].waitForExistence(timeout: 5), "\(tag) field sheet")
+        XCTAssertTrue(app.textFields["fieldEditor.nameField"].waitToExist(timeout: 5), "\(tag) field sheet")
         try audit(app, "\(tag) field sheet")
         // The second kind is "pick from options": its options input appears.
         app.tapButton("fieldEditor.kindPicker")
         let kinds = app.menuItems
-        if kinds.element(boundBy: 1).waitForExistence(timeout: 5) {
+        if kinds.element(boundBy: 1).waitToExist(timeout: 5) {
             kinds.element(boundBy: 1).tap()
-            XCTAssertTrue(app.textFields["fieldEditor.optionsField"].waitForExistence(timeout: 5), "\(tag) options")
+            XCTAssertTrue(app.textFields["fieldEditor.optionsField"].waitToExist(timeout: 5), "\(tag) options")
             try audit(app, "\(tag) field sheet, options")
         }
         app.tapButton("fieldEditor.cancelButton")
@@ -114,7 +114,7 @@ final class MoreAuditUITests: XCTestCase {
         let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let end = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
         var drags = 0
-        while !element.waitForExistence(timeout: 1.5), drags < limit {
+        while !element.waitToExist(timeout: 1.5), drags < limit {
             start.press(forDuration: 0.05, thenDragTo: end)
             drags += 1
         }

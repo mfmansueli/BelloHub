@@ -7,7 +7,7 @@ import XCTest
 
 /// Accessibility audit of the business catalog (services and their form, the contraindication picker, add-ons,
 /// products, credentials and team), in several localizations, at the default size and at AX5. Slow, so it runs in the
-/// Full plan and is skipped by UISmoke. Exit criterion of stage S5: no clipped text and every element described, in
+/// Audit plan and is skipped by UISmoke. Exit criterion of stage S5: no clipped text and every element described, in
 /// `ar` and `hi` too. The vault is seeded with full screens (`-uiCatalog`).
 @MainActor
 final class ServicesAuditUITests: XCTestCase {
@@ -34,9 +34,9 @@ final class ServicesAuditUITests: XCTestCase {
                 locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded", "-uiCatalog"]
             )
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "\(tag) home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "\(tag) home")
             app.tab(4).tap()
-            XCTAssertTrue(app.buttons["more.servicesRow"].waitForExistence(timeout: 5), "\(tag) more")
+            XCTAssertTrue(app.buttons["more.servicesRow"].waitToExist(timeout: 5), "\(tag) more")
             try audit(app, "\(tag) more")
 
             try walkServices(app, tag: tag)
@@ -51,7 +51,7 @@ final class ServicesAuditUITests: XCTestCase {
     private func walkServices(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("more.servicesRow")
         let protocolRow = app.button(prefix: "services.row.", containing: "Protocol 360")
-        XCTAssertTrue(app.button(prefix: "services.row.", containing: "Glow Facial").waitForExistence(timeout: 8),
+        XCTAssertTrue(app.button(prefix: "services.row.", containing: "Glow Facial").waitToExist(timeout: 8),
                       "\(tag) services")
         try audit(app, "\(tag) services")
 
@@ -59,7 +59,7 @@ final class ServicesAuditUITests: XCTestCase {
         // the screen, and at AX5 the third one is further down.
         XCTAssertTrue(app.scrollUntilVisible(protocolRow), "\(tag) the service with every setting")
         protocolRow.tap()
-        XCTAssertTrue(app.textFields["serviceEditor.nameField"].waitForExistence(timeout: 5), "\(tag) service form")
+        XCTAssertTrue(app.textFields["serviceEditor.nameField"].waitToExist(timeout: 5), "\(tag) service form")
         try audit(app, "\(tag) service form")
         let contraindications = app.buttons["serviceEditor.contraindicationsButton"]
         XCTAssertTrue(app.scrollUntilVisible(contraindications), "\(tag) contraindications row")
@@ -76,7 +76,7 @@ final class ServicesAuditUITests: XCTestCase {
         }
         contraindications.tap()
         let latex = app.buttons["contraindications.option.allergies.latex"]
-        XCTAssertTrue(latex.waitForExistence(timeout: 5), "\(tag) picker")
+        XCTAssertTrue(latex.waitToExist(timeout: 5), "\(tag) picker")
         try audit(app, "\(tag) contraindication picker")
         app.goBack()
 
@@ -89,11 +89,11 @@ final class ServicesAuditUITests: XCTestCase {
     private func walkAddOns(_ app: XCUIApplication, tag: String) throws {
         XCTAssertTrue(app.scrollUntilVisible(app.buttons["services.addOnsLink"]), "\(tag) add-ons link")
         app.tapButton("services.addOnsLink")
-        XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Eyebrow tint").waitForExistence(timeout: 8),
+        XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Eyebrow tint").waitToExist(timeout: 8),
                       "\(tag) add-ons")
         try audit(app, "\(tag) add-ons")
         app.tapButton("addOns.addButton")
-        XCTAssertTrue(app.textFields["addOnEditor.nameField"].waitForExistence(timeout: 5), "\(tag) add-on form")
+        XCTAssertTrue(app.textFields["addOnEditor.nameField"].waitToExist(timeout: 5), "\(tag) add-on form")
         try audit(app, "\(tag) add-on form")
         app.tapButton("addOnEditor.cancelButton")
         app.goBack()
@@ -101,11 +101,11 @@ final class ServicesAuditUITests: XCTestCase {
 
     private func walkProducts(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("more.productsRow")
-        XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitForExistence(timeout: 8),
+        XCTAssertTrue(app.button(prefix: "products.row.", containing: "Calming serum").waitToExist(timeout: 8),
                       "\(tag) products")
         try audit(app, "\(tag) products")
         app.tapButton("products.addButton")
-        XCTAssertTrue(app.textFields["productEditor.nameField"].waitForExistence(timeout: 5), "\(tag) product form")
+        XCTAssertTrue(app.textFields["productEditor.nameField"].waitToExist(timeout: 5), "\(tag) product form")
         try audit(app, "\(tag) product form")
         app.tapButton("productEditor.cancelButton")
         app.goBack()
@@ -113,7 +113,7 @@ final class ServicesAuditUITests: XCTestCase {
 
     private func walkCredentials(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("more.credentialsRow")
-        XCTAssertTrue(app.element("credentials.showToggle").waitForExistence(timeout: 8), "\(tag) credentials")
+        XCTAssertTrue(app.element("credentials.showToggle").waitToExist(timeout: 8), "\(tag) credentials")
         try audit(app, "\(tag) credentials")
         let preview = app.buttons["credentials.previewButton"]
         let found = app.scrollUntilVisible(preview, limit: 40)
@@ -124,14 +124,14 @@ final class ServicesAuditUITests: XCTestCase {
         // "Hittable" includes the part under the floating tab bar; at the largest size in German the tap landed there.
         app.bringIntoView(preview)
         preview.tap()
-        XCTAssertTrue(app.element("credentialsPreview.card").waitForExistence(timeout: 5), "\(tag) preview")
+        XCTAssertTrue(app.element("credentialsPreview.card").waitToExist(timeout: 5), "\(tag) preview")
         try audit(app, "\(tag) credentials preview")
         app.tapButton("credentialsPreview.doneButton")
         app.scrollToTop()
         XCTAssertTrue(app.scrollUntilVisible(app.buttons["credentials.addButton"]), "\(tag) add credential row")
         app.tapButton("credentials.addButton")
         XCTAssertTrue(
-            app.textFields["credentialEditor.titleField"].waitForExistence(timeout: 5), "\(tag) credential form"
+            app.textFields["credentialEditor.titleField"].waitToExist(timeout: 5), "\(tag) credential form"
         )
         try audit(app, "\(tag) credential form")
         app.tapButton("credentialEditor.cancelButton")

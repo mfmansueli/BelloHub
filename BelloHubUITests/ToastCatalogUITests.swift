@@ -29,11 +29,11 @@ final class ToastCatalogUITests: XCTestCase {
     func testHeldToastStaysAndItsButtonRuns() throws {
         let app = launchCatalog(arguments: ["-uiToastHold"])
         let show = app.buttons["catalog.toast.show.undo"]
-        try XCTSkipUnless(show.waitForExistence(timeout: 5), "the catalog's live toasts need the app's toast service")
+        try XCTSkipUnless(show.waitToExist(timeout: 5), "the catalog's live toasts need the app's toast service")
 
         show.tap()
         let message = app.staticTexts["toast.message.done"]
-        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        XCTAssertTrue(message.waitToExist(timeout: 5))
         let undo = app.buttons["toast.action"]
         XCTAssertTrue(undo.exists)
 
@@ -42,22 +42,22 @@ final class ToastCatalogUITests: XCTestCase {
         XCTAssertTrue(message.exists, "-uiToastHold keeps the toast past its usual time")
 
         undo.tap()
-        XCTAssertTrue(message.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(message.waitToVanish(timeout: 5))
         XCTAssertEqual(app.staticTexts["catalog.toast.actionRuns"].label, "Undo ran 1")
     }
 
     func testTappingTheWordsDismissesAToastWithoutAButton() throws {
         let app = launchCatalog(arguments: ["-uiToastHold"])
         let show = app.buttons["catalog.toast.show.sent"]
-        try XCTSkipUnless(show.waitForExistence(timeout: 5), "the catalog's live toasts need the app's toast service")
+        try XCTSkipUnless(show.waitToExist(timeout: 5), "the catalog's live toasts need the app's toast service")
 
         show.tap()
         let message = app.staticTexts["toast.message.sent"]
-        XCTAssertTrue(message.waitForExistence(timeout: 5))
+        XCTAssertTrue(message.waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["toast.action"].exists)
 
         message.tap()
-        XCTAssertTrue(message.waitForNonExistence(timeout: 5))
+        XCTAssertTrue(message.waitToVanish(timeout: 5))
     }
 
     func testTheButtonGoesUnderTheWordsAtAX5() {
@@ -88,7 +88,7 @@ final class ToastCatalogUITests: XCTestCase {
     /// Scrolls the catalog until the element is on screen: rows below the fold are not in the accessibility tree.
     private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> Bool {
         for _ in 0..<6 {
-            if element.waitForExistence(timeout: 2), element.isHittable { return true }
+            if element.waitToExist(timeout: 2), element.isHittable { return true }
             app.swipeUp()
         }
         return element.exists

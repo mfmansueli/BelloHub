@@ -18,13 +18,13 @@ final class FormTemplatesUITests: XCTestCase {
         let app = XCUIApplication.launchedOnFormTemplates()
 
         let save = app.buttons["formTemplates.saveButton"]
-        XCTAssertTrue(save.waitForExistence(timeout: 20))
+        XCTAssertTrue(save.waitToExist(timeout: 20))
         XCTAssertFalse(save.isEnabled, "nothing has changed yet")
         XCTAssertTrue(app.element("formTemplates.version").label.contains("1"))
 
         // An esthetician's form starts with her default questions; sun exposure starts off.
         let sun = app.switches["formTemplates.question.sunExposure"]
-        XCTAssertTrue(sun.waitForExistence(timeout: 15))
+        XCTAssertTrue(sun.waitToExist(timeout: 15))
         XCTAssertEqual(sun.value as? String, "0")
         sun.tap()
         XCTAssertEqual(sun.value as? String, "1")
@@ -34,7 +34,7 @@ final class FormTemplatesUITests: XCTestCase {
 
         // Saved: the questions changed, so this is the next version.
         let version = app.element("formTemplates.version")
-        XCTAssertTrue(version.waitForExistence(timeout: 15))
+        XCTAssertTrue(version.waitToExist(timeout: 15))
         XCTAssertTrue(version.label.contains("2"), version.label)
         XCTAssertFalse(save.isEnabled)
 

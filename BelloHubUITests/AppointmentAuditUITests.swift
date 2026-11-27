@@ -7,7 +7,7 @@ import XCTest
 
 /// Accessibility audit of the visit detail, the sheets (before you start, cancel, message, no-show, running late)
 /// and the pushed session plan and no-show history, in several localizations, at the default size and at AX5.
-/// Slow, so it runs in the Full plan and is skipped by UISmoke.
+/// Slow, so it runs in the Audit plan and is skipped by UISmoke.
 @MainActor
 final class AppointmentAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
@@ -32,7 +32,7 @@ final class AppointmentAuditUITests: XCTestCase {
             let app = XCUIApplication.launchedOnAppointments(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20), "\(tag) detail")
+            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), "\(tag) detail")
             try audit(app, "\(tag) detail")
             app.swipeUp()
             try audit(app, "\(tag) detail, lower half")
@@ -53,10 +53,10 @@ final class AppointmentAuditUITests: XCTestCase {
         _ app: XCUIApplication, button: String, ready: String, close: String, tag: String
     ) throws {
         app.scrollToAndTap(button)
-        XCTAssertTrue(app.element(ready).waitForExistence(timeout: 10), tag)
+        XCTAssertTrue(app.element(ready).waitToExist(timeout: 10), tag)
         try audit(app, tag)
         app.tapButton(close)
-        _ = app.staticTexts["appointment.clientName"].waitForExistence(timeout: 5)
+        _ = app.staticTexts["appointment.clientName"].waitToExist(timeout: 5)
     }
 
     /// Every audit type but pixel contrast, the label sweep, the reach check and the header check, with the false

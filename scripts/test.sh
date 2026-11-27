@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Usage: scripts/test.sh [fast|smoke|ui|full|only <id>...|device [iPhone [id...]]] [--no-build] [--repeat N] [--parallel N]   (default: full)
+# Usage: scripts/test.sh [fast|smoke|ui|full|audit|only <id>...|device [iPhone [id...]]] [--no-build] [--repeat N] [--parallel N]   (default: full)
 #   fast   unit tests only (test plan Fast): the everyday run while working
 #   smoke  one UI test per flow (test plan UISmoke): the everyday UI check
-#   ui     every UI test of the Full plan, spread over 2 simulator clones
-#   full   everything (test plan Full): the unit tests on one simulator, then the UI tests on 2 clones without building
-#          again (the CueStudio scripts measured the UI part going from ~113 to ~45 minutes with two clones)
-#   only   chosen tests, one build and one simulator boot for all of them:
+#   ui     every functional UI test of the Full plan, spread over 2 simulator clones
+#   full   unit + functional UI tests (test plan Full): the unit tests on one simulator, then the UI tests on 2 clones
+#          without building again (the CueStudio scripts measured the UI part going from ~113 to ~45 minutes with two clones)
+#   audit  the heavy suites (test plan Audit: the *AuditUITests, CommonTasksAccessibility, LargerText, the localization
+#          screenshots, the iPad pass, the long-press reorder) on 2 clones; once at the end of a wave, never per slice
+#   only   chosen tests, one build and one simulator boot for all of them; ids of the Audit plan run with it:
 #          scripts/test.sh only BelloHubTests/RootViewModelTests BelloHubUITests/OnboardingUITests/testWelcome
 #   device DeviceCheckUITests on a real iPhone (name or UDID; default the first paired one), on her own signed-in
 #          workspace, with a screenshot of every screen in the result bundle; --writes also adds one test client
@@ -18,7 +20,7 @@
 source "$(dirname "$0")/lib.sh"
 
 usage() {
-    sed -n '2,15p' "$0" >&2
+    sed -n '2,17p' "$0" >&2
     exit 2
 }
 
@@ -28,12 +30,13 @@ action="test"
 workers=""
 ids=()
 extra=()
+repeat_flags=()
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --no-build) action="test-without-building" ;;
         --repeat)
             [[ $# -ge 2 ]] || usage
-            extra+=(-test-iterations "$2" -run-tests-until-failure)
+            repeat_flags+=(-test-iterations "$2" -run-tests-until-failure)
             shift
             ;;
         --writes) export TEST_RUNNER_BELLO_DEVICE_WRITES=1 ;;
@@ -47,17 +50,37 @@ while [[ $# -gt 0 ]]; do
     esac
     shift
 done
+extra+=(${repeat_flags[@]+"${repeat_flags[@]}"})
 
 case "$mode" in
     fast) plan="Fast" ;;
     smoke) plan="UISmoke" ;;
     ui | full | only | device) plan="Full" ;;
+    audit) plan="Audit" ;;
     *) usage ;;
 esac
-case "$mode" in ui | full) workers="${workers:-2}" ;; esac
+case "$mode" in ui | full | audit) workers="${workers:-2}" ;; esac
+# `only` sends each id to the plan that holds it: the Full plan skips the Audit plan's tests, and -only-testing cannot
+# bring a skipped test back, so an audit id run with Full would run nothing and pass.
+audit_ids=()
 if [[ "$mode" == only ]]; then
     [[ ${#ids[@]} -gt 0 ]] || usage
-    for id in "${ids[@]}"; do extra+=(-only-testing:"$id"); done
+    in_audit="$(python3 - "$ROOT/Config/TestPlans/Audit.xctestplan" "${ids[@]}" <<'PY'
+import json, sys
+selected = set()
+for entry in json.load(open(sys.argv[1]))["testTargets"]:
+    selected.update(t.replace("()", "") for t in entry.get("selectedTests", []))
+for test_id in sys.argv[2:]:
+    parts = test_id.replace("()", "").split("/")
+    print("1" if len(parts) > 1 and (parts[1] in selected or "/".join(parts[1:3]) in selected) else "0")
+PY
+)"
+    flags=()
+    while IFS= read -r flag; do flags+=("$flag"); done <<< "$in_audit"
+    for index in "${!ids[@]}"; do
+        if [[ "${flags[$index]}" == 1 ]]; then audit_ids+=(-only-testing:"${ids[$index]}")
+        else extra+=(-only-testing:"${ids[$index]}"); fi
+    done
 fi
 if [[ -n "${ONLY_TESTING:-}" ]]; then
     IFS=',' read -r -a only_list <<< "$ONLY_TESTING"
@@ -133,6 +156,18 @@ if [[ "$mode" == full && ${#parallel[@]} -gt 0 ]]; then
     exit "$status"
 fi
 
+if [[ "$mode" == only && ${#audit_ids[@]} -gt 0 ]]; then
+    # Audit ids alone run with the Audit plan; mixed with others, the others first, then the audit ones without building.
+    if [[ ${#extra[@]} -eq ${#repeat_flags[@]} ]]; then
+        plan="Audit"
+        run_tests "test-$plan" "$action" ${parallel[@]+"${parallel[@]}"} "${audit_ids[@]}" ${extra[@]+"${extra[@]}"}
+        exit "$status"
+    fi
+    run_tests "test-$plan" "$action" ${parallel[@]+"${parallel[@]}"} "${extra[@]}"
+    plan="Audit"
+    run_tests "test-$plan" test-without-building ${parallel[@]+"${parallel[@]}"} "${audit_ids[@]}" ${repeat_flags[@]+"${repeat_flags[@]}"}
+    exit "$status"
+fi
 if [[ "$mode" == ui ]]; then extra+=(-only-testing:BelloHubUITests); fi
 run_tests "test-$plan" "$action" ${parallel[@]+"${parallel[@]}"} ${extra[@]+"${extra[@]}"}
 exit "$status"

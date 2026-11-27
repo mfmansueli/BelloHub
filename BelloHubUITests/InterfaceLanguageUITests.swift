@@ -50,16 +50,16 @@ final class InterfaceLanguageUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiBiometrics", "successOnce"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5), file: file, line: line)
         openLanguageRegion(app)
-        XCTAssertTrue(app.staticTexts["App language"].waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.staticTexts["App language"].waitToExist(timeout: 5), file: file, line: line)
 
         // The screen that is open follows at once.
         app.buttons["languageRegion.appLanguageMenu"].firstMatch.tap()
         let item = app.buttons[expected.menuItem].firstMatch
-        XCTAssertTrue(item.waitForExistence(timeout: 5), "no menu item \(expected.menuItem)", file: file, line: line)
+        XCTAssertTrue(item.waitToExist(timeout: 5), "no menu item \(expected.menuItem)", file: file, line: line)
         item.tap()
-        XCTAssertTrue(app.staticTexts[expected.appLanguageSection].waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(app.staticTexts[expected.appLanguageSection].waitToExist(timeout: 5), file: file, line: line)
         XCTAssertTrue(app.staticTexts[expected.screenTitle].exists || app.navigationBars[expected.screenTitle].exists,
                       "title not in the new language", file: file, line: line)
         XCTAssertEqual(app.tab(0).label, expected.firstTab, file: file, line: line)
@@ -69,7 +69,7 @@ final class InterfaceLanguageUITests: XCTestCase {
         app.bringIntoView(app.buttons["more.lockNowButton"])
         app.tapButton("more.lockNowButton", file: file, line: line)
         let locked = app.staticTexts["locked.title"]
-        XCTAssertTrue(locked.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(locked.waitToExist(timeout: 5), file: file, line: line)
         XCTAssertEqual(locked.label, expected.locked, file: file, line: line)
         app.terminate()
 
@@ -79,13 +79,13 @@ final class InterfaceLanguageUITests: XCTestCase {
             locale: "en", arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"]
         )
         let relaunchedLock = second.staticTexts["locked.title"]
-        XCTAssertTrue(relaunchedLock.waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(relaunchedLock.waitToExist(timeout: 5), file: file, line: line)
         XCTAssertEqual(relaunchedLock.label, expected.locked, file: file, line: line)
         second.tapButton("locked.unlockButton", file: file, line: line)
-        XCTAssertTrue(second.staticTexts["home.greeting"].waitForExistence(timeout: 5), file: file, line: line)
+        XCTAssertTrue(second.staticTexts["home.greeting"].waitToExist(timeout: 5), file: file, line: line)
         XCTAssertEqual(second.tab(0).label, expected.firstTab, file: file, line: line)
         openLanguageRegion(second)
-        XCTAssertTrue(second.staticTexts[expected.appLanguageSection].waitForExistence(timeout: 5),
+        XCTAssertTrue(second.staticTexts[expected.appLanguageSection].waitToExist(timeout: 5),
                       file: file, line: line)
     }
 

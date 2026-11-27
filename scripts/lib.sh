@@ -152,7 +152,7 @@ acquire_lock() {
 # Xcode 27 sometimes keeps `xcodebuild test` alive for minutes after the tests have finished (nothing is
 # running; the process sits idle). A watchdog stops it once the log shows the test run is complete and has not
 # grown for 30 seconds, and takes the verdict from the log, so a finished run never blocks the next one.
-# The filtered summary is printed when the run ends, not live.
+# The filtered summary is printed when the run ends; while it runs, test-progress.py reports the count and the ETA.
 run_xcodebuild() {
     local name="$1"
     shift
@@ -166,9 +166,23 @@ run_xcodebuild() {
         -derivedDataPath "$DERIVED_DATA" \
         -clonedSourcePackagesDirPath "$PACKAGES" > "$LAST_LOG" 2>&1 &
     local build_pid=$!
+    # Live progress (SPD-1): how many tests will run and the time they took last; then build/logs/progress.txt every
+    # 15 s and a line here every 5 minutes ("<done>/<total> tests, <failed> failed, elapsed, ETA").
+    local progress="$ROOT/scripts/test-progress.py"
+    python3 "$progress" start "$LAST_LOG" "$@" || true
+    local next_note=$((SECONDS + 15)) next_line=$((SECONDS + 300))
 
     local last_size=-1 idle_since=$SECONDS size hung=0
     while kill -0 "$build_pid" 2>/dev/null; do
+        if (( SECONDS >= next_note )); then
+            if (( SECONDS >= next_line )); then
+                python3 "$progress" update "$LAST_LOG" --print || true
+                next_line=$((SECONDS + 300))
+            else
+                python3 "$progress" update "$LAST_LOG" || true
+            fi
+            next_note=$((SECONDS + 15))
+        fi
         size="$(wc -c < "$LAST_LOG" | tr -d ' ')"
         if [[ "$size" != "$last_size" ]]; then
             last_size="$size"
@@ -183,6 +197,7 @@ run_xcodebuild() {
 
     local status=0
     wait "$build_pid" 2>/dev/null || status=$?
+    python3 "$progress" record "$LAST_LOG" || true
     if [[ "$hung" == 1 ]]; then
         # A Swift Testing test that started and never ended (a stuck await) is a failure, not a quiet success (QA-01).
         local started ended
@@ -235,21 +250,36 @@ for failure in d.get("testFailures", []):
     ls -1dt "$RESULTS_DIR"/*.xcresult 2>/dev/null | tail -n +11 | while read -r old; do rm -rf "$old"; done
 }
 
-# relaunches <log>: fails when a test process was started again in the middle of a run. A test past its time allowance
-# makes Xcode kill the whole process; the tests still waiting in it never run and are counted nowhere (the CueStudio
-# scripts lost a third of their unit tests that way for two weeks, under a summary with one failure).
+# relaunches <log>: fails when a test process crashed or ran past its time allowance in the middle of a run. Xcode then
+# kills the whole process and says "Restarting after unexpected exit, crash, or test timeout"; the tests still waiting
+# in it may never run and be counted nowhere (the CueStudio scripts lost a third of their unit tests that way for two
+# weeks, under a summary with one failure). A UI test stopped by a failure (continueAfterFailure = false, a tap on an
+# element that is not there) also makes Xcode start a new runner on that clone, without that line: every test still runs
+# and is counted, so that one is only reported (SPD-1: the Full run of 2026-11-27 had 4 of them and all 271 tests ran).
 relaunches() {
     [[ -f "$1" ]] || return 0
     python3 - "$1" <<'PY'
 import re, sys
-processes = {}
+last_test = {}
+restarts_after_failure = []
+crashes = 0
 for line in open(sys.argv[1], errors="replace"):
+    if "Restarting after unexpected exit, crash, or test timeout" in line:
+        crashes += 1
     for name, pid in re.findall(r" on '(.+?) \((\d+)\)'", line):
-        processes.setdefault(name, set()).add(pid)
-again = {name: pids for name, pids in processes.items() if len(pids) > 1}
-for name, pids in again.items():
-    print("error: the test process on %s was started %d times: a test ran past its time allowance and Xcode killed it." % (name, len(pids)))
-    print("  The tests waiting in it never ran and are not in the counts above. Fix the test that ran out of time.")
-sys.exit(1 if again else 0)
+        before = last_test.get(name)
+        if before and before[0] != pid:
+            restarts_after_failure.append((name, before[1], before[2]))
+        case = re.search(r"Test case '(.+?)' (passed|failed|skipped)", line)
+        last_test[name] = (pid, case.group(1), case.group(2)) if case else (pid, *(before[1:] if before else ("?", "?")))
+for name, test, result in restarts_after_failure:
+    if result == "failed":
+        print("note: %s started a new test runner after %s stopped on a failure; no test was lost." % (name, test))
+    else:
+        print("warning: %s started a new test runner after %s %s; check that every test is in the counts." % (name, test, result))
+if crashes:
+    print("error: a test process crashed or ran past its time allowance %d time(s) and Xcode killed it." % crashes)
+    print("  Tests waiting in it may never have run and are not in the counts above. Find the test in the log and fix it.")
+sys.exit(1 if crashes else 0)
 PY
 }

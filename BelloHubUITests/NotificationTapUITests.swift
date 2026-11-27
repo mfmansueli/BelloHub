@@ -18,6 +18,6 @@ final class NotificationTapUITests: XCTestCase {
             arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures", "-uiNotificationTap", "waitlist"]
         )
 
-        XCTAssertTrue(app.element("waitlist.openTime").waitForExistence(timeout: 10), "the waitlist did not open")
+        XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 10), "the waitlist did not open")
     }
 }

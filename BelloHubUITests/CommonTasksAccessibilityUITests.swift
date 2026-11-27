@@ -11,7 +11,7 @@ import XCTest
 /// Differentiate Without Color, Increase Contrast, Reduce Motion and Dark Mode (`SupportFiles/LaunchOptions.swift`;
 /// what each hook changes belongs to the DesignSystem slice, AX-D). Each task uses only what Voice Control, Switch
 /// Control and AssistiveTouch with Dwell can do: taps, typing, menus and scrolling, never a swipe action, a drag or a
-/// long press. Slow, so it runs in the Full plan (in `en`; `ar` weekly with `TEST_RUNNER_AUDIT_LOCALES=ar`) and is
+/// long press. Slow, so it runs in the Audit plan (in `en`; `ar` weekly with `TEST_RUNNER_AUDIT_LOCALES=ar`) and is
 /// skipped by UISmoke. `TEST_RUNNER_AUDIT_HOOKS=-uiBoldText,-uiDark` narrows the settings while iterating.
 @MainActor
 final class CommonTasksAccessibilityUITests: XCTestCase {
@@ -37,16 +37,16 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
     func testTodayAndAVisit() {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "onboarded", "-uiHome"], hook: hook)
-            XCTAssertTrue(app.element("home.next").waitForExistence(timeout: 15), "\(name(hook)): no next visit")
+            XCTAssertTrue(app.element("home.next").waitToExist(timeout: 15), "\(name(hook)): no next visit")
             app.scrollToAndTap(prefix: "home.visit.")
-            XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 8), "\(name(hook)): no visit")
+            XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 8), "\(name(hook)): no visit")
             app.goBack()
             app.openCalendarTab()
             let modes = app.segmentedControls["calendar.modePicker"]
-            XCTAssertTrue(modes.waitForExistence(timeout: 5), "\(name(hook)): no day and week")
+            XCTAssertTrue(modes.waitToExist(timeout: 5), "\(name(hook)): no day and week")
             modes.buttons.element(boundBy: 1).tap()
             modes.buttons.element(boundBy: 0).tap()
-            XCTAssertTrue(app.calendarSlots.firstMatch.waitForExistence(timeout: 5), "\(name(hook)): no day")
+            XCTAssertTrue(app.calendarSlots.firstMatch.waitToExist(timeout: 5), "\(name(hook)): no day")
             app.terminate()
         }
     }
@@ -55,20 +55,20 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
     func testANewAppointment() {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "clients", "-uiCalendar"], hook: hook)
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 15), "\(name(hook)): no Home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 15), "\(name(hook)): no Home")
             app.openCalendarTab()
             guard let slot = app.firstTappableSlot() else {
                 XCTFail("\(name(hook)): no free hour")
                 return
             }
             slot.tap()
-            XCTAssertTrue(app.element("newAppointment.confirmButton").waitForExistence(timeout: 5), name(hook))
+            XCTAssertTrue(app.element("newAppointment.confirmButton").waitToExist(timeout: 5), name(hook))
             app.tapButton("newAppointment.client.0")
             app.tapButton("newAppointment.service.0")
             app.tapButton("newAppointment.confirmButton")
-            XCTAssertTrue(app.element("newAppointment.booked.title").waitForExistence(timeout: 8), name(hook))
+            XCTAssertTrue(app.element("newAppointment.booked.title").waitToExist(timeout: 8), name(hook))
             app.tapButton("newAppointment.booked.doneButton")
-            XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 8), "\(name(hook)): not booked")
+            XCTAssertTrue(app.calendarVisits.firstMatch.waitToExist(timeout: 8), "\(name(hook)): not booked")
             app.terminate()
         }
     }
@@ -78,28 +78,28 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "appointments", "-uiRoute", "appointments"], hook: hook)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20), name(hook))
+            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.rescheduleButton")
-            XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 8), "\(name(hook)): no move")
+            XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 8), "\(name(hook)): no move")
             app.chips(prefix: "reschedule.slot.").last?.tap()
             app.tapButton("reschedule.confirmButton")
-            XCTAssertTrue(app.element("reschedule.done").waitForExistence(timeout: 8), "\(name(hook)): not moved")
+            XCTAssertTrue(app.element("reschedule.done").waitToExist(timeout: 8), "\(name(hook)): not moved")
             app.tapButton("reschedule.done.backButton")
 
             app.scrollToAndTap("appointment.cancelButton")
-            XCTAssertTrue(app.element("cancelAppointment.form").waitForExistence(timeout: 8), name(hook))
+            XCTAssertTrue(app.element("cancelAppointment.form").waitToExist(timeout: 8), name(hook))
             app.tapButton("cancelAppointment.confirmButton")
-            XCTAssertTrue(app.element("cancelAppointment.done").waitForExistence(timeout: 10), name(hook))
+            XCTAssertTrue(app.element("cancelAppointment.done").waitToExist(timeout: 10), name(hook))
             app.tapButton("cancelAppointment.doneButton")
             app.goBack()
 
             app.tapButton("debugAppointments.missed")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20), name(hook))
+            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), name(hook))
             app.scrollToAndTap("appointment.noShowButton")
             app.tapButton("noShowMark.confirmButton")
-            XCTAssertTrue(app.element("noShowMark.done").waitForExistence(timeout: 10), "\(name(hook)): no-show")
+            XCTAssertTrue(app.element("noShowMark.done").waitToExist(timeout: 10), "\(name(hook)): no-show")
             app.tapButton("noShowMark.doneButton")
-            XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitForExistence(timeout: 8), name(hook))
+            XCTAssertTrue(app.staticTexts["appointment.statusChip"].waitToExist(timeout: 8), name(hook))
             app.terminate()
         }
     }
@@ -108,22 +108,22 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
     func testAClientAddedFoundAndEdited() {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "onboarded"], hook: hook)
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 15), "\(name(hook)): no Home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 15), "\(name(hook)): no Home")
             app.openClientsTab()
             app.tapButton("clients.addButton")
             app.type("Ana Costa", intoField: "newClient.nameField")
             app.type("11981234410", intoField: "newClient.phoneField")
             app.type("11981234410", intoField: "newClient.confirmPhoneField")
             app.tapButton("newClient.saveButton")
-            XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 8), name(hook))
+            XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 8), name(hook))
             app.goBack()
             let row = app.clientRows.firstMatch
-            XCTAssertTrue(row.waitForExistence(timeout: 8), "\(name(hook)): not in the list")
+            XCTAssertTrue(row.waitToExist(timeout: 8), "\(name(hook)): not in the list")
             row.tap()
             app.tapButton("clientProfile.editAction")
             app.replaceText(inField: "clientEdit.nameField", with: "Ana Maria Costa")
             app.tapButton("clientEdit.saveButton")
-            XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 8), name(hook))
+            XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 8), name(hook))
             XCTAssertEqual(app.staticTexts["clientProfile.name"].label, "Ana Maria Costa", name(hook))
             app.terminate()
         }
@@ -134,14 +134,14 @@ final class CommonTasksAccessibilityUITests: XCTestCase {
         for hook in Self.hooks {
             let app = launch(["-uiSeed", "onboarded", "-uiInbox", "fixtures"], hook: hook)
             app.openAlertsTab()
-            XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 15), name(hook))
+            XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), name(hook))
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
             app.tapButton("bookingRequest.acceptButton")
-            XCTAssertTrue(app.element("bookingRequest.outcome").waitForExistence(timeout: 10), "\(name(hook)): answer")
+            XCTAssertTrue(app.element("bookingRequest.outcome").waitToExist(timeout: 10), "\(name(hook)): answer")
             app.goBack()
-            XCTAssertTrue(app.element("alerts.subtitle").waitForExistence(timeout: 5), name(hook))
+            XCTAssertTrue(app.element("alerts.subtitle").waitToExist(timeout: 5), name(hook))
             app.scrollToAndTap(prefix: "alerts.waitlist.action")
-            XCTAssertTrue(app.element("waitlist.openTime").waitForExistence(timeout: 8), "\(name(hook)): no offer")
+            XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 8), "\(name(hook)): no offer")
             app.tapButton("waitlist.offer.wl-paula")
             XCTAssertTrue(app.waitUntilGone(app.buttons["waitlist.offer.wl-paula"], timeout: 8), name(hook))
             app.terminate()

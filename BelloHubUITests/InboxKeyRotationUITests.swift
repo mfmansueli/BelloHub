@@ -17,7 +17,7 @@ final class InboxKeyRotationUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiOnline", "fake"])
         app.openMoreRow("more.privacyRow")
         let keyRow = app.element("privacy.inboxKeyRow")
-        XCTAssertTrue(keyRow.waitForExistence(timeout: 5), "no form key on Privacy")
+        XCTAssertTrue(keyRow.waitToExist(timeout: 5), "no form key on Privacy")
         let keyBefore = keyRow.label
 
         let replaceRow = app.buttons["privacy.replaceInboxKeyRow"]
@@ -26,10 +26,10 @@ final class InboxKeyRotationUITests: XCTestCase {
         replaceRow.tap()
         // A confirmation dialog button reports itself twice (the action and its label), so take the first.
         let confirm = app.buttons["privacy.replaceInboxKeyConfirmButton"].firstMatch
-        XCTAssertTrue(confirm.waitForExistence(timeout: 5), "the replacement was not asked first")
+        XCTAssertTrue(confirm.waitToExist(timeout: 5), "the replacement was not asked first")
         confirm.tap()
 
-        XCTAssertTrue(app.element("privacy.replaceInboxKeyDone").waitForExistence(timeout: 10), "no done line")
+        XCTAssertTrue(app.element("privacy.replaceInboxKeyDone").waitToExist(timeout: 10), "no done line")
         XCTAssertFalse(app.element("privacy.replaceInboxKeyError").exists)
         XCTAssertTrue(waitUntil { keyRow.label != keyBefore }, "the form key Privacy shows did not change")
     }
