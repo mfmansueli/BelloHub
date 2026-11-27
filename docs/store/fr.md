@@ -1,76 +1,125 @@
 # App Store metadata: Français (`fr`)
 
-App Store Connect localization: **French**. Markets: France, Belgique, Suisse romande.
-Draft for H14 (S12). Copy rules: `docs/06-PRIVACY-SECURITY.md` section 12; terms follow `docs/strings/glossary.csv`.
-Generated and length-checked together with the other localizations (see `README.md` in this folder).
+App Store Connect localization: **French (France)**. Markets: France, Belgique, Suisse romande, Luxembourg (wave 3, D65).
+Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
+State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
+backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
 |---|---|---|
-| Name | Bello Hub : RDV et Clients | 26 / 30 |
-| Subtitle | Agenda et fiches clients | 24 / 30 |
-| Keywords | esthéticienne,coiffeuse,ongles,cils,sourcils,barbier,maquillage permanent,prise de rendez-vous | 94 / 100 |
-| Promotional text | Vos clientes réservent depuis un lien, dans n'importe quel navigateur. Vous gardez chaque visite, photo et fiche santé dans un dossier privé sur votre iPhone. | 158 / 170 |
+| Name | Bello Hub : RDV et clients | 26 / 30 |
+| Subtitle | Agenda et dossiers clients | 26 / 30 |
+| Keywords | esthétique,institut,coiffure,ongles,cils,sourcils,barbier,maquillage permanent,massage,rendez-vous | 98 / 100 |
+| Promotional text | « Une dispo demain ? » Désormais, il suffit d'envoyer votre lien. Vos clients réservent en ligne, et chaque rendez-vous, photo et note reste privé sur votre iPhone. | 164 / 170 |
 
-## Description (2705 / 4000)
+## Description (3706 / 4000)
 
 ```text
-Vous n'êtes plus seule. Bello Hub, à vos côtés à chaque étape.
+Bello Hub, à vos côtés à chaque étape.
 
-Bello Hub est l'agenda et le fichier clients des indépendantes de la beauté et de l'esthétique : esthéticiennes, coiffeuses, prothésistes ongulaires, techniciennes cils et sourcils, barbiers, tatoueuses et dermographes, masseuses.
+« Une dispo demain ? » arrive pile quand vous avez les mains prises. Un client fidèle vous parle d'une allergie à garder en tête dans six semaines. Bello Hub répond au premier message avec votre lien de réservation et vous remet le second sous les yeux au prochain rendez-vous.
 
-VOTRE AGENDA
-• Vue jour et semaine de vos rendez-vous, plages bloquées et créneaux libres
-• Vos horaires, pauses, jours de repos et temps entre deux rendez-vous, réglés une fois pour toutes
-• Des messages WhatsApp prêts pour les rappels et les suivis : vous n'avez qu'à appuyer sur envoyer
+Pour la beauté et l'esthétique en indépendant : esthétique, coiffure, ongles, cils et sourcils, maquillage, barbier, tatouage et maquillage permanent, massage. En institut, en salon ou à domicile.
 
-UN LIEN DE RÉSERVATION POUR VOS CLIENTES
-• Vos clientes réservent depuis votre lien dans n'importe quel navigateur, sur n'importe quel téléphone ou ordinateur, sans app ni mot de passe
-• Vous décidez : réservation immédiate ou après votre accord, règles d'annulation, délai de prévenance et horizon de réservation
-• La liste d'attente propose le créneau libéré aux personnes qui attendent, et la protection contre les absences gère celles qui manquent à nouveau
-• Partagez le lien ou son QR code là où vos clientes vous trouvent
+VOTRE JOURNÉE EN UN COUP D'ŒIL
+• Les rendez-vous du jour, les demandes à traiter et les rappels à envoyer, sur l'Accueil
+• Agenda du jour et de la semaine avec vos créneaux libres ; horaires, pauses et jours de repos réglés une fois
+• Rappels prêts la veille : chacun ouvre WhatsApp avec le texte écrit, il ne reste qu'à appuyer sur Envoyer
+• Vos rendez-vous aussi dans Calendrier Apple, noms masqués si vous préférez
+• Un rendez-vous marqué terminé par erreur ? Touchez Annuler
 
-UN DOSSIER QUI SE SOUVIENT DE TOUT
-• Historique des visites, notes et habitudes de chaque cliente
-• Photos avant et après prises dans l'app, jamais mélangées à votre pellicule
-• La fiche santé que la cliente remplit avant la visite, et le statut de chaque consentement
-• La fiche de soin se verrouille 24 heures après la visite ; les changements suivants sont gardés comme corrections
-• Des suivis selon l'intervalle de chaque prestation, et la liste des clientes sans retour récent
-• Exportez la fiche d'une cliente en PDF, et toutes vos données quand vous le souhaitez
+UN LIEN QUI PREND LES RÉSERVATIONS PENDANT QUE VOUS TRAVAILLEZ
+• Vos clients réservent depuis votre lien, dans n'importe quel navigateur : sans app, sans mot de passe
+• Réservation directe ou sur validation, avec vos propres règles d'annulation
+• Confirmation par e-mail et rappel la veille
+• Liste d'attente pour les créneaux libérés, et protection contre les rendez-vous manqués avec la limite que vous fixez
+• Partagez le lien ou son QR code partout où vos clients vous cherchent
 
-CONFIDENTIEL PAR CONCEPTION
-• Vos dossiers restent sur votre iPhone et dans votre iCloud, chiffrés par l'app
-• La fiche santé est scellée dans le navigateur de la cliente : Bello Hub ne peut pas la lire
-• Verrouillage par Face ID et clé de récupération de 12 mots
-• Pas de publicité, pas de pistage, pas d'outil d'analyse
+UN DOSSIER QUI SE SOUVIENT DE CHAQUE CLIENT
+• Avant de commencer : ce que vous avez noté, comme une allergie, et le dernier rendez-vous, sur un seul écran
+• Historique des rendez-vous, notes, habitudes et programmes de soins
+• Photos avant et après rangées avec le rendez-vous, jamais dans votre pellicule
+• Fiche santé remplie avant le rendez-vous, qui arrive scellée sur votre iPhone
+• La fiche de soin reste modifiable 24 heures ; ensuite, les changements s'ajoutent en corrections datées
+• Relances selon l'intervalle de chaque prestation, et les clients sans retour récent
+• Importez depuis vos contacts ou un tableur ; exportez un dossier en PDF, ou toutes vos données
 
-PAS D'ARGENT AU MILIEU
-Bello Hub n'encaisse aucun paiement et n'émet aucune facture. Le prix est une information facultative de vos prestations.
+LA CONFIDENTIALITÉ DÈS LA CONCEPTION
+• Vos dossiers restent sur votre iPhone, chiffrés par l'app. Bello Hub n'en garde aucune copie dans iCloud ; ils passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone
+• La fiche santé est scellée dans le navigateur du client : Bello Hub ne peut pas la lire
+• Verrouillage Face ID ; l'écran verrouillé n'affiche jamais le nom d'un client
+• Pas de pub, pas de pistage, pas de mesure d'audience
+• Bello Hub organise ce que vous notez. Il ne donne jamais d'avis médical
+
+POUR CHAQUE FAÇON D'UTILISER L'IPHONE
+VoiceOver avec rotors, Contrôle vocal, les plus grandes tailles de texte, Texte en gras, Augmenter le contraste, Afficher les contours, Réduire les animations et Mode sombre.
+
+AUCUN ENCAISSEMENT
+Bello Hub n'encaisse aucun paiement et n'émet aucune facture. Afficher vos tarifs est facultatif.
 
 BELLO HUB PRO
-Vos 10 premières clientes sont gratuites. Pour en enregistrer davantage, choisissez Bello Hub Pro, au mois ou à l'année. Le paiement est débité de votre compte Apple à la confirmation de l'achat. L'abonnement se renouvelle automatiquement, sauf si vous désactivez le renouvellement au moins 24 heures avant la fin de la période en cours. Gérez-le ou résiliez-le dans les réglages de votre compte App Store.
+Vos 10 premiers dossiers clients sont gratuits ; les clients supprimés comptent aussi. Ensuite, Bello Hub Pro, mensuel ou annuel, supprime la limite, et rien de ce que vous avez déjà n'est jamais bloqué. Le paiement est débité de votre compte Apple à la confirmation de l'achat. L'abonnement se renouvelle automatiquement, sauf si vous le désactivez au moins 24 heures avant la fin de la période en cours. Gérez-le ou résiliez-le dans les réglages de votre compte App Store.
 
+Aide : https://bellohub.app/help
+Accessibilité : https://bellohub.app/accessibility
 Conditions d'utilisation : https://bellohub.app/terms
 Politique de confidentialité : https://bellohub.app/privacy
 ```
 
-## What's new in 1.0 (197 / 4000)
+## What's new in 1.0 (317 / 4000)
+
+App Store Connect does not ask for release notes on a first version; keep this for the first update's notes or the launch e-mail.
 
 ```text
-Bienvenue dans Bello Hub. Cette première version apporte votre agenda, un lien de réservation pour vos clientes, des dossiers avec photos avant et après, des fiches santé scellées et Bello Hub Pro.
+Bienvenue dans Bello Hub. Cette première version réunit votre agenda, un lien de réservation que vos clients ouvrent dans n'importe quel navigateur, un dossier privé pour chaque client avec photos avant et après, la fiche santé remplie avant le rendez-vous et Bello Hub Pro une fois vos 10 dossiers gratuits utilisés.
 ```
 
-## TestFlight: what to test (1120 / 4000)
+## TestFlight: what to test (1878 / 4000)
 
 ```text
-Merci de tester Bello Hub. Essayez ces étapes, dans cet ordre, et dites-nous où vous avez hésité :
+Merci de tester Bello Hub. Suivez ces étapes dans l'ordre et dites-nous où vous avez hésité ou ce que vous attendiez :
 
-1. Connectez-vous avec Apple et terminez la configuration : métier, région, prestations et horaires.
-2. Passez en ligne depuis Plus > Page de réservation, ouvrez votre lien dans Safari (ou sur un autre téléphone) et réservez comme une cliente.
-3. Acceptez ou refusez une demande de réservation dans Alertes ; essayez une demande de déplacement et la liste d'attente.
-4. Ajoutez une cliente, prenez des photos avant et après, enregistrez une visite et consultez la fiche santé.
-5. Activez le verrouillage par Face ID et enregistrez votre clé de récupération.
-6. Après la 10e cliente, abonnez-vous à Bello Hub Pro avec votre compte Sandbox (les achats dans TestFlight ne sont pas débités).
-7. À la fin : Plus > Compte > Supprimer le compte efface votre compte et ses données sur le serveur.
+1. Connectez-vous avec Apple et terminez la configuration : votre métier, votre région, vos prestations et vos horaires.
+2. Dans Plus > Page de réservation, choisissez votre adresse et touchez Passer en ligne. Ouvrez votre lien (bellohub.app/votre-nom) dans Safari ou sur un autre téléphone et réservez comme un client : un code arrive d'abord par e-mail, puis la confirmation.
+3. Dans Alertes, acceptez ou refusez une demande de réservation. Essayez une demande de déplacement et la liste d'attente.
+4. Ajoutez un client à la main ou depuis vos contacts. Depuis son dossier, touchez Envoyer la fiche santé, remplissez-la comme le client et regardez-la arriver dans Alertes.
+5. Ouvrez le rendez-vous : consultez Avant de commencer, prenez des photos avant et après et enregistrez la fiche de soin. Marquez-le terminé, puis touchez Annuler.
+6. Activez le Verrouillage Face ID dans Plus > Confidentialité et sécurité, et Calendrier Apple dans Plus > Intégrations.
+7. Après votre 10e client, abonnez-vous à Bello Hub Pro avec votre compte Sandbox (les achats TestFlight ne sont pas facturés).
+8. Si vous utilisez VoiceOver, Contrôle vocal ou un grand texte, faites une journée normale avec et dites-nous ce qui vous a gêné.
+9. Pour finir : Plus > Compte > Supprimer le compte supprime votre compte et ses données sur le serveur.
 
-Limites connues de cette version : le lien de réservation utilise une adresse de prévisualisation ; les notes vocales ne sont pas dans cette version ; les messages ouvrent WhatsApp avec le texte prêt et c'est vous qui les envoyez.
+Bon à savoir sur cette version :
+• La connexion se fait uniquement avec Apple.
+• Vos dossiers restent sur cet iPhone et dans sa sauvegarde. Cette version ne synchronise pas avec iCloud.
+• Les messages ouvrent WhatsApp avec le texte prêt ; c'est vous qui les envoyez.
+• Les notes vocales et l'IA ne font pas partie de cette version.
+• Les e-mails de réservation partent de agenda@mail.bellohub.app. S'il en manque un, dites-le-nous.
 ```
+
+## Bello Hub Pro (subscription localization)
+
+No free trial and no introductory offer (D33, D42): the first 10 client registrations are free, then the plan.
+
+| Field | Text | Length |
+|---|---|---|
+| Group display name | Bello Hub Pro | 13 / 30 |
+| Monthly: display name | Mensuel | 7 / 30 |
+| Yearly: display name | Annuel | 6 / 30 |
+| Description (both plans) | Dossiers clients illimités | 26 / 45 |
+
+## Screenshot captions
+
+One line over each screenshot, in this order. The raw screens come from `LocalizationScreenshotUITests`
+(`<localization>-<screen>.png`); number 7 needs a Before you start capture the test does not take yet (ST-02).
+
+| # | Screen | Caption | Length |
+|---|---|---|---|
+| 1 | booking-page | « Une dispo demain ? » Envoyez votre lien. | 42 |
+| 2 | booking-request | Des réservations à toute heure. Vous décidez. | 45 |
+| 3 | home | Votre journée en un coup d'œil | 30 |
+| 4 | calendar (week) | Chaque rendez-vous, chaque créneau libre | 40 |
+| 5 | client | Souvenez-vous de chaque client | 30 |
+| 6 | privacy | Vos dossiers restent sur votre iPhone | 37 |
+| 7 | before you start (new capture) | Ce que vous avez noté, avant de commencer | 41 |
