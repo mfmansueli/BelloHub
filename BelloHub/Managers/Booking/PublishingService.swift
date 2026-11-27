@@ -11,22 +11,18 @@ import Observation
 /// `@Environment(PublishingService.self)`.
 ///
 /// Rules it keeps:
-/// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to her
-/// page
-///   is published by itself, a moment after she stops editing (debounced), one publish at a time (queued), and only
-/// when
-///   the payload differs from what the server already has (idempotent).
+/// - **She decides.** Nothing is published until she taps "Go online" (`goOnline()`); after that every change to
+///   her page is published by itself, a moment after she stops editing (debounced), one publish at a time (queued),
+///   and only when the payload differs from what the server already has (idempotent).
 /// - **Honest offline.** A failed publish never pretends. The state says what failed (`PublishFailure`), the page on
-/// the
-///   server stays as it was, and a retryable failure is tried again by itself after a growing pause, or at once with
-///   `retry()`.
+///   the server stays as it was, and a retryable failure is tried again by itself after a growing pause, or at once
+///   with `retry()`.
 /// - **Clinical data never travels.** The payloads come from `PublishPayloads`, which only knows the public page.
 /// - **Nothing outlives the session.** `clear()` runs on lock and sign-out; whether she is "online" is kept per user in
 ///   `UserDefaults` so a relaunch resumes publishing without asking again.
 ///
 /// There is no unpublish function on the server: `stop()` publishes the page as "not taking bookings" (D15's pause,
-/// with
-/// no return date) and stops publishing changes; `goOnline()` reverses it.
+/// with no return date) and stops publishing changes; `goOnline()` reverses it.
 @MainActor
 @Observable
 final class PublishingService {
@@ -35,6 +31,8 @@ final class PublishingService {
     private(set) var lastPublishedAt: Date?
     /// The server account, after the first `ensureAccount` of this session.
     private(set) var account: AccountInfo?
+    /// The failed publishes that carried her change (toasts.md S69), read by `PublishFailureToaster`.
+    let changeFailures = PublishChangeFailures()
 
     /// The booking server, shared with the screens that only need the address check.
     @ObservationIgnored let repository: any BookingRepository
@@ -135,6 +133,7 @@ final class PublishingService {
         keyMismatch = false
         servedGenerationChecked = false
         isDirty = false
+        changeFailures.reset()
         account = nil
         lastPublishedAt = nil
         state = .notOnline
@@ -172,6 +171,7 @@ final class PublishingService {
     func retryAsync() async {
         retryTask?.cancel()
         keyMismatch = false
+        changeFailures.rearm()
         await syncNow()
     }
 
@@ -262,6 +262,7 @@ final class PublishingService {
                 inputs, now: now(), previousServices: lastProfile?.profile.services ?? []
             )
             let availability = PublishPayloads.availability(inputs, now: now())
+            changeFailures.begin(profile, availability, confirmed: (lastProfile, lastAvailability))
             try await ensureAccountAndAddress(inputs)
             if try await adoptServedGeneration() {
                 // Her page already uses a later key of hers: build the page again with it.
@@ -281,6 +282,7 @@ final class PublishingService {
             isLive = true
             attempt = 0
             lastPublishedAt = now()
+            changeFailures.succeeded()
             if let reason = PublishPayloads.closedReason(inputs) {
                 state = .blocked(reason)
             } else {
@@ -295,6 +297,7 @@ final class PublishingService {
     private func fail(with failure: PublishFailure) {
         if failure == .keyMismatch { keyMismatch = true }
         state = .error(failure, wasOnline: isLive)
+        changeFailures.failed()
         if failure == .addressTaken { claimedSlug = nil }
         guard failure.isRetryable, wantsOnline else { return }
         let delay = retryDelays[min(attempt, retryDelays.count - 1)]

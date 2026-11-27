@@ -17,7 +17,8 @@ struct ClientWhatsAppSection: View {
             ListCard(dividerInset: 72) {
                 NavigationLink {
                     ClientWhatsAppView(
-                        editor: viewModel.editor, regionCode: viewModel.regionCode, signInPhone: signInPhone
+                        editor: viewModel.editor, regionCode: viewModel.regionCode, signInPhone: signInPhone,
+                        toasts: viewModel.toasts
                     )
                 } label: {
                     MoreRow(

@@ -18,10 +18,12 @@ struct ServicesContentView: View {
 
     init(
         repository: (any ServicesRepository)?, profile: ProfileService, locale: Locale,
-        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }
+        waitlist: @escaping @MainActor () -> [WaitlistRequest] = { [] }, toasts: ToastService? = nil
     ) {
         self.profile = profile
-        _viewModel = State(initialValue: ServicesViewModel(repository: repository, locale: locale, waitlist: waitlist))
+        _viewModel = State(initialValue: ServicesViewModel(
+            repository: repository, locale: locale, waitlist: waitlist, toasts: toasts
+        ))
     }
 
     var body: some View {
@@ -44,7 +46,8 @@ struct ServicesContentView: View {
                 message: { service in
                     ServiceDeletionText.message(
                         upcoming: viewModel.upcomingVisitCount(for: service),
-                        waiting: viewModel.waitingCount(for: service), locale: locale
+                        waiting: viewModel.waitingCount(for: service),
+                        upcomingUnknown: viewModel.upcomingVisitsUnknown, locale: locale
                     )
                 },
                 confirm: DeletionConfirm(title: "services.delete.confirm", identifier: "services.deleteConfirmButton"),

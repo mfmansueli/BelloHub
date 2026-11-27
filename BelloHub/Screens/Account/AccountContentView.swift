@@ -16,9 +16,12 @@ struct AccountContentView: View {
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
 
-    init(profile: ProfileService, account: AccountService, session: SessionService, onSignOut: @escaping () -> Void) {
+    init(
+        profile: ProfileService, account: AccountService, session: SessionService, toasts: ToastService? = nil,
+        onSignOut: @escaping () -> Void
+    ) {
         _viewModel = State(initialValue: AccountViewModel(
-            profile: profile, account: account, session: session, signOut: onSignOut
+            profile: profile, account: account, session: session, toasts: toasts, signOut: onSignOut
         ))
     }
 

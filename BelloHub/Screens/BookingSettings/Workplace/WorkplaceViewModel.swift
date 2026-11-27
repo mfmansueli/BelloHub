@@ -22,10 +22,14 @@ final class WorkplaceViewModel {
 
     let editor: BookingSetupEditor
     let businessRegion: String
+    /// The app's toasts; nil in previews and older tests. The Save label already says Saved, so the result is said to
+    /// VoiceOver only (S23); a failure stays in the notice of this form, which is still open.
+    private let toasts: ToastService?
 
-    init(editor: BookingSetupEditor, businessRegion: String) {
+    init(editor: BookingSetupEditor, businessRegion: String, toasts: ToastService? = nil) {
         self.editor = editor
         self.businessRegion = businessRegion
+        self.toasts = toasts
         let stored = editor.setup.location
         street = stored?.street ?? ""
         postalCode = stored?.postalCode ?? ""
@@ -91,7 +95,9 @@ final class WorkplaceViewModel {
         isSaving = true
         defer { isSaving = false }
         let location = draft
-        return await editor.apply { $0.location = location }
+        let saved = await editor.apply { $0.location = location }
+        if saved { toasts?.announce(BookingSettingsToast.workplaceSaved.message, haptic: true) }
+        return saved
     }
 
     func remove() {
@@ -109,6 +115,7 @@ final class WorkplaceViewModel {
             countryCode = businessRegion
             directions = ""
             visibility = .confirmedClients
+            toasts?.announce(BookingSettingsToast.workplaceRemoved.message, haptic: true)
         }
         return removed
     }

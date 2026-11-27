@@ -118,8 +118,15 @@ final class SubscriptionService: SubscriptionStatusProviding {
         return hasActivePlan ? .purchased : .nothingToRestore
     }
 
-    func manageSubscription() async {
-        await provider.showManageSubscriptions()
+    /// Opens the system's "Manage subscription" sheet. Returns false when it could not be shown.
+    @discardableResult
+    func manageSubscription() async -> Bool {
+        do {
+            try await provider.showManageSubscriptions()
+            return true
+        } catch {
+            return false
+        }
     }
 
     // MARK: - Private

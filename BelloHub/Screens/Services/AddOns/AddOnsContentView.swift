@@ -14,9 +14,11 @@ struct AddOnsContentView: View {
     @Environment(\.locale) private var locale
     private let profile: ProfileService
 
-    init(repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale) {
+    init(
+        repository: (any CatalogRepository)?, profile: ProfileService, locale: Locale, toasts: ToastService? = nil
+    ) {
         self.profile = profile
-        _viewModel = State(initialValue: AddOnsViewModel(repository: repository, locale: locale))
+        _viewModel = State(initialValue: AddOnsViewModel(repository: repository, locale: locale, toasts: toasts))
     }
 
     var body: some View {

@@ -10,12 +10,13 @@ import SwiftUI
 struct AddOnsView: View {
     @Environment(VaultService.self) private var vault
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
     @Environment(\.locale) private var locale
 
     init() {}
 
     var body: some View {
-        AddOnsContentView(repository: vault.repository, profile: profile, locale: locale)
+        AddOnsContentView(repository: vault.repository, profile: profile, locale: locale, toasts: toasts)
     }
 }
 
@@ -25,5 +26,6 @@ struct AddOnsView: View {
     return NavigationStack { AddOnsView() }
         .environment(vault)
         .environment(ProfileService(vault: vault))
+        .environment(ToastService())
 }
 #endif

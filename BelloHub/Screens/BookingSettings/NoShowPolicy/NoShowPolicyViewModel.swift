@@ -14,9 +14,15 @@ import Observation
 final class NoShowPolicyViewModel {
     let editor: BookingSetupEditor
     private let ruleText: PolicyRuleText
+    /// The app's toasts: a failed save says so with Try again. Nil in previews and older tests (the notice stays).
+    private let toasts: ToastService?
 
-    init(editor: BookingSetupEditor, localization: AppLocalization, professionalName: String) {
+    init(
+        editor: BookingSetupEditor, localization: AppLocalization, professionalName: String,
+        toasts: ToastService? = nil
+    ) {
         self.editor = editor
+        self.toasts = toasts
         ruleText = PolicyRuleText(localization: localization, professionalName: professionalName)
     }
 
@@ -65,6 +71,6 @@ final class NoShowPolicyViewModel {
     // MARK: - Private
 
     private func change(_ edit: @escaping (inout BookingSetup) -> Void) {
-        Task { await editor.apply(edit) }
+        Task { await editor.autosave(edit, toasts: toasts) }
     }
 }

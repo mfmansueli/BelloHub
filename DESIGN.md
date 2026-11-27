@@ -1249,6 +1249,51 @@ The two pillars, agenda and Client Records, now meet on every screen where a vis
 - **Visits to close, Mark completed, No-show and their Undo** look the same; for a visit from her link they now reach
   the booking page too (`closeBookingByOwner`, JOURNEY-04), through the outbound queue like her other link changes.
 
+### Settings and account toasts, wave 5 (w5-ts5, 2026-11-26, `docs/agent-notes/w5-ts5.md`)
+
+Toast T5 (docs/plans/toasts.md S01-S69). The pattern every settings screen follows: a sheet that closes says what
+was kept (`showOnReturn`, the sheet has `.toastHost(inPresentation: true)` so the pill lands on the list); a change
+the screen shows in place is only announced to VoiceOver with the success haptic; an autosave control (switch, picker,
+rule) that fails goes back and shows "Couldn't save that change" with Try again, which applies the same value again
+(`ToastService.showSaveFailed`, shared words in `Models/Feedback/SettingsToastText`), instead of the notice at the top
+of a list she may have scrolled away from. Previews and tests without a toast service keep the old notice.
+
+- **Availability (6.5)**: "Hours saved", "Break saved", "Day off saved" after the sheet; "Break deleted" and "Day off
+  deleted" from their sheet with **Undo** (the same break back in its place, the same day off again); a swiped day off
+  was confirmed, so no Undo. A failed save keeps the sheet open with its problem toast. The closing-hours review
+  closes only when the hours were saved ("Hours saved · booked visits stay"; "Couldn't save your hours" otherwise).
+  When her booked visits cannot be read, the change is not saved blind: "Couldn't check your booked visits", Try again.
+- **Services (6.1) and Add-ons (6.3)**: "Service saved" / "Add-on saved" after the form; a confirmed delete says
+  "Service deleted" ("· booked visits stay" when visits use it) or "Add-on deleted", no Undo. List switches, drags and
+  deletes that fail are problem toasts with Try again; inside the form the error stays in the form. The delete dialog
+  says "We couldn't check your booked visits…" when the count could not be read, instead of reading as none.
+- **Account (7.1)**: Save and Copy link are announced ("Saved", "Link copied"). The delete step warns when the online
+  visits could not be counted; Manage subscriptions that cannot open is a problem toast on the sheet.
+- **Booking page (6.7)**: Copy link, Go online ("Your page is online"), Take offline, "Bookings open again" are
+  announced; the pause sheet gives "Bookings paused" with **Undo** (opens bookings again); rules, return date and the
+  policy screens (6.15, 6.16) use the autosave pattern. Where you work, WhatsApp for clients and Share your link
+  announce their saves; WhatsApp says "Couldn't save the number" when its phone rules cannot be read. Share your link
+  opened from More shows its read error with Retry.
+- **Credentials (6.10)**: "Credential saved" / "Credential deleted" land on the list; the registration number says
+  "Saved"; the switch and the field use Try again; the editor sheet hosts its own problem toast.
+- **Export all (7.8)** announces "Your export is ready"; an unreadable health-form catalog fails the export (the notice
+  and Prepare are the retry) instead of exporting blank answers. **Help**: "Address copied". **Integrations**: Apple
+  Calendar on is announced only with full access; a refused write or removal is a problem toast with Try again.
+  **Language and region**: "Saved" is announced; if her hours stay in the old zone, "Hours didn't move to the new time
+  zone" with Try again. **Notifications**: the autosave pattern. **Personalization**: Archive gives "Archived" with
+  **Undo**. **Plan**: "Plan active", "Purchases restored" announced; Manage that cannot open is a problem toast.
+- **Quick replies (6.9)**: Save and Reset announced; "Quick reply deleted" after the sheet. **Record fields (6.13)**:
+  the autosave pattern (Try again keeps the profession it was made for); "Answers saved", "Suggested answers are back",
+  "Field saved", "Field deleted"; a failed services read shows an ErrorNotice with Retry. **Backup key (7.9)**: "Couldn't
+  prepare the file" (the words are never in a toast). **Tags (6.12)**: "Tag saved", "Tag deleted"; Cancel asks before
+  dropping typed changes. **Locked**: "Couldn't open a mail app". **Other workspace**: "Erased · you're starting fresh"
+  on the setup that replaces it.
+- **Publish failures (S69, `Screens/Shared/Toast/PublishFailureToaster`)**: when a publish that carried her change
+  fails, "Your booking page didn't update" with Try again shows wherever she is (`showResult`, so it waits behind an
+  Undo). Never for the resume at launch or the automatic retries of the same payload
+  (`PublishChangeFailures`), and not on Booking page and Share your link, which show it in place
+  (`.publishFailureShownInPlace()`).
+
 ### Daily work toasts (TS-02, w5-ts2, 2026-11-26, `docs/agent-notes/w5-ts2.md`)
 
 Rows W01 to W64 of `docs/plans/toasts.md` section 2.1, with the rule of section 1.17. Words live in one owner per

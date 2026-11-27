@@ -71,6 +71,8 @@ struct DayOffSheet: View {
             .onChange(of: firstDay) { _, new in if lastDay < new { lastDay = new } }
             .onDisappear { viewModel.dismissSaveError() }
         }
+        // A failed save keeps the sheet open, so its problem toast is drawn on the sheet, not under it.
+        .toastHost(inPresentation: true)
         .presentationDetents([.large])
         .presentationBackground(Palette.bg)
     }
@@ -108,8 +110,8 @@ struct DayOffSheet: View {
     private func deleteButton(_ dayOff: DayOff) -> some View {
         Button {
             Task {
-                await viewModel.deleteDayOff(id: dayOff.id)
-                if viewModel.saveErrorMessage == nil { dismiss() }
+                await viewModel.deleteDayOff(id: dayOff.id, offersUndo: true)
+                if !viewModel.lastSaveFailed { dismiss() }
             }
         } label: { Text("availability.dayOffSheet.delete") }
             .buttonStyle(.belloDestructive)
@@ -137,7 +139,7 @@ struct DayOffSheet: View {
         Task {
             issue = await viewModel.saveDayOff(value)
             isSaving = false
-            if issue == nil, viewModel.saveErrorMessage == nil { dismiss() }
+            if issue == nil, !viewModel.lastSaveFailed { dismiss() }
         }
     }
 }

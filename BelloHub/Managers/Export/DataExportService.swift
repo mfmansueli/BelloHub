@@ -72,12 +72,14 @@ final class DataExportService {
     // MARK: - Reading
 
     /// Each health form's answers with the questions of the version she answered, in the export's language
-    /// (`HealthAnswerSummary`, as in the one-client export). Without a catalog the forms still list, with no answers.
+    /// (`HealthAnswerSummary`, as in the one-client export). A catalog that cannot be read fails the export (she
+    /// prepares it again): a data-portability copy with the forms listed and their answers blank is not her data
+    /// (toasts.md section 4.3, S31).
     private func formLines(
         _ forms: [HealthForm], locale: Locale, formatters: Formatters
     ) async throws -> [UUID: [ExportFormLine]] {
-        guard !forms.isEmpty, let repository = vault.repository,
-              let catalog = try? catalogProvider.catalog(for: AppLocalization(locale: locale)) else { return [:] }
+        guard !forms.isEmpty, let repository = vault.repository else { return [:] }
+        let catalog = try catalogProvider.catalog(for: AppLocalization(locale: locale))
         let templates = try await repository.healthFormTemplates()
         let word: (String.LocalizationValue) -> String = {
             String(localized: LocalizedStringResource($0, locale: locale))

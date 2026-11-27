@@ -11,9 +11,10 @@ import SwiftUI
 struct QuickRepliesView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        QuickRepliesContentView(service: bookingSetup, profile: profile.profile)
+        QuickRepliesContentView(service: bookingSetup, profile: profile.profile, toasts: toasts)
     }
 }
 
@@ -21,4 +22,5 @@ struct QuickRepliesView: View {
     NavigationStack { QuickRepliesView() }
         .environment(BookingSetupService(vault: VaultService(repository: nil)))
         .environment(ProfileService(vault: VaultService(repository: nil)))
+        .environment(ToastService())
 }

@@ -24,15 +24,19 @@ final class TagsViewModel {
 
     private let profile: ProfileService
     private let clients: (any ClientRepository)?
+    /// What she just did, said once (docs/plans/toasts.md S63); nil in previews and in tests that do not look.
+    private let toasts: ToastService?
     private let makeID: @Sendable () -> UUID
 
     init(
         profile: ProfileService,
         clients: (any ClientRepository)?,
+        toasts: ToastService? = nil,
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.profile = profile
         self.clients = clients
+        self.toasts = toasts
         self.makeID = makeID
         self.tags = profile.tags
     }
@@ -91,7 +95,8 @@ final class TagsViewModel {
     // MARK: - Editing
 
     /// Adds a tag, or applies the new name and color to the one being edited. Returns whether it was saved; a name that
-    /// is not accepted returns false without touching anything (the sheet shows why while she types).
+    /// is not accepted returns false without touching anything (the sheet shows why while she types). The sheet closes
+    /// on success, so the list beneath says it (S63); on failure the sheet stays open with the notice.
     @discardableResult
     func save(name: String, color: TagColor, editing tag: Tag?) async -> Bool {
         let result: Tag?
@@ -106,6 +111,7 @@ final class TagsViewModel {
             try await profile.saveTag(result)
             tags = profile.tags
             if clientCounts[result.id] == nil { clientCounts[result.id] = 0 }
+            toasts?.showOnReturn(TagsToast.saved.message)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -113,7 +119,8 @@ final class TagsViewModel {
         }
     }
 
-    /// Deletes a tag and takes it off every client that has it. Returns whether it was deleted.
+    /// Deletes a tag and takes it off every client that has it. Returns whether it was deleted. Always confirmed first
+    /// (the dialog says who loses it), so the toast has no Undo (S63).
     @discardableResult
     func delete(_ tag: Tag) async -> Bool {
         saveErrorMessage = nil
@@ -121,6 +128,7 @@ final class TagsViewModel {
             try await profile.deleteTag(id: tag.id)
             tags = profile.tags
             clientCounts[tag.id] = nil
+            toasts?.showOnReturn(TagsToast.deleted.message)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure

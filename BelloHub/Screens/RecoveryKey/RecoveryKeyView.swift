@@ -10,9 +10,10 @@ import SwiftUI
 struct RecoveryKeyView: View {
     @Environment(RecoveryKeyService.self) private var service
     @Environment(ProfileService.self) private var profile
+    @Environment(ToastService.self) private var toasts
 
     var body: some View {
-        RecoveryKeyContentView(service: service, businessName: profile.profile?.publicName ?? "")
+        RecoveryKeyContentView(service: service, businessName: profile.profile?.publicName ?? "", toasts: toasts)
     }
 }
 
@@ -20,4 +21,5 @@ struct RecoveryKeyView: View {
     NavigationStack { RecoveryKeyView() }
         .environment(RecoveryKeyService(keyManager: KeyManager()))
         .environment(ProfileService(vault: VaultService(repository: nil)))
+        .environment(ToastService())
 }

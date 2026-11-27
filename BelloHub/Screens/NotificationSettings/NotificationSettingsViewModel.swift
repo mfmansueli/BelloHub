@@ -16,15 +16,17 @@ final class NotificationSettingsViewModel {
 
     private let service: NotificationSettingsService
     private let settings: any SettingsOpening
+    private let toasts: ToastService?
     let calendar: Calendar
 
     init(
         service: NotificationSettingsService, settings: any SettingsOpening = SystemSettingsOpener(),
-        calendar: Calendar = .current
+        calendar: Calendar = .current, toasts: ToastService? = nil
     ) {
         self.service = service
         self.settings = settings
         self.calendar = calendar
+        self.toasts = toasts
     }
 
     // MARK: - Reading
@@ -67,7 +69,10 @@ final class NotificationSettingsViewModel {
 
     // MARK: - Switches
 
-    func update(_ change: (inout NotificationPrefs) -> Void) {
+    /// Saves one change. A failed save leaves the switch where it was; the problem toast's Try again applies the same
+    /// change once more, on top of whatever is stored then (toasts.md S39). The notice at the top of the list stays
+    /// only where there is no toast service (previews, older tests): she may have scrolled away from it.
+    func update(_ change: @escaping (inout NotificationPrefs) -> Void) {
         var updated = prefs
         change(&updated)
         updated.quietHours = NotificationSettingsRules.normalized(updated.quietHours)
@@ -76,9 +81,13 @@ final class NotificationSettingsViewModel {
             try service.save(updated)
             errorMessage = nil
         } catch {
-            errorMessage = String(interface: LocalizedStringResource(
-                "notificationSettings.error.save", defaultValue: "We could not save this change. Try again."
-            ))
+            if let toasts {
+                toasts.showSaveFailed { [weak self] in self?.update(change) }
+            } else {
+                errorMessage = String(interface: LocalizedStringResource(
+                    "notificationSettings.error.save", defaultValue: "We could not save this change. Try again."
+                ))
+            }
         }
     }
 

@@ -22,6 +22,8 @@ final class QuickRepliesViewModel {
 
     let localization: AppLocalization
     private let service: BookingSetupService
+    /// What she just did, said once (docs/plans/toasts.md S48, S49); nil in previews and in tests that do not look.
+    private let toasts: ToastService?
     private let timeZone: TimeZone
     private let now: @Sendable () -> Date
     private let makeID: @Sendable () -> UUID
@@ -29,10 +31,12 @@ final class QuickRepliesViewModel {
     init(
         service: BookingSetupService,
         profile: ProfessionalProfile?,
+        toasts: ToastService? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         makeID: @escaping @Sendable () -> UUID = { UUID() }
     ) {
         self.service = service
+        self.toasts = toasts
         self.now = now
         self.makeID = makeID
         replies = service.quickReplies
@@ -109,24 +113,25 @@ final class QuickRepliesViewModel {
 
     // MARK: - Editing
 
-    /// Adds a reply of her own. Returns it, or nil when it was not valid or could not be saved.
+    /// Adds a reply of her own. Returns it, or nil when it was not valid or could not be saved. The sheet stays open
+    /// and its button reads "Saved", so VoiceOver hears it and the success haptic plays (S48).
     func add(title: String, text: String) async -> QuickReply? {
         guard let reply = QuickReplyRules.making(
             title: title, text: text, among: replies, id: makeID(), now: now()
         ) else { return nil }
-        return await store(reply) ? reply : nil
+        return await store(reply, announcing: SettingsToastText.saved) ? reply : nil
     }
 
     /// Saves a new name and text for `reply`. Returns the saved reply, or nil.
     func save(_ reply: QuickReply, title: String, text: String) async -> QuickReply? {
         guard let updated = QuickReplyRules.updating(reply, title: title, text: text, now: now()) else { return nil }
-        return await store(updated) ? updated : nil
+        return await store(updated, announcing: SettingsToastText.saved) ? updated : nil
     }
 
     /// Puts a built-in reply back as the catalog has it. Returns it, or nil for one she wrote or on failure.
     func resetToOriginal(_ reply: QuickReply) async -> QuickReply? {
         guard let original = QuickReplyRules.original(of: reply, in: localization, now: now()) else { return nil }
-        return await store(original) ? original : nil
+        return await store(original, announcing: Self.resetText) ? original : nil
     }
 
     /// Deletes one of her own replies. A built-in one cannot be deleted. Returns whether it was.
@@ -137,6 +142,8 @@ final class QuickRepliesViewModel {
         do {
             try await service.deleteQuickReply(id: reply.id)
             replies = service.quickReplies
+            // The sheet closes and the row is simply gone, so the list beneath says it (S49). Confirmed: no Undo.
+            toasts?.showOnReturn(Self.deletedText)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -146,11 +153,12 @@ final class QuickRepliesViewModel {
 
     // MARK: - Private
 
-    private func store(_ reply: QuickReply) async -> Bool {
+    private func store(_ reply: QuickReply, announcing message: String) async -> Bool {
         saveErrorMessage = nil
         do {
             try await service.saveQuickReply(reply)
             replies = service.quickReplies
+            toasts?.announce(message, haptic: true)
             return true
         } catch {
             saveErrorMessage = Self.saveFailure
@@ -177,6 +185,15 @@ final class QuickRepliesViewModel {
         var resource = LocalizedStringResource(key, defaultValue: value)
         resource.locale = localization.locale
         return String(localized: resource)
+    }
+
+    /// The built-in wording is back (S48); the sheet shows it in place.
+    static var resetText: String {
+        String(interface: LocalizedStringResource("toast.quickReplies.reset", defaultValue: "Back to the original"))
+    }
+
+    static var deletedText: String {
+        String(interface: LocalizedStringResource("toast.quickReplies.deleted", defaultValue: "Quick reply deleted"))
     }
 
     private static var saveFailure: String {

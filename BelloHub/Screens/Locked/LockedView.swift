@@ -14,9 +14,9 @@ struct LockedView: View {
 
     @Environment(AppLockService.self) private var lock
     @Environment(RecoveryKeyService.self) private var recoveryKey: RecoveryKeyService?
+    @Environment(ToastService.self) private var toasts
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
-    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(BookingSyncService.self) private var bookingSync: BookingSyncService?
     @Environment(SessionService.self) private var session: SessionService?
     @State private var didAutoPrompt = false
@@ -157,16 +157,21 @@ struct LockedView: View {
         return bookingSync.unsentChangeCount(userID: userID)
     }
 
+    /// Without a mail app nothing used to happen (toasts.md S65); now she is told, and the dialog's message still
+    /// carries the address to write to from anywhere.
     private func writeToSupport() {
         let subject = String(interface: LocalizedStringResource("help.mail.supportSubject"))
         guard let url = SupportContact.mailURL(subject: subject) else {
-            toasts?.show(SupportContact.mailFailedText, kind: .problem)
+            showMailFailed()
             return
         }
-        // No mail app took the link (an iPhone without Mail): the address is in the dialog's words to copy.
         openURL(url) { accepted in
-            if !accepted { toasts?.show(SupportContact.mailFailedText, kind: .problem) }
+            if !accepted { showMailFailed() }
         }
+    }
+
+    private func showMailFailed() {
+        toasts.show(SupportContact.mailFailedText, kind: .problem)
     }
 
     private func failureNotice(_ failure: UnlockFailure) -> some View {
@@ -184,4 +189,5 @@ struct LockedView: View {
     LockedView(onSignOut: {})
         .environment(AppLockService(keyManager: keys))
         .environment(RecoveryKeyService(keyManager: keys))
+        .environment(ToastService())
 }

@@ -52,6 +52,21 @@ final class BookingSetupEditor {
         }
     }
 
+    /// The autosave of a switch, a chip or a picker (docs/plans/toasts.md S20-S22): `apply`, and when the write fails
+    /// with `toasts` there, the notice at the top of the screen gives way to "Couldn't save that change" with Try
+    /// again, which applies the same change once more. The control is already back to what is stored. Without
+    /// `toasts` (previews, older tests) the notice stays.
+    @discardableResult
+    func autosave(_ change: @escaping (inout BookingSetup) -> Void, toasts: ToastService?) async -> Bool {
+        let saved = await apply(change)
+        guard !saved, let toasts else { return saved }
+        saveErrorMessage = nil
+        toasts.showSaveFailed { [weak self, weak toasts] in
+            await self?.autosave(change, toasts: toasts)
+        }
+        return false
+    }
+
     func dismissSaveError() {
         saveErrorMessage = nil
     }

@@ -24,12 +24,22 @@ final class RecoveryKeyViewModel {
 
     private let service: RecoveryKeyService
     private let printer: any DocumentPrinting
+    /// Says when the file for Files could not be written (docs/plans/toasts.md S56); nil in previews and older tests.
+    /// The words themselves are never in a toast.
+    private let toasts: ToastService?
+    private let writeFile: (Data, String) throws -> ProtectedTemporaryFile
     let businessName: String
 
-    init(service: RecoveryKeyService, printer: any DocumentPrinting = SystemDocumentPrinter(), businessName: String) {
+    init(
+        service: RecoveryKeyService, printer: any DocumentPrinting = SystemDocumentPrinter(), businessName: String,
+        toasts: ToastService? = nil,
+        writeFile: @escaping (Data, String) throws -> ProtectedTemporaryFile = ProtectedTemporaryFile.write(_:named:)
+    ) {
         self.service = service
         self.printer = printer
         self.businessName = businessName
+        self.toasts = toasts
+        self.writeFile = writeFile
     }
 
     // MARK: - Reading
@@ -60,12 +70,23 @@ final class RecoveryKeyViewModel {
     // MARK: - Save and print
 
     /// Writes the text file for the share sheet (Files). Returns its URL; the file is removed with `discardExport`.
+    /// A write that fails (a full iPhone) used to leave Save to Files greyed out with no word; it now says so.
     func prepareFile(locale: Locale) -> URL? {
         guard let phrase else { return nil }
         discardExport()
         let text = RecoveryWordsPresentation.fileText(phrase, businessName: businessName, locale: locale)
-        exportFile = try? ProtectedTemporaryFile.write(Data(text.utf8), named: RecoveryWordsPresentation.fileName)
+        do {
+            exportFile = try writeFile(Data(text.utf8), RecoveryWordsPresentation.fileName)
+        } catch {
+            toasts?.show(Self.fileFailedText, kind: .problem)
+        }
         return exportFile?.url
+    }
+
+    static var fileFailedText: String {
+        String(interface: LocalizedStringResource(
+            "toast.recoveryKey.fileFailed", defaultValue: "Couldn't prepare the file"
+        ))
     }
 
     func discardExport() {

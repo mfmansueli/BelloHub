@@ -58,6 +58,8 @@ final class MoreAuditUITests: XCTestCase {
         app.type("Regular", intoField: "tagEditor.nameField")
         try audit(app, "\(tag) tag sheet with an error")
         app.tapButton("tagEditor.cancelButton")
+        // She typed a name: Cancel asks before dropping it (S64).
+        app.tapButton("tagEditor.discardButton")
     }
 
     private func walkRecordFields(_ app: XCUIApplication, tag: String) throws {
