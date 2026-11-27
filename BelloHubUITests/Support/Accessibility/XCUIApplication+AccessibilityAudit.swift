@@ -87,7 +87,7 @@ extension XCUIApplication {
         _ element: XCUIElement, _ name: String, minimum: ReachSize = .standard,
         file: StaticString = #filePath, line: UInt = #line
     ) {
-        XCTAssertTrue(element.waitForExistence(timeout: 5), "\(name) is not there", file: file, line: line)
+        XCTAssertTrue(element.waitToExist(timeout: 5), "\(name) is not there", file: file, line: line)
         let frame = element.frame
         XCTAssertGreaterThanOrEqual(
             min(frame.width, frame.height), minimum.rawValue - 1, "\(name) answers in \(frame.size) only",

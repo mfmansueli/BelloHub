@@ -15,12 +15,12 @@ final class NotificationSettingsUITests: XCTestCase {
 
     func testBookingAlertSwitchesKeepHerChoice() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         app.tab(4).tap()
         openNotifications(app)
 
         let newBookings = app.switches["notificationSettings.newBookingsSwitch"]
-        XCTAssertTrue(newBookings.waitForExistence(timeout: 5))
+        XCTAssertTrue(newBookings.waitToExist(timeout: 5))
         XCTAssertTrue(app.switches["notificationSettings.cancellationsSwitch"].exists)
         XCTAssertTrue(app.element("notificationSettings.fromPageNote").exists)
         XCTAssertEqual(switchValue(newBookings), "1")
@@ -30,7 +30,7 @@ final class NotificationSettingsUITests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         openNotifications(app)
-        XCTAssertTrue(newBookings.waitForExistence(timeout: 5))
+        XCTAssertTrue(newBookings.waitToExist(timeout: 5))
         XCTAssertEqual(switchValue(newBookings), "0", "her choice is kept")
         XCTAssertEqual(switchValue(app.switches["notificationSettings.cancellationsSwitch"]), "1")
     }
@@ -38,7 +38,7 @@ final class NotificationSettingsUITests: XCTestCase {
     // MARK: - Helpers
 
     private func openNotifications(_ app: XCUIApplication) {
-        XCTAssertTrue(app.buttons["more.notificationsRow"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["more.notificationsRow"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["more.notificationsRow"])
         app.tapButton("more.notificationsRow")
     }

@@ -9,7 +9,7 @@ import XCTest
 /// (AX5), in English and German (the longest words). On each screen the main action can be brought into view and
 /// tapped, and answers in 44 pt (`assertReach`); and the text really grows: a line at AX5 is at least twice as tall as
 /// at the default size (WCAG 1.4.4, 200 %). The audits check clipping on the same screens; this checks that she can
-/// still finish the task. Slow, so it runs in the Full plan and is skipped by UISmoke. Once per release on the small
+/// still finish the task. Slow, so it runs in the Audit plan and is skipped by UISmoke. Once per release on the small
 /// screen too: `SIM_NAME="Cue v10 iPhone SE" scripts/test.sh only BelloHubUITests/LargerTextUITests` (an iPhone SE
 /// simulator that already exists on this Mac; never create one by hand, scripts/lib.sh).
 @MainActor
@@ -60,12 +60,12 @@ final class LargerTextUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 locale: locale, largestText: true, arguments: ["-uiSeed", "onboarded"]
             )
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 15), "\(locale) home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 15), "\(locale) home")
             app.openClientsTab()
             let add = app.buttons["clients.addButton"]
             assertTappable(add, "\(locale) Add client")
             add.tap()
-            XCTAssertTrue(app.textFields["newClient.nameField"].waitForExistence(timeout: 8), "\(locale) new client")
+            XCTAssertTrue(app.textFields["newClient.nameField"].waitToExist(timeout: 8), "\(locale) new client")
             reachAfterScrolling(app, "newClient.saveButton", "\(locale) Save")
             app.terminate()
         }
@@ -76,7 +76,7 @@ final class LargerTextUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnAppointments(locale: locale, largestText: true)
             app.tapButton("debugAppointments.upcoming")
-            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitForExistence(timeout: 20), "\(locale) visit")
+            XCTAssertTrue(app.staticTexts["appointment.clientName"].waitToExist(timeout: 20), "\(locale) visit")
             reachAfterScrolling(app, "appointment.cancelButton", "\(locale) Cancel visit")
             app.terminate()
         }
@@ -89,9 +89,9 @@ final class LargerTextUITests: XCTestCase {
                 locale: locale, largestText: true, arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"]
             )
             app.openAlertsTab()
-            XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 15), "\(locale) request")
+            XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 15), "\(locale) request")
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-            XCTAssertTrue(app.element("bookingRequest.reason").waitForExistence(timeout: 8), "\(locale) request open")
+            XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 8), "\(locale) request open")
             reachAfterScrolling(app, "bookingRequest.acceptButton", "\(locale) Accept")
             app.terminate()
         }
@@ -104,7 +104,7 @@ final class LargerTextUITests: XCTestCase {
                 locale: locale, largestText: true, arguments: ["-uiSeed", "onboarded"]
             )
             app.openMoreRow("more.planRow")
-            XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 10), "\(locale) plan")
+            XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 10), "\(locale) plan")
             reachAfterScrolling(app, "plan.buyButton", "\(locale) Subscribe")
             app.terminate()
         }
@@ -117,7 +117,7 @@ final class LargerTextUITests: XCTestCase {
     private func assertTappable(
         _ item: XCUIElement, _ name: String, file: StaticString = #filePath, line: UInt = #line
     ) {
-        XCTAssertTrue(item.waitForExistence(timeout: 10), "\(name) is not there", file: file, line: line)
+        XCTAssertTrue(item.waitToExist(timeout: 10), "\(name) is not there", file: file, line: line)
         XCTAssertTrue(item.isHittable, "\(name) cannot be tapped", file: file, line: line)
     }
 
@@ -136,10 +136,10 @@ final class LargerTextUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome(largestText: largestText)
         var heights: [String: CGFloat] = [:]
         let greeting = app.staticTexts["home.greeting"]
-        if greeting.waitForExistence(timeout: 10) { heights["home.greeting"] = greeting.frame.height }
+        if greeting.waitToExist(timeout: 10) { heights["home.greeting"] = greeting.frame.height }
         app.openAlertsTab()
         let subtitle = app.element("alerts.subtitle")
-        if subtitle.waitForExistence(timeout: 10) { heights["alerts.subtitle"] = subtitle.frame.height }
+        if subtitle.waitToExist(timeout: 10) { heights["alerts.subtitle"] = subtitle.frame.height }
         app.terminate()
         return heights
     }

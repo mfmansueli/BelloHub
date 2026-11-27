@@ -16,16 +16,16 @@ final class OtherWorkspaceUITests: XCTestCase {
     func testASecondAppleIDIsStoppedAndCanEraseToStartFresh() {
         // The seeded workspace belongs to the phone account; the Apple stub is another professional.
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiBiometrics", "fail"])
-        XCTAssertTrue(app.staticTexts["locked.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["locked.title"].waitToExist(timeout: 5))
         app.tapButton("locked.helpButton")
         app.tapButton("locked.help.signOutButton")
         app.createAccountWithApple()
 
-        XCTAssertTrue(app.element("otherWorkspace.title").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("otherWorkspace.title").waitToExist(timeout: 5))
         XCTAssertFalse(app.staticTexts["home.greeting"].exists, "nothing of the other workspace opens")
         app.tapButton("otherWorkspace.eraseButton")
         app.tapButton("otherWorkspace.eraseConfirmButton")
 
-        XCTAssertTrue(app.textFields["onboarding.about.nameField"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.textFields["onboarding.about.nameField"].waitToExist(timeout: 10))
     }
 }

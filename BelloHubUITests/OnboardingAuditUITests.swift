@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of every onboarding screen and the Locked screen, in several localizations, at the default
-/// size and at AX5. Slow, so it runs in the Full plan and is skipped by UISmoke. Exit criterion of stage S3: each
+/// size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke. Exit criterion of stage S3: each
 /// screen renders without clipped text and with spoken descriptions in `ar` and `hi` and at the largest text size.
 @MainActor
 final class OnboardingAuditUITests: XCTestCase {
@@ -30,7 +30,7 @@ final class OnboardingAuditUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 locale: locale, arguments: ["-uiSeed", "onboarded", "-uiBiometrics", "fail"]
             )
-            XCTAssertTrue(app.staticTexts["locked.title"].waitForExistence(timeout: 5), "\(locale) locked")
+            XCTAssertTrue(app.staticTexts["locked.title"].waitToExist(timeout: 5), "\(locale) locked")
             try audit(app, "\(locale) locked")
             app.terminate()
         }
@@ -42,17 +42,17 @@ final class OnboardingAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedForUITests(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.staticTexts["welcome.tagline"].waitForExistence(timeout: 5), "\(tag) welcome")
+            XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 5), "\(tag) welcome")
             try audit(app, "\(tag) welcome")
             XCTAssertTrue(app.buttons["signIn.appleButton"].exists, "\(tag) apple button on welcome")
 
             app.tapButton("welcome.phoneButton")
-            XCTAssertTrue(app.staticTexts["signIn.title"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.staticTexts["signIn.title"].waitToExist(timeout: 5))
             try audit(app, "\(tag) signIn phone")
             XCTAssertTrue(app.buttons["signIn.appleButton"].exists, "\(tag) apple button on sign-in")
             app.type("+14155552671", intoField: "signIn.phoneField")
             app.tapButton("signIn.sendButton")
-            XCTAssertTrue(app.textFields["signIn.codeField"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.textFields["signIn.codeField"].waitToExist(timeout: 5))
             try audit(app, "\(tag) signIn code")
             app.type(XCUIApplication.developmentCode, intoField: "signIn.codeField")
 
@@ -62,7 +62,7 @@ final class OnboardingAuditUITests: XCTestCase {
     }
 
     private func walkSetup(_ app: XCUIApplication, tag: String) throws {
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5), "\(tag) about")
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 5), "\(tag) about")
         try audit(app, "\(tag) about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
@@ -71,15 +71,15 @@ final class OnboardingAuditUITests: XCTestCase {
         try audit(app, "\(tag) profession")
         app.tapButton("onboarding.profession.continueButton")
 
-        XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitForExistence(timeout: 5), "\(tag) services")
+        XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitToExist(timeout: 5), "\(tag) services")
         try audit(app, "\(tag) first service")
         app.tapButton("onboarding.services.continueButton")
 
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5), "\(tag) ready")
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5), "\(tag) ready")
         try audit(app, "\(tag) ready")
         app.tapButton("onboarding.ready.continueButton")
 
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5), "\(tag) home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5), "\(tag) home")
         try audit(app, "\(tag) home")
         app.tab(4).tap()
         try audit(app, "\(tag) more")

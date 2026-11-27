@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of the Clients screens (list, empty state, profile, new client, edit, knowledge, merge), in
-/// several localizations, at the default size and at AX5. Slow, so it runs in the Full plan and is skipped by UISmoke.
+/// several localizations, at the default size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke.
 /// Exit criterion of stage S4: each screen renders without clipped text and with spoken descriptions in `ar` and `hi`
 /// and at the largest text size.
 @MainActor
@@ -30,7 +30,7 @@ final class ClientsAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedForUITests(locale: locale, arguments: ["-uiSeed", "onboarded"])
             app.openClientsTab()
-            XCTAssertTrue(app.element("clients.empty").waitForExistence(timeout: 10), "\(locale) empty")
+            XCTAssertTrue(app.element("clients.empty").waitToExist(timeout: 10), "\(locale) empty")
             try audit(app, "\(locale) empty list")
             app.terminate()
         }
@@ -48,7 +48,7 @@ final class ClientsAuditUITests: XCTestCase {
             // At AX5 the large title, the search field, the filters and the win-back strip fill the first screen, and a
             // lazy list does not build rows below it: scroll until the first client is built.
             var scrolls = 0
-            while !app.clientRows.firstMatch.waitForExistence(timeout: 3), scrolls < 3 {
+            while !app.clientRows.firstMatch.waitToExist(timeout: 3), scrolls < 3 {
                 app.swipeUp()
                 scrolls += 1
             }
@@ -64,10 +64,10 @@ final class ClientsAuditUITests: XCTestCase {
 
     private func auditNewClient(_ app: XCUIApplication, tag: String) throws {
         app.tapButton("clients.addButton")
-        XCTAssertTrue(app.textFields["newClient.nameField"].waitForExistence(timeout: 5), "\(tag) new client")
+        XCTAssertTrue(app.textFields["newClient.nameField"].waitToExist(timeout: 5), "\(tag) new client")
         try audit(app, "\(tag) new client")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.element("newClient.nameField").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("newClient.nameField").waitToExist(timeout: 5))
         try audit(app, "\(tag) new client with the name missing")
         app.tapButton("newClient.cancelButton")
         XCTAssertTrue(app.waitForClientRow(), "\(tag) back on the list")
@@ -75,7 +75,7 @@ final class ClientsAuditUITests: XCTestCase {
 
     private func auditProfile(_ app: XCUIApplication, tag: String) throws {
         app.clientRows.firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5), "\(tag) profile")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5), "\(tag) profile")
         try audit(app, "\(tag) profile")
         app.swipeUp()
         try audit(app, "\(tag) profile, lower half")
@@ -94,17 +94,17 @@ final class ClientsAuditUITests: XCTestCase {
         app.showRecordSection(0)
 
         app.tapButton("clientProfile.editAction")
-        XCTAssertTrue(app.textFields["clientEdit.nameField"].waitForExistence(timeout: 5), "\(tag) edit")
+        XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5), "\(tag) edit")
         try audit(app, "\(tag) edit")
         app.swipeUp()
         try audit(app, "\(tag) edit, lower half")
         app.tapButton("clientEdit.mergeRow")
-        XCTAssertTrue(app.element("clientMerge.list").waitForExistence(timeout: 5), "\(tag) merge")
+        XCTAssertTrue(app.element("clientMerge.list").waitToExist(timeout: 5), "\(tag) merge")
         try audit(app, "\(tag) merge")
         app.tapButton("clientMerge.cancelButton")
         app.tapButton("clientEdit.cancelButton")
 
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
         app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
         try audit(app, "\(tag) knowledge")

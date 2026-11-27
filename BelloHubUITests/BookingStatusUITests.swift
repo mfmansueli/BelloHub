@@ -33,20 +33,20 @@ final class BookingStatusUITests: XCTestCase {
     func testAVisitSheCancelledStaysCancelledAfterTheAppComesBack() throws {
         let app = try launchedWithBiancaNext(scenario: "linkVisit")
         app.tapButton("home.next.open")
-        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 10), "the visit did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
 
         app.scrollToAndTap("appointment.cancelButton")
-        XCTAssertTrue(app.element("cancelAppointment.form").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.element("cancelAppointment.form").waitToExist(timeout: 8))
         app.tapButton("cancelAppointment.confirmButton")
-        XCTAssertTrue(app.element("cancelAppointment.done").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("cancelAppointment.done").waitToExist(timeout: 10))
         app.tapButton("cancelAppointment.doneButton")
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
-        XCTAssertTrue(chip.waitForExistence(timeout: 8))
+        XCTAssertTrue(chip.waitToExist(timeout: 8))
         XCTAssertEqual(chip.label, "Canceled")
 
         leaveAndComeBack(app)
 
-        XCTAssertTrue(chip.waitForExistence(timeout: 20), "the visit screen did not come back")
+        XCTAssertTrue(chip.waitToExist(timeout: 20), "the visit screen did not come back")
         // The sync runs right after the app is active again; give it time to (wrongly) put "Confirmed" back.
         let confirmed = NSPredicate { _, _ in chip.exists && chip.label == "Confirmed" }
         let reverted = expectation(for: confirmed, evaluatedWith: nil)
@@ -60,21 +60,21 @@ final class BookingStatusUITests: XCTestCase {
     func testHerCancelOfALinkVisitIsUndoneAndStaysOpen() throws {
         let app = try launchedWithBiancaNext(scenario: "linkVisit")
         app.tapButton("home.next.open")
-        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 10), "the visit did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
         app.scrollToAndTap("appointment.cancelButton")
-        XCTAssertTrue(app.element("cancelAppointment.form").waitForExistence(timeout: 8))
+        XCTAssertTrue(app.element("cancelAppointment.form").waitToExist(timeout: 8))
         app.tapButton("cancelAppointment.confirmButton")
-        XCTAssertTrue(app.element("cancelAppointment.done").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("cancelAppointment.done").waitToExist(timeout: 10))
         app.tapButton("cancelAppointment.doneButton")
 
         app.scrollToAndTap("appointment.undoCancelButton")
-        XCTAssertTrue(app.buttons["appointment.cancelButton"].waitForExistence(timeout: 8),
+        XCTAssertTrue(app.buttons["appointment.cancelButton"].waitToExist(timeout: 8),
                       "Cancel is not offered again after the undo")
 
         leaveAndComeBack(app)
 
         let chip = app.staticTexts.matching(identifier: "appointment.statusChip").firstMatch
-        XCTAssertTrue(chip.waitForExistence(timeout: 20), "the visit screen did not come back")
+        XCTAssertTrue(chip.waitToExist(timeout: 20), "the visit screen did not come back")
         let cancelled = NSPredicate { _, _ in chip.exists && chip.label == "Canceled" }
         let reverted = expectation(for: cancelled, evaluatedWith: nil)
         reverted.isInverted = true
@@ -86,18 +86,18 @@ final class BookingStatusUITests: XCTestCase {
     func testAMoveTheBookingSiteRefusesIsShownOnTheVisit() throws {
         let app = try launchedWithBiancaNext(scenario: "refusesMove")
         app.tapButton("home.next.open")
-        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 10), "the visit did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 10), "the visit did not open")
 
         app.scrollToAndTap("appointment.rescheduleButton")
-        XCTAssertTrue(app.element("reschedule.visit").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("reschedule.visit").waitToExist(timeout: 5))
         let times = app.chips(prefix: "reschedule.slot.")
         XCTAssertFalse(times.isEmpty, "no free time to move the visit to")
         times.last?.tap()
         app.tapButton("reschedule.confirmButton")
-        XCTAssertTrue(app.element("reschedule.done").waitForExistence(timeout: 8), "the move was not confirmed")
+        XCTAssertTrue(app.element("reschedule.done").waitToExist(timeout: 8), "the move was not confirmed")
         app.tapButton("reschedule.done.backButton")
 
-        XCTAssertTrue(app.element("appointment.moveRefused").waitForExistence(timeout: 20), "the refusal is not shown")
+        XCTAssertTrue(app.element("appointment.moveRefused").waitToExist(timeout: 20), "the refusal is not shown")
         XCTAssertTrue(app.buttons["appointment.moveRefused.chooseTime"].exists)
         app.scrollToAndTap("appointment.moveRefused.keep")
         XCTAssertTrue(app.waitUntilGone(app.element("appointment.moveRefused")))
@@ -116,7 +116,7 @@ final class BookingStatusUITests: XCTestCase {
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiInbox", scenario]
         )
         let next = app.staticTexts.matching(identifier: "home.next.client").firstMatch
-        XCTAssertTrue(next.waitForExistence(timeout: 20), "the link booking did not reach Home")
+        XCTAssertTrue(next.waitToExist(timeout: 20), "the link booking did not reach Home")
         XCTAssertTrue(next.label.contains("Bianca"), "the next visit is \(next.label)")
         return app
     }

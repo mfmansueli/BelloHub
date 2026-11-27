@@ -156,14 +156,19 @@ Create a subfolder only when there is a file for it. A small feature can be just
 - Async: wait on a condition (a `Wait.until { … }` helper with a timeout), never a fixed delay or a `sleep`. `sleep` only to prove something does *not* happen.
 - UI (XCUITest): controlled initial state via launch arguments; find elements by `accessibilityIdentifier`, not by text; `XCTSkip` when the environment precondition is missing;
   helpers under `// MARK: - Helpers`; launch through one helper that disables animations; wait on conditions (`waitForExistence`), not `sleep`.
-- Test plans: Fast (unit only), UISmoke (one UI test per flow), Full (everything, the default).
+- UI tests wait with `waitToExist(timeout:)` / `waitToVanish(timeout:)` (`BelloHubUITests/Support/XCUIElement+Wait.swift`), never XCTest's
+  `waitForExistence`, which looks once a second and so costs a second even when the element is there (SwiftLint `slow_ui_wait`).
+- Test plans: Fast (unit only), UISmoke (one UI test per flow), Full (unit + functional UI tests, the default; under an hour),
+  Audit (the `*AuditUITests`, `CommonTasksAccessibilityUITests`, `LargerTextUITests`, `LocalizationScreenshotUITests`,
+  `IPadCompatibilityUITests`: hours, run once at the end of a wave). Full skips exactly what Audit runs (`check-project-settings.sh`).
+  Attachments are kept only for failures, as screenshots (no screen recordings), so result bundles stay small.
 
 ## 7. Build and process
 
 - Build settings live in `Config/*.xcconfig` (Project, App, UnitTests, UITests), never in `project.pbxproj`; a script checks the project file.
-- Build and test through `scripts/` wrappers (`build.sh`, `test.sh [fast|smoke|ui|full|only <id>...]` with `--no-build`, `--repeat N`, `--parallel N`):
+- Build and test through `scripts/` wrappers (`build.sh`, `test.sh [fast|smoke|ui|full|audit|only <id>...]` with `--no-build`, `--repeat N`, `--parallel N`):
   one DerivedData per checkout inside the repo (`build/`), package checkouts shared in `~/Library/Caches/BelloHub`, one `xcodebuild` at a time on the Mac (a run waits for another worktree's), only errors/warnings/failures printed, full log in `build/logs/`, result bundle in `build/results/` with counts and each failure.
-  While working: `fast`, `smoke` or `only`; `full` at the end (unit tests, then the UI tests on 2 simulator clones that the run deletes). `scripts/lsp-setup.sh` makes the editor's diagnostics read the real build.
+  While working: `fast`, `smoke` or `only`; `full` at the end (unit tests, then the UI tests on 2 simulator clones that the run deletes); `audit` once at the end of a wave. `scripts/lsp-setup.sh` makes the editor's diagnostics read the real build.
 - **Zero warnings** (compiler, SwiftLint, Xcode tools). Fix any warning you see, even ones you didn't cause.
   A `check-warnings.sh` does clean builds for simulator, device and Release before a feature is declared done.
 - SwiftLint runs in every build with a committed `.swiftlint.yml`. Fix the code instead of disabling the rule.

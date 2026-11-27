@@ -235,21 +235,36 @@ for failure in d.get("testFailures", []):
     ls -1dt "$RESULTS_DIR"/*.xcresult 2>/dev/null | tail -n +11 | while read -r old; do rm -rf "$old"; done
 }
 
-# relaunches <log>: fails when a test process was started again in the middle of a run. A test past its time allowance
-# makes Xcode kill the whole process; the tests still waiting in it never run and are counted nowhere (the CueStudio
-# scripts lost a third of their unit tests that way for two weeks, under a summary with one failure).
+# relaunches <log>: fails when a test process crashed or ran past its time allowance in the middle of a run. Xcode then
+# kills the whole process and says "Restarting after unexpected exit, crash, or test timeout"; the tests still waiting
+# in it may never run and be counted nowhere (the CueStudio scripts lost a third of their unit tests that way for two
+# weeks, under a summary with one failure). A UI test stopped by a failure (continueAfterFailure = false, a tap on an
+# element that is not there) also makes Xcode start a new runner on that clone, without that line: every test still runs
+# and is counted, so that one is only reported (SPD-1: the Full run of 2026-11-27 had 4 of them and all 271 tests ran).
 relaunches() {
     [[ -f "$1" ]] || return 0
     python3 - "$1" <<'PY'
 import re, sys
-processes = {}
+last_test = {}
+restarts_after_failure = []
+crashes = 0
 for line in open(sys.argv[1], errors="replace"):
+    if "Restarting after unexpected exit, crash, or test timeout" in line:
+        crashes += 1
     for name, pid in re.findall(r" on '(.+?) \((\d+)\)'", line):
-        processes.setdefault(name, set()).add(pid)
-again = {name: pids for name, pids in processes.items() if len(pids) > 1}
-for name, pids in again.items():
-    print("error: the test process on %s was started %d times: a test ran past its time allowance and Xcode killed it." % (name, len(pids)))
-    print("  The tests waiting in it never ran and are not in the counts above. Fix the test that ran out of time.")
-sys.exit(1 if again else 0)
+        before = last_test.get(name)
+        if before and before[0] != pid:
+            restarts_after_failure.append((name, before[1], before[2]))
+        case = re.search(r"Test case '(.+?)' (passed|failed|skipped)", line)
+        last_test[name] = (pid, case.group(1), case.group(2)) if case else (pid, *(before[1:] if before else ("?", "?")))
+for name, test, result in restarts_after_failure:
+    if result == "failed":
+        print("note: %s started a new test runner after %s stopped on a failure; no test was lost." % (name, test))
+    else:
+        print("warning: %s started a new test runner after %s %s; check that every test is in the counts." % (name, test, result))
+if crashes:
+    print("error: a test process crashed or ran past its time allowance %d time(s) and Xcode killed it." % crashes)
+    print("  Tests waiting in it may never have run and are not in the counts above. Find the test in the log and fix it.")
+sys.exit(1 if crashes else 0)
 PY
 }

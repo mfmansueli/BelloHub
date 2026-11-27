@@ -16,11 +16,11 @@ final class SessionExpiredUITests: XCTestCase {
     func testAnEndedSessionOffersTheSignInAndNotNowKeepsTheApp() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSessionExpired"])
 
-        XCTAssertTrue(app.element("sessionExpired.title").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("sessionExpired.title").waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["sessionExpired.appleButton"].exists)
         app.tapButton("sessionExpired.notNowButton")
 
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         XCTAssertFalse(app.element("sessionExpired.title").exists)
     }
 }

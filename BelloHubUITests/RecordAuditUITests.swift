@@ -7,7 +7,7 @@ import XCTest
 
 /// Accessibility audit of the record screens (history with a locked record, the correction sheet, the incident sheet
 /// and its saved state, the export sheet and its ready state, the AI settings), in several localizations, at the
-/// default size and at AX5. Slow, so it runs in the Full plan and is skipped by UISmoke.
+/// default size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke.
 @MainActor
 final class RecordAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar` narrows the run to some localizations while iterating.
@@ -39,7 +39,7 @@ final class RecordAuditUITests: XCTestCase {
 
     private func auditHistory(locale: String, largestText: Bool, tag: String) throws {
         let app = XCUIApplication.launchedOnRecordHistory(locale: locale, largestText: largestText)
-        XCTAssertTrue(app.element("recordHistory.overview").waitForExistence(timeout: 30), "\(tag) history")
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30), "\(tag) history")
         try audit(app, "\(tag) history")
         app.swipeUp()
         try audit(app, "\(tag) history, lower half")
@@ -51,7 +51,7 @@ final class RecordAuditUITests: XCTestCase {
         app.tapRow("recordHistory.change.\(XCUIApplication.lockedRecordID)", expecting: "recordHistory.correction.form")
         try audit(app, "\(tag) correction")
         app.tapButton("recordHistory.correction.saveButton")
-        XCTAssertTrue(app.element("recordHistory.correction.problem").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
         try audit(app, "\(tag) correction refused")
         app.terminate()
     }
@@ -67,17 +67,17 @@ final class RecordAuditUITests: XCTestCase {
         app.swipeUp()
         try audit(app, "\(tag) incident, lower half")
         app.tapButton("incident.saveButton")
-        XCTAssertTrue(app.element("incident.saved").waitForExistence(timeout: 10), "\(tag) incident saved")
+        XCTAssertTrue(app.element("incident.saved").waitToExist(timeout: 10), "\(tag) incident saved")
         try audit(app, "\(tag) incident saved")
         app.tapButton("incident.doneButton")
-        XCTAssertTrue(app.element("incident.saved").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.element("incident.saved").waitToVanish(timeout: 5))
 
         app.chooseRecordMenuItem("clientRecord.menu.export", expecting: "exportRecord.form")
         try audit(app, "\(tag) export")
         app.swipeUp()
         try audit(app, "\(tag) export, lower half")
         app.tapButton("exportRecord.exportButton")
-        XCTAssertTrue(app.element("exportRecord.ready").waitForExistence(timeout: 20), "\(tag) export ready")
+        XCTAssertTrue(app.element("exportRecord.ready").waitToExist(timeout: 20), "\(tag) export ready")
         try audit(app, "\(tag) export ready")
         app.tapButton("exportRecord.backButton")
         app.terminate()
@@ -85,7 +85,7 @@ final class RecordAuditUITests: XCTestCase {
 
     private func auditAISettings(locale: String, largestText: Bool, tag: String) throws {
         let app = XCUIApplication.launchedOnAISettings(locale: locale, largestText: largestText)
-        XCTAssertTrue(app.element("aiSettings.screen").waitForExistence(timeout: 30), "\(tag) AI settings")
+        XCTAssertTrue(app.element("aiSettings.screen").waitToExist(timeout: 30), "\(tag) AI settings")
         try audit(app, "\(tag) AI settings")
         app.swipeUp()
         try audit(app, "\(tag) AI settings, lower half")

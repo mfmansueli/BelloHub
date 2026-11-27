@@ -35,9 +35,9 @@ extension XCUIApplication {
         )
         app.openClientsTab()
         let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 15), "no client row")
+        XCTAssertTrue(row.waitToExist(timeout: 15), "no client row")
         row.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 10), "no profile")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "no profile")
         return app
     }
 
@@ -45,7 +45,7 @@ extension XCUIApplication {
     @MainActor
     func typeIntoNote(_ text: String, identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = descendants(matching: .any).matching(identifier: identifier).firstMatch
-        XCTAssertTrue(field.waitForExistence(timeout: 10), "no note field \(identifier)", file: file, line: line)
+        XCTAssertTrue(field.waitToExist(timeout: 10), "no note field \(identifier)", file: file, line: line)
         scrollAboveBottomBar(field)
         field.tap()
         field.typeText(text)
@@ -60,11 +60,11 @@ extension XCUIApplication {
     ) {
         tapButton("clientRecord.menu", file: file, line: line)
         let item = buttons[identifier].firstMatch
-        for _ in 0..<3 where !item.waitForExistence(timeout: 2) {
+        for _ in 0..<3 where !item.waitToExist(timeout: 2) {
             collectionViews.firstMatch.swipeUp()
         }
         tapButton(identifier, file: file, line: line)
-        XCTAssertTrue(element(expected).waitForExistence(timeout: 10), "\(identifier) did not show \(expected)",
+        XCTAssertTrue(element(expected).waitToExist(timeout: 10), "\(identifier) did not show \(expected)",
                       file: file, line: line)
     }
 
@@ -73,12 +73,12 @@ extension XCUIApplication {
     @MainActor
     func showRecordSection(_ index: Int, file: StaticString = #filePath, line: UInt = #line) {
         let segmented = segmentedControls["clientRecord.sections"]
-        if segmented.waitForExistence(timeout: 5) {
+        if segmented.waitToExist(timeout: 5) {
             segmented.buttons.element(boundBy: index).tap()
             return
         }
         let menu = buttons["clientRecord.sections"].firstMatch
-        XCTAssertTrue(menu.waitForExistence(timeout: 5), "no section switch", file: file, line: line)
+        XCTAssertTrue(menu.waitToExist(timeout: 5), "no section switch", file: file, line: line)
         menu.tap()
         // The menu lists the sections in order, as buttons of the popover's collection view.
         collectionViews.buttons.element(boundBy: index).tap()

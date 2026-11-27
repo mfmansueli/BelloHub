@@ -14,7 +14,7 @@ final class LaunchUITests: XCTestCase {
     func testFirstLaunchShowsTheWelcome() {
         let app = XCUIApplication.launchedForUITests()
 
-        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["signIn.appleButton"].exists)
         XCTAssertTrue(app.buttons["welcome.phoneButton"].exists)
     }
@@ -22,7 +22,7 @@ final class LaunchUITests: XCTestCase {
     func testASetUpWorkspaceOpensOnTheHomeScreen() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
 
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         XCTAssertEqual(app.tabBars.buttons.count, 5)
     }
 }

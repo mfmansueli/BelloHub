@@ -16,15 +16,15 @@ final class HealthMinorUITests: XCTestCase {
 
     func testTheGuardianConsentIsARecordInTheConsentsFolder() {
         let app = XCUIApplication.launchedOnHealth()
-        XCTAssertTrue(app.buttons["health.addConsentButton"].waitForExistence(timeout: 20))
+        XCTAssertTrue(app.buttons["health.addConsentButton"].waitToExist(timeout: 20))
 
         app.tapButton("health.addConsentButton")
-        XCTAssertTrue(app.buttons["consent.saveButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15))
         app.selectChip("consent.kind.guardian")
         app.tapButton("consent.saveButton")
 
         let consent = app.button(withPrefix: "health.consent.")
-        XCTAssertTrue(consent.waitForExistence(timeout: 20))
+        XCTAssertTrue(consent.waitToExist(timeout: 20))
         XCTAssertTrue(consent.label.contains("Guardian consent"), consent.label)
         XCTAssertTrue(app.staticTexts["health.forms.empty"].exists, "a consent is not a health form")
         XCTAssertFalse(app.element("health.guardianName").exists, "no guardian name is stored (D55)")

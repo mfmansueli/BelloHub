@@ -20,10 +20,10 @@ final class ClientWhatsAppUITests: XCTestCase {
 
         app.replaceText(inField: "clientWhatsApp.numberField", with: "+5511977771234")
         app.tapButton("clientWhatsApp.saveButton")
-        XCTAssertTrue(app.buttons["clientWhatsApp.hideButton"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["clientWhatsApp.hideButton"].waitToExist(timeout: 5))
 
         app.tapButton("clientWhatsApp.hideButton")
-        XCTAssertTrue(app.element("clientWhatsApp.hiddenNotice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("clientWhatsApp.hiddenNotice").waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["clientWhatsApp.hideButton"].exists)
     }
 }

@@ -18,13 +18,13 @@ final class ClientsUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboarded", "-uiPlan", "none", "-uiRegisteredClients", "8"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         let card = app.element("home.registrationCard")
-        XCTAssertTrue(card.waitForExistence(timeout: 8), "no registration card with 2 left")
+        XCTAssertTrue(card.waitToExist(timeout: 8), "no registration card with 2 left")
         XCTAssertTrue(app.element("home.registrationCard.title").label.contains("2 free registrations left"))
         app.bringIntoView(app.buttons["home.registrationCard.plansButton"])
         app.tapButton("home.registrationCard.plansButton")
-        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5), "Plan did not open")
+        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5), "Plan did not open")
         app.tapButton("paywall.closeButton")
         app.bringIntoView(app.buttons["home.registrationCard.dismissButton"])
         app.tapButton("home.registrationCard.dismissButton")
@@ -32,19 +32,19 @@ final class ClientsUITests: XCTestCase {
 
         app.openClientsTab()
         let counter = app.element("clients.registrationLine.counter")
-        XCTAssertTrue(counter.waitForExistence(timeout: 5), "no counter on the Clients list")
+        XCTAssertTrue(counter.waitToExist(timeout: 5), "no counter on the Clients list")
         XCTAssertTrue(counter.label.contains("8 of 10 free registrations used"), counter.label)
         app.tapButton("clients.registrationLine.plansButton")
-        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5), "Plan did not open from Clients")
+        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5), "Plan did not open from Clients")
         app.tapButton("paywall.closeButton")
     }
 
     func testAnAllergyWrittenInClientKnowledgeShowsOnHerProfile() {
         let app = XCUIApplication.launchedOnHome()
         app.openClientsTab()
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 5), "no clients")
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 5), "no clients")
         app.clientRows.firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.showRecordSection(2)
         app.tapRow("clientProfile.knowledgeEditButton", expecting: "clientKnowledge.lists")
         app.type("Latex", intoField: "clientKnowledge.addField.allergies")
@@ -52,7 +52,7 @@ final class ClientsUITests: XCTestCase {
         app.tapButton("clientKnowledge.doneButton")
         app.showRecordSection(0)
         let important = app.element("clientProfile.important")
-        XCTAssertTrue(important.waitForExistence(timeout: 5), "no allergy warning on the profile")
+        XCTAssertTrue(important.waitToExist(timeout: 5), "no allergy warning on the profile")
         XCTAssertTrue(important.label.contains("Latex"))
     }
 
@@ -61,28 +61,28 @@ final class ClientsUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         app.openClientsTab()
         let ana = app.clientRows.matching(NSPredicate(format: "label CONTAINS %@", "Ana Costa")).firstMatch
-        XCTAssertTrue(ana.waitForExistence(timeout: 5), "no Ana Costa")
+        XCTAssertTrue(ana.waitToExist(timeout: 5), "no Ana Costa")
         ana.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.tapButton("clientProfile.editAction")
-        XCTAssertTrue(app.textFields["clientEdit.nameField"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["clientEdit.nameField"].waitToExist(timeout: 5))
         app.swipeUp()
         app.tapButton("clientEdit.mergeRow")
-        XCTAssertTrue(app.element("clientMerge.list").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("clientMerge.list").waitToExist(timeout: 5))
         let beatriz = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "clientMerge.row.", "Beatriz"
         )).firstMatch
-        XCTAssertTrue(beatriz.waitForExistence(timeout: 5), "no Beatriz to merge with")
+        XCTAssertTrue(beatriz.waitToExist(timeout: 5), "no Beatriz to merge with")
         beatriz.tap()
 
-        XCTAssertTrue(app.element("clientMerge.conflicts").waitForExistence(timeout: 5),
+        XCTAssertTrue(app.element("clientMerge.conflicts").waitToExist(timeout: 5),
                       "the two phones were not asked")
         let otherPhone = app.buttons["clientMerge.conflict.phone.merged"]
-        XCTAssertTrue(otherPhone.waitForExistence(timeout: 5), "Beatriz's phone is not offered")
+        XCTAssertTrue(otherPhone.waitToExist(timeout: 5), "Beatriz's phone is not offered")
         otherPhone.tap()
         app.tapButton("clientMerge.conflicts.mergeButton")
 
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 10), "the merge did not finish")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "the merge did not finish")
         XCTAssertFalse(app.element("clientMerge.conflicts").exists)
     }
 
@@ -90,7 +90,7 @@ final class ClientsUITests: XCTestCase {
     /// phone (CLIENTS-HEALTH-02).
     func testStoppingOnlineBookingWithoutAPhoneSaysItIsOnlyInTheApp() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Ana Costa", intoField: "newClient.nameField")
@@ -99,26 +99,26 @@ final class ClientsUITests: XCTestCase {
         app.type("ana@example.com", intoField: "newClient.emailField")
         app.type("ana@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
 
         // Stop first (the phone keyboard has no key to put it away), then clear her phone.
         app.tapButton("clientProfile.editAction")
         let stop = app.switches["clientEdit.stopBookingToggle"]
-        XCTAssertTrue(stop.waitForExistence(timeout: 5))
+        XCTAssertTrue(stop.waitToExist(timeout: 5))
         for _ in 0 ..< 8 where !stop.isHittable { app.swipeUp() }
         stop.tap()
-        XCTAssertTrue(app.element("clientEdit.stopReasonField").waitForExistence(timeout: 5), "the switch is off")
+        XCTAssertTrue(app.element("clientEdit.stopReasonField").waitToExist(timeout: 5), "the switch is off")
         let phone = app.textFields["clientEdit.phoneField"]
         for _ in 0 ..< 6 where !phone.isHittable { app.swipeDown() }
         app.replaceText(inField: "clientEdit.phoneField", with: "")
 
-        XCTAssertTrue(app.element("clientEdit.onlineBookingStatus").waitForExistence(timeout: 5), "no note")
+        XCTAssertTrue(app.element("clientEdit.onlineBookingStatus").waitToExist(timeout: 5), "no note")
     }
 
     /// D62-2 (CLI-02): the e-mail is optional; a client with a confirmed phone and no e-mail saves.
     func testANewClientWithoutAnEmailSaves() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Bia Souza", intoField: "newClient.nameField")
@@ -127,7 +127,7 @@ final class ClientsUITests: XCTestCase {
         app.tapButton("newClient.saveButton")
 
         let name = app.staticTexts["clientProfile.name"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5), "a client without an e-mail did not save")
+        XCTAssertTrue(name.waitToExist(timeout: 5), "a client without an e-mail did not save")
         XCTAssertEqual(name.label, "Bia Souza")
     }
 
@@ -135,7 +135,7 @@ final class ClientsUITests: XCTestCase {
     /// nothing booked, leads with Book next visit; her row in the list books with a swipe.
     func testSaveAndBookOpensNewAppointmentForTheNewClient() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.openClientsTab()
         app.tapButton("clients.addButton")
         app.type("Bia Souza", intoField: "newClient.nameField")
@@ -143,43 +143,43 @@ final class ClientsUITests: XCTestCase {
         app.type("11981234410", intoField: "newClient.confirmPhoneField")
         app.tapButton("newClient.saveAndBookButton")
 
-        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10), "no New appointment")
+        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitToExist(timeout: 10), "no New appointment")
         app.tapButton("newAppointment.cancelButton")
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 10), "her profile is behind it")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 10), "her profile is behind it")
         XCTAssertTrue(app.buttons["clientRecord.next.bookButton"].exists, "nothing booked: Book leads")
         XCTAssertTrue(app.buttons["clientRecord.registerButton"].exists, "Register visit stays at hand")
 
         app.goBack()
         let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.waitToExist(timeout: 5))
         row.swipeLeft()
         let book = app.buttons
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "clients.row.book.")).firstMatch
-        XCTAssertTrue(book.waitForExistence(timeout: 5), "no Book on the row")
+        XCTAssertTrue(book.waitToExist(timeout: 5), "no Book on the row")
         book.tap()
-        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["newAppointment.confirmButton"].waitToExist(timeout: 10))
     }
 
     /// CLI-19: a first-time walk-in is added inside Register visit's client picker; saving her opens her visit form.
     func testNewClientFromTheRegisterVisitPickerOpensHerVisitForm() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         app.tapButton("home.quick.registerVisit")
         app.tapButton("clientPicker.newClientButton")
         app.type("Carla Dias", intoField: "newClient.nameField")
         app.type("11981234411", intoField: "newClient.phoneField")
         app.type("11981234411", intoField: "newClient.confirmPhoneField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "no visit form for her")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "no visit form for her")
     }
 
     func testAddAClientFindHerOpenHerProfileAndEditHerName() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
 
         // An empty workspace invites her to add the first client.
         app.openClientsTab()
-        XCTAssertTrue(app.element("clients.empty").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("clients.empty").waitToExist(timeout: 5))
 
         // New clients require contact details with double-entry confirmation.
         app.tapButton("clients.addButton")
@@ -192,28 +192,28 @@ final class ClientsUITests: XCTestCase {
 
         // Saving opens her profile.
         let name = app.staticTexts["clientProfile.name"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(name.waitToExist(timeout: 5))
         XCTAssertEqual(name.label, "Ana Costa")
 
         // She is in the list.
         app.goBack()
         let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.waitToExist(timeout: 5))
         XCTAssertTrue(row.label.contains("Ana Costa"), "row says: \(row.label)")
 
         // Open her profile from the list and edit her name.
         row.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5))
         app.tapButton("clientProfile.editAction")
         app.replaceText(inField: "clientEdit.nameField", with: "Ana Maria Costa")
         app.tapButton("clientEdit.saveButton")
 
         // The profile shows the new name at once, and so does the list.
         let renamed = app.staticTexts["clientProfile.name"]
-        XCTAssertTrue(renamed.waitForExistence(timeout: 5))
+        XCTAssertTrue(renamed.waitToExist(timeout: 5))
         XCTAssertEqual(renamed.label, "Ana Maria Costa")
         app.goBack()
-        XCTAssertTrue(app.clientRows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.clientRows.firstMatch.waitToExist(timeout: 5))
         XCTAssertTrue(app.clientRows.firstMatch.label.contains("Ana Maria Costa"))
     }
 }

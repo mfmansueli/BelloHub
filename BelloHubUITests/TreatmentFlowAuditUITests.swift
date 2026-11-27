@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of the treatment flow (register, listening, organizing, review, form, saved, next session,
-/// photos, camera), in several localizations, at the default size and at AX5. Slow, so it runs in the Full plan and is
+/// photos, camera), in several localizations, at the default size and at AX5. Slow, so it runs in the Audit plan and is
 /// skipped by UISmoke.
 @MainActor
 final class TreatmentFlowAuditUITests: XCTestCase {
@@ -39,40 +39,40 @@ final class TreatmentFlowAuditUITests: XCTestCase {
     private func auditVoicePath(locale: String, largestText: Bool, tag: String) throws {
         let app = XCUIApplication.launchedOnTreatmentFlow(voice: true, locale: locale, largestText: largestText)
         let voiceButton = app.buttons["treatmentFlow.register.voiceButton"]
-        XCTAssertTrue(voiceButton.waitForExistence(timeout: 30), "\(tag) form with voice")
+        XCTAssertTrue(voiceButton.waitToExist(timeout: 30), "\(tag) form with voice")
         try audit(app, "\(tag) form with voice")
         app.tapButton("treatmentFlow.register.voiceButton")
-        XCTAssertTrue(app.element("treatmentFlow.listening").waitForExistence(timeout: 10), "\(tag) listening")
+        XCTAssertTrue(app.element("treatmentFlow.listening").waitToExist(timeout: 10), "\(tag) listening")
         try audit(app, "\(tag) listening")
         app.tapButton("treatmentFlow.listening.finishButton")
-        XCTAssertTrue(app.element("treatmentFlow.review").waitForExistence(timeout: 20), "\(tag) review")
+        XCTAssertTrue(app.element("treatmentFlow.review").waitToExist(timeout: 20), "\(tag) review")
         try audit(app, "\(tag) review")
         app.terminate()
     }
 
     private func auditManualPath(locale: String, largestText: Bool, tag: String) throws {
         let app = XCUIApplication.launchedOnTreatmentFlow(locale: locale, largestText: largestText)
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30), "\(tag) form")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30), "\(tag) form")
         try audit(app, "\(tag) form")
         app.swipeUp()
         try audit(app, "\(tag) form, lower half")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.form.emptyError").waitForExistence(timeout: 5), "\(tag) form error")
+        XCTAssertTrue(app.element("treatmentFlow.form.emptyError").waitToExist(timeout: 5), "\(tag) form error")
         try audit(app, "\(tag) form with the error")
         app.swipeDown()
         app.swipeDown()
         app.tapButton("treatmentFlow.photos.takeButton")
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15), "\(tag) camera")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15), "\(tag) camera")
         try audit(app, "\(tag) camera")
         app.tapButton("treatmentFlow.camera.captureButton")
-        XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitForExistence(timeout: 10), "\(tag) shot")
+        XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitToExist(timeout: 10), "\(tag) shot")
         try audit(app, "\(tag) review photo")
         app.tapButton("treatmentFlow.camera.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
         try audit(app, "\(tag) form with a photo and a draft")
         app.typeNotes("Skin a little sensitive.")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15), "\(tag) saved")
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15), "\(tag) saved")
         try audit(app, "\(tag) saved")
         app.terminate()
     }

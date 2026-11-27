@@ -18,7 +18,7 @@ extension XCUIApplication {
             environment: ["TZ": phoneTimeZone]
         )
         let landmark = tab == "calendar" ? app.element("calendar.modePicker") : app.staticTexts["home.greeting"]
-        XCTAssertTrue(landmark.waitForExistence(timeout: 10), "\(tab) did not open")
+        XCTAssertTrue(landmark.waitToExist(timeout: 10), "\(tab) did not open")
         return app
     }
 
@@ -27,7 +27,7 @@ extension XCUIApplication {
     @MainActor
     func menuItem(_ identifier: String, englishLabel: String) -> XCUIElement {
         let byID = buttons[identifier].firstMatch
-        if byID.waitForExistence(timeout: 3) { return byID }
+        if byID.waitToExist(timeout: 3) { return byID }
         return buttons[englishLabel].firstMatch
     }
 }

@@ -7,7 +7,7 @@ import XCTest
 
 /// Accessibility audit of the health screen (4.5 and its sheets: a health form or consent record, and the patch
 /// test) and the form settings (6.14), in several localizations, at the default size and at AX5. Slow, so it
-/// runs in the Full plan and
+/// runs in the Audit plan and
 /// is skipped by UISmoke. Every audit type but pixel contrast, which unit tests measure (CLAUDE.md section 5).
 @MainActor
 final class HealthAuditUITests: XCTestCase {
@@ -41,18 +41,18 @@ final class HealthAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnHealth(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.buttons["health.addFormButton"].waitForExistence(timeout: 20), "\(tag) empty")
+            XCTAssertTrue(app.buttons["health.addFormButton"].waitToExist(timeout: 20), "\(tag) empty")
             try audit(app, "\(tag) empty")
 
             app.tapButton("health.addFormButton")
-            XCTAssertTrue(app.buttons["consent.saveButton"].waitForExistence(timeout: 15), "\(tag) form sheet")
+            XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) form sheet")
             try audit(app, "\(tag) health form sheet")
             app.tapButton("consent.saveButton")
-            XCTAssertTrue(app.button(withPrefix: "health.forms.").waitForExistence(timeout: 20), "\(tag) form row")
+            XCTAssertTrue(app.button(withPrefix: "health.forms.").waitToExist(timeout: 20), "\(tag) form row")
             try audit(app, "\(tag) health forms")
 
             app.tapButton("health.addConsentButton")
-            XCTAssertTrue(app.buttons["consent.saveButton"].waitForExistence(timeout: 15), "\(tag) consent sheet")
+            XCTAssertTrue(app.buttons["consent.saveButton"].waitToExist(timeout: 15), "\(tag) consent sheet")
             try audit(app, "\(tag) consent sheet")
             app.setSwitch("consent.signedToggle", on: false)
             try audit(app, "\(tag) consent sheet, not signed")
@@ -60,23 +60,23 @@ final class HealthAuditUITests: XCTestCase {
             let consent = app.button(withPrefix: "health.consent.")
             // At AX5 in Arabic the new health form row pushes the consents below the fold, and the list only has
             // the rows near the screen in its tree.
-            XCTAssertTrue(consent.waitForExistence(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
+            XCTAssertTrue(consent.waitToExist(timeout: 20) || app.scrollUntilExists(consent), "\(tag) consent row")
             app.bringIntoView(consent)
             try audit(app, "\(tag) consents")
             consent.tap()
-            XCTAssertTrue(app.buttons["consent.deleteButton"].waitForExistence(timeout: 15), "\(tag) consent edit")
+            XCTAssertTrue(app.buttons["consent.deleteButton"].waitToExist(timeout: 15), "\(tag) consent edit")
             try audit(app, "\(tag) consent edit")
             app.tapButton("consent.closeButton")
 
             // At the largest size the consents push the patch-test button below the screen, where it has no frame.
             app.scrollUntilHittable(app.buttons["health.recordPatchTestButton"])
             app.tapButton("health.recordPatchTestButton")
-            XCTAssertTrue(app.buttons["patch.saveButton"].waitForExistence(timeout: 15), "\(tag) patch sheet")
+            XCTAssertTrue(app.buttons["patch.saveButton"].waitToExist(timeout: 15), "\(tag) patch sheet")
             try audit(app, "\(tag) patch test")
             app.typeIntoField("Calming serum", identifier: "patch.productField")
             app.selectChip("patch.result.noReaction")
             app.tapButton("patch.saveButton")
-            XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitForExistence(timeout: 20))
+            XCTAssertTrue(app.element(withPrefix: "health.patchTest.").waitToExist(timeout: 20))
             try audit(app, "\(tag) patch log")
             app.terminate()
         }
@@ -86,7 +86,7 @@ final class HealthAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnFormTemplates(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.buttons["formTemplates.saveButton"].waitForExistence(timeout: 20), "\(tag) settings")
+            XCTAssertTrue(app.buttons["formTemplates.saveButton"].waitToExist(timeout: 20), "\(tag) settings")
             try audit(app, "\(tag) form settings")
             app.terminate()
         }

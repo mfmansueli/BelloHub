@@ -76,6 +76,31 @@ if [[ -n "$missing" ]]; then
 fi
 echo "test plans name only tests that exist"
 
+# SPD-1: the Full plan skips exactly what the Audit plan runs, and every *AuditUITests class is in the Audit plan, so a
+# new audit suite never lands in Full (4 hours) and nothing falls between the two plans.
+split="$(python3 - "$root" <<'EOF'
+import glob, json, os, sys
+root = sys.argv[1]
+def ui_entry(name):
+    plan = json.load(open(os.path.join(root, "Config", "TestPlans", name + ".xctestplan")))
+    return next(e for e in plan["testTargets"] if e["target"]["name"] == "BelloHubUITests")
+skipped = set(ui_entry("Full").get("skippedTests", []))
+audit = set(ui_entry("Audit").get("selectedTests", []))
+for test in sorted(skipped ^ audit):
+    print(f"{test}: in {'Full skippedTests' if test in skipped else 'Audit selectedTests'} only")
+for path in glob.glob(os.path.join(root, "BelloHubUITests", "*AuditUITests.swift")):
+    name = os.path.basename(path)[:-len(".swift")]
+    if name not in audit:
+        print(f"{name}: an audit suite outside the Audit plan")
+EOF
+)"
+if [[ -n "$split" ]]; then
+    echo "error: the Full and Audit plans do not split the UI tests:" >&2
+    printf '%s\n' "$split" | sed 's/^/    /' >&2
+    exit 1
+fi
+echo "Full skips exactly the Audit plan's tests"
+
 # Debug and Release talk to the same Firebase project, bello-hub (D106, LP-01/LP-07).
 "$root/scripts/check-backend-config.sh" > /dev/null
 echo "the per-configuration backend is consistent"

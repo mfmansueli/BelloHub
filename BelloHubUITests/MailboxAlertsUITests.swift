@@ -21,12 +21,12 @@ final class MailboxAlertsUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiInbox", "fixtures"])
         app.openAlertsTab()
         let card = app.element("alerts.mailbox.imported.\(Self.intakeItemID)")
-        XCTAssertTrue(card.waitForExistence(timeout: 30), "the sealed form was not imported")
+        XCTAssertTrue(card.waitToExist(timeout: 30), "the sealed form was not imported")
 
         let done = app.buttons["alerts.mailbox.imported.\(Self.intakeItemID).action"]
         app.bringIntoView(done)
         done.tap()
 
-        XCTAssertTrue(card.waitForNonExistence(timeout: 5), "the card stayed")
+        XCTAssertTrue(card.waitToVanish(timeout: 5), "the card stayed")
     }
 }

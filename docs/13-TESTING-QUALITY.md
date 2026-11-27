@@ -10,12 +10,15 @@ Tests are written **with** the feature (`CLAUDE.md` §6). This document adds the
 | Repositories and services | Swift Testing with fakes | Contract tests run against `InMemory…` **and** `SwiftData…` repositories; vault; mailbox; queue; sync; sessions | `Fast` |
 | ViewModels | Swift Testing | State transitions, error and empty paths, re-entrancy guards, injected clocks | `Fast` |
 | UI flows | XCUITest via `launchedForUITests()` | One test per user flow (list below), launch arguments for state | `UISmoke` |
-| Everything | | Unit + UI + accessibility audit | `Full` (default) |
+| Unit and functional UI | | Unit + every functional UI test, under an hour on 2 clones | `Full` (default) |
+| Heavy suites | XCUITest | The `*AuditUITests`, `CommonTasksAccessibilityUITests`, `LargerTextUITests`, `LocalizationScreenshotUITests`, `IPadCompatibilityUITests` and the long-press reorder: hours, once at the end of a wave (`scripts/test.sh audit`) | `Audit` |
 | Server | Vitest, `@firebase/rules-unit-testing`, emulators | Rules, functions, race conditions, TTL, deletion cascades | `npm test` in `firebase/functions` |
 | Web | Vitest, Playwright, axe-core, Lighthouse CI | Units, flows in all fourteen localizations (and RTL), a11y, performance, network/egress, no-answer-in-clear | `npm test`, `npm run e2e` |
 | End to end | `scripts/e2e-local.sh` | Emulators + web + iOS fake bridge: a client books, seals a form, the app imports | local and CI |
 
 Test names are sentences (`@Test("A record is editable until 24h and needs a correction after")`). Build data with `makeX()` factories. Inject `now`. Wait on conditions (`Wait.until`), never sleep. Isolate `UserDefaults` per test.
+
+UI tests wait with `waitToExist(timeout:)`, `waitToVanish(timeout:)`, `waitToBeHittable(timeout:)` and `XCUIElement.poll` (`BelloHubUITests/Support/XCUIElement+Wait.swift`): XCTest's `waitForExistence` and `XCTNSPredicateExpectation` look once a second, which cost about 2,300 s of a 5,800 s functional UI run (SPD-1, 2026-11-27); SwiftLint's `slow_ui_wait` flags them. Every plan keeps attachments only for failures, as screenshots (`systemAttachmentLifetime` and `userAttachmentLifetime` `deleteOnSuccess`, `preferredScreenCaptureFormat` `screenshots`): the screen recordings of 30 failing audit tests made one bundle 14 GB. A test that records on purpose (`.keepAlways`, the iPad pass, the device check) still keeps its attachments. `Full` skips exactly what `Audit` runs, and every `*AuditUITests` class is in `Audit` (`scripts/check-project-settings.sh`); `scripts/test.sh only` sends an id of the Audit plan to that plan.
 
 ## 2. UI flows (one XCUITest file each)
 
@@ -25,7 +28,7 @@ Fixtures come from the prototype demo data (`design/PROTOTYPE-NOTES.md`). Fake s
 
 ## 3. Accessibility
 
-- `try app.performAccessibilityAudit()` on the main screens in light and dark, default size and AX5, as part of `Full`.
+- `try app.performAccessibilityAudit()` on the main screens in light and dark, default size and AX5, as part of `Audit` (wave end).
   Since wave 5 (AX-A) every audit suite calls one helper, `app.auditAccessibility("<locale>[ AX5] <screen>")`
   (`BelloHubUITests/Support/Accessibility/`): Xcode's audit with every type but pixel contrast, one filter for what the
   system draws and the heuristics' known mistakes (`AuditIssueFilter`; Arabic and Devanagari are audited, only the
@@ -37,7 +40,7 @@ Fixtures come from the prototype demo data (`design/PROTOTYPE-NOTES.md`). Fake s
   `TEST_RUNNER_AUDIT_REPORT=1` prints every finding as an `A11Y-FINDING` line and fails nothing;
   `scripts/accessibility-report.py <bundle>` groups them by screen, rule and element.
   `LargerTextUITests` (main action in reach at AX5, text at least doubles) and `CommonTasksAccessibilityUITests` (T3,
-  T4, T5, T7, T9 under every display hook, taps and menus only) run in `Full`; `AccessibilityAuditRulesTests` proves
+  T4, T5, T7, T9 under every display hook, taps and menus only) run in `Audit`; `AccessibilityAuditRulesTests` proves
   the rules without launching the app. `scripts/check-accessibility.sh` (in `test.sh fast` and `check-warnings.sh`)
   fails on drag-only reorder, swipe actions with no twin, a custom toggle style, a sound with no visual twin, text
   opacity and a "·" in a verbatim label; `scripts/accessibility-baseline.txt` lists the files written before it.
@@ -70,7 +73,7 @@ Use `XCTMetric`/`measure` tests (opt-in plan `Perf`, not in `Fast`) and Instrume
 
 ## 7. CI (GitHub Actions; no secrets needed for the default jobs)
 
-- `ios`: macOS runner with Xcode 26 or newer (the owner has Xcode 27): `scripts/check-project-settings.sh`, `scripts/build.sh`, `scripts/test.sh fast`, `scripts/test.sh smoke` on pull requests; nightly `full` and `check-warnings.sh`.
+- `ios`: macOS runner with Xcode 26 or newer (the owner has Xcode 27): `scripts/check-project-settings.sh`, `scripts/build.sh`, `scripts/test.sh fast`, `scripts/test.sh smoke` on pull requests; nightly `full` and `check-warnings.sh`; `audit` weekly and at the end of a wave.
 - `server`: Ubuntu: Node 22, Java 17, `firebase emulators:exec` running rules and function tests.
 - `web`: Ubuntu: lint, typecheck, unit, Playwright (Chromium, WebKit, Firefox), Lighthouse CI, `npm audit --audit-level=high`.
 - All jobs: privacy and strings checks. Branch protection is a human task.

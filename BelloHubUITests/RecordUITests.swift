@@ -18,7 +18,7 @@ final class RecordUITests: XCTestCase {
         let app = XCUIApplication.launchedOnRecordHistory()
         let locked = XCUIApplication.lockedRecordID
 
-        XCTAssertTrue(app.element("recordHistory.overview").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30))
         XCTAssertTrue(app.element("recordHistory.lockNotice").exists)
         XCTAssertTrue(app.element("recordHistory.record.\(locked)").exists)
         XCTAssertTrue(app.element("recordHistory.incidents").exists)
@@ -27,16 +27,16 @@ final class RecordUITests: XCTestCase {
         XCTAssertTrue(app.element("recordHistory.correction.reasonField").exists)
         app.typeIntoNote(" Cheeks calmer the next day.", identifier: "recordHistory.correction.newValueField")
         app.tapButton("recordHistory.correction.saveButton")
-        XCTAssertTrue(app.element("recordHistory.correction.problem").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("recordHistory.correction.problem").waitToExist(timeout: 5))
 
         app.typeIntoNote("Forgot the follow-up call", identifier: "recordHistory.correction.reasonField")
         app.tapButton("recordHistory.correction.saveButton")
-        XCTAssertTrue(app.element("recordHistory.correction.form").waitForNonExistence(timeout: 10))
+        XCTAssertTrue(app.element("recordHistory.correction.form").waitToVanish(timeout: 10))
 
         // The trail now has two corrections (the seeded one and hers).
         let corrections = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.trail.correction.'"))
-        XCTAssertTrue(corrections.element(boundBy: 1).waitForExistence(timeout: 10))
+        XCTAssertTrue(corrections.element(boundBy: 1).waitToExist(timeout: 10))
     }
 
     func testIncidentFromTheProfileIsSaved() {
@@ -50,41 +50,41 @@ final class RecordUITests: XCTestCase {
         app.selectChip("incident.severity.moderate")
         app.tapButton("incident.saveButton")
 
-        XCTAssertTrue(app.element("incident.saved").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("incident.saved").waitToExist(timeout: 10))
         app.tapButton("incident.doneButton")
-        XCTAssertTrue(app.element("incident.saved").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.element("incident.saved").waitToVanish(timeout: 5))
 
         // WORK-03: the note is in her history, marked to follow up, and opens; she switches the follow-up off once
         // she has checked in, and the row no longer asks for it.
         let note = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'recordHistory.incident.' AND label CONTAINS 'Swelling'"
         )).firstMatch
-        XCTAssertTrue(note.waitForExistence(timeout: 15))
+        XCTAssertTrue(note.waitToExist(timeout: 15))
         XCTAssertTrue(note.label.contains("To follow up"), note.label)
         app.scrollUntilHittable(note)
         note.tap()
-        XCTAssertTrue(app.element("incidentDetail.form").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("incidentDetail.form").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("Swelling"))
         XCTAssertTrue(app.buttons["incidentDetail.messageButton"].exists)
         // D70: the same day the note can still be changed.
-        XCTAssertTrue(app.element("incidentDetail.lockLine").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("incidentDetail.lockLine").waitToExist(timeout: 5))
         app.tapButton("incidentDetail.editButton")
-        XCTAssertTrue(app.element("incidentDetail.editForm").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("incidentDetail.editForm").waitToExist(timeout: 5))
         app.typeIntoNote(" on the left cheek", identifier: "incidentDetail.edit.whatField")
         app.tapButton("incidentDetail.edit.saveButton")
-        XCTAssertTrue(app.element("incidentDetail.what").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("incidentDetail.what").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("incidentDetail.what").label.contains("left cheek"))
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "the keyboard stays after Save")
+        XCTAssertTrue(app.keyboards.firstMatch.waitToVanish(timeout: 5), "the keyboard stays after Save")
         let toggle = app.switches["incidentDetail.followUpToggle"]
         XCTAssertEqual(toggle.value as? String, "1")
         app.flipSwitch("incidentDetail.followUpToggle")
         XCTAssertEqual(toggle.value as? String, "0", app.debugDescription)
         app.tapButton("incidentDetail.closeButton")
-        XCTAssertTrue(app.element("incidentDetail.form").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.element("incidentDetail.form").waitToVanish(timeout: 5))
         let followedUp = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH 'recordHistory.incident.' AND label CONTAINS 'Swelling'"
         )).firstMatch
-        XCTAssertTrue(followedUp.waitForExistence(timeout: 10))
+        XCTAssertTrue(followedUp.waitToExist(timeout: 10))
         XCTAssertFalse(followedUp.label.contains("To follow up"), followedUp.label)
     }
 
@@ -94,10 +94,10 @@ final class RecordUITests: XCTestCase {
         let app = XCUIApplication.launchedOnSeededProfile()
 
         app.chooseRecordMenuItem("clientRecord.menu.sendHealthForm", expecting: "clientMessage.form")
-        XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("clientMessage.healthForm.noLink").waitToExist(timeout: 15))
         XCTAssertFalse(app.buttons["clientMessage.openButton"].exists, "nothing to send without the client's link")
         app.tapButton("clientMessage.closeButton")
-        XCTAssertTrue(app.element("clientMessage.form").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.element("clientMessage.form").waitToVanish(timeout: 5))
     }
 
     func testExportBuildsAClientCopyWithoutPrivateNotes() {
@@ -107,11 +107,11 @@ final class RecordUITests: XCTestCase {
         // The client's copy is the default: the private-notes switch is off and disabled. The copy for a health
         // professional frees it; back on the client's copy it goes off again.
         let notes = app.switches["exportRecord.notesToggle"]
-        XCTAssertTrue(notes.waitForExistence(timeout: 5))
+        XCTAssertTrue(notes.waitToExist(timeout: 5))
         XCTAssertFalse(notes.isEnabled)
         XCTAssertEqual(notes.value as? String, "0")
         let audience = app.segmentedControls["exportRecord.audience"]
-        XCTAssertTrue(audience.waitForExistence(timeout: 5))
+        XCTAssertTrue(audience.waitToExist(timeout: 5))
         audience.buttons.element(boundBy: 1).tap()
         XCTAssertTrue(notes.isEnabled)
         audience.buttons.element(boundBy: 0).tap()
@@ -119,21 +119,21 @@ final class RecordUITests: XCTestCase {
         XCTAssertEqual(notes.value as? String, "0")
 
         app.tapButton("exportRecord.exportButton")
-        XCTAssertTrue(app.element("exportRecord.ready").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element("exportRecord.ready").waitToExist(timeout: 20))
         XCTAssertTrue((app.element("exportRecord.fileName").value as? String)?.hasSuffix(".pdf") == true)
         app.tapButton("exportRecord.backButton")
-        XCTAssertTrue(app.element("exportRecord.ready").waitForNonExistence(timeout: 5))
+        XCTAssertTrue(app.element("exportRecord.ready").waitToVanish(timeout: 5))
     }
 
     func testAISettingsKeepCloudHelpOffAndReviewLocked() {
         let app = XCUIApplication.launchedOnAISettings()
 
-        XCTAssertTrue(app.element("aiSettings.screen").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("aiSettings.screen").waitToExist(timeout: 30))
         XCTAssertTrue(app.element("aiSettings.device").exists)
         // The cloud card and the review card are one element each (the toggle inside is disabled), so what a tap
         // leaves behind is the proof: cloud help stays off, the review before saving stays on.
         let cloud = app.switches["aiSettings.cloud"]
-        XCTAssertTrue(cloud.waitForExistence(timeout: 5))
+        XCTAssertTrue(cloud.waitToExist(timeout: 5))
         XCTAssertEqual(cloud.value as? String, "0")
         cloud.tap()
         XCTAssertEqual(cloud.value as? String, "0")
