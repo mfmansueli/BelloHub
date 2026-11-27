@@ -226,13 +226,9 @@ struct AppointmentContentView: View {
 
     private func allergyNotice(_ checklist: PreVisitChecklist) -> some View {
         let list = viewModel.business.formatters(displayLocale: locale).list(checklist.allergies)
-        return InlineNotice(
-            style: .safety,
-            title: Text(spoken: LocalizedStringResource(
-                "appointment.allergy", defaultValue: "Allergy: \(list)"
-            ), locale: locale)
-        )
-        .accessibilityIdentifier("appointment.allergyNotice")
+        let title = LocalizedStringResource("appointment.allergy", defaultValue: "Allergy: \(list)")
+        return InlineNotice(style: .safety, title: Text(spoken: title, locale: locale))
+            .accessibilityIdentifier("appointment.allergyNotice")
     }
 
     /// The allergies, the pre-visit checks and, when there is no health form or it is time to ask again,
