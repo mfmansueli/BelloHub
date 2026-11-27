@@ -39,8 +39,8 @@ over Welcome.
 | Cold launch, set-up workspace | Locked, Face ID by itself (`RootViewModel.start`, `AppLockService.prepareForLaunch`) | yes | ✅ | |
 | Cold launch, setup not finished | keys prepared again; Setup resumes at its step (`OnboardingProgressStore`) | yes | 🔧 e89f868 | Missing key + clients: Locked with restore |
 | Back after the grace period | Locked (`sceneDidReturn`) | yes | ✅ | Never during the setup (57df4ae) |
-| Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) |
-| Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | |
+| Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) · 🔧 w5-ts6: a Try again that still fails says "Still can't open your records", a mail link no app takes "Couldn't open a mail app" (E12, E13) |
+| Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | 🔧 w5-ts6: "Signed in again" toast once the sheet closes (E14) |
 | Another Apple ID signs in | Other workspace | yes | 🔧 d28d767 | |
 | Reinstall, or new iPhone without a backup | Setup from zero; About you says welcome back when the server knows the account, where her records are and how to restore; her address is kept | yes | 🔧 451219dd | ENTRY-05; two-iPhone case: device check |
 States: loading = plain background (no spinner, first instant only).
@@ -68,12 +68,12 @@ Taps from Welcome to Home: Apple sheet + 3 steps + Ready = about 5 taps when she
 |---|---|---|---|---|
 | About: name (prefilled from Apple once), business name, region menu | draft | yes | ✅ | Region sets currency, time zone, page languages (`AboutStepView.swift:34-57`) |
 | Back on About | asks "Use another Apple ID?" / "Use another phone number?", then signs out | yes | 🔧 178b8f0 | ENTRY-07 |
-| Profession | draft; tags, words and record fields follow it | yes | ✅ | |
-| Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) |
+| Profession | draft; tags, words and record fields follow it | yes | ✅ | 🔧 w5-ts6: turning one off that drops its service picks says so, with Undo (E07) |
+| Services: first service, duration, price (optional), extras, Add your own | draft | yes | ✅ | No hours step: the starter week goes online as is, flagged in 6.7 (SET-03) · 🔧 w5-ts6: removing her own service (one tap) is a toast with Undo (E10); a refused service keeps the sheet open with a problem toast (E09) |
 | Ready: tiles, "Change them anytime in More" note | information | yes | ✅ | |
 | Ready: booking-link card "Ready once you go online" | says what is left: go online in More, Booking page; WhatsApp for clients when none | yes | 🔧 450fa13 | ENTRY-01 (Home takes over: HOME-01, w3-entry) |
 | Ready: Import clients | 4.6 Import sheet (region and term from the draft) | yes | 🔧 e89f868 | Works on a resumed setup now (keys installed) |
-| Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there |
+| Ready: Go to Home | saves the workspace → App (Home) | yes | ✅ | Error inline: "We could not save your workspace..." with the button still there · 🔧 w5-ts6: also a problem toast with Try again (E11); a WhatsApp number or address that did not reach Booking page is a toast on Home with Open (it was swallowed); Ready announces its title to VoiceOver |
 | Ready: Back | Your first service | yes | 🔧 178b8f0 | ENTRY-07 |
 States: saving (button busy), save error inline (`onb.ready.saveError`); catalog missing → Storage unavailable.
 Friction: none in the steps. The setup never asks for the WhatsApp for clients (D62-1 wants it in Business setup;
@@ -89,7 +89,7 @@ Next step shown: Unlock with Face ID (also asked by itself once per appearance) 
 | Unlock with Face ID / Touch ID / passcode | `AppLockService.unlock` | yes | ✅ | |
 | Use passcode | removed: the system Face ID sheet offers the passcode | yes | 🔧 e6adb46c | One button, one action (ENTRY-06, ENTRY-ACCOUNT-17) |
 | No key: note + "Use my 12-word backup key" | Restore sheet → unlock | yes | 🔧 e220fc8 | Unlock stays the main action (key usually arrives by iCloud Keychain, D63) |
-| Can't open it? → Write to support / Sign out | mailto (address also in the text) / sign out keeping the vault | yes | 🔧 fa7993e | |
+| Can't open it? → Write to support / Sign out | mailto (address also in the text) / sign out keeping the vault | yes | 🔧 fa7993e | 🔧 w5-ts6: the dialog says how many of her changes are not sent yet and that signing out deletes them (E16; Account's sign-out says the same) |
 States: not recognized → info notice; key missing → warning + restore. No client data on screen.
 Friction: none. Copy issues: none. `locked.title` "Bello Hub is locked" has no full stop (ENTRY-09, 🔧 5de8acde).
 
