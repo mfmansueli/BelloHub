@@ -64,8 +64,8 @@ struct MoreView: View {
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
                         if !subtitle.isEmpty {
-                            Text(spoken: subtitle, locale: locale)
-                                .font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                            Text(spoken: subtitle, locale: locale).font(Typography.meta)
+                                .foregroundStyle(HeroPalette.ink2)
                         }
                         Text("more.profileCard.open").font(Typography.metaStrong).foregroundStyle(HeroPalette.ink2)
                     }

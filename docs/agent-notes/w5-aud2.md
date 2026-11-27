@@ -10,7 +10,7 @@ deployed.
 | Item | State | Commit | Tests |
 |---|---|---|---|
 | Spoken labels (no isolate marks, no " · ") on Records, Appointments, Health, Treatment, Services, Products, Credentials | done | 2e052aa2 | fast 3478/0; audits below |
-| ChoiceCard and ToggleRow take a `Text` (Cancel's "Ana is canceling", the patch-test hours) | done | 2e052aa2, 432fef74 | fast |
+| ChoiceCard takes a `Text` (Cancel's "Ana is canceling"); ToggleRow `spokenSubtitle` (the patch-test hours) | done | 2e052aa2, 432fef74, aligned with aud1 after | fast |
 | More headline and availability line, quick access headline (`SettingsSubtitles`) | done | 2e052aa2 | Services audit's "more" screen |
 | Design catalog: greeting, tertiary sample, hero line spoken; `View.plainLinkTarget()` (catalog.button.plainLink 44 pt) | done | 2e052aa2 | DesignCatalogAuditUITests |
 | `appointment.service` clipped: audit false positive, `AuditIssueFilter.spokenLongerThanShown` | done | 2e052aa2 | AccessibilityAuditRulesTests (new test) |
@@ -30,10 +30,10 @@ deployed.
   (consent and patch-test rows, service/add-on/product/credential details, the treatment flow's service and date line,
   the listening subtitle, the booking choice, the review card value, the autosave line, the record trail detail,
   the cancel and no-show message previews, the reminder delivery line, "noted by you").
-- **Shared components.** `MenuRow`'s value is spoken (the add-on minutes "+15 min" read with isolates).
-  `ToggleRow` and `ChoiceCard` (Design System, which cannot know `SpokenLabel`) gained an initializer that takes a
-  `Text`, so a screen hands them `Text(spoken:locale:)`; the `String` initializers are unchanged for every other
-  caller. A Toggle's and a Button's child texts are their own elements in the audit, so a label override on the
+- **Shared components.** `MenuRow`'s title and value are spoken (the add-on minutes "+15 min" read with isolates).
+  `ChoiceCard` (Design System, which cannot know `SpokenLabel`) gained an initializer that takes a `Text`, so a
+  screen hands it `Text(spoken:locale:)`; the `String` initializer is unchanged for every other caller. `ToggleRow`
+  takes `spokenSubtitle` beside aud1's `spokenTitle`. A Toggle's and a Button's child texts are their own elements in the audit, so a label override on the
   control alone was not enough.
 - **More.** `SettingsSubtitles.availability` and the headline ("Esthetician · Brazil") in More and in the quick access
   sheet are spoken. MoreAuditUITests is aud1's class: the same lines, so a merge of both slices may meet here.
@@ -49,6 +49,15 @@ deployed.
 - **Services walk.** In German at AX5 the climb back to the contraindications row failed and the fallback's swipes to
   the top pulled the form sheet down (the failure listed More's buttons). The walk now opens the picker right after
   the contraindications audit and audits the settings after coming back, with short drags only.
+
+## Overlap with w5-aud1 (checked at 3dc5f379 on flow/w5-aud1)
+
+aud1 touched the same shared files. This branch was aligned with its hunks so the coordinator's merge stays small:
+`MenuRow`, `SettingsSubtitles`, More's and quick access's headline are now the same lines as aud1's (git merges them
+clean); `AuditIssueFilter.spokenLongerThanShown` is aud1's text and place with `appointment.service` added to the set
+(conflict on that one line: keep both identifiers); `ToggleRow` is aud1's `spokenTitle` plus `spokenSubtitle`
+(conflict: keep this branch's file, a superset). The two rules tests (`home.next.when`, `appointment.service`) are
+separate functions.
 
 ## Decisions taken (small, reversible)
 
