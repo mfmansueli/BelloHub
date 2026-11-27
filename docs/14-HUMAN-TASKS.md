@@ -12,11 +12,11 @@ Status: ✅ done (how it was checked, and when) · 🤖 Claude Code can do it (a
 👤 only you (identity, money, contracts, Apple or Meta account ownership, a phone in your hand) · ❓ could not check
 (and what would settle it). Last full check: **2026-11-25**.
 
-Standing decisions this list respects: `bello-hub` is the DEV project and App Check enforcement stays off (D43); legal
+Standing decisions this list respects: `bello-hub` is the one Firebase project and it is production (D106, 2026-11-27); App Check enforcement stays off (D43); legal
 texts are Claude's and nobody reviews the languages (D40, D41); no company yet, so no WhatsApp API and no SMS: e-mail
 through Resend is the only automatic channel (D57), on the free plan until there are customers (D77); the 12-word recovery
-key is out of the everyday path (D63, 94d512bf); everything stays on `bello-hub` until the owner sends the production
-project (D78); support stays the Appolium Labs Gmail (D79). Wave 5 (`docs/plans/wave-5.md`) orders what is left.
+key is out of the everyday path (D63, 94d512bf); the empty project `bello-hub-c6f5b` is never used and the test data in `bello-hub` goes only
+with your yes (D106, H4); support stays the Appolium Labs Gmail (D79). Wave 5 (`docs/plans/wave-5.md`) orders what is left.
 
 ---
 
@@ -39,7 +39,8 @@ In order of what unblocks the most. Times are for one person who already has the
    `~/.appstoreconnect/private_keys/` on this Mac (create the folder; never put it in the repository) and tell Claude
    Code the **Key ID** and the **Issuer ID** shown on that page. (H14)
 4. ✅ **Who runs Bello Hub, for the legal texts (done 2026-11-25).** You decided: the same operator as Cue Studio,
-   *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`, `Italia` (`Config/Legal/operator.json`). The web
+   *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`, `Via Venasca 25, 10139 Torino (TO), Italia` (the
+   full postal address since 2026-11-27, D105; `Config/Legal/operator.json`). The web
    pages and the app fill their legal texts from it; the same e-mail is the support address and the `Reply-To` while
    bellohub.app receives no mail (D64). The EU trader declaration (item 7) uses the same data. (H17-operator)
 5. **A Cloudflare API token (👤, 5 min).** Lets Claude Code give bellohub.app a mailbox of its own (Cloudflare Email
@@ -63,6 +64,7 @@ In order of what unblocks the most. Times are for one person who already has the
 8. **App Privacy answers (👤, 10 min, or let Claude Code drive your browser).** Apple's API has no endpoint for them.
    App Store Connect → the app → **App Privacy** → **Get Started**, answer exactly as `docs/store/app-privacy.md` says,
    then **Publish**. If you prefer, open Chrome with the Claude extension and Claude Code fills it while you watch. (H14)
+<<<<<<< HEAD
 9. **CloudKit schema to Production (👤, 5 min, before the first TestFlight build; iCloud sync ships on, D102).**
    First write the schema to Development from your iPhone: `scripts/run-device.sh "iago Lima iphone" -initCloudKitSchema`
    (a Debug build, signed in to iCloud), wait a minute. Then [icloud.developer.apple.com](https://icloud.developer.apple.com)
@@ -75,6 +77,18 @@ In order of what unblocks the most. Times are for one person who already has the
     give Claude Code the id; Claude Code does Firestore `eur3`, rules, indexes, TTL, functions, Hosting, the iOS app and
     secrets, except **the APNs key upload** (Project settings → Cloud Messaging → upload the `.p8` you already have) and
     **a budget alert** (Billing → Budgets & alerts → 5 EUR), which stay yours. (H4)
+=======
+9. **CloudKit schema to Production (👤, 2 min, before the first TestFlight build).**
+   [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
+   **iCloud.com.bellohub** → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model changed.
+   Without it TestFlight users' records do not sync. (H2)
+10. ✅ **Decided (D106, 2026-11-27): `bello-hub` is production.** Done by Claude Code the same day: point-in-time
+    recovery (7 days) and delete protection on, the app and the deploy scripts point at the one project (H4). The APNs
+    key (HT789D7SSF) is uploaded for development and production. Left for you, all in H4: **(a)** the monitoring alerts
+    and budget levels (👤 about 20 min in the console, exact steps in H4 "Monitoring"; or let Claude Code drive your
+    browser), **(b)** the push check on the first TestFlight build (👤 5 min, H4 "Push on a TestFlight build"), **(c)** your
+    yes for removing the test data before launch (👤 0 min to say it, the plan is H4 "Test data before launch"). (H4)
+>>>>>>> flow-completeness
 11. ✅ **Done (2026-11-25): the owner turned the Phone provider off in the console.** Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
     the Phone provider is still on with a 19-country allow-list, which leaves a door open to SMS-pumping costs. Claude Code
     turns it off on your word. (H20)
@@ -99,9 +113,15 @@ Everything else is either done or Claude Code's job (list at the end).
 | Id | Task | Status | Needed by |
 |---|---|---|---|
 | H1 | Xcode signing and capabilities | ✅ signing, App ID and capabilities · 👤 add Mateus (optional) · 🤖 universal links entitlement | done |
+<<<<<<< HEAD
 | H2 | CloudKit schema to Production (sync ships on, D102) | 👤 (5 min) · ❓ current state | before TestFlight |
 | H3 | Two iPhones: iCloud sync, restore without backup | 👤 (1 h) | after H2, before submission |
 | H4 | Firebase: projects, billing, Auth, Storage, APNs, TTL, secrets, budgets | ✅ dev complete · 👤 prod decision · 🤖 the rest | before launch |
+=======
+| H2 | CloudKit schema to Production | 👤 (2 min) · ❓ current state | before TestFlight |
+| H3 | Real iPhones: sync, AI and voice checks | 👤 | after TestFlight build |
+| H4 | Firebase: the one project bello-hub (D106): billing, Auth, Storage, APNs, TTL, PITR, secrets, monitoring, budgets | ✅ production hardening (PITR, delete protection, TTL, secrets, APNs) · 👤 monitoring alerts, budget levels, Storage lifecycle rule, TestFlight push check, yes for the test-data removal | before launch |
+>>>>>>> flow-completeness
 | H5 | App Check providers and enforcement | 🤖 providers (post-v1) · enforcement stays off (D43) | before scaling |
 | H6 | Domain `bellohub.app`, DNS, Hosting | ✅ | done |
 | H7 | Transactional e-mail (Resend) | ✅ dev · 👤 DPA and inbox check | before real clients |
@@ -199,26 +219,110 @@ Claude Code.
 account (docs/06 §4.5). Voice is unavailable in v1 (D53); when it ships, run transcription in Portuguese (Brazil) first
 and record results in `docs/spikes/VOICE-LANGUAGE-MATRIX.md`.
 
-### H4 · Firebase
-`bello-hub` is the dev project (D43). Checked 2026-11-25 with the Firebase CLI and read-only Google APIs:
-- ✅ Blaze billing on (`billingEnabled: true`).
-- ✅ Firestore `(default)` in `eur3`, rules, indexes and 54 functions in `europe-west1` deployed.
-- ✅ TTL policies **active** on `expiresAt` of `audit`, `emailCodes`, `emailProofs`, `holds`, `idempotency`, `items`,
-  `portal`, `rate`, `trustedDevices`, `waitlist`.
+### H4 · Firebase (`bello-hub`, the one project, production since D106)
+`bello-hub` is the only Firebase project and it is production (D106, 2026-11-27; it replaces "dev project" of D43 and
+the separate production project of D78/D103). The empty project `bello-hub-c6f5b` is never used. Debug and Release
+builds, `firebase/.firebaserc` (`prod` = `bello-hub`, the default is a `demo-` id) and `scripts/deploy-firebase.sh`
+all point at it (wave 5 LP-07). Checked 2026-11-27 with the Firebase CLI (read-only unless said):
+- ✅ Blaze billing on (since the start; Google's credit runs to 2027-01-07).
+- ✅ **Point-in-time recovery ON, 7 days, and delete protection ON** (turned on by Claude Code 2026-11-27 with
+  `firebase firestore:databases:update`; `firebase firestore:databases:get "(default)" --project bello-hub` shows
+  `POINT_IN_TIME_RECOVERY_ENABLED`, `DELETE_PROTECTION_ENABLED`, retention `604800s`). Seven days is the window the
+  privacy policy promises ("from our server backups within 7 days after that"). No backup schedule (PITR covers the same
+  7 days); if you want one, say so: `firebase firestore:backups:schedules:create --project bello-hub --recurrence DAILY
+  --retention 7d` (never above 7 days).
+- ✅ Firestore `(default)` in `eur3`, rules, indexes and the functions in `europe-west1` deployed.
+- ✅ TTL policies **active** on `expiresAt` of `audit`, `bookingAttempts`, `emailCodes`, `emailProofs`, `holds`,
+  `idempotency`, `items`, `lapsedLinks`, `portal`, `rate`, `trustedDevices`, `waitlist` (`firebase firestore:indexes
+  --project bello-hub`; the same twelve as `firebase/firestore.indexes.json`). Bookings and reschedule requests leave 7
+  days after the visit through `cleanupJob` (every 10 minutes, `purgeAt`), as the legal texts say; envelopes within 30
+  days.
 - ✅ Default Storage bucket `bello-hub.firebasestorage.app` in `EUROPE-WEST1`.
-- ✅ Secrets `PHONE_HASH_PEPPER` and `EMAIL_API_KEY` exist (versions only were read).
-- ✅ APNs key: the owner uploaded it on 2026-10-08, and a push for a web booking reached his iPhone on 2026-10-11
-  (`docs/agent-notes/push-messages.md`).
-- ✅ Sign in with Apple provider enabled in Firebase Auth (and working on the owner's iPhone since 2026-10-09).
-- ❓ Budget alert: the owner created one on 2026-10-08; the Budget API is off, so it could not be read. The console
-  (Billing → Budgets & alerts) settles it.
-- 🤖 **Storage lifecycle not applied:** `firebase/storage-lifecycle.json` (delete `inbox/` objects after 31 days) is not
-  on the bucket. Claude Code can apply it; no input needed: `scripts/deploy-firebase.sh dev lifecycle` (needs gcloud) or
-  Cloud Console > Storage > the bucket > Lifecycle (wave 5 LP-05, left for the end-of-R1 dev deploy).
-- 🤖 Point-in-time recovery and delete protection are off: Claude Code turns them on in the production project.
-- 👤 **Production:** a separate `prod` project or "promote `bello-hub`" (item 10 of the list). `firebase/firebase.prod.json`
-  and `firebase/config/prod.json` are ready. Only the project creation with your billing account, the APNs key upload
-  and a budget alert need you; Claude Code does everything else. No `staging` project is planned.
+- ✅ Secrets exist (names and version states only, never a value): `PHONE_HASH_PEPPER` (1 version, enabled),
+  `EMAIL_API_KEY` (the current Resend key, reused, 2 versions enabled), `APPLE_SIGNIN_PRIVATE_KEY` (2 versions enabled).
+- ✅ APNs auth key `HT789D7SSF` (team `X5392U638Q`) uploaded for development and production (owner, in the console);
+  Release builds ask for `aps-environment` = production (`Config/App.xcconfig`, pinned by `scripts/check-project-settings.sh`).
+- ✅ Sign in with Apple provider enabled in Firebase Auth; Phone provider off (H20).
+- 👤 **Storage lifecycle rule (2 min).** `firebase/storage-lifecycle.json` (delete `inbox/` objects after 31 days) is a
+  backstop: `cleanupJob` already deletes sealed envelopes within 30 days. gcloud is not installed here, so it is a
+  console step: [console.cloud.google.com/storage/browser?project=bello-hub](https://console.cloud.google.com/storage/browser?project=bello-hub)
+  → bucket `bello-hub.firebasestorage.app` → **Lifecycle** → **Add a rule** → action **Delete object** → conditions
+  **Age: 31 days** and **Object name matches prefix: `inbox/`** → **Create**. ❓ Not read: without gcloud the bucket's
+  current rules cannot be read from here; the Lifecycle tab shows them.
+- ❓ Budget alert: you created one on 2026-10-08 (5 EUR); the Budget API is off, so it could not be read. See
+  "Monitoring" below for the levels to set.
+
+#### Monitoring (👤 about 20 min in the console; gcloud is not installed and the Firebase CLI cannot create alerts)
+Everything below sends e-mail to the support inbox. Do the notification channel first.
+1. **Notification channel.** [console.cloud.google.com/monitoring/alerting?project=bello-hub](https://console.cloud.google.com/monitoring/alerting?project=bello-hub)
+   → **Edit notification channels** → **Email** → **Add new** → `appolium.labs@gmail.com`, name `Support` → **Save**.
+2. **Budgets.** [console.cloud.google.com/billing](https://console.cloud.google.com/billing) → the billing account →
+   **Budgets & alerts** → edit the 5 EUR budget (or **Create budget**): scope **Projects: bello-hub**, all services;
+   **Credits: untick "Promotions and others"** (so the alerts count real usage while Google's credit pays until
+   2027-01-07); amount **20 EUR per month**; thresholds **25 % (5 EUR), 50 %, 100 % actual and 100 % forecasted**; e-mail
+   to billing admins and users → **Finish**.
+3. **E-mail failures (the only verification channel, D57).** [console.cloud.google.com/logs/query?project=bello-hub](https://console.cloud.google.com/logs/query?project=bello-hub)
+   → query `resource.type="cloud_run_revision" AND jsonPayload.message=("email.failed" OR "email.budgetReached")` →
+   **Run query** → **Actions** → **Create log alert** → name `E-mail not sent`, time between notifications **5 min**,
+   channel `Support` → **Save**. `email.budgetReached` means the day's Resend budget (`EMAIL_DAILY_BUDGET`, 100) is
+   spent and new clients cannot get a code until tomorrow.
+4. **Function failures.** The same page, query `resource.type="cloud_run_revision" AND jsonPayload.message=("call.failed"
+   OR "push.failed" OR "ics.failed")` → **Create log alert** `Function failed`, 5 min, `Support`.
+5. **Error rate.** Alerting → **Create policy** → metric **Cloud Run Revision › Request count**
+   (`run.googleapis.com/request_count`) → filter **response_code_class = 5xx** → rolling window **5 min**, function
+   **sum**, across all services → threshold **above 10** → channel `Support`, name `Functions 5xx` → **Create policy**.
+6. **Latency.** Create policy → **Cloud Run Revision › Request latencies** → filter **service_name = createbooking**
+   (add `getslots`, `holdslot`, `sendemailcode` the same way) → window **10 min**, aggregator **95th percentile** →
+   threshold **above 3000 ms** → `Support`, name `Booking slow`.
+7. **Uptime.** Monitoring → **Uptime checks** → **Create uptime check** → protocol **HTTPS**, resource **URL**, host
+   `bellohub.app`, path `/.well-known/bellohub-build.txt`, frequency **5 min** → response must be **2xx** → create the
+   alert with channel `Support` → **Create**.
+8. Already set in code: `maxInstances: 20` on every function (`setGlobalOptions`), so a traffic spike cannot run up the
+   bill without limit. **Expected:** tell Claude Code when 1 to 7 are done; it writes the date here.
+
+#### Push on a TestFlight build (👤 5 min, the first TestFlight build)
+1. Install the TestFlight build on your iPhone (delete the Debug build first: a Debug build registers a sandbox token,
+   TestFlight a production one; the same APNs key serves both).
+2. Open it, sign in with Apple, allow notifications when asked (or Settings → Bello Hub → Notifications on).
+3. In the [Firestore console](https://console.firebase.google.com/project/bello-hub/firestore) open
+   `devices/<your uid>/tokens`: a document updated a minute ago is this iPhone (do not copy the token).
+4. Lock the iPhone. From a computer, book a visit on your page `https://bellohub.app/<your address>`.
+5. **Expected:** within a minute a lock-screen alert with the event only ("New booking"), no client name (docs/06 section 8). Tapping
+   it opens the request.
+6. If nothing arrives: Logs (query `jsonPayload.message=("push.sent" OR "push.failed" OR "push.skipped")`).
+   `push.skipped` = notifications off in the app's settings; `push.sent` with `failed` above 0 = the token was refused
+   (an old Debug token: open the TestFlight app once more so it registers again); `push.failed` = Firebase Messaging
+   refused the send (check Project settings → Cloud Messaging → Apple app configuration shows the key for production).
+   Tell Claude Code what you saw.
+
+#### Test data before launch (a plan, NOT done: it needs your yes)
+`bello-hub` holds the data of the test months (your professional accounts, test bookings, test clients' e-mails). Before
+launch it goes, reversible first, and only on your word. Nothing here has been run.
+1. **What goes.** Firebase Auth: every test user (Authentication → Users); you list any account to keep (for example
+   your own professional account, if you want to keep its address and page). Firestore, for each removed account
+   (`ownerUid` / document id = its uid): `accounts/{uid}`, `devices/{uid}/tokens`, `registrations`,
+   `slugs` and `publicProfiles` of its address, `intakeForms`, `businessLocations`, `availability`, `calendarLocks`,
+   `bookings`, `rescheduleRequests`, `waitlist`, `contacts`, `portal`, `inbox/{uid}/items`, `bookingAttempts`,
+   `lapsedLinks`, `audit`; plus the short-lived collections that are not per account (`holds`, `emailCodes`,
+   `emailProofs`, `trustedDevices`, `idempotency`, `rate`; most expire on their own by TTL) and `emulatorOutbox` (should
+   be empty in the cloud). Storage: `inbox/{uid}/` of each removed account. Not touched: rules, indexes, functions,
+   Hosting, secrets, the Resend domain.
+2. **Export first (reversible).** (a) PITR already keeps every version of the last 7 days: note the UTC minute before
+   step 3 starts. (b) Firestore managed export: Firestore → **Import/Export** → **Export** → entire database → a new
+   bucket `bello-hub-test-export` in an **EU** location with a lifecycle rule "Delete after 30 days". (c) Auth:
+   `firebase auth:export <private folder outside the repo>/auth-users.json --project bello-hub` (it holds e-mail
+   addresses; never in the repository, deleted after 30 days).
+3. **Remove, preferred path.** For every test account whose iPhone is at hand: sign in, More → Account → **Delete
+   account**. That runs the real `deleteAccount` cascade (server data, Storage, the Apple token, the Auth user) and
+   tests it. For the rest, Claude Code writes a one-off script that calls the same deletion use case per uid with a
+   `--dry-run` that only prints the counts; it runs for real only after you have read the dry run and said yes.
+   `firebase firestore:delete` by hand is the last resort, collection by collection, never on `(default)` as a whole.
+4. **Verify.** Authentication → Users shows only the kept accounts; the Firestore console shows no document with a removed
+   uid in the collections of step 1; Storage `inbox/` has no folder of a removed uid; `firebase firestore:databases:get`
+   still shows PITR and delete protection on; a fresh professional account publishes a page and a booking goes end to
+   end with the code e-mail and the push. A line in `docs/PROGRESS.md` with the date, the counts and the PITR minute.
+5. **After.** Delete the export bucket and the `auth-users.json` after 30 days. From launch on, tests run on the emulators
+   (`scripts/test-firebase.sh`), never on bello-hub (D106).
 
 ### H5 · App Check
 Enforcement stays **off** (D43; the web page sends no App Check token by design). Checked 2026-11-25: the App Check API is
@@ -354,7 +458,8 @@ opening a market is your call. Waves: `16-MARKETS.md` §2; update the "Market re
 
 ### H17-operator · Who runs Bello Hub (legal texts)
 ✅ **Done (2026-11-25).** `Config/Legal/operator.json` = *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`,
-`Italia` (owner: the same as Cue Studio). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
+`Italia` (owner: the same as Cue Studio; since 2026-11-27 the full postal address `Via Venasca 25, 10139 Torino (TO),
+Italia`, D105, which the German and Austrian Impressum needs). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
 `BELLO_STRICT_LEGAL=1`, so a missing value fails the build. The app fills its terms and privacy policy from
 `LegalOperator`, which `scripts/check-legal-status.py` (run before every `scripts/test.sh`) keeps equal to the JSON, with `{{WEB_BASE_URL}}` from the build and
 `{{EFFECTIVE_DATE}}` by the web's rule; `LegalTextValuesTests` fills every bundled notice and finds nothing pending.
@@ -431,7 +536,7 @@ a country allow-list and a budget alert are mandatory). Until then e-mail is the
 ✅ **Done 2026-11-25 (item 6):** key `A4PZ46U4AZ`; the private key is in Secret Manager `APPLE_SIGNIN_PRIVATE_KEY` of
 `bello-hub`, `APPLE_SIGNIN_KEY_ID` is set in `firebase/functions/.env.bello-hub` (checked 2026-11-26: not empty) and the
 functions were redeployed, so deleting an account revokes the Apple token (D44). The live revoke is a device check
-(wave 5 DV-02). The production project needs the same secret (wave 5 LP-07).
+(wave 5 DV-02). D106: this is the production project, so nothing more is needed (secret checked by name 2026-11-27).
 
 ---
 
@@ -442,7 +547,6 @@ functions were redeployed, so deleting an account revokes the Apple token (D44).
   `/legal/privacy` addresses keep working. Live after the next hosting deploy to dev.
 - ✅ **Headings on the live privacy page:** `web/scripts/build-legal.ts` renders `##` lines as section headings since
   w3-legal (cbe3c5a8), and the app's `LegalTextRenderer` does the same.
-- **Storage lifecycle** on `bello-hub.firebasestorage.app` (H4).
 - **Universal links** entitlement `applinks:bellohub.app` (H1), if you want links to open the app.
 - **Stale markers:** `firebase/functions/src/app/createDeps.ts` still says `TODO(HUMAN-H14)` for root certificates (gone since
   D59), `TODO(HUMAN-H17)` for the Apple key (it is H22, done) and `TODO(HUMAN-H7)` (done for dev): wave 5 SV-04.
@@ -451,7 +555,8 @@ functions were redeployed, so deleting an account revokes the Apple token (D44).
 - With the **API key** (H14): every App Store Connect step except the agreements, the trader declaration and App Privacy.
 - With the **Cloudflare token** (item 5): a bellohub.app mailbox for support and `Reply-To` (D64), DMARC reports, `www`
   redirect.
-- With your **yes**: PITR and delete protection in production (H4), HSTS preload submission (H6). (Phone provider: off, H20.)
+- With your **yes**: the test-data removal before launch (H4), a daily Firestore backup schedule if you want one (H4),
+  HSTS preload submission (H6). PITR and delete protection: ✅ on since 2026-11-27 (H4). (Phone provider: off, H20.)
 - Legal texts in every language stay Claude Code's (D41); screenshots come from the UI-test screenshot plan.
 
 ---

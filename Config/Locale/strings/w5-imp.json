@@ -1,0 +1,34 @@
+{
+ "languages": [
+  "en",
+  "pt-BR",
+  "pt-PT",
+  "es-MX",
+  "es",
+  "it",
+  "fr",
+  "de",
+  "tr",
+  "id",
+  "hi",
+  "ar"
+ ],
+ "strings": [
+  [
+   "privacy.legal.impressum",
+   "Privacy and security, Legal texts: row that opens the provider notice German and Austrian law asks for (Impressum: who runs Bello Hub, postal address, e-mail). Listed only in the German localization, where the text exists; the other values are there for completeness.",
+   "Legal notice",
+   "Aviso legal",
+   "Aviso legal",
+   "Aviso legal",
+   "Aviso legal",
+   "Note legali",
+   "Mentions légales",
+   "Impressum",
+   "Künye",
+   "Informasi hukum",
+   "कानूनी सूचना",
+   "إشعار قانوني"
+  ]
+ ]
+}

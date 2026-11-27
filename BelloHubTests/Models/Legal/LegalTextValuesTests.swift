@@ -26,7 +26,8 @@ struct LegalTextValuesTests {
         let values = LegalTextValues.forNotice(text, webBaseURL: try makeURL("https://bellohub.app"))
         let filled = LegalTextRenderer.fill(text.body, values: values, pending: .visible)
         #expect(filled.split(separator: "|") == [
-            "Appolium Labs (Iago Xavier de Lima)", "appolium.labs@gmail.com", "Italia", "https://bellohub.app/x",
+            "Appolium Labs (Iago Xavier de Lima)", "appolium.labs@gmail.com",
+            "Via Venasca 25, 10139 Torino (TO), Italia", "https://bellohub.app/x",
             "outubro de 2026"
         ])
     }
@@ -50,7 +51,7 @@ struct LegalTextValuesTests {
         let library = BundleLegalNoticeLibrary()
         let site = try makeURL("https://bellohub.app")
         for localization in AppLocalization.allCases {
-            for notice in LegalNotice.allCases {
+            for notice in LegalNotice.offered(in: localization) {
                 let text = try library.latest(notice, localization: localization)
                 let filled = LegalTextRenderer.fill(
                     text.body, values: .forNotice(text, webBaseURL: site), pending: .visible

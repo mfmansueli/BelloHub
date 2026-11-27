@@ -6,9 +6,8 @@
 import Foundation
 
 /// Calls the functions over HTTPS with the callable wire protocol, with no Functions SDK: the app already carries
-/// Firebase
-/// Auth for the token, and a plain POST keeps the contract in one readable place (API.md section 1). App Check is not
-/// sent yet: enforcement is off on the dev project (D43) and arrives with its own slice.
+/// Firebase Auth for the token, and a plain POST keeps the contract in one readable place (API.md section 1). App Check
+/// is not sent yet: enforcement stays off on bello-hub (D43, D106) and arrives with its own slice.
 struct URLSessionCallableClient: CallableClient {
     private let config: ServerConfig
     private let tokens: any IDTokenProviding

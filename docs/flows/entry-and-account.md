@@ -176,7 +176,7 @@ Taps from Home: 2 (More, Privacy).
 | How long records are kept | static text | informs | ✅ | |
 | Advanced: Backup key (optional) | 7.9 Backup key | yes | 🔧 e220fc8 | D63 |
 | Advanced: Replace form key (only while unlocked) | confirmation, then `updateInboxKey(compromised)`; the Form key row shows the new code | yes | 🔧 e53ae9dd | SC-03 (BREACH-PLAN §4); offline and failure lines, nothing changes on a failure |
-| Legal: Privacy policy, Terms | `LegalNoticeSheet` | yes | ✅ | Texts are being rewritten by w3-legal (2026-11 version) |
+| Legal: Privacy policy, Terms (+ Impressum in German) | `LegalNoticeSheet` | yes | ✅ | Texts are being rewritten by w3-legal (2026-11 version); the de localization also lists the Impressum (`privacy.legal.impressum`, D105), 🔧 w5-imp 73c1a941 |
 States: legal text missing → inline error. Lock now lives in More (and the Home quick access footer): instant, ✅.
 Copy issues: none. PRIV-01, PRIV-02 and PRIV-05 fixed (🔧 5de8acde).
 

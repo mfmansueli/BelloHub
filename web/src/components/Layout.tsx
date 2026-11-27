@@ -4,7 +4,8 @@ import type { ComponentChildren, JSX, RefObject } from 'preact';
 import { useEffect, useLayoutEffect, useRef } from 'preact/hooks';
 
 import type { ProfessionalLite } from '../api/types';
-import { useT } from '../i18n';
+import { useI18n, useT } from '../i18n';
+import { hasLegal } from '../legal';
 import { BrandMark, Icon } from './Icon';
 import { Link } from './Button';
 import { focusAfterNavigation, type Route } from '../app/router';
@@ -172,9 +173,11 @@ export function useDocumentTitle(title: string | null): void {
   }, [title]);
 }
 
-/** The brand line, then the accessibility statement (EAA: every client page reaches it, wave 5 AX-S, D95). */
+/** The brand line, then the accessibility statement (EAA: every client page reaches it, wave 5 AX-S, D95), then the
+ * Impressum where the page's language has one (German: DDG § 5 asks that it be reachable from every page, D105). */
 export function Footer(): JSX.Element {
   const t = useT();
+  const { locale } = useI18n();
   return (
     // One brand line, so the help slot stays the last thing before it (3.2.6, help-slot.spec.ts); it wraps when narrow.
     <div class="by">
@@ -184,6 +187,14 @@ export function Footer(): JSX.Element {
       <Link to={{ kind: 'accessibility' }} class="by-link" testId="footer-accessibility">
         {t('info.link.accessibility')}
       </Link>
+      {hasLegal('impressum', locale) ? (
+        <>
+          <span aria-hidden="true">·</span>
+          <Link to={{ kind: 'impressum' }} class="by-link" testId="footer-impressum">
+            {t('info.link.impressum')}
+          </Link>
+        </>
+      ) : null}
     </div>
   );
 }

@@ -190,7 +190,7 @@ struct PrivacyContentView: View {
                     ErrorNotice(message: message).accessibilityIdentifier("privacy.legalError")
                 }
                 ListCard(dividerInset: 72) {
-                    ForEach(LegalNotice.allCases) { notice in
+                    ForEach(LegalNotice.offered(in: viewModel.localization)) { notice in
                         Button { viewModel.open(notice) } label: {
                             MoreRow(icon: .document, tint: .neutral, title: Text(notice.title), showsChevron: true)
                         }

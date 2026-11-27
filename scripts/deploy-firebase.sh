@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Deploys the server to one Firebase project, always in the order that keeps older clients working (LP-02):
-#   functions -> hosting -> rules (Firestore + Storage) -> indexes (with the TTL policies).
+# Deploys the server to bello-hub, the one Firebase project, production included (D106), always in the order that keeps
+# older clients working (LP-02): functions -> hosting -> rules (Firestore + Storage) -> indexes (with the TTL policies).
 # A new page calls new functions (so functions go first); the rules and indexes come last because the deployed code
 # never depends on them being newer. `lifecycle` (the Storage backstop, firebase/storage-lifecycle.json) is separate
-# and needs gcloud.
+# and needs gcloud (not installed on this Mac: docs/14 H4 has the console steps instead).
 #
-# Usage: scripts/deploy-firebase.sh <dev|prod> <all|functions|hosting|rules|indexes|lifecycle>... [--dry-run] [--yes]
-#   dev     the alias `dev` = bello-hub, the only project today (D43, D78).
-#   prod    the alias `prod` in firebase/.firebaserc. While it is the placeholder (a demo- id, D78) the script refuses.
-#           A prod deploy needs --yes and a clean tree, runs scripts/test-firebase.sh static first, and tags HEAD
-#           `deploy/prod/<UTC time>` (local tag; push it yourself) so a rollback knows what was live.
-#   --dry-run  prints every command and runs none (no build, no tag).
+# Usage: scripts/deploy-firebase.sh [prod] <all|functions|hosting|rules|indexes|lifecycle>... [--dry-run] [--yes]
+#   The target is always the alias `prod` of firebase/.firebaserc, which must be bello-hub. The word `prod` (or the
+#   old `dev`, which named the same project before D106) may come first and changes nothing.
+#   Every deploy is a production deploy: it needs --yes and a clean tree, runs scripts/test-firebase.sh static first and
+#   tags HEAD `deploy/prod/<UTC time>` (a local tag; push it yourself) so a rollback knows what was live.
+#   --dry-run  prints every command and runs none (no build, no tag, no --yes needed).
 # Rollback: firebase/README.md, "Deploy and roll back".
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -20,9 +20,11 @@ usage() {
     exit 2
 }
 
-env_name="${1:-}"
-[[ "$env_name" == dev || "$env_name" == prod ]] || usage
-shift
+if [[ "${1:-}" == prod || "${1:-}" == dev ]]; then
+    [[ "$1" == dev ]] && echo "note: dev and prod are the same project, bello-hub, since D106" >&2
+    shift
+fi
+env_name=prod
 
 dry_run=0
 confirmed=0
@@ -52,31 +54,18 @@ if [[ -z "$project" ]]; then
     echo "error: firebase/.firebaserc has no alias $env_name" >&2
     exit 1
 fi
-if [[ "$project" == demo-* ]]; then
-    echo "error: the alias $env_name is the placeholder $project: there is no production project yet (D78)." >&2
-    echo "       When the owner sends it, set the alias, firebase/functions/.env.prod and Config/App.xcconfig (LP-07)." >&2
+if [[ "$project" != bello-hub ]]; then
+    # D106: one project. Never bello-hub-c6f5b (empty, unused) and never a demo- id (emulators only).
+    echo "error: the alias prod must be bello-hub (D106), found $project" >&2
     exit 1
 fi
-if [[ "$env_name" == dev && "$project" != bello-hub ]]; then
-    echo "error: the alias dev must be bello-hub (D43), found $project" >&2
-    exit 1
-fi
-if [[ "$env_name" == prod ]]; then
-    if [[ "$project" == bello-hub ]]; then
-        echo "error: the alias prod points at the dev project bello-hub; production is its own project (D78)" >&2
-        exit 1
-    fi
-    if [[ ! "$project" =~ ^bello-?hub ]]; then
-        # functions/src/http/callable.ts ALLOWED_ORIGINS accepts *.web.app and *.firebaseapp.com only for site ids that
-        # start with bellohub or bello-hub; bellohub.app itself is always accepted.
-        echo "warning: $project does not start with bellohub or bello-hub: its default *.web.app site fails the CORS list" >&2
-    fi
+if [[ $dry_run -eq 0 ]]; then
     if [[ $confirmed -ne 1 ]]; then
-        echo "error: a production deploy needs --yes" >&2
+        echo "error: bello-hub is production (D106): a deploy needs --yes" >&2
         exit 1
     fi
     if [[ -n "$(git -C "$ROOT" status --porcelain)" ]]; then
-        echo "error: a production deploy needs a clean tree, so its tag is exactly what goes live" >&2
+        echo "error: a deploy needs a clean tree, so its tag is exactly what goes live" >&2
         exit 1
     fi
 fi
@@ -90,11 +79,9 @@ in_firebase() {
     (cd "$ROOT/firebase" && run "$@")
 }
 
-if [[ "$env_name" == prod ]]; then
-    run "$ROOT/scripts/test-firebase.sh" static
-    tag="deploy/prod/$(date -u +%Y%m%d-%H%M%S)"
-    run git -C "$ROOT" tag -a "$tag" -m "Production deploy of ${steps[*]} to $project"
-fi
+run "$ROOT/scripts/test-firebase.sh" static
+tag="deploy/prod/$(date -u +%Y%m%d-%H%M%S)"
+run git -C "$ROOT" tag -a "$tag" -m "Production deploy of ${steps[*]} to $project"
 
 deploy_hosting() {
     # hosting.public in firebase/firebase.json is ../web/dist, which the emulator accepts but a real deploy refuses
@@ -137,7 +124,7 @@ for step in "${steps[@]}"; do
     esac
 done
 
-if [[ "$env_name" == prod && $dry_run -eq 0 ]]; then
+if [[ $dry_run -eq 0 ]]; then
     echo "Tagged $tag. Push it with: git push origin $tag"
 fi
 if [[ $dry_run -eq 1 ]]; then

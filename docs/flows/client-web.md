@@ -293,15 +293,16 @@ Next step shown: "Ask {name} for a copy of my data" / "Ask {name} to delete my d
 States: key failure - sealed again to her current key (WEB-09, 🔧 a5d844ca) ✅ · network error ✅.
 Friction: none left: in the app the request card leads to that client's Export or Delete (CLI-10), and the export holds health forms and patch tests (CLI-06), 🔧 b509ce8f.
 
-### Bello Hub's own pages  (`routes/info/`: `/help`, `/privacy`, `/terms`, `/accessibility`; wave 5 AX-S, D95, D96)
+### Bello Hub's own pages  (`routes/info/`: `/help`, `/privacy`, `/terms`, `/accessibility`, `/impressum`; wave 5 AX-S, D95, D96, D105)
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
 | `/help` "Write to support" | Mail to the operator address (D79) with a subject only | yes | 🔧 bfcc9d79 | The App Store support URL; a client section and five professional questions |
 | `/terms` | `legal/terms-dpa` in the page language, to read | yes | 🔧 bfcc9d79 | She accepts the terms in the app, never here |
 | `/accessibility` | the statement (`legal/accessibility-statement`) with the support address | yes | 🔧 bfcc9d79 | Known limits listed; re-checked each release |
 | `/legal/terms`, `/legal/privacy` | the terms and the privacy policy | yes | 🔧 bfcc9d79 | The first store drafts' addresses keep working |
+| `/impressum` | `legal/impressum/de` (DDG § 5, ECG § 5, MedienG § 25): operator, full postal address, e-mail | yes | 🔧 w5-imp 73c1a941 | German only; on another language's page the text is marked `lang="de"`; linked from the brand line and `info-links` on German pages; e2e `info-pages.spec.ts` (de footer, axe) |
 | Links between the pages (`info-links`), also on the landing page | the other three pages | yes | 🔧 bfcc9d79 | e2e `info-pages.spec.ts` (axe en and ar, 320 px, links) |
-| Booking pages' footer | no link to `/accessibility` yet | partly | 🟡 | The footer is AX-W's (`components/Layout.tsx`); left for AX-W or the coordinator |
+| Booking pages' footer (brand line) | `/accessibility`, and `/impressum` on German pages | yes | 🔧 c4889617, w5-imp 73c1a941 | `footer-accessibility`, `footer-impressum` (`components/Layout.tsx`) |
 
 ### Whole-page states  (`app/TokenLayout.tsx`, `components/Feedback.tsx`, `app/App.tsx`)
 | State | What the client sees | Way out | Status |

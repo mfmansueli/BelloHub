@@ -123,6 +123,7 @@ function RouteView({ route }: { route: Route }): JSX.Element {
     case 'privacy':
     case 'terms':
     case 'accessibility':
+    case 'impressum':
       return <LegalPage page={route.kind} />;
     case 'help':
       return <HelpPage />;

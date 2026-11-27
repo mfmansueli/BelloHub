@@ -23,6 +23,7 @@ export type Route =
   | { readonly kind: 'terms' }
   | { readonly kind: 'help' }
   | { readonly kind: 'accessibility' }
+  | { readonly kind: 'impressum' }
   | { readonly kind: 'notFound' }
   | { readonly kind: 'slug'; readonly slug: string; readonly step: SlugStep }
   | { readonly kind: 'manage'; readonly token: string; readonly step: TokenStep }
@@ -33,15 +34,18 @@ export const RESERVED_SLUGS: ReadonlySet<string> = new Set([
   'm', 'p', 'api', 'admin', 'app', 'www', 'privacy', 'terms', 'help', 'support', 'status', 'login', 'signin', 'signup',
   'assets', 'fonts', 'static', 'public', 'bello', 'bellohub', 'hub', 'mail', 'email', 'blog', 'docs', 'security', 'about',
   'contact', 'legal', 'cookies', 'sitemap', 'robots', 'favicon', 'index', 'manifest', 'well-known', 'accessibility',
+  'impressum',
 ]);
 
-/** Bello Hub's own pages (wave 5 AX-S): one word each, the App Store's privacy, terms and support URLs among them. */
+/** Bello Hub's own pages (wave 5 AX-S): one word each, the App Store's privacy, terms and support URLs among them, and
+ * the German and Austrian Impressum (/impressum, the address German visitors expect; D105). */
 /** A Map, not an object literal, so a slug such as "constructor" never finds an inherited property. */
-const INFO_PAGES: ReadonlyMap<string, 'privacy' | 'terms' | 'help' | 'accessibility'> = new Map([
+const INFO_PAGES: ReadonlyMap<string, 'privacy' | 'terms' | 'help' | 'accessibility' | 'impressum'> = new Map([
   ['privacy', 'privacy'],
   ['terms', 'terms'],
   ['help', 'help'],
   ['accessibility', 'accessibility'],
+  ['impressum', 'impressum'],
 ] as const);
 
 const SLUG = /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/;
@@ -119,6 +123,7 @@ export function routePath(route: Route): string {
     case 'terms':
     case 'help':
     case 'accessibility':
+    case 'impressum':
       return `/${route.kind}`;
     case 'notFound':
       return '/';

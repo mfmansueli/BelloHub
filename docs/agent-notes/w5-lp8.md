@@ -15,11 +15,11 @@ D102; docs/06; docs/13 §2 flow 19. Legal, store and web texts are w5-icl's (not
 | About you: records from iCloud on a new iPhone with no backup, "Open my workspace" | done | 6eb985ec |
 | Wipes: `VaultWipeScope` (account deletion deletes the synced zone, workspace erase only the items) | done | 6eb985ec |
 | In-app texts that said "only on this iPhone" / "no iCloud copy" (w5-lp8.json, 29 keys) | done | 6eb985ec |
-| `-initCloudKitSchema` (Debug) + `run-device.sh` launch arguments, for H2 | done | see log |
-| Entitlements check in `check-project-settings.sh` (container, CloudKit, one entitlements file) | done | see log |
-| docs: D2 state, docs/06 §1, §2, §4.3, §4.5 (new), §10, §12; docs/14 item 9, H2, H3; DESIGN.md; docs/13 flow 19; spike; flows rows | done | see log |
-| Tests: unit (fast) + `ICloudSyncUITests`, `OnboardingUITests` in one `only` run | see below | |
-| merge flow-completeness, fast again | see below | |
+| `-initCloudKitSchema` (Debug) + `run-device.sh` launch arguments, for H2 | done | 39872fc1 |
+| Entitlements check in `check-project-settings.sh` (container, CloudKit, one entitlements file) | done | 39872fc1 |
+| docs: D2 state, docs/06 §1, §2, §4.3, §4.5 (new), §10, §12; docs/14 item 9, H2, H3; DESIGN.md; docs/13 flow 19; spike; flows rows | done | 39872fc1 |
+| Tests: fast 3475/3475 (one StoreKit grace test flaked once, passed in the rerun); `only` ICloudSyncUITests 5, OnboardingUITests 9, AccountUITests 12, StoreKitSubscriptionProviderTests: 33/33 | done | 2c+ fixes |
+| merge flow-completeness (docs/02 only, no conflict) | done | |
 
 ## Decisions (owner delegation, D66 rule)
 

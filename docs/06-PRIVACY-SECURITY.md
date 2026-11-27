@@ -183,7 +183,7 @@ The honest limit: **the server serves the code that encrypts.** A compromised or
 - Firestore rules deny by default; owner-scoped reads; **no client writes** to `bookings`, `inbox`, `portal`, `rescheduleRequests`, `waitlist` (Functions only). `publicProfiles` writes only by the owner and validated by shape.
 - **App Check:** enforcement is **off** by decision (D43; the web page sends no App Check token by design, D46); the providers are post-v1 (docs/14 H5). Until then the e-mail code, the per-token and per-IP rate limits and approval mode are the protection (wave 5 SC-01 checks the limits against launch traffic).
 - Functions: schema validation (e.g. `zod`) on every input, per-token and per-IP rate limits, generic errors, **no PII or payloads in logs**, secrets in Secret Manager, minimum IAM roles, one service account per concern.
-- Backups/PITR contain operational PII: keep PITR short, document it in the privacy policy, and make sure delete cascades also remove it within the stated window.
+- Backups/PITR contain operational PII: keep PITR short, document it in the privacy policy, and make sure delete cascades also remove it within the stated window. On `bello-hub` (the one project, D106) PITR is on with its fixed 7-day window and no other backup is kept, which is the "from our server backups within 7 days" of the privacy policy (legal `2026-12`); a backup schedule, if ever added, keeps at most 7 days (docs/14 H4).
 - Emails: transactional provider with a DPA; content is booking facts only (what, when, link, rules). No clinical content, ever.
 
 ## 8. AI, notifications, messages
