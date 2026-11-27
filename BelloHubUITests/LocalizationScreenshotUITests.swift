@@ -11,7 +11,7 @@ import XCTest
 /// localizations at the default text size with no clipped or truncated text, navigation titles included, and with
 /// their primary action on screen. Arabic is also checked for mirroring (the first tab and the back button sit on the
 /// right), and a pseudo-localization pass doubles every string to find layouts that only fit short text.
-/// Slow (about a minute per localization), so it runs in the Full plan and UISmoke skips it.
+/// Slow (about a minute per localization), so it runs in the Audit plan and UISmoke skips it.
 /// `TEST_RUNNER_SCREENSHOT_LOCALES=pt-BR,de` narrows the run; `TEST_RUNNER_SCREENSHOT_DIR=<folder>` also saves a PNG
 /// of every screen (`<localization>-<screen>.png`) for a native reader.
 @MainActor
@@ -41,7 +41,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
             let app = XCUIApplication.launchedForUITests(
                 locale: locale, arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiInbox", "fixtures"]
             )
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "\(locale) home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "\(locale) home")
             try home(app, locale)
             try calendarAndClients(app, locale)
             try alerts(app, locale)
@@ -54,18 +54,18 @@ final class LocalizationScreenshotUITests: XCTestCase {
     /// the right, pointing right (the system mirrors the chevron with the layout).
     func testArabicMirrorsTheLayout() throws {
         let app = XCUIApplication.launchedForUITests(locale: "ar", arguments: ["-uiSeed", "onboarded", "-uiHome"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "ar home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "ar home")
         let first = app.tab(0)
         let last = app.tab(4)
-        XCTAssertTrue(first.waitForExistence(timeout: 5) && last.exists, "ar tab bar")
+        XCTAssertTrue(first.waitToExist(timeout: 5) && last.exists, "ar tab bar")
         XCTAssertGreaterThan(first.frame.midX, last.frame.midX, "the first tab is on the right in Arabic")
         app.openClientsTab()
         let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 8), "ar clients")
+        XCTAssertTrue(row.waitToExist(timeout: 8), "ar clients")
         row.tap()
-        XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 8), "ar client profile")
+        XCTAssertTrue(app.element("clientProfile.name").waitToExist(timeout: 8), "ar client profile")
         let back = app.navigationBars.buttons.element(boundBy: 0)
-        XCTAssertTrue(back.waitForExistence(timeout: 5), "ar back button")
+        XCTAssertTrue(back.waitToExist(timeout: 5), "ar back button")
         XCTAssertGreaterThan(back.frame.midX, app.frame.midX, "the back button is on the right in Arabic")
         save(app, "ar-mirrored-client-profile")
     }
@@ -76,18 +76,18 @@ final class LocalizationScreenshotUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             locale: "en", arguments: ["-uiSeed", "onboarded", "-uiHome", "-NSDoubleLocalizedStrings", "YES"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "pseudo home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "pseudo home")
         let newAppointment = app.buttons["home.quick.newAppointment"]
         XCTAssertTrue(app.scrollUntilExists(newAppointment), "pseudo: New appointment reachable")
         app.bringIntoView(newAppointment)
         XCTAssertTrue(newAppointment.isHittable, "pseudo: New appointment can be tapped")
         newAppointment.tap()
-        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 8), "pseudo sheet")
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 8), "pseudo sheet")
         XCTAssertTrue(app.buttons["newAppointment.confirmButton"].exists, "pseudo: the sheet keeps its confirm button")
         save(app, "pseudo-new-appointment")
         app.tapButton("newAppointment.cancelButton")
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.bookingPageRow"].waitForExistence(timeout: 8), "pseudo more")
+        XCTAssertTrue(app.buttons["more.bookingPageRow"].waitToExist(timeout: 8), "pseudo more")
         app.bringIntoView(app.buttons["more.bookingPageRow"])
         app.tapButton("more.bookingPageRow")
         let cancelRow = app.buttons["bookingSettings.cancelRow"]
@@ -106,11 +106,11 @@ final class LocalizationScreenshotUITests: XCTestCase {
         app.bringIntoView(newAppointment)
         try check(app, locale, "home-lower")
         newAppointment.tap()
-        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 8), "\(locale) sheet")
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 8), "\(locale) sheet")
         XCTAssertTrue(app.buttons["newAppointment.confirmButton"].exists, "\(locale) New appointment confirm")
         try check(app, locale, "new-appointment")
         app.tapButton("newAppointment.cancelButton")
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5) || app.tab(0).exists)
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5) || app.tab(0).exists)
     }
 
     private func calendarAndClients(_ app: XCUIApplication, _ locale: String) throws {
@@ -119,26 +119,26 @@ final class LocalizationScreenshotUITests: XCTestCase {
         app.openClientsTab()
         try check(app, locale, "clients")
         let row = app.clientRows.firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 8), "\(locale) a client row")
+        XCTAssertTrue(row.waitToExist(timeout: 8), "\(locale) a client row")
         row.tap()
-        XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 8), "\(locale) client profile")
+        XCTAssertTrue(app.element("clientProfile.name").waitToExist(timeout: 8), "\(locale) client profile")
         try check(app, locale, "client-profile")
         app.goBack()
     }
 
     private func alerts(_ app: XCUIApplication, _ locale: String) throws {
         app.openAlertsTab()
-        XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 10), "\(locale) inbox synced")
+        XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "\(locale) inbox synced")
         try check(app, locale, "alerts")
         app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-        XCTAssertTrue(app.element("bookingRequest.reason").waitForExistence(timeout: 10), "\(locale) booking request")
+        XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(locale) booking request")
         try check(app, locale, "booking-request")
         app.goBack()
     }
 
     private func more(_ app: XCUIApplication, _ locale: String) throws {
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 8), "\(locale) more")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) more")
         try check(app, locale, "more")
         let cancelRow = app.buttons["bookingSettings.cancelRow"]
         try open(app, row: "more.bookingPageRow", first: cancelRow, screen: (locale, "booking-page")) {
@@ -153,7 +153,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         let regionRow = app.buttons["account.languageRegionRow"]
         try open(app, row: "more.accountRow", first: regionRow, screen: (locale, "account")) {
             app.tapButton("account.languageRegionRow")
-            XCTAssertTrue(app.element("languageRegion.sets.currency").waitForExistence(timeout: 8), "\(locale) region")
+            XCTAssertTrue(app.element("languageRegion.sets.currency").waitToExist(timeout: 8), "\(locale) region")
             try self.check(app, locale, "language-region")
             app.goBack()
         }
@@ -161,7 +161,7 @@ final class LocalizationScreenshotUITests: XCTestCase {
         try open(app, row: "more.privacyRow", first: keyRow, screen: (locale, "privacy")) {
             app.bringIntoView(keyRow)
             app.tapButton("privacy.recoveryKeyRow")
-            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitForExistence(timeout: 8), "\(locale) key")
+            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitToExist(timeout: 8), "\(locale) key")
             try self.check(app, locale, "recovery-key")
             app.goBack()
         }
@@ -175,11 +175,11 @@ final class LocalizationScreenshotUITests: XCTestCase {
         let (locale, name) = screen
         app.bringIntoView(app.buttons[row])
         app.tapButton(row)
-        XCTAssertTrue(first.waitForExistence(timeout: 8), "\(locale) \(name)")
+        XCTAssertTrue(first.waitToExist(timeout: 8), "\(locale) \(name)")
         try check(app, locale, name)
         try then()
         app.goBack()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 8), "\(locale) back on More")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 8), "\(locale) back on More")
     }
 
     // MARK: - Helpers

@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of Home, Follow-ups, the client message sheet, Win back and the Alerts tab, in several
-/// localizations, at the default size and at AX5. Slow, so it runs in the Full plan and is skipped by UISmoke.
+/// localizations, at the default size and at AX5. Slow, so it runs in the Audit plan and is skipped by UISmoke.
 /// Each screen must render without clipped text and with spoken descriptions in `ar` and at the largest text size.
 @MainActor
 final class HomeAuditUITests: XCTestCase {
@@ -31,7 +31,7 @@ final class HomeAuditUITests: XCTestCase {
         for locale in Self.locales {
             let app = XCUIApplication.launchedOnHome(locale: locale, largestText: largestText)
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.element("home.next").waitForExistence(timeout: 10), "\(tag) home has visits")
+            XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "\(tag) home has visits")
             try audit(app, "\(tag) home")
             app.swipeUp()
             try audit(app, "\(tag) home, lower half")
@@ -47,24 +47,24 @@ final class HomeAuditUITests: XCTestCase {
     private func auditFollowUps(_ app: XCUIApplication, tag: String) throws {
         app.scrollToTop()
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 10), "\(tag) queue")
-        XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitForExistence(timeout: 10),
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 10), "\(tag) queue")
+        XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitToExist(timeout: 10),
                       "\(tag) queue has rows")
         try audit(app, "\(tag) queue")
         app.swipeUp()
         try audit(app, "\(tag) queue, lower half")
         app.swipeDown()
         app.tapButton("followUps.filter.notBack")
-        XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitForExistence(timeout: 10),
+        XCTAssertTrue(app.elements(prefix: "followUps.row.").firstMatch.waitToExist(timeout: 10),
                       "\(tag) not back")
         try audit(app, "\(tag) queue, not back")
         app.scrollToAndTap(prefix: "followUps.action.notBack")
-        XCTAssertTrue(app.element("clientMessage.form").waitForExistence(timeout: 10), "\(tag) client message")
+        XCTAssertTrue(app.element("clientMessage.form").waitToExist(timeout: 10), "\(tag) client message")
         try audit(app, "\(tag) client message")
         app.tapButton("clientMessage.closeButton")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
         app.goBack()
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
     }
 
     private func auditAlerts(_ app: XCUIApplication, tag: String) throws {

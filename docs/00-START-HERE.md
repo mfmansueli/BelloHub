@@ -25,7 +25,7 @@ Non-negotiables (full list in `01-PRODUCT.md`):
 
 - `CLAUDE.md`: the **architecture constitution** (MVVM + Services, folders, naming, design-system rules, tests, scripts, zero warnings, definition of done). It stays authoritative. This handoff **adds** product, privacy, data, localization and a build plan on top of it.
 - `DESIGN.md`: design source of truth for the repo. You update it with every UI change (rule in `CLAUDE.md` §4). The placeholder palette in it is replaced in stage S1.
-- `BelloHub.xcodeproj` (synchronized folders), `Config/*.xcconfig`, `Config/TestPlans/{Fast,Full,UISmoke}.xctestplan`, `scripts/{build,test,check-warnings,check-project-settings,lib}.sh`, `.swiftlint.yml`.
+- `BelloHub.xcodeproj` (synchronized folders), `Config/*.xcconfig`, `Config/TestPlans/{Fast,Full,UISmoke,Audit}.xctestplan`, `scripts/{build,test,check-warnings,check-project-settings,lib}.sh`, `.swiftlint.yml`.
 - App target folder `BelloHub/` with `DesignSystem/Tokens/{Palette,Spacing,Typography,Color+LightDark}.swift`, `Screens/{Main,Home}`, `SupportFiles/`.
 - Test targets `BelloHubTests` (Swift Testing, with `ContrastRatio` helpers) and `BelloHubUITests` (XCUITest, `launchedForUITests()`).
 - Minimum OS iOS 26 (`IPHONEOS_DEPLOYMENT_TARGET = 26.0`), Swift 6, display name "Bello Hub", team `X5392U638Q`. **The scaffold still has the bundle id `com.iagoxavierdelima.BelloHub`; the decided id is `com.bellohub`** (D38), changed in S0.

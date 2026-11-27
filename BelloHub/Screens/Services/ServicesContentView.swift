@@ -39,9 +39,9 @@ struct ServicesContentView: View {
             .deletionDialog(
                 $pendingDeletion,
                 title: { service in
-                    Text(LocalizedStringResource(
+                    Text(spoken: LocalizedStringResource(
                         "services.delete.title", defaultValue: "Delete “\(service.name)”?"
-                    ).localized(in: locale))
+                    ), locale: locale)
                 },
                 message: { service in
                     ServiceDeletionText.message(

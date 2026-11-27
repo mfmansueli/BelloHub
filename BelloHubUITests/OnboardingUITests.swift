@@ -17,13 +17,13 @@ final class OnboardingUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests()
 
         app.createAccount()
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 5))
         app.completeSetup()
 
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
 
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         XCTAssertTrue(app.staticTexts["home.greeting"].label.contains("Maria"))
     }
 
@@ -32,7 +32,7 @@ final class OnboardingUITests: XCTestCase {
         app.createAccount()
 
         let continueButton = app.buttons["onboarding.about.continueButton"]
-        XCTAssertTrue(continueButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(continueButton.waitToExist(timeout: 5))
         XCTAssertFalse(continueButton.isEnabled)
 
         app.type("Ma", intoField: "onboarding.about.nameField")
@@ -47,7 +47,7 @@ final class OnboardingUITests: XCTestCase {
 
         app.type("000000", intoField: "signIn.codeField")
 
-        XCTAssertTrue(app.staticTexts["signIn.error"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["signIn.error"].waitToExist(timeout: 5))
         XCTAssertFalse(app.staticTexts["onboarding.about.title"].exists)
     }
 
@@ -61,7 +61,7 @@ final class OnboardingUITests: XCTestCase {
         app.tapButton("onboarding.backButton")
 
         let name = app.textFields["onboarding.about.nameField"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(name.waitToExist(timeout: 5))
         XCTAssertEqual(name.value as? String, "Maria")
     }
 
@@ -69,10 +69,10 @@ final class OnboardingUITests: XCTestCase {
     func testBackOnAboutAsksAndReadyGoesBack() {
         let app = XCUIApplication.launchedForUITests()
         app.createAccountWithApple()
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.backButton")
         let leave = app.buttons["onboarding.leaveConfirmButton"].firstMatch
-        XCTAssertTrue(leave.waitForExistence(timeout: 5), "asked first")
+        XCTAssertTrue(leave.waitToExist(timeout: 5), "asked first")
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.12)).tap()
         XCTAssertTrue(app.waitUntilGone(leave))
         XCTAssertTrue(app.staticTexts["onboarding.about.title"].exists, "a tap outside keeps her in the setup")
@@ -81,9 +81,9 @@ final class OnboardingUITests: XCTestCase {
         app.tapButton("onboarding.profession.choice.esthetician")
         app.tapButton("onboarding.profession.continueButton")
         app.tapButton("onboarding.services.continueButton")
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.backButton")
-        XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.services.title"].waitToExist(timeout: 5))
     }
 
     /// E10 (TS-06): one tap removes her own service; the toast says so and its Undo puts the card back.
@@ -101,16 +101,16 @@ final class OnboardingUITests: XCTestCase {
 
         let card = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "onboarding.services.custom.")).firstMatch
-        XCTAssertTrue(card.waitForExistence(timeout: 5), "the service was not added")
+        XCTAssertTrue(card.waitToExist(timeout: 5), "the service was not added")
         let cardID = card.identifier
         card.tap()
 
         let toast = app.staticTexts["toast.message.done"]
-        XCTAssertTrue(toast.waitForExistence(timeout: 5), "removing said nothing")
+        XCTAssertTrue(toast.waitToExist(timeout: 5), "removing said nothing")
         XCTAssertTrue(app.waitUntilGone(app.descendants(matching: .any)[cardID]), "the card stayed")
         app.tapButton("toast.action")
         XCTAssertTrue(app.waitUntilGone(toast), "Undo left the toast up")
-        XCTAssertTrue(app.descendants(matching: .any)[cardID].waitForExistence(timeout: 5), "Undo did not put it back")
+        XCTAssertTrue(app.descendants(matching: .any)[cardID].waitToExist(timeout: 5), "Undo did not put it back")
     }
 
     func testTheSetupResumesWhereSheLeftItAfterARelaunch() {
@@ -120,19 +120,19 @@ final class OnboardingUITests: XCTestCase {
         first.tapButton("onboarding.about.continueButton")
         first.tapButton("onboarding.profession.choice.hair")
         first.tapButton("onboarding.profession.continueButton")
-        XCTAssertTrue(first.buttons["onboarding.services.firstMenu"].waitForExistence(timeout: 5))
+        XCTAssertTrue(first.buttons["onboarding.services.firstMenu"].waitToExist(timeout: 5))
         XCTAssertTrue(first.textFields["onboarding.services.priceField"].exists)
         first.terminate()
 
         let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
-        if second.buttons["locked.unlockButton"].waitForExistence(timeout: 3) {
+        if second.buttons["locked.unlockButton"].waitToExist(timeout: 3) {
             second.tapButton("locked.unlockButton")
         }
-        XCTAssertTrue(second.staticTexts["onboarding.services.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(second.staticTexts["onboarding.services.title"].waitToExist(timeout: 5))
         second.tapButton("onboarding.backButton")
         second.tapButton("onboarding.backButton")
         let name = second.textFields["onboarding.about.nameField"]
-        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(name.waitToExist(timeout: 5))
         XCTAssertEqual(name.value as? String, "Maria")
     }
 
@@ -141,16 +141,16 @@ final class OnboardingUITests: XCTestCase {
         first.createAccount()
         first.completeSetup()
         first.tapButton("onboarding.ready.continueButton")
-        XCTAssertTrue(first.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(first.staticTexts["home.greeting"].waitToExist(timeout: 5))
         first.terminate()
 
         // The first Face ID prompt is dismissed, so the Locked screen stays; the button then unlocks.
         let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
-        XCTAssertTrue(second.staticTexts["locked.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(second.staticTexts["locked.title"].waitToExist(timeout: 5))
         XCTAssertFalse(second.staticTexts["home.greeting"].exists)
 
         second.tapButton("locked.unlockButton")
-        XCTAssertTrue(second.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(second.staticTexts["home.greeting"].waitToExist(timeout: 5))
     }
 
     /// ENTRY-05: the server already knows the account (`-uiOnline returning`), so About you says welcome back, where
@@ -158,17 +158,17 @@ final class OnboardingUITests: XCTestCase {
     func testAReturningProfessionalIsWelcomedBack() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning"])
         app.createAccount()
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 5))
 
         let notice = app.element("onboarding.welcomeBack")
-        XCTAssertTrue(notice.waitForExistence(timeout: 10), "no welcome back for a known account")
+        XCTAssertTrue(notice.waitToExist(timeout: 10), "no welcome back for a known account")
         XCTAssertTrue(app.element("onboarding.welcomeBack.restoreLink").exists, "no way to read how to restore")
 
         let first = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "fake"])
         first.createAccount()
-        XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitToExist(timeout: 5))
         XCTAssertFalse(
-            first.element("onboarding.welcomeBack").waitForExistence(timeout: 3), "a first day is welcomed back"
+            first.element("onboarding.welcomeBack").waitToExist(timeout: 3), "a first day is welcomed back"
         )
     }
 }

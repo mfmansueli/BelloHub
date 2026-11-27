@@ -15,9 +15,9 @@ final class ICloudSyncUITests: XCTestCase {
 
     func testICloudFullShowsOnHomeAndInPrivacy() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSync", "full"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         let banner = app.element("syncNotice.iCloudFull")
-        XCTAssertTrue(banner.waitForExistence(timeout: 5), "Home does not say iCloud is full")
+        XCTAssertTrue(banner.waitToExist(timeout: 5), "Home does not say iCloud is full")
         XCTAssertTrue(banner.label.contains("iCloud is full"), banner.label)
 
         let row = openPrivacyICloudRow(app)
@@ -28,7 +28,7 @@ final class ICloudSyncUITests: XCTestCase {
 
     func testUpToDateSaysSoInPrivacyAndNothingOnHome() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         XCTAssertFalse(app.element("syncNotice.iCloudFull").exists)
 
         let row = openPrivacyICloudRow(app)
@@ -38,7 +38,7 @@ final class ICloudSyncUITests: XCTestCase {
 
     func testSignedOutOfICloudIsSaidInPrivacyOnly() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiSync", "signedOut"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         XCTAssertFalse(app.element("syncNotice.iCloudFull").exists, "Home does not nag about iCloud being off")
 
         let row = openPrivacyICloudRow(app)
@@ -56,15 +56,15 @@ final class ICloudSyncUITests: XCTestCase {
     func testAReturningProfessionalWaitsForHerRecordsFromICloud() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning"])
         app.createAccount()
-        XCTAssertTrue(app.element("onboarding.welcomeBack").waitForExistence(timeout: 10))
-        XCTAssertTrue(app.element("onboarding.welcomeBack.looking").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("onboarding.welcomeBack").waitToExist(timeout: 10))
+        XCTAssertTrue(app.element("onboarding.welcomeBack.looking").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("onboarding.welcomeBack").label.contains("iCloud"))
 
         let signedOut = XCUIApplication.launchedForUITests(
             arguments: ["-uiOnline", "returning", "-uiSync", "signedOut"]
         )
         signedOut.createAccount()
-        XCTAssertTrue(signedOut.element("onboarding.welcomeBack").waitForExistence(timeout: 10))
+        XCTAssertTrue(signedOut.element("onboarding.welcomeBack").waitToExist(timeout: 10))
         XCTAssertFalse(signedOut.element("onboarding.welcomeBack.looking").exists)
         XCTAssertTrue(signedOut.element("onboarding.welcomeBack.restoreLink").exists)
     }
@@ -74,7 +74,7 @@ final class ICloudSyncUITests: XCTestCase {
     private func openPrivacyICloudRow(_ app: XCUIApplication) -> XCUIElement {
         app.openMoreRow("more.privacyRow")
         let row = app.element("privacy.icloudRow")
-        XCTAssertTrue(row.waitForExistence(timeout: 5), "no In your iCloud row")
+        XCTAssertTrue(row.waitToExist(timeout: 5), "no In your iCloud row")
         return row
     }
 }

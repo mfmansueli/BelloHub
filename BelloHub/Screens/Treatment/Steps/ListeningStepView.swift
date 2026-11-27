@@ -18,8 +18,11 @@ struct ListeningStepView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                Text(verbatim: "\(BidiIsolate.wrap(viewModel.client?.name ?? "")) · "
-                     + BidiIsolate.wrap(viewModel.serviceName))
+                Text(
+                    spoken: "\(BidiIsolate.wrap(viewModel.client?.name ?? "")) · "
+                        + BidiIsolate.wrap(viewModel.serviceName),
+                    locale: locale
+                )
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                     .accessibilityIdentifier("treatmentFlow.listening.subtitle")
                 indicator

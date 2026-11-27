@@ -16,26 +16,26 @@ final class HomeUITests: XCTestCase {
 
     func testTodaysVisitsOpenAndAReminderOpensTheMessageSheet() {
         let app = XCUIApplication.launchedOnHome()
-        XCTAssertTrue(app.element("home.next").waitForExistence(timeout: 10), "the next visit is not on Home")
-        XCTAssertTrue(app.elements(prefix: "home.visit.").firstMatch.waitForExistence(timeout: 5),
+        XCTAssertTrue(app.element("home.next").waitToExist(timeout: 10), "the next visit is not on Home")
+        XCTAssertTrue(app.elements(prefix: "home.visit.").firstMatch.waitToExist(timeout: 5),
                       "the rest of today is empty")
 
         // A visit of "The rest of today" opens the visit detail.
         app.scrollToAndTap(prefix: "home.visit.")
-        XCTAssertTrue(app.element("appointment.detail").waitForExistence(timeout: 5), "the visit did not open")
+        XCTAssertTrue(app.element("appointment.detail").waitToExist(timeout: 5), "the visit did not open")
         app.goBack()
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
 
         // "Today" lists the reminder that is ready; the queue opens on its reminders, and "Send reminder" opens the
         // message sheet. She presses send in WhatsApp herself; the row then says the chat was opened, not sent.
         app.scrollToAndTap(prefix: "home.today.reminders")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5), "the queue did not open")
-        XCTAssertTrue(app.elements(prefix: "followUps.reason.reminder:").firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5), "the queue did not open")
+        XCTAssertTrue(app.elements(prefix: "followUps.reason.reminder:").firstMatch.waitToExist(timeout: 5))
         app.scrollToAndTap(prefix: "followUps.action.reminder:")
-        XCTAssertTrue(app.element("messageClient.form").waitForExistence(timeout: 5),
+        XCTAssertTrue(app.element("messageClient.form").waitToExist(timeout: 5),
                       "the message sheet did not open")
         app.tapButton("messageClient.closeButton")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
     }
 
     /// HOME-01: on a first day her page is not online; the Home card opens the booking page settings, where Go online
@@ -44,22 +44,22 @@ final class HomeUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(
             arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiOnline", "fake"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
-        XCTAssertTrue(app.element("home.pageOffline").waitForExistence(timeout: 5), "no card while the page is offline")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.element("home.pageOffline").waitToExist(timeout: 5), "no card while the page is offline")
         app.tapButton("home.pageOffline.button")
-        XCTAssertTrue(app.element("bookingSettings.notOnline").waitForExistence(timeout: 8), "no booking page")
+        XCTAssertTrue(app.element("bookingSettings.notOnline").waitToExist(timeout: 8), "no booking page")
 
         // Choose the suggested address and go online, as on the booking page settings.
         app.tapButton("bookingSettings.chooseAddressButton")
         app.tapButton("shareLink.suggestion.maria-silva")
         let save = app.buttons["shareLink.saveAddressButton"]
-        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        XCTAssertTrue(save.waitToExist(timeout: 5))
         save.tap()
         app.tapButton("shareLink.goOnlineButton")
-        XCTAssertTrue(app.element("shareLink.online").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("shareLink.online").waitToExist(timeout: 10))
 
         app.tab(0).tap()
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5))
         XCTAssertTrue(app.waitUntilGone(app.element("home.pageOffline")), "the card stayed after going online")
     }
 
@@ -67,34 +67,34 @@ final class HomeUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         XCTAssertTrue(app.buttons["home.quick.newAppointment"].isHittable, "New appointment is not one tap away")
         app.scrollToAndTap(prefix: "home.reachOut.open")
-        XCTAssertTrue(app.element("followUps.subtitle").waitForExistence(timeout: 5))
-        XCTAssertTrue(app.elements(prefix: "followUps.reason.").firstMatch.waitForExistence(timeout: 5),
+        XCTAssertTrue(app.element("followUps.subtitle").waitToExist(timeout: 5))
+        XCTAssertTrue(app.elements(prefix: "followUps.reason.").firstMatch.waitToExist(timeout: 5),
                       "every suggestion says why it is there")
         app.tapButton("followUps.filter.birthdays")
-        XCTAssertTrue(app.elements(prefix: "followUps.reason.birthday:").firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.elements(prefix: "followUps.reason.birthday:").firstMatch.waitToExist(timeout: 5))
         app.goBack()
         app.tapButton("home.quick.newAppointment")
-        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 5))
     }
 
     func testRecordsToFollowUpAndRegisterVisitOpenTheVisitForm() {
         let app = XCUIApplication.launchedOnHome()
         // Julia's visit earlier today is completed with nothing written: it waits under "To follow up".
         app.scrollToAndTap(prefix: "home.records.unwritten:")
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")
         // Nothing written: the form closes at once and leaves no draft.
         app.tapButton("treatmentFlow.register.cancelButton")
 
         app.scrollToTop()
         app.tapButton("home.quick.registerVisit")
-        XCTAssertTrue(app.element("clientPicker.list").waitForExistence(timeout: 5), "no client picker")
+        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 5), "no client picker")
         app.tapButton("clientPicker.client.\(Self.julia)")
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "no visit form for Julia")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "no visit form for Julia")
     }
 
     func testAPastVisitStillBookedIsClosedFromHome() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiVisitToClose"])
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         let complete = "toClose.visit.\(Self.larissaOpenVisit).complete"
         app.scrollToAndTap(prefix: complete)
         let card = app.element("toClose.visit.\(Self.larissaOpenVisit)")
@@ -107,22 +107,22 @@ final class HomeUITests: XCTestCase {
         let app = XCUIApplication.launchedOnHome()
         // Camila's visit starts in half an hour: Before you start already opens her record on the booking.
         app.tapButton("home.next.beforeYouStart")
-        XCTAssertTrue(app.element("beforeYouStart.overview").waitForExistence(timeout: 10), "no Before you start")
-        XCTAssertTrue(app.buttons["beforeYouStart.startButton"].waitForExistence(timeout: 10), "no Start")
+        XCTAssertTrue(app.element("beforeYouStart.overview").waitToExist(timeout: 10), "no Before you start")
+        XCTAssertTrue(app.buttons["beforeYouStart.startButton"].waitToExist(timeout: 10), "no Start")
         app.tapButton("beforeYouStart.startButton")
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")
     }
 
     func testBookReturnFromTheSavedStepOpensNewAppointment() {
         let app = XCUIApplication.launchedOnHome()
         app.scrollToAndTap(prefix: "home.records.unwritten:")
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 10), "the visit form did not open")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 10), "the visit form did not open")
         app.typeNotes("Calm skin.")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15))
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15))
         app.tapButton("treatmentFlow.next.bookButton")
-        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 10), "no New appointment")
-        XCTAssertTrue(app.buttons["newAppointment.service.0"].waitForExistence(timeout: 5), "no service chosen")
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 10), "no New appointment")
+        XCTAssertTrue(app.buttons["newAppointment.service.0"].waitToExist(timeout: 5), "no service chosen")
     }
 
     // MARK: - Helpers
@@ -134,19 +134,19 @@ final class HomeUITests: XCTestCase {
 
     func testTheAvatarOpensQuickAccessAndARowOpensItsScreenInMore() {
         let app = XCUIApplication.launchedOnHome()
-        XCTAssertTrue(app.buttons["home.avatarButton"].waitForExistence(timeout: 10), "the avatar is not a button")
+        XCTAssertTrue(app.buttons["home.avatarButton"].waitToExist(timeout: 10), "the avatar is not a button")
         app.tapButton("home.avatarButton")
 
         // The sheet holds her profile, her link and the settings she uses most.
         let services = app.buttons["home.quickAccess.services"]
-        XCTAssertTrue(services.waitForExistence(timeout: 5), "quick access did not open")
+        XCTAssertTrue(services.waitToExist(timeout: 5), "quick access did not open")
         XCTAssertTrue(app.buttons["home.quickAccess.profile"].exists)
         XCTAssertTrue(app.element("bookingSettings.linkText").exists, "the booking link card is missing")
         XCTAssertTrue(app.buttons["home.quickAccess.allSettings"].exists, "All settings is missing")
 
         // A row closes the sheet and opens the same screen as in More.
         app.tapButton("home.quickAccess.services")
-        XCTAssertTrue(app.buttons["services.addButton"].waitForExistence(timeout: 5), "Services did not open in More")
+        XCTAssertTrue(app.buttons["services.addButton"].waitToExist(timeout: 5), "Services did not open in More")
         XCTAssertFalse(app.buttons["home.quickAccess.services"].exists, "the sheet stayed open")
     }
 }

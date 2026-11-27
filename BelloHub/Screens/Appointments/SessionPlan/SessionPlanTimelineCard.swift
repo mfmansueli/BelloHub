@@ -54,9 +54,9 @@ struct SessionPlanTimelineCard: View {
                 .iconFrame(width: 24)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "sessionPlan.step", defaultValue: "Session \(step.number)"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 detail(step).font(Typography.meta).foregroundStyle(Palette.ink2)
             }
@@ -76,8 +76,9 @@ struct SessionPlanTimelineCard: View {
         case .booked: return Text(verbatim: "\(formatters.shortDate(date)), \(formatters.time(date))")
         case .current, .upcoming:
             let day = formatters.shortDate(date)
-            return Text(LocalizedStringResource("sessionPlan.step.around", defaultValue: "Around \(day)")
-                .localized(in: locale))
+            return Text(spoken: LocalizedStringResource(
+                "sessionPlan.step.around", defaultValue: "Around \(day)"
+            ), locale: locale)
         }
     }
 

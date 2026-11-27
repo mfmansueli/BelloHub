@@ -226,12 +226,9 @@ struct AppointmentContentView: View {
 
     private func allergyNotice(_ checklist: PreVisitChecklist) -> some View {
         let list = viewModel.business.formatters(displayLocale: locale).list(checklist.allergies)
-        return InlineNotice(
-            style: .safety,
-            title: Text(LocalizedStringResource("appointment.allergy", defaultValue: "Allergy: \(list)")
-                .localized(in: locale))
-        )
-        .accessibilityIdentifier("appointment.allergyNotice")
+        let title = LocalizedStringResource("appointment.allergy", defaultValue: "Allergy: \(list)")
+        return InlineNotice(style: .safety, title: Text(spoken: title, locale: locale))
+            .accessibilityIdentifier("appointment.allergyNotice")
     }
 
     /// The allergies, the pre-visit checks and, when there is no health form or it is time to ask again,
@@ -323,18 +320,18 @@ extension AppointmentContentView {
         let name = plan.name
         let total = plan.progress.totalSessions
         if plan.isThisVisitsPlan, let session = plan.thisVisitsSession ?? plan.progress.currentSessionNumber {
-            return Text(LocalizedStringResource(
+            return Text(spoken: LocalizedStringResource(
                 "appointment.plan.progress", defaultValue: "\(name), session \(session) of \(total)"
-            ).localized(in: locale))
+            ), locale: locale)
         }
         guard let next = plan.progress.currentSessionNumber else {
-            return Text(LocalizedStringResource(
+            return Text(spoken: LocalizedStringResource(
                 "appointment.plan.finished", defaultValue: "\(name): all sessions done"
-            ).localized(in: locale))
+            ), locale: locale)
         }
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "appointment.plan.next", defaultValue: "\(name): next is session \(next) of \(total)"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 
     private func perform(_ action: AppointmentAction, visit: VisitContext) {

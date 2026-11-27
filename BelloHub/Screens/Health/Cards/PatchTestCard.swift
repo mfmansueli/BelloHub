@@ -51,9 +51,9 @@ struct PatchTestCard: View {
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: Spacing.row)
             if !patchTests.isEmpty {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "health.patch.count", defaultValue: "\(patchTests.count) records"
-                ).localized(in: locale))
+                ), locale: locale)
                     .font(Typography.footnote)
                     .foregroundStyle(Palette.ink2)
             }

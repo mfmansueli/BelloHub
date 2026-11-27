@@ -150,8 +150,8 @@ struct PhotoViewerContentView: View {
 
     private func photoLabel(_ photo: Photo) -> Text {
         let kind = photo.kind.title.resolved(in: locale)
-        return Text(LocalizedStringResource(
+        return Text(spoken: LocalizedStringResource(
             "recordHistory.photo.label", defaultValue: "\(kind) photo"
-        ).localized(in: locale))
+        ), locale: locale)
     }
 }

@@ -3,22 +3,13 @@
     {
       "id" : "B94B9FE3-3E05-4CFE-A34E-7F203AE06113",
       "name" : "Configuration 1",
-      "options" : {
-
-      }
+      "options" : {}
     }
   ],
   "defaultOptions" : {
-    "environmentVariableEntries" : [
-      {
-        "key" : "BELLO_A11Y",
-        "value" : "1"
-      },
-      {
-        "key" : "AUDIT_PLAN_LOCALES",
-        "value" : "en"
-      }
-    ]
+    "systemAttachmentLifetime" : "deleteOnSuccess",
+    "userAttachmentLifetime" : "deleteOnSuccess",
+    "preferredScreenCaptureFormat" : "screenshots"
   },
   "testTargets" : [
     {
@@ -29,6 +20,30 @@
       }
     },
     {
+      "skippedTests" : [
+        "AccessibilityAuditUITests",
+        "AccountAuditUITests",
+        "AppointmentAuditUITests",
+        "BookingSetupAuditUITests",
+        "CalendarAuditUITests",
+        "ClientsAuditUITests",
+        "CommonTasksAccessibilityUITests",
+        "DesignCatalogAuditUITests",
+        "HealthAuditUITests",
+        "HomeAuditUITests",
+        "IPadCompatibilityUITests",
+        "ImportAuditUITests",
+        "InboxAuditUITests",
+        "LargerTextUITests",
+        "LocalizationScreenshotUITests",
+        "MoreAuditUITests",
+        "OnboardingAuditUITests",
+        "RecordAuditUITests",
+        "ServicesAuditUITests",
+        "ServicesUITests/testMovingAServiceWithTheLongPressMenuKeepsTheOrder()",
+        "TimeZoneNoticeAuditUITests",
+        "TreatmentFlowAuditUITests"
+      ],
       "target" : {
         "containerPath" : "container:BelloHub.xcodeproj",
         "identifier" : "000000000000000300000000",

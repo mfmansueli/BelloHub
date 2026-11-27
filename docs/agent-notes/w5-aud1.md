@@ -63,7 +63,8 @@ the result bundle held 425 findings for these classes (all read, grouped below).
 - AccessibilityAuditUITests still fails on two screens that belong to AUD-2 (w5-aud2 edits both): the Services rows
   ("Facial · 60 min", "متابعة بعد ⁨٤ أسابيع⁩", `ServiceRow`) and, in Arabic only, the record history trail
   ("أنشأه ⁨Maria⁩", `RecordTrailRow`). The Full plan runs this suite in English, where only the Services rows remain.
-  Once AUD-2 merges, the suite should be green.
+  AUD-2 merged into flow-completeness (df93d1f8) with its fixes for both; this branch took them in the merge, so the
+  suite should be green in the coordinator's next audit run (not rerun here: one batch per slice).
 - V-01..V-04 stay in `AccessibilityFindings.known`: this slice fixed Clients' search prompt and win-back strip (seen by
   the S12 audit on its "clients" screen, which V-01's names do not cover), not the rest of those screens.
 
@@ -86,4 +87,7 @@ the result bundle held 425 findings for these classes (all read, grouped below).
   rules 24/24. Failed: AccessibilityAudit 2 (AUD-2's Services rows and Arabic record history, above), More largest
   (ar AX5: New tag under the tab bar, fixed in f3ae71d6).
 - Rerun of MoreAuditUITests/testMoreScreensAtLargestSize at f3ae71d6 (en, ar): 1 passed (test-Full-20261127-222337).
-- Merge of flow-completeness: nothing new on it since 14318b37 (no merge commit needed).
+- Merge of flow-completeness (AUD-2, SPD-1): conflicts in ToggleRow (kept both: spokenTitle + AUD-2's
+  spokenSubtitle), AuditIssueFilter (AUD-2's list, which keeps home.next.when), the Calendar and More audit walks (kept
+  this branch's steps on SPD-1's `waitToExist` / `waitToVanish`), backlog (this slice's row renumbered A11Y-06, AUD-2
+  took A11Y-05) and wave-5 (both rows). Fast after the merge: (pending)

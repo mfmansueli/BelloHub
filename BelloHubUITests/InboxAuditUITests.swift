@@ -6,7 +6,7 @@
 import XCTest
 
 /// Accessibility audit of the inbox screens (2.9 Waitlist, 2.10 BookingRequest, 2.11 RescheduleRequest) and the
-/// requests on the Alerts tab, in several localizations, at the default size and at AX5. Slow, so it runs in the Full
+/// requests on the Alerts tab, in several localizations, at the default size and at AX5. Slow, so it runs in the Audit
 /// plan and is skipped by UISmoke. `AUDIT_LOCALES=en,ar` narrows the run while iterating.
 @MainActor
 final class InboxAuditUITests: XCTestCase {
@@ -34,21 +34,21 @@ final class InboxAuditUITests: XCTestCase {
             )
             let tag = "\(locale)\(largestText ? " AX5" : "")"
             app.openAlertsTab()
-            XCTAssertTrue(app.element("alerts.request.req-ana").waitForExistence(timeout: 10), "\(tag) inbox synced")
+            XCTAssertTrue(app.element("alerts.request.req-ana").waitToExist(timeout: 10), "\(tag) inbox synced")
             try audit(app, "\(tag) alerts with requests")
 
             app.scrollToAndTap(prefix: "alerts.request.req-ana.action")
-            XCTAssertTrue(app.element("bookingRequest.reason").waitForExistence(timeout: 10), "\(tag) request")
+            XCTAssertTrue(app.element("bookingRequest.reason").waitToExist(timeout: 10), "\(tag) request")
             try auditScrolling(app, "\(tag) booking request")
             app.goBack()
 
             app.scrollToAndTap(prefix: "alerts.reschedule.rr-camila.action")
-            XCTAssertTrue(app.element("rescheduleRequest.requested").waitForExistence(timeout: 10), "\(tag) move")
+            XCTAssertTrue(app.element("rescheduleRequest.requested").waitToExist(timeout: 10), "\(tag) move")
             try auditScrolling(app, "\(tag) reschedule request")
             app.goBack()
 
             app.scrollToAndTap(prefix: "alerts.waitlist.action")
-            XCTAssertTrue(app.element("waitlist.openTime").waitForExistence(timeout: 10), "\(tag) waitlist")
+            XCTAssertTrue(app.element("waitlist.openTime").waitToExist(timeout: 10), "\(tag) waitlist")
             try auditScrolling(app, "\(tag) waitlist")
             app.terminate()
         }

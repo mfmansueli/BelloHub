@@ -175,6 +175,17 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertTrue(known.matches(finding))
     }
 
+    func testALineReadLongerThanItIsDrawnIsNotClippedButOtherTextIs() {
+        let frame = CGRect(x: 100, y: 164, width: 185, height: 20)
+        let service = makeElement(
+            identifier: "appointment.service", label: "Brazilian Glow, 1 hour, 30 minutes", frame: frame
+        )
+        XCTAssertNotNil(dismissal(.clipped, service))
+        XCTAssertNil(dismissal(.dynamicType, service), "only the clipped heuristic reads the spoken label")
+        let other = makeElement(identifier: "appointment.when", label: "Today, 3:00 PM", frame: frame)
+        XCTAssertNil(dismissal(.clipped, other))
+    }
+
     func testAvatarInitialsMayKeepTheirSize() {
         let initials = makeElement(label: "MS", frame: CGRect(x: 338, y: 300, width: 44, height: 44))
         XCTAssertNotNil(dismissal(.dynamicType, initials))

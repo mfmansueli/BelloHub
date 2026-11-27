@@ -136,13 +136,13 @@ struct MessageClientContentView: View {
     private func checkInLater(_ from: Date) -> some View {
         let time = viewModel.business.formatters(displayLocale: locale).time(from)
         return Label {
-            Text(LocalizedStringResource(
+            Text(spoken: LocalizedStringResource(
                 "messageClient.aftercare.checkInLater",
                 defaultValue: """
                     The check-in link can go once the visit ends, at \(time). \
                     If you send now, the message goes without it.
                     """
-            ).localized(in: locale))
+            ), locale: locale)
         } icon: { Image(icon: .info) }
             .font(Typography.meta).foregroundStyle(Palette.ink2)
             .accessibilityElement(children: .combine)

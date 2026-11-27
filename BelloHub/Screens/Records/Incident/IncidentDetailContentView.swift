@@ -232,9 +232,9 @@ struct IncidentDetailContentView: View {
             Button {
                 agendaSheet = .clientMessage(ClientMessageRequest(clientID: viewModel.clientID, kind: .general))
             } label: {
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "incidentDetail.message", defaultValue: "Message \(viewModel.firstName)"
-                ).localized(in: locale))
+                ), locale: locale)
             }
             .buttonStyle(.belloPrimary)
             .accessibilityIdentifier("incidentDetail.messageButton")

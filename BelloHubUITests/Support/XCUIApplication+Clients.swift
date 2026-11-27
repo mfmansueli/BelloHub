@@ -10,7 +10,7 @@ extension XCUIApplication {
     @MainActor
     func openClientsTab() {
         let tab = tab(1)
-        XCTAssertTrue(tab.waitForExistence(timeout: 5), "no Clients tab")
+        XCTAssertTrue(tab.waitToExist(timeout: 5), "no Clients tab")
         tab.tap()
     }
 
@@ -25,10 +25,10 @@ extension XCUIApplication {
     /// once they are scrolled near the screen.
     @MainActor
     func waitForClientRow(timeout: TimeInterval = 5) -> Bool {
-        if clientRows.firstMatch.waitForExistence(timeout: timeout) { return true }
+        if clientRows.firstMatch.waitToExist(timeout: timeout) { return true }
         for _ in 0..<4 {
             swipeUp()
-            if clientRows.firstMatch.waitForExistence(timeout: 2) { return true }
+            if clientRows.firstMatch.waitToExist(timeout: 2) { return true }
         }
         return false
     }
@@ -39,7 +39,7 @@ extension XCUIApplication {
         inField identifier: String, with text: String, file: StaticString = #filePath, line: UInt = #line
     ) {
         let field = textFields[identifier]
-        XCTAssertTrue(field.waitForExistence(timeout: 5), "no field \(identifier)", file: file, line: line)
+        XCTAssertTrue(field.waitToExist(timeout: 5), "no field \(identifier)", file: file, line: line)
         field.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
         let current = (field.value as? String) ?? ""
         field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
@@ -50,7 +50,7 @@ extension XCUIApplication {
     @MainActor
     func goBack() {
         let back = navigationBars.buttons.element(boundBy: 0)
-        XCTAssertTrue(back.waitForExistence(timeout: 5), "no back button")
+        XCTAssertTrue(back.waitToExist(timeout: 5), "no back button")
         back.tap()
     }
 }

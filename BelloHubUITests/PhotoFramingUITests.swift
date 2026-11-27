@@ -30,21 +30,21 @@ final class PhotoFramingUITests: XCTestCase {
     // MARK: - Helpers
 
     private func walkFramingReference(_ app: XCUIApplication) {
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30))
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30))
 
         // First photo, before anything is written: nothing to line up with yet.
         takePhoto(app)
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         XCTAssertFalse(app.switches["treatmentFlow.camera.referenceToggle"].exists, "no earlier photo, no reference")
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20))
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20))
 
         // Second photo: the first one is the reference, adjustable and switchable.
         takePhoto(app)
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15))
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15))
         let toggle = app.switches["treatmentFlow.camera.referenceToggle"]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 10), "the visit's first photo is offered")
+        XCTAssertTrue(toggle.waitToExist(timeout: 10), "the visit's first photo is offered")
         // Pinned above the capture button: reachable at once, without scrolling, on every screen size.
         XCTAssertTrue(toggle.isHittable, "the switch is on screen without scrolling")
         XCTAssertEqual(toggle.value as? String, "1", "shown by default")
@@ -53,12 +53,12 @@ final class PhotoFramingUITests: XCTestCase {
         slider.adjust(toNormalizedSliderPosition: 0.9)
 
         app.flipSwitch("treatmentFlow.camera.referenceToggle")
-        let off = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == '0'"), object: toggle)
-        XCTAssertEqual(XCTWaiter().wait(for: [off], timeout: 5), .completed, "the reference can be turned off")
+        let off = XCUIElement.poll(timeout: 5) { toggle.value as? String == "0" }
+        XCTAssertTrue(off, "the reference can be turned off")
         XCTAssertTrue(app.waitUntilGone(slider), "the slider goes away with the reference")
 
         app.tapButton("treatmentFlow.camera.captureButton")
-        XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitForExistence(timeout: 10),
+        XCTAssertTrue(app.element("treatmentFlow.camera.reviewScreen").waitToExist(timeout: 10),
                       "taking the photo works as before")
     }
 
@@ -66,7 +66,7 @@ final class PhotoFramingUITests: XCTestCase {
     /// form first shows it, and a tap there lands on the bar, so the button is scrolled above the bar first.
     private func takePhoto(_ app: XCUIApplication) {
         let take = app.buttons["treatmentFlow.photos.takeButton"]
-        XCTAssertTrue(take.waitForExistence(timeout: 10))
+        XCTAssertTrue(take.waitToExist(timeout: 10))
         app.scrollAboveBottomBar(take)
         app.tapButton("treatmentFlow.photos.takeButton")
     }

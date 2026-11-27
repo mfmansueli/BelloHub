@@ -41,11 +41,13 @@ extension XCUIApplication {
 
     /// The simulator sometimes raises its own "Enable Dictation?" sheet over the app after a keyboard was used in
     /// an earlier test; it belongs to Springboard and would hide every screen of the next launch. Seen on iOS 26.5.
+    /// The sheet is already up when `launch()` returns (it waits for the app to idle), so one look is enough: waiting
+    /// a second for a sheet that is almost never there cost every launch a second (about 200 s per Full run, SPD-1).
     @MainActor
     private static func dismissSystemDialogs() {
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
         let notNow = springboard.buttons["Not Now"]
-        if notNow.waitForExistence(timeout: 1) { notNow.tap() }
+        if notNow.exists { notNow.tap() }
     }
 
     /// `AppleLocale` for a localization id: the id itself with an underscore, or a typical region for a bare language.

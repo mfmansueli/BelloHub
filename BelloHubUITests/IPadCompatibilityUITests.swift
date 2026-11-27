@@ -35,51 +35,51 @@ final class IPadCompatibilityUITests: XCTestCase {
     /// screen and the unlock opens the vault.
     func testSignInAndTheVaultOpening() {
         let first = XCUIApplication.launchedForUITests()
-        XCTAssertTrue(first.buttons["signIn.appleButton"].waitForExistence(timeout: 10), "Welcome")
+        XCTAssertTrue(first.buttons["signIn.appleButton"].waitToExist(timeout: 10), "Welcome")
         save("01-welcome")
         first.tapButton("welcome.phoneButton")
         first.type("+14155552671", intoField: "signIn.phoneField")
         save("02-sign-in-phone")
         first.tapButton("signIn.sendButton")
         first.type(XCUIApplication.developmentCode, intoField: "signIn.codeField")
-        XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5), "About you")
+        XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitToExist(timeout: 5), "About you")
         save("03-setup-about")
         first.completeSetup()
-        XCTAssertTrue(first.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5), "Ready")
+        XCTAssertTrue(first.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5), "Ready")
         save("04-setup-ready")
         first.tapButton("onboarding.ready.continueButton")
-        XCTAssertTrue(first.staticTexts["home.greeting"].waitForExistence(timeout: 5), "Home after the setup")
+        XCTAssertTrue(first.staticTexts["home.greeting"].waitToExist(timeout: 5), "Home after the setup")
         first.terminate()
 
         let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
-        XCTAssertTrue(second.staticTexts["locked.title"].waitForExistence(timeout: 5), "Locked")
+        XCTAssertTrue(second.staticTexts["locked.title"].waitToExist(timeout: 5), "Locked")
         save("05-locked")
         second.tapButton("locked.unlockButton")
-        XCTAssertTrue(second.staticTexts["home.greeting"].waitForExistence(timeout: 5), "the vault opens")
+        XCTAssertTrue(second.staticTexts["home.greeting"].waitToExist(timeout: 5), "the vault opens")
     }
 
     /// Home, the calendar and a client, in portrait and then in landscape (an iPad is often held that way, and the
     /// compatibility window rotates with it).
     func testAgendaAndAClient() {
         let app = XCUIApplication.launchedOnHome()
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home")
         save("06-home")
         app.openCalendarTab()
-        XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 8), "Calendar")
+        XCTAssertTrue(app.element("calendar.modePicker").waitToExist(timeout: 8), "Calendar")
         save("07-calendar")
         app.openClientsTab()
         XCTAssertTrue(app.waitForClientRow(timeout: 8), "a client row")
         save("08-clients")
         app.clientRows.firstMatch.tap()
-        XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 8), "the client")
+        XCTAssertTrue(app.element("clientProfile.name").waitToExist(timeout: 8), "the client")
         save("09-client")
 
         XCUIDevice.shared.orientation = .landscapeLeft
-        XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 5), "the client in landscape")
+        XCTAssertTrue(app.element("clientProfile.name").waitToExist(timeout: 5), "the client in landscape")
         save("10-client-landscape")
         app.goBack()
         app.tab(0).tap()
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5), "Home in landscape")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 5), "Home in landscape")
         save("11-home-landscape")
         app.openCalendarTab()
         save("12-calendar-landscape")
@@ -88,18 +88,18 @@ final class IPadCompatibilityUITests: XCTestCase {
     /// The treatment flow for the seeded client: the form, a (scripted) photo, the note, Finalize.
     func testTreatmentFlow() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
-        XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30), "the form")
+        XCTAssertTrue(app.element("treatmentFlow.form").waitToExist(timeout: 30), "the form")
         save("13-treatment-form")
         app.tapButton("treatmentFlow.photos.takeButton")
-        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15), "the camera")
+        XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitToExist(timeout: 15), "the camera")
         save("14-treatment-camera")
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
-        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20), "the photo")
+        XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitToExist(timeout: 20), "the photo")
         app.typeNotes("Skin a little sensitive around the cheeks.")
         save("15-treatment-filled")
         app.tapButton("treatmentFlow.form.saveButton")
-        XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15), "Finalized")
+        XCTAssertTrue(app.element("treatmentFlow.saved").waitToExist(timeout: 15), "Finalized")
         save("16-treatment-saved")
     }
 
@@ -117,8 +117,8 @@ final class IPadCompatibilityUITests: XCTestCase {
         app.type("carla@example.com", intoField: "newClient.emailField")
         app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5), "the paywall")
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5), "the offers")
+        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5), "the paywall")
+        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the offers")
         save("17-paywall")
         let terms = app.buttons["plan.legal.termsButton"]
         app.bringIntoView(terms)
@@ -129,7 +129,7 @@ final class IPadCompatibilityUITests: XCTestCase {
 
         let again = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
         again.openMoreRow("more.planRow")
-        XCTAssertTrue(again.buttons["plan.choice.yearly"].waitForExistence(timeout: 5), "the Plan screen")
+        XCTAssertTrue(again.buttons["plan.choice.yearly"].waitToExist(timeout: 5), "the Plan screen")
         save("19-plan")
     }
 

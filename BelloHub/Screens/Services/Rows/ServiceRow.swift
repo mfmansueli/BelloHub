@@ -18,7 +18,7 @@ struct ServiceRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             titleLine
-            Text(verbatim: details).font(Typography.meta).foregroundStyle(Palette.ink2)
+            Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 badges
             }
@@ -65,19 +65,19 @@ struct ServiceRow: View {
             ServiceBadge(text: Text("services.badge.inactive"), style: .inactive)
         }
         if let weeks = service.followUpWeeks {
-            ServiceBadge(text: Text(LocalizedStringResource(
+            ServiceBadge(text: Text(spoken: LocalizedStringResource(
                 "services.badge.followUp", defaultValue: "Follow-up \(formatters.weeks(weeks))"
-            ).localized(in: locale)))
+            ), locale: locale))
         }
         if service.remindBeforeAfterPhotos { ServiceBadge(text: Text("services.badge.photos")) }
         if service.aftercareTemplate != nil { ServiceBadge(text: Text("services.badge.aftercare")) }
         if service.requiresPatchTest { ServiceBadge(text: Text("services.badge.patchTest")) }
         if !service.contraindications.isEmpty {
             ServiceBadge(
-                text: Text(LocalizedStringResource(
+                text: Text(spoken: LocalizedStringResource(
                     "services.badge.contraindications",
                     defaultValue: "\(service.contraindications.count) contraindications"
-                ).localized(in: locale)),
+                ), locale: locale),
                 style: .caution
             )
         }
@@ -97,9 +97,9 @@ struct ServiceRow: View {
         case .exact(let amount):
             return Text(verbatim: formatters.money(amount))
         case .startingFrom(let amount):
-            return Text(LocalizedStringResource(
+            return Text(spoken: LocalizedStringResource(
                 "services.price.from", defaultValue: "From \(formatters.money(amount))"
-            ).localized(in: locale))
+            ), locale: locale)
         case .onRequest:
             return Text("services.price.onRequest")
         case .hidden:

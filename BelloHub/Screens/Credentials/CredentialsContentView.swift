@@ -61,9 +61,9 @@ struct CredentialsContentView: View {
         .deletionDialog(
             $pendingDeletion,
             title: { credential in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("credentials.delete.message") },
             confirm: DeletionConfirm(
@@ -97,13 +97,13 @@ struct CredentialsContentView: View {
             Section {
                 InlineNotice(
                     style: .info,
-                    title: Text(LocalizedStringResource(
+                    title: Text(spoken: LocalizedStringResource(
                         "credentials.limitNotice",
                         defaultValue: """
                         Your booking page shows only the first \(PublishPayloads.credentialsLimit) \
                         credentials in this list.
                         """
-                    ).localized(in: locale))
+                    ), locale: locale)
                 )
                 .accessibilityIdentifier("credentials.limitNotice")
                 .listRowBackground(Color.clear)

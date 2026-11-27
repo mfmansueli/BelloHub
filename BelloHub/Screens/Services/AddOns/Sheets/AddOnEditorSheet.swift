@@ -72,9 +72,9 @@ struct AddOnEditorSheet: View {
         .deletionDialog(
             $pendingDeletion,
             title: { addOn in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "addOns.delete.title", defaultValue: "Delete “\(addOn.name)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("addOns.delete.message") },
             confirm: DeletionConfirm(title: "addOns.delete.confirm", identifier: "addOnEditor.deleteConfirmButton"),
@@ -108,7 +108,7 @@ struct AddOnEditorSheet: View {
                         showsTitle: false
                     ) {
                         ForEach(AddOnRules.minuteOptions(including: draft.minutes), id: \.self) { minutes in
-                            Text(verbatim: extra(minutes)).tag(minutes)
+                            Text(spoken: extra(minutes), locale: locale).tag(minutes)
                         }
                     }
                     .accessibilityIdentifier("addOnEditor.minutesMenu")

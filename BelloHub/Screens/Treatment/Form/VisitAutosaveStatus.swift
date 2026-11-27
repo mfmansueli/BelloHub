@@ -25,7 +25,7 @@ struct VisitAutosaveStatus: View {
                 Text("visitForm.autosave.saving")
             case .saved(let date):
                 Image(icon: .check).accessibilityHidden(true)
-                Text(savedText(date))
+                Text(spoken: savedText(date), locale: locale)
             case .failed:
                 Image(icon: .alert).accessibilityHidden(true)
                 Text("visitForm.autosave.failed")

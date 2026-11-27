@@ -17,7 +17,7 @@ extension XCUIApplication {
     @MainActor
     func openMoreRow(_ rowIdentifier: String, file: StaticString = #filePath, line: UInt = #line) {
         XCTAssertTrue(
-            staticTexts["home.greeting"].waitForExistence(timeout: 8), "no Home", file: file, line: line
+            staticTexts["home.greeting"].waitToExist(timeout: 8), "no Home", file: file, line: line
         )
         tab(4).tap()
         tapButton(rowIdentifier, file: file, line: line)
@@ -34,7 +34,7 @@ extension XCUIApplication {
         file: StaticString = #filePath, line: UInt = #line
     ) {
         let toggle = switches[identifier]
-        XCTAssertTrue(toggle.waitForExistence(timeout: 5), "no switch \(identifier)", file: file, line: line)
+        XCTAssertTrue(toggle.waitToExist(timeout: 5), "no switch \(identifier)", file: file, line: line)
         // At the largest size in German a row can be taller than the screen, so it never fits between the bars; the
         // control drawn inside the row is then the thing to bring into view and tap.
         let control = toggle.switches.firstMatch
@@ -42,12 +42,9 @@ extension XCUIApplication {
             bringIntoView(control, clearOf: bottomBar)
             let controlBefore = control.value as? String ?? ""
             control.tap()
-            if let target, target.waitForExistence(timeout: 2) { return }
-            if target == nil {
-                let changed = XCTNSPredicateExpectation(
-                    predicate: NSPredicate(format: "value != %@", controlBefore), object: control
-                )
-                if XCTWaiter().wait(for: [changed], timeout: 2) == .completed { return }
+            if let target, target.waitToExist(timeout: 2) { return }
+            if target == nil, XCUIElement.poll(timeout: 2, { control.value as? String ?? "" != controlBefore }) {
+                return
             }
         }
         bringIntoView(toggle, clearOf: bottomBar)
@@ -57,12 +54,9 @@ extension XCUIApplication {
         for point in [(0.92, 0.5), (0.08, 0.5), (0.92, 0.85), (0.08, 0.85), (0.5, 0.5), (0.5, 0.9)] {
             toggle.coordinate(withNormalizedOffset: CGVector(dx: point.0, dy: point.1)).tap()
             if let target {
-                if target.waitForExistence(timeout: 2) { return }
-            } else {
-                let changed = XCTNSPredicateExpectation(
-                    predicate: NSPredicate(format: "value != %@", before), object: toggle
-                )
-                if XCTWaiter().wait(for: [changed], timeout: 2) == .completed { return }
+                if target.waitToExist(timeout: 2) { return }
+            } else if XCUIElement.poll(timeout: 2, { toggle.value as? String ?? "" != before }) {
+                return
             }
         }
         XCTFail("the switch \(identifier) did not respond", file: file, line: line)
@@ -71,8 +65,7 @@ extension XCUIApplication {
     /// Waits until the element is no longer there.
     @MainActor
     func waitUntilGone(_ element: XCUIElement, timeout: TimeInterval = 5) -> Bool {
-        let gone = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == false"), object: element)
-        return XCTWaiter().wait(for: [gone], timeout: timeout) == .completed
+        element.waitToVanish(timeout: timeout)
     }
 
     /// Scrolls up the screen until `element` exists: a list builds only the rows near the screen, and at AX5 the row
@@ -82,7 +75,7 @@ extension XCUIApplication {
         let start = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
         let end = coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
         var drags = 0
-        while !element.waitForExistence(timeout: 1.5), drags < limit {
+        while !element.waitToExist(timeout: 1.5), drags < limit {
             start.press(forDuration: 0.05, thenDragTo: end)
             drags += 1
         }

@@ -13,7 +13,7 @@ extension XCUIApplication {
     @MainActor
     func type(_ text: String, intoField identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let field = textFields[identifier]
-        XCTAssertTrue(field.waitForExistence(timeout: 5), "no field \(identifier)", file: file, line: line)
+        XCTAssertTrue(field.waitToExist(timeout: 5), "no field \(identifier)", file: file, line: line)
         field.tap()
         field.typeText(text)
     }
@@ -23,9 +23,8 @@ extension XCUIApplication {
     @MainActor
     func tapButton(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 5), "no button \(identifier)", file: file, line: line)
-        let hittable = NSPredicate(format: "isHittable == true")
-        _ = XCTWaiter().wait(for: [XCTNSPredicateExpectation(predicate: hittable, object: button)], timeout: 5)
+        XCTAssertTrue(button.waitToExist(timeout: 5), "no button \(identifier)", file: file, line: line)
+        button.waitToBeHittable(timeout: 5)
         button.tap()
     }
 

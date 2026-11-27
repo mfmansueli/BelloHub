@@ -10,8 +10,8 @@ import XCTest
 /// page, Services, Clients list and profile, Calendar day and week, Record history), in the audit localizations
 /// (`AuditRun`), at the default size and at AX5, with Increase Contrast and Reduce Motion on
 /// (`-uiIncreaseContrast`, `-uiReduceMotion`).
-/// The Full plan runs it in `en` (`BELLO_A11Y=1`, `AUDIT_PLAN_LOCALES=en` in `Full.xctestplan`, S12: Increase Contrast
-/// and Reduce Motion in every Full run; the per-feature audits cover pt-BR, de, ar and hi). Both languages:
+/// The Audit plan runs it in `en` (`BELLO_A11Y=1`, `AUDIT_PLAN_LOCALES=en` in `Audit.xctestplan`, S12: Increase
+/// Contrast and Reduce Motion in every Audit run; the per-feature audits cover pt-BR, de, ar and hi). Both languages:
 /// `TEST_RUNNER_BELLO_A11Y=1 TEST_RUNNER_AUDIT_LOCALES=en,pt-BR
 /// ONLY_TESTING=BelloHubUITests/AccessibilityAuditUITests scripts/test.sh full`
 /// (`TEST_RUNNER_AUDIT_LOCALES` also narrows it while iterating). The manual VoiceOver pass that complements it is
@@ -69,16 +69,16 @@ final class AccessibilityAuditUITests: XCTestCase {
 
     private func walkOnboarding(locale: String, largestText: Bool, tag: String) throws {
         let app = launch(locale: locale, largestText: largestText, arguments: [])
-        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitForExistence(timeout: 10), "\(tag) welcome")
+        XCTAssertTrue(app.staticTexts["welcome.tagline"].waitToExist(timeout: 10), "\(tag) welcome")
         try audit(app, "\(tag) welcome")
         app.tapButton("welcome.phoneButton")
-        XCTAssertTrue(app.staticTexts["signIn.title"].waitForExistence(timeout: 5), "\(tag) sign in")
+        XCTAssertTrue(app.staticTexts["signIn.title"].waitToExist(timeout: 5), "\(tag) sign in")
         try audit(app, "\(tag) sign in")
         app.type("+14155552671", intoField: "signIn.phoneField")
         app.tapButton("signIn.sendButton")
-        XCTAssertTrue(app.textFields["signIn.codeField"].waitForExistence(timeout: 5), "\(tag) code")
+        XCTAssertTrue(app.textFields["signIn.codeField"].waitToExist(timeout: 5), "\(tag) code")
         app.type(XCUIApplication.developmentCode, intoField: "signIn.codeField")
-        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitForExistence(timeout: 10), "\(tag) about")
+        XCTAssertTrue(app.staticTexts["onboarding.about.title"].waitToExist(timeout: 10), "\(tag) about")
         try audit(app, "\(tag) onboarding about")
         app.type("Maria Silva", intoField: "onboarding.about.nameField")
         app.tapButton("onboarding.about.continueButton")
@@ -92,7 +92,7 @@ final class AccessibilityAuditUITests: XCTestCase {
             locale: locale, largestText: largestText,
             arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiInbox", "fixtures"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 15), "\(tag) home")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 15), "\(tag) home")
         try audit(app, "\(tag) home")
         app.swipeUp()
         try audit(app, "\(tag) home, lower half")
@@ -100,7 +100,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         let newAppointment = app.buttons["home.quick.newAppointment"]
         app.bringIntoView(newAppointment)
         newAppointment.tap()
-        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 5), "\(tag) new appointment")
+        XCTAssertTrue(app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 5), "\(tag) new appointment")
         try audit(app, "\(tag) new appointment")
         app.tapButton("newAppointment.cancelButton")
 
@@ -108,7 +108,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         try audit(app, "\(tag) alerts")
 
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 5), "\(tag) more")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
         try audit(app, "\(tag) more")
         try walkMoreRow(app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account")
         try walkMoreRow(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
@@ -130,13 +130,13 @@ final class AccessibilityAuditUITests: XCTestCase {
         XCTAssertTrue(app.scrollUntilExists(app.buttons["bookingSettings.workplaceRow"]), "\(tag) workplace row")
         try audit(app, "\(tag) booking page, where you work row")
         app.tapButton("bookingSettings.workplaceRow")
-        XCTAssertTrue(app.textFields["workplace.streetField"].waitForExistence(timeout: 8), "\(tag) workplace")
+        XCTAssertTrue(app.textFields["workplace.streetField"].waitToExist(timeout: 8), "\(tag) workplace")
         try audit(app, "\(tag) where you work")
         app.type("Rua Augusta 1200", intoField: "workplace.streetField")
         app.type("São Paulo", intoField: "workplace.cityField")
         // Return ends editing: the keyboard's prediction bar is the system's, not this screen's.
         app.typeText("\n")
-        XCTAssertTrue(app.keyboards.firstMatch.waitForNonExistence(timeout: 5), "\(tag) keyboard still up")
+        XCTAssertTrue(app.keyboards.firstMatch.waitToVanish(timeout: 5), "\(tag) keyboard still up")
         XCTAssertTrue(app.scrollUntilExists(app.element("workplace.preview.address")), "\(tag) workplace preview")
         try audit(app, "\(tag) where you work, preview")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["workplace.saveButton"]), "\(tag) workplace save")
@@ -156,7 +156,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         // it from the tree while the audit runs: scroll until one is there again.
         for _ in 0..<4 where !app.clientRows.firstMatch.exists { app.swipeUp() }
         app.clientRows.firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitForExistence(timeout: 5), "\(tag) profile")
+        XCTAssertTrue(app.staticTexts["clientProfile.name"].waitToExist(timeout: 5), "\(tag) profile")
         try audit(app, "\(tag) client profile")
         app.swipeUp()
         try audit(app, "\(tag) client profile, lower half")
@@ -164,7 +164,7 @@ final class AccessibilityAuditUITests: XCTestCase {
         app.openCalendarTab()
         try audit(app, "\(tag) calendar day")
         let modes = app.segmentedControls["calendar.modePicker"]
-        if modes.waitForExistence(timeout: 5) {
+        if modes.waitToExist(timeout: 5) {
             modes.buttons.element(boundBy: 1).tap()
             try audit(app, "\(tag) calendar week")
         }
@@ -176,7 +176,7 @@ final class AccessibilityAuditUITests: XCTestCase {
             locale: locale, largestText: largestText,
             arguments: ["-uiSeed", "clientWithHealth", "-uiRecords", "-uiRoute", "recordHistory"]
         )
-        XCTAssertTrue(app.element("recordHistory.overview").waitForExistence(timeout: 30), "\(tag) record history")
+        XCTAssertTrue(app.element("recordHistory.overview").waitToExist(timeout: 30), "\(tag) record history")
         try audit(app, "\(tag) record history")
         app.swipeUp()
         try audit(app, "\(tag) record history, lower half")
@@ -194,12 +194,12 @@ final class AccessibilityAuditUITests: XCTestCase {
     private func walkMoreRow(_ app: XCUIApplication, row: String, first: XCUIElement, tag: String) throws {
         app.bringIntoView(app.buttons[row])
         app.tapButton(row)
-        XCTAssertTrue(first.waitForExistence(timeout: 8), tag)
+        XCTAssertTrue(first.waitToExist(timeout: 8), tag)
         try audit(app, tag)
         app.swipeUp()
         try audit(app, "\(tag), lower half")
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 5), "\(tag) back on More")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) back on More")
     }
 
     /// Every audit type but pixel contrast and the sweeps (`XCUIApplication.auditAccessibility`, whose filter was

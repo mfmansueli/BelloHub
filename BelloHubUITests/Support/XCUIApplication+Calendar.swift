@@ -10,9 +10,9 @@ extension XCUIApplication {
     @MainActor
     func openCalendarTab() {
         let tab = tab(2)
-        XCTAssertTrue(tab.waitForExistence(timeout: 5), "no Calendar tab")
+        XCTAssertTrue(tab.waitToExist(timeout: 5), "no Calendar tab")
         tab.tap()
-        XCTAssertTrue(element("calendar.modePicker").waitForExistence(timeout: 10), "the calendar did not open")
+        XCTAssertTrue(element("calendar.modePicker").waitToExist(timeout: 10), "the calendar did not open")
     }
 
     /// A visit is identified by `calendar.visit.<id>`; a test does not know the id, so it asks for the prefix. The
@@ -53,7 +53,7 @@ extension XCUIApplication {
     @MainActor
     func firstTappableSlot(file: StaticString = #filePath, line: UInt = #line) -> XCUIElement? {
         for attempt in 0..<4 {
-            XCTAssertTrue(calendarSlots.firstMatch.waitForExistence(timeout: 5), "no free hour", file: file, line: line)
+            XCTAssertTrue(calendarSlots.firstMatch.waitToExist(timeout: 5), "no free hour", file: file, line: line)
             let window = self.windows.firstMatch.frame
             let band = calendarHeaderBottom...(window.minY + window.height * 0.75)
             let candidates = calendarSlots.allElementsBoundByIndex.filter {
@@ -87,12 +87,12 @@ extension XCUIApplication {
         bringClearOfCalendarHeader(visit)
         visit.press(forDuration: 1.2)
         let byIdentifier = buttons[identifier]
-        if byIdentifier.waitForExistence(timeout: 3) {
+        if byIdentifier.waitToExist(timeout: 3) {
             byIdentifier.tap()
             return
         }
         let byLabel = buttons[englishLabel]
-        XCTAssertTrue(byLabel.waitForExistence(timeout: 3), "no menu item \(identifier)", file: file, line: line)
+        XCTAssertTrue(byLabel.waitToExist(timeout: 3), "no menu item \(identifier)", file: file, line: line)
         byLabel.tap()
     }
 

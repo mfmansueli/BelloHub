@@ -113,7 +113,7 @@ struct ConsentRecordSheet: View {
             Text("consent.kind").font(Typography.metaStrong).foregroundStyle(Palette.ink2)
             FlowLayout(spacing: Spacing.sm, lineSpacing: Spacing.sm, wrapsLongChildren: true) {
                 ForEach(ConsentKind.allCases) { kind in
-                    Button { viewModel.draft.kind = kind } label: { Text(kind.title.localized(in: locale)) }
+                    Button { viewModel.draft.kind = kind } label: { Text(spoken: kind.title, locale: locale) }
                         .buttonStyle(.belloChip(selected: viewModel.draft.kind == kind))
                         .accessibilityAddTraits(viewModel.draft.kind == kind ? .isSelected : [])
                         .accessibilityIdentifier("consent.kind.\(kind.rawValue)")

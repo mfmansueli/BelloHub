@@ -25,27 +25,27 @@ final class ContactsImportUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests()
         app.createAccount()
         app.completeSetup()
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.importButton")
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5))
 
         // Cancelling the picker keeps the import open, and the picker opens again.
         try openPicker(app)
         cancelPicker(app)
         XCTAssertTrue(
-            app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import"
+            app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5), "cancel kept the import"
         )
 
         try openPicker(app)
         try tickContacts(app, count: 2)
         tapDone(app)
-        XCTAssertTrue(app.staticTexts["importClients.choose.title"].waitForExistence(timeout: 10),
+        XCTAssertTrue(app.staticTexts["importClients.choose.title"].waitToExist(timeout: 10),
                       "Done in the picker must lead to the choice step, not close the import")
         XCTAssertEqual(choiceRowCount(app), 2, "the two chosen contacts are offered")
         app.tapButton("importClients.importButton")
 
         let title = app.staticTexts["importClients.result.title"]
-        XCTAssertTrue(title.waitForExistence(timeout: 5))
+        XCTAssertTrue(title.waitToExist(timeout: 5))
         XCTAssertTrue(title.label.contains("2"), "two registered: \(title.label)")
         #endif
     }
@@ -60,23 +60,23 @@ final class ContactsImportUITests: XCTestCase {
         let app = try launchSignedIn()
         app.openClientsTab()
         let importButton = ["clients.importButton", "clients.empty.importButton"]
-            .map { app.buttons[$0] }.first { $0.waitForExistence(timeout: 5) }
+            .map { app.buttons[$0] }.first { $0.waitToExist(timeout: 5) }
         guard let importButton else { return XCTFail("no Import on Clients") }
         importButton.tap()
-        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["importClients.sources.title"].waitToExist(timeout: 10))
         keep(app, "01 Import sources")
 
         try openPicker(app)
         cancelPicker(app)
         XCTAssertTrue(
-            app.staticTexts["importClients.sources.title"].waitForExistence(timeout: 5), "cancel kept the import"
+            app.staticTexts["importClients.sources.title"].waitToExist(timeout: 5), "cancel kept the import"
         )
         keep(app, "02 After cancelling the picker")
 
         try openPicker(app)
         try tickContacts(app, count: 1)
         tapDone(app)
-        let reached = app.staticTexts["importClients.choose.title"].waitForExistence(timeout: 15)
+        let reached = app.staticTexts["importClients.choose.title"].waitToExist(timeout: 15)
         keep(app, "04 After Done", private: true)
         XCTAssertTrue(reached, "Done in the picker must lead to the choice step, not close the import")
         note("rows offered: \(choiceRowCount(app)), rows that cannot be imported: \(skippedRowCount(app))")
@@ -84,7 +84,7 @@ final class ContactsImportUITests: XCTestCase {
         // Leave without importing.
         app.tapButton("importClients.backButton")
         app.tapButton("importClients.cancelButton")
-        XCTAssertTrue(app.tabBars.firstMatch.waitForExistence(timeout: 5), "the import closed")
+        XCTAssertTrue(app.tabBars.firstMatch.waitToExist(timeout: 5), "the import closed")
         keep(app, "05 Back on Clients")
         #endif
     }
@@ -95,7 +95,7 @@ final class ContactsImportUITests: XCTestCase {
     private func openPicker(_ app: XCUIApplication) throws {
         app.tapButton("importClients.source.contacts")
         let list = app.otherElements["ContactsListView"]
-        XCTAssertTrue(list.waitForExistence(timeout: 15), "the system contact picker did not open")
+        XCTAssertTrue(list.waitToExist(timeout: 15), "the system contact picker did not open")
         keep(app, "03 Picker", private: true)
         if !contactCells(app).firstMatch.exists { throw XCTSkip("No contacts on this phone to choose from.") }
     }
@@ -129,7 +129,7 @@ final class ContactsImportUITests: XCTestCase {
         let cancel = pickerBar(app).buttons["BackButton"]
         XCTAssertTrue(cancel.exists, "no Cancel in the picker")
         cancel.tap()
-        _ = app.otherElements["ContactsListView"].waitForNonExistence(timeout: 5)
+        _ = app.otherElements["ContactsListView"].waitToVanish(timeout: 5)
     }
 
     private func choiceRowCount(_ app: XCUIApplication) -> Int {
@@ -147,10 +147,10 @@ final class ContactsImportUITests: XCTestCase {
     private func launchSignedIn() throws -> XCUIApplication {
         let app = XCUIApplication()
         app.launch()
-        if app.staticTexts["home.greeting"].waitForExistence(timeout: 8) { return app }
+        if app.staticTexts["home.greeting"].waitToExist(timeout: 8) { return app }
         if app.staticTexts["locked.title"].exists {
             if app.buttons["locked.unlockButton"].exists { app.buttons["locked.unlockButton"].tap() }
-            if app.staticTexts["home.greeting"].waitForExistence(timeout: 45) { return app }
+            if app.staticTexts["home.greeting"].waitToExist(timeout: 45) { return app }
             throw XCTSkip("Still locked: look at the iPhone for Face ID, or turn the lock off in More > Privacy.")
         }
         keep(app, "00 Not on Home")

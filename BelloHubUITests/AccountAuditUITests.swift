@@ -7,8 +7,8 @@ import XCTest
 
 /// Accessibility audit of the S10 screens (Account, Language and region, Plan, Notifications, Integrations, Privacy
 /// and security, Export all my data, Recovery key, Help) in `en` and `ar`, at the default size and at AX5. Slow, so it
-/// runs in the Full plan and is skipped by UISmoke. Exit criterion of S10: no clipped text and every element described,
-/// right-to-left included.
+/// runs in the Audit plan and is skipped by UISmoke. Exit criterion of S10: no clipped text and every element
+/// described, right-to-left included.
 @MainActor
 final class AccountAuditUITests: XCTestCase {
     /// `TEST_RUNNER_AUDIT_LOCALES=en,ar scripts/test.sh ...` narrows the run to some localizations while iterating.
@@ -34,16 +34,16 @@ final class AccountAuditUITests: XCTestCase {
                 locale: locale, largestText: largestText, arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"]
             )
             let tag = "\(locale)\(largestText ? " AX5" : "")"
-            XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8), "\(tag) home")
+            XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8), "\(tag) home")
             app.tab(4).tap()
-            XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 5), "\(tag) more")
+            XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) more")
             try walkAccount(app, tag: tag)
             try walk(app, row: "more.planRow", first: app.buttons["plan.choice.yearly"], tag: "\(tag) plan")
             try walkNotificationsAndIntegrations(app, tag: tag)
             try walkPrivacy(app, tag: tag)
             try walk(app, row: "more.helpRow", first: app.buttons["help.contactButton"], tag: "\(tag) help") {
                 app.element("help.topic.whereData").tap()
-                XCTAssertTrue(app.element("help.answer.whereData").waitForExistence(timeout: 5))
+                XCTAssertTrue(app.element("help.answer.whereData").waitToExist(timeout: 5))
                 try self.audit(app, "\(tag) help with an answer open")
             }
             app.terminate()
@@ -53,15 +53,15 @@ final class AccountAuditUITests: XCTestCase {
     private func walkAccount(_ app: XCUIApplication, tag: String) throws {
         try walk(app, row: "more.accountRow", first: app.textFields["account.nameField"], tag: "\(tag) account") {
             app.tapButton("account.languageRegionRow")
-            XCTAssertTrue(app.element("languageRegion.sets.currency").waitForExistence(timeout: 5))
+            XCTAssertTrue(app.element("languageRegion.sets.currency").waitToExist(timeout: 5))
             try self.audit(app, "\(tag) language and region")
             self.back(app)
             app.bringIntoView(app.buttons["account.deleteButton"])
             app.tapButton("account.deleteButton")
-            XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
             try self.audit(app, "\(tag) delete account, export offer")
             app.tapButton("deleteAccount.continueButton")
-            XCTAssertTrue(app.buttons["deleteAccount.confirmButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["deleteAccount.confirmButton"].waitToExist(timeout: 5))
             try self.audit(app, "\(tag) delete account, confirmation")
             app.tapButton("deleteAccount.keepButton")
         }
@@ -88,20 +88,20 @@ final class AccountAuditUITests: XCTestCase {
         try walk(app, row: "more.privacyRow", first: app.buttons["privacy.recoveryKeyRow"], tag: "\(tag) privacy") {
             app.bringIntoView(app.buttons["privacy.recoveryKeyRow"])
             app.tapButton("privacy.recoveryKeyRow")
-            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["recoveryKey.revealButton"].waitToExist(timeout: 5))
             try self.audit(app, "\(tag) recovery key, masked")
             app.tapButton("recoveryKey.revealButton")
-            XCTAssertTrue(app.buttons["recoveryKey.saveToFilesButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["recoveryKey.saveToFilesButton"].waitToExist(timeout: 5))
             try self.audit(app, "\(tag) recovery key, revealed")
             self.back(app)
             app.bringIntoView(app.buttons["privacy.exportAllRow"])
             app.tapButton("privacy.exportAllRow")
-            XCTAssertTrue(app.buttons["export.prepareButton"].waitForExistence(timeout: 5))
+            XCTAssertTrue(app.buttons["export.prepareButton"].waitToExist(timeout: 5))
             try self.audit(app, "\(tag) export all")
             self.back(app)
             app.bringIntoView(app.buttons["privacy.legal.privacy-policy"])
             app.tapButton("privacy.legal.privacy-policy")
-            XCTAssertTrue(app.element("legalNotice.body").waitForExistence(timeout: 5))
+            XCTAssertTrue(app.element("legalNotice.body").waitToExist(timeout: 5))
             try self.audit(app, "\(tag) privacy policy")
             app.tapButton("legalNotice.closeButton")
         }
@@ -113,11 +113,11 @@ final class AccountAuditUITests: XCTestCase {
     ) throws {
         app.bringIntoView(app.buttons[row])
         app.tapButton(row)
-        XCTAssertTrue(first.waitForExistence(timeout: 5), tag)
+        XCTAssertTrue(first.waitToExist(timeout: 5), tag)
         try audit(app, tag)
         try more()
         back(app)
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 5), "\(tag) back on More")
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5), "\(tag) back on More")
     }
 
     private func back(_ app: XCUIApplication) {

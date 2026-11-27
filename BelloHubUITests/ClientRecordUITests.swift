@@ -20,14 +20,14 @@ final class ClientRecordUITests: XCTestCase {
     func testHistoryOpensFirstWithPendingRecordAndDraft() {
         let app = XCUIApplication.launchedOnSeededProfile()
 
-        XCTAssertTrue(app.element("clientRecord.history").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("clientRecord.history").waitToExist(timeout: 10))
         XCTAssertTrue(app.buttons["clientRecord.registerButton"].exists)
-        XCTAssertTrue(app.element("clientRecord.visit.\(draftRecordID)").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("clientRecord.visit.\(draftRecordID)").waitToExist(timeout: 10))
         let pending = app.element("clientRecord.booking.\(pendingAppointmentID)")
         // The next-step buttons sit above History (CLI-20), so the row can start below the lazily built part.
         XCTAssertTrue(app.scrollUntilExists(pending))
         app.scrollAboveBottomBar(pending)
-        XCTAssertTrue(pending.waitForExistence(timeout: 10), "a completed booking with no record is listed as pending")
+        XCTAssertTrue(pending.waitToExist(timeout: 10), "a completed booking with no record is listed as pending")
         XCTAssertTrue(app.buttons["clientRecord.pending.fill.\(pendingAppointmentID)"].exists)
     }
 
@@ -40,7 +40,7 @@ final class ClientRecordUITests: XCTestCase {
         app.scrollAboveBottomBar(card)
         card.tap()
 
-        XCTAssertTrue(app.element("visitDetail.overview").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("visitDetail.overview").waitToExist(timeout: 10))
         XCTAssertTrue(app.element("visitDetail.field.technique").exists)
         XCTAssertTrue(app.element("visitDetail.field.products").exists)
         // The aftercare reads with its correction applied.
@@ -50,7 +50,7 @@ final class ClientRecordUITests: XCTestCase {
         history.tap()
         let corrections = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'recordHistory.trail.correction.'"))
-        XCTAssertTrue(corrections.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(corrections.firstMatch.waitToExist(timeout: 10))
     }
 
     @MainActor

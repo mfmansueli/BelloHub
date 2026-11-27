@@ -22,7 +22,7 @@ extension XCUIApplication {
     @MainActor
     func scrollToAndTap(_ identifier: String, file: StaticString = #filePath, line: UInt = #line) {
         let button = buttons[identifier].firstMatch
-        XCTAssertTrue(button.waitForExistence(timeout: 8), "no button \(identifier)", file: file, line: line)
+        XCTAssertTrue(button.waitToExist(timeout: 8), "no button \(identifier)", file: file, line: line)
         var swipes = 0
         while !button.isHittable, swipes < 8 {
             swipeUp()

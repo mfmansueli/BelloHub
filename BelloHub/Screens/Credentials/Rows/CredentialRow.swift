@@ -10,6 +10,7 @@ struct CredentialRow: View {
     let credential: Credential
     /// "Senac SP · 2019", already written in her language; empty when there is neither.
     let details: String
+    @Environment(\.locale) private var locale
 
     var body: some View {
         HStack(spacing: Spacing.row) {
@@ -21,7 +22,7 @@ struct CredentialRow: View {
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: credential.title).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 if !details.isEmpty {
-                    Text(verbatim: details).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(spoken: details, locale: locale).font(Typography.meta).foregroundStyle(Palette.ink2)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

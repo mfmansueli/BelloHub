@@ -18,13 +18,13 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
         app.tapButton("more.accountRow")
-        XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         XCTAssertEqual(app.textFields["account.nameField"].value as? String, "Maria Silva")
 
         app.tapButton("account.languageRegionRow")
         let currency = app.element("languageRegion.sets.currency")
         let privacyLaw = app.element("languageRegion.sets.privacyLaw")
-        XCTAssertTrue(currency.waitForExistence(timeout: 5))
+        XCTAssertTrue(currency.waitToExist(timeout: 5))
         let currencyBefore = currency.label
         let privacyBefore = privacyLaw.label
         XCTAssertTrue(privacyBefore.contains("LGPD"), privacyBefore)
@@ -38,7 +38,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("languageRegion.message.0").label.contains("Ana"))
         XCTAssertTrue(app.buttons["languageRegion.saveButton"].isEnabled)
         app.tapButton("languageRegion.saveButton")
-        XCTAssertTrue(app.element("languageRegion.savedNotice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("languageRegion.savedNotice").waitToExist(timeout: 5))
 
         // The page languages: German is her language now and cannot be switched off; Portuguese left.
         app.bringIntoView(app.switches["languageRegion.pageLanguage.de"])
@@ -53,11 +53,11 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiUpcomingBookings", "2"])
         openMore(app)
         app.tapButton("more.accountRow")
-        XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
         let notice = app.element("deleteAccount.upcomingNotice")
-        XCTAssertTrue(notice.waitForExistence(timeout: 5), "the count is missing")
+        XCTAssertTrue(notice.waitToExist(timeout: 5), "the count is missing")
         XCTAssertTrue(notice.label.contains("2"), notice.label)
         app.tapButton("deleteAccount.keepButton")
         XCTAssertTrue(app.waitUntilGone(notice), "Keep my account did not close the sheet")
@@ -69,14 +69,14 @@ final class AccountUITests: XCTestCase {
         openMore(app)
         app.tapButton("more.accountRow")
         app.tapButton("account.languageRegionRow")
-        XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitForExistence(timeout: 5)
-            || app.element("languageRegion.timeZoneMenu").waitForExistence(timeout: 2), "the time zone is shown")
+        XCTAssertTrue(app.buttons["languageRegion.timeZoneMenu"].waitToExist(timeout: 5)
+            || app.element("languageRegion.timeZoneMenu").waitToExist(timeout: 2), "the time zone is shown")
         XCTAssertFalse(app.buttons["languageRegion.cancelButton"].exists, "nothing changed: the system Back")
 
         app.tapButton("languageRegion.region.DE")
         app.tapButton("languageRegion.cancelButton")
         app.tapButton("languageRegion.discardButton")
-        XCTAssertTrue(app.buttons["account.languageRegionRow"].waitForExistence(timeout: 5), "back on Account")
+        XCTAssertTrue(app.buttons["account.languageRegionRow"].waitToExist(timeout: 5), "back on Account")
         XCTAssertFalse(app.buttons["account.languageRegionRow"].label.contains("Germany"), "nothing was saved")
     }
 
@@ -88,13 +88,13 @@ final class AccountUITests: XCTestCase {
         openMore(app)
         app.tapButton("more.privacyRow")
         let row = app.buttons["privacy.perClientRow"]
-        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.waitToExist(timeout: 5))
         app.bringIntoView(row)
         row.tap()
-        XCTAssertTrue(app.element("clientPicker.list").waitForExistence(timeout: 5), "no client picker")
+        XCTAssertTrue(app.element("clientPicker.list").waitToExist(timeout: 5), "no client picker")
         let client = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "clientPicker.client."))
             .firstMatch
-        XCTAssertTrue(client.waitForExistence(timeout: 5), "no client to choose")
+        XCTAssertTrue(client.waitToExist(timeout: 5), "no client to choose")
         client.tap()
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.exportDataRow"]), "Edit did not open")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["clientEdit.deleteDataRow"]))
@@ -105,18 +105,18 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         openMore(app)
         let privacyRow = app.buttons["more.privacyRow"]
-        XCTAssertTrue(privacyRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(privacyRow.waitToExist(timeout: 5))
         XCTAssertFalse(privacyRow.label.contains("recovery key"), privacyRow.label)
         privacyRow.tap()
         let keyRow = app.buttons["privacy.recoveryKeyRow"]
-        XCTAssertTrue(keyRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(keyRow.waitToExist(timeout: 5))
         XCTAssertTrue(keyRow.label.contains("optional"), keyRow.label)
         app.bringIntoView(keyRow)
         keyRow.tap()
 
         // Masked until Face ID (the test biometrics succeed), then twelve words, and nothing to confirm.
         let firstWord = app.element("recoveryKey.word.1")
-        XCTAssertTrue(firstWord.waitForExistence(timeout: 5))
+        XCTAssertTrue(firstWord.waitToExist(timeout: 5))
         XCTAssertTrue(firstWord.label.contains("••••••"), firstWord.label)
         app.tapButton("recoveryKey.revealButton")
         XCTAssertTrue(waitUntil { !firstWord.label.contains("••••••") }, firstWord.label)
@@ -130,26 +130,26 @@ final class AccountUITests: XCTestCase {
         let app = XCUIApplication.launchedForUITests()
         app.createAccountWithApple()
         app.completeSetup(name: "Helena Duarte")
-        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["onboarding.ready.title"].waitToExist(timeout: 5))
         app.tapButton("onboarding.ready.continueButton")
         openMore(app)
         app.tapButton("more.accountRow")
-        XCTAssertTrue(app.textFields["account.nameField"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["account.nameField"].waitToExist(timeout: 5))
         // Apple gives no phone: no empty "Sign-in phone" fact (the profession fact is there).
-        XCTAssertTrue(app.element("account.professionRow").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("account.professionRow").waitToExist(timeout: 5))
         XCTAssertFalse(app.element("account.phoneRow").exists, "an Apple account has no sign-in phone to show")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
         XCTAssertFalse(app.element("deleteAccount.upcomingNotice").exists, "no online visits, no count")
         app.tapButton("deleteAccount.continueButton")
 
-        XCTAssertTrue(app.element("deleteAccount.appleMessage").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("deleteAccount.appleMessage").waitToExist(timeout: 5))
         XCTAssertFalse(app.buttons["deleteAccount.confirmButton"].exists, "an Apple account confirms with Apple")
         app.tapButton("deleteAccount.appleButton")
-        XCTAssertTrue(app.element("deleteAccount.doneTitle").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("deleteAccount.doneTitle").waitToExist(timeout: 10))
         app.tapButton("deleteAccount.doneButton")
-        XCTAssertTrue(app.buttons["welcome.phoneButton"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.buttons["welcome.phoneButton"].waitToExist(timeout: 8))
     }
 
     /// ENTRY-03: with a plan, the delete sheet says Apple keeps billing and offers Manage subscription; without one,
@@ -160,7 +160,7 @@ final class AccountUITests: XCTestCase {
         app.tapButton("more.accountRow")
         app.bringIntoView(app.buttons["account.deleteButton"])
         app.tapButton("account.deleteButton")
-        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("deleteAccount.subscriptionNotice").waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["deleteAccount.manageSubscriptionButton"].exists)
         app.tapButton("deleteAccount.keepButton")
 
@@ -170,7 +170,7 @@ final class AccountUITests: XCTestCase {
         free.tapButton("more.accountRow")
         free.bringIntoView(free.buttons["account.deleteButton"])
         free.tapButton("account.deleteButton")
-        XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitForExistence(timeout: 5))
+        XCTAssertTrue(free.buttons["deleteAccount.continueButton"].waitToExist(timeout: 5))
         XCTAssertFalse(free.element("deleteAccount.subscriptionNotice").exists)
     }
 
@@ -180,7 +180,7 @@ final class AccountUITests: XCTestCase {
         app.openMoreRow("more.helpRow")
         app.tapButton("help.contactButton")
         let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitForExistence(timeout: 5) else {
+        guard copy.waitToExist(timeout: 5) else {
             throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
         }
         copy.tap()
@@ -198,7 +198,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(row.isHittable)
         row.tap()
         let copy = app.buttons["help.noMail.copyButton"].firstMatch
-        guard copy.waitForExistence(timeout: 5) else {
+        guard copy.waitToExist(timeout: 5) else {
             throw XCTSkip("A mail app opened: the fallback is only for a phone without one")
         }
         copy.tap()
@@ -219,7 +219,7 @@ final class AccountUITests: XCTestCase {
         app.openMoreRow("more.helpRow")
         XCTAssertTrue(app.scrollUntilExists(app.buttons["help.diagnosticsButton"]))
         app.tapButton("help.diagnosticsButton")
-        XCTAssertTrue(app.otherElements["ActivityListView"].waitForExistence(timeout: 10), "the share sheet opens")
+        XCTAssertTrue(app.otherElements["ActivityListView"].waitToExist(timeout: 10), "the share sheet opens")
     }
 
     /// SET-20: an answer that names a screen opens it; the client one goes to the Clients tab.
@@ -228,7 +228,7 @@ final class AccountUITests: XCTestCase {
         app.openMoreRow("more.helpRow")
         app.tapButton("help.topic.freeRegistrations")
         app.tapButton("help.link.freeRegistrations")
-        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 10))
         app.navigationBars.buttons.firstMatch.tap()
         app.tapButton("help.topic.deleteClient")
         app.tapButton("help.link.deleteClient")
@@ -251,9 +251,9 @@ final class AccountUITests: XCTestCase {
         app.type("carla@example.com", intoField: "newClient.emailField")
         app.type("carla@example.com", intoField: "newClient.confirmEmailField")
         app.tapButton("newClient.saveButton")
-        XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["paywall.title"].waitToExist(timeout: 5))
         XCTAssertTrue(app.element("paywall.reassurance").exists)
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         XCTAssertTrue(app.buttons["plan.choice.monthly"].exists)
         XCTAssertTrue(app.buttons["plan.choice.yearly"].label.contains("17"), "the yearly saving is shown")
         // App Review 3.1.2: restore, the renewal sentence and the two legal texts are on the paywall itself.
@@ -263,7 +263,7 @@ final class AccountUITests: XCTestCase {
         XCTAssertTrue(app.element("plan.legal.renewal").exists)
         XCTAssertTrue(app.buttons["plan.legal.privacyButton"].exists)
         terms.tap()
-        XCTAssertTrue(app.element("legalNotice.body").waitForExistence(timeout: 5), "the Terms open")
+        XCTAssertTrue(app.element("legalNotice.body").waitToExist(timeout: 5), "the Terms open")
         app.tapButton("legalNotice.closeButton")
         XCTAssertTrue(waitUntil { !app.element("legalNotice.body").exists })
         // SET-07: buying here closes the paywall by itself, so the save she was making goes on.
@@ -283,16 +283,16 @@ final class AccountUITests: XCTestCase {
 
     private func checkPlanScreen(_ app: XCUIApplication) {
         let planRow = app.buttons["more.planRow"]
-        XCTAssertTrue(planRow.waitForExistence(timeout: 5))
+        XCTAssertTrue(planRow.waitToExist(timeout: 5))
         // SET-07: without a plan the row and the Plan screen say how many free registrations are used.
         XCTAssertTrue(waitUntil { planRow.label.contains("4 of 10 free registrations used") }, planRow.label)
         planRow.tap()
-        XCTAssertTrue(app.element("plan.status").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("plan.status").waitToExist(timeout: 5))
         XCTAssertTrue(app.element("plan.status").label.contains("4 of 10 free registrations used"))
-        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["plan.choice.yearly"].waitToExist(timeout: 5))
         app.bringIntoView(app.buttons["plan.buyButton"])
         app.tapButton("plan.buyButton")
-        XCTAssertTrue(app.element("plan.notice").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("plan.notice").waitToExist(timeout: 5))
         XCTAssertTrue(waitUntil { app.element("plan.status").label.contains("Bello Hub Pro") })
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(waitUntil { planRow.label.contains("Bello Hub Pro") }, planRow.label)
@@ -301,9 +301,9 @@ final class AccountUITests: XCTestCase {
     // MARK: - Helpers
 
     private func openMore(_ app: XCUIApplication) {
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 8))
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 8))
         app.tab(4).tap()
-        XCTAssertTrue(app.buttons["more.accountRow"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["more.accountRow"].waitToExist(timeout: 5))
     }
 
     private func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {

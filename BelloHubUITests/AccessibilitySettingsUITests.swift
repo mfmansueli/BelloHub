@@ -38,13 +38,13 @@ final class AccessibilitySettingsUITests: XCTestCase {
         let catalog = XCUIApplication.launchedForUITests(
             arguments: ["-designCatalog", "-catalogSection", "buttons"] + hooks
         )
-        XCTAssertTrue(catalog.buttons["catalog.button.primary"].waitForExistence(timeout: 10))
+        XCTAssertTrue(catalog.buttons["catalog.button.primary"].waitToExist(timeout: 10))
         XCTAssertTrue(catalog.buttons["catalog.button.plainLink"].exists)
         attachScreenshot(of: catalog, named: "catalog-buttons-all-settings")
         catalog.terminate()
 
         let home = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome"] + hooks)
-        XCTAssertTrue(home.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        XCTAssertTrue(home.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         attachScreenshot(of: home, named: "home-all-settings")
         home.openCalendarTab()
         attachScreenshot(of: home, named: "calendar-all-settings")
@@ -57,14 +57,14 @@ final class AccessibilitySettingsUITests: XCTestCase {
             arguments: ["-designCatalog", "-catalogSection", "buttons", "-catalogTextSize", "accessibility5",
                         "-uiBoldText"]
         )
-        XCTAssertTrue(catalog.buttons["catalog.button.primary"].waitForExistence(timeout: 10))
+        XCTAssertTrue(catalog.buttons["catalog.button.primary"].waitToExist(timeout: 10))
         try auditClipping(catalog, "catalog buttons")
         catalog.terminate()
 
         let app = XCUIApplication.launchedForUITests(
             largestText: true, arguments: ["-uiSeed", "onboarded", "-uiHome", "-uiBoldText"]
         )
-        XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home did not open")
+        XCTAssertTrue(app.staticTexts["home.greeting"].waitToExist(timeout: 10), "Home did not open")
         try auditClipping(app, "home")
         app.openCalendarTab()
         try auditClipping(app, "calendar")
@@ -77,7 +77,7 @@ final class AccessibilitySettingsUITests: XCTestCase {
             locale: "en", arguments: ["-designCatalog", "-catalogSection", "buttons"] + arguments
         )
         let chip = app.buttons[identifier]
-        XCTAssertTrue(chip.waitForExistence(timeout: 10), "\(identifier) is missing")
+        XCTAssertTrue(chip.waitToExist(timeout: 10), "\(identifier) is missing")
         let width = chip.frame.width
         attachScreenshot(of: app, named: "chips \(arguments.joined(separator: " "))")
         app.terminate()

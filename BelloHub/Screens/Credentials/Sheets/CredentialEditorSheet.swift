@@ -70,9 +70,9 @@ struct CredentialEditorSheet: View {
         .deletionDialog(
             $pendingDeletion,
             title: { credential in
-                Text(LocalizedStringResource(
+                Text(spoken: LocalizedStringResource(
                     "credentials.delete.title", defaultValue: "Delete “\(credential.title)”?"
-                ).localized(in: locale))
+                ), locale: locale)
             },
             message: { _ in Text("credentials.delete.message") },
             confirm: DeletionConfirm(

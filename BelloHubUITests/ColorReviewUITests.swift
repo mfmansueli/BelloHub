@@ -39,15 +39,15 @@ final class ColorReviewUITests: XCTestCase {
 
     private func homeAndSheet(mode: String) {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiHome"] + dark(mode))
-        _ = app.staticTexts["home.greeting"].waitForExistence(timeout: 10)
+        _ = app.staticTexts["home.greeting"].waitToExist(timeout: 10)
         save(app, "home-\(mode)")
         app.swipeUp()
         save(app, "home-tiles-\(mode)")
         let newAppointment = app.buttons["home.quick.newAppointment"]
-        if newAppointment.waitForExistence(timeout: 5) {
+        if newAppointment.waitToExist(timeout: 5) {
             if !newAppointment.isHittable { app.swipeUp() }
             newAppointment.tap()
-            _ = app.buttons["newAppointment.cancelButton"].waitForExistence(timeout: 5)
+            _ = app.buttons["newAppointment.cancelButton"].waitToExist(timeout: 5)
             save(app, "sheet-new-appointment-\(mode)")
         }
         app.terminate()
@@ -56,11 +56,11 @@ final class ColorReviewUITests: XCTestCase {
     /// The welcome screen (the mark, the pill, the glow backdrop) and Home on a clear day (the empty state).
     private func entryAndEmptyHome(mode: String) {
         let welcome = XCUIApplication.launchedForUITests(arguments: dark(mode))
-        _ = welcome.buttons["welcome.phoneButton"].waitForExistence(timeout: 10)
+        _ = welcome.buttons["welcome.phoneButton"].waitToExist(timeout: 10)
         save(welcome, "welcome-\(mode)")
         welcome.terminate()
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"] + dark(mode))
-        _ = app.element("home.empty").waitForExistence(timeout: 10)
+        _ = app.element("home.empty").waitToExist(timeout: 10)
         save(app, "home-empty-\(mode)")
         app.terminate()
     }
@@ -76,7 +76,7 @@ final class ColorReviewUITests: XCTestCase {
         app.openClientsTab()
         save(app, "clients-\(mode)")
         let row = app.clientRows.firstMatch
-        if row.waitForExistence(timeout: 5) {
+        if row.waitToExist(timeout: 5) {
             row.tap()
             waitForPush()
             save(app, "client-profile-\(mode)")
@@ -87,7 +87,7 @@ final class ColorReviewUITests: XCTestCase {
     private func catalog() {
         for section in ["buttons", "components", "colors"] {
             let app = XCUIApplication.launchedForUITests(arguments: ["-designCatalog", "-catalogSection", section])
-            _ = app.element("catalog.section.\(section)").waitForExistence(timeout: 10)
+            _ = app.element("catalog.section.\(section)").waitToExist(timeout: 10)
             save(app, "catalog-\(section)-light")
             app.terminate()
         }
@@ -96,7 +96,7 @@ final class ColorReviewUITests: XCTestCase {
     /// The pushed profile has no identifier shared by every seed, so the screenshot waits on its navigation bar; a
     /// tool, not a check, so nothing is asserted on the wait.
     private func waitForPush() {
-        _ = XCUIApplication().navigationBars.firstMatch.waitForExistence(timeout: 3)
+        _ = XCUIApplication().navigationBars.firstMatch.waitToExist(timeout: 3)
     }
 
     /// The simulator's own appearance switch does not reach the app, so dark comes from the app's `-uiDark` hook.
