@@ -84,7 +84,12 @@ files). There is no Screens/Waitlist.
   Undo, Undo re-creates the draft), ExportRecordViewModelTests (W62 stops; no health form exports).
 - UI: AppointmentUITests.testEditABookedVisitAndWriteHerPrivateNote (Saved toast), TreatmentFlowUITests
   .testClosingKeepsTheDraftForLater (Draft kept) and .testADeletedPhotoComesBackWithUndo (W45).
-- Runs: see the table in the final report (updated below when they finish).
+- Runs (2026-11-27): `scripts/test.sh fast` 3254 passed, 0 failed; `scripts/test.sh only AppointmentUITests
+  TreatmentFlowUITests` 17 passed, 0 failed. Two earlier UI runs (01:00 to 01:25) failed every test on the Locked
+  screen, as w5-ts3's run did at the same time: the shared simulator, not the code; CalendarUITests was in the first
+  of those runs and was not run again.
+- SwiftLint: zero warnings on every changed file (and on Screens/Help, whose three line-length warnings came with the
+  flow-completeness merge and are fixed here).
 
 ## Keys for the copywriter
 
