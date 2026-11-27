@@ -33,8 +33,9 @@ struct TreatmentFieldInput: View {
         content
             .sheet(isPresented: $isAdding) {
                 OptionAddSheet(
-                    title: Text(LocalizedStringResource("optionAdd.title", defaultValue: "Add to \(field.name)")
-                        .localized(in: locale)),
+                    title: Text(spoken: LocalizedStringResource(
+                        "optionAdd.title", defaultValue: "Add to \(field.name)"
+                    ), locale: locale),
                     existing: existingOptions
                 ) { name, save in onAddOption?(name, save) }
             }

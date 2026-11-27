@@ -11,6 +11,12 @@ struct CatalogButtonsSection: View {
     @State private var selectedChip = 0
     @Environment(\.locale) private var locale
 
+    /// The name keeps its bidi isolates on screen; the spoken label drops them.
+    private var tertiary: String {
+        LocalizedStringResource("catalog.sample.tertiary", defaultValue: "Running late? Tell \("Camila")")
+            .resolved(in: locale)
+    }
+
     var body: some View {
         CatalogSection(title: "Buttons and chips", identifier: "catalog.section.buttons") {
             Button {} label: { Text("catalog.sample.primary") }
@@ -18,8 +24,7 @@ struct CatalogButtonsSection: View {
                 .accessibilityIdentifier("catalog.button.primary")
             Button {} label: { Text("catalog.sample.secondary") }.buttonStyle(.belloSecondary)
             Button {} label: {
-                Text(LocalizedStringResource("catalog.sample.tertiary", defaultValue: "Running late? Tell \("Camila")")
-                    .localized(in: locale))
+                Text(verbatim: tertiary).accessibilityLabel(Text(verbatim: SpokenLabel.clean(tertiary)))
             }
             .buttonStyle(.belloTertiary)
             // A plain text link as screens build them: Show Borders outlines it (`buttonShapeOutline()`).
@@ -27,8 +32,7 @@ struct CatalogButtonsSection: View {
                 Text("catalog.sample.emptyAction")
                     .font(Typography.metaStrong)
                     .foregroundStyle(Palette.roseText)
-                    .padding(.horizontal, Spacing.row)
-                    .frame(minHeight: Spacing.touchTarget)
+                    .plainLinkTarget()
             }
             .buttonStyle(.plain)
             .buttonShapeOutline()

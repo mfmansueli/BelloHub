@@ -48,10 +48,9 @@ struct TreatmentProductsInput: View {
                     }
                 }
                 .buttonStyle(.belloChip(selected: true))
-                .accessibilityLabel(Text(
-                    LocalizedStringResource("treatmentFlow.form.products.remove", defaultValue: "Remove \(item)")
-                        .localized(in: locale)
-                ))
+                .accessibilityLabel(Text(spoken: LocalizedStringResource(
+                    "treatmentFlow.form.products.remove", defaultValue: "Remove \(item)"
+                ), locale: locale))
                 .accessibilityIdentifier("\(idPrefix).chip.\(item)")
             }
         }

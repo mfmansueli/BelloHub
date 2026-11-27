@@ -45,7 +45,7 @@ struct MoveRefusedNotice: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             InlineNotice(
                 style: .warning, title: Text("appointment.moveRefused.title"),
-                message: Text(message.localized(in: locale))
+                message: Text(spoken: message, locale: locale)
             )
             FittingRow(spacing: Spacing.row, fillsWidth: true) {
                 Button(action: onChooseTime) { Text("newAppointment.chooseAnother") }

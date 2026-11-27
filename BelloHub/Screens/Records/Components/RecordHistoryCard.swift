@@ -52,8 +52,9 @@ struct RecordHistoryCard: View {
                     .font(Typography.meta).foregroundStyle(Palette.ink2)
                 if let remaining = item.remaining {
                     let time = formatters.remaining(remaining)
-                    Text(LocalizedStringResource("recordHistory.lock.remaining", defaultValue: "Locks in \(time)")
-                        .localized(in: locale))
+                    Text(spoken: LocalizedStringResource(
+                        "recordHistory.lock.remaining", defaultValue: "Locks in \(time)"
+                    ), locale: locale)
                         .font(Typography.meta).foregroundStyle(Palette.amberText)
                         .accessibilityIdentifier("recordHistory.remaining.\(item.id.uuidString)")
                 }

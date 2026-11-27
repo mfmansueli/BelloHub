@@ -72,6 +72,7 @@ struct CatalogComponentsSection: View {
                     VStack(alignment: .leading) {
                         Text(verbatim: "Camila Rocha").font(Typography.section).foregroundStyle(HeroPalette.ink)
                         Text(verbatim: "Glow Facial · 60").font(Typography.meta).foregroundStyle(HeroPalette.ink2)
+                            .accessibilityLabel(Text(verbatim: SpokenLabel.join(["Glow Facial · 60"], locale: locale)))
                     }
                 }
                 Button {} label: { Text("catalog.sample.primary") }.buttonStyle(.belloOnHero)

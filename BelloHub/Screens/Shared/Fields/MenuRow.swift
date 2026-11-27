@@ -43,7 +43,7 @@ struct MenuRow<Selection: Hashable, Options: View>: View {
                         Text(title.localized(in: locale)).font(titleFont).foregroundStyle(titleColor)
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    Text(verbatim: value).font(showsTitle ? Typography.body : Typography.bodyStrong)
+                    Text(spoken: value, locale: locale).font(showsTitle ? Typography.body : Typography.bodyStrong)
                         .foregroundStyle(showsTitle ? Palette.roseText : Palette.ink)
                         .multilineTextAlignment(trailsValue ? .trailing : .leading)
                         .fixedSize(horizontal: false, vertical: true)

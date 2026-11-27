@@ -16,15 +16,21 @@ struct CatalogTypographySection: View {
     ]
     @Environment(\.locale) private var locale
 
+    /// The greeting as the screens draw it: the name keeps its bidi isolates on screen, the spoken label drops them.
+    private var greeting: String {
+        LocalizedStringResource("catalog.sample.greeting", defaultValue: "Good morning, \("Maria")")
+            .resolved(in: locale)
+    }
+
     var body: some View {
         CatalogSection(title: "Typography", identifier: "catalog.section.typography") {
             ForEach(scale, id: \.name) { entry in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: entry.name).font(Typography.caption).foregroundStyle(Palette.ink2)
-                    Text(LocalizedStringResource("catalog.sample.greeting", defaultValue: "Good morning, \("Maria")")
-                        .localized(in: locale))
+                    Text(verbatim: greeting)
                         .font(entry.font)
                         .foregroundStyle(Palette.ink)
+                        .accessibilityLabel(Text(verbatim: SpokenLabel.clean(greeting)))
                 }
                 .accessibilityElement(children: .combine)
             }

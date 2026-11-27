@@ -25,7 +25,7 @@ struct ServiceRemindersSection: View {
                     isOn: $draft.sharesAftercare, identifier: "serviceEditor.aftercareToggle"
                 )
                 ToggleRow(
-                    title: text("services.patch.title"), subtitle: patchHint,
+                    title: text("services.patch.title"), subtitle: Text(spoken: patchHint, locale: locale),
                     isOn: $draft.requiresPatchTest, identifier: "serviceEditor.patchTestToggle"
                 )
             }

@@ -15,6 +15,7 @@ struct SavedStepView: View {
     let onDone: () -> Void
 
     @Environment(\.calendar) private var calendar
+    @Environment(\.locale) private var locale
 
     var body: some View {
         ScrollView {
@@ -25,7 +26,8 @@ struct SavedStepView: View {
                 VStack(alignment: .leading, spacing: Spacing.xs) {
                     Text("visitForm.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
                         .accessibilityAddTraits(.isHeader)
-                    Text(verbatim: viewModel.visitSubtitle).font(Typography.meta).foregroundStyle(Palette.ink2)
+                    Text(spoken: viewModel.visitSubtitle, locale: locale)
+                        .font(Typography.meta).foregroundStyle(Palette.ink2)
                     if let summary = summary {
                         Text(verbatim: summary).font(Typography.body).foregroundStyle(Palette.ink)
                             .lineLimit(3)

@@ -14,6 +14,7 @@ struct AppointmentReminderRow: View {
     let onConfirmed: () -> Void
     let onMarkSent: () -> Void
     let onRemind: () -> Void
+    @Environment(\.locale) private var locale
 
     var body: some View {
         switch reminder {
@@ -33,7 +34,7 @@ struct AppointmentReminderRow: View {
         VStack(alignment: .leading, spacing: Spacing.sm) {
             Label {
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
-                    Text(verbatim: FollowUpReasonText(formatters: formatters).delivery(state))
+                    Text(spoken: FollowUpReasonText(formatters: formatters).delivery(state), locale: locale)
                     Text("appointment.reminder.noReply")
                 }
             } icon: { Image(icon: .clock) }

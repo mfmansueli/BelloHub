@@ -139,7 +139,7 @@ struct SessionPlanContentView: View {
         let resource: LocalizedStringResource = viewModel.status == .finished
             ? LocalizedStringResource("sessionPlan.ended.finished", defaultValue: "Finished on \(day)")
             : LocalizedStringResource("sessionPlan.ended.stopped", defaultValue: "Stopped on \(day)")
-        return Text(resource.localized(in: locale))
+        return Text(spoken: resource, locale: locale)
     }
 
     /// Finish, stop or resume: what she does to the plan as a whole, out of the way.
@@ -186,8 +186,9 @@ struct SessionPlanContentView: View {
             if let session = viewModel.sessionToBook, let sheet = viewModel.bookingSheet {
                 Button { agendaSheet = sheet } label: {
                     Label {
-                        Text(LocalizedStringResource("sessionPlan.book", defaultValue: "Book session \(session)")
-                            .localized(in: locale))
+                        Text(spoken: LocalizedStringResource(
+                            "sessionPlan.book", defaultValue: "Book session \(session)"
+                        ), locale: locale)
                     } icon: { Image(icon: .calendar) }
                 }
                 .buttonStyle(.belloPrimary)

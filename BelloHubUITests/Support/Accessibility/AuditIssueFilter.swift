@@ -18,6 +18,14 @@ enum AuditIssueFilter {
     /// cannot see them grow (S12: Other, Barber, Massage on the profession step); the same cards pass at AX5.
     static let pinnedBarReach: CGFloat = 260
 
+    /// Lines drawn short and read in full (`Text(verbatim:spokenAs:locale:)`: "Brazilian Glow · 1 h 30 min" is read
+    /// "Brazilian Glow, 1 hour, 30 minutes", WCAG 3.1.4). The clipped-text heuristic lays out the spoken label, not the
+    /// drawn text, so it reports the longer label as cut. Checked in the wave 5 Full run (AUD-2): the visit screen's
+    /// service line was 185 x 20 pt at the default size and 220 x 172 pt at AX5, narrower than the ~255 pt its row
+    /// leaves it and with no line limit, so the drawn text had room and wrapped. Only these identifiers: any other
+    /// clipped text still fails.
+    static let spokenLongerThanShown: Set<String> = ["appointment.service"]
+
     /// Why the issue is the system's or a heuristic's mistake, or `nil` when it is the app's.
     static func dismissal(
         kind: AuditIssueKind, element: AuditedElement?, detail: String, screen: AuditScreen, geometry: AuditGeometry
@@ -50,6 +58,9 @@ enum AuditIssueFilter {
         }
         if kind == .dynamicType, let top = geometry.pinnedBarTop, element.frame.maxY > top - pinnedBarReach {
             return "under the pinned Continue bar while the audit enlarges the text"
+        }
+        if kind == .clipped, spokenLongerThanShown.contains(element.identifier) {
+            return "the spoken label says the duration in full, the drawn line is shorter (spokenLongerThanShown)"
         }
         if kind == .clipped, TallScript.contains(element.label), TallScript.isForecast(detail) {
             return "a forecast for Arabic or Devanagari text measured with Latin metrics (TallScript)"
