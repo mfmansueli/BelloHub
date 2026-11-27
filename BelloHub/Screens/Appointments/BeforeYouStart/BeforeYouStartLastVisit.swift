@@ -54,7 +54,7 @@ struct BeforeYouStartLastVisit: View {
             ForEach(details, id: \.label) { detail in
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: detail.label).font(Typography.footnoteStrong).foregroundStyle(Palette.ink2)
-                    Text(verbatim: detail.value).font(Typography.body).foregroundStyle(Palette.ink)
+                    Text(spoken: detail.value, locale: locale).font(Typography.body).foregroundStyle(Palette.ink)
                         .textSelection(.enabled)
                 }
                 .accessibilityElement(children: .combine)
