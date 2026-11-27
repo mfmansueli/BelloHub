@@ -12,12 +12,13 @@ the result bundle held 425 findings for these classes (all read, grouped below).
 
 | Item | State | Commit | Tests |
 |---|---|---|---|
-| Spoken labels (no " · ", no isolates) on the screens of these classes | done | (pending) | audit batch |
-| Calendar audit: New appointment's discard question | done | (pending) | CalendarAuditUITests |
-| Home's next line "clipped" (spoken longer than shown) | filtered, proven | (pending) | AccessibilityAuditRulesTests |
-| Tag sheet "clipped" texts (medium sheet) | done (sheet at large) | (pending) | MoreAuditUITests |
-| Record field sheet did not open (ar AX5) | test retry | (pending) | MoreAuditUITests |
-| AccessibilityAudit week grid reach 24 pt | test option (as CalendarAudit) | (pending) | AccessibilityAuditUITests |
+| Spoken labels (no " · ", no isolates) on the screens of these classes | done | 3dc5f379 | audit batch: Onboarding, Import, Inbox, Home, BookingSetup green |
+| Calendar audit: New appointment's discard question | done | 3dc5f379 | CalendarAuditUITests 2/2 |
+| Home's next line "clipped" (spoken longer than shown) | filtered, proven | 3dc5f379 | AccessibilityAuditRulesTests, HomeAuditUITests 2/2 |
+| Tag sheet "clipped" texts (medium sheet) | done (sheet at large) | 3dc5f379 | MoreAuditUITests default |
+| Record field sheet did not open (ar AX5) | test retry | 3dc5f379 | MoreAuditUITests |
+| New tag row under the tab bar (ar AX5, found in the rerun) | test brings it into view | f3ae71d6 | MoreAuditUITests largest (rerun) |
+| AccessibilityAudit week grid reach 24 pt | test option (as CalendarAudit) | 3dc5f379 | AccessibilityAuditUITests (week clean) |
 
 ## What was found and done
 
@@ -59,8 +60,12 @@ the result bundle held 425 findings for these classes (all read, grouped below).
 
 ## Left to others
 
-- Services rows ("Facial · 60 min") in AccessibilityAuditUITests' services screens: AUD-2's ServicesAudit scope
-  (w5-aud2 edits `ServiceRow`).
+- AccessibilityAuditUITests still fails on two screens that belong to AUD-2 (w5-aud2 edits both): the Services rows
+  ("Facial · 60 min", "متابعة بعد ⁨٤ أسابيع⁩", `ServiceRow`) and, in Arabic only, the record history trail
+  ("أنشأه ⁨Maria⁩", `RecordTrailRow`). The Full plan runs this suite in English, where only the Services rows remain.
+  Once AUD-2 merges, the suite should be green.
+- V-01..V-04 stay in `AccessibilityFindings.known`: this slice fixed Clients' search prompt and win-back strip (seen by
+  the S12 audit on its "clients" screen, which V-01's names do not cover), not the rest of those screens.
 
 ## Decisions taken (small, reversible)
 
@@ -73,4 +78,12 @@ the result bundle held 425 findings for these classes (all read, grouped below).
 
 ## Test runs
 
-- (pending)
+- `scripts/test.sh fast` at 3dc5f379: 3478 passed, 0 failed (test-Fast-20261127-194607).
+- First `only` batch (8 audit classes + AccessibilityAuditRulesTests, en/de/ar, 2 clones): stopped from outside after
+  ~50 min (xcodebuild got SIGTERM, "BUILD INTERRUPTED", no result bundle); not this branch's doing.
+- `only` batch at 3dc5f379, `TEST_RUNNER_AUDIT_LOCALES=en,ar`, 2 clones (test-Full-20261127-213139): 43 passed,
+  3 failed. Green: Onboarding 3/3, Import 2/2, Inbox 2/2, Home 2/2, Calendar 2/2, BookingSetup 8/8, More default,
+  rules 24/24. Failed: AccessibilityAudit 2 (AUD-2's Services rows and Arabic record history, above), More largest
+  (ar AX5: New tag under the tab bar, fixed in f3ae71d6).
+- Rerun of MoreAuditUITests/testMoreScreensAtLargestSize at f3ae71d6 (en, ar): 1 passed (test-Full-20261127-222337).
+- Merge of flow-completeness: nothing new on it since 14318b37 (no merge commit needed).
