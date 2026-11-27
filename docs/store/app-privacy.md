@@ -11,8 +11,9 @@ Engineering draft, not legal advice (`LEGAL-REVIEW`, O8).
 
 - **Tracking:** No. No advertising, no data broker, no third-party analytics or crash SDK, no IDFA, no
   `AppTrackingTransparency` prompt.
-- **Health data: not collected.** Health answers, consents, treatment notes, photos, voice and transcripts live on her
-  iPhone and in her own iCloud, encrypted with a key derived from her recovery words that Bello Hub never holds (D26).
+- **Health data: not collected.** Health answers, consents, treatment notes and photos live on her iPhone and in her
+  iPhone backup, sealed by the app; Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08). The key is in
+  her iCloud Keychain and Bello Hub never holds it (D26, D63). No voice in v1 (D53).
   A client's health form reaches the phone as a sealed envelope (HPKE) that the server stores but cannot open, and it is
   deleted as soon as the phone acknowledges it (30 days at most). Apple's definition of "collect" is data that we or our
   partners can access; we cannot, so the answer is "not collected".
@@ -37,7 +38,7 @@ App Store Connect asks, for each type: collected? linked to the user? used for t
 | Sensitive Info | No | | | | |
 | Contacts | No | | | | The contact picker reads one contact on her tap, on the device; the list never leaves the phone |
 | User Content · Emails or Text Messages | No | | | | WhatsApp messages open in WhatsApp with the text ready; the app does not send them |
-| User Content · Photos or Videos | No | | | | Treatment photos stay in the vault (iCloud, encrypted); the profile photo on the booking page is not uploaded in v1 (check before submission if that changes) |
+| User Content · Photos or Videos | No | | | | Treatment photos stay in the vault (on the iPhone and in its backup, sealed; no iCloud copy while sync is off); the profile photo on the booking page is not uploaded in v1 (check before submission if that changes) |
 | User Content · Audio Data | No | | | | No voice in v1 (D53): the app has no microphone access and no microphone purpose string (D83) |
 | User Content · Gameplay Content | No | | | | |
 | User Content · Customer Support | No | | | | Support is by email outside the app |
