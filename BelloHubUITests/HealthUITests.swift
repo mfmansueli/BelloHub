@@ -132,9 +132,10 @@ final class HealthUITests: XCTestCase {
         app.setSwitch("consent.signedToggle", on: false)
         XCTAssertFalse(app.element("consent.datePicker").exists)
         app.tapButton("consent.saveButton")
+        // The row stays while it changes: wait for its label, not for the row (QA-04a).
         let edited = app.button(withPrefix: "health.consent.")
-        XCTAssertTrue(edited.waitToExist(timeout: 20))
-        XCTAssertTrue(edited.label.contains("Not signed"), edited.label)
+        XCTAssertTrue(XCUIElement.poll(timeout: 20) { edited.exists && edited.label.contains("Not signed") },
+                      edited.label)
         let rows = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'health.consent.'"))
         XCTAssertEqual(rows.count, 1, "editing updates the same record")
     }
