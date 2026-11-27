@@ -134,7 +134,7 @@ struct RootView: View {
         .environment(language)
         .environment(navigation)
         .environment(followUpQueue)
-        .environment(options)
+        .environment(options).environment(dependencies.avatarPhotos)
         .environment(DiagnosticsService.shared)
         .environment(timeZoneNotice)
         .belloLocaleTypography()

@@ -149,7 +149,7 @@ struct ClientEditView: View {
     private var form: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                Avatar(name: viewModel.draft.name, id: clientID.uuidString, size: 80).fixedAvatarText()
+                PhotoAvatar(name: viewModel.draft.name, ownerID: clientID, size: 80).fixedAvatarText()
                     .frame(maxWidth: .infinity)
                 ClientFormFields(viewModel: viewModel, idPrefix: "clientEdit", onOpenExisting: onOpenExisting)
                 BirthdayField(

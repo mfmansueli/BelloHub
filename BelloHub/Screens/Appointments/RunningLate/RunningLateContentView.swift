@@ -112,7 +112,7 @@ struct RunningLateContentView: View {
         let formatters = viewModel.business.formatters(displayLocale: locale)
         let isOpened = viewModel.opened.contains(recipient.id)
         return HStack(spacing: Spacing.row) {
-            Avatar(name: recipient.client.name, id: recipient.client.id.uuidString, size: 44)
+            PhotoAvatar(name: recipient.client.name, ownerID: recipient.client.id, size: 44)
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: recipient.client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                 Text(

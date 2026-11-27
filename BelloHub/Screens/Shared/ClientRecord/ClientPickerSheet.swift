@@ -104,7 +104,7 @@ struct ClientPickerSheet: View {
 
     private func row(_ client: Client) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: client.name, id: client.id.uuidString, size: 36)
+            PhotoAvatar(name: client.name, ownerID: client.id, size: 36)
             Text(verbatim: client.name).font(Typography.bodyStrong).foregroundStyle(Palette.ink)
             Spacer(minLength: Spacing.sm)
         }

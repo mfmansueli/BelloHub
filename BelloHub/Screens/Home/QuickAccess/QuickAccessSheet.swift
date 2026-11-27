@@ -8,9 +8,11 @@ import SwiftUI
 /// Opens from her avatar on Home: her profile, her booking link ready to copy or share, and the settings that keep the
 /// business running (booking page, services, hours, products, record fields, plan, notifications, language), then
 /// Lock now and All settings. A row closes the sheet and opens the same screen as in More, on the More tab: one screen
-/// per setting, so nothing here can drift from More.
+/// per setting, so nothing here can drift from More. Under her profile, Add photo or Change photo (and Remove photo
+/// when she has one) set the photo in her avatar (PHOTO-1); it stays in her vault and never reaches her booking page.
 struct QuickAccessSheet: View {
     @State private var viewModel = QuickAccessViewModel()
+    @State private var photoAction: AvatarPhotoAction?
 
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var bookingSetup
@@ -19,6 +21,7 @@ struct QuickAccessSheet: View {
     @Environment(AppLockService.self) private var lock
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
     @Environment(ToastService.self) private var toasts: ToastService?
+    @Environment(AvatarPhotoService.self) private var photos: AvatarPhotoService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -42,7 +45,10 @@ struct QuickAccessSheet: View {
                     closeIdentifier: "home.quickAccess.closeButton", onClose: { dismiss() }
                 )
                 VStack(alignment: .leading, spacing: Spacing.lg) {
-                    profileCard
+                    VStack(spacing: Spacing.sm) {
+                        profileCard
+                        photoRows
+                    }
                     linkCard
                     section("more.section.business", items: QuickAccessItem.business)
                     section("more.section.preferences", items: QuickAccessItem.preferences)
@@ -70,7 +76,7 @@ struct QuickAccessSheet: View {
     private var profileCard: some View {
         Button { open([.account]) } label: {
             HStack(spacing: Spacing.md) {
-                Avatar(name: subtitles.name, id: profile.profile?.id.uuidString ?? subtitles.name, size: 64)
+                PhotoAvatar(name: subtitles.name, ownerID: profile.profile?.id, size: 64)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: subtitles.name).font(Typography.subtitle).foregroundStyle(Palette.ink)
                     if !subtitles.headline.isEmpty {
@@ -93,6 +99,36 @@ struct QuickAccessSheet: View {
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("home.quickAccess.profile")
+    }
+
+    /// Her own photo: a menu to choose or take one, and Remove beside it when there is one. Hidden until her profile
+    /// exists, since the photo belongs to it.
+    @ViewBuilder
+    private var photoRows: some View {
+        if let ownerID = profile.profile?.id, let photos {
+            let hasPhoto = photos.hasPhoto(ownerID)
+            ListCard(dividerInset: 72) {
+                Menu {
+                    AvatarPhotoMenuItems(
+                        hasPhoto: hasPhoto, identifierPrefix: "home.quickAccess.photo", includesRemove: false
+                    ) { photoAction = $0 }
+                } label: {
+                    let title: LocalizedStringKey = hasPhoto ? "avatarPhoto.change" : "avatarPhoto.add"
+                    MoreRow(icon: .camera, tint: .rose, title: Text(title))
+                }
+                .buttonStyle(.plain)
+                .disabled(photos.isSaving(ownerID))
+                .accessibilityIdentifier("home.quickAccess.photo")
+                if hasPhoto {
+                    Button { photoAction = .remove } label: {
+                        MoreRow(icon: .trash, tint: .neutral, title: Text("avatarPhoto.remove"))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("home.quickAccess.photo.remove")
+                }
+            }
+            .avatarPhotoPicker(ownerID: ownerID, prefersFrontCamera: true, action: $photoAction)
+        }
     }
 
     /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.

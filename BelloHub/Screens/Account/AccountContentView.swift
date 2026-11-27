@@ -74,7 +74,7 @@ struct AccountContentView: View {
 
     private var header: some View {
         HStack(spacing: Spacing.md) {
-            Avatar(name: viewModel.displayName, id: viewModel.stored?.id.uuidString ?? "", size: 72)
+            PhotoAvatar(name: viewModel.displayName, ownerID: viewModel.stored?.id, size: 72)
             Text("account.photo.note").font(Typography.meta).foregroundStyle(Palette.ink2)
         }
         .accessibilityElement(children: .combine)

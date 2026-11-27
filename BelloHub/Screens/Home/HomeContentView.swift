@@ -129,7 +129,7 @@ struct HomeContentView: View {
     /// at the largest text sizes, never hidden, so the sheet is always one tap away.
     private func quickAccessButton(_ person: ProfessionalProfile) -> some View {
         Button { showsQuickAccess = true } label: {
-            Avatar(name: person.displayName, id: person.id.uuidString, size: typeSize.isAccessibilitySize ? 44 : 48)
+            PhotoAvatar(name: person.displayName, ownerID: person.id, size: typeSize.isAccessibilitySize ? 44 : 48)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }

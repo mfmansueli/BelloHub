@@ -61,7 +61,7 @@ struct MoreView: View {
         NavigationLink(value: MoreRoute.account) {
             HeroCard {
                 HStack(spacing: Spacing.md) {
-                    Avatar(name: name, id: profile.profile?.id.uuidString ?? name, size: 64)
+                    PhotoAvatar(name: name, ownerID: profile.profile?.id, size: 64)
                     VStack(alignment: .leading, spacing: Spacing.xxs) {
                         Text(verbatim: name).font(Typography.subtitle).foregroundStyle(HeroPalette.ink)
                         if !subtitle.isEmpty {

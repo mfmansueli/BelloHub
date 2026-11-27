@@ -61,7 +61,7 @@ struct NewAppointmentClientCard: View {
         let isSelected = client.id == selectedID
         return Button { onSelect(client.id) } label: {
             HStack(spacing: Spacing.row) {
-                Avatar(name: client.name, id: client.id.uuidString, size: 40)
+                PhotoAvatar(name: client.name, ownerID: client.id, size: 40)
                 Text(verbatim: client.name)
                     .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.leading)

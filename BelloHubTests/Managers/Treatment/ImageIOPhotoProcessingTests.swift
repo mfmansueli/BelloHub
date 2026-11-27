@@ -77,6 +77,17 @@ struct ImageIOPhotoProcessingTests {
         }
     }
 
+    @Test("An avatar photo (PHOTO-1) is 1024 px with a 160 px thumbnail, and keeps no location")
+    func avatarSizes() async throws {
+        let source = try makeSource(width: 3000, height: 4000)
+        let result = try await ImageIOPhotoProcessing.avatar.process(source)
+        #expect(try longestSide(of: result.image) == 1024)
+        #expect(try longestSide(of: result.thumbnail) == 160)
+        for data in [result.image, result.thumbnail] {
+            #expect(try properties(of: data)[kCGImagePropertyGPSDictionary] == nil)
+        }
+    }
+
     @Test("Bytes that are not an image are refused")
     func refusesGarbage() async {
         await #expect(throws: PhotoProcessingError.unreadable) {

@@ -32,6 +32,8 @@ struct AppDependencies {
     let notificationSettings: NotificationSettingsService
     let calendar: CalendarIntegrationService
     let export: DataExportService
+    /// The photos in the avatar circles (PHOTO-1); it forgets them when the app locks or she signs out.
+    let avatarPhotos: AvatarPhotoService
     let inbox: InboxServices
     let language: InterfaceLanguageService
     let defaults: UserDefaults
@@ -116,7 +118,7 @@ struct AppDependencies {
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: CalendarIntegrationService(appointments: appointments, vault: vault, defaults: defaults),
-            export: DataExportService(vault: vault),
+            export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: makeLiveInbox(client: client, tokens: tokens, keys: keyManager, vault: vault,
                                  appointments: appointments),
             language: .live(defaults: defaults),
@@ -254,7 +256,7 @@ struct AppDependencies {
             ),
             notificationSettings: NotificationSettingsService(permissions: permissions, defaults: defaults),
             calendar: uiTestCalendar(appointments: appointments, vault: vault, defaults: defaults),
-            export: DataExportService(vault: vault),
+            export: DataExportService(vault: vault), avatarPhotos: AvatarPhotoService(vault: vault),
             inbox: inbox,
             // The UI-test defaults suite; the simulator's own language list is never written by a test launch.
             language: InterfaceLanguageService(defaults: defaults, systemDefaults: nil),

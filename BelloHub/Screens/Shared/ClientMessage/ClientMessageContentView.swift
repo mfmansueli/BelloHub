@@ -93,7 +93,7 @@ struct ClientMessageContentView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
                 HStack(spacing: Spacing.row) {
-                    Avatar(name: client.name, id: client.id.uuidString, size: 52)
+                    PhotoAvatar(name: client.name, ownerID: client.id, size: 52)
                     Text(verbatim: client.name)
                         .font(Typography.subtitle).foregroundStyle(Palette.ink)
                     Spacer(minLength: 0)

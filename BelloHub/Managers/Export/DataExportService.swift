@@ -124,6 +124,11 @@ final class DataExportService {
                 snapshot.photos.append((photo, try await repository.photoData(id: photo.id)))
             }
         }
+        guard includesPhotos else { return snapshot }
+        for photo in try await repository.allAvatarPhotos() {
+            guard let data = try await repository.avatarPhotoData(ownerID: photo.ownerID) else { continue }
+            snapshot.avatarPhotos.append((photo, data))
+        }
         return snapshot
     }
 }

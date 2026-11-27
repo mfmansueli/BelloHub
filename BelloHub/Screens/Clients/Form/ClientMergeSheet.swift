@@ -113,7 +113,7 @@ struct ClientMergeSheet: View {
 
     private func row(_ client: Client) -> some View {
         HStack(spacing: Spacing.row) {
-            Avatar(name: client.name, id: client.id.uuidString, size: 44).fixedAvatarText()
+            PhotoAvatar(name: client.name, ownerID: client.id, size: 44).fixedAvatarText()
             VStack(alignment: .leading, spacing: Spacing.xxs) {
                 Text(verbatim: client.name)
                     .font(Typography.bodyStrong)

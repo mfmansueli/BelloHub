@@ -65,7 +65,7 @@ struct BlockTimeDoneView: View {
     private func row(_ visit: Appointment, index: Int) -> some View {
         Button { onMessage(visit) } label: {
             HStack(spacing: Spacing.row) {
-                Avatar(name: clientName(visit), id: visit.clientID.uuidString, size: 40)
+                PhotoAvatar(name: clientName(visit), ownerID: visit.clientID, size: 40)
                 VStack(alignment: .leading, spacing: Spacing.xxs) {
                     Text(verbatim: clientName(visit))
                         .font(Typography.bodyStrong).foregroundStyle(Palette.ink)
