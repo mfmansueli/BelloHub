@@ -209,9 +209,10 @@ One motion layer (D20), in `DesignSystem/Motion/` and `Tokens/Motion.swift`; no 
     with a fade and leaves with a fade and a slide, the rest close the gap, `ease(0.3)`; never on load, on a different
     context (day, filter), or when more than 12 identities change at once. Home, Alerts and inbox, the follow-up queue,
     the waitlist, the calendar (day, week) and the Clients list.
-  - **Confirmations:** `SuccessSeal` on the saved step, a brief `.confirmationSeal` (56 pt, 1.5 s, never takes a touch) for
-    a saved photo, a message marked as sent, an offer sent and a request accepted, `InlineCheck` (drawn in 0.5 s) beside
-    a label, always with the `.success` haptic; Reduce Motion shows the drawn check at once.
+  - **Confirmations:** `SuccessSeal` on the result steps (each posts VoiceOver's screen-changed with its title,
+    `.announcesScreen`), `InlineCheck` (drawn in 0.5 s) beside a label, always with the `.success` haptic; Reduce Motion
+    shows the drawn check at once. The brief `.confirmationSeal` is gone (TS-06): its moments are toasts or
+    announcements now (docs/plans/toasts.md 1.16).
   - **Camera:** `.captureFlash` (20 % white, 0.12 s, medium impact; none with Reduce Motion), the framing reference and
     its controls fade with their switch (`ease(0.28)`), the before/after handle settles on an end or the middle.
   - **Toasts (`ToastMotion`, pure, tested; w5-toast1):** the pill drops 8 pt as it fades in (`ease(0.28)`) and leaves
@@ -1485,3 +1486,28 @@ states, Personalization has an empty line per list and an error alert for a dupl
   closed vault shows the inline error.
 - Sheets that raise a toast while open carry `.toastHost(inPresentation: true)`: New client, Merge, Client picker,
   Consent, Patch test, Product editor, Reaction note details.
+
+### Toasts on entry, setup and the root, wave 5 (w5-ts6, TS-06, 2026-11-27, `docs/agent-notes/w5-ts6.md`)
+
+- **Sign in (1.2)**: Send again ends with "Code sent again" (done); a failure stays the inline error under the field.
+  Send code, Verify, the steps and the country menu say nothing new (the step shows it).
+- **Setup (1.2-1.10)**: the words are `OnboardingFeedback`. Turning a profession off that drops its service picks
+  says "Its services were taken off" with **Undo** (the draft as it was, or the profession and its picks when she
+  changed something since). One tap on her own service removes it with "Service removed" and **Undo** (back in its
+  place); Undo is announced "Put back". A service the rules refuse keeps the Add your service sheet open with "Couldn't
+  add this service" over it (the sheet is a toast host). Go to Home that cannot save is a problem toast with Try again
+  (the inline notice stays). A WhatsApp number or address that did not reach Booking page is a toast on Home, "Some
+  booking page details weren't saved", with **Open** (More, Booking page); `RootViewModel` carries it across the
+  stage change, which clears every other toast.
+- **Storage unavailable (1.12)**: a Try again that still fails says "Still can't open your records"; Write to support
+  with no mail app says "Couldn't open a mail app" (Locked says the same, one owner: `SupportContact.mailFailedText`).
+- **Sign in again (7.11)**: "Signed in again" lands on the screen beneath once the sheet closes (the sheet is a toast
+  host, so the pill waits for it).
+- **Sign out (Account, Locked)**: no toast (Welcome is the result), but the confirmation adds "N changes haven't been
+  sent yet. Signing out now deletes them." when her queued changes have not reached the server
+  (`OutboundQueue.unsentChangeCount`, the device's own bookkeeping not counted; `SignOutWarning`).
+- **Result steps**: visit Saved, Booking confirmation, Reschedule, Cancel, No-show, Block time done and removed,
+  Incident saved, Export ready and shared, Import result, Ready and Account deleted keep `SuccessSeal` and post
+  VoiceOver's screen-changed with their title on arrival (`View.announcesScreen`, DesignSystem/Accessibility).
+- Welcome, Use phone number, the Account deleted sheet's Done, the setup's fields, Back and progress, and a tapped
+  notification opening its item stay without a toast (the next screen is the result).
