@@ -234,7 +234,43 @@ token with `apnsToken =` (type unknown), so it picks the environment from the pr
 `scripts/check-project-settings.sh` fails if Release stops resolving to production (ENTRY-ACCOUNT-23). To confirm on
 the archive (R6): `codesign -d --entitlements :- <the .app in the .xcarchive>` shows `aps-environment = production`.
 
-<!-- ST-02 items 7 and 8 -->
+### 7. Localized screenshots (en, pt-BR)
+
+`LocalizationScreenshotUITests` exists and ran for en and pt-BR in about 5 minutes (iPhone Air simulator,
+`TEST_RUNNER_SCREENSHOT_LOCALES=en,pt-BR`, `TEST_RUNNER_SCREENSHOT_DIR=<folder>`; 16 screens per language, plus the Arabic
+mirroring and double-length pseudo-language checks, which passed). Every screen passed its clipped-text audit except
+one line on Home, in both languages: the next visit's "Next up · in 31 min" ("A seguir · em 30 min") is reported clipped.
+The screenshots show it whole: the visible text says "min" and its spoken label says "minutes" (`HomeNextVisitCard`,
+`Text(verbatim:spokenAs:)`, wave 5 AX-V), and the audit measures the longer spoken label. A false positive of the test, not
+a layout bug; left to the coordinator because the test and Home are not this slice's (an exception in the test's
+`check`, or the audit filter of `AuditIssueFilter`, would fix it).
+The PNGs are raw material for the native readers and the marketing writer, not store screenshots: the store needs the
+6.9-inch iPhone size (1320 x 2868, an iPhone Pro Max simulator) with the captions ST-01 writes, per storefront language.
+Still missing for the store: the 6.9-inch captures in all 14 localizations (the same test with no locale filter on an
+iPhone Pro Max simulator, about 15 minutes), the captions, and the subscription review screenshot from the release
+candidate (R6).
+
+### 8. iPad compatibility pass (D98)
+
+`IPadCompatibilityUITests` on the existing "iPad Pro 11-inch (M5)" simulator (iPadOS 26, default set, nothing created):
+the iPhone build runs in compatibility mode as a phone-sized window. **4 of 4 green in 270 s**: sign-in (Welcome, phone
+and the development code 123456, the setup, Home), the vault opening (relaunch, Locked, unlock), the agenda (Home,
+Calendar day) and a client, both in portrait and landscape, the treatment flow (form, scripted camera, note, Finalize
+record), the paywall at the 11th client and the Plan screen from More. Screenshots of the whole screen in
+`docs/store/ipad-pass/` (900 px JPEGs, 01 to 19). Rerun on the release candidate with
+`SIM_NAME="iPad Pro 11-inch (M5)" TEST_RUNNER_IPAD_PASS_DIR=<folder> scripts/test.sh only BelloHubUITests/IPadCompatibilityUITests`.
+
+What it showed:
+
+| Seen | Where | Also on iPhone? | Done |
+|---|---|---|---|
+| The day view's hour labels broke in two lines ("12:00 A / M", "10:00 A / M") in a 12-hour locale | Calendar, day | **Yes** (the en screenshot of item 7 shows it) | **Fixed**: one line that shrinks a little when it must, as the week grid already did (`DayTimelineView`) |
+| The window's own controls (the three dots) sit over the top-left corner of screens with no navigation bar: the Welcome preview card, the setup's progress bar, the check mark of "Record finalized" | Welcome, Setup, Treatment saved | No (an iPhone has no window controls) | Listed for the iPad release (D98 item 4) |
+| In landscape the phone-sized window keeps its portrait shape and is taller than the screen: its bottom edge goes past the screen, but the tab bar and every action stay reachable | every screen | No | System behaviour of compatibility mode; nothing to fix in v1 |
+| The treatment form shows the visit time in the iPhone's time zone (5:50 AM) and "Record finalized" in the business time zone (1:50 AM) when the two differ | Treatment flow | Yes, when the phone and the business are in different time zones | Not a layout bug: listed in the notes for the backlog (it is the case `TimeZoneNotice` exists for) |
+
+Nothing else broke: no clipped action, every sheet opened and closed, the tab bar works, the paywall shows restore and
+the legal links.
 
 ## App Store Connect record (exists, checked by the owner on 2026-11-25)
 
@@ -272,5 +308,6 @@ The other key on the account, `63C526Z998` ("AppLocalizer", Admin), belongs to a
 | Categories | primary Business, secondary Productivity |
 | Age rating | every descriptor NONE / false (expected 4+) |
 
-Still to do before the first submission: each subscription's review screenshot and review note (needs a build; the
-review note waits for the copywriter), App Privacy (no API, docs/14 item 8), app availability (owner).
+Still to do before the first submission: each subscription's review screenshot (needs the release candidate) and review
+note (drafted in "Release readiness" section 4, copywriter review at R5's end), App Privacy (no API, docs/14 item 8;
+answers re-audited by ST-02), app availability (owner), "iPhone and iPad apps on Apple Silicon Macs" off (D98, R6).

@@ -13,9 +13,9 @@ her iPhone backup.
 | 2 | Age rating + export compliance answers | done | README commit | docs |
 | 3 | App Review notes + subscription review notes | done (copywriter review at round end) | README commit | docs |
 | 4 | StoreKit vs D33/D42 | done; display names aligned | "StoreKit configuration checked" | `StoreKitConfigurationTests` (fast) |
-| 5 | Localized screenshots en, pt-BR | in progress | | `LocalizationScreenshotUITests` on iPhone Air |
+| 5 | Localized screenshots en, pt-BR | done; one false positive reported (Home "Next up", spoken "minutes" vs visible "min") | (run only) | `LocalizationScreenshotUITests` on iPhone Air: 3 of 4 tests green, the key-screens test fails only on that line in en and pt-BR |
 | 6 | aps-environment production in Release | done | "aps-environment production" | `check-project-settings.sh` |
-| 7 | iPad compatibility pass | in progress | "IPadCompatibilityUITests" | first run 4/4 green on iPad Pro 11-inch (M5), 299 s |
+| 7 | iPad compatibility pass | done; day-view hour labels fixed (also iPhone); 3 iPad-only findings listed | "IPadCompatibilityUITests", "Calendar day hour labels" | 4/4 green twice on iPad Pro 11-inch (M5) (299 s, 270 s); screenshots docs/store/ipad-pass/ |
 
 ## Decisions (small, reversible; owner may overrule)
 
@@ -60,9 +60,25 @@ Only these sentences:
 5. `docs/store/README.md` "Release readiness" intro: "iCloud sync of the records is off (docs/02 D2), so every text
    says records stay on the iPhone and travel in its backup." becomes "iCloud sync of the records is on (docs/02 D2,
    LP-08): records stay on the iPhone and in her own iCloud, encrypted."
-6. Also: the CloudKit schema to Production (H2) before the archive (README TestFlight item 2).
+6. `docs/store/README.md` App Review notes: "There is no iCloud copy in this version" is in item 4 above.
+7. Also: the CloudKit schema to Production (H2) before the archive (README TestFlight item 2).
 
 ## Found for other slices (not fixed here)
+
+- **Coordinator (tests):** `LocalizationScreenshotUITests.testKeyScreensInEveryLocalization` fails on Home in en and
+  pt-BR: "Next up, in 31 minutes" reported clipped. The screenshot shows "Next up · in 31 min" whole; the spoken label
+  (`HomeNextVisitCard`, `Text(verbatim:spokenAs:)`, AX-V) is longer than the visible text and the audit measures the
+  label. A false positive that will fail Full in R6; fix in the test's `check` (or route it through
+  `AuditIssueFilter`).
+- **Backlog (time zones):** the treatment form shows the visit time in the iPhone's zone (5:50 AM in the UI test) and
+  "Record finalized" in the business zone (1:50 AM, São Paulo) when the two differ. Same visit, two times on two
+  consecutive screens.
+- **iPad release (D98 item 4):** the window controls overlap the top-left of screens with no navigation bar (Welcome
+  preview card, setup progress bar, the check of "Record finalized"); landscape keeps a portrait window taller than the
+  screen (system behaviour).
+- **Test flake:** `IPadCompatibilityUITests/testPaywallAndPlan` on the iPhone Air simulator lost keyboard focus on the
+  phone field after the name (green on the iPad; `AccountUITests` does the same steps on iPhone 17). Only the iPad run
+  matters for this test.
 
 - **G (LG-01, legal):** the privacy policy (`legal/privacy-policy/en/2026-11.md` §2) lists "photo, bio, city" in the
   published profile; `PublishProfileRequest` sends none of the three in v1. It also says the address is collected "if

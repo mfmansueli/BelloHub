@@ -124,7 +124,6 @@ final class IPadCompatibilityUITests: XCTestCase {
         app.bringIntoView(terms)
         XCTAssertTrue(app.buttons["plan.restoreButton"].exists, "Restore on the paywall")
         XCTAssertTrue(app.buttons["plan.legal.privacyButton"].exists, "Privacy on the paywall")
-        save("18-paywall-legal")
         app.tapButton("paywall.closeButton")
         app.terminate()
 
