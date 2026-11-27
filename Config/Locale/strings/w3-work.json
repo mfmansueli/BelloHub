@@ -76,7 +76,7 @@
    "Kapatana kadar dosyada işaretli kalır",
    "Tetap ditandai di berkas sampai kamu mematikannya",
    "जब तक आप बंद न करें, रिकॉर्ड में चिह्नित रहता है",
-   "يبقى معلَّمًا في السجل حتى إيقافه"
+   "يبقى مميَّزًا في السجل حتى إيقافه"
   ],
   [
    "incident.followUp.pending",
@@ -157,22 +157,6 @@
    "Kirim pesan ke %@",
    "%@ को मैसेज करें",
    "مراسلة %@"
-  ],
-  [
-   "appointment.error.undoTooLate",
-   "Alert message on a visit when she taps Undo completed / Undo no-show / Undo cancelation after the 15 minutes the undo is offered.",
-   "This can only be undone right after the change.",
-   "Isso só pode ser desfeito logo depois da mudança.",
-   "Isto só pode ser anulado logo a seguir à alteração.",
-   "Esto solo se puede deshacer justo después del cambio.",
-   "Esto solo se puede deshacer justo después del cambio.",
-   "Si può annullare solo subito dopo la modifica.",
-   "Cette action ne peut être annulée que juste après le changement.",
-   "Das lässt sich nur direkt nach der Änderung rückgängig machen.",
-   "Bu yalnızca değişiklikten hemen sonra geri alınabilir.",
-   "Ini hanya bisa dibatalkan tepat setelah perubahan.",
-   "इसे बदलाव के तुरंत बाद ही पलटा जा सकता है।",
-   "لا يمكن التراجع عن هذا إلا بعد التغيير مباشرة."
   ],
   [
    "clientMessage.healthForm",
@@ -299,7 +283,7 @@
    "Im Archiv suchen",
    "Arşivdekilerde ara",
    "Cari yang diarsipkan",
-   "संग्रहित में खोजें",
+   "आर्काइव में देखें",
    "البحث في الأرشيف"
   ],
   [
@@ -411,7 +395,7 @@
    "Dieser Termin ist schon abgeschlossen und kann nicht mehr als nicht erschienen markiert werden.",
    "Bu randevu zaten kapandı, gelmedi olarak işaretlenemez.",
    "Kunjungan ini sudah selesai, jadi tidak bisa ditandai tidak hadir.",
-   "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे 'नहीं आए' चिह्नित नहीं किया जा सकता।",
+   "यह विज़िट पहले ही बंद हो चुकी है, इसलिए इसे ‘नहीं आए’ के रूप में चिह्नित नहीं किया जा सकता।",
    "هذه الزيارة مغلقة بالفعل، لذا لا يمكن تسجيلها كعدم حضور."
   ],
   [

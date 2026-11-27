@@ -164,9 +164,9 @@ final class FollowUpsViewModel {
         case .markedSent:
             String(interface: LocalizedStringResource("toast.followUps.markedSent", defaultValue: "Marked as sent"))
         case .saveFailed:
-            String(interface: LocalizedStringResource("toast.followUps.saveFailed", defaultValue: "Couldn't save this"))
+            String(interface: LocalizedStringResource("toast.followUps.saveFailed", defaultValue: "Couldn't mark it as sent"))
         case .setAside:
-            String(interface: LocalizedStringResource("toast.followUps.setAside", defaultValue: "Set aside"))
+            String(interface: LocalizedStringResource("toast.followUps.setAside", defaultValue: "Set aside for a week"))
         case .removed:
             String(interface: LocalizedStringResource(
                 "toast.followUps.removed", defaultValue: "Removed from the list"

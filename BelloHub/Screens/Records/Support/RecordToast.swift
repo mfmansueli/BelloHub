@@ -16,7 +16,7 @@ enum RecordToast {
 
     /// W55: the photo could not be changed (the vault is closed or the photo went).
     static var photoChangeFailed: String {
-        String(interface: LocalizedStringResource("toast.photo.changeFailed", defaultValue: "Couldn't change it"))
+        String(interface: LocalizedStringResource("toast.photo.changeFailed", defaultValue: "Couldn't update the photo"))
     }
 
     /// W56: the photo could not be read to share it.

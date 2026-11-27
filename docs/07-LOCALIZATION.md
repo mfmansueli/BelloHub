@@ -339,6 +339,69 @@ Cahaya Kilat*; hi *गति घटाएँ, पारदर्शिता घ
 hi *सुलभता / मोशन कम करें*) in the app, the booking pages, the e-mails and the legal texts, and (a `CONTEXT_RULES` rule)
 on hi *साझा* in a share-sheet control.
 
+**LANG-17 (decided 2026-11-27, translator w5-t7a): one "Mark as" verb per language, the one iOS uses.** iOS Mail and
+Podcasts say *पठित के रूप में चिह्नित करें* and *تمييز كمقروءة* (checked in the iOS 27.2 simulator runtime's
+MailVIPWidget and Podcasts bundles). The catalog had hi *चिह्नित* and *मार्क*, ar *تحديد*, *تعليم* and *وضع علامة* for the
+same act, one per screen. Now hi buttons say *<state> के रूप में चिह्नित करें* (*पूरा हुआ के रूप में चिह्नित करें*,
+*निपटाया गया के रूप में चिह्नित करें*) and toasts *<state> के रूप में चिह्नित* / *… चिह्नित नहीं हो सका*; ar buttons *تمييز
+كمكتمل / كمؤكَّد / كمعالَج*, toasts *تم التمييز كـ…* / *تعذّر التمييز كـ…*. Marking a no-show stays *تسجيل عدم الحضور*
+in ar (registering, not marking); *تحديد* stays for selecting. The other languages already had one verb each (glossary
+"mark as"). `LANG-17` rules fail on hi *मार्क* and ar *تعليم / وضع علامة / تحديد كم…*.
+
+**LANG-18 (decided 2026-11-27): hi the waitlist is *प्रतीक्षा सूची*.** It is iOS's word (7 uses against 2 for
+*वेटलिस्ट*), the screen title, the Alerts title and every booking page; *वेटलिस्ट* is the American "waitlist"
+transliterated, which Indian English does not say (it says waiting list). Glossary "waitlist"; the four app uses
+followed. The legal texts in force say *वेटलिस्ट* and keep it until their next version. A `LANG-18` rule fails on
+*वेटलिस्ट* in the app and the booking pages.
+
+**LANG-19 (decided 2026-11-27): hi archive is *आर्काइव***, the word iOS uses for archiving (*आर्काइव करें, आर्काइव किया
+गया*; a chip or a filter says *आर्काइव में*). The Clients screens said *संग्रहित*, which iOS uses for "stored" (passwords,
+data), so "Archived" read as "Saved". Glossary "archive"; a `CONTEXT_RULES` rule fails on *संग्रहित / संग्रहीत* where
+the English says archive.
+
+**LANG-20 (decided 2026-11-27): de a failure names its object or its action, never starts with *Konnte nicht*.** The
+iOS 27 German strings write "<Objekt> konnte nicht … werden" (337 short strings) or "<Vorgang> fehlgeschlagen" (736),
+and a subjectless "Konnte nicht …" only 8 times. So: *Foto konnte nicht gespeichert werden*, *Person konnte nicht von der
+Warteliste entfernt werden* (one person is *die Person*, §4.3), *Termin konnte nicht zur Buchungsseite hinzugefügt
+werden*; where the English says "it" and no short noun fits, the action: *Entfernen fehlgeschlagen*, *Hinzufügen zur
+Akte fehlgeschlagen*, *Markieren als erledigt fehlgeschlagen*, *Speichern für das nächste Mal fehlgeschlagen*. The second
+half of a two-part toast is an outcome (*Gespeichert · nicht zum Plan hinzugefügt*). A `LANG-20` rule fails on
+*Konnte nicht* at the start or after the ·.
+
+**LANG-21 (decided 2026-11-27): it the app writes the typographic apostrophe *’***, as iOS does (about 30,000
+Italian iOS strings with *’* against 300 with *'*): *un’email, l’attestato, dell’esportazione*. Same convention as
+French (LANG-16): the booking pages and the legal files keep the straight *'*; a new app string follows its surface
+(older app strings change when they are touched, not in bulk: a straight quote used as a quotation mark must become
+*“ ”*, not *’*). A `KEY_RULES` rule fails on a straight apostrophe in an fr or it toast.
+
+**LANG-22 (decided 2026-11-27): a treatment-plan toast says the glossary's full term in hi, tr and ar**
+(*ट्रीटमेंट प्लान सहेजा गया*, *Seans planı kaydedildi*, *تم حفظ خطة الجلسات*). A toast stands alone, and the bare *प्लान /
+Plan / خطة* is also the subscription (*आपका प्लान सक्रिय है*, toast.plan.active). pt, es, it and fr keep the bare word
+as the English master does (*Plano salvo*, *Piano salvato*; fr *Programme*), because there the subscription toast says
+*Seu plano / Il tuo piano* with a possessive. `KEY_RULES` rules require the full term in the plan toasts.
+
+**Toasts: one voice per language (translator w5-t7a, 2026-11-27).** The English pattern of
+docs/agent-notes/w5-t7a.md ("thing + participle", "Couldn't <verb> <object>", "outcome · what happens next") reads like
+this in each language, and every toast of the family follows it:
+
+| Language | Done | Problem | Waiting (second half, T1) |
+|---|---|---|---|
+| pt-BR | *Foto salva*, *Atendimento concluído* (agrees with the glossary noun) | *Não foi possível <verbo> <objeto>* | *vai quando a conexão voltar* |
+| pt-PT | *Fotografia guardada*; a visit agrees with *marcação* (*Marcada como confirmada*) or goes impersonal (*Mantém-se no horário atual*) | *Não foi possível …* | *segue quando a ligação voltar* |
+| es-MX / es | *Foto guardada*; es-MX *agregar*, es *añadir* | es-MX *No se pudo …*, es *No se ha podido …* | *cuando tengas internet* / *cuando tengas conexión* |
+| it | *Foto salvata* | *Impossibile <verbo> <oggetto>* | *quando torni online* |
+| fr | *Photo enregistrée* | *Impossible de …* | *dès le retour de la connexion* |
+| de | *Foto gespeichert* | LANG-20 | *sobald du online bist* |
+| tr | *Fotoğraf kaydedildi* (passive past) | *… -(y)AmAdI* (*kaydedilemedi*, *eklenemedi*) | *bağlantı gelince* |
+| id | *Foto tersimpan*, *… dihapus* | *… tidak bisa <di-verb>* (never *tidak dapat*) | *saat kamu online lagi* |
+| hi | *फ़ोटो सहेजी गई* (short form, agreeing with the noun) | *… नहीं … जा सका / हो सका* | *इंटरनेट आने पर* |
+| ar | *تم حفظ الصورة* (تم + verbal noun) | *تعذّر + verbal noun* | *عند عودة الاتصال* |
+
+Words that read as "now" are not used for a slot that stays where it was: fr *Horaire maintenu* (not *à l’heure
+actuelle*), id *jam semula*, hi *समय वही रखा गया*, ar *بقي الموعد في وقته*. "Your booking page" keeps the glossary noun in
+every language, also in a failure (*Não foi possível colocar sua página de agendamento no ar*); the toast may wrap to
+two lines (docs/plans/toasts.md), so the noun is never cut to save width.
+
 **Status words and smaller decisions (2026-11-26):**
 - hi *अपॉइंटमेंट* is feminine, as in the rest of the catalog (*बुक हो गई, रद्द कर दी गई, पिछली अपॉइंटमेंट, सहेजी गई*);
   bk9.status.past stays *पिछली अपॉइंटमेंट*.
@@ -350,6 +413,9 @@ on hi *साझा* in a share-sheet control.
   möglich*, ar *لا يتوفر له*; never *suspenso / desactivada / ausgeschaltet*, which name only one of them.
 - pt-BR "doesn't match the one on file": *não corresponde ao do cadastro* (*não confere com o cadastrado* is office
   jargon). it a failed save says *Impossibile salvare. Riprova.*, like health.error.save.
+- tr a visit moved to another time is *taşındı* (*Randevu taşındı*), the verb of the button *Randevuyu taşı* and of the
+  cancellation policy; *Ertele* stays the reschedule action (glossary "reschedule"), because a moved visit can be
+  earlier and *ertelendi* says "postponed" (translator w5-t7a, 2026-11-27).
 - CSV headers are nouns where the English header leans on its value ("Every" + "4 weeks"): *Intervalo, Frecuencia,
   Frequenza, Fréquence, Abstand, अंतराल, الفاصل بين الجلسات*; done sessions are *realizadas / svolte / réalisées /
   Erledigte Sitzungen*.

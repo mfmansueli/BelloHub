@@ -34,7 +34,7 @@ struct ImportResultView: View {
             guard let count, count > 0 else { return }
             toasts?.announce(
                 String(localized: LocalizedStringResource(
-                    "toast.clients.moreImported", defaultValue: "\(count) more imported"
+                    "toast.clients.moreImported", defaultValue: "\(count) more clients imported"
                 ).localized(in: locale)),
                 haptic: true
             )
