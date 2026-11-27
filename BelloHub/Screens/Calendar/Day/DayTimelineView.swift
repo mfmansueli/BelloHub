@@ -81,8 +81,12 @@ struct DayTimelineView: View {
     private var gutter: some View {
         ZStack(alignment: .topTrailing) {
             ForEach(Array(layout.hourMarks.enumerated()), id: \.offset) { index, mark in
+                // One line, shrinking a little when it must: "12:00 AM" in a 12-hour locale is wider than the gutter
+                // and broke into "12:00 A / M" (wave 5 ST-02 iPad pass, seen on the iPhone too). Same rule as the
+                // week grid's gutter.
                 Text(verbatim: formatters.time(mark))
                     .font(Typography.footnote).foregroundStyle(Palette.ink2)
+                    .lineLimit(1).minimumScaleFactor(0.7)
                     .padding(.trailing, Spacing.sm)
                     .offset(y: CGFloat(index) * hourHeight - 8)
             }

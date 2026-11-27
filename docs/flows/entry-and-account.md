@@ -223,5 +223,7 @@ SET-17 and SET-19 (ENTRY-ACCOUNT-22), SET-20 (Help mailto, ENTRY-ACCOUNT-21), CO
 - What a second setup of the same Apple ID (reinstall, new iPhone without a backup) does to her published profile,
   her address and the server count: needs a two-iPhone check (ENTRY-05; 🔧 451219dd says welcome back and keeps her
   address; the old page stays online until she goes online from the new iPhone, which then publishes its own profile).
-- Release check of `aps-environment` (ENTRY-ACCOUNT-23) and the legal texts' content (w3-legal).
+- 🔧 w5-st2 ENTRY-ACCOUNT-23: `aps-environment` is `$(APS_ENVIRONMENT)`, production outside Debug, checked by
+  `scripts/check-project-settings.sh` (confirm on the R6 archive with `codesign -d --entitlements`). Still open: the legal
+  texts' content (w3-legal).
 - Visual checks (Dynamic Type, dark mode, VoiceOver order, Arabic layout): nothing was run.

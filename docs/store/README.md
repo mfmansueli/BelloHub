@@ -104,10 +104,10 @@ The per-language "What to test" notes are in each file (rewritten in ST-01). For
 2. Before uploading: the Pro plans exist (table below); the plan is verified on the iPhone (D59), so no Apple root
    certificates and no App Store Server Notifications URL are needed. The CloudKit schema to Production (H2) only if
    iCloud sync ships in v1 (wave 5 LP-08).
-3. App Privacy: paste the answers of `app-privacy.md` once wave 5 ST-02 has re-audited them against the code; the privacy
-   manifest (`PrivacyInfo.xcprivacy`) is in the build and `scripts/check-privacy.sh` passes.
-4. Export compliance: `ITSAppUsesNonExemptEncryption = NO` is set; whether the sealed mailbox needs "exempt encryption"
-   instead is an owner question (wave 5 §7 question 4).
+3. App Privacy: paste the answers of `app-privacy.md` (re-audited by wave 5 ST-02, 2026-11-27: seven types, Physical
+   Address new); the privacy manifest (`PrivacyInfo.xcprivacy`) is in the build and `scripts/check-privacy.sh` passes.
+4. Export compliance: `ITSAppUsesNonExemptEncryption = NO` is set; ST-02's reading (only Apple's encryption, no
+   documentation) is in "Release readiness" section 3 below, for the owner to confirm (wave 5 §7 question 4).
 5. Internal testers first (the owners on real iPhones, H3, H19): the VoiceOver pass of
    `docs/agent-notes/accessibility-audit.md` section 3, scrolling 2,000 clients with Instruments (hitches), Face ID,
    camera, contacts import, Apple Calendar switch (a "Bello Hub" calendar appears with the week's visits), push for a
@@ -115,6 +115,168 @@ The per-language "What to test" notes are in each file (rewritten in ST-01). For
 6. Known limits to tell testers: sign-in is Apple only; voice notes and AI are not in v1 (D53, D69); the booking link is
    `https://bellohub.app/<slug>` and the e-mail code and confirmations are on (Resend, free plan, D77); records stay on
    the iPhone and its backup while iCloud sync is off.
+
+## Release readiness (wave 5 ST-02, 2026-11-27)
+
+Checked on `flow/w5-st2` without touching App Store Connect (no API call, no upload: R6 and the owner do those). Written
+true to this build: iCloud sync of the records is off (docs/02 D2), so every text says records stay on the iPhone and
+travel in its backup. The sentences that change if the owner turns sync on are in `app-privacy.md` section 5 and in
+`docs/agent-notes/w5-st2.md`.
+
+### 1. App Privacy
+
+Re-audited against the code: `app-privacy.md` (answers, manifest, decisions ST2-1 to ST2-3). Changes from the v1 draft:
+**Physical Address is now collected** (her work address, Booking page > Where you work, sent with every publish once she
+adds one); Name, Email Address and Phone Number also cover the clients of hand-booked visits (`registerManualBooking`)
+and her WhatsApp for clients number; no "iCloud" copy is claimed anywhere; the accessibility feedback mail and the
+problem reports stay "not collected" (Apple's optional disclosure). `PrivacyInfo.xcprivacy` gained
+`NSPrivacyCollectedDataTypePhysicalAddress`; no required-reason API was missing. `scripts/check-privacy.sh` now also
+fails when the manifest's data types and the answers' list differ. Seven types to enter: Name, Email Address, Phone
+Number, Physical Address, Other User Content, User ID, Device ID (each linked, not tracking, App Functionality).
+
+### 2. Age rating (the current questionnaire, with its 13+, 16+ and 18+ tiers)
+
+Set through the API on 2026-11-25 with every descriptor NONE / false. Checked again against the questions App Store
+Connect asks today; nothing changes. Expected rating: **4+**.
+
+| Section | Question | Answer | Why |
+|---|---|---|---|
+| Features | Parental controls; age assurance | No; No | Not a kids app, no age gate |
+| Features | Unrestricted web access | No | The only web view is `SFSafariViewController` on her own booking page (`Screens/Shared/Web/SafariView`), with no address field; every other link opens Safari outside the app |
+| Features | User-generated content | No | Booking requests reach one professional, like a contact form; nothing one user writes is shown to other users of the app. Her booking page is her own business listing |
+| Features | Messaging and chat | No | No chat in the app; WhatsApp and Messages open outside it with the text ready |
+| Features | Advertising | No | No ads |
+| Mature themes | Profanity or crude humor; horror or fear; alcohol, tobacco or drugs | None | |
+| Medical or wellness | Medical or treatment information | None | The app gives no medical or treatment information: it organizes the professional's own notes and flags only what she wrote ("organizer, not clinical"). If Apple reads aesthetic records as treatment information, the answer becomes Infrequent, still 4+ |
+| Medical or wellness | Health or wellness topics | No | Same reason; beauty services are not a wellness programme |
+| Sexuality or nudity | Sexual content, graphic nudity, suggestive themes | None | Treatment photos are private to the professional and never shown to anyone else |
+| Violence | Cartoon, realistic, prolonged, graphic | None | |
+| Chance-based activities | Simulated gambling, gambling, contests, loot boxes | None / No | |
+| Age categories | Made for Kids | No | |
+
+### 3. Export compliance
+
+Answer: **the app uses encryption, only Apple's** ("None of the algorithms mentioned above" in App Store Connect's
+question about the algorithms), which keeps `ITSAppUsesNonExemptEncryption = NO` (`Config/App.xcconfig`) correct and
+needs no documentation upload. Why: every cryptographic operation in the app goes through the operating system:
+CryptoKit (HPKE to open the sealed mailbox, AES-GCM for the vault, HKDF, Curve25519, SHA-256; 15 files import it),
+the Keychain (`Security`), and TLS through `URLSession` for the server; the recovery words are a BIP-39 encoding with
+no key derivation of our own, and no non-Apple crypto library is linked (Firebase Auth, Core and Messaging use the
+system's TLS). The encryption serves the app's purpose (an agenda and a client record), not information security as a
+product. Since the 2021 BIS rule, mass-market apps that only use the OS's encryption file no annual self-classification
+report. The browser side of the sealed forms (`web/`) is a website, outside the app's export answer.
+Engineering reading, not legal advice: this is wave 5 §7 question 4; the owner confirms it (legal) before submission.
+If the app ever links its own crypto (a Swift package with AES, libsodium, OpenSSL), the answer becomes "Standard
+encryption algorithms instead of, or in addition to, Apple's", the key becomes YES, and the self-classification applies.
+
+### 4. App Review notes (English; App Store Connect > App Review Information > Notes)
+
+No demo account and no review code: the app signs in with Apple only, so any Apple ID creates a new, empty workspace
+(a fixed sign-in code exists only in DEBUG builds and never ships, `AuthProviderFactory`). The e-mail code of the
+booking page goes to whatever address the reviewer types there. Draft for bellohub-copywriter (internal text for Apple,
+not shown to customers):
+
+> Bello Hub is the agenda and private client record of an independent beauty or aesthetic professional. The
+> professional uses this app; her clients book on a web page, with no app.
+>
+> Sign-in: Sign in with Apple only. No demo account is needed: any Apple ID creates a new, empty workspace. Her account
+> and booking page are on our server; client records stay on this iPhone, encrypted. There is no iCloud copy in this
+> version: records travel only inside the iPhone's own backup.
+>
+> A five-minute path:
+> 1. Tap Continue with Apple, then Continue on the three setup steps (your name, a profession, a first service), then
+>    Go to Home.
+> 2. Clients tab > Add: a name and a phone number (typed twice; the e-mail is optional), then Save. Tap the client to
+>    open her record.
+> 3. Home > Register visit, choose the client: take a photo and write a note, then Finalize record.
+> 4. Calendar tab: tap + on a free time to book a visit.
+> 5. The app locks after 5 minutes in the background (Face ID or passcode). More > Lock now locks it at once.
+> 6. The client side (optional): More > Booking page > choose an address > Go online. Open the link in Safari and book a
+>    time as a client; the 6-digit code goes to the e-mail address you type on the page. The request appears in the
+>    Alerts tab, with a notification if you allowed them.
+> 7. Subscription: the first 10 client registrations are free. To see the purchase screen, open More > Your plan, or
+>    add an 11th client. Buy with a Sandbox account; Restore purchases, the renewal terms, the Terms of Use and the
+>    Privacy Policy are on the same screen. Existing clients stay editable without a plan.
+> 8. Delete account: More > Account > Delete account.
+>
+> Bello Hub makes no clinical judgments: it organizes what the professional writes. Health forms that clients fill
+> in on the web are encrypted in their browser, and only her iPhone can open them.
+>
+> The app is for iPhone. On iPad it runs in compatibility mode.
+
+Contact for App Review: the owner's name, phone and the support address (D79), entered by the owner.
+
+**Subscription review notes** (each product, App Store Connect > Subscriptions > the product > Review Information):
+
+> Bello Hub Pro removes the limit of 10 free client registrations. Monthly and Yearly unlock exactly the same
+> features; there is no trial and no introductory offer. To reach the purchase screen: More > Your plan, or add an 11th
+> client in Clients > Add. Restore purchases is on the same screen.
+
+**Subscription review screenshot:** the Plan screen with both offers (`store-review/plan.png` once R6 takes it from the
+release candidate; the iPhone captures of this pass are in `docs/store/ipad-pass/` only as a layout check).
+
+### 5. StoreKit configuration against App Store Connect and D33 / D42
+
+Compared `Config/BelloHub.storekit` with D33, D42, D59 and the "Created in App Store Connect" table below (no API
+call). `StoreKitConfigurationTests` now checks it on every fast run.
+
+| What | `BelloHub.storekit` | App Store Connect (2026-11-25) / decisions | Match |
+|---|---|---|---|
+| Group | "Bello Hub Pro", one group | "Bello Hub Pro", id 22620005 | ✅ |
+| Monthly | `com.bellohub.pro.monthly`, P1M, level 1 | same id, ONE_MONTH, level 1 | ✅ |
+| Yearly | `com.bellohub.pro.yearly`, P1Y, level 1 | same id, ONE_YEAR, level 1 | ✅ |
+| Ids in the build | `BELLO_PLAN_*_PRODUCT_ID` in `Config/App.xcconfig` | same | ✅ |
+| Price (US storefront of the local store) | 14.99 / 149.99 | USD 14.99 / 149.99 (D33); BRL and EUR set in the store only | ✅ |
+| Trial, intro or promotional offers | none | none (D33, D42) | ✅ |
+| Family sharing | off | off | ✅ |
+| Display name and description | were "Bello Hub Pro (monthly)" / "(yearly)", "Unlimited client registrations, monthly." | "Monthly" / "Yearly", "Unlimited client registrations" | ✅ aligned in ST-02 |
+| Billing Grace Period | not modelled in the local store | on, 16 days | the app's grace handling is covered by the scripted store and `StoreKitSubscriptionProviderTests` |
+
+### 6. Push in the archive
+
+`aps-environment` now reads `$(APS_ENVIRONMENT)`: **production** in Release (the archive for TestFlight and the App
+Store), development only in Debug (simulator, `run-device.sh`), like App Attest. Firebase Messaging takes the APNs
+token with `apnsToken =` (type unknown), so it picks the environment from the provisioning profile.
+`scripts/check-project-settings.sh` fails if Release stops resolving to production (ENTRY-ACCOUNT-23). To confirm on
+the archive (R6): `codesign -d --entitlements :- <the .app in the .xcarchive>` shows `aps-environment = production`.
+
+### 7. Localized screenshots (en, pt-BR)
+
+`LocalizationScreenshotUITests` exists and ran for en and pt-BR in about 5 minutes (iPhone Air simulator,
+`TEST_RUNNER_SCREENSHOT_LOCALES=en,pt-BR`, `TEST_RUNNER_SCREENSHOT_DIR=<folder>`; 16 screens per language, plus the Arabic
+mirroring and double-length pseudo-language checks, which passed). Every screen passed its clipped-text audit except
+one line on Home, in both languages: the next visit's "Next up · in 31 min" ("A seguir · em 30 min") is reported clipped.
+The screenshots show it whole: the visible text says "min" and its spoken label says "minutes" (`HomeNextVisitCard`,
+`Text(verbatim:spokenAs:)`, wave 5 AX-V), and the audit measures the longer spoken label. A false positive of the test, not
+a layout bug; left to the coordinator because the test and Home are not this slice's (an exception in the test's
+`check`, or the audit filter of `AuditIssueFilter`, would fix it).
+The PNGs are raw material for the native readers and the marketing writer, not store screenshots: the store needs the
+6.9-inch iPhone size (1320 x 2868, an iPhone Pro Max simulator) with the captions ST-01 writes, per storefront language.
+Still missing for the store: the 6.9-inch captures in all 14 localizations (the same test with no locale filter on an
+iPhone Pro Max simulator, about 15 minutes), the captions, and the subscription review screenshot from the release
+candidate (R6).
+
+### 8. iPad compatibility pass (D98)
+
+`IPadCompatibilityUITests` on the existing "iPad Pro 11-inch (M5)" simulator (iPadOS 26, default set, nothing created):
+the iPhone build runs in compatibility mode as a phone-sized window. **4 of 4 green in 270 s**: sign-in (Welcome, phone
+and the development code 123456, the setup, Home), the vault opening (relaunch, Locked, unlock), the agenda (Home,
+Calendar day) and a client, both in portrait and landscape, the treatment flow (form, scripted camera, note, Finalize
+record), the paywall at the 11th client and the Plan screen from More. Screenshots of the whole screen in
+`docs/store/ipad-pass/` (900 px JPEGs, 01 to 19). Rerun on the release candidate with
+`SIM_NAME="iPad Pro 11-inch (M5)" TEST_RUNNER_IPAD_PASS_DIR=<folder> scripts/test.sh only BelloHubUITests/IPadCompatibilityUITests`.
+
+What it showed:
+
+| Seen | Where | Also on iPhone? | Done |
+|---|---|---|---|
+| The day view's hour labels broke in two lines ("12:00 A / M", "10:00 A / M") in a 12-hour locale | Calendar, day | **Yes** (the en screenshot of item 7 shows it) | **Fixed**: one line that shrinks a little when it must, as the week grid already did (`DayTimelineView`); `07-calendar-after-fix-iphone.jpg`, CalendarUITests green |
+| The window's own controls (the three dots) sit over the top-left corner of screens with no navigation bar: the Welcome preview card, the setup's progress bar, the check mark of "Record finalized" | Welcome, Setup, Treatment saved | No (an iPhone has no window controls) | Listed for the iPad release (D98 item 4) |
+| In landscape the phone-sized window keeps its portrait shape and is taller than the screen: its bottom edge goes past the screen, but the tab bar and every action stay reachable | every screen | No | System behaviour of compatibility mode; nothing to fix in v1 |
+| The treatment form shows the visit time in the iPhone's time zone (5:50 AM) and "Record finalized" in the business time zone (1:50 AM) when the two differ | Treatment flow | Yes, when the phone and the business are in different time zones | Not a layout bug: listed in the notes for the backlog (it is the case `TimeZoneNotice` exists for) |
+
+Nothing else broke: no clipped action, every sheet opened and closed, the tab bar works, the paywall shows restore and
+the legal links.
 
 ## App Store Connect record (exists, checked by the owner on 2026-11-25)
 
@@ -152,5 +314,6 @@ The other key on the account, `63C526Z998` ("AppLocalizer", Admin), belongs to a
 | Categories | primary Business, secondary Productivity |
 | Age rating | every descriptor NONE / false (expected 4+) |
 
-Still to do before the first submission: each subscription's review screenshot and review note (needs a build; the
-review note waits for the copywriter), App Privacy (no API, docs/14 item 8), app availability (owner).
+Still to do before the first submission: each subscription's review screenshot (needs the release candidate) and review
+note (drafted in "Release readiness" section 4, copywriter review at R5's end), App Privacy (no API, docs/14 item 8;
+answers re-audited by ST-02), app availability (owner), "iPhone and iPad apps on Apple Silicon Macs" off (D98, R6).

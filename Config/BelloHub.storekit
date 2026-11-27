@@ -39,8 +39,8 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Unlimited client registrations, monthly.",
-              "displayName" : "Bello Hub Pro (monthly)",
+              "description" : "Unlimited client registrations",
+              "displayName" : "Monthly",
               "locale" : "en_US"
             }
           ],
@@ -64,8 +64,8 @@
           "introductoryOffer" : null,
           "localizations" : [
             {
-              "description" : "Unlimited client registrations, yearly.",
-              "displayName" : "Bello Hub Pro (yearly)",
+              "description" : "Unlimited client registrations",
+              "displayName" : "Yearly",
               "locale" : "en_US"
             }
           ],
