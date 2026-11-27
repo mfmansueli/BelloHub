@@ -38,6 +38,7 @@ struct HomeContentView: View {
         ScrollView {
             TimelineView(.everyMinute) { context in
                 VStack(alignment: .leading, spacing: Spacing.lg) {
+                    header(now: context.date)
                     shortcuts
                     SyncNoticeBanner(showsICloud: true)
                     if viewModel.hoursFailed {
@@ -65,16 +66,10 @@ struct HomeContentView: View {
             .padding(.bottom, Spacing.lg)
         }
         .background(Palette.bg)
-        // One title pattern on every tab (owner, 2026-11-28): the greeting is the bar's large inline title, the date its
-        // subtitle, and her avatar the trailing button, where the other tabs keep their actions.
-        .navigationTitle(greeting(now: .now))
-        .navigationSubtitle(Text(verbatim: formatters.weekdayDayMonth(.now)))
-        .toolbarTitleDisplayMode(.inlineLarge)
-        .toolbar {
-            if let person = profile.profile {
-                ToolbarItem(placement: .topBarTrailing) { quickAccessButton(person) }
-            }
-        }
+        // The greeting is the page title (owner, 2026-11-28): no "Home" bar above it, so the day starts at the top.
+        // The title stays for VoiceOver's screen name and the back button of pushed screens.
+        .navigationTitle(Text("home.title"))
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)
@@ -110,13 +105,31 @@ struct HomeContentView: View {
         }
     }
 
-    // MARK: - Quick access
+    // MARK: - Header
+
+    private func header(now: Date) -> some View {
+        HStack(alignment: .top, spacing: Spacing.row) {
+            VStack(alignment: .leading, spacing: Spacing.xs) {
+                greeting(now: now)
+                    .font(Typography.screenTitle)
+                    .foregroundStyle(Palette.ink)
+                    .accessibilityAddTraits(.isHeader)
+                    .accessibilityIdentifier("home.greeting")
+                Text(verbatim: formatters.weekdayDayMonth(now))
+                    .font(Typography.body)
+                    .foregroundStyle(Palette.ink2)
+                    .accessibilityIdentifier("home.date")
+            }
+            Spacer(minLength: Spacing.sm)
+            if let person = profile.profile { quickAccessButton(person) }
+        }
+    }
 
     /// Her avatar opens the quick access sheet: profile, booking link and the settings she reaches for most. Smaller
     /// at the largest text sizes, never hidden, so the sheet is always one tap away.
     private func quickAccessButton(_ person: ProfessionalProfile) -> some View {
         Button { showsQuickAccess = true } label: {
-            Avatar(name: person.displayName, id: person.id.uuidString, size: 32)
+            Avatar(name: person.displayName, id: person.id.uuidString, size: typeSize.isAccessibilitySize ? 44 : 48)
                 .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
                 .contentShape(Circle())
         }

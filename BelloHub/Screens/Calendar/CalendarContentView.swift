@@ -28,25 +28,12 @@ struct CalendarContentView: View {
 
     private var formatters: Formatters { settings.formatters(locale: locale) }
 
-    private var monthTitle: String {
-        let style = Date.FormatStyle(locale: locale, calendar: formatters.calendar, timeZone: formatters.timeZone)
-        return viewModel.selectedDay.formatted(style.month(.wide)).capitalized(with: locale)
-    }
-
-    private var yearSubtitle: String {
-        let style = Date.FormatStyle(locale: locale, calendar: formatters.calendar, timeZone: formatters.timeZone)
-        return viewModel.selectedDay.formatted(style.year())
-    }
-
     var body: some View {
         TimelineView(.everyMinute) { context in
             screen(now: context.date)
         }
         .background(Palette.bg)
-        // One title pattern on every tab (owner, 2026-11-28): the month of the shown day is the title, as in Apple's
-        // Calendar, and the year its subtitle; the tab bar already says "Calendar".
-        .navigationTitle(Text(verbatim: monthTitle))
-        .navigationSubtitle(Text(verbatim: yearSubtitle))
+        .navigationTitle(Text("main.tab.calendar"))
         .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar { toolbar }
         .agendaSheet(item: $agendaSheet)
@@ -250,12 +237,11 @@ struct CalendarContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            Menu {
-                // In the menu with its words, so the bar keeps only icons beside the month title (owner, 2026-11-28).
-                NavigationLink(value: AgendaRoute.weekGlance) {
-                    Label { Text("weekGlance.title") } icon: { Image(icon: .calendar) }
-                }
+            // The screen's title as the visible word: a sparkle alone did not say "this week" (daily-work 2.3), and
+            // Voice Control users say what they see.
+            NavigationLink(value: AgendaRoute.weekGlance) { Text("weekGlance.title") }
                 .accessibilityIdentifier("calendar.weekGlanceButton")
+            Menu {
                 Button { agendaSheet = .blockTime(day: viewModel.selectedDay) } label: {
                     Label { Text("calendar.toolbar.blockTime") } icon: { Image(icon: .lock) }
                 }
