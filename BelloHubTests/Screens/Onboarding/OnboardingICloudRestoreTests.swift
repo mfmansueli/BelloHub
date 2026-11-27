@@ -19,7 +19,7 @@ struct OnboardingICloudRestoreTests {
 
     private struct Rig {
         let model: OnboardingViewModel
-        let repository: InMemoryClientRecordRepository
+        let repository: any ClientRecordRepository
         let box: Box
     }
 

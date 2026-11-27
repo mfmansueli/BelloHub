@@ -10,7 +10,7 @@ import Testing
 /// What Privacy and Home say about the vault's iCloud sync (D102, docs/13 flow 19).
 @Suite("ICloudSyncLines")
 struct ICloudSyncLinesTests {
-    private static let statuses: [SyncStatus] = [
+    static let statuses: [SyncStatus] = [
         .synced(TestClock.now), .syncing, .offline, .iCloudUnavailable, .iCloudFull, .error, .localOnly
     ]
 
