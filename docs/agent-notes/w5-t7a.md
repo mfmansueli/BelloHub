@@ -120,3 +120,98 @@ content, none judges health. "Set aside for a week" states what the Later button
 5. hi treatment plan toasts say *प्लान* like the subscription (*आपका प्लान सक्रिय है*); tr and ar now use the glossary's
    full term. Should hi say *ट्रीटमेंट प्लान* too?
 6. it *un'email* keeps the straight apostrophe (LANG-16 names only French); should Italian app strings use *’* as well?
+
+## Translator pass (2026-11-27)
+
+Native-lead pass over the six questions and every toast.* key of w5-toast1, w5-ts2, w5-ts3, w5-ts4 and w5-ts5 in
+the twelve hand-written localizations (es-419 and en-GB derived; en-GB overrides untouched). The English master is
+unchanged. Rules written as LANG-17 to LANG-22 and a "Toasts: one voice per language" table in docs/07 §4.5; glossary
+rows waitlist (hi), reschedule (tr note), treatment plan (note), and the new rows "mark as" and "archive";
+scripts/check-strings.py gains the LANG-17 to LANG-20 style rules, a LANG-19 context rule and a KEY_RULES list
+(LANG-21 apostrophe in fr/it toasts, LANG-22 plan toasts in hi/tr/ar). `merge-strings.py` and
+`check-strings.sh --final` pass (3268 keys). iOS evidence came from the iOS 27.2 simulator runtime's own strings.
+
+### Answers
+
+1. **hi waitlist: *प्रतीक्षा सूची*** (LANG-18). iOS uses it (7 against 2), so do the screen titles and every booking
+   page; *वेटलिस्ट* is the American "waitlist" transliterated, which Indian English does not say. Glossary fixed, and the
+   four app keys that said *वेटलिस्ट* follow (catalog.sample.tile.waitlist, weekGlance.tile.waitlist,
+   home.today.waitlist, cancelPolicy.cancel.allow.subtitle). The legal texts in force keep *वेटलिस्ट* until their next
+   version; docs/store/hi.md (marketing writer) says *वेटलिस्ट* twice.
+2. **One "Mark as" verb per language, iOS's** (LANG-17): iOS Mail says *पठित के रूप में चिह्नित करें* and *تمييز
+   كمقروءة*. hi buttons *<state> के रूप में चिह्नित करें*, toasts *<state> के रूप में चिह्नित* / *… चिह्नित नहीं हो सका*
+   (never *मार्क*); ar buttons *تمييز كـ…*, toasts *تم التمييز كـ…* / *تعذّر التمييز كـ…* (never *تعليم / وضع علامة /
+   تحديد كـ*). The buttons follow, so toast and button match: appointment.action.complete,
+   appointment.reminder.sheConfirmed, followUpQueue.action.finish, followUpQueue.delivery.marked,
+   alerts.activity.allSeen, alerts.mailbox.handled, alerts.mailbox.request.matched, sessionPlan.finish,
+   sessionPlan.allDone.message, incident.followUp.detailNoAlerts (ar), noShowMark.confirm / .unavailable /
+   .unavailable.closed (hi). ar no-show stays *تسجيل عدم الحضور* (registering, not marking).
+3. **tr keep *Randevu taşındı*.** It is the verb of the button *Randevuyu taşı* (rescheduleRequest.accept) and of the
+   policy texts; *ertelendi* says "postponed" and a moved visit can be earlier. *Ertele* stays the reschedule action
+   (glossary note, docs/07 smaller decisions).
+4. **de: never a bare *Konnte nicht*** (LANG-20). iOS German has 337 "<Objekt> konnte nicht …", 736 "<Vorgang>
+   fehlgeschlagen" and 8 subjectless ones. Each failure names its object or its action (table below).
+5. **hi yes, *ट्रीटमेंट प्लान*** in the plan toasts (LANG-22), as tr and ar: *आपका प्लान सक्रिय है* is the subscription.
+6. **it yes, *’*** in app strings (LANG-21): iOS's Italian writes it about 30,000 times against 300. Applied to every it
+   value of the five batches; older strings change when touched (a straight quote used as quotation marks must not
+   become *’*); booking pages and legal keep *'*.
+
+### Changes per language (before -> after)
+
+| Language | Key | Before | After | Rule |
+|---|---|---|---|---|
+| pt-BR | toast.visitForm.reminderTomorrow | Lembrete para amanhã criado | Lembrete criado para amanhã | word order |
+| pt-BR | toast.quickAccess.onlineFailed | ... colocar sua página no ar | ... colocar sua página de agendamento no ar | glossary booking page, as the English |
+| pt-PT | toast.visit.keptTime | Mantido no horário atual | Mantém-se no horário atual | no agreement with marcação needed |
+| pt-PT | toast.visitForm.reminderTomorrow | Lembrete para amanhã criado | Lembrete criado para amanhã | word order |
+| pt-PT | toast.quickAccess.onlineFailed | ... pôr a sua página online | ... pôr a sua página de marcações online | glossary |
+| es-MX, es | toast.visitForm.reminderTomorrow | Recordatorio para mañana listo | Recordatorio programado para mañana | *listo* read as a form being done |
+| es-MX | toast.quickAccess.onlineFailed | ... en línea tu página | ... en línea tu página de reservas | glossary |
+| es | toast.quickAccess.onlineFailed | ... en línea tu página | ... en línea tu página de reservas | glossary |
+| it | toast.visitForm.planLinkFailed | Salvata · impossibile collegarla al piano | Salvata · impossibile aggiungerla al piano | the English says add |
+| it | toast.alerts.answered | Spostata tra le richieste risposte | Spostata tra le richieste a cui hai risposto | *richieste risposte* is not Italian; matches the section |
+| it | toast.quickAccess.onlineFailed | ... la tua pagina | ... la tua pagina di prenotazione | glossary |
+| it | 14 values (un'email, all'orario, d'attesa, l'attestato, un'app, dell'esportazione, Quell'orario, l'appuntamento) | ' | ’ | LANG-21 |
+| fr | toast.visit.keptTime | Gardé à l’heure actuelle | Horaire maintenu | *l’heure actuelle* is "now" |
+| fr | toast.visitForm.draftKept | Brouillon gardé | Brouillon conservé | the natural verb for a draft |
+| fr | toast.alerts.answered | Déplacée dans les demandes traitées | Déplacée dans les demandes auxquelles vous avez répondu | *traité* is "handled" (toast.alerts.handled); matches the section title |
+| fr | toast.quickAccess.onlineFailed | ... votre page en ligne | ... votre page de réservation en ligne | glossary |
+| de | toast.noShow.countReset | Zähler auf null | Zähler steht wieder auf null | a result, not a label |
+| de | toast.visit.pageAdding | ...hinzugefügt … | ...hinzugefügt… | one ellipsis form, as catalog.sample.toast.working and iOS |
+| de | toast.visitForm.reuseFailed, toast.clients.optionFailed | Konnte nicht für das nächste Mal gespeichert werden | Speichern für das nächste Mal fehlgeschlagen | LANG-20 |
+| de | toast.visitForm.planLinkFailed | Gespeichert · konnte nicht zum Plan hinzugefügt werden | Gespeichert · nicht zum Plan hinzugefügt | LANG-20 (outcome after the ·) |
+| de | toast.visit.pageFailed | Konnte nicht zu deiner Buchungsseite hinzugefügt werden | Termin konnte nicht zur Buchungsseite hinzugefügt werden | LANG-20 |
+| de | toast.followUps.saveFailed | Konnte nicht als gesendet markiert werden | Markieren als gesendet fehlgeschlagen | LANG-20 |
+| de | toast.followUps.doneFailed, toast.alerts.handleFailed | Konnte nicht als erledigt markiert werden | Markieren als erledigt fehlgeschlagen | LANG-20 |
+| de | toast.waitlist.removeFailed | Konnte nicht von der Warteliste entfernt werden | Person konnte nicht von der Warteliste entfernt werden | LANG-20, §4.3 *die Person* |
+| de | toast.alerts.removeFailed | Konnte nicht entfernt werden | Entfernen fehlgeschlagen | LANG-20 |
+| de | toast.alerts.attachFailed | Konnte nicht zur Akte hinzugefügt werden | Hinzufügen zur Akte fehlgeschlagen | LANG-20 |
+| tr | toast.visitForm.photoBack | Fotoğraf geri geldi | Fotoğraf geri getirildi | pairs with *geri getirilemedi* |
+| tr | toast.visitForm.reuseSaved | Bir dahaki sefere kaydedildi | Bir dahaki sefer için kaydedildi | *sefere* read "saved next time" |
+| tr | toast.visitForm.reuseFailed, toast.clients.optionFailed | Bir dahaki sefere kaydedilemedi | Bir dahaki sefer için kaydedilemedi | same |
+| id | toast.visit.keptTime | Tetap di waktu sekarang | Tetap di jam semula | *waktu sekarang* is "now" |
+| id | toast.visitForm.draftKept | Draf disimpan | Draf tetap disimpan | kept, not saved |
+| id | toast.alerts.answered | Dipindah ke ... | Dipindahkan ke ... | the standard form |
+| id | toast.availability.hoursSavedVisitsStay | Jam tersimpan · janji tetap ada | Jam kerja tersimpan · janji temu tetap ada | glossary (jam kerja, janji temu) |
+| id | toast.services.deletedVisitsStay | Layanan dihapus · janji tetap ada | Layanan dihapus · janji temu tetap ada | glossary |
+| id | toast.clientWhatsApp.hidden | ... dari halaman | ... dari halamanmu | "your page" |
+| hi | 9 mark toasts + 13 buttons/lines | ... चिह्नित किया गया / मार्क किया गया | <state> के रूप में चिह्नित | LANG-17 |
+| hi | toast.plan.saved / saveFailed / finished / stopped / resumed, toast.visitForm.planLinkFailed | प्लान ... | ट्रीटमेंट प्लान ... | LANG-22 |
+| hi | 4 waitlist keys (above) | वेटलिस्ट | प्रतीक्षा सूची | LANG-18 |
+| hi | toast.clients.archived, toast.personalization.archived | संग्रहित किया गया / आर्काइव हो गया | आर्काइव किया गया | LANG-19, same English same words |
+| hi | clients.filter.archived, clientProfile.chip.archived, clientMerge.archived, export.csv.archived, personalization.archived | संग्रहित / संग्रहीत / आर्काइव की गईं | आर्काइव में | LANG-19 (the last also had a feminine agreement with the masculine विकल्प) |
+| hi | clientEdit.archive.title / .confirm / .dialogTitle, clients.noMatches.showArchived, personalization.archived.footer | संग्रहित करें ... | आर्काइव करें / आर्काइव में देखें / आर्काइव किए गए विकल्प | LANG-19 |
+| hi | toast.visit.keptTime | मौजूदा समय पर रखा गया | समय वही रखा गया | *मौजूदा समय* is "now" |
+| hi | toast.clients.pickFromList | जोड़ दिया गया · ... | जोड़ा गया · ... | the short form of T1/T2 |
+| ar | 10 mark toasts + 9 buttons/lines | تم التعليم / التحديد / وضع علامة | تم التمييز كـ… / تمييز كـ… | LANG-17 |
+| ar | toast.visit.keptTime | بقي في الوقت الحالي | بقي الموعد في وقته | *الوقت الحالي* is "now" |
+| ar | toast.alerts.kept | تم الاحتفاظ في السجل | تم الاحتفاظ به في السجل | the verb needs its object |
+| ar | clientRecord.documents.portfolio.note | التي تحددينها واحدة واحدة | التي يتم تحديدها واحدةً تلو الأخرى | COPY-01 slip (feminine second person) found on the way; the COPY-01 verb list does not see *تحددين* with a suffix |
+
+### Uncertain or for the owner
+
+- de *Markieren als gesendet / erledigt fehlgeschlagen* is the iOS pattern but reads technical; the alternative was a
+  named object (*Nachfrage konnte nicht …*, 50+ characters, two lines). Kept short; easy to revisit.
+- hi buttons now carry *के रूप में* (*पूरा हुआ के रूप में चिह्नित करें*, 32 characters; alerts.activity.allSeen 39): check
+  on the device at the largest text size that no button truncates (they should wrap).
+- Legal hi (privacy policy 2026-11) and docs/store/hi.md still say *वेटलिस्ट*: next legal version / marketing writer.
