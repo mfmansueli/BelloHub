@@ -103,7 +103,14 @@ w5-axa.md (the audit's deferred rules), w5-axf1.md. Nothing pushed or deployed.
 ## Test runs
 
 - `scripts/test.sh fast` (at 0791f963): 3405 passed, 0 failed (test-Fast-20261127-024756).
-- `scripts/test.sh only` AccessibilityAuditRulesTests, CalendarUITests, HomeUITests, InboxUITests: running.
+- `scripts/test.sh only` AccessibilityAuditRulesTests, CalendarUITests, HomeUITests, InboxUITests (at 0791f963): the
+  runner did not start ("Timed out waiting for AX loaded notification", environment); not rerun with Inbox.
+- `scripts/test.sh fast` after the AX-F2 merge and the Clients rotors (c51d07e6 and its test fix): 3412 passed, 0 failed
+  (test-Fast-20261127-041737).
+- `scripts/test.sh only` AccessibilityAuditRulesTests, CalendarUITests, HomeUITests, ClientsUITests (same head):
+  44 passed, 0 failed (test-Full-20261127-043447).
+- `scripts/test.sh fast` after merging flow-completeness again (TS-06, T7b, AX-M; f1ca1492): 3433 passed, 0 failed
+  (test-Fast-20261127-044922).
 
 ## Left
 
