@@ -1,7 +1,7 @@
 # App Store metadata: English (U.S.) (`en`)
 
 App Store Connect localization: **English (U.S.)**. Markets: United States (wave 1, D65); fallback for every storefront without its own localization. This is the master of every other file.
-Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
+Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), the English master every other localization is adapted from.
 State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
 backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
