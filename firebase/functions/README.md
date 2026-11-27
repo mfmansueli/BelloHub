@@ -22,7 +22,7 @@ src/
   triggers/ jobs/   onBookingWritten / onInboxItemCreated handlers, cleanupJob steps, sendReminders
 test/
   unit/             pure code, no emulator (715 tests, ~4 s)
-  rules/            firestore.rules, storage.rules and the deny-all production rules (@firebase/rules-unit-testing)
+  rules/            firestore.rules and storage.rules (@firebase/rules-unit-testing)
   integration/      every use case against the Firestore, Auth and Storage emulators, with a fixed clock and fakes
   transport/        the deployed entry points through the Functions emulator (callable protocol)
   fixtures/         rules.fixture.json, generated from the iOS Swift rule types (../scripts/rules-fixtures/generate.sh)

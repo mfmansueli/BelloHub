@@ -76,7 +76,7 @@ if [[ -n "$missing" ]]; then
 fi
 echo "test plans name only tests that exist"
 
-# Each configuration talks to one Firebase project, never the production placeholder (D78, LP-01).
+# Debug and Release talk to the same Firebase project, bello-hub (D106, LP-01/LP-07).
 "$root/scripts/check-backend-config.sh" > /dev/null
 echo "the per-configuration backend is consistent"
 
