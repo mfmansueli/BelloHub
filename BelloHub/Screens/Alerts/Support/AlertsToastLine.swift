@@ -50,7 +50,8 @@ enum AlertsToastLine: Equatable, Sendable {
         case .removed: LocalizedStringResource("toast.alerts.removed", defaultValue: "Removed")
         case .removeFailed: LocalizedStringResource("toast.alerts.removeFailed", defaultValue: "Couldn't remove it")
         case .attached: LocalizedStringResource("toast.alerts.attached", defaultValue: "Added to the record")
-        case .attachFailed: LocalizedStringResource("toast.alerts.attachFailed", defaultValue: "Couldn't add it to the record")
+        case .attachFailed:
+            LocalizedStringResource("toast.alerts.attachFailed", defaultValue: "Couldn't add it to the record")
         }
     }
 }

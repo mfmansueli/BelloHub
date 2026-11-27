@@ -71,7 +71,20 @@ F1); backlog R2-02. Nothing pushed or deployed.
 
 ## Test runs
 
-- (filled in below as they finish)
+- `scripts/test.sh fast` after the first merge (9ccd67cf): 3389 passed; four SwiftLint warnings of mine fixed in 231e71dc.
+- `scripts/test.sh only` (one run): WeekBlockGeometry, CalendarDayLayout, CalendarVisitStyle, NotificationSettingsService,
+  HomeViewModel suites, CalendarUITests, HomeUITests, AppointmentUITests (running late), HomeAuditUITests and
+  CalendarAuditUITests at the default size: 62 passed, 2 failed:
+  - the new week-block UI test read 23.99999 pt (floating point): it now allows half a point, as the audit allows 1 pt
+    (fixed in the next commit). Its two reruns could not start: "the test runner failed to initialize for UI testing
+    (Timed out waiting for AX loaded notification)", a simulator problem while other worktrees were building; not rerun
+    again so the Mac stays free. The coordinator's run will show it.
+  - CalendarAuditUITests at the default size: the week audit passed with F1-02 out of the baseline (the reach check sees
+    the 24 pt blocks); then the reschedule step's long press found no menu: "Computed hit point {-1, -1} after
+    scrolling to visible" for the day's first visit after the walk swiped up (run at 02:20 local; the walk's
+    `auditReschedule` scrolls by `isHittable`). A walk problem in AX-A's suite, not the screen; for the coordinator.
+- After merging flow-completeness again (22a613ba, T7a): `fast` 3389 passed; three line-length warnings the T7a merge
+  brought into Alerts, FollowUps and Records fixed (line wraps only); `check-strings.sh --final` passed; SwiftLint clean.
 
 ## Left
 
