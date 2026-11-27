@@ -42,7 +42,7 @@ struct LockCoverPresenter<Content: View>: UIViewRepresentable {
 
     /// A view with no size that knows when it reaches the app's window.
     final class Anchor: UIView {
-        var onMoveToWindow: (() -> Void)?
+        var onMoveToWindow: (@MainActor () -> Void)?
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
