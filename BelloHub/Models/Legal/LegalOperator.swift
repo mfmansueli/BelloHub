@@ -10,9 +10,10 @@
 /// settings live in xcconfig) or a second, synced copy of the file. `scripts/check-legal-status.py`, which
 /// `scripts/test.sh` runs before every test run, fails as soon as the two differ, so the JSON stays the one place to
 /// change them.
-/// Owner's decision of 2026-11-25: the same operator as Cue Studio.
+/// Owner's decision of 2026-11-25: the same operator as Cue Studio. The postal address is the owner's of 2026-11-27
+/// (D105, superseding D84's "Italia"), which the German and Austrian legal notice (Impressum) needs in full.
 enum LegalOperator {
     static let name = "Appolium Labs (Iago Xavier de Lima)"
     static let email = "appolium.labs@gmail.com"
-    static let address = "Italia"
+    static let address = "Via Venasca 25, 10139 Torino (TO), Italia"
 }

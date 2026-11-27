@@ -39,7 +39,8 @@ In order of what unblocks the most. Times are for one person who already has the
    `~/.appstoreconnect/private_keys/` on this Mac (create the folder; never put it in the repository) and tell Claude
    Code the **Key ID** and the **Issuer ID** shown on that page. (H14)
 4. ✅ **Who runs Bello Hub, for the legal texts (done 2026-11-25).** You decided: the same operator as Cue Studio,
-   *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`, `Italia` (`Config/Legal/operator.json`). The web
+   *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`, `Via Venasca 25, 10139 Torino (TO), Italia` (the
+   full postal address since 2026-11-27, D105; `Config/Legal/operator.json`). The web
    pages and the app fill their legal texts from it; the same e-mail is the support address and the `Reply-To` while
    bellohub.app receives no mail (D64). The EU trader declaration (item 7) uses the same data. (H17-operator)
 5. **A Cloudflare API token (👤, 5 min).** Lets Claude Code give bellohub.app a mailbox of its own (Cloudflare Email
@@ -309,7 +310,8 @@ opening a market is your call. Waves: `16-MARKETS.md` §2; update the "Market re
 
 ### H17-operator · Who runs Bello Hub (legal texts)
 ✅ **Done (2026-11-25).** `Config/Legal/operator.json` = *Appolium Labs (Iago Xavier de Lima)*, `appolium.labs@gmail.com`,
-`Italia` (owner: the same as Cue Studio). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
+`Italia` (owner: the same as Cue Studio; since 2026-11-27 the full postal address `Via Venasca 25, 10139 Torino (TO),
+Italia`, D105, which the German and Austrian Impressum needs). The web build fills `{{OPERATOR_*}}` from it and `npm run build` now runs with
 `BELLO_STRICT_LEGAL=1`, so a missing value fails the build. The app fills its terms and privacy policy from
 `LegalOperator`, which `scripts/check-legal-status.py` (run before every `scripts/test.sh`) keeps equal to the JSON, with `{{WEB_BASE_URL}}` from the build and
 `{{EFFECTIVE_DATE}}` by the web's rule; `LegalTextValuesTests` fills every bundled notice and finds nothing pending.
