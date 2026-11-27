@@ -51,6 +51,22 @@ final class ICloudSyncUITests: XCTestCase {
         XCTAssertTrue(row.label.contains("Offline"), row.label)
     }
 
+    /// ENTRY-05 with sync on: a known account on an empty iPhone waits for its records from iCloud (the arrival and
+    /// "Open my workspace" are `OnboardingICloudRestoreTests`); signed out of iCloud, only the backup way is offered.
+    func testAReturningProfessionalWaitsForHerRecordsFromICloud() {
+        let app = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning"])
+        app.createAccount()
+        XCTAssertTrue(app.element("onboarding.welcomeBack").waitForExistence(timeout: 10))
+        XCTAssertTrue(app.element("onboarding.welcomeBack.looking").waitForExistence(timeout: 5))
+        XCTAssertTrue(app.element("onboarding.welcomeBack").label.contains("iCloud"))
+
+        let signedOut = XCUIApplication.launchedForUITests(arguments: ["-uiOnline", "returning", "-uiSync", "signedOut"])
+        signedOut.createAccount()
+        XCTAssertTrue(signedOut.element("onboarding.welcomeBack").waitForExistence(timeout: 10))
+        XCTAssertFalse(signedOut.element("onboarding.welcomeBack.looking").exists)
+        XCTAssertTrue(signedOut.element("onboarding.welcomeBack.restoreLink").exists)
+    }
+
     // MARK: - Helpers
 
     private func openPrivacyICloudRow(_ app: XCUIApplication) -> XCUIElement {
