@@ -50,6 +50,9 @@ final class MoreAuditUITests: XCTestCase {
         XCTAssertTrue(scrollTo(app.buttons["tags.newButton"], in: app), "\(tag) tags")
         try audit(app, "\(tag) tags")
 
+        // At AX5 in Arabic the last row came to rest under the tab bar, half off the screen, where it has no point to
+        // tap (AUD-1 run 2026-11-27): bring it up into the screen first.
+        app.bringIntoView(app.buttons["tags.newButton"])
         app.tapButton("tags.newButton")
         XCTAssertTrue(app.textFields["tagEditor.nameField"].waitForExistence(timeout: 5), "\(tag) tag sheet")
         try audit(app, "\(tag) tag sheet")
