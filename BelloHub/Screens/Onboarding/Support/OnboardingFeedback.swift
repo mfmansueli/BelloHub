@@ -44,17 +44,17 @@ enum OnboardingFeedback: CaseIterable, Equatable {
     private var resource: LocalizedStringResource {
         switch self {
         case .servicesTakenOff:
-            LocalizedStringResource("toast.onboarding.servicesTakenOff", defaultValue: "Its services were taken off")
+            LocalizedStringResource("toast.onboarding.servicesTakenOff", defaultValue: "Services removed with it")
         case .serviceRemoved:
             LocalizedStringResource("toast.onboarding.serviceRemoved", defaultValue: "Service removed")
-        case .putBack: LocalizedStringResource("toast.onboarding.putBack", defaultValue: "Put back")
+        case .putBack: LocalizedStringResource("toast.onboarding.putBack", defaultValue: "Restored")
         case .serviceNotAdded:
-            LocalizedStringResource("toast.onboarding.serviceNotAdded", defaultValue: "Couldn't add this service")
+            LocalizedStringResource("toast.onboarding.serviceNotAdded", defaultValue: "Couldn't add the service")
         case .finishFailed:
-            LocalizedStringResource("toast.onboarding.finishFailed", defaultValue: "Couldn't finish setting up")
+            LocalizedStringResource("toast.onboarding.finishFailed", defaultValue: "Couldn't finish the setup")
         case .bookingSetupNotSaved:
             LocalizedStringResource(
-                "toast.onboarding.bookingSetupNotSaved", defaultValue: "Some booking page details weren't saved"
+                "toast.onboarding.bookingSetupNotSaved", defaultValue: "Couldn't save your booking page details"
             )
         }
     }

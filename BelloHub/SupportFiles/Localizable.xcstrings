@@ -251807,13 +251807,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modification n'a pas encore été envoyée. Vous déconnecter maintenant la supprime."
+                  "value" : "%lld modification n’a pas encore été envoyée. Vous déconnecter maintenant la supprime."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld modifications n'ont pas encore été envoyées. Vous déconnecter maintenant les supprime."
+                  "value" : "%lld modifications n’ont pas encore été envoyées. Vous déconnecter maintenant les supprime."
                 }
               }
             }
@@ -267632,85 +267632,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لم تُحفظ بعض تفاصيل صفحة الحجز"
+            "value" : "تعذّر حفظ تفاصيل صفحة الحجز"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Einige Angaben der Buchungsseite wurden nicht gespeichert"
+            "value" : "Angaben der Buchungsseite konnten nicht gespeichert werden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Some booking page details weren't saved"
+            "value" : "Couldn't save your booking page details"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Some booking page details weren't saved"
+            "value" : "Couldn't save your booking page details"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos datos de la página de reservas no se han guardado"
+            "value" : "No se han podido guardar los datos de tu página de reservas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos datos de la página de reservas no se guardaron"
+            "value" : "No se pudieron guardar los datos de tu página de reservas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algunos datos de la página de reservas no se guardaron"
+            "value" : "No se pudieron guardar los datos de tu página de reservas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Certaines infos de la page de réservation n'ont pas été enregistrées"
+            "value" : "Impossible d’enregistrer les infos de votre page de réservation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "बुकिंग पेज की कुछ जानकारी सहेजी नहीं गई"
+            "value" : "बुकिंग पेज की जानकारी सहेजी नहीं जा सकी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beberapa detail halaman pemesanan tidak tersimpan"
+            "value" : "Detail halaman pemesanan kamu tidak bisa disimpan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alcuni dati della pagina di prenotazione non sono stati salvati"
+            "value" : "Impossibile salvare i dati della pagina di prenotazione"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alguns dados da página de agendamento não foram salvos"
+            "value" : "Não foi possível salvar os dados da página de agendamento"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Alguns dados da página de marcações não foram guardados"
+            "value" : "Não foi possível guardar os dados da página de marcações"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Randevu sayfasının bazı bilgileri kaydedilmedi"
+            "value" : "Randevu sayfanızın bilgileri kaydedilemedi"
           }
         }
       }
@@ -267734,13 +267734,13 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't finish setting up"
+            "value" : "Couldn't finish the setup"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't finish setting up"
+            "value" : "Couldn't finish the setup"
           }
         },
         "es" : {
@@ -267824,31 +267824,31 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Put back"
+            "value" : "Restored"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Put back"
+            "value" : "Restored"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restablecido"
+            "value" : "Restaurado"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restablecido"
+            "value" : "Restaurado"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Restablecido"
+            "value" : "Restaurado"
           }
         },
         "fr" : {
@@ -267860,13 +267860,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "वापस लगाया गया"
+            "value" : "वापस लाया गया"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dikembalikan"
+            "value" : "Dipulihkan"
           }
         },
         "it" : {
@@ -267878,7 +267878,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Recolocado"
+            "value" : "Restaurado"
           }
         },
         "pt-PT" : {
@@ -267890,7 +267890,7 @@
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Geri alındı"
+            "value" : "Geri yüklendi"
           }
         }
       }
@@ -267902,7 +267902,7 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "تعذّرت إضافة هذه الخدمة"
+            "value" : "تعذّرت إضافة الخدمة"
           }
         },
         "de" : {
@@ -267914,73 +267914,73 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Couldn't add this service"
+            "value" : "Couldn't add the service"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Couldn't add this service"
+            "value" : "Couldn't add the service"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se ha podido añadir este servicio"
+            "value" : "No se ha podido añadir el servicio"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo agregar este servicio"
+            "value" : "No se pudo agregar el servicio"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No se pudo agregar este servicio"
+            "value" : "No se pudo agregar el servicio"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossible d'ajouter cette prestation"
+            "value" : "Impossible d’ajouter la prestation"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "यह सेवा जोड़ी नहीं जा सकी"
+            "value" : "सेवा जोड़ी नहीं जा सकी"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layanan ini tidak bisa ditambahkan"
+            "value" : "Layanan tidak bisa ditambahkan"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Impossibile aggiungere questo servizio"
+            "value" : "Impossibile aggiungere il servizio"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível adicionar este serviço"
+            "value" : "Não foi possível adicionar o serviço"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não foi possível adicionar este serviço"
+            "value" : "Não foi possível adicionar o serviço"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu hizmet eklenemedi"
+            "value" : "Hizmet eklenemedi"
           }
         }
       }
@@ -268082,85 +268082,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "أُزيلت خدمات هذه المهنة أيضًا"
+            "value" : "أُزيلت خدماتها معها"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die zugehörigen Leistungen wurden entfernt"
+            "value" : "Leistungen mit entfernt"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Its services were taken off"
+            "value" : "Services removed with it"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Its services were taken off"
+            "value" : "Services removed with it"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se han quitado los servicios de esa profesión"
+            "value" : "Servicios quitados también"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se quitaron los servicios de esa profesión"
+            "value" : "Servicios quitados también"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Se quitaron los servicios de esa profesión"
+            "value" : "Servicios quitados también"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les prestations de ce métier ont été retirées"
+            "value" : "Prestations retirées aussi"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "इस पेशे की सेवाएँ भी हटा दी गईं"
+            "value" : "इसकी सेवाएँ भी हटाई गईं"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Layanan profesi ini ikut dihapus"
+            "value" : "Layanannya ikut dihapus"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "I servizi di questa professione sono stati tolti"
+            "value" : "Servizi rimossi insieme"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os serviços dessa profissão foram retirados"
+            "value" : "Serviços removidos junto"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os serviços desta profissão foram retirados"
+            "value" : "Serviços removidos também"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bu mesleğin hizmetleri kaldırıldı"
+            "value" : "Hizmetleri de kaldırıldı"
           }
         }
       }
@@ -271952,85 +271952,85 @@
         "ar" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "لا يزال فتح السجلات متعذّرًا"
+            "value" : "تعذّر فتح السجلات"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Akten lassen sich noch nicht öffnen"
+            "value" : "Akten konnten nicht geöffnet werden"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Still can't open your records"
+            "value" : "Couldn't open your records"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Still can't open your records"
+            "value" : "Couldn't open your records"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se pueden abrir tus fichas"
+            "value" : "No se han podido abrir tus fichas"
           }
         },
         "es-419" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se pueden abrir tus fichas"
+            "value" : "No se pudieron abrir tus fichas"
           }
         },
         "es-MX" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aún no se pueden abrir tus fichas"
+            "value" : "No se pudieron abrir tus fichas"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toujours impossible d'ouvrir vos dossiers"
+            "value" : "Impossible d’ouvrir vos dossiers"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "रिकॉर्ड अब भी नहीं खुल रहे"
+            "value" : "रिकॉर्ड नहीं खुल सके"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Berkas klien masih belum bisa dibuka"
+            "value" : "Berkas klien tidak bisa dibuka"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ancora impossibile aprire le schede"
+            "value" : "Impossibile aprire le schede"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não foi possível abrir as fichas"
+            "value" : "Não foi possível abrir as fichas"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não foi possível abrir as fichas"
+            "value" : "Não foi possível abrir as fichas"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Müşteri dosyaları hâlâ açılamıyor"
+            "value" : "Müşteri dosyaları açılamadı"
           }
         }
       }

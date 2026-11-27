@@ -39,7 +39,7 @@ over Welcome.
 | Cold launch, set-up workspace | Locked, Face ID by itself (`RootViewModel.start`, `AppLockService.prepareForLaunch`) | yes | ✅ | |
 | Cold launch, setup not finished | keys prepared again; Setup resumes at its step (`OnboardingProgressStore`) | yes | 🔧 e89f868 | Missing key + clients: Locked with restore |
 | Back after the grace period | Locked (`sceneDidReturn`) | yes | ✅ | Never during the setup (57df4ae) |
-| Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) · 🔧 w5-ts6: a Try again that still fails says "Still can't open your records", a mail link no app takes "Couldn't open a mail app" (E12, E13) |
+| Vault cannot open | 1.12 Storage unavailable: Try again, Write to support | yes | 🔧 31d284c2 | Try again reopens the vault; the support address is shown too (ENTRY-08) · 🔧 w5-ts6: a Try again that still fails says "Couldn't open your records", a mail link no app takes "Couldn't open a mail app" (E12, E13) |
 | Server refuses her token | "Sign in again" sheet (Apple button, Not now = 15 min) | yes | 🔧 ce4dbaa | 🔧 w5-ts6: "Signed in again" toast once the sheet closes (E14) |
 | Another Apple ID signs in | Other workspace | yes | 🔧 d28d767 | |
 | Reinstall, or new iPhone without a backup | Setup from zero; About you says welcome back when the server knows the account, where her records are and how to restore; her address is kept | yes | 🔧 451219dd | ENTRY-05; two-iPhone case: device check |

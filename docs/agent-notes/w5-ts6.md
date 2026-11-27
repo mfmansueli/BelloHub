@@ -9,11 +9,11 @@ backlog). Owned: Screens/Main, Welcome, SignIn, Onboarding, Shared/AppleSignIn, 
 | Row | What | Where |
 |---|---|---|
 | E04 | Send again: "Code sent again" (done); a failure stays the inline error. `resendAsync` for tests | SignIn/SignInViewModel |
-| E07 | A profession turned off that drops service picks: "Its services were taken off" + Undo (the draft as it was; after another change, the profession and the dropped picks still offered) | OnboardingViewModel.toggle |
+| E07 | A profession turned off that drops service picks: "Services removed with it" + Undo (the draft as it was; after another change, the profession and the dropped picks still offered) | OnboardingViewModel.toggle |
 | E09 | A refused custom service: the sheet stays open, problem toast over it (`onAdd` returns Bool; sheet is a toast host) | CustomServiceSheet, ServicesStepView |
-| E10 | Remove her own service: "Service removed" + Undo (back at its index); Undo announced "Put back" | OnboardingViewModel |
+| E10 | Remove her own service: "Service removed" + Undo (back at its index); Undo announced "Restored" | OnboardingViewModel |
 | E11 | Go to Home failure: problem toast + Try again (inline notice kept). Booking-page part (WhatsApp, address) that did not save, swallowed before: a toast on Home with Open (More, Booking page), carried by `RootViewModel.noteBookingSetupNotSaved` / `takeBookingSetupNotice` across the stage change that clears toasts | OnboardingViewModel(+BookingSetup), RootViewModel, RootView |
-| E12 | Storage unavailable Try again that fails: "Still can't open your records" (`onRetry` returns whether the vault opened) | StorageUnavailableView, RootView |
+| E12 | Storage unavailable Try again that fails: "Couldn't open your records" (`onRetry` returns whether the vault opened) | StorageUnavailableView, RootView |
 | E13 | Write to support with no mail app: problem toast; one owner `SupportContact.mailFailedText`, reusing TS-05's key `toast.locked.mailFailed` (Locked uses it too) | Models/Common/SupportContact |
 | E14 | Sign in again: "Signed in again" via `showOnReturn`; the sheet is a toast host | Main/Support/SessionExpiredSheet |
 | E16 | Sign-out dialogs (Account, Locked) add "N changes haven't been sent yet. Signing out now deletes them." (plural) when her queued changes have not reached the server. `OutboundQueue.unsentChangeCount(userID:)` reads the live queue, or the saved one while locked (the queue stops at lock); `OutboundAction.Kind.isHerChange` leaves out device bookkeeping (push token register/unregister, registration reservations); words in `Models/Account/SignOutWarning` | Managers/Inbox/OutboundQueue, BookingSyncService, Locked, Account |
@@ -62,15 +62,19 @@ Rows with no toast by the plan (E01, E02, E03, E05, E06, E08, E15, E17) are unch
 
 ## Keys for the copywriter
 
-Added (batch Config/Locale/strings/w5-ts6.json, English drafted, 12 localizations hand-written, needs_review):
+Added (batch Config/Locale/strings/w5-ts6.json, English drafted after T7a's voice rules (docs/agent-notes/w5-t7a.md:
+done = thing + participle, problem = "Couldn't <verb> <object>", "your booking page", fr typographic apostrophe), 12
+localizations hand-written, needs_review):
 - toast.signIn.codeSentAgain "Code sent again"
-- toast.storage.stillClosed "Still can't open your records"
+- toast.storage.stillClosed "Couldn't open your records"
 - toast.session.signedInAgain "Signed in again"
-- signOut.unsentChanges (plural) "%lld changes haven't been sent yet. Signing out now deletes them." (dialog line)
-- toast.onboarding.servicesTakenOff "Its services were taken off", .serviceRemoved "Service removed", .putBack "Put
-  back" (VoiceOver only), .serviceNotAdded "Couldn't add this service", .finishFailed "Couldn't finish setting up",
-  .bookingSetupNotSaved "Some booking page details weren't saved"
+- signOut.unsentChanges (plural) one "%lld change hasn't been sent yet. Signing out now deletes it." / other "%lld
+  changes haven't been sent yet. Signing out now deletes them." (a dialog line, not a toast)
+- toast.onboarding.servicesTakenOff "Services removed with it", .serviceRemoved "Service removed", .putBack "Restored"
+  (VoiceOver only), .serviceNotAdded "Couldn't add the service", .finishFailed "Couldn't finish the setup",
+  .bookingSetupNotSaved "Couldn't save your booking page details"
 
-Changed: none (`toast.locked.mailFailed` is reused, its text unchanged). Removed: none.
+Changed: none (`toast.locked.mailFailed` "Couldn't open a mail app" is reused by Storage unavailable, its text
+unchanged). Removed: none.
 
 ## Test runs
