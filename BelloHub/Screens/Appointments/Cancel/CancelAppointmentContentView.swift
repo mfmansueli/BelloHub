@@ -96,9 +96,6 @@ struct CancelAppointmentContentView: View {
 
     private func who(_ visit: VisitContext) -> some View {
         let name = firstName(visit.client)
-        let clientTitle = LocalizedStringResource("cancelAppointment.who.client", defaultValue: "\(name) is canceling")
-            .resolved(in: locale)
-        let clientDetail = LocalizedStringResource("cancelAppointment.who.client.detail").resolved(in: locale)
         return VStack(alignment: .leading, spacing: Spacing.sm) {
             Text("cancelAppointment.who")
                 .font(Typography.metaStrong).foregroundStyle(Palette.ink2)
@@ -109,11 +106,12 @@ struct CancelAppointmentContentView: View {
                 isSelected: viewModel.cancelledBy == .professional, identifier: "cancelAppointment.who.professional"
             ) { viewModel.cancelledBy = .professional }
             ChoiceCard(
-                title: clientTitle, subtitle: clientDetail,
+                title: Text(spoken: LocalizedStringResource(
+                    "cancelAppointment.who.client", defaultValue: "\(name) is canceling"
+                ), locale: locale),
+                subtitle: Text("cancelAppointment.who.client.detail"),
                 isSelected: viewModel.cancelledBy == .client, identifier: "cancelAppointment.who.client"
             ) { viewModel.cancelledBy = .client }
-            // The name keeps its isolates on screen (right-to-left order); VoiceOver and braille read it without them.
-            .accessibilityLabel(Text(verbatim: SpokenLabel.join([clientTitle, clientDetail], locale: locale)))
         }
     }
 
