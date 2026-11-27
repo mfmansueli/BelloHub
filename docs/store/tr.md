@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Turkish**. Markets: Türkiye (wave 3, D65).
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | estetisyen,kuaför,tırnak,kirpik,kaş,berber,kalıcı makyaj,masaj,güzellik,salon,cilt bakımı | 89 / 100 |
 | Promotional text | “Yarın boş saatiniz var mı?” Artık bağlantınızı göndermeniz yeterli. Randevu her tarayıcıdan alınır; her ziyaret, fotoğraf ve not iPhone’unuzda özel bir dosyada kalır. | 167 / 170 |
 
-## Description (3327 / 4000)
+## Description (3294 / 4000)
 
 ```text
 Bello Hub, her adımda yanınızda.
@@ -46,7 +46,7 @@ HER MÜŞTERİYİ HATIRLAYAN BİR DOSYA
 • Rehberden veya bir e-tablodan içe aktarın; bir dosyayı PDF olarak ya da tüm verilerinizi dışa aktarın
 
 TASARIMDAN GELEN GİZLİLİK
-• Müşteri dosyalarınız iPhone’unuzda kalır, uygulama tarafından şifrelenir. Bello Hub iCloud’da kopya tutmaz; dosyalar iPhone yedeğiniz veya aktarımınızla yeni iPhone’a geçer
+• Müşteri dosyalarınız iPhone’unuzda ve iCloud’unuzda kalır, uygulama tarafından şifrelenir ve aynı Apple Hesabıyla yeni bir iPhone’da açılır
 • Sağlık formu müşterinin tarayıcısında mühürlenir: Bello Hub onu okuyamaz
 • Face ID kilidi; kilit ekranında hiçbir müşterinin adı görünmez
 • Reklam yok, takip yok, analiz yok
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Bello Hub’a hoş geldiniz. Bu ilk sürüm takviminizi, müşterilerinizin her tarayıcıda açtığı bir randevu bağlantısını, öncesi ve sonrası fotoğraflarıyla her müşteri için özel bir dosyayı, randevudan önce doldurulan sağlık formunu ve 10 ücretsiz kaydınız bittiğinde Bello Hub Pro’yu getiriyor.
 ```
 
-## TestFlight: what to test (1767 / 4000)
+## TestFlight: what to test (1903 / 4000)
 
 ```text
 Bello Hub’ı test ettiğiniz için teşekkürler. Bu adımları sırayla deneyin ve nerede duraksadığınızı ya da ne beklediğinizi bize yazın:
@@ -86,13 +86,14 @@ Bello Hub’ı test ettiğiniz için teşekkürler. Bu adımları sırayla deney
 4. Elle veya rehberden bir müşteri ekleyin. Müşteri dosyasında Sağlık formunu gönder’e dokunun, formu müşteri olarak doldurun ve Uyarılar’a gelişini izleyin.
 5. Randevuyu açın: Başlamadan önce ekranına bakın, öncesi ve sonrası fotoğraflarını çekin ve uygulama kaydını kaydedin. Tamamlandı olarak işaretleyin, ardından Geri al’a dokunun.
 6. Face ID kilidini Daha fazla > Gizlilik ve güvenlik’ten, Apple Takvim’i Daha fazla > Entegrasyonlar’dan açın.
-7. 10. müşteriden sonra Sandbox hesabınızla Bello Hub Pro’ya abone olun (TestFlight satın alımları ücretlendirilmez).
-8. VoiceOver, Sesle Denetim veya büyük metin kullanıyorsanız normal bir günü onlarla deneyin ve sizi neyin zorladığını yazın.
-9. Bitirdiğinizde: Daha fazla > Hesap > Hesabı sil, hesabınızı ve sunucudaki verilerini siler.
+7. Aynı Apple Hesabıyla ikinci bir iPhone’unuz var mı? Orada Bello Hub’a giriş yapın ve müşterilerinizin göründüğünü kontrol edin.
+8. 10. müşteriden sonra Sandbox hesabınızla Bello Hub Pro’ya abone olun (TestFlight satın alımları ücretlendirilmez).
+9. VoiceOver, Sesle Denetim veya büyük metin kullanıyorsanız normal bir günü onlarla deneyin ve sizi neyin zorladığını yazın.
+10. Bitirdiğinizde: Daha fazla > Hesap > Hesabı sil, hesabınızı ve sunucudaki verilerini siler.
 
 Bu sürüm hakkında bilmeniz gerekenler:
 • Giriş yalnızca Apple ile yapılır.
-• Müşteri dosyalarınız bu iPhone’da ve yedeğinde kalır. Bu sürüm iCloud ile eşzamanlama yapmaz.
+• Müşteri dosyalarınız bu iPhone’da ve iCloud’unuzda, uygulama tarafından şifrelenmiş olarak kalır.
 • Mesajlar WhatsApp’ı metin hazır olarak açar; gönderen sizsiniz.
 • Sesli notlar ve yapay zekâ bu sürümde yok.
 • Randevu e-postaları agenda@mail.bellohub.app adresinden gelir. Gelmeyen olursa bize bildirin.

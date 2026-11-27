@@ -2,8 +2,8 @@
 
 App Store Connect localization: **English (U.S.)**. Markets: United States (wave 1, D65); fallback for every storefront without its own localization. This is the master of every other file.
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), the English master every other localization is adapted from.
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | esthetician,salon,nails,lash,brow,barber,tattoo,PMU,massage,facial,appointment,intake,form,waitlist | 99 / 100 |
 | Promotional text | “Any openings tomorrow?” Now you just send your link. Clients book in any browser, and every visit, photo and note stays in a private record on your iPhone. | 156 / 170 |
 
-## Description (3107 / 4000)
+## Description (3082 / 4000)
 
 ```text
 You're not alone anymore. Bello Hub, with you every step of the way.
@@ -46,7 +46,7 @@ A RECORD THAT REMEMBERS EVERY CLIENT
 • Import from your contacts or a spreadsheet; export a record as a PDF, or all your data
 
 PRIVATE BY DESIGN
-• Your records stay on your iPhone, encrypted by the app. Bello Hub keeps no copy in iCloud; they move to a new iPhone with your iPhone backup or transfer
+• Your records stay on your iPhone and in your iCloud, encrypted by the app, and open on a new iPhone with the same Apple Account
 • Health forms are sealed in your client's browser: Bello Hub can't read them
 • Face ID lock; the lock screen never shows a client's name
 • No ads, no tracking, no analytics
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Welcome to Bello Hub. This first version brings your calendar, a booking link your clients use in any browser, a private record of every client with before and after photos, health forms filled in before the visit, and Bello Hub Pro once your 10 free client registrations are used.
 ```
 
-## TestFlight: what to test (1582 / 4000)
+## TestFlight: what to test (1686 / 4000)
 
 ```text
 Thank you for testing Bello Hub. Please try these in order, and tell us where you hesitated or what you expected instead:
@@ -86,13 +86,14 @@ Thank you for testing Bello Hub. Please try these in order, and tell us where yo
 4. Add a client by hand or from your contacts. From their profile, send the health form, fill it in as the client and watch it arrive in Alerts.
 5. Open the visit: check Before you start, take before and after photos and save the record. Mark it completed, then tap Undo.
 6. Turn on the Face ID lock in More > Privacy and security, and Apple Calendar in More > Integrations.
-7. After your 10th client, subscribe to Bello Hub Pro with your Sandbox account (TestFlight purchases are not charged).
-8. If you use VoiceOver, Voice Control or large text, run a normal day with it and tell us what got in your way.
-9. When you're done, More > Account > Delete account removes your account and its server data.
+7. Have a second iPhone with the same Apple Account? Sign in to Bello Hub on it and check that your clients are there.
+8. After your 10th client, subscribe to Bello Hub Pro with your Sandbox account (TestFlight purchases are not charged).
+9. If you use VoiceOver, Voice Control or large text, run a normal day with it and tell us what got in your way.
+10. When you're done, More > Account > Delete account removes your account and its server data.
 
 Good to know about this build:
 • Sign-in is with Apple only.
-• Your records stay on this iPhone and in its backup. There is no iCloud sync in this build.
+• Your records stay on this iPhone and in your iCloud, encrypted by the app.
 • Messages open WhatsApp or Messages with the text ready; you send them yourself.
 • Voice notes and AI are not in this version.
 • Booking emails come from agenda@mail.bellohub.app. If one doesn't arrive, tell us.

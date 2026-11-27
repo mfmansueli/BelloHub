@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Portuguese (Brazil)**. Markets: Brasil (wave 2, D65).
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,10 +13,10 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | esteticista,salão,manicure,unhas,cílios,sobrancelha,barbearia,micropigmentação,cabelo,anamnese,lash | 99 / 100 |
 | Promotional text | “Tem horário amanhã?” Agora é só mandar o seu link. Seus clientes agendam em qualquer navegador; cada atendimento, foto e anotação fica numa ficha privada no seu iPhone. | 169 / 170 |
 
-## Description (3562 / 4000)
+## Description (3536 / 4000)
 
 ```text
-Bello Hub, com você em cada etapa.
+Você não está mais sozinha. Bello Hub, com você em cada etapa.
 
 “Tem horário amanhã?” chega bem na hora em que você está com as mãos ocupadas. Um cliente de sempre conta de uma alergia que você vai precisar lembrar daqui a seis semanas. O Bello Hub responde a primeira mensagem com o seu link de agendamento e deixa a segunda informação na sua frente no próximo atendimento.
 
@@ -46,7 +46,7 @@ UMA FICHA QUE LEMBRA DE CADA CLIENTE
 • Importe dos contatos ou de uma planilha; exporte uma ficha em PDF, ou todos os seus dados
 
 PRIVACIDADE DESDE O INÍCIO
-• Suas fichas ficam no seu iPhone, criptografadas pelo app. O Bello Hub não guarda cópia no iCloud; elas passam para um iPhone novo com o backup ou a transferência do seu iPhone
+• Suas fichas ficam no seu iPhone e no seu iCloud, criptografadas pelo app, e abrem num iPhone novo com a mesma Conta Apple
 • A ficha de saúde é selada no navegador do cliente: o Bello Hub não consegue ler
 • Bloqueio com Face ID; a tela bloqueada nunca mostra o nome de um cliente
 • Sem anúncios, sem rastreamento, sem analytics
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Boas-vindas ao Bello Hub. Esta primeira versão traz a sua agenda, um link de agendamento que os seus clientes abrem em qualquer navegador, uma ficha privada de cada cliente com fotos de antes e depois, a ficha de saúde preenchida antes do atendimento e o Bello Hub Pro para quando os 10 cadastros grátis acabarem.
 ```
 
-## TestFlight: what to test (1668 / 4000)
+## TestFlight: what to test (1766 / 4000)
 
 ```text
 Obrigado por testar o Bello Hub. Faça estes passos, nesta ordem, e conte para a gente onde você hesitou ou o que esperava encontrar:
@@ -86,13 +86,14 @@ Obrigado por testar o Bello Hub. Faça estes passos, nesta ordem, e conte para a
 4. Cadastre um cliente à mão ou pelos contatos. Na ficha dele, toque em Enviar ficha de saúde, preencha como cliente e veja a ficha chegar em Alertas.
 5. Abra o atendimento: confira o Antes de começar, tire fotos de antes e depois e salve o registro. Marque como concluído e toque em Desfazer.
 6. Ative o Bloqueio com Face ID em Mais > Privacidade e segurança, e o Calendário da Apple em Mais > Integrações.
-7. Depois do 10º cliente, assine o Bello Hub Pro com a sua conta Sandbox (compras no TestFlight não são cobradas).
-8. Se você usa VoiceOver, Controle por Voz ou texto grande, faça um dia normal com eles e conte o que atrapalhou.
-9. Ao terminar: Mais > Conta > Excluir conta apaga a sua conta e os dados dela no servidor.
+7. Tem um segundo iPhone com a mesma Conta Apple? Entre no Bello Hub nele e confira se os seus clientes estão lá.
+8. Depois do 10º cliente, assine o Bello Hub Pro com a sua conta Sandbox (compras no TestFlight não são cobradas).
+9. Se você usa VoiceOver, Controle por Voz ou texto grande, faça um dia normal com eles e conte o que atrapalhou.
+10. Ao terminar: Mais > Conta > Excluir conta apaga a sua conta e os dados dela no servidor.
 
 Bom saber sobre esta versão:
 • O acesso é só com a Apple.
-• Suas fichas ficam neste iPhone e no backup dele. Esta versão não sincroniza com o iCloud.
+• Suas fichas ficam neste iPhone e no seu iCloud, criptografadas pelo app.
 • As mensagens abrem o WhatsApp com o texto pronto; quem envia é você.
 • Anotações por voz e IA não estão nesta versão.
 • Os e-mails de agendamento saem de agenda@mail.bellohub.app. Se algum não chegar, avise a gente.
