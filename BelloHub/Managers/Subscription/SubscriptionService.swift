@@ -76,7 +76,7 @@ final class SubscriptionService: SubscriptionStatusProviding {
     ///
     /// Reads overlap: the store's updates, a purchase and the Plan screen each start one, and StoreKit answers them in
     /// any order. The newest read wins; an older one that finishes late is dropped, or a purchase's read could put a
-    /// plan back after the renewal that failed a moment later (QA-04a: the billing-retry test stayed on an active plan).
+    /// plan back after the renewal that failed a moment later (QA-04a: the billing-retry test kept an active plan).
     func refreshState() async {
         readGeneration += 1
         let generation = readGeneration
