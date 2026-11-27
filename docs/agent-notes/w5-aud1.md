@@ -90,4 +90,4 @@ the result bundle held 425 findings for these classes (all read, grouped below).
 - Merge of flow-completeness (AUD-2, SPD-1): conflicts in ToggleRow (kept both: spokenTitle + AUD-2's
   spokenSubtitle), AuditIssueFilter (AUD-2's list, which keeps home.next.when), the Calendar and More audit walks (kept
   this branch's steps on SPD-1's `waitToExist` / `waitToVanish`), backlog (this slice's row renumbered A11Y-06, AUD-2
-  took A11Y-05) and wave-5 (both rows). Fast after the merge: (pending)
+  took A11Y-05) and wave-5 (both rows). Fast after the merge (94b66131): 3478 passed, 0 failed (test-Fast-20261127-223058).
