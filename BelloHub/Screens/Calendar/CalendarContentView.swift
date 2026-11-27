@@ -237,8 +237,9 @@ struct CalendarContentView: View {
     @ToolbarContentBuilder
     private var toolbar: some ToolbarContent {
         ToolbarItemGroup(placement: .topBarTrailing) {
-            NavigationLink(value: AgendaRoute.weekGlance) { Image(icon: .sparkle) }
-                .accessibilityLabel(Text("calendar.toolbar.weekGlance"))
+            // The screen's title as the visible word: a sparkle alone did not say "this week" (daily-work 2.3), and
+            // Voice Control users say what they see.
+            NavigationLink(value: AgendaRoute.weekGlance) { Text("weekGlance.title") }
                 .accessibilityIdentifier("calendar.weekGlanceButton")
             Menu {
                 Button { agendaSheet = .blockTime(day: viewModel.selectedDay) } label: {

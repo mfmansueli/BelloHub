@@ -22,6 +22,8 @@ struct HomeView: View {
     @Environment(ClientRegistrationService.self) private var registration: ClientRegistrationService?
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(ToastService.self) private var toasts: ToastService?
+    /// Her notification switches, from the session's defaults (R2-02); missing only in previews.
+    @Environment(NotificationSettingsService.self) private var notificationSettings: NotificationSettingsService?
 
     var body: some View {
         let settings = CalendarSettings(profile: profile.profile)
@@ -29,7 +31,8 @@ struct HomeView: View {
             viewModel: HomeViewModel(
                 settings: settings, digest: digest, bookingSetup: bookingSetup, queue: queue, inbox: inbox,
                 permissions: permissions, notifications: notifications, publishing: publishing,
-                mailbox: mailbox, registration: registration, subscription: subscription, toasts: toasts
+                mailbox: mailbox, registration: registration, subscription: subscription,
+                prefs: notificationSettings?.prefsStore ?? InMemoryNotificationPrefsStore(), toasts: toasts
             ),
             settings: settings
         )

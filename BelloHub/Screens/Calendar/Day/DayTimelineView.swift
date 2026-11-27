@@ -8,7 +8,7 @@ import SwiftUI
 /// One day as a timeline: hour labels on the leading side, hour lines, her breaks and blocks, the visits in columns
 /// where they overlap, and the current-time marker. It is the **accessible default**: every size is a multiple of
 /// `hourHeight` (which grows with Dynamic Type), every visit is at least 44 pt tall, and each hour is a button that
-/// says "Add an appointment at 10:00", so VoiceOver reaches a free time without the grid.
+/// says "Add an appointment at 10:00", so VoiceOver reaches a free time without the grid; a free hour shows a "+".
 struct DayTimelineView: View {
     let layout: CalendarDayLayout
     let appointments: [Appointment]
@@ -65,14 +65,18 @@ struct DayTimelineView: View {
         .accessibilityHidden(true)
     }
 
-    /// One row per hour, each a button. Real stacked rows (not offsets), so the screen can scroll to an hour by id.
+    /// One row per hour, each a button. Real stacked rows (not offsets), so the screen can scroll to an hour by id. A
+    /// free hour carries a quiet "+" (`CalendarDayLayout.freeHourIndices`): the row already says "Add an appointment
+    /// at 10:00" to VoiceOver, so the mark is for the eye only.
     private var hourRows: some View {
-        VStack(spacing: 0) {
+        let free = layout.freeHourIndices(now: now)
+        return VStack(spacing: 0) {
             ForEach(Array(layout.hourMarks.enumerated()), id: \.offset) { index, mark in
                 let top = CGFloat(index) * hourHeight
                 Color.clear
                     .frame(height: hourHeight)
                     .overlay(alignment: .top) { Rectangle().fill(Palette.hairline).frame(height: 1) }
+                    .overlay(alignment: .leading) { if free.contains(index) { freeMark } }
                     .contentShape(Rectangle())
                     .gesture(SpatialTapGesture().onEnded { value in
                         onTapSlot(layout.time(atFraction: Double((top + value.location.y) / totalHeight)))
@@ -85,6 +89,15 @@ struct DayTimelineView: View {
                     .accessibilityIdentifier("calendar.slot.\(formatters.calendar.component(.hour, from: mark))")
             }
         }
+    }
+
+    private var freeMark: some View {
+        Image(icon: .plus)
+            .iconFont(13, weight: .semibold)
+            .foregroundStyle(Palette.ink3)
+            .padding(.leading, Spacing.row)
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 
     private func bandView(_ band: CalendarDayLayout.Band, width: CGFloat) -> some View {

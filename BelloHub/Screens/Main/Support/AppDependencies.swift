@@ -99,7 +99,8 @@ struct AppDependencies {
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
             notifications: NotificationService(
                 appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults)
+                prefs: DefaultsNotificationPrefsStore(defaults: defaults),
+                checkIns: DefaultsCheckInReminderStore(defaults: defaults)
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(
@@ -224,7 +225,8 @@ struct AppDependencies {
             agendaDigest: AgendaDigestService(appointments: appointments, timeBlocks: timeBlocks, vault: vault),
             notifications: NotificationService(
                 appointments: appointments, vault: vault, permissions: permissions, profile: profile,
-                prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: UITestNotificationScheduler()
+                prefs: DefaultsNotificationPrefsStore(defaults: defaults), scheduler: UITestNotificationScheduler(),
+                checkIns: DefaultsCheckInReminderStore(defaults: defaults)
             ),
             treatmentTools: TreatmentTools.make(),
             publishing: makePublishing(
