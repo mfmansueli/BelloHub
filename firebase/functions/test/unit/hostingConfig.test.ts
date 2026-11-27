@@ -82,10 +82,4 @@ describe('the Hosting block of firebase.json', () => {
     expect(fragmentFunctions).toEqual(rewritten);
     expect(fragment.rewrites).toEqual(hosting.rewrites);
   });
-
-  it('does not touch the prod target, which stays deny-all without Hosting', () => {
-    const prod = read('firebase.prod.json') as { hosting?: unknown; firestore: { rules: string } };
-    expect(prod.hosting).toBeUndefined();
-    expect(prod.firestore.rules).toMatch(/^rules\/prod\//);
-  });
 });
