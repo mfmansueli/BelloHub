@@ -20,6 +20,7 @@ onboarding half of F2-09, the lock keeping an open sheet's text. Nothing pushed 
 | The lock keeps an open sheet's text: `LockCoverPresenter` (Screens/Main/Support), `RootGate.showsApp` / `appWasOpen` | done | ee377a47 | RootGateTests (2 new); LockUITests.testTheLockKeepsAnOpenSheetAndWhatSheTyped (new `-uiBiometrics cancelSecond`) |
 | P4 Voice Control: short input labels "Add", "More", "Remove" on long-named icon buttons outside AX-V's screens | done | ee377a47 | build |
 | P6 custom actions and values | done as part of the above (Move up / down / to top, swipe twins); the one custom control (before/after slider) already had its value; no other custom control found | | |
+| Recovery phrase paste (excellence section 5 M): the system `PasteButton` under the 12-word field (its own words, no pasteboard prompt) | done | (next commit) | build |
 | Week grid 24 pt, glove targets | already done by AX-F1 (1b512019) and AX-F2 (169a95e2); nothing to do | | |
 
 ## Decisions taken (small, reversible)
