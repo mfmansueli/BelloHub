@@ -61,7 +61,7 @@ Nuestros servidores están en la Unión Europea. Cuando un proveedor pueda acced
 - Token del navegador para quien vuelve: 90 días. Códigos de verificación: 30 minutos.
 - La huella de quien vuelve (A3): hasta que el profesional elimina ese cliente o la cuenta.
 - Registros de seguridad: unos 13 meses.
-- Eliminar un cliente borra sus datos de los servidores. Eliminar la cuenta lo borra todo en 30 días, y las copias de seguridad del servidor caducan como máximo 7 días después. Los registros técnicos del servidor no contienen datos personales.
+- Eliminar un cliente borra sus datos de los servidores. Eliminar la cuenta lo borra todo en 30 días, y de las copias de seguridad de nuestros servidores, como máximo 7 días después. Los registros técnicos del servidor no contienen datos personales.
 - El profesional decide cuánto tiempo guarda las fichas en el iPhone, según las normas de su profesión.
 
 ## A10. Seguridad

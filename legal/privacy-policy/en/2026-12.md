@@ -54,7 +54,7 @@ Our servers are in the European Union. If you use Bello Hub from elsewhere, your
 - The browser token for returning clients: 90 days. Verification codes: 30 minutes.
 - The returning-client fingerprint (section 3): until the professional deletes that client or the account.
 - Security records: about 13 months.
-- Deleting a client removes that client's server data. Deleting the account removes everything within 30 days, and the server backups age out within 7 days after that. Server logs contain no personal data.
+- Deleting a client removes that client's server data. Deleting the account removes everything within 30 days, and from our server backups within 7 days after that. Server logs contain no personal data.
 - The professional decides how long to keep the records on the iPhone, subject to the professional's own legal duties.
 
 ## 10. Security
@@ -70,11 +70,11 @@ You can ask to access, correct or delete your information, to restrict or object
 The service is for professionals and for clients who are 18 or older. A parent or guardian may book for a minor; any consent for a minor's treatment is collected by the professional in person. We do not knowingly collect information directly from anyone under 13.
 
 ## 14. United States
-This section is our notice at collection under the California Consumer Privacy Act and similar state laws. For a client's booking, the professional is the business responsible for the information and we are the professional's service provider.
-- **What we collect and why.** Identifiers and contact details (name, phone number, email, the Sign in with Apple identifier), booking details (service, time, status, a note written on the page, language) and the professional's public profile, to run the app and the booking pages, send the booking emails and keep the service secure (sections 3 to 6). Sensitive information, such as a client's health answers, is sealed in the client's browser for the professional: we cannot read it and only deliver it.
-- **How long we keep it.** As section 9 says: bookings until 7 days after the visit, the professional's account until it is deleted, then everything within 30 days and the server backups within 7 days after that.
-- **Do not sell or share.** We do not sell personal information and do not share it for cross-context behavioral advertising, so there is nothing to opt out of. We do not use sensitive information beyond providing the service.
-- **Your rights.** Depending on your state (California, Colorado, Connecticut, Virginia, Washington and others) you may ask to know, access, delete and correct your information, to opt out, and to appeal a decision. Write to {{OPERATOR_EMAIL}}; for booking information we help the professional answer.
+This section is our notice at collection under the California Consumer Privacy Act and similar state laws. For a client's booking, the professional is the business responsible for the information, and we are the professional's service provider.
+- **What we collect and why.** Identifiers and contact details (name, phone number, email, the Sign in with Apple identifier), booking details (service, time, status, a note written on the page, language) and the professional's public profile. We use them to run the app and the booking pages, send the booking emails and keep the service secure (sections 3 to 6). Sensitive information, such as a client's health answers, is sealed in the client's browser for the professional: we cannot read it, we only deliver it.
+- **How long we keep it.** Section 9 has every period. Bookings: until 7 days after the visit. The professional's account: until it is deleted; then everything is removed within 30 days, and from our server backups within 7 days after that.
+- **Do not sell or share.** We do not sell personal information, and we do not share it for cross-context behavioral advertising, so there is nothing to opt out of. We use sensitive information only to provide the service.
+- **Your rights.** Depending on your state (California, Colorado, Connecticut, Virginia, Washington and others), you may ask to know, access, delete and correct your information, to opt out, and to appeal a decision. Write to {{OPERATOR_EMAIL}}. For booking information, the professional answers and we help.
 
 Consumer health information sent through a booking page is sealed for the professional, who is responsible for collecting it with the consent that the Washington My Health My Data Act and similar laws require.
 

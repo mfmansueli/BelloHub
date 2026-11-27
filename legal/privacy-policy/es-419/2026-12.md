@@ -55,7 +55,7 @@ Nuestros servidores están en la Unión Europea, por lo que tus datos de cita se
 - Token del navegador para quien regresa: 90 días. Códigos de verificación: 30 minutos.
 - La huella de quien regresa (apartado 3): hasta que el profesional borra a ese cliente o la cuenta.
 - Registros de seguridad: unos 13 meses.
-- Borrar a un cliente elimina sus datos de los servidores. Borrar la cuenta elimina todo en 30 días, y los respaldos del servidor caducan como máximo 7 días después. Los registros técnicos del servidor no contienen datos personales.
+- Borrar a un cliente elimina sus datos de los servidores. Borrar la cuenta elimina todo en 30 días, y de los respaldos de nuestros servidores, a más tardar 7 días después. Los registros técnicos del servidor no contienen datos personales.
 - El profesional decide cuánto tiempo guarda las fichas en el iPhone, según las normas de su profesión.
 
 ## 10. Seguridad
@@ -68,7 +68,7 @@ Bello Hub no envía nada de las fichas a ningún servicio de inteligencia artifi
 Puedes pedir en cualquier momento acceso, actualización, rectificación y supresión de tus datos, oponerte a un uso y revocar tu consentimiento. Los clientes pueden usar la página "Tu información" de su cita o contactar al profesional, que es el responsable de sus datos; nosotros ayudamos al profesional a responder. Escribe a {{OPERATOR_EMAIL}} para cualquier otra cosa. Respondemos en los plazos que fije la ley de tu país. Puedes presentar una queja ante la autoridad de protección de datos de tu país (por ejemplo, la AAIP en Argentina, la SIC en Colombia, la Agencia de Protección de Datos Personales en Chile o la ANPD en Perú).
 
 ## 13. Menores
-El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor y llenar por ella la ficha de salud, con el nombre de la persona menor; el consentimiento para su tratamiento lo recaba el profesional en persona. En la mayoría de los países de la región la mayoría de edad se alcanza a los 18 años y los datos de una persona menor se tratan con el consentimiento de su padre, su madre o su tutor; algunas leyes permiten que un adolescente consienta antes por sí mismo. Bello Hub no está dirigido a menores: por ellos agenda siempre su padre, su madre o su tutor.
+El servicio es para profesionales y clientes de 18 años o más. Un padre, una madre o un tutor puede agendar por una persona menor y llenar por ella la ficha de salud, con el nombre de la persona menor; el consentimiento para su tratamiento lo recaba el profesional en persona. En la mayor parte de los países de la región, la mayoría de edad llega a los 18 años, y los datos de una persona menor se tratan con el consentimiento de su padre, su madre o su tutor. Algunas leyes permiten que un adolescente dé su consentimiento antes, por sí mismo. Bello Hub no está pensado para menores: por ellos agenda siempre su padre, su madre o su tutor.
 
 ## 14. Cambios
 Si cambiamos esta política de forma relevante, te avisaremos en la app y en esta página antes de que aplique, y conservaremos las versiones anteriores.

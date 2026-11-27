@@ -61,7 +61,7 @@ Unsere Server stehen in der Europäischen Union. Kann ein Anbieter aus einem and
 - Browser-Token für wiederkehrende Personen: 90 Tage. Bestätigungscodes: 30 Minuten.
 - Der Fingerabdruck für wiederkehrende Personen (A3): bis die Fachkraft diese Person oder das Konto löscht.
 - Sicherheitsprotokolle: etwa 13 Monate.
-- Das Löschen einer Person entfernt deren Daten von den Servern. Das Löschen des Kontos entfernt alles innerhalb von 30 Tagen; Sicherungskopien des Servers laufen spätestens 7 Tage danach ab. Server-Logs enthalten keine personenbezogenen Daten.
+- Das Löschen einer Person entfernt deren Daten von den Servern. Das Löschen des Kontos entfernt alles innerhalb von 30 Tagen, aus den Sicherungskopien unserer Server spätestens 7 Tage danach. Server-Logs enthalten keine personenbezogenen Daten.
 - Wie lange die Akten auf dem iPhone bleiben, entscheidet die Fachkraft nach den Regeln ihres Berufs.
 
 ## A10. Sicherheit
@@ -82,13 +82,13 @@ Der Dienst richtet sich an Fachkräfte und an Kundschaft ab 18 Jahren. Eltern od
 # Teil B. Nationaler Anhang: Deutschland (mit Hinweisen für Österreich und die Schweiz)
 
 ## B1. Deutschland
-Es gelten die DSGVO und das Bundesdatenschutzgesetz (BDSG). Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren, insbesondere bei der Behörde Ihres Bundeslandes. Fachkräfte mit Geschäftsseite in Deutschland müssen gegebenenfalls ein Impressum bereitstellen. In die Verarbeitung durch einen Online-Dienst kann in Deutschland erst ab 16 Jahren selbst eingewilligt werden (Art. 8 DSGVO); Bello Hub richtet sich nicht an Minderjährige, für sie buchen Eltern oder Vormund.
+Es gelten die DSGVO und das Bundesdatenschutzgesetz (BDSG). Sie können sich bei jeder Datenschutzaufsichtsbehörde beschweren, insbesondere bei der Behörde Ihres Bundeslandes. Fachkräfte mit Geschäftsseite in Deutschland müssen gegebenenfalls ein Impressum bereitstellen. In Deutschland kann ein Kind erst ab 16 Jahren selbst in einen Online-Dienst einwilligen (Art. 8 DSGVO). Bello Hub ist nicht für Minderjährige gedacht: Für sie buchen immer die Eltern oder ein Vormund.
 
 ## B2. Österreich
 Es gelten die DSGVO und das Datenschutzgesetz (DSG). Zuständige Aufsichtsbehörde ist die Datenschutzbehörde (dsb.gv.at). In Österreich liegt diese Altersgrenze bei 14 Jahren (§ 4 Abs. 4 DSG).
 
 ## B3. Schweiz
-Es gilt das revidierte Datenschutzgesetz (revDSG). Zuständig ist der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB, edoeb.admin.ch). Die Schweiz anerkennt die Europäische Union als Staat mit angemessenem Datenschutz. Das revDSG nennt kein festes Alter für die Einwilligung; entscheidend ist die Urteilsfähigkeit der jungen Person.
+Es gilt das revidierte Datenschutzgesetz (revDSG). Zuständig ist der Eidgenössische Datenschutz- und Öffentlichkeitsbeauftragte (EDÖB, edoeb.admin.ch). Die Schweiz anerkennt die Europäische Union als Staat mit angemessenem Datenschutz. Das revDSG nennt kein festes Alter für die Einwilligung. Entscheidend ist, ob die junge Person urteilsfähig ist.
 
 ## B4. Kontakt
 {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}, {{OPERATOR_EMAIL}}.

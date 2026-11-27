@@ -54,7 +54,7 @@ Sunucularımız Avrupa Birliği'ndedir. Bello Hub'ı Türkiye'den kullandığın
 - Geri gelen müşteri için tarayıcı belirteci: 90 gün. Doğrulama kodları: 30 dakika.
 - Geri gelen müşterinin parmak izi (madde 3): uzman o müşteriyi veya hesabı silene kadar.
 - Güvenlik kayıtları: yaklaşık 13 ay.
-- Bir müşteriyi silmek onun sunucudaki verilerini siler. Hesabı silmek her şeyi 30 gün içinde siler; sunucu yedeklerindeki kopyalar da en geç 7 gün sonra silinir. Sunucu günlükleri kişisel veri içermez.
+- Bir müşteriyi silmek onun sunucudaki verilerini siler. Hesabı silmek her şeyi 30 gün içinde siler; sunucu yedeklerindeki kopyalar da bundan en geç 7 gün sonra silinir. Sunucu günlükleri kişisel veri içermez.
 - Müşteri dosyalarının iPhone'da ne kadar tutulacağına uzman, kendi yasal yükümlülükleri çerçevesinde karar verir.
 
 ## 10. Güvenlik
@@ -67,7 +67,7 @@ Bello Hub müşteri dosyalarından hiçbir şeyi bir yapay zekâ hizmetine gönd
 KVKK madde 11 uyarınca verilerinizin işlenip işlenmediğini öğrenme, bilgi talep etme, işlenme amacını öğrenme, aktarıldığı üçüncü kişileri öğrenme, düzeltme, silme veya yok etme, itiraz etme ve zararın giderilmesini talep etme haklarına sahipsiniz; açık rızanızı dilediğiniz zaman geri alabilirsiniz. Müşteriler randevularının "Bilgileriniz" sayfasını kullanabilir veya verilerinin sorumlusu olan uzmanla iletişime geçebilir; uzmanın yanıt vermesine yardımcı oluruz. Uzmanlar uygulamayı kullanabilir veya {{OPERATOR_EMAIL}} adresine yazabilir. Talepler en geç 30 gün içinde yanıtlanır. Kişisel Verileri Koruma Kurulu'na şikâyette bulunabilirsiniz.
 
 ## 13. Çocuklar
-Hizmet uzmanlar ve 18 yaşını doldurmuş müşteriler içindir. Bir ebeveyn veya yasal vasi, reşit olmayan biri adına randevu alabilir ve sağlık formunu da o kişinin adını belirterek onun yerine doldurur; işlem için onamı uzman yüz yüze alır. Türk hukukunda 18 yaşını doldurmamış kişi reşit değildir (Türk Medeni Kanunu madde 11) ve verileri konusunda veli veya vasisi karar verir; Bello Hub reşit olmayanlara yönelik değildir, onlar için randevuyu her zaman ebeveyn veya vasi alır.
+Hizmet uzmanlar ve 18 yaşını doldurmuş müşteriler içindir. Bir ebeveyn veya yasal vasi, reşit olmayan biri adına randevu alabilir ve sağlık formunu da o kişinin adını belirterek onun yerine doldurur; işlem için onamı uzman yüz yüze alır. Türk hukukunda 18 yaşını doldurmamış kişi reşit değildir (Türk Medeni Kanunu madde 11) ve verileri konusunda velisi veya vasisi karar verir. Bello Hub reşit olmayanlara yönelik değildir: onlar için randevuyu her zaman ebeveyn veya vasi alır.
 
 ## 14. Değişiklikler
 Bu politikayı önemli şekilde değiştirdiğimizde, yürürlüğe girmeden önce uygulamada ve bu sayfada bilgi verir, eski sürümleri saklarız.

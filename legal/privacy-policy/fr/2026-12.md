@@ -61,7 +61,7 @@ Nos serveurs sont dans l'Union européenne. Lorsqu'un prestataire peut accéder 
 - Jeton du navigateur pour les clients qui reviennent : 90 jours. Codes de vérification : 30 minutes.
 - L'empreinte des clients qui reviennent (A3) : jusqu'à ce que le professionnel supprime ce client ou le compte.
 - Journaux de sécurité : environ 13 mois.
-- Supprimer un client efface ses données des serveurs. Supprimer le compte efface tout sous 30 jours, et les sauvegardes du serveur expirent dans les 7 jours qui suivent. Les journaux techniques du serveur ne contiennent pas de données personnelles.
+- Supprimer un client efface ses données des serveurs. Supprimer le compte efface tout sous 30 jours, puis des sauvegardes de nos serveurs dans les 7 jours qui suivent. Les journaux techniques du serveur ne contiennent pas de données personnelles.
 - Le professionnel décide combien de temps il conserve les dossiers sur l'iPhone, selon les règles de sa profession.
 
 ## A10. Sécurité
