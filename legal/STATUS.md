@@ -12,7 +12,15 @@ consent are the professional's own business; the app only records their status. 
 drafts stay on disk, are not in the web legal bundle (`web/scripts/build-legal.ts`) nor in the app bundle (the app
 bundles only `terms-dpa` and `privacy-policy`, copied flat into `BelloHub/Resources/Legal/` by
 `scripts/sync-legal-resources.sh` and checked by `scripts/check-legal-resources.sh`; it shows no consent text and asks
-for no signature, only her own status records), and get no new versions. The documents still in use are `terms-dpa`, `privacy-policy`, `client-notice` and `data-requests`.
+for no signature, only her own status records), and get no new versions. The documents still in use are `terms-dpa`, `privacy-policy`, `client-notice` and `data-requests` (plus, since wave 5, `accessibility-statement` and the German `impressum`).
+
+**Wave 5 w5-imp (2026-11-27, D105): the Impressum, version `2026-12`, German only** (`legal/impressum/de/`): the provider
+notice of DDG § 5 for Germany and of ECG § 5 and MedienG § 25 for Austria, naming the operator, the full postal address
+(*Via Venasca 25, 10139 Torino (TO), Italia*, now `{{OPERATOR_ADDRESS}}` in every text) and the e-mail, the consumer
+dispute statement and who answers for a professional's own booking page. It states no VAT id, register entry or
+supervisory authority: none is on file (owner questions in docs/agent-notes/w5-imp.md); `check-legal-status.py` refuses
+one (KIND_FORBIDDEN) and checks the kind in German only (ONLY_IN). On the web at `/impressum`, linked from the brand line
+of German pages; in the app, the de localization's Legal texts.
 
 The document set per region and the languages are in `docs/07-LOCALIZATION.md` section 8 and `docs/16-MARKETS.md`.
 The legal pass (plan item L in `docs/PROGRESS.md`) wrote the 98 drafts below (7 documents x 14 localizations, version

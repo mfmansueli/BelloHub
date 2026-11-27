@@ -536,16 +536,19 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   `help.accessibilityButton`.
 - **Bello Hub's own web pages** (wave 5 AX-S, D96): `/help` (title, who it is for, a "Write to support" row as a
   `mailto:` with the operator address, the answer promise, a section for clients who booked and five questions for
-  professionals), `/privacy`, `/terms` and `/accessibility` (legal texts in the page language through
-  `LegalDocumentView`). Each ends with a navigation of the other pages (`info-links`, link buttons of 44 px) and
-  the brand line; the landing page shows the same navigation. Existing web tokens and classes only.
+  professionals), `/privacy`, `/terms`, `/accessibility` and `/impressum` (legal texts in the page language through
+  `LegalDocumentView`; the Impressum is German only, D105, and a page in another language marks its text `lang="de"`).
+  Each ends with a navigation of the other pages (`info-links`, link buttons of 44 px; the Impressum link only on
+  German pages) and the brand line, which links the accessibility statement and, on German pages, the Impressum
+  (`footer-impressum`); the landing page shows the same navigation. Existing web tokens and classes only.
 - **7.7 Privacy**: sections Where your data lives, Lock (default 5 minutes), Photos and names, Client data, Advanced
   (the optional backup key, a neutral row with no status, D63; and, while the vault is open, "Replace form key",
   `PrivacyAdvancedSection`: one confirmation dialog with a destructive "Replace key", a spinner on the row with a
   VoiceOver label, then a footnote with the new key code, or an `ErrorNotice` (offline, or any other failure);
   identifiers `privacy.replaceInboxKeyRow`, `privacy.replaceInboxKeyConfirmButton`, `privacy.replaceInboxKeyDone`,
   `privacy.replaceInboxKeyError`) and Legal. The More row has no subtitle.
-  The terms with the DPA and the privacy policy open in a Legal notice sheet read from the bundle, laid out as title,
+  The terms with the DPA and the privacy policy (and, in the German localization only, the Impressum, row
+  `privacy.legal.impressum`, D105; `LegalNotice.offered(in:)`) open in a Legal notice sheet read from the bundle, laid out as title,
   section and paragraph blocks (`LegalTextRenderer.blocks`: titles in `Typography.subtitle`, numbered sections in
   `bodyStrong`, both VoiceOver headers);
   pending operator fields are visibly pending in DEBUG and absent in Release; the word "draft" never appears.

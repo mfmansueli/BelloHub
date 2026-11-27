@@ -42,7 +42,7 @@ consents are the professional's own) and data-subject-request wording, written a
 | EU trader status for subscriptions | EU storefronts | Instructions in H16 | The owner must declare it in App Store Connect; Apple does not allow skipping it |
 | Gulf health-data residency (UAE Federal Law 2/2019, Saudi PDPL) | `SA`, `AE` | No clinical data on servers; only ciphertext in transit for up to 30 days | `healthDataResidency` is `blocking-until-reviewed` in `regions.json`; the owner decides |
 | French health-data hosting certification (HDS) | `FR` | Servers cannot read the sealed envelopes | Unconfirmed whether HDS applies |
-| German and Austrian legal notice (Impressum) | `DE`, `AT` | An optional "legal notice" text on the public page is planned as a design addition | The professional must fill it in |
+| German and Austrian legal notice (Impressum) | `DE`, `AT` | Bello Hub's own Impressum (`legal/impressum/de`, `/impressum`, the de row of Privacy and security; D105, w5-imp) with the operator's postal address | A professional's own Impressum for her business page is still hers: no field for it on the booking page yet |
 | Minors | All | Guardian flow (D17) and per-country wording in the drafts | Age thresholds differ per country |
 | WhatsApp automation and SMS | All | Manual-first sending, SMS allow-list (D31, D37) | Meta onboarding (H13) if automation is wanted |
 | UK GDPR Art. 27 representative | `GB` | The operator is in the EU; the UK opens with the booking page | None appointed; the owner accepts the risk and appoints one if the app grows there (D81) |
