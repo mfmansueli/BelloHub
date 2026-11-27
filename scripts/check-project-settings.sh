@@ -79,3 +79,17 @@ echo "test plans name only tests that exist"
 # Each configuration talks to one Firebase project, never the production placeholder (D78, LP-01).
 "$root/scripts/check-backend-config.sh" > /dev/null
 echo "the per-configuration backend is consistent"
+
+# Push: the entitlement reads APS_ENVIRONMENT, which is production in every configuration but Debug, so the archive
+# for TestFlight and the App Store registers with the production APNs (wave 5 ST-02, ENTRY-ACCOUNT-23).
+entitlements="$root/BelloHub/SupportFiles/BelloHub.entitlements"
+app_config="$root/Config/App.xcconfig"
+aps="$(plutil -extract aps-environment raw -o - "$entitlements")"
+if [[ "$aps" != '$(APS_ENVIRONMENT)' ]] \
+    || ! grep -qE '^APS_ENVIRONMENT = production$' "$app_config" \
+    || ! grep -qE '^APS_ENVIRONMENT\[config=Debug\] = development$' "$app_config" \
+    || [[ "$(grep -cE '^APS_ENVIRONMENT' "$app_config")" != 2 ]]; then
+    echo "error: aps-environment must be \$(APS_ENVIRONMENT), production with a Debug-only development override" >&2
+    exit 1
+fi
+echo "aps-environment is production outside Debug"

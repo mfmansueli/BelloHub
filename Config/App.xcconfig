@@ -11,6 +11,12 @@ CODE_SIGN_ENTITLEMENTS = BelloHub/SupportFiles/BelloHub.entitlements
 // App Attest (Firebase App Check) is a development environment in Debug and production everywhere else.
 APP_ATTEST_ENVIRONMENT = production
 APP_ATTEST_ENVIRONMENT[config=Debug] = development
+// Push (APNs) follows the same split: Debug builds (simulator, run-device.sh) register with the sandbox APNs, Release
+// (the archive for TestFlight and the App Store) with production (wave 5 ST-02, ENTRY-ACCOUNT-23). Firebase Messaging
+// picks the matching APNs environment from the provisioning profile, so the FCM token works in both.
+// scripts/check-project-settings.sh fails if Release stops resolving to production.
+APS_ENVIRONMENT = production
+APS_ENVIRONMENT[config=Debug] = development
 DEVELOPMENT_TEAM = X5392U638Q
 
 // App icon: the Icon Composer package BelloHub/SupportFiles/BelloHub.icon (layers, light/dark/tinted appearances).
