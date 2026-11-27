@@ -30,7 +30,7 @@ struct BelloButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         let isPressed = configuration.isPressed
-        return label(configuration)
+        return fitted(label(configuration))
             .font(font)
             .foregroundStyle(foreground)
             .multilineTextAlignment(.center)
@@ -61,6 +61,16 @@ struct BelloButtonStyle: ButtonStyle {
             }
         } else {
             configuration.label.underline(variant == .tertiary && showsButtonShapes)
+        }
+    }
+
+    /// A chip's label keeps one line whenever the room holds it and wraps only when it does not (`OneLineFit`).
+    @ViewBuilder
+    private func fitted(_ content: some View) -> some View {
+        if isChip {
+            OneLineFit { content }
+        } else {
+            content
         }
     }
 
