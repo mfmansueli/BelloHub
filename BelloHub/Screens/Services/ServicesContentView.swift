@@ -128,8 +128,9 @@ struct ServicesContentView: View {
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) { swipeActions(for: service) }
                     // The swipe's twins and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                     .reorderActions(
-                        index: index, count: viewModel.services.count, move: { viewModel.move(from: $0, to: $1) }
-                    ) { swipeActions(for: service) }
+                        index: index, count: viewModel.services.count, move: { viewModel.move(from: $0, to: $1) },
+                        rowActions: { swipeActions(for: service) }
+                    )
                     .accessibilityIdentifier("services.row.\(service.id.uuidString)")
                     .accessibilityHint(Text("services.row.hint"))
             }

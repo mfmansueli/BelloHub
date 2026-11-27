@@ -46,12 +46,13 @@ struct FieldAnswersSheet: View {
                             // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
                             .reorderActions(
                                 index: index, count: answers.count,
-                                move: { answers.move(fromOffsets: $0, toOffset: $1) }
-                            ) {
-                                Button(role: .destructive) { answers.remove(at: index) } label: {
-                                    Text("common.remove")
+                                move: { answers.move(fromOffsets: $0, toOffset: $1) },
+                                rowActions: {
+                                    Button(role: .destructive) { answers.remove(at: index) } label: {
+                                        Text("common.remove")
+                                    }
                                 }
-                            }
+                            )
                             .accessibilityIdentifier("recordTemplate.answers.row.\(answer)")
                     }
                     .onDelete { offsets in answers.remove(atOffsets: offsets) }

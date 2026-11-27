@@ -113,10 +113,11 @@ struct TagsContentView: View {
                 .listRowInsets(rowInsets)
                 // Delete (the swipe's twin, asked first) and Move up / down in the long-press menu (AX-M).
                 .reorderActions(
-                    index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) }
-                ) {
-                    Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
-                }
+                    index: index, count: viewModel.tags.count, move: { viewModel.move(from: $0, to: $1) },
+                    rowActions: {
+                        Button(role: .destructive) { pendingDeletion = tag } label: { Text("tags.editor.delete") }
+                    }
+                )
                 .accessibilityIdentifier("tags.row.\(tag.id.uuidString)")
                 .accessibilityHint(Text("tags.row.hint"))
             }

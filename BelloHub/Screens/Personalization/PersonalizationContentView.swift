@@ -97,8 +97,8 @@ struct PersonalizationContentView: View {
                     // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                     .reorderActions(
                         index: index, count: active.count,
-                        move: { viewModel.move(in: context, from: $0, to: $1) }
-                    ) { archiveAction(option) }
+                        move: { viewModel.move(in: context, from: $0, to: $1) }, rowActions: { archiveAction(option) }
+                    )
             }
             .onMove { source, destination in
                 viewModel.move(in: context, from: source, to: destination)

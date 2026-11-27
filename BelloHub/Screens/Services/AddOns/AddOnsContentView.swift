@@ -153,8 +153,9 @@ struct AddOnsContentView: View {
                 .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(addOn) }
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
-                    index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) }
-                ) { deleteAction(addOn) }
+                    index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) },
+                    rowActions: { deleteAction(addOn) }
+                )
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { viewModel.addOns[$0] } }

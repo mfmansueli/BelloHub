@@ -76,8 +76,8 @@ final class ServicesUITests: XCTestCase {
         XCTAssertTrue(app.button(prefix: "addOns.row.", containing: "Hand massage").waitForExistence(timeout: 5))
     }
 
-    /// WCAG 2.5.7 (AX-M): a service moves with its long-press menu, no drag and no Edit mode, and the order is kept when
-    /// she comes back to the screen.
+    /// WCAG 2.5.7 (AX-M): a service moves with its long-press menu, no drag and no Edit mode, and the order is kept
+    /// when she comes back to the screen.
     func testMovingAServiceWithTheLongPressMenuKeepsTheOrder() {
         let app = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded"])
         app.openBusinessScreen(row: "more.servicesRow")

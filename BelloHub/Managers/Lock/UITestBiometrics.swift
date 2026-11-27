@@ -6,8 +6,8 @@
 #if DEBUG
 import os
 
-/// A Face ID that answers the way a UI test tells it to (`-uiBiometrics success|fail|cancelFirst|successOnce|cancelSecond`), because a test
-/// cannot show its face. DEBUG only: a Release build must never skip the real check.
+/// A Face ID that answers the way a UI test tells it to (`-uiBiometrics` and a `Mode`), because a test cannot show
+/// its face. DEBUG only: a Release build must never skip the real check.
 final class UITestBiometrics: BiometricAuthenticating, Sendable {
     enum Mode: String, Sendable {
         case success

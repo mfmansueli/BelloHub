@@ -212,8 +212,9 @@ struct RecordTemplateContentView: View {
                 .swipeActions(edge: .leading) { servicesAction(field) }
                 // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
                 .reorderActions(
-                    index: index, count: custom.count, move: { viewModel.moveFields(from: $0, to: $1) }
-                ) { servicesAction(field) }
+                    index: index, count: custom.count, move: { viewModel.moveFields(from: $0, to: $1) },
+                    rowActions: { servicesAction(field) }
+                )
             }
             .onMove { source, destination in viewModel.moveFields(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { custom[$0] } }
