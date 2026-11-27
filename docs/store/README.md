@@ -270,7 +270,7 @@ What it showed:
 
 | Seen | Where | Also on iPhone? | Done |
 |---|---|---|---|
-| The day view's hour labels broke in two lines ("12:00 A / M", "10:00 A / M") in a 12-hour locale | Calendar, day | **Yes** (the en screenshot of item 7 shows it) | **Fixed**: one line that shrinks a little when it must, as the week grid already did (`DayTimelineView`) |
+| The day view's hour labels broke in two lines ("12:00 A / M", "10:00 A / M") in a 12-hour locale | Calendar, day | **Yes** (the en screenshot of item 7 shows it) | **Fixed**: one line that shrinks a little when it must, as the week grid already did (`DayTimelineView`); `07-calendar-after-fix-iphone.jpg`, CalendarUITests green |
 | The window's own controls (the three dots) sit over the top-left corner of screens with no navigation bar: the Welcome preview card, the setup's progress bar, the check mark of "Record finalized" | Welcome, Setup, Treatment saved | No (an iPhone has no window controls) | Listed for the iPad release (D98 item 4) |
 | In landscape the phone-sized window keeps its portrait shape and is taller than the screen: its bottom edge goes past the screen, but the tab bar and every action stay reachable | every screen | No | System behaviour of compatibility mode; nothing to fix in v1 |
 | The treatment form shows the visit time in the iPhone's time zone (5:50 AM) and "Record finalized" in the business time zone (1:50 AM) when the two differ | Treatment flow | Yes, when the phone and the business are in different time zones | Not a layout bug: listed in the notes for the backlog (it is the case `TimeZoneNotice` exists for) |

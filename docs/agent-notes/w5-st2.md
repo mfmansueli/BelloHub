@@ -17,6 +17,12 @@ her iPhone backup.
 | 6 | aps-environment production in Release | done | "aps-environment production" | `check-project-settings.sh` |
 | 7 | iPad compatibility pass | done; day-view hour labels fixed (also iPhone); 3 iPad-only findings listed | "IPadCompatibilityUITests", "Calendar day hour labels" | 4/4 green twice on iPad Pro 11-inch (M5) (299 s, 270 s); screenshots docs/store/ipad-pass/ |
 
+Final runs (after merging flow-completeness 4bb55a52): `scripts/test.sh fast` 3450 passed, 0 failed;
+`scripts/test.sh only BelloHubUITests/CalendarUITests BelloHubUITests/IPadCompatibilityUITests/testAgendaAndAClient`
+7 passed on the iPhone Air simulator (the default iPhone 17 simulator, booted by another session, twice failed to start
+the UI test runner: "Timed out waiting for AX loaded notification"). `check-privacy.sh` and
+`check-project-settings.sh` green.
+
 ## Decisions (small, reversible; owner may overrule)
 
 - **ST2-1** Physical Address is declared collected (her work address goes to the server with every publish once added,
