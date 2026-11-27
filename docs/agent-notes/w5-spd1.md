@@ -6,9 +6,15 @@ Branch flow/w5-spd1 (from flow-completeness). Scope: docs/plans/wave-5.md SPD-1 
 
 - Done: (1) durations read, 30 slowest below, the 14 GB bundle deleted; (2) the "killed runners" explained and the
   check fixed; (3) waits (fast poll helper, launch helper, the 60 s context-menu test moved); (4) Audit plan and
-  `scripts/test.sh audit`; (5) attachments only on failure, as screenshots. Docs: CLAUDE.md, AGENTS.md, docs/13, docs/00.
-- In progress: the verification runs (`only` + `fast`), then the measured Full.
-- Left: see the end of this file after the Full run.
+  `scripts/test.sh audit`; (5) attachments only on failure, as screenshots; (6, coordinator's extra item) live
+  progress in every run. Docs: CLAUDE.md, AGENTS.md, docs/13, docs/00.
+- Tests: `only` ServicesUITests, BookingSetupUITests, PhotoFramingUITests 10/10 green and the Audit routing checked
+  (IPadCompatibilityUITests went to the Audit plan); `fast` 3478/3478 green before and after the progress change.
+- Not done: the measured Full run. It queued 70 minutes behind aud1's and aud2's audit runs and never started; the
+  coordinator stopped it and runs the new Full after the merge. On the same tests, one simulator, the new waits took
+  311 s against 452 s in the last Full (ServicesUITests 63 s vs 113, PhotoFraming 37 vs 85, BookingSetup 211 vs 299).
+  Expected Full: unit ~2.5 min + functional UI 47 min by the old durations / 2 clones, minus the ~2,400 s of
+  one-second waits (≈ 30 min UI); bundle: the 10-test run was 8.5 MB.
 
 ## (1) The Full UI run of 2026-11-27 (test-Full-ui-20261127-150810.xcresult)
 
@@ -112,6 +118,20 @@ Every plan: `systemAttachmentLifetime` and `userAttachmentLifetime` `deleteOnSuc
 `preferredScreenCaptureFormat` `screenshots` (no screen recordings, which were 8.7 of the 8.9 GB). Attachments a test
 marks `.keepAlways` (iPad pass, device check, AccessibilitySettings, contacts import) are still kept.
 
+## (6) Live progress (coordinator, 2026-11-27)
+
+`scripts/test-progress.py`, called from `run_xcodebuild` in scripts/lib.sh, so every mode has it:
+- at the start: "Tests: N to run (U unit, I UI on 2 clones), expected about T from the last runs' durations". The
+  selection is read from the test plan (selected and skipped tests), `-only-testing` and `-skip-testing`; tests are
+  counted from the sources (`func test…` in an XCTestCase file, each `@Test`; 3478 for Fast, 208 UI tests for Full,
+  63 for Audit). The time comes from `build/logs/durations.json` (written after every run of the checkout) or, until
+  there is one, `Config/TestPlans/durations-baseline.json` (the 2026-11-27 Full run; it still has the one-second waits,
+  so it overestimates).
+- while it runs: `build/logs/progress.txt` every 15 s and a "Progress:" line in the output every 5 minutes:
+  "<done>/<total> tests, <failed> failed, <elapsed> elapsed, ETA <time>", counted from the XCTest "Test Case … passed/
+  failed (… seconds)" lines (with or without clones) and the Swift Testing ✔/✘/➜ lines.
+- at the end: each test's duration recorded for the next estimate. A problem in the script never stops a run.
+
 ## Decisions
 
 - D-spd1-1: the long-press reorder test (WCAG 2.5.7) runs in Audit, not Full or UISmoke: the system context menu keeps
@@ -121,6 +141,7 @@ marks `.keepAlways` (iPad pass, device check, AccessibilitySettings, contacts im
   them as accessibility audit suites); `AccessibilityAuditRulesTests` (pure, 1 s), `AccessibilitySettingsUITests` and
   `HealthMinorUITests` stay in Full.
 - D-spd1-3: the relaunch check fails only on a crash or time-out line; a runner restarted after a failed test is a note.
+- D-spd1-4: the measured Full was not run (coordinator's call: it blocked the queue); the estimate above stands in.
 
 ## Keys for the copywriter
 

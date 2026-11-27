@@ -167,7 +167,7 @@ Create a subfolder only when there is a file for it. A small feature can be just
 
 - Build settings live in `Config/*.xcconfig` (Project, App, UnitTests, UITests), never in `project.pbxproj`; a script checks the project file.
 - Build and test through `scripts/` wrappers (`build.sh`, `test.sh [fast|smoke|ui|full|audit|only <id>...]` with `--no-build`, `--repeat N`, `--parallel N`):
-  one DerivedData per checkout inside the repo (`build/`), package checkouts shared in `~/Library/Caches/BelloHub`, one `xcodebuild` at a time on the Mac (a run waits for another worktree's), only errors/warnings/failures printed, full log in `build/logs/`, result bundle in `build/results/` with counts and each failure.
+  one DerivedData per checkout inside the repo (`build/`), package checkouts shared in `~/Library/Caches/BelloHub`, one `xcodebuild` at a time on the Mac (a run waits for another worktree's), the test count and expected time at the start and live progress in `build/logs/progress.txt` (a line every 5 minutes), only errors/warnings/failures printed, full log in `build/logs/`, result bundle in `build/results/` with counts and each failure.
   While working: `fast`, `smoke` or `only`; `full` at the end (unit tests, then the UI tests on 2 simulator clones that the run deletes); `audit` once at the end of a wave. `scripts/lsp-setup.sh` makes the editor's diagnostics read the real build.
 - **Zero warnings** (compiler, SwiftLint, Xcode tools). Fix any warning you see, even ones you didn't cause.
   A `check-warnings.sh` does clean builds for simulator, device and Release before a feature is declared done.

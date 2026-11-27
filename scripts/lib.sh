@@ -152,7 +152,7 @@ acquire_lock() {
 # Xcode 27 sometimes keeps `xcodebuild test` alive for minutes after the tests have finished (nothing is
 # running; the process sits idle). A watchdog stops it once the log shows the test run is complete and has not
 # grown for 30 seconds, and takes the verdict from the log, so a finished run never blocks the next one.
-# The filtered summary is printed when the run ends, not live.
+# The filtered summary is printed when the run ends; while it runs, test-progress.py reports the count and the ETA.
 run_xcodebuild() {
     local name="$1"
     shift
@@ -166,9 +166,23 @@ run_xcodebuild() {
         -derivedDataPath "$DERIVED_DATA" \
         -clonedSourcePackagesDirPath "$PACKAGES" > "$LAST_LOG" 2>&1 &
     local build_pid=$!
+    # Live progress (SPD-1): how many tests will run and the time they took last; then build/logs/progress.txt every
+    # 15 s and a line here every 5 minutes ("<done>/<total> tests, <failed> failed, elapsed, ETA").
+    local progress="$ROOT/scripts/test-progress.py"
+    python3 "$progress" start "$LAST_LOG" "$@" || true
+    local next_note=$((SECONDS + 15)) next_line=$((SECONDS + 300))
 
     local last_size=-1 idle_since=$SECONDS size hung=0
     while kill -0 "$build_pid" 2>/dev/null; do
+        if (( SECONDS >= next_note )); then
+            if (( SECONDS >= next_line )); then
+                python3 "$progress" update "$LAST_LOG" --print || true
+                next_line=$((SECONDS + 300))
+            else
+                python3 "$progress" update "$LAST_LOG" || true
+            fi
+            next_note=$((SECONDS + 15))
+        fi
         size="$(wc -c < "$LAST_LOG" | tr -d ' ')"
         if [[ "$size" != "$last_size" ]]; then
             last_size="$size"
@@ -183,6 +197,7 @@ run_xcodebuild() {
 
     local status=0
     wait "$build_pid" 2>/dev/null || status=$?
+    python3 "$progress" record "$LAST_LOG" || true
     if [[ "$hung" == 1 ]]; then
         # A Swift Testing test that started and never ended (a stuck await) is a failure, not a quiet success (QA-01).
         local started ended
