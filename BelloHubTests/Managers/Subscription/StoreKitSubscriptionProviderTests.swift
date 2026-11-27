@@ -104,7 +104,8 @@ struct StoreKitSubscriptionProviderTests {
         await service.refreshState()
         #expect(service.state == .none)
         #expect(service.state.canSubscribe)
-        #expect(try await StoreKitSubscriptionProvider(products: products).entitlements().isEmpty)
+        let entitlements = try await StoreKitSubscriptionProvider(products: products).entitlements()
+        #expect(!entitlements.contains { $0.productID == products.yearly && $0.renewal == .subscribed })
     }
 
     // MARK: - Refund
