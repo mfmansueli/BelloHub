@@ -64,31 +64,18 @@ In order of what unblocks the most. Times are for one person who already has the
 8. **App Privacy answers (👤, 10 min, or let Claude Code drive your browser).** Apple's API has no endpoint for them.
    App Store Connect → the app → **App Privacy** → **Get Started**, answer exactly as `docs/store/app-privacy.md` says,
    then **Publish**. If you prefer, open Chrome with the Claude extension and Claude Code fills it while you watch. (H14)
-<<<<<<< HEAD
 9. **CloudKit schema to Production (👤, 5 min, before the first TestFlight build; iCloud sync ships on, D102).**
    First write the schema to Development from your iPhone: `scripts/run-device.sh "iago Lima iphone" -initCloudKitSchema`
    (a Debug build, signed in to iCloud), wait a minute. Then [icloud.developer.apple.com](https://icloud.developer.apple.com)
    → **CloudKit Database** → container **iCloud.com.bellohub** → **Development** → **Schema** → check the record type
    **CD_VaultItem** is there → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model
    changed. Without it TestFlight and App Store records do not sync. (H2)
-10. ⏸ **Postponed by the owner (2026-11-25): keep using bello-hub until he resumes; he started a project and will finish later.** Production Firebase: decide (👤, 2 min; 5 min more for a new project).** Either "promote `bello-hub`" (Claude Code
-    turns on point-in-time recovery and delete protection and keeps it), or "new project": create it in the
-    [Firebase console](https://console.firebase.google.com) (Blaze plan, your billing account; create nothing else in it) and
-    give Claude Code the id; Claude Code does Firestore `eur3`, rules, indexes, TTL, functions, Hosting, the iOS app and
-    secrets, except **the APNs key upload** (Project settings → Cloud Messaging → upload the `.p8` you already have) and
-    **a budget alert** (Billing → Budgets & alerts → 5 EUR), which stay yours. (H4)
-=======
-9. **CloudKit schema to Production (👤, 2 min, before the first TestFlight build).**
-   [icloud.developer.apple.com](https://icloud.developer.apple.com) → **CloudKit Database** → container
-   **iCloud.com.bellohub** → **Deploy Schema Changes…** → **Deploy**. Repeat whenever Claude Code says the model changed.
-   Without it TestFlight users' records do not sync. (H2)
 10. ✅ **Decided (D106, 2026-11-27): `bello-hub` is production.** Done by Claude Code the same day: point-in-time
     recovery (7 days) and delete protection on, the app and the deploy scripts point at the one project (H4). The APNs
     key (HT789D7SSF) is uploaded for development and production. Left for you, all in H4: **(a)** the monitoring alerts
     and budget levels (👤 about 20 min in the console, exact steps in H4 "Monitoring"; or let Claude Code drive your
     browser), **(b)** the push check on the first TestFlight build (👤 5 min, H4 "Push on a TestFlight build"), **(c)** your
     yes for removing the test data before launch (👤 0 min to say it, the plan is H4 "Test data before launch"). (H4)
->>>>>>> flow-completeness
 11. ✅ **Done (2026-11-25): the owner turned the Phone provider off in the console.** Say "yes, turn off phone sign-in in Firebase Auth" (👤, 0 min).** v1 signs in with Apple only and sends no SMS, but
     the Phone provider is still on with a 19-country allow-list, which leaves a door open to SMS-pumping costs. Claude Code
     turns it off on your word. (H20)
@@ -113,15 +100,9 @@ Everything else is either done or Claude Code's job (list at the end).
 | Id | Task | Status | Needed by |
 |---|---|---|---|
 | H1 | Xcode signing and capabilities | ✅ signing, App ID and capabilities · 👤 add Mateus (optional) · 🤖 universal links entitlement | done |
-<<<<<<< HEAD
 | H2 | CloudKit schema to Production (sync ships on, D102) | 👤 (5 min) · ❓ current state | before TestFlight |
 | H3 | Two iPhones: iCloud sync, restore without backup | 👤 (1 h) | after H2, before submission |
-| H4 | Firebase: projects, billing, Auth, Storage, APNs, TTL, secrets, budgets | ✅ dev complete · 👤 prod decision · 🤖 the rest | before launch |
-=======
-| H2 | CloudKit schema to Production | 👤 (2 min) · ❓ current state | before TestFlight |
-| H3 | Real iPhones: sync, AI and voice checks | 👤 | after TestFlight build |
 | H4 | Firebase: the one project bello-hub (D106): billing, Auth, Storage, APNs, TTL, PITR, secrets, monitoring, budgets | ✅ production hardening (PITR, delete protection, TTL, secrets, APNs) · 👤 monitoring alerts, budget levels, Storage lifecycle rule, TestFlight push check, yes for the test-data removal | before launch |
->>>>>>> flow-completeness
 | H5 | App Check providers and enforcement | 🤖 providers (post-v1) · enforcement stays off (D43) | before scaling |
 | H6 | Domain `bellohub.app`, DNS, Hosting | ✅ | done |
 | H7 | Transactional e-mail (Resend) | ✅ dev · 👤 DPA and inbox check | before real clients |
