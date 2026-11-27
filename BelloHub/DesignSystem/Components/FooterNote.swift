@@ -12,8 +12,10 @@ struct FooterNote: View {
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.sm) {
+            // The icon takes the note's font so it grows with the words at every size (F2-11; an icon capped at AX3
+            // made the combined note read as "partially" following Dynamic Type).
             Image(icon: icon)
-                .iconFont(13, weight: .medium)
+                .font(Typography.footnote)
                 .foregroundStyle(Palette.ink3)
                 .accessibilityHidden(true)
             Text(text)

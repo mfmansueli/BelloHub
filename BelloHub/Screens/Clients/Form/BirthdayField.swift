@@ -24,11 +24,16 @@ struct BirthdayField: View {
                     .accessibilityAddTraits(.isHeader)
                 Spacer(minLength: Spacing.sm)
                 if !birthday.isEmpty {
-                    Button { birthday = BirthdayInput() } label: { Text("clientForm.birthday.clear") }
-                        .font(Typography.metaStrong)
-                        .foregroundStyle(Palette.roseText)
-                        .frame(minHeight: Spacing.touchTarget)
-                        .accessibilityIdentifier("clientEdit.birthdayClearButton")
+                    // The frame and the shape are on the label: outside it they drew space that did not answer
+                    // (F2-05, a 38 x 19 pt target).
+                    Button { birthday = BirthdayInput() } label: {
+                        Text("clientForm.birthday.clear")
+                            .font(Typography.metaStrong)
+                            .foregroundStyle(Palette.roseText)
+                            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityIdentifier("clientEdit.birthdayClearButton")
                 }
             }
             let layout = dynamicTypeSize.isAccessibilitySize

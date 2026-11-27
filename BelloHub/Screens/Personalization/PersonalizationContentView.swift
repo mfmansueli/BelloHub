@@ -97,7 +97,7 @@ struct PersonalizationContentView: View {
                         Button { viewModel.archive(option.id) } label: {
                             Text("personalization.archive")
                         }
-                        .tint(Palette.ink2)
+                        .tint(SwipePalette.neutral)
                     }
             }
             .onMove { source, destination in

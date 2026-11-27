@@ -171,21 +171,15 @@ struct AvailabilityContentView: View {
 
     private var bufferSection: some View {
         Section {
-            HStack {
-                Text("availability.buffer.label").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                Spacer(minLength: Spacing.sm)
-                Picker(selection: bufferBinding) {
-                    ForEach(bufferOptions, id: \.self) { minutes in
-                        Text(verbatim: bufferLabel(minutes)).tag(minutes)
-                    }
-                } label: {
-                    Text("availability.buffer.label")
+            MenuRow(
+                title: Text("availability.buffer.label"), selection: bufferBinding,
+                value: Text(verbatim: bufferLabel(bufferBinding.wrappedValue))
+            ) {
+                ForEach(bufferOptions, id: \.self) { minutes in
+                    Text(verbatim: bufferLabel(minutes)).tag(minutes)
                 }
-                .pickerStyle(.menu)
-                .tint(Palette.roseText)
-                .accessibilityIdentifier("availability.bufferPicker")
             }
-            .frame(minHeight: 56)
+            .accessibilityIdentifier("availability.bufferPicker")
             .listRowBackground(Palette.surface)
             .listRowInsets(rowInsets)
         } header: {

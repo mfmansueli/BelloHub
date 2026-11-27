@@ -80,21 +80,15 @@ struct DayOffSheet: View {
     // MARK: - Parts
 
     private var kindRow: some View {
-        HStack {
-            Text("availability.dayOffSheet.kind").font(Typography.body).foregroundStyle(Palette.ink)
-            Spacer(minLength: Spacing.sm)
-            Picker(selection: $kind) {
-                ForEach(DayOffKind.allCases, id: \.self) { option in
-                    Text(option.name.localized(in: locale)).tag(option)
-                }
-            } label: {
-                Text("availability.dayOffSheet.kind")
+        MenuRow(
+            title: Text("availability.dayOffSheet.kind"), selection: $kind,
+            value: Text(kind.name.localized(in: locale)), titleFont: Typography.body
+        ) {
+            ForEach(DayOffKind.allCases, id: \.self) { option in
+                Text(option.name.localized(in: locale)).tag(option)
             }
-            .pickerStyle(.menu)
-            .tint(Palette.roseText)
-            .accessibilityIdentifier("availability.dayOffSheet.kindPicker")
         }
-        .frame(minHeight: Spacing.touchTarget)
+        .accessibilityIdentifier("availability.dayOffSheet.kindPicker")
     }
 
     private func dayRow(_ title: LocalizedStringKey, _ date: Binding<Date>, identifier: String) -> some View {

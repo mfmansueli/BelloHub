@@ -118,6 +118,20 @@ final class AccessibilityAuditRulesTests: XCTestCase {
         XCTAssertTrue(LabelSweep.problems(of: knob).isEmpty)
     }
 
+    func testTheEmptyPredictionBarIsTheKeyboardsButAButtonAboveItIsNot() {
+        var typing = geometry
+        typing.keyboard = CGRect(x: 0, y: 540, width: 402, height: 334)
+        let cell = AuditedElement(type: .button, frame: CGRect(x: 134, y: 496, width: 134, height: 44))
+        XCTAssertTrue(typing.isPredictionBarCell(cell))
+        XCTAssertFalse(geometry.isPredictionBarCell(cell), "no keyboard, no prediction bar")
+        let save = AuditedElement(
+            identifier: "tagEditor.saveButton", type: .button, frame: CGRect(x: 20, y: 470, width: 362, height: 56)
+        )
+        XCTAssertFalse(typing.isPredictionBarCell(save))
+        let unnamed = AuditedElement(type: .button, frame: CGRect(x: 20, y: 300, width: 134, height: 44))
+        XCTAssertFalse(typing.isPredictionBarCell(unnamed), "an unnamed button higher up is still the app's")
+    }
+
     func testTheSheetGrabberAndTheReorderGripAreTheSystems() {
         let window = CGRect(x: 0, y: 0, width: 402, height: 874)
         let grabber = CGRect(x: 151, y: 58, width: 100, height: 24)

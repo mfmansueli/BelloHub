@@ -178,17 +178,7 @@ struct CredentialsContentView: View {
 
     private var addRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .iconFont(17, weight: .semibold)
-                    .iconFrame(20)
-                    .accessibilityHidden(true)
-                Text("credentials.add").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "credentials.add")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

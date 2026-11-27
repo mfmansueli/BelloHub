@@ -38,13 +38,18 @@ struct PlanLegalSection: View {
     }
 
     private func link(_ title: LocalizedStringKey, notice: LegalNotice, identifier: String) -> some View {
+        // A plain button answers only where it draws: the shape makes the whole 44 pt frame the target, not the 19 pt
+        // line of text (F2-19).
         Button { onOpen(notice) } label: {
             Text(title)
                 .font(Typography.metaStrong)
                 .foregroundStyle(Palette.roseText)
-                .frame(minHeight: Spacing.touchTarget, alignment: .leading)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget, alignment: .leading)
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .buttonShapeOutline()
         .accessibilityAddTraits(.isLink)
         .accessibilityIdentifier(identifier)
     }

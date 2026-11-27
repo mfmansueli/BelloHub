@@ -33,6 +33,18 @@ struct AuditGeometry: Equatable {
         !keyboard.isEmpty && keyboard.intersects(frame)
     }
 
+    /// A cell of the keyboard's prediction bar while it is empty: iOS 26 draws the bar outside the keyboard element,
+    /// as three unnamed buttons of a third of the width each, 44 pt tall, right on top of the keys (F2-14: the tag and
+    /// field sheets open with the name field focused, before she types). The system's, never the app's.
+    func isPredictionBarCell(_ element: AuditedElement) -> Bool {
+        guard !keyboard.isEmpty, !window.isEmpty, element.type == .button, element.identifier.isEmpty,
+              element.label.isEmpty else { return false }
+        let frame = element.frame
+        let third = window.width / 3
+        return abs(frame.width - third) <= 8 && (36...52).contains(frame.height)
+            && frame.minY >= keyboard.minY - 64 && frame.maxY <= keyboard.minY + 64
+    }
+
     func isInsideDatePicker(_ frame: CGRect) -> Bool {
         datePickers.contains { $0.contains(CGPoint(x: frame.midX, y: frame.midY)) }
     }

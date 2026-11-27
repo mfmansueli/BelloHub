@@ -150,23 +150,13 @@ struct ServicesContentView: View {
         Button { viewModel.setActive(!service.isActive, for: service) } label: {
             Text(service.isActive ? "services.switchOff" : "services.switchOn")
         }
-        .tint(Palette.sage)
+        .tint(SwipePalette.positive)
         .accessibilityIdentifier("services.activeAction.\(service.id.uuidString)")
     }
 
     private var addRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                // The icon follows Dynamic Type with the label (a fixed size made the row "partially unsupported").
-                Image(icon: .plus)
-                    .font(Typography.bodyStrong)
-                    .accessibilityHidden(true)
-                Text("services.add").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "services.add")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

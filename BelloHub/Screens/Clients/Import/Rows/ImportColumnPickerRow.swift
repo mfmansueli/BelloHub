@@ -5,27 +5,24 @@
 
 import SwiftUI
 
-/// "Name" on one side, a native menu `Picker` of the file's columns on the other. At accessibility text sizes the menu
-/// moves under its label so neither is squeezed.
+/// "Name" on one side and the file's column it takes on the other, the whole row one native menu (`MenuRow`): the
+/// row answers, not only a 34 pt capsule (F2-16), and VoiceOver and Voice Control hear the field and then the column as
+/// shown ("Phone, Mobile", F2-18). At accessibility text sizes the column moves under the field so neither is squeezed.
 struct ImportColumnPickerRow: View {
     let role: ImportColumnRole
     let options: [ImportColumnOption]
     @Binding var selection: Int?
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.locale) private var locale
 
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: Spacing.xs))
-            : AnyLayout(HStackLayout(spacing: Spacing.row))
-        layout {
-            roleLabel.font(Typography.body).foregroundStyle(Palette.ink)
-            if !dynamicTypeSize.isAccessibilitySize { Spacer(minLength: Spacing.sm) }
-            picker
+        MenuRow(title: roleLabel, selection: $selection, value: chosenColumn, titleFont: Typography.body) {
+            Text("import.field.none").tag(Int?.none)
+            ForEach(options) { option in
+                Text(verbatim: label(for: option)).tag(Int?.some(option.index))
+            }
         }
+        .accessibilityIdentifier("importClients.mapping.\(role.rawValue)Picker")
         .padding(.horizontal, Spacing.md)
-        .padding(.vertical, Spacing.sm)
-        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
     }
 
     private var roleLabel: Text {
@@ -37,21 +34,10 @@ struct ImportColumnPickerRow: View {
         }
     }
 
-    private var picker: some View {
-        Picker(selection: $selection) {
-            Text("import.field.none").tag(Int?.none)
-            ForEach(options) { option in
-                Text(verbatim: label(for: option)).tag(Int?.some(option.index))
-            }
-        } label: {
-            roleLabel
-        }
-        .pickerStyle(.menu)
-        .labelsHidden()
-        .tint(Palette.accent)
-        .frame(minHeight: Spacing.touchTarget)
-        .accessibilityLabel(roleLabel)
-        .accessibilityIdentifier("importClients.mapping.\(role.rawValue)Picker")
+    /// The column the field takes, as the menu lists it, or "None".
+    private var chosenColumn: Text {
+        guard let option = options.first(where: { $0.index == selection }) else { return Text("import.field.none") }
+        return Text(verbatim: label(for: option))
     }
 
     /// The title the file gives the column, or "Column 3" with the first value so an untitled column can be told apart.

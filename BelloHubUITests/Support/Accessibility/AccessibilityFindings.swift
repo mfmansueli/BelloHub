@@ -27,37 +27,17 @@ enum AccessibilityFindings {
             id: "F2-03", screen: "list", rule: "dynamicType", element: "clients.registrationLine.", locales: ["hi"]
         ),
         KnownFinding(id: "F2-04", screen: "signIn", rule: "dynamicType", element: "hub", largestTextOnly: true),
-        KnownFinding(id: "F2-05", screen: "edit", rule: "hitRegion|reach", element: "clientEdit.birthdayClearButton"),
+        // F2-09: the onboarding half waits for TS-06 (Screens/Onboarding); incident and correction are fixed (AX-F2).
         KnownFinding(
-            id: "F2-08", screen: "record information", rule: "reach",
-            element: "clientProfile.knowledgeEditButton|clientRecord.info.editDetails|clientRecord.info.book"
-        ),
-        KnownFinding(
-            id: "F2-09", screen: "incident|correction|first service", rule: "reach",
-            element: "incident.visitPicker|recordHistory.correction.fieldPicker|onboarding.services.firstMenu"
-                + "|onboarding.services.durationMenu"
+            id: "F2-09", screen: "first service", rule: "reach",
+            element: "onboarding.services.firstMenu|onboarding.services.durationMenu"
         ),
         KnownFinding(id: "F2-10", screen: "about", rule: "label.emoji"),
         KnownFinding(
             id: "F2-11", screen: "services|add-ons|products|credentials|quick replies|availability|record fields"
                 + "|stop confirmation|profile, |knowledge|recovery key",
             rule: "dynamicType", detail: "partially unsupported"
-        ),
-        KnownFinding(id: "F2-12", screen: "stop confirmation", rule: "header"),
-        KnownFinding(id: "F2-13", screen: "camera", rule: "hitRegion", element: "treatmentFlow.camera.flashToggle"),
-        KnownFinding(id: "F2-14", screen: "tag sheet|field sheet", rule: "label.emptyLabel",
-                     sizes: [CGSize(width: 134, height: 44)]),
-        KnownFinding(id: "F2-15", screen: "", rule: "reach", element: "treatmentFlow.|visitForm."),
-        KnownFinding(
-            id: "F2-16", screen: "", rule: "reach",
-            element: "addOnEditor.minutesMenu|availability.breakSheet.appliesPicker|availability.bufferPicker"
-                + "|availability.dayOffSheet.kindPicker|importClients.mapping.|languageRegion.appLanguageMenu"
-                + "|privacy.lockAfterMenu|serviceEditor.durationMenu|serviceEditor.patchHoursMenu"
-                + "|workplace.countryPicker"
-        ),
-        KnownFinding(id: "F2-17", screen: "choose contacts", rule: "reach", element: "importClients.selectAllButton"),
-        KnownFinding(id: "F2-18", screen: "mapping", rule: "label.labelInName", element: "importClients.mapping."),
-        KnownFinding(id: "F2-19", screen: "plan", rule: "hitRegion|reach|dynamicType", element: "plan.legal.")
+        )
     ]
 
     /// D: the Design System's own components, in the catalog.

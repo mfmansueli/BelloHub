@@ -137,18 +137,24 @@ struct IncidentContentView: View {
 
     /// The visit the note belongs to. "No visit" is a real choice: a reaction can be reported by phone days later.
     private var visit: some View {
-        Picker(selection: $viewModel.draft.recordID) {
+        MenuRow(
+            title: Text("incident.visit"), selection: $viewModel.draft.recordID, value: chosenVisit,
+            titleFont: Typography.body
+        ) {
             Text("incident.visit.none").tag(UUID?.none)
             ForEach(viewModel.visits) { record in
                 Text(verbatim: visitTitle(record)).tag(UUID?.some(record.id))
             }
-        } label: {
-            Text("incident.visit")
         }
-        .pickerStyle(.menu)
-        .tint(Palette.roseText)
-        .frame(minHeight: Spacing.touchTarget)
         .accessibilityIdentifier("incident.visitPicker")
+    }
+
+    /// The chosen visit as the menu lists it, or "No visit".
+    private var chosenVisit: Text {
+        guard let record = viewModel.visits.first(where: { $0.id == viewModel.draft.recordID }) else {
+            return Text("incident.visit.none")
+        }
+        return Text(verbatim: visitTitle(record))
     }
 
     private func visitTitle(_ record: TreatmentRecord) -> String {

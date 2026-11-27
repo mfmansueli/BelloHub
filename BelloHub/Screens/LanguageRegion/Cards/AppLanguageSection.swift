@@ -16,26 +16,25 @@ struct AppLanguageSection: View {
             title: "languageRegion.section.appLanguage", subtitle: "languageRegion.section.appLanguage.subtitle"
         ) {
             ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.language").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: selection) {
-                        Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
-                        ForEach(AppLocalization.allCases) { localization in
-                            Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
-                        }
-                    } label: {
-                        Text("languageRegion.language")
+                MenuRow(title: Text("languageRegion.language"), selection: selection, value: chosenName) {
+                    Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
+                    ForEach(AppLocalization.allCases) { localization in
+                        Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
                     }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.appLanguageMenu")
                 }
+                .accessibilityIdentifier("languageRegion.appLanguageMenu")
                 .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
             }
             FooterNote(text: "languageRegion.appLanguage.system.note", icon: .info)
                 .padding(.top, Spacing.xs)
+        }
+    }
+
+    /// The chosen language as the menu lists it.
+    private var chosenName: Text {
+        switch interfaceLanguage.choice {
+        case .system: Text("languageRegion.appLanguage.system")
+        case .fixed(let localization): Text(verbatim: localization.nativeName)
         }
     }
 

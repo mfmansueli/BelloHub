@@ -222,22 +222,11 @@ struct RecordTemplateContentView: View {
 
     private var addFieldRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .iconFont(17, weight: .semibold)
-                    .iconFrame(20)
-                    .accessibilityHidden(true)
-                Text("recordTemplate.addField").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "recordTemplate.addField")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)
-        .listRowInsets(EdgeInsets())
+        .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
         .accessibilityIdentifier("recordTemplate.addFieldButton")
     }
 
@@ -257,7 +246,7 @@ struct RecordTemplateContentView: View {
             Button { editingAnswers = field } label: {
                 Label { Text("recordTemplate.answers.action") } icon: { Image(icon: .tag) }
             }
-            .tint(Palette.ink2)
+            .tint(SwipePalette.neutral)
             .accessibilityIdentifier("recordTemplate.answers.action.\(field.key)")
         }
     }
@@ -269,7 +258,7 @@ struct RecordTemplateContentView: View {
             Button { choosingServices = field } label: {
                 Label { Text("recordTemplate.services.action") } icon: { Image(icon: .scissors) }
             }
-            .tint(Palette.sage)
+            .tint(SwipePalette.positive)
             .accessibilityIdentifier("recordTemplate.services.action.\(field.key)")
         }
     }

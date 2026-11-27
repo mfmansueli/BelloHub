@@ -25,6 +25,8 @@ struct BelloButtonStyle: ButtonStyle {
     @Environment(\.motionPolicy) private var policy
     @Environment(\.showsButtonShapes) private var showsButtonShapes
     @Environment(\.differentiatesWithoutColor) private var differentiatesWithoutColor
+    /// `.large` and up give a chip the glove size (the treatment flow sets it, F2-15); the other variants are 56 pt.
+    @Environment(\.controlSize) private var controlSize
 
     func makeBody(configuration: Configuration) -> some View {
         let isPressed = configuration.isPressed
@@ -70,7 +72,8 @@ struct BelloButtonStyle: ButtonStyle {
     }
 
     private var height: CGFloat {
-        isChip ? Spacing.touchTarget : 56
+        guard isChip else { return Spacing.gloveTarget }
+        return controlSize >= .large ? Spacing.gloveTarget : Spacing.touchTarget
     }
 
     private var horizontalPadding: CGFloat {
