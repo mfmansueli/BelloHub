@@ -17,7 +17,7 @@ struct AgendaDigestSource {
 
     init(
         service: AgendaDigestService, bookingSetup: BookingSetupService, settings: CalendarSettings,
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore()
+        prefs: any NotificationPrefsStoring
     ) {
         self.service = service
         self.bookingSetup = bookingSetup

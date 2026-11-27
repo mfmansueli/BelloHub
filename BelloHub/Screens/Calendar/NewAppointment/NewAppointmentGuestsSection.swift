@@ -45,6 +45,7 @@ struct NewAppointmentGuestsSection: View {
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
             }
             .accessibilityLabel(Text("newAppointment.guests.remove"))
+            .accessibilityShowsLargeContentViewer()
             .accessibilityIdentifier("newAppointment.guests.removeButton.\(index)")
         }
     }

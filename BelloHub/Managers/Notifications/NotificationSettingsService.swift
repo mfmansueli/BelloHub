@@ -44,6 +44,10 @@ final class NotificationSettingsService {
         defaults.object(forKey: DefaultsKey.hideNamesOnLockScreen) as? Bool ?? true
     }
 
+    /// Where her choices are kept, for the screens that read them while building their lists (Home, Alerts, the
+    /// follow-up queue): the same store, so they never read another defaults suite than the one the settings write.
+    var prefsStore: any NotificationPrefsStoring { store }
+
     // MARK: - Permission
 
     var permissionStatus: PermissionStatus { permissions.status(of: .notifications) }

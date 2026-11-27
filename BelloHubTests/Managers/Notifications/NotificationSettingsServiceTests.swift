@@ -32,6 +32,31 @@ struct NotificationSettingsServiceTests {
         #expect(makeService(defaults: fresh).prefs == .standard)
     }
 
+    @Test("The store the screens read is the one the settings write (R2-02: Home, Alerts and the queue)")
+    func screensReadTheSettingsStore() throws {
+        let suite = "notification-service-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = makeService(defaults: defaults)
+
+        var prefs = NotificationPrefs.standard
+        prefs.dailySummary = !prefs.dailySummary
+        try service.save(prefs)
+
+        #expect(service.prefsStore.load() == prefs)
+        #expect(DefaultsNotificationPrefsStore(defaults: defaults).load() == prefs)
+    }
+
+    @Test("Screens built without the session keep the prefs in memory, starting from the standard ones")
+    func inMemoryStore() throws {
+        let store = InMemoryNotificationPrefsStore()
+        #expect(store.load() == .standard)
+        var prefs = NotificationPrefs.standard
+        prefs.dailySummary = !prefs.dailySummary
+        try store.save(prefs)
+        #expect(store.load() == prefs)
+    }
+
     @Test("A saved change and every session start tell the server what its pushes follow (SET-02)")
     func sendsToServer() throws {
         let suite = "notification-service-\(UUID().uuidString)"

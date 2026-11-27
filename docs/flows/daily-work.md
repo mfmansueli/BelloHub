@@ -23,7 +23,7 @@ Wave 1 fixes verified in the current code (not re-reported as open):
 ### 2.3 Calendar  (Calendar/)
 Reached from: the Calendar tab; the daily-summary notification (opens the tab at its root, `docs/agent-notes/flow-session.md` T1).
 Purpose: see her day or week at a glance and act on a visit or a free hour.
-Next step shown: toolbar "+" New appointment (`CalendarContentView.swift:236`); a free hour is tappable but nothing says so on a day with visits - 🟡
+Next step shown: toolbar "+" New appointment (`CalendarContentView.swift:236`); a free hour is tappable and, on a day with visits, the hint line and a "+" on each free working hour say so - ✅ w5-axf1
 Taps from Home / appointment / client: 1 (tab) / back / not linked from the client (no "see in calendar")
 | Element | Leads to | Reaches purpose? | Status | Note |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Previous / Next | day or week step (`CalendarHeader.swift:63-64`) | yes | ✅ | |
 | Day / Week segmented | mode (`CalendarHeader.swift:31`) | yes | ✅ | |
 | Week strip day | selects the day (`CalendarHeader.swift:93`) | yes | ✅ | |
-| Toolbar sparkle | 2.6 This week (`CalendarContentView.swift:223`) | yes | 🟡 | a sparkle icon does not say "this week"; label only for VoiceOver |
+| Toolbar "This week" | 2.6 This week (`CalendarContentView.swift:223`) | yes | ✅ w5-axf1 | was a sparkle icon with a VoiceOver-only label; now the word "This week" (the screen's title) |
 | Toolbar ... > Block time | 6.6 Block time sheet on the selected day (`CalendarContentView.swift:227`) | yes | 🟡 | one item hidden in a menu; the only way to close time from the calendar |
 | Toolbar + | 3.1 New appointment, no time (`CalendarContentView.swift:236`) | yes | ✅ | |
 | Hour row tap (day) | New appointment at the tapped minute (`Day/DayTimelineView.swift:77-79`) | yes | ✅ | the exact tapped minute (e.g. 10:37), not rounded to her slot step |
@@ -46,11 +46,11 @@ Taps from Home / appointment / client: 1 (tab) / back / not linked from the clie
 | Time-zone notice row | use phone zone / keep / Language and region (`CalendarContentView.swift:107`) | yes | ✅ | |
 | Sync banner | shows what has not reached the server (`CalendarView.swift:29`) | informs | 🔧 | 4abd555; no action from the banner |
 States: loading - three skeletons (`CalendarContentView.swift:126`); error - "Your calendar is not available..." with Try again (`:113`); empty day - text "Nothing booked this day. Tap a free hour..." (`:146`), no button; empty week - nothing (`CalendarViewModel.swift:115` `selectedWeekIsEmpty` and the strings `calendar.empty.title/message` are unused); closed day - info notice "You do not work this day" with no action (`:175`); offline - the calendar is local, the sync banner says what waits.
-Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid.
-Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title. Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
+Friction: every push away (Appointment) runs `stopListening()` on disappear, which empties the week, and the return shows the skeleton again (`CalendarContentView.swift:56`, `CalendarViewModel.swift:160-168`) - CA-12 still open. A visit with a sync problem or a refused move looks like any other block: the badge part of CA-08 is open. No drag to move (improvement). The visit status is shown by colour wash only on the block; a no-show and a completed visit differ only by colour in the week grid (✅ w5-axf1: both always draw their status symbol, checkmark and triangle; the open statuses with Differentiate Without Color).
+Copy issues: `calendar.day.empty` says "Tap a free hour" but the hours have no visible affordance (✅ w5-axf1: a "+" on each free working hour; 🔧 w5-japp1 f89e2638: a day with visits now says "Tap a free hour to book it.", `calendar.day.freeHourHint`); `calendar.closed.message` ("You can still add an appointment if you need to") gives no button; the sparkle toolbar item has no visible title (✅ w5-axf1: "This week"). Status 2026-11-26: the "Tap a free hour" hint is drafted for the copywriter and J-app1 (docs/agent-notes/w5-c0.md CP-04).
 
 ### 2.6 This week  (Calendar/WeekGlance/)
-Reached from: Calendar toolbar sparkle; Home (`AgendaRoute.weekGlance`).
+Reached from: Calendar toolbar "This week" (was a sparkle); Home (`AgendaRoute.weekGlance`).
 Purpose: how full the week is, where the open slots are, who has not come back.
 Next step shown: an open slot row opens New appointment (`WeekGlance/WeekGlanceContent.swift:138`) - ✅
 Taps from Home / appointment / client: 1-2 / - / -

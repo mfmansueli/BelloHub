@@ -43,7 +43,7 @@ final class AlertsViewModel {
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         permissions: PermissionService, notifications: NotificationService,
         settingsOpener: any SettingsOpening = SystemSettingsOpener(),
-        prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         inbox: BookingSyncService? = nil,
         mailbox: MailboxService? = nil,
         queue: FollowUpQueueService? = nil,
