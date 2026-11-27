@@ -19,4 +19,5 @@ run_xcodebuild "device-Debug" build \
 app="$DERIVED_DATA/Build/Products/Debug-iphoneos/BelloHub.app"
 [[ -d "$app" ]] || { echo "error: $app was not built" >&2; exit 1; }
 xcrun devicectl device install app --device "$udid" "$app"
-xcrun devicectl device process launch --device "$udid" --terminate-existing com.bellohub "$@"
+# "--" keeps app arguments such as -initCloudKitSchema from being read as devicectl options.
+xcrun devicectl device process launch --device "$udid" --terminate-existing com.bellohub ${1+--} "$@"
