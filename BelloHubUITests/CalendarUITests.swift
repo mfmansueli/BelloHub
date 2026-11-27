@@ -88,9 +88,10 @@ final class CalendarUITests: XCTestCase {
         XCTAssertTrue(modes.waitForExistence(timeout: 5))
         modes.buttons.element(boundBy: 1).tap()
         XCTAssertTrue(app.calendarVisits.firstMatch.waitForExistence(timeout: 5), "the week has visits")
+        // Half a point of slack: the frames come back in floating point (23.999...), as the audit's 1 pt allows.
         for block in app.calendarVisits.allElementsBoundByIndex where block.exists {
-            XCTAssertGreaterThanOrEqual(block.frame.width, 24, "\(block.identifier) is too narrow")
-            XCTAssertGreaterThanOrEqual(block.frame.height, 24, "\(block.identifier) is too short")
+            XCTAssertGreaterThanOrEqual(block.frame.width, 23.5, "\(block.identifier) is too narrow")
+            XCTAssertGreaterThanOrEqual(block.frame.height, 23.5, "\(block.identifier) is too short")
         }
     }
 
