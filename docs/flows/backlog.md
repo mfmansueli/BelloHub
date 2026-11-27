@@ -113,7 +113,7 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | Id | Area | Item | Priority | Status | Source |
 |---|---|---|---|---|---|
 | A11Y-01 | Home, Calendar, Alerts | F1-02 week-grid visit blocks 22 pt wide; F1-03 running-late "Tell her" link 119 x 19 pt | P2 | ✅ w5-axf1 1b512019 (WeekBlockGeometry 24 pt; the link's frame inside its label; both out of the known-findings baseline) | docs/plans/accessibility-findings.md |
-| A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | 🔧 w5-axf2 (F2-05, 08, 12-19, the incident and correction part of 09, the add rows of 11; F2-04, 10 and onboarding 09 wait for TS-06; F2-01, 02, 03 and Record fields' part of 11 still reported) | docs/plans/accessibility-findings.md |
+| A11Y-02 | Clients, records, More, onboarding | F2-01..05, F2-08..19: Dynamic Type on the timeline, knowledge footnote, registrations line and wordmark; the birthday clear button; narrow text buttons; 34 pt menu pickers; the region flags; a screen with no heading; the camera flash; unnamed tag choices; the treatment flow under 56 pt; Select all; the import mapping labels; the plan's legal links | P2 | 🔧 w5-axf2 (F2-05, 08, 12-19, the incident and correction part of 09, the add rows of 11; F2-04, 10 and onboarding 09 ✅ w5-axm a7ff4fbc; F2-01, 02, 03 and Record fields' part of 11 still reported) | docs/plans/accessibility-findings.md |
 | A11Y-04 | Clients, profile and record, More (language, plan, privacy), recovery key | V-01..V-04: " · " and isolate marks still read in VoiceOver labels (Clients and record rows adopted in w5-axv c51d07e6; titles, knowledge sheet, More and the recovery key left) | P3 | 🔧 w5-axv (rotors done: Allergies, Cancels often, History); entries go after an audit run | docs/plans/accessibility-findings.md | docs/plans/accessibility-findings.md |
 | A11Y-03 | Design System | D-01 the "2 left" count button 37 x 44 pt | P3 | open (AX-D) | docs/plans/accessibility-findings.md |
 
@@ -128,3 +128,18 @@ entry of `AccessibilityFindings.known` that the fixing slice deletes.
 | R2-05 | The iOS 27.2 simulator names the Settings app "System Settings" in most languages; if iOS 27 ships that, the Settings toast button and every "open Settings" line need a copy pass | toast.action.settings and friends | R6 |
 | R2-06 | Audit suites not yet run on the merged R2 head: Home audit, LargerTextUITests, the rest of the Clients and Calendar audits (the touched run passed 48/48 before the 2-hour stop) | BelloHubUITests | wave-end full |
 | R2-07 | The statement promises VoiceOver, Voice Control and Switch Control checks before each release: keep that step in the release checklist (docs/14) | legal/accessibility-statement | R5 |
+
+## Toasts §4.3, not toast-shaped (wave 5 TS-06, 2026-11-27, docs/plans/toasts.md §4.3)
+
+| Id | Problem | Fix | Status |
+|---|---|---|---|
+| TS43-E16 | Sign-out silently deleted the changes still queued for the server (`OutboundQueue.clearForSignOut`) | the sign-out dialog (Account, Locked) says how many of her changes are not sent yet (`OutboundQueue.unsentChangeCount`, `SignOutWarning`) | 🔧 w5-ts6 |
+| TS43-W62 | One-client export left health-form answers blank when the catalog read failed | fail the export with a retry | 🔧 w5-ts2 (W62) |
+| TS43-S31 | Export all left health-form answers blank when the catalog read failed | fail the export with a retry | 🔧 w5-ts5 0f60bdd2 (S31) |
+| TS43-S15 | A failed read of upcoming visits skipped the closing-hours review and saved | block the save with a retry | 🔧 w5-ts5 fc624b9a (S15) |
+| TS43-DEL | Delete dialogs counted upcoming visits with `try?` (S59 Services, S03 Account, C12 Delete data): a failure read as 0 | "couldn't check booked visits" in the dialog | C12 🔧 w5-ts3; S03 🔧 w5-ts5 eae8411c; S59 🔧 w5-ts5 d8760525 |
+| TS43-DISCARD | Close dropped typed content with no question (W10 New appointment, C40 Patch test, S64 Tag editor) | the shared `discardChangesDialog` | W10 🔧 w5-ts2; C40 🔧 w5-ts3; S64 🔧 w5-ts5 |
+| TS43-W07 | New appointment's confirmation said "booked" while the booking-page registration failed or waited | a line on the confirmation step | 🔧 w5-ts2 |
+| TS43-LOADS | Loads that swallow errors with `try?` (I40, C02, C03, C19, C33, C34, E05, S26, S51) | each screen's `ErrorNotice` rule | I40 🔧 w5-ts4; C03, C33 🔧 w5-ts3 (C02, C19, C34 kept with reasons); S26 🔧 w5-ts5 dfe9bf34, S51 🔧 w5-ts5 5c4f064d; E05 open (below) |
+| TS43-E05 | The setup's progress is saved with `try?` encode on every change (`OnboardingProgressStore.save`): a failure is silent and a relaunch resumes from an older step | invisible by design while the step works; if it ever fails in the field, log it to diagnostics (no screen) | open, P3 |
+| R4-01 | Security review of AX-M's lock cover (LockCoverPresenter, RootGate.showsApp): the app under Locked keeps its screens (decrypted text already on screen) in memory while locked; check the app-switcher snapshot with an open sheet on a device, and that VoiceOver and the keyboard cannot reach the app under the cover. Undo: RootGate.showsApp returns stage == .app | BelloHub/Screens/Main/Support/LockCoverPresenter.swift | R5 (security pass) + DV-01 |

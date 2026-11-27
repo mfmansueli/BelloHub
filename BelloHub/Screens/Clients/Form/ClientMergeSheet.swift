@@ -36,6 +36,7 @@ struct ClientMergeSheet: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.cancel") }
                             .accessibilityIdentifier("clientMerge.cancelButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

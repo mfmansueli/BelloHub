@@ -38,11 +38,21 @@ struct FieldAnswersSheet: View {
         NavigationStack {
             List {
                 Section {
-                    ForEach(answers, id: \.self) { answer in
+                    ForEach(Array(answers.enumerated()), id: \.element) { index, answer in
                         Text(verbatim: answer)
                             .font(Typography.body).foregroundStyle(Palette.ink)
                             .frame(minHeight: Spacing.touchTarget, alignment: .leading)
                             .listRowBackground(Palette.surface)
+                            // Remove (the swipe's twin) and Move up / down in the long-press menu (AX-M).
+                            .reorderActions(
+                                index: index, count: answers.count,
+                                move: { answers.move(fromOffsets: $0, toOffset: $1) },
+                                rowActions: {
+                                    Button(role: .destructive) { answers.remove(at: index) } label: {
+                                        Text("common.remove")
+                                    }
+                                }
+                            )
                             .accessibilityIdentifier("recordTemplate.answers.row.\(answer)")
                     }
                     .onDelete { offsets in answers.remove(atOffsets: offsets) }
@@ -81,6 +91,7 @@ struct FieldAnswersSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { if hasChanges { asksDiscard = true } else { dismiss() } } label: { Text("common.cancel") }
                         .accessibilityIdentifier("recordTemplate.answers.cancel")
+                        .keyboardShortcut(.cancelAction)
                 }
                 ToolbarItem(placement: .confirmationAction) {
                     Button {
@@ -89,6 +100,7 @@ struct FieldAnswersSheet: View {
                     } label: { Text("recordTemplate.services.save") }
                         .disabled(!hasChanges)
                         .accessibilityIdentifier("recordTemplate.answers.save")
+                        .keyboardShortcut(.defaultAction)
                 }
                 if answers.count > 1 {
                     ToolbarItem(placement: .bottomBar) {

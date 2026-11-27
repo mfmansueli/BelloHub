@@ -1,6 +1,6 @@
 # Toasts: system design, inventory and plan (wave 5, before launch)
 
-Status: **T1 built** (w5-toast1, cb8edbf2: contract, service, pill, host, catalog; decisions that differ from this plan are in docs/agent-notes/w5-toast1.md); **T2 built** (w5-ts2, daily work; decisions in docs/agent-notes/w5-ts2.md); **T5 built** (w5-ts5, settings and account; decisions in docs/agent-notes/w5-ts5.md); the rest per their slices. Plan written 2026-11-26 on branch `flow/w5-toast-plan`. Wave 5 in `docs/flows/plan.md`,
+Status: **T1 built** (w5-toast1, cb8edbf2: contract, service, pill, host, catalog; decisions that differ from this plan are in docs/agent-notes/w5-toast1.md); **T2 built** (w5-ts2, daily work; decisions in docs/agent-notes/w5-ts2.md); **T5 built** (w5-ts5, settings and account; decisions in docs/agent-notes/w5-ts5.md); **T6 built** (w5-ts6, entry, setup, root and the seal removed; decisions in docs/agent-notes/w5-ts6.md); the rest per their slices. Plan written 2026-11-26 on branch `flow/w5-toast-plan`. Wave 5 in `docs/flows/plan.md`,
 before the launch-readiness row. Decision D76 (`docs/02-DECISIONS.md`) records the choices below. Reference app:
 Cue Studio (`DESIGN_PROJECT.md` "Avisos (toasts)", `ToastService`, `ToastView`, `ToastIcon`, `Palette.Toast`,
 `PaletteContrastTests.theToastReadsOverAnyScreen`), adapted to Bello Hub's rules, identity and privacy.
@@ -420,7 +420,7 @@ How to read the columns:
 | E01 | Welcome | Sign in with Apple | `Welcome/WelcomeView.swift:58` → `Shared/AppleSignIn/AppleSignInViewModel.swift:65-77` | the next stage appears | none (the next screen is the result) | | | |
 | E02 | Welcome | Use phone number instead; Account deleted sheet Done | `WelcomeView.swift:60`, `Main/RootView.swift:257-261` | navigation | none | | | |
 | E03 | Sign in | Send code, Verify, different number, switch mode, country | `SignIn/SignInViewModel.swift:64-125`, `SignInView.swift:64-230` | step changes, inline errors | none (the step shows it) | | | |
-| E04 | Sign in | Send again | `SignIn/SignInViewModel.swift:127-142` | only the countdown restarts (SILENT) | done | "Code sent again" | | success |
+| E04 | Sign in | Send again | `SignIn/SignInViewModel.swift:127-142` | only the countdown restarts (SILENT) | done | "New code sent" | | success |
 | E05 | Setup | Progress saved on every change | `Onboarding/OnboardingViewModel.swift:304-307` | none; `try?` encode (SILENT FAIL) | none (invisible by design; backlog) | | | |
 | E06 | Setup, About you | Fields, Welcome back check, Continue, Back | `Onboarding/Steps/AboutStepView.swift:24-71`, `OnboardingViewModel.swift:88-142` | fields, inline errors, slide | none | | | |
 | E07 | Setup, Profession | Turn a profession off | `Onboarding/Steps/ProfessionStepView.swift:24` → `OnboardingViewModel.swift:167-187` | card deselects; its service and tag picks are dropped (SILENT) | done (only when picks were dropped) | "Its services were taken off" | **Undo**, 6 s: local draft, new small code restores the dropped picks | success |

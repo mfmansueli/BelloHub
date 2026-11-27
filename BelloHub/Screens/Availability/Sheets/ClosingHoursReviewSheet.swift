@@ -51,6 +51,7 @@ struct ClosingHoursReviewSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("availability.review.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }

@@ -44,7 +44,7 @@ struct LaunchOptions: Equatable {
     var keepsState = false
     /// A ready-made state to start from: `onboarded` is a signed-in professional with her workspace set up.
     var seed: String?
-    /// How the Face ID prompt answers: `success` (default), `fail`, `cancelFirst` or `successOnce`.
+    /// How the Face ID prompt answers: `success` (default), `fail`, `cancelFirst`, `successOnce` or `cancelSecond`.
     var biometricsMode: String?
     /// Text size of the Design Catalog: `small`, `standard`, `large`, `accessibility3`, `accessibility5`.
     var catalogTextSize: String?

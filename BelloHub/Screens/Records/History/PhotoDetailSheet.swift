@@ -32,6 +32,7 @@ struct PhotoDetailSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.close") }
                         .accessibilityIdentifier("recordHistory.photo.closeButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }

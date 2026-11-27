@@ -40,6 +40,7 @@ struct BeforeYouStartContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("beforeYouStart.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }

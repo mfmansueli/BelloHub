@@ -52,6 +52,7 @@ struct DayHoursSheet: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { dismiss() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("availability.hoursSheet.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .safeAreaInset(edge: .bottom) { saveButton }

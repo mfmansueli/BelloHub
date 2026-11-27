@@ -82,6 +82,10 @@ enum Icon: String, CaseIterable {
     case send = "paperplane.fill"
     /// The toast's `problem` glyph, drawn on its own disc.
     case exclamation = "exclamationmark"
+    /// Move up, Move down and Move to top (`ReorderActions`): the list's order is top to bottom in every language.
+    case moveUp = "arrow.up"
+    case moveDown = "arrow.down"
+    case moveToTop = "arrow.up.to.line"
 
     var symbolName: String { rawValue }
 }

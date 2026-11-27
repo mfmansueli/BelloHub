@@ -39,6 +39,8 @@ struct SheetHeader: View {
             .accessibilityLabel(closeLabel)
             // The glyph stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
             .accessibilityShowsLargeContentViewer()
+            // Escape closes the sheet from a hardware keyboard (Full Keyboard Access), like a toolbar Cancel.
+            .keyboardShortcut(.cancelAction)
             .accessibilityIdentifier(closeIdentifier ?? "")
         }
         .padding(.horizontal, Spacing.gutter)

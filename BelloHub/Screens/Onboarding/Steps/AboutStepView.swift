@@ -88,10 +88,11 @@ struct AboutStepView: View {
         )
     }
 
-    /// "🇧🇷 Brazil · BRL".
+    /// "Brazil · BRL". No flag (F2-10): VoiceOver read it as "flag: Brazil" before the name, and Voice Control cannot
+    /// say an emoji; the country's name is the same information in words.
     private func label(of preset: RegionPreset) -> String {
         let name = locale.localizedString(forRegionCode: preset.code) ?? preset.code
-        return "\(SignInRegionMenu.flag(preset.code))  \(name) · \(preset.defaultCurrency)"
+        return "\(name) · \(preset.defaultCurrency)"
     }
 
     private var nameBinding: Binding<String> {

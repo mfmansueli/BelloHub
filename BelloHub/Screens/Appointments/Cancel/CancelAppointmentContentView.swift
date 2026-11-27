@@ -36,6 +36,7 @@ struct CancelAppointmentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("cancelAppointment.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -223,7 +224,7 @@ struct CancelAppointmentContentView: View {
     private func finished(_ done: CancelAppointmentViewModel.Done) -> some View {
         ScrollView {
             VStack(spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("cancelAppointment.done.title")
                 Text("cancelAppointment.done.title")
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .multilineTextAlignment(.center)

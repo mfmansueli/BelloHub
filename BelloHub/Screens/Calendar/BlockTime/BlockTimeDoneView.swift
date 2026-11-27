@@ -21,7 +21,7 @@ struct BlockTimeDoneView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.md) {
-                SuccessSeal(size: 72).padding(.top, Spacing.lg)
+                SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen("blockTime.done.title")
                 Text("blockTime.done.title")
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)

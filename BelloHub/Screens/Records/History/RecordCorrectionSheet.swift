@@ -25,6 +25,7 @@ struct RecordCorrectionSheet<Model: RecordCorrecting>: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button { viewModel.cancelCorrection() } label: { Text("common.cancel") }
                         .accessibilityIdentifier("recordHistory.correction.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
         }

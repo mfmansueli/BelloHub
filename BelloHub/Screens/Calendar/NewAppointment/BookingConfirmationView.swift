@@ -32,11 +32,13 @@ struct BookingConfirmationView: View {
 
     @Environment(\.locale) private var locale
 
+    private let title = LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked.")
+
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.md) {
-                SuccessSeal(size: 72).padding(.top, Spacing.lg)
-                Text(LocalizedStringResource("newAppointment.booked.title", defaultValue: "Appointment booked."))
+                SuccessSeal(size: 72).padding(.top, Spacing.lg).announcesScreen(title)
+                Text(title)
                     .font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("newAppointment.booked.title")

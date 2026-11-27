@@ -109,6 +109,8 @@ struct FollowUpRowCard: View {
                     .frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
             }
             .accessibilityLabel(Text("followUpQueue.action.more"))
+            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+            .accessibilityInputLabels([Text("followUpQueue.action.more"), Text("voiceControl.more")])
             .accessibilityIdentifier("followUps.menu.\(item.occurrence)")
         }
     }

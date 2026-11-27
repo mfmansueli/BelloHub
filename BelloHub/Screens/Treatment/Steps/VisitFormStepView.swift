@@ -28,6 +28,7 @@ struct VisitFormStepView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(action: onCancel) { Text("common.close") }
                         .accessibilityIdentifier("treatmentFlow.register.cancelButton")
+                        .keyboardShortcut(.cancelAction)
                 }
             }
     }

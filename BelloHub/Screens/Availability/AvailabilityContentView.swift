@@ -201,11 +201,9 @@ struct AvailabilityContentView: View {
                 .buttonStyle(.plain)
                 .listRowBackground(Palette.surface)
                 .listRowInsets(rowInsets)
-                .swipeActions {
-                    Button(role: .destructive) { dayOffToDelete = dayOff } label: {
-                        Text("availability.dayOffSheet.delete")
-                    }
-                }
+                .swipeActions { deleteDayOffAction(dayOff) }
+                // The swipe's twin in the long-press menu: no swipe needed (AX-M).
+                .contextMenu { deleteDayOffAction(dayOff) }
                 .accessibilityIdentifier("availability.dayOff.\(dayOff.id.uuidString)")
             }
             if viewModel.upcomingDaysOff.isEmpty && viewModel.hasLoaded {
@@ -224,6 +222,10 @@ struct AvailabilityContentView: View {
         } header: {
             header("availability.section.daysOff")
         }
+    }
+
+    private func deleteDayOffAction(_ dayOff: DayOff) -> some View {
+        Button(role: .destructive) { dayOffToDelete = dayOff } label: { Text("availability.dayOffSheet.delete") }
     }
 }
 

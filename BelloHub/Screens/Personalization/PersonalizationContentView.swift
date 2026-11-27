@@ -91,14 +91,14 @@ struct PersonalizationContentView: View {
             if active.isEmpty {
                 Text("personalization.empty").font(Typography.meta).foregroundStyle(Palette.ink2)
             }
-            ForEach(active) { option in
+            ForEach(Array(active.enumerated()), id: \.element.id) { index, option in
                 row(option)
-                    .swipeActions {
-                        Button { viewModel.archive(option.id) } label: {
-                            Text("personalization.archive")
-                        }
-                        .tint(SwipePalette.neutral)
-                    }
+                    .swipeActions { archiveAction(option) }
+                    // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                    .reorderActions(
+                        index: index, count: active.count,
+                        move: { viewModel.move(in: context, from: $0, to: $1) }, rowActions: { archiveAction(option) }
+                    )
             }
             .onMove { source, destination in
                 viewModel.move(in: context, from: source, to: destination)
@@ -136,6 +136,11 @@ struct PersonalizationContentView: View {
                 Text("personalization.archived.footer").font(Typography.footnote).foregroundStyle(Palette.ink2)
             }
         }
+    }
+
+    private func archiveAction(_ option: SavedOption) -> some View {
+        Button { viewModel.archive(option.id) } label: { Text("personalization.archive") }
+            .tint(SwipePalette.neutral)
     }
 
     private func row(_ option: SavedOption) -> some View {

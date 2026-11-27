@@ -43,5 +43,8 @@ struct ClientRowActions: View {
             .swipeActions {
                 ClientRowActions(clientID: UUID(), canCall: true, onBook: {}, onMessage: {}, onCall: {})
             }
+            .contextMenu {
+                ClientRowActions(clientID: UUID(), canCall: true, onBook: {}, onMessage: {}, onCall: {})
+            }
     }
 }

@@ -35,6 +35,7 @@ struct IncidentContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("incident.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -195,7 +196,7 @@ struct IncidentContentView: View {
         let name = viewModel.client?.name.split(separator: " ").first.map(String.init) ?? ""
         return ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("incident.saved.title")
                 Text("incident.saved.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                     .accessibilityIdentifier("incident.saved.title")

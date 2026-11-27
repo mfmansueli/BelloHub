@@ -77,6 +77,7 @@ struct NewAppointmentContent: View {
                     let cancelID = viewModel.didBook ? "newAppointment.closeButton" : "newAppointment.cancelButton"
                     Button(action: cancel) { Text(cancelTitle) }
                         .accessibilityIdentifier(cancelID)
+                        .keyboardShortcut(.cancelAction)
                 }
             }
             .task { await viewModel.loadAsync() }
@@ -311,6 +312,7 @@ extension NewAppointmentContent {
                     ToolbarItem(placement: .confirmationAction) {
                         Button { showsServices = false } label: { Text("common.done") }
                             .accessibilityIdentifier("newAppointment.services.doneButton")
+                            .keyboardShortcut(.defaultAction)
                     }
                 }
         }

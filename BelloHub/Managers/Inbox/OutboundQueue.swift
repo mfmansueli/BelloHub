@@ -79,6 +79,14 @@ final class OutboundQueue {
         attempt = 0
     }
 
+    /// How many of her own changes for `userID` have not reached the server yet: the live queue while it runs, what is
+    /// saved for her while the app is locked (the queue stops then). The sign-out dialog says it, because sign-out
+    /// deletes them (toasts.md E16). The device's own bookkeeping (`OutboundAction.Kind.isHerChange`) is not counted.
+    func unsentChangeCount(userID: String) -> Int {
+        let actions = userID == self.userID ? pending : Self.load(defaults, key: Self.key(userID))
+        return actions.filter(\.kind.isHerChange).count
+    }
+
     /// Sign-out: nothing of hers stays queued for the next person on this phone.
     func clearForSignOut(userID: String) {
         defaults.removeObject(forKey: Self.key(userID))

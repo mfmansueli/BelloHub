@@ -84,6 +84,8 @@ struct TreatmentProductsInput: View {
             }
             .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
             .accessibilityLabel(Text("treatmentFlow.form.products.add"))
+            // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+            .accessibilityInputLabels([Text("treatmentFlow.form.products.add"), Text("voiceControl.add")])
             .accessibilityIdentifier("\(idPrefix).addButton")
         }
     }

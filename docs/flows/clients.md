@@ -168,7 +168,7 @@ Taps from Home / appointment / client: 4 / 3 / 2 (Info, Edit)
 | Important to know note (`:114-127`) | - | yes | ✅ | |
 | Allergies list (first) with saved options and "+ Add" (`:128-141`) | rose chips on the record, appointment notice, Before you start, export | yes | 🔧 a1f7c48 | CH-01 fixed. "Add to allergies" from a web health-form answer is not done (optional) |
 | Sensitivities / Preferences / Recurring requests lists | same | yes | ✅ | |
-| Swipe delete / reorder (edit mode always on, `:146`) | - | yes | ✅ | |
+| Swipe delete / reorder (edit mode always on, `:146`) | - | yes | ✅ | Move up / Move down / Move to top as VoiceOver and Voice Control actions (the rows are text fields, so no long-press menu; w5-axm a2bbc1d4) |
 | Tap an entry to fix a typo | the entry is a text field | yes | 🔧 8529f6f1 | Each entry is edited in place; an emptied entry drops on Done (CLI-17) |
 | Saved option chips / "+ Add" option sheet (`:192-203`, `:53-59`) | `OptionAddSheet` | yes | ✅ | |
 | Cancel (`:41-44`) | discard dialog | yes | ✅ | |

@@ -57,6 +57,7 @@ struct ReviewStepView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button(action: onCancel) { Text("common.cancel") }
                     .accessibilityIdentifier("treatmentFlow.review.cancelButton")
+                    .keyboardShortcut(.cancelAction)
             }
         }
         .accessibilityIdentifier("treatmentFlow.review")

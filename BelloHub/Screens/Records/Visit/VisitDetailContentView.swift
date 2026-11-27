@@ -217,6 +217,8 @@ struct VisitDetailContentView: View {
             Image(icon: .ellipsis).frame(width: Spacing.touchTarget, height: Spacing.touchTarget)
         }
         .accessibilityLabel(Text("clientRecord.menu.label"))
+        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+        .accessibilityInputLabels([Text("clientRecord.menu.label"), Text("voiceControl.more")])
         .accessibilityIdentifier("visitDetail.menu")
     }
 

@@ -35,6 +35,8 @@ struct AddOnsContentView: View {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }
                         .accessibilityLabel(Text("addOns.new"))
+                        // Voice Control: the name as VoiceOver says it, then the short word she is likely to say (P4).
+                        .accessibilityInputLabels([Text("addOns.new"), Text("voiceControl.add")])
                         .accessibilityIdentifier("addOns.addButton")
                 }
             }
@@ -141,22 +143,29 @@ struct AddOnsContentView: View {
             if viewModel.showsSkeleton {
                 ForEach(0..<3, id: \.self) { _ in Skeleton(height: 56).listRowBackground(Palette.surface) }
             }
-            ForEach(viewModel.addOns) { addOn in
+            ForEach(Array(viewModel.addOns.enumerated()), id: \.element.id) { index, addOn in
                 AddOnRow(
                     addOn: addOn, formatters: formatters, onEdit: { editor = .edit(addOn) },
                     onToggle: { viewModel.setOffered($0, for: addOn) }
                 )
                 .listRowBackground(Palette.surface)
                 .listRowInsets(EdgeInsets(top: 0, leading: Spacing.md, bottom: 0, trailing: Spacing.md))
-                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                    Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
-                        .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
-                }
+                .swipeActions(edge: .trailing, allowsFullSwipe: false) { deleteAction(addOn) }
+                // The swipe's twin and Move up / down in the long-press menu: no swipe or drag needed (AX-M).
+                .reorderActions(
+                    index: index, count: viewModel.addOns.count, move: { viewModel.move(from: $0, to: $1) },
+                    rowActions: { deleteAction(addOn) }
+                )
             }
             .onMove { source, destination in viewModel.move(from: source, to: destination) }
             .onDelete { offsets in pendingDeletion = offsets.first.map { viewModel.addOns[$0] } }
             if viewModel.hasLoaded { newRow }
         }
+    }
+
+    private func deleteAction(_ addOn: AddOn) -> some View {
+        Button(role: .destructive) { pendingDeletion = addOn } label: { Text("addOns.delete.action") }
+            .accessibilityIdentifier("addOns.deleteAction.\(addOn.id.uuidString)")
     }
 
     private var newRow: some View {

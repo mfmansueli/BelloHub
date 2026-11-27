@@ -31,6 +31,7 @@ struct ExportRecordContentView: View {
                     ToolbarItem(placement: .cancellationAction) {
                         Button { dismiss() } label: { Text("common.close") }
                             .accessibilityIdentifier("exportRecord.closeButton")
+                            .keyboardShortcut(.cancelAction)
                     }
                 }
         }
@@ -208,7 +209,7 @@ struct ExportRecordContentView: View {
     private func ready(_ file: ExportedFile) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("exportRecord.ready.title")
                 Text("exportRecord.ready.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("exportRecord.ready.message").font(Typography.meta).foregroundStyle(Palette.ink2)
@@ -243,7 +244,7 @@ struct ExportRecordContentView: View {
     private var shared: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.lg) {
-                SuccessSeal().padding(.top, Spacing.xl)
+                SuccessSeal().padding(.top, Spacing.xl).announcesScreen("exportRecord.shared.title")
                 Text("exportRecord.shared.title").font(Typography.title).foregroundStyle(Palette.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("exportRecord.shared.message").font(Typography.meta).foregroundStyle(Palette.ink2)

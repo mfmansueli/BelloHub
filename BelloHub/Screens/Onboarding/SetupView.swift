@@ -15,7 +15,8 @@ struct SetupView: View {
     init(
         profile: ProfileService, regions: RegionCatalog, suggestedName: String? = nil,
         progress: OnboardingProgressStore? = nil, bookingSetup: BookingSetupService? = nil, signInPhone: String? = nil,
-        signInMethod: SignInMethod? = nil, accountCheck: SetupAccountCheck? = nil,
+        signInMethod: SignInMethod? = nil, accountCheck: SetupAccountCheck? = nil, toasts: ToastService? = nil,
+        onBookingSetupNotSaved: @escaping @MainActor () -> Void = {},
         onFinished: @escaping @MainActor () -> Void,
         onExit: @escaping () -> Void
     ) {
@@ -38,7 +39,8 @@ struct SetupView: View {
             OnboardingViewModel(
                 draft: draft, catalog: $0, profile: profile, regions: regions, progress: progress,
                 bookingSetup: bookingSetup, signInPhone: signInPhone, signInMethod: signInMethod,
-                accountCheck: accountCheck, onFinished: onFinished
+                accountCheck: accountCheck, toasts: toasts, onBookingSetupNotSaved: onBookingSetupNotSaved,
+                onFinished: onFinished
             )
         })
     }

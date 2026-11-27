@@ -62,7 +62,7 @@ Taps from Home / appointment / client: 2.
 | Profession (105-186) | read-only | yes | ✅ | Cannot be changed after setup; templates follow it |
 | Booking link + Copy (context menu) (105-186) | clipboard | yes | ✅ | Copy hidden in a long-press menu; the Booking page card has a visible button |
 | Language and region (118) | 7.2 | yes | ✅ | |
-| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | |
+| Sign out (133) + confirmation (49-57) | signs out | yes | ✅ | 🔧 w5-ts6: the confirmation says how many changes are not sent yet, which signing out deletes (E16, `SignOutWarning`) |
 | Delete account (140) | Delete account sheet | yes | ✅ | Sheet blocks dismiss while deleting (Account/Sheets/DeleteAccountSheet.swift:48). With a plan it says Apple bills Bello Hub Pro and offers Manage subscription (ENTRY-03, 🔧 831fdfa) |
 States: empty n/a · loading: fields filled from ProfileService · error: save error notice · offline: saved locally, published later · done: a "Saved" InlineNotice (`account.savedNotice`) under the fields.
 Friction: none left for the phone: it reads "Sign-in phone" and her clients' number is "WhatsApp for clients" in Booking page (D62-1, 🔧 1a7e010).
@@ -83,7 +83,7 @@ Taps from Home / appointment / client: 2.
 | Row (113) | 6.2 editor (edit) | yes | ✅ | Badges for photos, aftercare, patch test (Services/Rows/ServiceRow.swift:72-74) |
 | Swipe: Delete (137) | confirm, delete | yes | 🔧 5a9f92b | The dialog starts with how many upcoming appointments use it and stay booked (SET-14), then how many people on the waitlist asked for it (🔧 f4e29450) |
 | Swipe: Switch off / on (139) | toggles Offer | yes | ✅ | |
-| Edit (reorder) (216) | order on the page | yes | ✅ | |
+| Edit (reorder) (216) | order on the page | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Add-ons link (172) | 6.3 | yes | ✅ | |
 | Products link (179) | 6.4 | yes | ✅ | |
 States: empty: EmptyState with CTA ✅ · loading: skeleton · error: retry notice · offline: local, published later · done n/a.
@@ -121,7 +121,7 @@ Next step shown: + toolbar (Services/AddOns/AddOnsContentView.swift:34), empty C
 | + (34), empty CTA (63), new row (144) | add-on editor | yes | ✅ | |
 | Row toggle Offered (128) | page | yes | ✅ | |
 | Swipe delete (133) + confirm (47-51) | delete | yes | ✅ | |
-| Edit reorder (30) | order | yes | ✅ | |
+| Edit reorder (30) | order | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Preview (90) | sample | yes | ✅ | |
 States: empty ✅ · loading skeleton · error retry (104) · save error (112) · offline local.
 Friction: none since ad48cfc: past 30 offered add-ons the screen says the page offers the first 30 (BS-14, SET-15).
@@ -305,7 +305,7 @@ Next step shown: none; toggles save at once - ✅
 | Needed to finalize switches (247-258) | finalize rule | yes | ✅ | |
 | Intake switches (267-280) | intake | yes | ✅ | |
 | Edit forms (287) | 6.14 | yes | ✅ | |
-| Edit (reorder) (92) | order | yes | ✅ | |
+| Edit (reorder) (92) | order | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 States: empty: "Nothing to set up yet" with Try again, only while the workspace is not read yet (🔧 073778f, SET-23) · loading · error: dismiss notice (74) · offline local.
 Friction: none; catalog quick answers can be removed too (SET-23, 🔧 073778f7).
 Copy issues: none found.
@@ -334,7 +334,7 @@ Next step shown: + toolbar (55) - ✅
 | + (56) | add option sheet | yes | ✅ | |
 | Option row (136) | rename alert (68-73) | yes | ✅ | |
 | Swipe Archive (94) / Restore (117) | archived section | yes | ✅ | |
-| Edit (54) | reorder | yes | ✅ | |
+| Edit (54) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Products (39), Record fields (41) | 6.4, 6.13 | yes | ✅ | |
 States: empty text (89) ✅ · error alert (75) ✅ · duplicate name error ✅.
 Friction: the list in use is chosen from a menu at the top; the More subtitle "Your saved techniques and preferences" names them ✅.
@@ -348,7 +348,7 @@ Next step shown: empty CTA "New tag" (Tags/TagsView.swift:39) - ✅
 |---|---|---|---|---|
 | Row (107) | Tag editor (rename, color, delete) | yes | ✅ | |
 | New tag (121), empty CTA (39) | Tag editor | yes | ✅ | |
-| Edit (90) | reorder | yes | ✅ | |
+| Edit (90) | reorder | yes | ✅ | also Move up / Move down / Move to top in each row's long-press menu and as VoiceOver actions, no drag (w5-axm a2bbc1d4) |
 | Delete (Tags/Sheets/TagDeletionDialog.swift:19-43) | delete with count | yes | ✅ | Says how many clients lose it |
 States: empty ✅ · loading · error retry (63) · save error (71) ✅.
 Friction: no "show clients with this tag" from here 💡.
