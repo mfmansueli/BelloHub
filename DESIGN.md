@@ -243,7 +243,7 @@ Generic, no business rules, in `DesignSystem/Components/` (and `Styles/`, `Backg
 | Component | Notes |
 |---|---|
 | `BelloButtonStyle` (+ `.belloPrimary`, `.belloSecondary`, `.belloTertiary`, `.belloOnHero`, `.belloDestructive`, `.belloChip(selected:)`) | The one button style. 56 pt high, radius 18; chips 44 pt capsules, 56 pt (`gloveTarget`) under `.controlSize(.large)`, which the treatment flow sets. Primary is `action` with an ivory label and a soft `Elevation.tint` lift; a selected chip is `selectionFill`, `selectionInk` label and a 1.5 pt `selectionInk` ring. A chip label sits in `OneLineFit`: it keeps one line whenever the room holds it (within a point of pixel rounding, so "12 hr" never breaks) and wraps only in really narrower room. Disabled is 40 % opacity |
-| `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative |
+| `Avatar` + `Initials` | Gradient pair by id hash, initials in locale casing (Turkish `İ`), decorative. Shows `photo` instead of the initials when there is one; screens pass it through `PhotoAvatar` (`Screens/Shared/Avatar/`, PHOTO-1), never by hand |
 | `StatusChip` | 26 pt capsule, dot and a word |
 | `SectionHeader` | 20/600 title (heading trait), optional trailing action, 44 pt target |
 | `ListCard` + `belloCard()` | Surface, hairline, `e1`, radius 24; inset dividers start at the text edge (72 pt) |
@@ -593,6 +593,31 @@ Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`
   services, availability, products, record fields), "Preferences" (plan, notifications, language and region), then
   Lock now and All settings. A row closes the sheet and opens the same screen on the More tab (`QuickAccessItem.path`),
   so each setting has one screen. The row subtitles come from `SettingsSubtitles`, shared with More.
+- Under the profile card (PHOTO-1), a list card with "Add photo" / "Change photo" (a system menu: Choose from library,
+  Take photo on the front camera) and, when she has a photo, "Remove photo". Her photo then shows in Home's avatar,
+  the quick access card, More and Account.
+
+### Avatar photos (PHOTO-1, 2026-11-28, `docs/agent-notes/w5-photo.md`)
+
+- **Where:** every circle that shows her or a client in the vault is `PhotoAvatar(name:ownerID:size:)`: the photo when
+  there is one, else the gradient initials, same size and ring. People who are not in the vault (a booking request,
+  the waitlist, an import preview, Welcome's sample cards) keep the plain `Avatar`.
+- **Sizes:** lists, agenda, Home rows and pickers keep their 36-52 pt; Home's next-visit card grows from 56 to 72 pt;
+  the client record header from 56 to 100 pt. Up to 56 pt the circle uses the shared 160 px thumbnail; larger ones
+  read the full photo scaled to their pixels.
+- **Client record header:** with a photo, a tap on the circle opens it full screen (`AvatarPhotoViewer`, the system
+  zoom transition from the circle, pinch / double tap zoom through `ZoomableContainer`, Close or swipe down); a
+  30 pt camera badge on the circle's trailing bottom edge (44 pt touch area) opens the menu Choose from library / Take
+  photo / Remove photo. Without a photo the circle and its badge are one menu, "Add photo". A spinner sits on the
+  circle while a photo is prepared.
+- **Pickers:** the native `PhotosPicker` (out of process, no library permission) and the system camera
+  (`UIImagePickerController` with its square crop; hidden where there is no camera). Nothing is written to the camera
+  roll.
+- **Feedback:** saved / removed are VoiceOver announcements (the circle changes in place); "Couldn't use this photo",
+  "Couldn't save the photo" and "Couldn't remove the photo" are problem toasts. No toast or push ever shows a photo or
+  a name for it.
+- **States:** no photo = initials; loading = initials until the small image arrives; the full-screen view shows a
+  spinner, then the photo, or the "photo is no longer here" empty state if it was removed on her other iPhone.
 
 ### Changes from D60 (health forms are her own papers too)
 

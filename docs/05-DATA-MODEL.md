@@ -84,6 +84,7 @@ Layer A is reached **only** through `ClientRecordRepository`; layer B **only** t
 - **Incident**: `client`, `record?`, `occurredAt`, `severity`, encrypted text; locks like a record.
 - **ClientCheckin** (FT-10): what a client sent through the check-in page, kept in the record when she marks it handled: `client`, `appointment?`, `record?`, `sentAt`, `photo?` (a `Photo` of the visit), the mailbox item id (kept once), encrypted `feeling` and `note`. Deleted with the client, moved by a merge.
 - **Photo**: `client`, `record?`, `takenAt`, `kind` (`before`, `after`, `progress`), `visibility` (`professionalOnly`, `shareWithClient`, `portfolio`), encrypted `image` and `thumbnail`.
+- **AvatarPhoto** (PHOTO-1, 2026-11-28): the photo in an avatar circle, one per owner: `ownerID` (a client's id, or her profile's id for her own), `updatedAt`, encrypted `image` (1024 px) and `thumbnail` (160 px), sealed in the same `blob` / `thumbnail` columns as a Photo. Vault kind `avatarPhoto` (a new `kindRaw`, no new CloudKit field, so no Production schema deploy). A new photo is a new id and replaces the old one; two iPhones that both set one while apart keep the newest. Deleted with the client and the account, moved to the kept client by a merge only when she has none, exported with the photos in Export all data. Never published, pushed or sent.
 - **Voice**: audio is **not stored** after review (default); the transcript is a draft the professional reviews, then the structured result is saved and the draft is deleted.
 
 ### Registration ledger (D42)
@@ -103,7 +104,7 @@ Ids, dates and flags only, nothing clinical; removed with the account (`Defaults
 - **FreeSlots** (D56): availability − appointments − breaks − days off − blocks − buffer, respecting the business time zone and DST. Candidates are the slot grid plus starts anchored against every visit, break, block and stretch edge; the blocked stretch of a visit is prep + visit + clean-up, minus its processing stretch. The result is two lists: every free start, and the *recommended* ones that leave no dead fragment (free time shorter than her shortest offer plus the buffer), with the honest fallback per gap. Pure, mirrored line by line by `functions/src/lib/freeSlots.ts`.
 
 ### Photos pipeline
-Capture with the in-app camera; **never** write to the camera roll. Importing from the library is allowed. On save: longest side ≤ 2048 px, HEIC or JPEG around 400 KB, 320 px thumbnail, EXIF (especially location) stripped, then encrypted. Photos count against her iCloud quota; show `iCloud full` when CloudKit reports quota errors.
+Capture with the in-app camera; **never** write to the camera roll. Importing from the library is allowed. On save: longest side ≤ 2048 px, HEIC or JPEG around 400 KB, 320 px thumbnail, EXIF (especially location) stripped, then encrypted. Avatar photos (PHOTO-1) go through the same pipeline at 1024 px (≤ 200 KB) with a 160 px thumbnail, and are taken with the system camera (its square crop) or picked with the system photo picker. Photos count against her iCloud quota; show `iCloud full` when CloudKit reports quota errors.
 
 ---
 
