@@ -346,7 +346,7 @@ are listed in docs/plans/accessibility-excellence.md section 2.0.
 3. **Switch Control** (item and point scanning) on T4 and T9; an Undo toast is still there when the scan reaches it.
 4. **Full Keyboard Access** with a Bluetooth keyboard on T3, T4, T7.
 5. **AssistiveTouch with Dwell** on T4 (Eye Tracking if the iPhone has it).
-6. **Bold Text, Button Shapes, Smart Invert, Grayscale, Reduce Transparency, Prefer Cross-Fade:** one look at Home,
+6. **Bold Text, Show Borders, Smart Invert, Grayscale, Reduce Transparency, Prefer Cross-Fade:** one look at Home,
    Calendar week, a client and the treatment flow with each.
 7. **Assistive Access** with the full-screen key (D87): T3, T4, T8 fit and work.
 8. **Accessibility Reader and Speak Screen** on Legal, a record and Help; **Guided Access** on the before/after view.

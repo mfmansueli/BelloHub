@@ -31,7 +31,8 @@ struct VisitAutosaveStatus: View {
                 Text("visitForm.autosave.failed")
                 Button(action: onRetry) {
                     Text("treatmentFlow.retry").font(Typography.footnoteStrong).underline()
-                        .frame(minHeight: Spacing.touchTarget)
+                        .frame(minWidth: Spacing.gloveTarget, minHeight: Spacing.gloveTarget)
+                        .contentShape(Rectangle())
                 }
                 .accessibilityIdentifier("visitForm.autosave.retry")
             }

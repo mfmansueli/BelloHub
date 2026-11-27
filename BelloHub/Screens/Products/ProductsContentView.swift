@@ -119,17 +119,7 @@ struct ProductsContentView: View {
 
     private var newRow: some View {
         Button { editor = .add } label: {
-            HStack(spacing: Spacing.row) {
-                Image(icon: .plus)
-                    .iconFont(17, weight: .semibold)
-                    .iconFrame(20)
-                    .accessibilityHidden(true)
-                Text("products.new").font(Typography.bodyStrong)
-                Spacer(minLength: 0)
-            }
-            .foregroundStyle(Palette.roseText)
-            .frame(minHeight: 56)
-            .contentShape(Rectangle())
+            AddRowLabel(title: "products.new")
         }
         .buttonStyle(.plain)
         .listRowBackground(Palette.surface)

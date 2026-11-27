@@ -10,32 +10,32 @@ import SwiftUI
 /// business, and every open screen follows it.
 struct AppLanguageSection: View {
     @Environment(InterfaceLanguageService.self) private var interfaceLanguage
+    @Environment(\.locale) private var locale
 
     var body: some View {
         SettingsSection(
             title: "languageRegion.section.appLanguage", subtitle: "languageRegion.section.appLanguage.subtitle"
         ) {
             ListCard(dividerInset: Spacing.md) {
-                HStack(spacing: Spacing.row) {
-                    Text("languageRegion.language").font(Typography.bodyStrong).foregroundStyle(Palette.ink)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                    Picker(selection: selection) {
-                        Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
-                        ForEach(AppLocalization.allCases) { localization in
-                            Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
-                        }
-                    } label: {
-                        Text("languageRegion.language")
+                MenuRow(title: "languageRegion.language", selection: selection, value: chosenName) {
+                    Text("languageRegion.appLanguage.system").tag(InterfaceLanguage.system)
+                    ForEach(AppLocalization.allCases) { localization in
+                        Text(verbatim: localization.nativeName).tag(InterfaceLanguage.fixed(localization))
                     }
-                    .pickerStyle(.menu)
-                    .tint(Palette.roseText)
-                    .accessibilityIdentifier("languageRegion.appLanguageMenu")
                 }
+                .accessibilityIdentifier("languageRegion.appLanguageMenu")
                 .padding(.horizontal, Spacing.md)
-                .padding(.vertical, Spacing.sm)
             }
             FooterNote(text: "languageRegion.appLanguage.system.note", icon: .info)
                 .padding(.top, Spacing.xs)
+        }
+    }
+
+    /// The chosen language as the menu lists it.
+    private var chosenName: String {
+        switch interfaceLanguage.choice {
+        case .system: LocalizedStringResource("languageRegion.appLanguage.system").resolved(in: locale)
+        case .fixed(let localization): localization.nativeName
         }
     }
 

@@ -100,7 +100,8 @@ struct LaunchOptions: Equatable {
     var uiToastHold = false
     /// `-uiBoldText`: runs the app as with Bold Text on (`legibilityWeight = .bold`), for the custom fonts (D34).
     var uiBoldText = false
-    /// `-uiButtonShapes`: runs the app as with Button Shapes on (accessibility-excellence.md, "Button Shapes").
+    /// `-uiButtonShapes`: runs the app as with Show Borders on (iOS 26's name for Button Shapes;
+    /// accessibility-excellence.md, "Show Borders").
     var uiButtonShapes = false
     /// `-uiCrossFade`: runs the app as with Prefer Cross-Fade Transitions on, so travel becomes a fade.
     var uiCrossFade = false

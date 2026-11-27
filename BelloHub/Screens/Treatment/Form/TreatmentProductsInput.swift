@@ -68,7 +68,7 @@ struct TreatmentProductsInput: View {
             .submitLabel(.done)
             .onSubmit(add)
             .padding(.horizontal, Spacing.md)
-            .frame(minHeight: 52)
+            .frame(minHeight: Spacing.gloveTarget)
             .background(Palette.sunken, in: RoundedRectangle(cornerRadius: Radius.input, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: Radius.input, style: .continuous)
@@ -79,7 +79,7 @@ struct TreatmentProductsInput: View {
                 Image(icon: .plus)
                     .iconFont(17, weight: .semibold)
                     .foregroundStyle(Palette.onAction)
-                    .frame(width: Spacing.touchTarget + 8, height: Spacing.touchTarget + 8)
+                    .frame(width: Spacing.gloveTarget, height: Spacing.gloveTarget)
                     .background(Palette.action, in: Circle())
             }
             .disabled(typed.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)

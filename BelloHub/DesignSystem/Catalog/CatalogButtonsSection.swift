@@ -22,7 +22,7 @@ struct CatalogButtonsSection: View {
                     .localized(in: locale))
             }
             .buttonStyle(.belloTertiary)
-            // A plain text link as screens build them: Button Shapes outlines it (`buttonShapeOutline()`).
+            // A plain text link as screens build them: Show Borders outlines it (`buttonShapeOutline()`).
             Button {} label: {
                 Text("catalog.sample.emptyAction")
                     .font(Typography.metaStrong)

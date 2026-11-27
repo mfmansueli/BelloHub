@@ -97,7 +97,7 @@ struct PersonalizationContentView: View {
                         Button { viewModel.archive(option.id) } label: {
                             Text("personalization.archive")
                         }
-                        .tint(Palette.ink2)
+                        .tint(SwipePalette.neutral)
                     }
             }
             .onMove { source, destination in
@@ -120,9 +120,12 @@ struct PersonalizationContentView: View {
                         Button { viewModel.restore(option.id) } label: {
                             Text("personalization.restore").font(Typography.metaStrong)
                                 .foregroundStyle(Palette.roseText)
-                                .frame(minHeight: Spacing.touchTarget)
+                                .padding(.horizontal, Spacing.row)
+                                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                                .contentShape(Rectangle())
                         }
                         .buttonStyle(.plain)
+                        .buttonShapeOutline()
                         .accessibilityIdentifier("personalization.restore.\(option.name)")
                     }
                     .accessibilityElement(children: .combine)

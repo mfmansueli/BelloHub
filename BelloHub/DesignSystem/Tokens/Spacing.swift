@@ -20,4 +20,7 @@ enum Spacing {
     static let xl: CGFloat = 32
     /// Minimum touch target (CLAUDE.md section 5).
     static let touchTarget: CGFloat = 44
+    /// The glove size: every control of the treatment flow and the camera answers in at least this (used with gloves
+    /// on; accessibility-excellence.md 2.5.5, `ReachSize.glove` in the audits).
+    static let gloveTarget: CGFloat = 56
 }

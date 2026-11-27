@@ -51,7 +51,16 @@ test.describe('forced colours and Reduce Transparency', () => {
     const otherDay = page.locator('[role="gridcell"]:not([aria-selected="true"]) > .cal-day:not([aria-disabled="true"])').first();
     await expect(chosenDay).toBeVisible();
     await expectChosenStandsOut(chosenDay, otherDay, 'day');
+    // R2-01: axe's target-size rule reads a time that the sticky Continue bar covers at this scroll position as too
+    // small, and how many times fall under the bar depends on the hour the test runs. In a viewport tall enough for
+    // the whole page nothing is under the bar, and the rule still measures every target.
+    const viewport = page.viewportSize();
+    if (viewport) {
+      const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+      await page.setViewportSize({ width: viewport.width, height: Math.max(viewport.height, pageHeight + 200) });
+    }
     await axe(page, 'Bk-4 in forced colours');
+    if (viewport) await page.setViewportSize(viewport);
 
     await page.getByTestId('back').click();
     const options = page.locator('.option');
