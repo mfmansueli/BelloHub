@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Arabic**. Markets: Saudi Arabia and the UAE (wave 3, storefronts closed until the residency opinion, docs/16), other Arabic storefronts.
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | تجميل,صالون,أظافر,رموش,حواجب,حلاق,باربر,مكياج دائم,مساج,عناية بالبشرة,استمارة صحية,مشغل | 87 / 100 |
 | Promotional text | «هل يوجد موعد متاح غدًا؟» الآن يكفي إرسال رابطك. يحجز العملاء من أي متصفح، ويبقى كل موعد وكل صورة وكل ملاحظة في سجل خاص على iPhone. | 131 / 170 |
 
-## Description (2883 / 4000)
+## Description (2833 / 4000)
 
 ```text
 Bello Hub معك في كل خطوة.
@@ -46,7 +46,7 @@ Bello Hub معك في كل خطوة.
 • استيراد من جهات الاتصال أو من جدول بيانات؛ وتصدير سجل بصيغة PDF أو كل البيانات
 
 الخصوصية من الأساس
-• تبقى سجلات العملاء على iPhone، مشفّرة بواسطة التطبيق. لا يحتفظ Bello Hub بأي نسخة في iCloud؛ وتنتقل السجلات إلى iPhone جديد مع النسخة الاحتياطية للجهاز أو عند نقله
+• تبقى سجلات العملاء على iPhone وفي iCloud الخاص بك، مشفّرة بواسطة التطبيق، وتُفتح على iPhone جديد بحساب Apple نفسه
 • تُختم الاستمارة الصحية في متصفح العميل: لا يستطيع Bello Hub قراءتها
 • قفل Face ID؛ ولا تعرض شاشة القفل اسم أي عميل
 • بلا إعلانات، بلا تتبّع، بلا تحليلات
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 مرحبًا بك في Bello Hub. يجمع هذا الإصدار الأول التقويم، ورابط حجز يفتحه العملاء في أي متصفح، وسجلًا خاصًا لكل عميل مع صور قبل وبعد، والاستمارة الصحية التي تُملأ قبل الموعد، وBello Hub Pro بعد استخدام التسجيلات العشرة المجانية.
 ```
 
-## TestFlight: what to test (1458 / 4000)
+## TestFlight: what to test (1552 / 4000)
 
 ```text
 شكرًا على تجربة Bello Hub. يُرجى تنفيذ هذه الخطوات بالترتيب، ثم إخبارنا أين حدث التردد أو ما الذي كان متوقعًا:
@@ -86,13 +86,14 @@ App Store Connect does not ask for release notes on a first version; keep this f
 4. إضافة عميل يدويًا أو من جهات الاتصال. من سجله، الضغط على إرسال الاستمارة الصحية، وتعبئتها كعميل، ومتابعة وصولها إلى التنبيهات.
 5. فتح الموعد: مراجعة «قبل أن تبدأ»، والتقاط صور قبل وبعد، وحفظ سجل الجلسة. ثم تمييزه كمكتمل والضغط على تراجع.
 6. تفعيل قفل Face ID من المزيد > الخصوصية والأمان، وتقويم Apple من المزيد > عمليات الربط.
-7. بعد العميل العاشر، الاشتراك في Bello Hub Pro بحساب Sandbox (عمليات الشراء في TestFlight لا تُحتسب عليها رسوم).
-8. عند استخدام التعليق الصوتي أو التحكم بالصوت أو النص الكبير: تجربة يوم عمل عادي بها، وإخبارنا بما أعاق الاستخدام.
-9. في النهاية: المزيد > الحساب > حذف الحساب يحذف الحساب وبياناته على الخادم.
+7. عند توفّر جهاز iPhone آخر بحساب Apple نفسه: تسجيل الدخول إلى Bello Hub عليه والتحقق من ظهور العملاء.
+8. بعد العميل العاشر، الاشتراك في Bello Hub Pro بحساب Sandbox (عمليات الشراء في TestFlight لا تُحتسب عليها رسوم).
+9. عند استخدام التعليق الصوتي أو التحكم بالصوت أو النص الكبير: تجربة يوم عمل عادي بها، وإخبارنا بما أعاق الاستخدام.
+10. في النهاية: المزيد > الحساب > حذف الحساب يحذف الحساب وبياناته على الخادم.
 
 معلومات عن هذا الإصدار:
 • تسجيل الدخول باستخدام Apple فقط.
-• تبقى سجلات العملاء على هذا iPhone وفي نسخته الاحتياطية. لا يتزامن هذا الإصدار مع iCloud.
+• تبقى سجلات العملاء على هذا iPhone وفي iCloud الخاص بك، مشفّرة بواسطة التطبيق.
 • تفتح الرسائل WhatsApp والنص جاهز؛ والإرسال يتم يدويًا.
 • الملاحظات الصوتية والذكاء الاصطناعي غير متوفرة في هذا الإصدار.
 • تصل رسائل الحجز من agenda@mail.bellohub.app. يُرجى إبلاغنا إذا لم تصل إحداها.

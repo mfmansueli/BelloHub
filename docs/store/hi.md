@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Hindi**. Markets: India (wave 3, D65), next to en-GB.
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | ब्यूटीशियन,सैलून,पार्लर,नेल,लैश,आइब्रो,बार्बर,मेकअप,अपॉइंटमेंट,मसाज,स्किन केयर,beauty,parlour,salon | 99 / 100 |
 | Promotional text | “कल कोई स्लॉट खाली है?” अब बस अपना लिंक भेजिए। क्लाइंट किसी भी ब्राउज़र में बुक करते हैं; हर अपॉइंटमेंट, फ़ोटो और नोट आपके iPhone पर एक निजी रिकॉर्ड में रहता है। | 161 / 170 |
 
-## Description (3290 / 4000)
+## Description (3243 / 4000)
 
 ```text
 Bello Hub, हर क़दम पर आपके साथ।
@@ -46,7 +46,7 @@ Bello Hub, हर क़दम पर आपके साथ।
 • कॉन्टैक्ट या स्प्रेडशीट से इंपोर्ट करें; एक रिकॉर्ड PDF में या अपना सारा डेटा एक्सपोर्ट करें
 
 शुरू से ही निजता
-• क्लाइंट के रिकॉर्ड आपके iPhone पर रहते हैं, ऐप द्वारा एन्क्रिप्ट किए हुए। Bello Hub iCloud में कोई कॉपी नहीं रखता; रिकॉर्ड आपके iPhone के बैकअप या ट्रांसफ़र के साथ नए iPhone पर जाते हैं
+• क्लाइंट के रिकॉर्ड आपके iPhone और आपके iCloud में रहते हैं, ऐप द्वारा एन्क्रिप्ट किए हुए, और उसी Apple खाते वाले नए iPhone पर खुल जाते हैं
 • स्वास्थ्य फ़ॉर्म क्लाइंट के ब्राउज़र में सील होता है: Bello Hub उसे पढ़ नहीं सकता
 • Face ID लॉक; लॉक स्क्रीन पर कभी किसी क्लाइंट का नाम नहीं दिखता
 • न विज्ञापन, न ट्रैकिंग, न एनालिटिक्स
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Bello Hub में आपका स्वागत है। इस पहले वर्ज़न में आपका कैलेंडर, एक बुकिंग लिंक जिसे आपके क्लाइंट किसी भी ब्राउज़र में खोलते हैं, पहले और बाद की फ़ोटो के साथ हर क्लाइंट का निजी रिकॉर्ड, अपॉइंटमेंट से पहले भरा गया स्वास्थ्य फ़ॉर्म, और 10 मुफ़्त रजिस्ट्रेशन पूरे होने पर Bello Hub Pro है।
 ```
 
-## TestFlight: what to test (1650 / 4000)
+## TestFlight: what to test (1758 / 4000)
 
 ```text
 Bello Hub टेस्ट करने के लिए धन्यवाद। ये क़दम इसी क्रम में आज़माइए और बताइए कि आप कहाँ अटके या आपने क्या उम्मीद की थी:
@@ -86,13 +86,14 @@ Bello Hub टेस्ट करने के लिए धन्यवाद।
 4. किसी क्लाइंट को हाथ से या कॉन्टैक्ट से जोड़ें। उनके रिकॉर्ड में स्वास्थ्य फ़ॉर्म भेजें पर टैप करें, क्लाइंट की तरह फ़ॉर्म भरें और उसे अलर्ट में आते देखें।
 5. अपॉइंटमेंट खोलें: शुरू करने से पहले देखें, पहले और बाद की फ़ोटो लें और ट्रीटमेंट रिकॉर्ड सहेजें। फिर उसे पूरा हुआ के रूप में चिह्नित करें और पहले जैसा करें पर टैप करें।
 6. Face ID लॉक को और > निजता और सुरक्षा में चालू करें। Apple कैलेंडर को और > इंटीग्रेशन में चालू करें।
-7. 10वें क्लाइंट के बाद अपने Sandbox खाते से Bello Hub Pro सब्सक्राइब करें (TestFlight की ख़रीदारी पर पैसे नहीं कटते)।
-8. अगर आप VoiceOver, वॉइस कंट्रोल या बड़ा टेक्स्ट इस्तेमाल करते हैं, तो उनके साथ एक आम दिन चलाकर देखें और बताएँ कि कहाँ दिक़्क़त आई।
-9. आख़िर में: और > खाता > खाता हटाएँ आपका खाता और सर्वर पर उसका डेटा हटा देता है।
+7. उसी Apple खाते वाला दूसरा iPhone है? उस पर Bello Hub में साइन इन करें और देखें कि आपके क्लाइंट वहाँ दिख रहे हैं।
+8. 10वें क्लाइंट के बाद अपने Sandbox खाते से Bello Hub Pro सब्सक्राइब करें (TestFlight की ख़रीदारी पर पैसे नहीं कटते)।
+9. अगर आप VoiceOver, वॉइस कंट्रोल या बड़ा टेक्स्ट इस्तेमाल करते हैं, तो उनके साथ एक आम दिन चलाकर देखें और बताएँ कि कहाँ दिक़्क़त आई।
+10. आख़िर में: और > खाता > खाता हटाएँ आपका खाता और सर्वर पर उसका डेटा हटा देता है।
 
 इस वर्ज़न के बारे में ज़रूरी बातें:
 • साइन इन सिर्फ़ Apple से होता है।
-• क्लाइंट के रिकॉर्ड इसी iPhone और उसके बैकअप में रहते हैं। यह वर्ज़न iCloud के साथ सिंक नहीं करता।
+• क्लाइंट के रिकॉर्ड इसी iPhone और आपके iCloud में रहते हैं, ऐप द्वारा एन्क्रिप्ट किए हुए।
 • मैसेज तैयार टेक्स्ट के साथ WhatsApp खोलते हैं; भेजते आप ख़ुद हैं।
 • वॉइस नोट और AI इस वर्ज़न में नहीं हैं।
 • बुकिंग ईमेल agenda@mail.bellohub.app से आते हैं। कोई ईमेल न पहुँचे तो हमें बताइए।

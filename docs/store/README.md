@@ -22,7 +22,7 @@ field keeps Latin commas in every language, Arabic included (App Store Connect's
 Rules the texts follow:
 
 - Copy rules of `docs/06-PRIVACY-SECURITY.md` section 12: "Your records stay on your iPhone" (and in its backup; "your
-  iCloud" only once iCloud sync ships, D2),
+  iCloud" now that iCloud sync ships at launch, D102),
   "Bello Hub can't read your clients' health forms", "encrypted"; never "GDPR compliant", "unhackable" or an absolute
   claim about Apple or iCloud.
 - Only features in this build. Voice notes are not claimed (the app's voice capture is unavailable in v1); the portal and
@@ -41,10 +41,13 @@ Open before submission (updated 2026-11-26; the rewrite of the 14 files is wave 
    `https://bellohub.app/help`, **Privacy Policy URL** `https://bellohub.app/privacy`, **Accessibility URL** (the
    Nutrition Labels) `https://bellohub.app/accessibility`. Live after the next hosting deploy to dev.
 2. Screenshots per localization (`LocalizationScreenshotUITests` produces the raw material), after the final UI (R4).
-3. ✅ ST-01 (2026-11-27): the 13 localization files are true to the current build (records on the iPhone and in its
-   backup, no iCloud copy; no backup key as a feature, D63; health forms filled in before the visit; the link
-   `bellohub.app/<name>`; neutral keywords, LANG-01). If iCloud sync ships (LP-08), the sentences to change are listed
-   in `docs/agent-notes/w5-st1.md` §3.
+3. ✅ ST-01 (2026-11-27): the 13 localization files are true to the launch build (no backup key as a feature, D63;
+   health forms filled in before the visit; the link `bellohub.app/<name>`; neutral keywords, LANG-01). ✅ ICL
+   (2026-11-27, D102): iCloud sync is on at launch, so the description and the TestFlight notes say the records stay on
+   the iPhone and in her iCloud, encrypted by the app, and open on a new iPhone with the same Apple Account; TestFlight
+   gained step 7 (a second iPhone with the same Apple Account); pt-BR opens with the owner's line (D105a). Swapped
+   sentences: `docs/agent-notes/w5-st1.md` §3, notes `docs/agent-notes/w5-icl.md`. These texts are true only with the
+   LP-08 build: do not paste them into App Store Connect before it is the build under review.
 
 ## Accessibility Nutrition Labels (draft; publishing waits for the owner's yes, OW-05)
 
@@ -102,8 +105,8 @@ The per-language "What to test" notes are in each file (rewritten in ST-01). For
    on the release candidate (wave 5 QA-02). The Release build talks to `bello-hub` until the owner sends the production
    project (D78).
 2. Before uploading: the Pro plans exist (table below); the plan is verified on the iPhone (D59), so no Apple root
-   certificates and no App Store Server Notifications URL are needed. The CloudKit schema to Production (H2) only if
-   iCloud sync ships in v1 (wave 5 LP-08).
+   certificates and no App Store Server Notifications URL are needed. The CloudKit schema to Production (H2, OW-04) before the
+   archive: iCloud sync ships in v1 (D102, wave 5 LP-08), and the owner's two-iPhone check (H3) comes before submission.
 3. App Privacy: paste the answers of `app-privacy.md` (re-audited by wave 5 ST-02, 2026-11-27: seven types, Physical
    Address new); the privacy manifest (`PrivacyInfo.xcprivacy`) is in the build and `scripts/check-privacy.sh` passes.
 4. Export compliance: `ITSAppUsesNonExemptEncryption = NO` is set; ST-02's reading (only Apple's encryption, no
@@ -114,21 +117,23 @@ The per-language "What to test" notes are in each file (rewritten in ST-01). For
    booking from the web page; the recovery key only as the rescue path (D63).
 6. Known limits to tell testers: sign-in is Apple only; voice notes and AI are not in v1 (D53, D69); the booking link is
    `https://bellohub.app/<slug>` and the e-mail code and confirmations are on (Resend, free plan, D77); records stay on
-   the iPhone and its backup while iCloud sync is off.
+   the iPhone and in the tester's own iCloud (D102); a second iPhone with the same Apple Account should show the same
+   clients (TestFlight step 7).
 
 ## Release readiness (wave 5 ST-02, 2026-11-27)
 
 Checked on `flow/w5-st2` without touching App Store Connect (no API call, no upload: R6 and the owner do those). Written
-true to this build: iCloud sync of the records is off (docs/02 D2), so every text says records stay on the iPhone and
-travel in its backup. The sentences that change if the owner turns sync on are in `app-privacy.md` section 5 and in
-`docs/agent-notes/w5-st2.md`.
+true to the launch build: iCloud sync of the records is on (docs/02 D2, D102, LP-08): records stay on the iPhone and in
+her own iCloud, encrypted, and in its backup. The sentences that changed are in `app-privacy.md` section 5 and in
+`docs/agent-notes/w5-icl.md`.
 
 ### 1. App Privacy
 
 Re-audited against the code: `app-privacy.md` (answers, manifest, decisions ST2-1 to ST2-3). Changes from the v1 draft:
 **Physical Address is now collected** (her work address, Booking page > Where you work, sent with every publish once she
 adds one); Name, Email Address and Phone Number also cover the clients of hand-booked visits (`registerManualBooking`)
-and her WhatsApp for clients number; no "iCloud" copy is claimed anywhere; the accessibility feedback mail and the
+and her WhatsApp for clients number; the records' iCloud copy is her own (CloudKit private database, which Bello Hub cannot access), so it is not collected
+and the answers stay the same with sync on (section 5 of app-privacy.md); the accessibility feedback mail and the
 problem reports stay "not collected" (Apple's optional disclosure). `PrivacyInfo.xcprivacy` gained
 `NSPrivacyCollectedDataTypePhysicalAddress`; no required-reason API was missing. `scripts/check-privacy.sh` now also
 fails when the manifest's data types and the answers' list differ. Seven types to enter: Name, Email Address, Phone
@@ -180,8 +185,8 @@ not shown to customers):
 > professional uses this app; her clients book on a web page, with no app.
 >
 > Sign-in: Sign in with Apple only. No demo account is needed: any Apple ID creates a new, empty workspace. Her account
-> and booking page are on our server; client records stay on this iPhone, encrypted. There is no iCloud copy in this
-> version: records travel only inside the iPhone's own backup.
+> and booking page are on our server; client records stay on this iPhone and sync to the user's own private iCloud
+> (CloudKit private database), with health details encrypted by the app. Bello Hub's servers never hold them.
 >
 > A five-minute path:
 > 1. Tap Continue with Apple, then Continue on the three setup steps (your name, a profession, a first service), then

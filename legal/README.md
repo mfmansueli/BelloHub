@@ -31,19 +31,23 @@ since 2026-11-27, D105; it was the country only, D84),
 `{{WEB_BASE_URL}}` the site (`https://bellohub.app`), `{{EFFECTIVE_DATE}}` the date of the version.
 Client-facing documents also use `{{PROFESSIONAL_NAME}}`, the professional's business name, filled by the app.
 
-## What every text may say about the product (the facts sheet, version 2026-11)
+## What every text may say about the product (the facts sheet, version 2026-12)
 
-These are true of the build as of 2026-11-25, each checked in the code named; a text must not say more, and must not say
+These are true of the build as of 2026-11-27 (item 2 with iCloud sync on, D102), each checked in the code named; a text must not say more, and must not say
 less than the law needs in the market. When the code changes one of them, the texts get a new version.
 
 1. **Roles.** The professional is the controller of the client data; Bello Hub is the processor for the booking data it
    hosts and the controller of the professional's own account.
 2. **Where the records live.** Health answers, forms, consent records (with photos or files of paper versions, D60),
    notes, allergies and photos (no recordings in v1: voice notes deferred, D53) live on the professional's iPhone, the sensitive parts encrypted with a key in
-   her iCloud Keychain. **No iCloud copy**: the vault's CloudKit sync is off (`BelloHub/Managers/Persistence/VaultContainerFactory.swift`).
-   The vault store is part of her own iPhone backup (PRIV-01), which is how records reach a new iPhone; Bello Hub keeps
-   no copy and the servers never hold them readable. If iCloud sync is ever turned on, one sentence is added to the
-   privacy policy section 2/A2 and the terms section 2/A2 ("an encrypted copy also lives in the professional's private iCloud").
+   her iCloud Keychain. **They also sync to her private iCloud** (D102, LP-08): the vault uses the CloudKit private database
+   `iCloud.com.bellohub` (`BelloHub/Managers/Persistence/VaultContainerFactory.swift`, `cloudKitContainerID`, passed by
+   `AppDependencies`) while she uses iCloud on the iPhone (signed in, iCloud on for the app; otherwise `SyncStatus.iCloudUnavailable`
+   and the records stay on the iPhone only). The sensitive parts stay sealed by the app in that copy too; a new iPhone signed in to
+   the same Apple Account gets the records back from iCloud. The vault store is also part of her own iPhone backup (PRIV-01).
+   Bello Hub keeps no copy and the servers never hold them readable. Never claim that Apple cannot read the iCloud copy: only
+   the sealed parts are out of Apple's reach (docs/06 section 12, "say encrypted"). The texts say so from `2026-12`
+   (privacy policy 2/A2, 7/A7, 9/A9; terms 2/A2, 5/A5, 11/A11; data requests "What this page is").
 3. **Sign-in.** Sign in with Apple only; the e-mail Apple shares may be a private relay address. No phone sign-in, no SMS.
 4. **What the servers hold.** The account and public profile, working hours and busy times (no client data), push
    tokens, settings; for an online booking the client's name, mobile, e-mail verified by a code (valid 30 minutes),

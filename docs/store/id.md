@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Indonesian**. Markets: Indonesia (wave 3, D65).
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | kecantikan,salon,kuku,nail art,bulu mata,eyelash,alis,barber,sulam alis,makeup,pijat,spa,facial | 95 / 100 |
 | Promotional text | “Kak, besok ada slot?” Sekarang cukup kirim tautanmu. Klien memesan dari browser apa pun; setiap janji temu, foto, dan catatan tersimpan di berkas pribadi di iPhone-mu. | 168 / 170 |
 
-## Description (3418 / 4000)
+## Description (3374 / 4000)
 
 ```text
 Bello Hub, menemanimu di setiap langkah.
@@ -46,7 +46,7 @@ BERKAS YANG MENGINGAT SETIAP KLIEN
 • Impor dari kontak atau spreadsheet; ekspor satu berkas sebagai PDF, atau semua datamu
 
 PRIVASI SEJAK AWAL
-• Berkas klienmu tetap di iPhone-mu, dienkripsi oleh aplikasi. Bello Hub tidak menyimpan salinan di iCloud; berkas pindah ke iPhone baru lewat cadangan atau transfer iPhone-mu
+• Berkas klienmu tetap di iPhone-mu dan iCloud-mu, dienkripsi oleh aplikasi, dan terbuka di iPhone baru dengan Akun Apple yang sama
 • Formulir kesehatan disegel di browser klien: Bello Hub tidak bisa membacanya
 • Kunci Face ID; layar kunci tidak pernah menampilkan nama klien
 • Tanpa iklan, tanpa pelacakan, tanpa analitik
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Selamat datang di Bello Hub. Versi pertama ini menghadirkan agendamu, tautan pemesanan yang dibuka klien di browser apa pun, berkas pribadi untuk setiap klien dengan foto sebelum dan sesudah, formulir kesehatan yang diisi sebelum janji temu, dan Bello Hub Pro saat 10 pendaftaran gratismu sudah terpakai.
 ```
 
-## TestFlight: what to test (1690 / 4000)
+## TestFlight: what to test (1785 / 4000)
 
 ```text
 Terima kasih sudah menguji Bello Hub. Coba langkah-langkah ini secara berurutan, lalu ceritakan di mana kamu ragu atau apa yang kamu harapkan:
@@ -86,13 +86,14 @@ Terima kasih sudah menguji Bello Hub. Coba langkah-langkah ini secara berurutan,
 4. Tambahkan klien secara manual atau dari kontak. Di berkasnya, ketuk Kirim formulir kesehatan, isi sebagai klien, dan lihat formulir itu masuk ke Peringatan.
 5. Buka janji temunya: periksa Sebelum mulai, ambil foto sebelum dan sesudah, lalu simpan catatan perawatan. Tandai selesai, lalu ketuk Urungkan.
 6. Aktifkan Kunci Face ID di Lainnya > Privasi dan keamanan, dan Kalender Apple di Lainnya > Integrasi.
-7. Setelah klien ke-10, berlangganan Bello Hub Pro dengan akun Sandbox-mu (pembelian di TestFlight tidak ditagih).
-8. Kalau kamu memakai VoiceOver, Kontrol Suara, atau teks besar, jalani satu hari biasa dengannya dan ceritakan apa yang menghambat.
-9. Setelah selesai: Lainnya > Akun > Hapus akun menghapus akunmu dan datanya di server.
+7. Punya iPhone kedua dengan Akun Apple yang sama? Masuk ke Bello Hub di sana dan cek apakah klienmu muncul.
+8. Setelah klien ke-10, berlangganan Bello Hub Pro dengan akun Sandbox-mu (pembelian di TestFlight tidak ditagih).
+9. Kalau kamu memakai VoiceOver, Kontrol Suara, atau teks besar, jalani satu hari biasa dengannya dan ceritakan apa yang menghambat.
+10. Setelah selesai: Lainnya > Akun > Hapus akun menghapus akunmu dan datanya di server.
 
 Perlu diketahui tentang versi ini:
 • Masuk hanya dengan Apple.
-• Berkas klienmu tetap di iPhone ini dan cadangannya. Versi ini tidak sinkron dengan iCloud.
+• Berkas klienmu tetap di iPhone ini dan iCloud-mu, dienkripsi oleh aplikasi.
 • Pesan membuka WhatsApp dengan teks siap; kamu sendiri yang mengirim.
 • Catatan suara dan AI tidak ada di versi ini.
 • Email pemesanan dikirim dari agenda@mail.bellohub.app. Kalau ada yang tidak sampai, kabari kami.

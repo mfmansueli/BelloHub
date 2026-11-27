@@ -2,8 +2,8 @@
 
 App Store Connect localization: **German**. Markets: Deutschland, Österreich, Schweiz (wave 3, D65).
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | Kosmetikstudio,Friseursalon,Nageldesign,Wimpern,Augenbrauen,Barbier,Permanent Make-up,Massage | 93 / 100 |
 | Promotional text | „Hast du morgen noch was frei?“ Jetzt schickst du einfach deinen Link. Gebucht wird im Browser; jeder Termin, jedes Foto, jede Notiz bleibt privat auf deinem iPhone. | 165 / 170 |
 
-## Description (3585 / 4000)
+## Description (3550 / 4000)
 
 ```text
 Bello Hub, an deiner Seite bei jedem Schritt.
@@ -46,7 +46,7 @@ EINE AKTE, DIE SICH AN JEDE PERSON ERINNERT
 • Import aus deinen Kontakten oder einer Tabelle; Export einer Akte als PDF oder aller deiner Daten
 
 PRIVATSPHÄRE VON ANFANG AN
-• Deine Akten bleiben auf deinem iPhone, von der App verschlüsselt. Bello Hub legt keine Kopie in iCloud ab; sie kommen mit dem Backup oder der Übertragung deines iPhone auf ein neues iPhone
+• Deine Akten bleiben auf deinem iPhone und in deiner iCloud, von der App verschlüsselt, und öffnen sich auf einem neuen iPhone mit demselben Apple Account
 • Gesundheitsfragebögen werden im Browser der Person versiegelt: Bello Hub kann sie nicht lesen
 • Face-ID-Sperre; der Sperrbildschirm zeigt nie einen Namen aus deiner Kundschaft
 • Keine Werbung, kein Tracking, keine Analyse-Tools
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Willkommen bei Bello Hub. Die erste Version bringt deinen Kalender, einen Buchungslink, den deine Kundschaft in jedem Browser öffnet, eine private Akte für jede Person mit Vorher-nachher-Fotos, den Gesundheitsfragebogen vor dem Termin und Bello Hub Pro, sobald deine 10 kostenlosen Registrierungen aufgebraucht sind.
 ```
 
-## TestFlight: what to test (1832 / 4000)
+## TestFlight: what to test (1945 / 4000)
 
 ```text
 Danke, dass du Bello Hub testest. Geh diese Schritte der Reihe nach durch und sag uns, wo du gezögert hast oder was du erwartet hättest:
@@ -86,13 +86,14 @@ Danke, dass du Bello Hub testest. Geh diese Schritte der Reihe nach durch und sa
 4. Leg eine Person von Hand oder aus deinen Kontakten an. Tippe in ihrer Akte auf Gesundheitsfragebogen senden, füll ihn als Kundschaft aus und sieh zu, wie er unter Hinweise ankommt.
 5. Öffne den Termin: Schau dir Vor dem Start an, mach Vorher-nachher-Fotos und speichere den Eintrag. Markier ihn als erledigt und tippe dann auf Rückgängig.
 6. Schalte die Face-ID-Sperre unter Mehr > Datenschutz und Sicherheit ein und den Apple Kalender unter Mehr > Integrationen.
-7. Abonniere nach der 10. Person Bello Hub Pro mit deinem Sandbox-Account (Käufe in TestFlight werden nicht berechnet).
-8. Wenn du VoiceOver, Sprachsteuerung oder große Schrift nutzt, spiel damit einen normalen Tag durch und sag uns, was im Weg war.
-9. Zum Schluss: Mehr > Konto > Konto löschen löscht dein Konto und seine Daten auf dem Server.
+7. Du hast ein zweites iPhone mit demselben Apple Account? Melde dich dort bei Bello Hub an und prüfe, ob deine Kundschaft da ist.
+8. Abonniere nach der 10. Person Bello Hub Pro mit deinem Sandbox-Account (Käufe in TestFlight werden nicht berechnet).
+9. Wenn du VoiceOver, Sprachsteuerung oder große Schrift nutzt, spiel damit einen normalen Tag durch und sag uns, was im Weg war.
+10. Zum Schluss: Mehr > Konto > Konto löschen löscht dein Konto und seine Daten auf dem Server.
 
 Gut zu wissen zu diesem Build:
 • Anmelden geht nur mit Apple.
-• Deine Akten bleiben auf diesem iPhone und in seinem Backup. Dieser Build synchronisiert nicht mit iCloud.
+• Deine Akten bleiben auf diesem iPhone und in deiner iCloud, von der App verschlüsselt.
 • Nachrichten öffnen WhatsApp mit fertigem Text; du sendest sie selbst.
 • Sprachnotizen und KI sind in dieser Version nicht enthalten.
 • Buchungs-E-Mails kommen von agenda@mail.bellohub.app. Wenn eine nicht ankommt, sag uns Bescheid.

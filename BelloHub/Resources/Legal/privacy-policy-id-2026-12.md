@@ -15,7 +15,7 @@ Berlaku sejak {{EFFECTIVE_DATE}}. Kebijakan ini mencakup aplikasi Bello Hub dan 
 Bello Hub dioperasikan oleh {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Untuk bantuan dan semua hal tentang data Anda, silakan hubungi {{OPERATOR_EMAIL}}. Kami memiliki dua peran. Untuk akun profesional itu sendiri, kami adalah Pengendali Data Pribadi. Untuk pemesanan dan informasi klien yang disimpan profesional di Bello Hub, **profesional adalah Pengendali Data Pribadi dan kami adalah Prosesor Data Pribadi yang bertindak atas nama profesional**.
 
 ## 2. Yang tetap ada di iPhone profesional
-Semua yang disimpan profesional tentang seorang klien ada di iPhone profesional: jawaban kesehatan, formulir kesehatan dan catatan persetujuan (termasuk foto atau berkas versi kertasnya), catatan, alergi, dan foto perawatan. Aplikasi mengenkripsi bagian yang sensitif dengan kunci yang disimpan di Rantai Kunci iCloud milik profesional, dan kunci itu tidak pernah ada pada kami. Berkas klien yang terenkripsi juga menjadi bagian dari cadangan iPhone milik profesional sendiri (di iCloud dengan Cadangan iCloud, atau di komputer); melalui cadangan itulah berkas dapat dipindahkan ke iPhone baru. Bello Hub tidak menyimpan salinannya, dan server kami tidak pernah menyimpannya dalam bentuk yang dapat dibaca.
+Semua yang disimpan profesional tentang seorang klien ada di iPhone profesional: jawaban kesehatan, formulir kesehatan dan catatan persetujuan (termasuk foto atau berkas versi kertasnya), catatan, alergi, dan foto perawatan. Aplikasi mengenkripsi bagian yang sensitif dengan kunci yang disimpan di Rantai Kunci iCloud milik profesional, dan kunci itu tidak pernah ada pada kami. Selama profesional menggunakan iCloud di iPhone, berkas klien juga disinkronkan ke iCloud milik profesional sendiri (CloudKit dari Apple), dengan bagian yang sensitif tetap dienkripsi oleh aplikasi; dengan begitu, iPhone baru yang masuk dengan Akun Apple yang sama mendapatkan berkas itu kembali. Berkas klien yang terenkripsi juga menjadi bagian dari cadangan iPhone milik profesional sendiri (di iCloud dengan Cadangan iCloud, atau di komputer). Bello Hub tidak menyimpan salinannya, dan server kami tidak pernah menyimpannya dalam bentuk yang dapat dibaca.
 
 ## 3. Yang disimpan di server kami
 - **Profesional:** pengenal Masuk dengan Apple dan email yang dibagikan Apple (bisa berupa alamat relai pribadi); alamat halaman pemesanan, negara, bahasa, dan zona waktu; profil publik yang dipilih untuk dipublikasikan (nama, nama usaha, foto, deskripsi singkat, kota, sertifikasi, layanan dan harga, aturan, nomor WhatsApp untuk klien dan, jika dipilih, alamat tempat usaha); jam kerja dan jam yang sudah terisi (hanya jamnya, tanpa data klien); token notifikasi; pengaturan akun. Langganan diperiksa melalui Apple di iPhone; kami tidak menerima data pembayaran.
@@ -40,7 +40,7 @@ Untuk menyediakan aplikasi dan halaman pemesanan, memverifikasi email, dan mengi
 ## 7. Siapa yang memproses data untuk kami
 - Google (Firebase dan Google Cloud: basis data, fungsi, autentikasi, hosting, notifikasi, dan penyimpanan berkas), dengan server kami di Uni Eropa; serta layanan email Google, tempat kotak masuk dukungan kami berada.
 - Resend, yang mengirimkan email kami, menggunakan wilayah server Eropa.
-- Apple, untuk Masuk dengan Apple, pengiriman notifikasi, dan penagihan App Store. Rantai Kunci iCloud dan cadangan iPhone adalah layanan Apple milik profesional sendiri.
+- Apple, untuk Masuk dengan Apple, pengiriman notifikasi, dan penagihan App Store. iCloud (tempat berkas klien disinkronkan), Rantai Kunci iCloud, dan cadangan iPhone adalah layanan Apple milik profesional sendiri.
 Mereka memproses data hanya untuk menyediakan layanannya. Kami memberi tahu profesional di aplikasi sebelum menambah atau mengganti salah satunya.
 
 ## 8. Transfer lintas negara
@@ -55,7 +55,7 @@ Server kami berada di Uni Eropa. Jika Anda memakai Bello Hub dari Indonesia, dat
 - Sidik jari klien yang kembali (bagian 3): sampai profesional menghapus klien itu atau akunnya.
 - Catatan keamanan: sekitar 13 bulan.
 - Menghapus klien menghapus data klien itu dari server. Menghapus akun menghapus semuanya dalam 30 hari, dan data di cadangan server ikut terhapus paling lambat 7 hari kemudian. Log server tidak berisi data pribadi.
-- Profesional memutuskan berapa lama berkas klien disimpan di iPhone, sesuai kewajiban hukumnya sendiri.
+- Profesional memutuskan berapa lama berkas klien disimpan di iPhone dan iCloud, sesuai kewajiban hukumnya sendiri.
 
 ## 10. Keamanan
 Kolom sensitif dienkripsi di perangkat, koneksi dienkripsi, basis data menolak akses langsung, dan halaman yang menyegel formulir kesehatan disajikan dari domain kami sendiri dengan kebijakan konten yang ketat. Tidak ada sistem yang sepenuhnya aman: jika server kami diretas, halaman yang menyegel formulir secara teori dapat diubah. Kami mengurangi risiko ini dengan kontrol yang dijelaskan dalam catatan keamanan kami, tetapi kami tidak mengklaim bahwa hal itu mustahil. Notifikasi hanya menyebut peristiwanya (pemesanan baru, kabar baru dari klien), tidak pernah siapa kliennya atau apa yang dikirim.

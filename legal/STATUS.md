@@ -129,6 +129,17 @@ data requests in es-MX (the authority) and id (3 x 24 hours). The other files st
 Still true to this build: records on the iPhone and in its backup, no iCloud copy (D2), the backup key optional (D63, so
 already in `2026-11`). docs/agent-notes/w5-lg1.md lists the sentences that change if iCloud sync ships.
 
+**Wave 5 ICL (2026-11-27): iCloud sync on at launch (D102), still version `2026-12`.** The `2026-12` files are unpublished, so
+they were edited in place; where a document had no `2026-12` yet, it was created from `2026-11` with only these changes.
+English first, then each localization: the privacy policy (section 2/A2: while the professional uses iCloud on the iPhone,
+the records also sync to her private iCloud, Apple's CloudKit, the sensitive parts still encrypted by the app, so a new
+iPhone with the same Apple Account gets them back; 7/A7: her iCloud is her own Apple service; 9/A9: she decides how long
+they stay on the iPhone and in iCloud), the terms in all fourteen (2/A2, 5/A5, 11/A11: iCloud sync named next to the
+backup), the data requests in all fourteen ("on the professional's iPhone and iCloud"). Not claimed: that Apple cannot
+read the iCloud copy (only the sealed parts are out of its reach, docs/06 section 12). For the lawyer: whether Apple, as
+the professional's own iCloud provider for her clients' records, needs naming as a recipient in the client-facing texts
+(today: the privacy policy section 7/A7 and the data requests). Notes: docs/agent-notes/w5-icl.md.
+
 **Wave 5 AX-S (2026-11-26): `accessibility-statement`, version `2026-11`, in all fourteen localizations (D95).** The
 public statement at `bellohub.app/accessibility`: the goal (WCAG 2.2 AA, EN 301 549 as the reference, some AAA points),
 what works today, the known limits, how to report a barrier (the operator e-mail, D79; never a UK representative, D81)
@@ -140,20 +151,20 @@ language and register); the web shows it, the app does not bundle it. The terms 
 <!-- table:start -->
 | Document | Localization | Region set | Version | Status | Framework |
 |---|---|---|---|---|---|
-| terms-dpa | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
+| terms-dpa | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
 | terms-dpa | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
-| terms-dpa | es-MX | Mexico | 2026-11 | draft | LFPDPPP |
-| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| terms-dpa | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
+| terms-dpa | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
 | terms-dpa | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
-| terms-dpa | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| terms-dpa | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
-| terms-dpa | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
-| terms-dpa | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| terms-dpa | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| terms-dpa | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| terms-dpa | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
+| terms-dpa | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
+| terms-dpa | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
 | terms-dpa | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
-| terms-dpa | id | Indonesia | 2026-11 | draft | PDP Law (Law 27/2022) |
-| terms-dpa | hi | India | 2026-11 | draft | DPDP Act 2023 |
-| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| terms-dpa | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
+| terms-dpa | hi | India | 2026-12 | draft | DPDP Act 2023 |
+| terms-dpa | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | privacy-policy | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
 | privacy-policy | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
 | privacy-policy | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
@@ -224,20 +235,20 @@ language and register); the web shows it, the app does not bundle it. The terms 
 | consent-guardian | id | Indonesia | 2026-10 | draft | PDP Law (Law 27/2022) |
 | consent-guardian | hi | India | 2026-10 | draft | DPDP Act 2023 |
 | consent-guardian | ar | Saudi Arabia, United Arab Emirates | 2026-10 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
-| data-requests | pt-BR | Brazil | 2026-11 | draft | LGPD (Lei 13.709/2018) |
-| data-requests | pt-PT | Portugal | 2026-11 | draft | RGPD + Lei 58/2019 |
+| data-requests | pt-BR | Brazil | 2026-12 | draft | LGPD (Lei 13.709/2018) |
+| data-requests | pt-PT | Portugal | 2026-12 | draft | RGPD + Lei 58/2019 |
 | data-requests | es-MX | Mexico | 2026-12 | draft | LFPDPPP |
-| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-11 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
-| data-requests | es | Spain | 2026-11 | draft | RGPD + LOPDGDD |
-| data-requests | en | United States | 2026-11 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
-| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-11 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
-| data-requests | it | Italy | 2026-11 | draft | GDPR + Codice Privacy |
-| data-requests | fr | France | 2026-11 | draft | RGPD + Loi Informatique et Libertés |
-| data-requests | de | Germany, Austria, Switzerland | 2026-11 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
-| data-requests | tr | Turkey | 2026-11 | draft | KVKK (Law 6698) |
+| data-requests | es-419 | Latin America (AR, CO, CL, PE and others) | 2026-12 | draft | National data protection laws (Ley 25.326 AR, Ley 1581 CO, Ley 21.719 CL, Ley 29.733 PE) |
+| data-requests | es | Spain | 2026-12 | draft | RGPD + LOPDGDD |
+| data-requests | en | United States | 2026-12 | draft | State privacy laws (CCPA/CPRA, Washington My Health My Data Act and others) |
+| data-requests | en-GB | United Kingdom, Ireland, Australia, New Zealand, South Africa | 2026-12 | draft | UK GDPR + DPA 2018; GDPR (IE); Privacy Act 1988 (AU); Privacy Act 2020 (NZ); POPIA (ZA) |
+| data-requests | it | Italy | 2026-12 | draft | GDPR + Codice Privacy |
+| data-requests | fr | France | 2026-12 | draft | RGPD + Loi Informatique et Libertés |
+| data-requests | de | Germany, Austria, Switzerland | 2026-12 | draft | DSGVO + BDSG (DE); DSG (AT); revDSG (CH) |
+| data-requests | tr | Turkey | 2026-12 | draft | KVKK (Law 6698) |
 | data-requests | id | Indonesia | 2026-12 | draft | PDP Law (Law 27/2022) |
-| data-requests | hi | India | 2026-11 | draft | DPDP Act 2023 |
-| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-11 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
+| data-requests | hi | India | 2026-12 | draft | DPDP Act 2023 |
+| data-requests | ar | Saudi Arabia, United Arab Emirates | 2026-12 | draft | PDPL (SA); Federal Decree-Law 45/2021 (AE) |
 | accessibility-statement | pt-BR | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | pt-PT | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |
 | accessibility-statement | es-MX | All markets | 2026-11 | draft | WCAG 2.2 level AA (EN 301 549 V4.1.1 as the reference) |

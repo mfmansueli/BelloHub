@@ -18,7 +18,7 @@ En vigor desde {{EFFECTIVE_DATE}}. Esta política se aplica a la app Bello Hub y
 Bello Hub lo gestiona {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}}. Para ayuda y para cualquier cuestión sobre tus datos, escribe a {{OPERATOR_EMAIL}}. Tenemos dos papeles. En la cuenta del propio profesional somos el responsable del tratamiento. En las citas y la información de clientes que un profesional guarda en Bello Hub, **el profesional es el responsable del tratamiento y nosotros el encargado**, y actuamos según sus instrucciones, conforme al contrato de encargo de nuestros términos.
 
 ## A2. Lo que se queda en el iPhone del profesional
-Todo lo que un profesional guarda sobre un cliente está en el iPhone del profesional: respuestas de salud, fichas de salud y registros de consentimiento (incluidas fotos o archivos de las versiones en papel), notas, alergias y fotos de los tratamientos. La app cifra las partes sensibles con una clave guardada en el Llavero de iCloud del profesional, nunca con nosotros. Las fichas cifradas también forman parte de la copia de seguridad del propio iPhone del profesional (en iCloud, con la copia de seguridad de iCloud, o en un ordenador); así llegan a un iPhone nuevo. Bello Hub no guarda ninguna copia, y nuestros servidores nunca las guardan de forma legible.
+Todo lo que un profesional guarda sobre un cliente está en el iPhone del profesional: respuestas de salud, fichas de salud y registros de consentimiento (incluidas fotos o archivos de las versiones en papel), notas, alergias y fotos de los tratamientos. La app cifra las partes sensibles con una clave guardada en el Llavero de iCloud del profesional, nunca con nosotros. Mientras el profesional usa iCloud en el iPhone, las fichas también se sincronizan con el iCloud del propio profesional (CloudKit, de Apple), con las partes sensibles cifradas por la app; así, un iPhone nuevo con la misma Cuenta de Apple las recupera. Las fichas cifradas también forman parte de la copia de seguridad del propio iPhone del profesional (en iCloud, con la copia de seguridad de iCloud, o en un ordenador). Bello Hub no guarda ninguna copia, y nuestros servidores nunca las guardan de forma legible.
 
 ## A3. Lo que guardan nuestros servidores
 - **El profesional:** el identificador de "Iniciar sesión con Apple" y el correo que comparte Apple (puede ser una dirección privada de reenvío); la dirección de la página de reservas, el país, el idioma y la zona horaria; el perfil público que decide publicar (nombre, nombre del negocio, foto, presentación, ciudad, formación, servicios y precios, normas, el WhatsApp para clientes y, si lo elige, la dirección del local); horario de trabajo y horas ocupadas (solo las horas, sin datos de clientes); tokens de notificaciones; ajustes de la cuenta. La suscripción se comprueba en el iPhone, con Apple; no recibimos datos de pago.
@@ -47,7 +47,7 @@ No vendemos datos personales ni los compartimos con fines publicitarios.
 ## A7. Quién trata datos por nosotros (subencargados)
 - Google (Firebase y Google Cloud: base de datos, funciones, autenticación, alojamiento, notificaciones y almacenamiento de archivos), con nuestros servidores en la Unión Europea; y el servicio de correo de Google, donde está nuestro buzón de soporte.
 - Resend, que entrega nuestros correos, configurado en su región europea.
-- Apple, para "Iniciar sesión con Apple", la entrega de notificaciones y la facturación en el App Store. El Llavero de iCloud y las copias de seguridad del iPhone son servicios de Apple del propio profesional.
+- Apple, para "Iniciar sesión con Apple", la entrega de notificaciones y la facturación en el App Store. iCloud (donde se sincronizan las fichas), el Llavero de iCloud y las copias de seguridad del iPhone son servicios de Apple del propio profesional.
 Solo tratan los datos para prestar su servicio y están sujetos a condiciones de tratamiento de datos. Avisamos a los profesionales en la app antes de añadir o sustituir alguno.
 
 ## A8. Transferencias fuera de Europa
@@ -62,7 +62,7 @@ Nuestros servidores están en la Unión Europea. Cuando un proveedor pueda acced
 - La huella de quien vuelve (A3): hasta que el profesional elimina ese cliente o la cuenta.
 - Registros de seguridad: unos 13 meses.
 - Eliminar un cliente borra sus datos de los servidores. Eliminar la cuenta lo borra todo en 30 días, y de las copias de seguridad de nuestros servidores, como máximo 7 días después. Los registros técnicos del servidor no contienen datos personales.
-- El profesional decide cuánto tiempo guarda las fichas en el iPhone, según las normas de su profesión.
+- El profesional decide cuánto tiempo guarda las fichas en el iPhone y en iCloud, según las normas de su profesión.
 
 ## A10. Seguridad
 Los campos sensibles se cifran en el dispositivo, las conexiones van cifradas, la base de datos rechaza el acceso directo y la página que sella las fichas de salud se sirve desde nuestro propio dominio con una política de contenidos estricta. Ningún sistema es perfectamente seguro: si nuestro servidor se viera comprometido, la página que sella la ficha podría, en teoría, alterarse. Reducimos ese riesgo con los controles descritos en nuestras notas de seguridad, pero no afirmamos que sea imposible. Las notificaciones solo dicen qué ha pasado (una cita nueva, una novedad de un cliente), nunca quién es el cliente ni qué ha enviado.

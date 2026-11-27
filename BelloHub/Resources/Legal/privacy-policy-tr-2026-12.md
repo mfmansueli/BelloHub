@@ -15,7 +15,7 @@ Yürürlük tarihi {{EFFECTIVE_DATE}}. Bu politika Bello Hub uygulamasını ve {
 Bello Hub'ı {{OPERATOR_NAME}}, {{OPERATOR_ADDRESS}} işletir. Yardım ve verilerinizle ilgili her konu için {{OPERATOR_EMAIL}} adresine yazabilirsiniz. İki farklı rolümüz vardır. Uzmanın kendi hesabı için veri sorumlusuyuz. Bir uzmanın Bello Hub'da tuttuğu randevular ve müşteri bilgileri için **veri sorumlusu uzmandır, biz uzman adına veri işleyeniz**.
 
 ## 2. Uzmanın iPhone'unda kalanlar
-Uzmanın bir müşteri hakkında tuttuğu her şey uzmanın iPhone'undadır: sağlık yanıtları, sağlık formları ve onam kayıtları (kâğıt hâllerinin fotoğrafları veya dosyaları dâhil), notlar, alerjiler ve işlem fotoğrafları. Uygulama hassas kısımları uzmanın iCloud Anahtar Zinciri'nde tutulan bir anahtarla şifreler; bu anahtar hiçbir zaman bize ulaşmaz. Şifreli müşteri dosyaları ayrıca uzmanın kendi iPhone yedeğinin parçasıdır (iCloud Yedekleme ile iCloud'da veya bir bilgisayarda); yeni bir iPhone'a da bu yolla aktarılırlar. Bello Hub bunların hiçbir kopyasını tutmaz ve sunucularımız bunları hiçbir zaman okunabilir biçimde barındırmaz.
+Uzmanın bir müşteri hakkında tuttuğu her şey uzmanın iPhone'undadır: sağlık yanıtları, sağlık formları ve onam kayıtları (kâğıt hâllerinin fotoğrafları veya dosyaları dâhil), notlar, alerjiler ve işlem fotoğrafları. Uygulama hassas kısımları uzmanın iCloud Anahtar Zinciri'nde tutulan bir anahtarla şifreler; bu anahtar hiçbir zaman bize ulaşmaz. Uzman iPhone'da iCloud'u kullandığı sürece müşteri dosyaları uzmanın kendi iCloud'u (Apple'ın CloudKit hizmeti) ile de eşzamanlanır; hassas kısımlar yine uygulama tarafından şifrelenmiş olarak kalır. Böylece aynı Apple Hesabıyla oturum açılmış yeni bir iPhone dosyaları geri alır. Şifreli müşteri dosyaları ayrıca uzmanın kendi iPhone yedeğinin parçasıdır (iCloud Yedekleme ile iCloud'da veya bir bilgisayarda). Bello Hub bunların hiçbir kopyasını tutmaz ve sunucularımız bunları hiçbir zaman okunabilir biçimde barındırmaz.
 
 ## 3. Sunucularımızda tutulanlar
 - **Uzman:** Apple ile Giriş Yap kimliği ve Apple'ın paylaştığı e-posta adresi (özel bir yönlendirme adresi olabilir); randevu sayfasının adresi, ülke, dil ve saat dilimi; uzmanın yayımlamayı seçtiği herkese açık profil (ad, işletme adı, fotoğraf, kısa tanıtım yazısı, şehir, sertifikalar, hizmetler ve fiyatlar, kurallar, müşteriler için WhatsApp numarası ve seçerse adres); çalışma saatleri ve dolu saatler (yalnızca saatler, müşteri bilgisi olmadan); bildirim belirteçleri; hesap ayarları. Abonelik iPhone'da Apple ile doğrulanır; ödeme bilgisi almayız.
@@ -40,7 +40,7 @@ Uygulamayı ve randevu sayfalarını sunmak, e-posta adreslerini doğrulamak ve 
 ## 7. Bizim adımıza kimler veri işler
 - Google (Firebase ve Google Cloud: veritabanı, işlevler, kimlik doğrulama, barındırma, bildirimler ve dosya depolama), sunucularımız Avrupa Birliği'nde; ayrıca destek gelen kutumuzun bulunduğu Google e-posta hizmeti.
 - E-postalarımızı ileten Resend, Avrupa bölgesine ayarlı.
-- Apple ile Giriş Yap, bildirimlerin iletilmesi ve App Store ödemesi için Apple. iCloud Anahtar Zinciri ve iPhone yedekleri uzmanın kendi Apple hizmetleridir.
+- Apple ile Giriş Yap, bildirimlerin iletilmesi ve App Store ödemesi için Apple. iCloud (müşteri dosyalarının eşzamanlandığı yer), iCloud Anahtar Zinciri ve iPhone yedekleri uzmanın kendi Apple hizmetleridir.
 Verileri yalnızca kendi hizmetlerini sunmak için işlerler. Birini eklemeden veya değiştirmeden önce uzmanları uygulamada bilgilendiririz.
 
 ## 8. Yurt dışına aktarım
@@ -55,7 +55,7 @@ Sunucularımız Avrupa Birliği'ndedir. Bello Hub'ı Türkiye'den kullandığın
 - Geri gelen müşterinin parmak izi (madde 3): uzman o müşteriyi veya hesabı silene kadar.
 - Güvenlik kayıtları: yaklaşık 13 ay.
 - Bir müşteriyi silmek onun sunucudaki verilerini siler. Hesabı silmek her şeyi 30 gün içinde siler; sunucu yedeklerindeki kopyalar da bundan en geç 7 gün sonra silinir. Sunucu günlükleri kişisel veri içermez.
-- Müşteri dosyalarının iPhone'da ne kadar tutulacağına uzman, kendi yasal yükümlülükleri çerçevesinde karar verir.
+- Müşteri dosyalarının iPhone'da ve iCloud'da ne kadar tutulacağına uzman, kendi yasal yükümlülükleri çerçevesinde karar verir.
 
 ## 10. Güvenlik
 Hassas alanlar cihazda şifrelenir, bağlantılar şifrelidir, veritabanı doğrudan erişimi reddeder ve sağlık formunu mühürleyen sayfa sıkı bir içerik politikasıyla kendi alan adımızdan sunulur. Hiçbir sistem kusursuz derecede güvenli değildir: sunucumuz ele geçirilirse formu mühürleyen sayfa teorik olarak değiştirilebilir. Bu riski güvenlik notlarımızda açıklanan önlemlerle azaltıyoruz, ancak imkânsız olduğunu iddia etmiyoruz. Bildirimler yalnızca olayı söyler (yeni bir randevu, bir müşteriden yeni bir şey), müşterinin kim olduğunu veya ne gönderdiğini asla söylemez.

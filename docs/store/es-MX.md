@@ -2,8 +2,8 @@
 
 App Store Connect localization: **Spanish (Mexico)**. Markets: México and, through es-419, Spanish-speaking Latin America (wave 3, D65); US Spanish speakers too.
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | esteticista,estética,uñas,manicurista,pestañas,cejas,barbería,microblading,estilista,masaje,salón | 97 / 100 |
 | Promotional text | “¿Tienes espacio para mañana?” Ahora solo mandas tu enlace. Tus clientes reservan en cualquier navegador; cada cita, foto y nota queda en una ficha privada en tu iPhone. | 169 / 170 |
 
-## Description (3502 / 4000)
+## Description (3459 / 4000)
 
 ```text
 Bello Hub, contigo en cada paso.
@@ -46,7 +46,7 @@ UNA FICHA QUE RECUERDA A CADA CLIENTE
 • Importa desde tus contactos o una hoja de cálculo; exporta una ficha en PDF, o todos tus datos
 
 PRIVACIDAD DESDE EL DISEÑO
-• Tus fichas se quedan en tu iPhone, cifradas por la app. Bello Hub no guarda ninguna copia en iCloud; pasan a un iPhone nuevo con el respaldo o la transferencia de tu iPhone
+• Tus fichas se quedan en tu iPhone y en tu iCloud, cifradas por la app, y se abren en un iPhone nuevo con la misma Cuenta de Apple
 • La ficha de salud se sella en el navegador del cliente: Bello Hub no puede leerla
 • Bloqueo con Face ID; la pantalla bloqueada nunca muestra el nombre de un cliente
 • Sin anuncios, sin rastreo, sin analítica
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Te damos la bienvenida a Bello Hub. Esta primera versión trae tu agenda, un enlace de reservas que tus clientes abren en cualquier navegador, una ficha privada de cada cliente con fotos de antes y después, la ficha de salud llenada antes de la cita y Bello Hub Pro para cuando se terminen tus 10 registros gratis.
 ```
 
-## TestFlight: what to test (1651 / 4000)
+## TestFlight: what to test (1753 / 4000)
 
 ```text
 Gracias por probar Bello Hub. Sigue estos pasos en este orden y cuéntanos dónde dudaste o qué esperabas encontrar:
@@ -86,13 +86,14 @@ Gracias por probar Bello Hub. Sigue estos pasos en este orden y cuéntanos dónd
 4. Añade un cliente a mano o desde tus contactos. En su ficha, toca Enviar ficha de salud, llénala como cliente y mira cómo llega a Alertas.
 5. Abre la cita: revisa Antes de empezar, toma fotos de antes y después y guarda el registro. Márcala como completada y toca Deshacer.
 6. Activa el Bloqueo con Face ID en Más > Privacidad y seguridad, y Calendario de Apple en Más > Integraciones.
-7. Después de tu cliente número 10, suscríbete a Bello Hub Pro con tu cuenta Sandbox (las compras en TestFlight no se cobran).
-8. Si usas VoiceOver, Control por voz o texto grande, haz un día normal con ellos y cuéntanos qué te estorbó.
-9. Al terminar: Más > Cuenta > Eliminar cuenta borra tu cuenta y sus datos del servidor.
+7. ¿Tienes otro iPhone con la misma Cuenta de Apple? Inicia sesión en Bello Hub ahí y revisa que tus clientes aparezcan.
+8. Después de tu cliente número 10, suscríbete a Bello Hub Pro con tu cuenta Sandbox (las compras en TestFlight no se cobran).
+9. Si usas VoiceOver, Control por voz o texto grande, haz un día normal con ellos y cuéntanos qué te estorbó.
+10. Al terminar: Más > Cuenta > Eliminar cuenta borra tu cuenta y sus datos del servidor.
 
 Conviene saber de esta versión:
 • Solo se inicia sesión con Apple.
-• Tus fichas se quedan en este iPhone y en su respaldo. Esta versión no sincroniza con iCloud.
+• Tus fichas se quedan en este iPhone y en tu iCloud, cifradas por la app.
 • Los mensajes abren WhatsApp con el texto listo; los envías tú.
 • Las notas de voz y la IA no están en esta versión.
 • Los correos de reserva salen de agenda@mail.bellohub.app. Si alguno no llega, avísanos.

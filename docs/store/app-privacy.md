@@ -8,9 +8,9 @@ says the same thing in machine form. If the answers here and the manifest disagr
 `scripts/check-privacy.sh` fails when the manifest is missing, claims tracking, misses a required-reason API the code
 uses, or declares other data types than the list in section 3.
 
-Written true to **this build**: iCloud sync of the records is off (docs/02 D2, state 2026-11-26), so records live on the
-iPhone and travel only inside her own iPhone backup, sealed. What changes if the owner turns sync on (LP-08) is in
-section 5.
+Written true to **the launch build**: iCloud sync of the records is on (docs/02 D2, D102, LP-08), so records live on
+the iPhone and in her own iCloud (CloudKit private database), sealed by the app, and inside her iPhone backup. Section 5
+records what changed with sync on and why the answers stay the same.
 
 Engineering draft, not legal advice (`LEGAL-REVIEW`, O8).
 
@@ -20,9 +20,10 @@ Engineering draft, not legal advice (`LEGAL-REVIEW`, O8).
   `AppTrackingTransparency` prompt. The Firebase packages also resolve GoogleAppMeasurement and the Google Ads
   on-device conversion package as dependencies of the SDK, but the app links only FirebaseAuth, FirebaseCore and
   FirebaseMessaging (`project.pbxproj`, three `productName` entries), so neither is in the binary.
-- **Health data: not collected.** Health answers, consents, treatment notes and photos live on her iPhone, sealed by the
-  app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup on they are
-  inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08). A
+- **Health data: not collected.** Health answers, consents, treatment notes and photos live on her iPhone and sync to her
+  own iCloud (CloudKit private database, which Bello Hub cannot access), sealed by the app with a key Bello Hub never
+  holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup on they are also inside her iPhone backup,
+  still sealed (D2, D102). A
   client's health form reaches the phone as a sealed envelope (HPKE) that the server stores but cannot open, and it is
   deleted as soon as the phone acknowledges it (30 days at most). Apple's definition of "collect" is data that we or
   our partners can access; we cannot, so the answer is "not collected". No voice in v1 (D53).
@@ -47,7 +48,7 @@ App Store Connect asks, for each type: collected? linked to the user? used for t
 | Sensitive Info | No | | | | |
 | Contacts | No | | | | The contact picker reads the contacts she picks, on the device; the list never leaves the phone (one imported client's name and phone can later go out as a hand-booked visit: that is the Name and Phone rows) |
 | User Content · Emails or Text Messages | No | | | | WhatsApp and Messages open with the text ready; the app does not send them |
-| User Content · Photos or Videos | No | | | | Treatment photos stay on the iPhone, encrypted, and travel only in her iPhone backup, sealed; the page has no profile photo upload in v1 (check before submission if that changes) |
+| User Content · Photos or Videos | No | | | | Treatment photos stay on the iPhone and in her own iCloud (CloudKit private database), encrypted by the app, and inside her iPhone backup, sealed; the page has no profile photo upload in v1 (check before submission if that changes) |
 | User Content · Audio Data | No | | | | No voice in v1 (D53): no microphone access and no microphone purpose string (D83) |
 | User Content · Gameplay Content | No | | | | |
 | User Content · Customer Support | No | | | | Help's Contact support, Send feedback and Report an accessibility problem open Mail with a subject (the accessibility one also fills in the app version, her iPhone model, iOS version, app language and the accessibility settings in use, which she sees and can edit). Mail sends it, not the app, and it meets Apple's **optional disclosure** criteria (not tracking, not ads, infrequent and optional, she sees what is sent with her own address as the sender, and she chooses to send it each time). Decision ST2-3, section 6 |
@@ -107,17 +108,22 @@ above (Firebase Messaging and Installations declare the installation ID and FCM 
 4. If a feature starts sending anything new (a profile photo upload, crash reports, a support chat), update the manifest,
    this file and the policy in the same change.
 
-## 5. If iCloud sync ships (LP-08)
+## 5. iCloud sync on (LP-08, D102)
 
-The label answers do **not** change: CloudKit's private database is her own iCloud, which Bello Hub cannot read, so it
-is not "collected" by Apple's definition. Only the wording does. The exact sentences to swap:
+The label answers do **not** change: CloudKit's private database is her own iCloud, which Bello Hub cannot access, so
+it is not "collected" by Apple's definition (ST-02). Only the wording changed (wave 5 ICL, 2026-11-27,
+docs/agent-notes/w5-icl.md):
 
-| Where | Now (sync off) | With sync on |
+| Where | Before (sync off) | Now (sync on) |
 |---|---|---|
-| Section 1, Health | "Health answers, consents, treatment notes and photos live on her iPhone, sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63); with iCloud Backup on they are inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08)." | "Health answers, consents, treatment notes and photos live on her iPhone and in her own iCloud, sealed by the app with a key Bello Hub never holds (the key is in her iCloud Keychain, D26, D63)." |
-| Section 2, Photos or Videos | "Treatment photos stay on the iPhone, encrypted, and travel only in her iPhone backup, sealed" | "Treatment photos stay on the iPhone and in her own iCloud, encrypted" |
-| `PrivacyInfo.xcprivacy` comment | "it stays on the iPhone, encrypted with a key Bello Hub never holds, and travels only inside her own iPhone backup, sealed (iCloud sync of the records is off in this build, docs/02 D2)" | "it stays on the iPhone and in her own iCloud, encrypted with a key Bello Hub never holds (docs/02 D2)" |
-| docs/store/README.md, App Review notes | "client records stay on this iPhone, encrypted. There is no iCloud copy in this version: records travel only inside the iPhone's own backup." | "client records stay on this iPhone and in the reviewer's own iCloud, encrypted; Bello Hub has no copy." |
+| Section 1, Health | "… live on her iPhone, sealed by the app … with iCloud Backup on they are inside her iPhone backup, still sealed. Bello Hub keeps no copy in iCloud while iCloud sync is off (D2, LP-08)." | "… live on her iPhone and sync to her own iCloud (CloudKit private database, which Bello Hub cannot access), sealed by the app … with iCloud Backup on they are also inside her iPhone backup, still sealed (D2, D102)." |
+| Section 2, Photos or Videos | "Treatment photos stay on the iPhone, encrypted, and travel only in her iPhone backup, sealed" | "Treatment photos stay on the iPhone and in her own iCloud (CloudKit private database), encrypted by the app, and inside her iPhone backup, sealed" |
+| `PrivacyInfo.xcprivacy` comment | "… travels only inside her own iPhone backup, sealed (iCloud sync of the records is off in this build, docs/02 D2)" | "… syncs to her own iCloud (CloudKit private database) and rides her iPhone backup, sealed (docs/02 D2, D102)" |
+| docs/store/README.md, App Review notes | "client records stay on this iPhone, encrypted. There is no iCloud copy in this version: records travel only inside the iPhone's own backup." | "client records stay on this iPhone and sync to the user's own private iCloud (CloudKit private database), with health details encrypted by the app. Bello Hub's servers never hold them." |
+
+Not claimed anywhere: that Apple cannot read the iCloud copy. Only the sealed parts (the sensitive tier, docs/06
+section 1) are out of Apple's reach; names, contacts and visit times in the CloudKit copy have Apple's standard iCloud
+protection (end-to-end only with Advanced Data Protection).
 
 ## 6. Decisions of this audit (ST-02, 2026-11-27)
 

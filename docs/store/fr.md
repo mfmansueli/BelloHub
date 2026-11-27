@@ -2,8 +2,8 @@
 
 App Store Connect localization: **French (France)**. Markets: France, Belgique, Suisse romande, Luxembourg (wave 3, D65).
 Written by bellohub-marketing-writer in wave 5 ST-01 (2026-11-27), adapted from the English master (`en.md`).
-State: `needs_review` (D41: no native reader yet). True to the current build: records stay on the iPhone and in its
-backup, no iCloud copy (D2, LP-08); the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
+State: `needs_review` (D41: no native reader yet). True to the launch build with iCloud sync on (D102, LP-08): records stay on
+the iPhone and in her own iCloud, encrypted, and in its backup; the backup key is not a feature (D63). Terms follow `docs/strings/glossary.csv` and
 docs/07 §4. Every count below was computed by script (characters as App Store Connect counts them); recount if you edit.
 
 | Field | Text | Length |
@@ -13,7 +13,7 @@ docs/07 §4. Every count below was computed by script (characters as App Store C
 | Keywords | esthétique,institut,coiffure,ongles,cils,sourcils,barbier,maquillage permanent,massage,rendez-vous | 98 / 100 |
 | Promotional text | « Une dispo demain ? » Désormais, il suffit d'envoyer votre lien. Vos clients réservent en ligne, et chaque rendez-vous, photo et note reste privé sur votre iPhone. | 164 / 170 |
 
-## Description (3706 / 4000)
+## Description (3655 / 4000)
 
 ```text
 Bello Hub, à vos côtés à chaque étape.
@@ -46,7 +46,7 @@ UN DOSSIER QUI SE SOUVIENT DE CHAQUE CLIENT
 • Importez depuis vos contacts ou un tableur ; exportez un dossier en PDF, ou toutes vos données
 
 LA CONFIDENTIALITÉ DÈS LA CONCEPTION
-• Vos dossiers restent sur votre iPhone, chiffrés par l'app. Bello Hub n'en garde aucune copie dans iCloud ; ils passent sur un nouvel iPhone avec la sauvegarde ou le transfert de votre iPhone
+• Vos dossiers restent sur votre iPhone et dans votre iCloud, chiffrés par l'app, et s'ouvrent sur un nouvel iPhone avec le même compte Apple
 • La fiche santé est scellée dans le navigateur du client : Bello Hub ne peut pas la lire
 • Verrouillage Face ID ; l'écran verrouillé n'affiche jamais le nom d'un client
 • Pas de pub, pas de pistage, pas de mesure d'audience
@@ -75,7 +75,7 @@ App Store Connect does not ask for release notes on a first version; keep this f
 Bienvenue dans Bello Hub. Cette première version réunit votre agenda, un lien de réservation que vos clients ouvrent dans n'importe quel navigateur, un dossier privé pour chaque client avec photos avant et après, la fiche santé remplie avant le rendez-vous et Bello Hub Pro une fois vos 10 dossiers gratuits utilisés.
 ```
 
-## TestFlight: what to test (1878 / 4000)
+## TestFlight: what to test (1982 / 4000)
 
 ```text
 Merci de tester Bello Hub. Suivez ces étapes dans l'ordre et dites-nous où vous avez hésité ou ce que vous attendiez :
@@ -86,13 +86,14 @@ Merci de tester Bello Hub. Suivez ces étapes dans l'ordre et dites-nous où vou
 4. Ajoutez un client à la main ou depuis vos contacts. Depuis son dossier, touchez Envoyer la fiche santé, remplissez-la comme le client et regardez-la arriver dans Alertes.
 5. Ouvrez le rendez-vous : consultez Avant de commencer, prenez des photos avant et après et enregistrez la fiche de soin. Marquez-le terminé, puis touchez Annuler.
 6. Activez le Verrouillage Face ID dans Plus > Confidentialité et sécurité, et Calendrier Apple dans Plus > Intégrations.
-7. Après votre 10e client, abonnez-vous à Bello Hub Pro avec votre compte Sandbox (les achats TestFlight ne sont pas facturés).
-8. Si vous utilisez VoiceOver, Contrôle vocal ou un grand texte, faites une journée normale avec et dites-nous ce qui vous a gêné.
-9. Pour finir : Plus > Compte > Supprimer le compte supprime votre compte et ses données sur le serveur.
+7. Vous avez un deuxième iPhone avec le même compte Apple ? Connectez-vous à Bello Hub dessus et vérifiez que vos clients y sont.
+8. Après votre 10e client, abonnez-vous à Bello Hub Pro avec votre compte Sandbox (les achats TestFlight ne sont pas facturés).
+9. Si vous utilisez VoiceOver, Contrôle vocal ou un grand texte, faites une journée normale avec et dites-nous ce qui vous a gêné.
+10. Pour finir : Plus > Compte > Supprimer le compte supprime votre compte et ses données sur le serveur.
 
 Bon à savoir sur cette version :
 • La connexion se fait uniquement avec Apple.
-• Vos dossiers restent sur cet iPhone et dans sa sauvegarde. Cette version ne synchronise pas avec iCloud.
+• Vos dossiers restent sur cet iPhone et dans votre iCloud, chiffrés par l'app.
 • Les messages ouvrent WhatsApp avec le texte prêt ; c'est vous qui les envoyez.
 • Les notes vocales et l'IA ne font pas partie de cette version.
 • Les e-mails de réservation partent de agenda@mail.bellohub.app. S'il en manque un, dites-le-nous.
