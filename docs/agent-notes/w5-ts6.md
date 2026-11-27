@@ -93,3 +93,5 @@ unchanged). Removed: none.
   UI classes failed before any test: "The test runner failed to initialize for UI testing (Timed out waiting for AX
   loaded notification)", the shared simulator's environment, as TS-03 met. Left for the coordinator's wave-end run:
   OnboardingUITests (with the new testRemovingHerOwnServiceCanBeUndone), LockUITests, AppleSignInUITests.
+- Merge of flow-completeness f39f50a8 (AX-F1, no conflict); merge-strings and `check-strings --final` green (3277 keys);
+  SwiftLint clean; `scripts/test.sh fast` on the merged head: 3399 passed, 0 failed, no warning reported.
