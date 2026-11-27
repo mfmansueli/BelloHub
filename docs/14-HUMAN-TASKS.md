@@ -357,6 +357,13 @@ are listed in docs/plans/accessibility-excellence.md section 2.0.
     them otherwise.
 12. **Accessibility feedback:** More > Help and support > Accessibility feedback opens Mail with the device and the
     settings in use; send one to the support inbox and check it arrives.
+13. **The lock and the app switcher (SEC-2, docs/06 section 4.4):** open a client's record, then New client with the
+    name field focused and the keyboard up; swipe to the app switcher: the card shows the Bello Hub mark only (no
+    sheet, no keyboard, no suggestion bar). Set Lock after to Immediately, leave and come back: Locked covers the sheet;
+    with VoiceOver on, swipe through the Locked screen (nothing of the sheet is read) and with a Bluetooth keyboard press
+    Tab, Return and Escape (nothing under it moves); unlock with Face ID and with the passcode (the passcode screen
+    shows above the mark): the sheet is back with its text. Then lock, leave from the Locked screen and come back: the
+    app opens fresh, without the sheet.
 **Expected:** findings in `docs/PROGRESS.md` or told to Claude Code, which fixes them, updates the statement's known
 limits (a new version under `legal/accessibility-statement/`) and marks each label's evidence; then the labels are
 declared through the App Store Connect API on the owner's yes (OW-05).

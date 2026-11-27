@@ -39,6 +39,14 @@ enum RootGate {
         stage == .app || (stage == .locked && appWasOpen)
     }
 
+    /// Whether the app stays built under the lock when the scene goes to the background in `stage`. Locked, it does
+    /// not: what the screens under the cover hold (an open record, what she typed) stays in memory only while she is
+    /// in front of the Locked screen; once she leaves it, the app is built again after Face ID, like a cold launch
+    /// (SEC-2, docs/06 section 4.4).
+    static func appWasOpen(leavingWhile stage: RootStage, before: Bool) -> Bool {
+        stage == .locked ? false : before
+    }
+
     /// Whether the app counts as open after a move to `stage`: opening it sets it, a lock keeps it, any other stage
     /// (a sign-out, the other workspace) ends it.
     static func appWasOpen(after stage: RootStage, before: Bool) -> Bool {

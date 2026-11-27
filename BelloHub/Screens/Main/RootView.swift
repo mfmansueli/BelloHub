@@ -100,12 +100,10 @@ struct RootView: View {
     }
 
     var body: some View {
-        ZStack {
-            // The toast is drawn under the privacy cover, so it never shows over it (toasts.md section 1.2).
-            // S69: a failed publish of her change says so wherever she is (toasts.md, T5).
-            content.publishFailureToaster().toastHost()
-            if scenePhase != .active { PrivacyCover() }
-        }
+        // S69: a failed publish of her change says so wherever she is (toasts.md, T5). The privacy cover is a window
+        // above everything the app shows, sheets, the toast and the Locked window included (SEC-2).
+        content.publishFailureToaster().toastHost()
+        .privacyCover()
         .environment(toasts)
         .environment(session)
         .environment(keyManager)
@@ -161,6 +159,8 @@ struct RootView: View {
                 // Nothing appears minutes later over another screen, and no Undo outlives its moment.
                 toasts.clear()
                 model.sceneDidLeave()
+                // A lock she walks away from lets the screens under it go (SEC-2, docs/06 section 4.4).
+                keepsAppUnderLock = RootGate.appWasOpen(leavingWhile: model.stage, before: keepsAppUnderLock)
             case .active:
                 model.sceneDidReturn()
                 // A period may have ended (or renewed) while the app was away: the plan is read again (D59).

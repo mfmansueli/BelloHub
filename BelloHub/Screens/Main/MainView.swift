@@ -21,6 +21,7 @@ struct MainView: View {
     @Environment(AgendaDigestService.self) private var digest
     @Environment(BookingSyncService.self) private var inbox: BookingSyncService?
     @Environment(MailboxService.self) private var mailbox: MailboxService?
+    @Environment(AppLockService.self) private var lock
     @State private var taps = NotificationTapService.shared
 
     var body: some View {
@@ -68,12 +69,18 @@ struct MainView: View {
         }
         // The glass bar draws its own selection pill; only the selected item's foreground takes the selection ink.
         .tint(Palette.selectionInk)
-        // The phone's pending notifications follow her calendar for as long as she is signed in and unlocked.
-        .task { notifications.startListening() }
-        // Her "Bello Hub" calendar mirrors her visits the same way, when she switched Apple Calendar on (7.6).
-        .task { calendar.startListening() }
-        // A tapped notification opens its item; one tapped on a cold start or while locked waited for this (T1).
-        .task(id: taps.pending) { await openTappedNotification() }
+        // The phone's pending notifications follow her calendar for as long as she is signed in and unlocked; her
+        // "Bello Hub" calendar mirrors her visits the same way, when she switched Apple Calendar on (7.6). A lock stops
+        // them (`RootView`) and this view stays under the Locked window (`LockCoverPresenter`), so they start again
+        // on unlock, with the digest Home, Alerts and the badge read (its screens' own start ran only once).
+        .task(id: lock.isLocked) {
+            guard !lock.isLocked else { return }
+            notifications.startListening()
+            calendar.startListening()
+            digest.startListening()
+        }
+        // A tapped notification opens its item; one tapped on a cold start or while locked waits for the unlock (T1).
+        .task(id: TapTrigger(route: taps.pending, isLocked: lock.isLocked)) { await openTappedNotification() }
         // Event titles carry names only while the lock screen may show them.
         .onChange(of: notificationSettings.hideNamesOnLockScreen) { Task { await calendar.sync() } }
         .onChange(of: scenePhase) { _, phase in
@@ -109,10 +116,16 @@ struct MainView: View {
 // MARK: - Notification taps
 
 extension MainView {
+    /// What the tap task follows: a new route, or the lock lifting over one that waited.
+    private struct TapTrigger: Equatable {
+        let route: NotificationRoute?
+        let isLocked: Bool
+    }
+
     /// Opens the pending route. Her visits may still be loading on a cold start: it waits for them briefly, so a
     /// booking opens its visit instead of falling back to Alerts.
     private func openTappedNotification() async {
-        guard taps.pending != nil else { return }
+        guard taps.pending != nil, !lock.isLocked else { return }
         for _ in 0..<20 where digest.isLoading {
             try? await Task.sleep(for: .milliseconds(100))
         }

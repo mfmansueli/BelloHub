@@ -65,6 +65,17 @@ struct RootGateTests {
         #expect(!RootGate.showsApp(stage: .welcome, appWasOpen: true))
     }
 
+    @Test("Leaving the app while it is locked lets the app under the cover go; leaving it open keeps it")
+    func leavingTheLockLetsTheAppGo() {
+        #expect(!RootGate.appWasOpen(leavingWhile: .locked, before: true))
+        #expect(RootGate.appWasOpen(leavingWhile: .app, before: true))
+        #expect(!RootGate.appWasOpen(leavingWhile: .app, before: false))
+        // Back from the background still locked: a plain Locked stage, the app built again after Face ID.
+        let open = RootGate.appWasOpen(leavingWhile: .locked, before: true)
+        #expect(!RootGate.showsApp(stage: .locked, appWasOpen: open))
+        #expect(RootGate.showsApp(stage: .app, appWasOpen: RootGate.appWasOpen(after: .app, before: open)))
+    }
+
     @Test("The app counts as open from its first showing until a stage other than the lock")
     func appWasOpenFollowsTheStages() {
         // Cold launch: locked first, nothing open yet.

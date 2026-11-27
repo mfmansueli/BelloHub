@@ -411,7 +411,9 @@ RootView (state gate, `RootGate`: welcome → sign-in → setup → locked → a
                      Delete account sheet → Export all; Sign out; S10), Lock now
 ```
 
-The scene being inactive puts `PrivacyCover` over everything (the app switcher shows the brand, never a client).
+The scene being inactive puts `PrivacyCover` over everything (the app switcher shows the brand, never a client): a
+window of its own above every window of the app, sheets, the Locked window and the keyboard included
+(`Screens/Main/Support/PrivacyCoverPresenter`, SEC-2), shown inside the scene's `willDeactivate`.
 Secondary flows are sheets. Celebrations and media viewers are `fullScreenCover`.
 
 ### Changes from the prototype (S3)
@@ -1443,8 +1445,10 @@ states, Personalization has an empty line per list and an error alert for a dupl
     plan and on a follow-up, "Remove" on a guest's remove.
   - **The lock keeps what is open** (WCAG 2.2.5): a lock while the app is open (the time lock or Lock now) shows Locked
     in a window of its own above everything (`Screens/Main/Support/LockCoverPresenter`); the app under it, open
-    sheets and what she typed included, is not built again, and it is hidden from VoiceOver and the keyboard until she
-    unlocks. A cold launch still shows Locked as its own stage. The vault keys leave memory at the lock as before.
+    sheets and what she typed included, is not built again, and it is hidden from VoiceOver and takes no touch, focus
+    or key until she unlocks. A cold launch still shows Locked as its own stage. The vault keys leave memory at the lock
+    as before. Leaving the app from the Locked screen lets the app under it go: Face ID then opens it built again
+    (SEC-2, docs/06 section 4.4).
   - Sign in at the accessibility sizes shows the mark alone (named "Bello Hub"), not the fixed-size wordmark (F2-04);
     the region menu on About you has no flags (F2-10); the first service's Service and Duration menus are `MenuRow`s
     (F2-09).
