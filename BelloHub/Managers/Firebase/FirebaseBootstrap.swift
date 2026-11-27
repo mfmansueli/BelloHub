@@ -12,8 +12,8 @@ import FirebaseCore
 enum FirebaseBootstrap {
     /// Starts the SDK with the options file this configuration names (`ServerConfig.firebaseOptionsFile`,
     /// `BELLO_FIREBASE_OPTIONS_FILE` in Config/App.xcconfig), not the SDK's default `GoogleService-Info.plist`: today
-    /// every configuration names bello-hub (D106), and a second project later is a build setting, not a code change. `GoogleServiceInfoTests` checks that the file exists and
-    /// names the same project as `ServerConfig`.
+    /// every configuration names bello-hub (D106), and a second project later is a build setting, not a code change.
+    /// `GoogleServiceInfoTests` checks that the file exists and names the same project as `ServerConfig`.
     @MainActor
     static func configure(config: ServerConfig = .current) {
         guard FirebaseApp.app() == nil else { return }
