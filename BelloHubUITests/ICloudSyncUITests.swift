@@ -42,7 +42,7 @@ final class ICloudSyncUITests: XCTestCase {
         XCTAssertFalse(app.element("syncNotice.iCloudFull").exists, "Home does not nag about iCloud being off")
 
         let row = openPrivacyICloudRow(app)
-        XCTAssertTrue(row.label.contains("Sign in to iCloud"), row.label)
+        XCTAssertTrue(row.label.contains("sign in to iCloud"), row.label)
     }
 
     func testOfflineSaysChangesWait() {
