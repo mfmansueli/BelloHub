@@ -24,7 +24,13 @@ Rows with "none" in the plan need nothing (S04, S05, S14, S32, S33, S36, S38, S4
 
 ## Tests
 
-fast: running (queued behind another checkout's xcodebuild).
+- `scripts/test.sh fast` on 452a77b9 + the lint fixes (merged head): 3317 tests, 3314 passed, 3 failed, all three
+  test timing (Undo and Try again were checked before the stored write landed; the break test deleted the starter
+  break): fixed in 7bf8267a.
+- `swiftc -typecheck` of the app sources and SwiftLint on every changed file: clean.
+- Batched `only` run (AvailabilityViewModelToastTests, BookingSettingsViewModelToastTests, ServicesDeleteToastUITests,
+  ServicesUITests, AccountUITests): running.
+- `check-strings --final` green (3148 keys); `check-accessibility` green.
 
 ## Left
 
