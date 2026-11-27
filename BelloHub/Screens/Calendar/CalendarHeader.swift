@@ -92,6 +92,8 @@ struct CalendarHeader: View {
                 .background(Palette.sunken, in: Circle())
         }
         .accessibilityLabel(stepLabel(forward: forward))
+        // The arrow stops growing at AX3 (`IconMetrics`): a long press shows it with its name in the large HUD.
+        .accessibilityShowsLargeContentViewer()
         .accessibilityIdentifier(forward ? "calendar.nextButton" : "calendar.previousButton")
     }
 

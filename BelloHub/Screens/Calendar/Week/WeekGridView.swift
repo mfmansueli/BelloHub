@@ -6,9 +6,10 @@
 import SwiftUI
 
 /// The week as a grid: seven day columns that share one hour scale. **This is the dense exception to the 44 pt rule**
-/// (docs/03-BUILD-PLAN.md S6): a column is about 48 pt wide, so a visit shows only the client's first name. What makes
-/// it usable: every visit is its own VoiceOver element with the day, time, client, service and status; a day heading
-/// opens that day in the day view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
+/// (docs/03-BUILD-PLAN.md S6): a column is about 48 pt wide, so a visit shows only the client's first name, and a block
+/// is never under 24 pt on either side (`WeekBlockGeometry`, WCAG 2.5.8). What makes it usable: every visit is its
+/// own VoiceOver element with the day, time, client, service and status; a day heading opens that day in the day
+/// view; and at accessibility text sizes the screen shows `WeekAgendaList` instead.
 struct WeekGridView: View {
     let layouts: [CalendarDayLayout]
     let appointments: [Appointment]
@@ -126,15 +127,15 @@ struct WeekGridView: View {
     @ViewBuilder
     private func visit(_ placed: CalendarDayLayout.Visit, in layout: CalendarDayLayout, width: CGFloat) -> some View {
         if let appointment = appointments.first(where: { $0.id == placed.id }) {
-            let columnWidth = width / CGFloat(placed.columnCount)
+            let place = WeekBlockGeometry.placement(column: placed.column, of: placed.columnCount, in: width)
+            let blockHeight = WeekBlockGeometry.height(height(of: placed.interval, in: layout))
             VisitBlock(
                 appointment: appointment, clientName: clientName(appointment), density: .compact, text: text,
                 onReschedule: { onReschedule(appointment.id) }, onCancel: { onCancel(appointment.id) }
             )
-            .frame(width: max(columnWidth - 2, 0), height: max(height(of: placed.interval, in: layout), 22))
-            .offset(x: columnWidth * CGFloat(placed.column) + 1, y: y(placed.interval.start, in: layout))
-            .motionSettle([columnWidth * CGFloat(placed.column), y(placed.interval.start, in: layout), columnWidth,
-                           height(of: placed.interval, in: layout)])
+            .frame(width: place.width, height: blockHeight)
+            .offset(x: place.leading, y: y(placed.interval.start, in: layout))
+            .motionSettle([place.leading, y(placed.interval.start, in: layout), place.width, blockHeight])
             .motionRow()
         }
     }

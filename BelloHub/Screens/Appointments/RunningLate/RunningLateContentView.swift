@@ -130,17 +130,23 @@ struct RunningLateContentView: View {
         .accessibilityIdentifier("runningLate.row.\(recipient.id.uuidString)")
     }
 
+    /// The 44 pt frame and its shape sit inside the label: on the button itself they only grew the layout, and the
+    /// link answered in its 19 pt line (F1-03).
     private func tellButton(_ recipient: RunningLateViewModel.Recipient, isOpened: Bool) -> some View {
         Button { viewModel.tell(recipient) } label: {
-            if isOpened {
-                Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
-            } else {
-                Text("runningLate.tell")
+            Group {
+                if isOpened {
+                    Label { Text("runningLate.opened") } icon: { Image(icon: .check) }
+                } else {
+                    Text("runningLate.tell")
+                }
             }
+            .padding(.horizontal, Spacing.sm)
+            .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+            .contentShape(Rectangle())
         }
         .font(Typography.metaStrong)
         .foregroundStyle(isOpened ? Palette.sageText : Palette.roseText)
-        .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.tell.\(recipient.id.uuidString)")
     }
@@ -150,10 +156,12 @@ struct RunningLateContentView: View {
     private func rescheduleButton(_ recipient: RunningLateViewModel.Recipient) -> some View {
         Button { sheet = .reschedule(appointmentID: recipient.appointment.id) } label: {
             Text("runningLate.reschedule")
+                .padding(.horizontal, Spacing.sm)
+                .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
+                .contentShape(Rectangle())
         }
         .font(Typography.metaStrong)
         .foregroundStyle(Palette.ink2)
-        .frame(minWidth: Spacing.touchTarget, minHeight: Spacing.touchTarget)
         .disabled(viewModel.isWorking)
         .accessibilityIdentifier("runningLate.reschedule.\(recipient.id.uuidString)")
     }

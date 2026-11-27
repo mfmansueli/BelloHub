@@ -785,22 +785,6 @@
    "الأسبوع التالي"
   ],
   [
-   "calendar.toolbar.weekGlance",
-   "Calendar: toolbar button that opens the week summary (icon only).",
-   "Week at a glance",
-   "Semana em resumo",
-   "Semana num relance",
-   "Semana de un vistazo",
-   "Semana de un vistazo",
-   "Settimana in breve",
-   "Semaine en un coup d'œil",
-   "Woche im Überblick",
-   "Haftaya genel bakış",
-   "Ringkasan minggu",
-   "इस सप्ताह एक नज़र में",
-   "الأسبوع بنظرة سريعة"
-  ],
-  [
    "calendar.toolbar.more",
    "Calendar: accessibility label of the toolbar menu with more actions.",
    "More",

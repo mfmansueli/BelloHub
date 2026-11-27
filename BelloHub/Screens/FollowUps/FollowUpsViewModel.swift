@@ -28,7 +28,7 @@ final class FollowUpsViewModel {
     init(
         settings: CalendarSettings, digest: AgendaDigestService, bookingSetup: BookingSetupService,
         queue: FollowUpQueueService, appointments: AppointmentService, inbox: BookingSyncService? = nil,
-        filter: FollowUpFilter = .all, prefs: any NotificationPrefsStoring = DefaultsNotificationPrefsStore(),
+        filter: FollowUpFilter = .all, prefs: any NotificationPrefsStoring = InMemoryNotificationPrefsStore(),
         toasts: ToastService? = nil, now: @escaping @Sendable () -> Date = { Date() }
     ) {
         self.settings = settings
@@ -164,7 +164,9 @@ final class FollowUpsViewModel {
         case .markedSent:
             String(interface: LocalizedStringResource("toast.followUps.markedSent", defaultValue: "Marked as sent"))
         case .saveFailed:
-            String(interface: LocalizedStringResource("toast.followUps.saveFailed", defaultValue: "Couldn't mark it as sent"))
+            String(interface: LocalizedStringResource(
+                "toast.followUps.saveFailed", defaultValue: "Couldn't mark it as sent"
+            ))
         case .setAside:
             String(interface: LocalizedStringResource("toast.followUps.setAside", defaultValue: "Set aside for a week"))
         case .removed:

@@ -120,6 +120,31 @@ struct CalendarDayLayoutTests {
         #expect(result.isClosed && result.dayOff?.kind == .vacation)
     }
 
+    // MARK: - Free hours
+
+    @Test("A free working hour is marked; hours with a visit, the lunch break or a block, and closed hours, are not")
+    func freeHours() {
+        // Friday 08:00 to 20:00 shown; she works 09:00 to 19:00, lunch 12:30 to 13:30.
+        let visit = makeVisit(start: friday("10:30"), minutes: 30)
+        let block = makeBlock(start: friday("16:00"), minutes: 60)
+        let result = layout(appointments: [visit], blocks: [block])
+        let free = result.freeHourIndices(now: TestClock.now)
+        let hours = Set(free.map { 8 + $0 })
+        #expect(hours == [9, 11, 14, 15, 17, 18])
+    }
+
+    @Test("Hours that are over are not marked")
+    func freeHoursPast() {
+        let free = layout().freeHourIndices(now: friday("14:10"))
+        // 14:00 to 15:00 still has time left to book.
+        #expect(Set(free.map { 8 + $0 }) == [14, 15, 16, 17, 18])
+    }
+
+    @Test("A closed day has no free hour")
+    func freeHoursClosed() {
+        #expect(layout(day: "2026-10-04").freeHourIndices(now: TestClock.now).isEmpty)
+    }
+
     @Test("A position is a fraction of the column, clamped")
     func fractions() {
         let result = layout()
