@@ -183,7 +183,7 @@ final class LanguageRegionViewModel {
 
     static var hoursNotMovedText: String {
         String(interface: LocalizedStringResource(
-            "toast.languageRegion.hoursNotMoved", defaultValue: "Hours didn't move to the new time zone"
+            "toast.languageRegion.hoursNotMoved", defaultValue: "Couldn't move hours to the new time zone"
         ))
     }
 }

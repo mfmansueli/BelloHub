@@ -327,7 +327,7 @@ final class WaitlistViewModel {
             ))
         case .removeFailed:
             String(interface: LocalizedStringResource(
-                "toast.waitlist.removeFailed", defaultValue: "Couldn't remove from the waitlist"
+                "toast.waitlist.removeFailed", defaultValue: "Couldn't remove them from the waitlist"
             ))
         }
     }

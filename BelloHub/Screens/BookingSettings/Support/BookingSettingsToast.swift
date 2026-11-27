@@ -33,9 +33,9 @@ enum BookingSettingsToast: CaseIterable {
     private var resource: LocalizedStringResource {
         switch self {
         case .pageOnline:
-            LocalizedStringResource("toast.bookingSettings.pageOnline", defaultValue: "Your page is online")
+            LocalizedStringResource("toast.bookingSettings.pageOnline", defaultValue: "Your booking page is online")
         case .pageOffline:
-            LocalizedStringResource("toast.bookingSettings.pageOffline", defaultValue: "Your page is offline")
+            LocalizedStringResource("toast.bookingSettings.pageOffline", defaultValue: "Your booking page is offline")
         case .bookingsOpen:
             LocalizedStringResource("toast.bookingSettings.bookingsOpen", defaultValue: "Bookings open again")
         case .bookingsPaused:

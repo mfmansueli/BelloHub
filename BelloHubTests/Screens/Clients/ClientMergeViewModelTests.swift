@@ -157,6 +157,6 @@ struct ClientMergeViewModelTests {
         let (vault, profile) = ClientsWorld.unavailable()
         let failing = ClientMergeViewModel(keptID: kept.id, vault: vault, profile: profile, toasts: toasts.service)
         await failing.mergeAsync(other)
-        #expect(!failing.didMerge && toasts.message == "Couldn't merge them" && toasts.kind == .problem)
+        #expect(!failing.didMerge && toasts.message == "Couldn't merge the profiles" && toasts.kind == .problem)
     }
 }
