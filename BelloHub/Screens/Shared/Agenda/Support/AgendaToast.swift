@@ -46,7 +46,7 @@ enum AgendaToast {
     /// W15: the undo link was tapped after its window (replaces the alert).
     static var undoTooLate: String {
         String(interface: LocalizedStringResource(
-            "toast.visit.undoTooLate", defaultValue: "This can only be undone right after the change"
+            "toast.visit.undoTooLate", defaultValue: "Too late to undo this change"
         ))
     }
 
@@ -96,7 +96,7 @@ enum AgendaToast {
     }
 
     static var pageAdded: String {
-        String(interface: LocalizedStringResource("toast.visit.pageAdded", defaultValue: "On your booking page"))
+        String(interface: LocalizedStringResource("toast.visit.pageAdded", defaultValue: "Added to your booking page"))
     }
 
     static var pageWaiting: String {
@@ -133,7 +133,7 @@ enum AgendaToast {
 
     /// W27.
     static var countReset: String {
-        String(interface: LocalizedStringResource("toast.noShow.countReset", defaultValue: "Count starts again"))
+        String(interface: LocalizedStringResource("toast.noShow.countReset", defaultValue: "Count back to zero"))
     }
 
     /// W27: the vault could not be reached, so nothing changed.

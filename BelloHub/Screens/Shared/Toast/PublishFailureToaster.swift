@@ -31,7 +31,7 @@ struct PublishFailureToaster: ViewModifier {
 
     static var message: String {
         String(interface: LocalizedStringResource(
-            "toast.publishing.pageNotUpdated", defaultValue: "Your booking page didn't update"
+            "toast.publishing.pageNotUpdated", defaultValue: "Couldn't update your booking page"
         ))
     }
 }

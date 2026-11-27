@@ -27,40 +27,40 @@
    "Als gesendet markiert",
    "Gönderildi olarak işaretlendi",
    "Ditandai terkirim",
-   "भेजा गया चिह्नित किया",
+   "भेजा गया चिह्नित किया गया",
    "تم التعليم كمُرسَل"
   ],
   [
    "toast.followUps.saveFailed",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Follow-up queue: the \"I sent it\" mark of an appointment reminder could not be saved. Offered with Try again.",
-   "Couldn't save this",
-   "Não foi possível salvar",
-   "Não foi possível guardar",
-   "No se pudo guardar",
-   "No se ha podido guardar",
-   "Impossibile salvare",
-   "Impossible d’enregistrer",
-   "Konnte nicht gespeichert werden",
-   "Kaydedilemedi",
-   "Tidak dapat disimpan",
-   "सहेजा नहीं जा सका",
-   "تعذّر الحفظ"
+   "Couldn't mark it as sent",
+   "Não foi possível marcar como enviado",
+   "Não foi possível marcar como enviado",
+   "No se pudo marcar como enviado",
+   "No se ha podido marcar como enviado",
+   "Impossibile segnarlo come inviato",
+   "Impossible de le marquer comme envoyé",
+   "Konnte nicht als gesendet markiert werden",
+   "Gönderildi olarak işaretlenemedi",
+   "Tidak bisa ditandai terkirim",
+   "भेजा गया चिह्नित नहीं हो सका",
+   "تعذّر التعليم كمُرسَل"
   ],
   [
    "toast.followUps.setAside",
-   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Follow-up queue: \"Later\" moved the suggestion to Set aside for a week. Offered with Undo. Same words as the \"Set aside\" section.",
-   "Set aside",
-   "Deixado de lado",
-   "Posto de lado",
-   "Apartado",
-   "Apartado",
-   "Messo da parte",
-   "Mis de côté",
-   "Zurückgestellt",
-   "Bir kenara bırakıldı",
-   "Disisihkan",
-   "अलग रखा गया",
-   "تم التأجيل"
+   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Follow-up queue: \"Later\" moved the suggestion to Set aside for a week. Offered with Undo. Starts with the words of the \"Set aside\" section and says how long (the button is \"Later (one week)\").",
+   "Set aside for a week",
+   "Deixado de lado por uma semana",
+   "Posto de lado por uma semana",
+   "Apartado por una semana",
+   "Apartado durante una semana",
+   "Messo da parte per una settimana",
+   "Mis de côté pour une semaine",
+   "Für eine Woche zurückgestellt",
+   "Bir haftalığına kenara bırakıldı",
+   "Disisihkan selama seminggu",
+   "एक हफ़्ते के लिए अलग रखा गया",
+   "تم التأجيل لمدة أسبوع"
   ],
   [
    "toast.followUps.removed",
@@ -91,7 +91,7 @@
    "Als erledigt markiert",
    "Tamamlandı olarak işaretlendi",
    "Ditandai selesai",
-   "पूरा हुआ चिह्नित किया",
+   "पूरा हुआ चिह्नित किया गया",
    "تم التعليم كمكتمل"
   ],
   [
@@ -106,7 +106,7 @@
    "Impossible de le marquer comme terminé",
    "Konnte nicht als erledigt markiert werden",
    "Tamamlandı olarak işaretlenemedi",
-   "Tidak dapat ditandai selesai",
+   "Tidak bisa ditandai selesai",
    "पूरा हुआ चिह्नित नहीं हो सका",
    "تعذّر التعليم كمكتمل"
   ],
@@ -138,7 +138,7 @@
    "Certaines conversations que vous avez ouvertes n’ont pas pu être lues : une ligne peut ne pas être à jour.",
    "Einige geöffnete Chats ließen sich nicht lesen, daher ist eine Zeile vielleicht nicht aktuell.",
    "Açtığınız bazı sohbetler okunamadı, bu yüzden bir satır güncel olmayabilir.",
-   "Beberapa chat yang kamu buka tidak dapat dibaca, jadi satu baris mungkin belum terbaru.",
+   "Beberapa chat yang kamu buka tidak bisa dibaca, jadi satu baris mungkin belum terbaru.",
    "आपकी खोली गई कुछ चैट पढ़ी नहीं जा सकीं, इसलिए कोई पंक्ति पुरानी हो सकती है।",
    "تعذّرت قراءة بعض المحادثات المفتوحة، لذا قد لا يكون أحد الصفوف محدّثًا."
   ],
@@ -155,40 +155,40 @@
    "Gespeichert",
    "Kaydedildi",
    "Tersimpan",
-   "सहेज लिया गया",
+   "सहेजा गया",
    "تم الحفظ"
   ],
   [
    "toast.clients.savedBookingPage",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Edit client: saved, and the change to online booking (stopped or allowed again) is going to the booking page now. \"·\" joins the two parts.",
-   "Saved · your booking page follows",
-   "Salvo · sua página de agendamento acompanha",
-   "Guardado · a sua página de marcações acompanha",
-   "Guardado · tu página de citas se actualiza",
-   "Guardado · tu página de citas se actualiza",
+   "Saved · updating your booking page",
+   "Salvo · atualizando sua página de agendamento",
+   "Guardado · a atualizar a sua página de marcações",
+   "Guardado · actualizando tu página de reservas",
+   "Guardado · actualizando tu página de reservas",
    "Salvato · la tua pagina di prenotazione si aggiorna",
-   "Enregistré · votre page de réservation suit",
-   "Gespeichert · deine Buchungsseite folgt",
+   "Enregistré · mise à jour de votre page de réservation",
+   "Gespeichert · deine Buchungsseite wird aktualisiert",
    "Kaydedildi · randevu sayfanız güncelleniyor",
-   "Tersimpan · halaman bookingmu menyusul",
-   "सहेज लिया गया · आपका बुकिंग पेज भी अपडेट होगा",
-   "تم الحفظ · وتتحدّث صفحة الحجز"
+   "Tersimpan · memperbarui halaman pemesananmu",
+   "सहेजा गया · आपका बुकिंग पेज अपडेट हो रहा है",
+   "تم الحفظ · جارٍ تحديث صفحة الحجز"
   ],
   [
    "toast.clients.savedWaiting",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Edit client: saved on this iPhone; the online-booking change goes to the booking page once the iPhone is back online. Same family as the other \"it goes out when you're online\" toasts.",
    "Saved · it goes out when you're online",
-   "Salvo · vai quando você estiver on-line",
-   "Guardado · segue quando houver ligação",
+   "Salvo · vai quando a conexão voltar",
+   "Guardado · segue quando a ligação voltar",
+   "Guardado · se envía cuando tengas internet",
    "Guardado · se envía cuando tengas conexión",
-   "Guardado · se envía cuando tengas conexión",
-   "Salvato · parte quando sarai online",
-   "Enregistré · envoyé dès que vous serez en ligne",
+   "Salvato · parte quando torni online",
+   "Enregistré · envoi dès le retour de la connexion",
    "Gespeichert · geht raus, sobald du online bist",
-   "Kaydedildi · çevrimiçi olunca gönderilecek",
-   "Tersimpan · terkirim saat kamu online",
-   "सहेज लिया गया · ऑनलाइन होते ही भेजा जाएगा",
-   "تم الحفظ · يُرسَل عند الاتصال بالإنترنت"
+   "Kaydedildi · bağlantı gelince gönderilir",
+   "Tersimpan · terkirim saat kamu online lagi",
+   "सहेजा गया · इंटरनेट आने पर भेजा जाएगा",
+   "تم الحفظ · يُرسل عند عودة الاتصال"
   ],
   [
    "toast.clients.archived",
@@ -234,7 +234,7 @@
    "Impossible de restaurer ce profil",
    "Profil konnte nicht wiederhergestellt werden",
    "Bu profil geri yüklenemedi",
-   "Profil ini tidak dapat dipulihkan",
+   "Profil ini tidak bisa dipulihkan",
    "यह प्रोफ़ाइल वापस नहीं लाई जा सकी",
    "تعذّرت استعادة هذا الملف"
   ],
@@ -248,7 +248,7 @@
    "Revisa los campos en rojo",
    "Controlla i campi in rosso",
    "Vérifiez les champs en rouge",
-   "Prüf die rot markierten Felder",
+   "Prüfe die rot markierten Felder",
    "Kırmızı alanları kontrol edin",
    "Periksa kolom yang ditandai merah",
    "लाल निशान वाले फ़ील्ड जाँचें",
@@ -260,11 +260,11 @@
    "Not added · choose a plan to add more",
    "Não adicionado · escolha um plano para adicionar mais",
    "Não adicionado · escolha um plano para adicionar mais",
-   "No se añadió · elige un plan para añadir más",
+   "No se agregó · elige un plan para agregar más",
    "No se ha añadido · elige un plan para añadir más",
    "Non aggiunto · scegli un piano per aggiungerne altri",
    "Non ajouté · choisissez une formule pour en ajouter",
-   "Nicht hinzugefügt · wähl ein Abo, um mehr hinzuzufügen",
+   "Nicht hinzugefügt · wähle ein Abo, um mehr hinzuzufügen",
    "Eklenmedi · daha fazlası için bir plan seçin",
    "Tidak ditambahkan · pilih paket untuk menambah lagi",
    "नहीं जोड़ा गया · और जोड़ने के लिए प्लान चुनें",
@@ -276,13 +276,13 @@
    "Couldn't add this tag",
    "Não foi possível adicionar esta etiqueta",
    "Não foi possível adicionar esta etiqueta",
-   "No se pudo añadir esta etiqueta",
+   "No se pudo agregar esta etiqueta",
    "No se ha podido añadir esta etiqueta",
    "Impossibile aggiungere questa etichetta",
    "Impossible d’ajouter cette étiquette",
    "Markierung konnte nicht hinzugefügt werden",
    "Bu etiket eklenemedi",
-   "Label ini tidak dapat ditambahkan",
+   "Label ini tidak bisa ditambahkan",
    "यह टैग नहीं जोड़ा जा सका",
    "تعذّرت إضافة هذا التصنيف"
   ],
@@ -290,13 +290,13 @@
    "toast.clients.needsPhone",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Edit client: \"Try again\" for online booking, but the client has no phone number saved (the booking page knows clients by phone).",
    "Add a phone number first",
-   "Adicione um número de telefone antes",
+   "Adicione um telefone primeiro",
    "Adicione primeiro um número de telefone",
    "Agrega primero un número de teléfono",
    "Añade primero un número de teléfono",
    "Aggiungi prima un numero di telefono",
    "Ajoutez d’abord un numéro de téléphone",
-   "Füg zuerst eine Telefonnummer hinzu",
+   "Füge zuerst eine Telefonnummer hinzu",
    "Önce bir telefon numarası ekleyin",
    "Tambahkan nomor telepon dulu",
    "पहले फ़ोन नंबर जोड़ें",
@@ -316,23 +316,23 @@
    "Bu iPhone’dan silindi",
    "Dihapus dari iPhone ini",
    "इस iPhone से हटाया गया",
-   "تم الحذف من هذا iPhone"
+   "تم الحذف من هذا الـ iPhone"
   ],
   [
    "toast.clients.deletedWaiting",
-   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data: deleted on this iPhone; the booking server deletes it too once the iPhone is back online.",
-   "Deleted here · the booking server finishes when you're online",
-   "Excluído aqui · o servidor de agendamento conclui quando você estiver on-line",
-   "Eliminado aqui · o servidor de marcações conclui quando houver ligação",
-   "Eliminado aquí · el servidor de citas termina cuando tengas conexión",
-   "Eliminado aquí · el servidor de citas termina cuando tengas conexión",
-   "Eliminato qui · il server delle prenotazioni finisce quando sarai online",
-   "Supprimé ici · le serveur de réservation termine dès que vous serez en ligne",
-   "Hier gelöscht · der Buchungsserver folgt, sobald du online bist",
-   "Burada silindi · randevu sunucusu çevrimiçi olunca tamamlar",
-   "Dihapus di sini · server booking menyelesaikannya saat kamu online",
-   "यहाँ से हटाया गया · ऑनलाइन होते ही बुकिंग सर्वर भी हटाएगा",
-   "تم الحذف هنا · ويُكمل خادم الحجز عند الاتصال بالإنترنت"
+   "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Delete data: deleted on this iPhone; the booking server deletes it too once the iPhone is back online. \"the rest\" is the booking server's part (copywriter, T7: 42 characters, kept over the ~40 guide because \"here\" and \"online\" both have to stay).",
+   "Deleted here · the rest once you're online",
+   "Excluído aqui · o resto quando a conexão voltar",
+   "Eliminado aqui · o resto quando a ligação voltar",
+   "Eliminado aquí · el resto cuando tengas internet",
+   "Eliminado aquí · el resto cuando tengas conexión",
+   "Eliminato qui · il resto quando torni online",
+   "Supprimé ici · le reste dès le retour de la connexion",
+   "Hier gelöscht · der Rest, sobald du online bist",
+   "Burada silindi · kalanı bağlantı gelince",
+   "Dihapus di sini · sisanya saat kamu online lagi",
+   "यहाँ से हटाया गया · बाकी इंटरनेट आने पर",
+   "تم الحذف هنا · والباقي عند عودة الاتصال"
   ],
   [
    "toast.clients.pickFromList",
@@ -340,11 +340,11 @@
    "Added · pick from the list",
    "Adicionado · escolha na lista",
    "Adicionado · escolha na lista",
-   "Añadido · elige en la lista",
-   "Añadido · elige en la lista",
+   "Agregado · elígelo en la lista",
+   "Añadido · elígelo en la lista",
    "Aggiunto · sceglilo dalla lista",
    "Ajouté · choisissez dans la liste",
-   "Hinzugefügt · wähl aus der Liste",
+   "Hinzugefügt · wähle die Person aus der Liste",
    "Eklendi · listeden seçin",
    "Ditambahkan · pilih dari daftar",
    "जोड़ दिया गया · सूची से चुनें",
@@ -360,9 +360,9 @@
    "No se ha podido guardar para la próxima vez",
    "Impossibile salvarlo per la prossima volta",
    "Impossible de l’enregistrer pour la prochaine fois",
-   "Konnte nicht fürs nächste Mal gespeichert werden",
-   "Sonraki sefer için kaydedilemedi",
-   "Tidak dapat disimpan untuk lain kali",
+   "Konnte nicht für das nächste Mal gespeichert werden",
+   "Bir dahaki sefere kaydedilemedi",
+   "Tidak bisa disimpan untuk lain kali",
    "अगली बार के लिए सहेजा नहीं जा सका",
    "تعذّر الحفظ للمرة القادمة"
   ],
@@ -385,61 +385,63 @@
   [
    "toast.clients.mergeFailed",
    "Toast (a short pill at the top of the screen, at most about 40 characters in English, verb or result first, never a client name). Merge profiles: the merge failed; nothing changed.",
-   "Couldn't merge them",
-   "Não foi possível mesclar",
-   "Não foi possível juntar",
-   "No se pudieron combinar",
-   "No se han podido combinar",
-   "Impossibile unirli",
-   "Impossible de les fusionner",
-   "Zusammenführen fehlgeschlagen",
-   "Birleştirilemedi",
-   "Tidak dapat digabungkan",
-   "मिलाया नहीं जा सका",
-   "تعذّر الدمج"
+   "Couldn't merge the profiles",
+   "Não foi possível mesclar os perfis",
+   "Não foi possível juntar os perfis",
+   "No se pudieron combinar los perfiles",
+   "No se han podido combinar los perfiles",
+   "Impossibile unire i profili",
+   "Impossible de fusionner les profils",
+   "Profile konnten nicht zusammengeführt werden",
+   "Profiller birleştirilemedi",
+   "Profil tidak bisa digabungkan",
+   "प्रोफ़ाइल नहीं मिलाई जा सकीं",
+   "تعذّر دمج الملفات"
   ],
   [
    "toast.clients.moreImported",
-   "VoiceOver only, never shown: after \"Import the rest\", how many more clients were imported. %lld is the count.",
+   "VoiceOver only, never shown: after \"Import the rest\", how many more clients were imported. %lld is the count. Says clients (the plural agrees), so VoiceOver heard alone is clear.",
    {
-    "one": "%lld more imported",
-    "other": "%lld more imported"
+    "one": "%lld more client imported",
+    "other": "%lld more clients imported"
    },
    {
-    "one": "Mais %lld importado",
-    "other": "Mais %lld importados"
+    "one": "Mais %lld cliente importado",
+    "other": "Mais %lld clientes importados"
    },
    {
-    "one": "Mais %lld importado",
-    "other": "Mais %lld importados"
+    "one": "Mais %lld cliente importado",
+    "other": "Mais %lld clientes importados"
    },
    {
-    "one": "%lld más importado",
-    "other": "%lld más importados"
+    "one": "%lld cliente más importado",
+    "other": "%lld clientes más importados"
    },
    {
-    "one": "%lld más importado",
-    "other": "%lld más importados"
+    "one": "%lld cliente más importado",
+    "other": "%lld clientes más importados"
    },
    {
-    "one": "Altri %lld importati",
-    "other": "Altri %lld importati"
+    "one": "%lld altro cliente importato",
+    "other": "Altri %lld clienti importati"
    },
    {
-    "one": "%lld de plus importé",
-    "other": "%lld de plus importés"
+    "one": "%lld client de plus importé",
+    "other": "%lld clients de plus importés"
    },
    {
-    "*": "%lld weitere importiert"
+    "one": "%lld weitere Person importiert",
+    "other": "%lld weitere Personen importiert"
    },
    {
-    "*": "%lld kişi daha içe aktarıldı"
+    "*": "%lld müşteri daha içe aktarıldı"
    },
    {
-    "*": "%lld lagi diimpor"
+    "*": "%lld klien lagi diimpor"
    },
    {
-    "*": "%lld और इंपोर्ट किए गए"
+    "one": "%lld और क्लाइंट इंपोर्ट किया गया",
+    "other": "%lld और क्लाइंट इंपोर्ट किए गए"
    },
    {
     "*": "تم استيراد المزيد: %lld"
@@ -457,7 +459,7 @@
    "Les rendez-vous n’ont pas pu être vérifiés. Ceux à venir sont aussi supprimés, sans prévenir %@.",
    "Gebuchte Termine ließen sich nicht prüfen. Kommende Termine werden ebenfalls gelöscht, ohne %@ Bescheid zu geben.",
    "Randevular kontrol edilemedi. Yaklaşan randevular da %@ bilgilendirilmeden silinir.",
-   "Janji temu tidak dapat diperiksa. Yang akan datang juga dihapus, tanpa memberi tahu %@.",
+   "Janji temu tidak bisa diperiksa. Yang akan datang juga dihapus, tanpa memberi tahu %@.",
    "बुक किए गए अपॉइंटमेंट जाँचे नहीं जा सके। आने वाले अपॉइंटमेंट भी %@ को बताए बिना हटा दिए जाते हैं।",
    "تعذّر التحقق من المواعيد المحجوزة. تُحذف المواعيد القادمة أيضًا دون إبلاغ %@."
   ],
@@ -471,7 +473,7 @@
    "No se ha eliminado nada. Comprueba que tu iPhone esté desbloqueado e inténtalo de nuevo.",
    "Non è stato eliminato nulla. Controlla che l’iPhone sia sbloccato e riprova.",
    "Rien n’a été supprimé. Vérifiez que votre iPhone est déverrouillé, puis réessayez.",
-   "Es wurde nichts gelöscht. Prüf, ob dein iPhone entsperrt ist, und versuch es noch einmal.",
+   "Es wurde nichts gelöscht. Prüfe, ob dein iPhone entsperrt ist, und versuche es noch einmal.",
    "Hiçbir şey silinmedi. iPhone’unuzun kilidinin açık olduğunu kontrol edip tekrar deneyin.",
    "Tidak ada yang dihapus. Pastikan iPhone-mu tidak terkunci, lalu coba lagi.",
    "कुछ भी नहीं हटाया गया। जाँच लें कि iPhone अनलॉक है और फिर से कोशिश करें।",
@@ -490,7 +492,7 @@
    "Gespeichert",
    "Kaydedildi",
    "Tersimpan",
-   "सहेज लिया गया",
+   "सहेजा गया",
    "تم الحفظ"
   ],
   [
@@ -515,13 +517,13 @@
    "Couldn't add this file",
    "Não foi possível adicionar este arquivo",
    "Não foi possível adicionar este ficheiro",
-   "No se pudo añadir este archivo",
+   "No se pudo agregar este archivo",
    "No se ha podido añadir este archivo",
    "Impossibile aggiungere questo file",
    "Impossible d’ajouter ce fichier",
    "Datei konnte nicht hinzugefügt werden",
    "Bu dosya eklenemedi",
-   "Berkas ini tidak dapat ditambahkan",
+   "File ini tidak bisa ditambahkan",
    "यह फ़ाइल नहीं जोड़ी जा सकी",
    "تعذّرت إضافة هذا الملف"
   ],
@@ -538,7 +540,7 @@
    "Fragen gespeichert",
    "Sorular kaydedildi",
    "Pertanyaan tersimpan",
-   "सवाल सहेज लिए गए",
+   "सवाल सहेजे गए",
    "تم حفظ الأسئلة"
   ],
   [
@@ -554,7 +556,7 @@
    "Produkt gespeichert",
    "Ürün kaydedildi",
    "Produk tersimpan",
-   "उत्पाद सहेज लिया गया",
+   "उत्पाद सहेजा गया",
    "تم حفظ المنتج"
   ],
   [
@@ -569,7 +571,7 @@
    "Impossible d’enregistrer le produit",
    "Produkt konnte nicht gespeichert werden",
    "Ürün kaydedilemedi",
-   "Produk tidak dapat disimpan",
+   "Produk tidak bisa disimpan",
    "उत्पाद सहेजा नहीं जा सका",
    "تعذّر حفظ المنتج"
   ],
@@ -601,7 +603,7 @@
    "Impossible de supprimer le produit",
    "Produkt konnte nicht gelöscht werden",
    "Ürün silinemedi",
-   "Produk tidak dapat dihapus",
+   "Produk tidak bisa dihapus",
    "उत्पाद नहीं हटाया जा सका",
    "تعذّر حذف المنتج"
   ],
@@ -618,7 +620,7 @@
    "Notiz gespeichert",
    "Not kaydedildi",
    "Catatan tersimpan",
-   "नोट सहेज लिया गया",
+   "नोट सहेजा गया",
    "تم حفظ الملاحظة"
   ],
   [
