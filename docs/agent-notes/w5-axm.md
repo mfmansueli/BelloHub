@@ -20,7 +20,7 @@ onboarding half of F2-09, the lock keeping an open sheet's text. Nothing pushed 
 | The lock keeps an open sheet's text: `LockCoverPresenter` (Screens/Main/Support), `RootGate.showsApp` / `appWasOpen` | done | ee377a47 | RootGateTests (2 new); LockUITests.testTheLockKeepsAnOpenSheetAndWhatSheTyped (new `-uiBiometrics cancelSecond`) |
 | P4 Voice Control: short input labels "Add", "More", "Remove" on long-named icon buttons outside AX-V's screens | done | ee377a47 | build |
 | P6 custom actions and values | done as part of the above (Move up / down / to top, swipe twins); the one custom control (before/after slider) already had its value; no other custom control found | | |
-| Recovery phrase paste (excellence section 5 M): the system `PasteButton` under the 12-word field (its own words, no pasteboard prompt) | done | (next commit) | build |
+| Recovery phrase paste (excellence section 5 M): the system `PasteButton` under the 12-word field (its own words, no pasteboard prompt) | done | 7df63030 | build |
 | Week grid 24 pt, glove targets | already done by AX-F1 (1b512019) and AX-F2 (169a95e2); nothing to do | | |
 
 ## Decisions taken (small, reversible)
@@ -45,7 +45,10 @@ onboarding half of F2-09, the lock keeping an open sheet's text. Nothing pushed 
 6. **Return on Save / Add / Done** of sheet toolbars, Escape on Cancel / Close: Full Keyboard Access and a Bluetooth
    keyboard. A text field keeps its own Return (UIKit gives text input priority over key commands); to confirm by hand
    in H23 step 4 with a multi-line note.
-7. **Voice Control aliases are generic verbs** ("Add", "More") added after the full name, never instead of it (the
+7. **No app-wide keyboard shortcuts beyond Return and Escape** (no ⌘N on the + buttons): the iPhone shows no shortcut
+   list, and a pushed screen under another (Services under Add-ons) would register a second ⌘N. Full Keyboard Access
+   reaches every control by Tab already.
+8. **Voice Control aliases are generic verbs** ("Add", "More") added after the full name, never instead of it (the
    first input label is the one "Show names" draws). Clients, Calendar, Home, Inbox, Alerts and Quick access icon
    buttons are left to AX-V (their label lines are AX-V's this round): the Calendar "New appointment" +, the profile ⋯
    and the guest remove in New appointment are the next candidates.
@@ -83,7 +86,10 @@ Changed: none. Removed: none. Reused: `common.remove` (Suggested answers' Remove
 
 ## Tests
 
-- (runs listed below as they finish)
+- `scripts/test.sh fast` on 7df63030 (after the merge of flow-completeness 358a3568, T7b): **3412 passed, 0 failed**,
+  no warning reported; `check-accessibility.sh` and its self-test, `check-strings.sh --final` (3282 keys),
+  `check-localization-sources`, `check-privacy` and SwiftLint over every changed file clean.
+- One batched UI run: OnboardingUITests, LockUITests, ServicesUITests (result below).
 
 ## Left
 
