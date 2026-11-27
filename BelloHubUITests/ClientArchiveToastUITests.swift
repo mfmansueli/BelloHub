@@ -31,7 +31,7 @@ final class ClientArchiveToastUITests: XCTestCase {
         XCTAssertTrue(app.waitUntilGone(app.descendants(matching: .any)[rowID]), "the client stayed in the list")
 
         app.tapButton("toast.action")
-        // Undo answers with its own done toast ("Restored", FeedbackKind.undone), so the Undo button goes, not the pill.
+        // Undo answers with its own done toast ("Restored", FeedbackKind.undone): the Undo button goes, not the pill.
         XCTAssertTrue(app.waitUntilGone(app.buttons["toast.action"]), "Undo stayed on the toast")
         XCTAssertTrue(
             app.descendants(matching: .any)[rowID].waitForExistence(timeout: 5), "Undo did not put the client back"

@@ -89,7 +89,16 @@ Changed: none. Removed: none. Reused: `common.remove` (Suggested answers' Remove
 - `scripts/test.sh fast` on 7df63030 (after the merge of flow-completeness 358a3568, T7b): **3412 passed, 0 failed**,
   no warning reported; `check-accessibility.sh` and its self-test, `check-strings.sh --final` (3282 keys),
   `check-localization-sources`, `check-privacy` and SwiftLint over every changed file clean.
-- One batched UI run: OnboardingUITests, LockUITests, ServicesUITests (result below).
+- One batched UI run, `scripts/test.sh only BelloHubUITests/OnboardingUITests BelloHubUITests/LockUITests
+  BelloHubUITests/ServicesUITests` on e88dceb1: **18 passed, 0 failed** (build/results/test-Full-20261127-042138.xcresult),
+  with the new `LockUITests.testTheLockKeepsAnOpenSheetAndWhatSheTyped` (23 s) and
+  `ServicesUITests.testMovingAServiceWithTheLongPressMenuKeepsTheOrder` (147 s: XCUITest waited its 60 s for "app
+  animations complete" after the long press and again after Move down; the simulator's context-menu animation never
+  reports idle. Worth a look if the suite time matters; the calendar's long-press helper probably meets the same).
+- Final merge of flow-completeness 2b0c3b5f: it brought one UI test file (ClientArchiveToastUITests), no app or unit
+  test code, so fast was not run again (speed rules); SwiftLint clean on it.
+- Not run here (the coordinator's wave-end runs): the audit suites (the removed F2-04, F2-09, F2-10 entries are proven
+  there: OnboardingAudit, the sign-in audit at AX5), ClientsUITests, smoke, full, check-warnings.
 
 ## Left
 

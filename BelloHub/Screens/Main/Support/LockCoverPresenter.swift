@@ -24,7 +24,7 @@ struct LockCoverPresenter<Content: View>: UIViewRepresentable {
         anchor.isUserInteractionEnabled = false
         let coordinator = context.coordinator
         // Not in a window on the first pass: what was asked for then is applied once it is.
-        anchor.onMoveToWindow = { [weak coordinator, weak anchor] in
+        anchor.windowDidAttach = { [weak coordinator, weak anchor] in
             guard let coordinator, let anchor else { return }
             coordinator.apply(anchor: anchor)
         }
@@ -42,11 +42,11 @@ struct LockCoverPresenter<Content: View>: UIViewRepresentable {
 
     /// A view with no size that knows when it reaches the app's window.
     final class Anchor: UIView {
-        var onMoveToWindow: (@MainActor () -> Void)?
+        var windowDidAttach: (@MainActor () -> Void)?
 
         override func didMoveToWindow() {
             super.didMoveToWindow()
-            if window != nil { onMoveToWindow?() }
+            if window != nil { windowDidAttach?() }
         }
     }
 
