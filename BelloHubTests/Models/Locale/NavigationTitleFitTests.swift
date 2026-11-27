@@ -21,10 +21,7 @@ struct NavigationTitleFitTests {
 
     /// Screens whose title is large (explicitly, or by default in their navigation stack).
     static let largeTitleKeys = [
-        "account.title", "addOns.title", "aiSettings.title", "availability.title", "followUpQueue.title",
-        "integrations.title", "languageRegion.title", "main.tab.alerts", "main.tab.calendar", "main.tab.more",
-        "notificationSettings.title", "plan.title", "products.title", "quickReplies.title", "recordTemplate.title",
-        "services.title", "shareLink.title", "tags.title", "team.title", "waitlist.title", "weekGlance.title"
+        "home.title", "main.tab.alerts", "main.tab.calendar", "main.tab.more"
     ]
 
     /// Screens and sheets with an inline title.
@@ -40,7 +37,7 @@ struct NavigationTitleFitTests {
         "clientKnowledge.title", "clientMerge.conflicts.title", "clientMerge.title", "credentials.preview.title",
         "credentials.title",
         "export.title", "exportRecord.title", "fieldEditor.addTitle", "fieldEditor.editTitle", "formTemplates.title",
-        "health.title", "help.title", "home.title", "incident.title", "incidentDetail.title",
+        "health.title", "help.title", "incident.title", "incidentDetail.title",
         "newAppointment.title", "noShowHistory.title",
         "noShowMark.title", "noShowPolicy.title", "onb.service.title", "onb.terminology.addTitle", "privacy.title",
         "products.editor.addTitle", "products.editor.editTitle", "quickReplies.editor.addTitle",
@@ -53,7 +50,12 @@ struct NavigationTitleFitTests {
         "visitDetail.title", "reuseVisit.title", "visitDay.title", "organizePhotos.title", "photoCompare.title",
         "personalization.title", "clientPicker.title", "recordTemplate.services.title", "recordTemplate.answers.title",
         "availability.review.title",
-        "optionAdd.chip", "waitlist.chooseTime.title"
+        "optionAdd.chip", "waitlist.chooseTime.title",
+        // Settings screens pushed from More: inline since the layout round (3dc772ab, 8c2b1761).
+        "account.title", "addOns.title", "aiSettings.title", "availability.title", "followUpQueue.title",
+        "integrations.title", "languageRegion.title", "notificationSettings.title", "plan.title", "products.title",
+        "quickReplies.title", "recordTemplate.title", "services.title", "shareLink.title", "tags.title", "team.title",
+        "waitlist.title", "weekGlance.title"
     ]
 
     @Test("Large titles fit at 34 pt in every localization", arguments: AppLocalization.allCases)

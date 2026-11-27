@@ -264800,7 +264800,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो सेव नहीं हो सकी"
+            "value" : "फ़ोटो सहेजी नहीं जा सकी"
           }
         },
         "id" : {
@@ -264980,7 +264980,7 @@
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "फ़ोटो सेव हो गई"
+            "value" : "फ़ोटो सहेज ली गई"
           }
         },
         "id" : {
