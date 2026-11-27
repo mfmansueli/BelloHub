@@ -1,7 +1,7 @@
 # w5-ts5 (wave 5, R3): toast T5, settings and account (S01-S69) and toasts.md section 4.3 rows S15, S31, S03, S59, S64, S26, S51
 
-Branch flow/w5-ts5, from flow-completeness (90e81a5f); merged flow-completeness again at c09a3f49 (docs only, no
-conflict). Plan: docs/plans/toasts.md section 2.5 and 5 (T5). Built by the coordinator plus three helpers in the
+Branch flow/w5-ts5, from flow-completeness (90e81a5f); merged flow-completeness at c09a3f49 (docs only) and again after ts2, ts3,
+ts4 and qa1 (docs and catalog conflicts, both sides kept). Plan: docs/plans/toasts.md section 2.5 and 5 (T5). Built by the coordinator plus three helpers in the
 same worktree (no builds or commits of their own; one build and one test run for all).
 
 ## Done
@@ -24,17 +24,19 @@ Rows with "none" in the plan need nothing (S04, S05, S14, S32, S33, S36, S38, S4
 
 ## Tests
 
-- `scripts/test.sh fast` on the merged head (452a77b9 + lint fixes): 3317 tests, 3314 passed, 3 failed, all three
-  test timing (Undo and Try again were checked before the stored write landed; the break test deleted the starter
-  break): fixed in 7bf8267a.
+- `scripts/test.sh fast` on the first merged head: 3317 tests, 3314 passed, 3 failed, all three test timing (Undo
+  and Try again checked before the stored write landed; the break test deleted the starter break): fixed in 7bf8267a.
 - `scripts/test.sh only` (one run): AvailabilityViewModelToastTests, BookingSettingsViewModelToastTests,
   ServicesDeleteToastUITests, ServicesUITests, AccountUITests: 25 passed, 2 failed (AccountUITests
   testAccessibilityFeedbackOpensAMail and testChangingTheRegionChangesThePreviews: Home never appeared in 8 s and the
   runner restarted); both passed on a rerun with --no-build (2/2), so a busy-simulator flake, not this slice.
+- After merging flow-completeness (ts2, ts3, ts4, qa1): the test target did not build there (two `ToastRig.swift`,
+  from TS-03 and TS-04); merged into one `BelloHubTests/Support/ToastRig.swift`. Then `scripts/test.sh fast`:
+  **3375 passed, 0 failed**, no warnings.
 - `swiftc -typecheck` of the app sources and SwiftLint on every changed file: clean (Help's two line-length warnings
-  from copy3 fixed too).
-- `check-strings --final` green (3148 keys); `check-accessibility` green.
-- Not run (coordinator, wave end): smoke, full, audits, check-warnings.
+  from copy3 fixed too). `check-strings --final` green (3270 keys); `check-accessibility` green.
+- Not run (coordinator, wave end): smoke, full, audits, check-warnings. A script prints "unknown key
+  followUpQueue.error.save, skipped" during the build (TS-03's key, not this slice).
 
 ## Left
 
@@ -44,6 +46,7 @@ Rows with "none" in the plan need nothing (S04, S05, S14, S32, S33, S36, S38, S4
 - AvailabilityDayOffUndoUITests (the plan names it) not written: the Undo is covered by AvailabilityViewModelToastTests;
   UI tests in this slice were limited to Account/More/Services classes.
 - Copywriter and translator passes on the keys below (T7).
+- `BelloHubTests/Support/ToastRig.swift` now serves TS-03 and TS-04 too (one line in their notes may be stale).
 
 ## Decisions (small, reversible)
 
@@ -118,7 +121,6 @@ Added (Config/Locale/strings/w5-ts5.json, English drafted, 12 localizations hand
 - toast.integrations.calendarFailed "Couldn't update Apple Calendar"
 - toast.languageRegion.hoursNotMoved "Hours didn't move to the new time zone"
 - toast.personalization.archived "Archived"
-- toast.plan.active "Plan active"
 - toast.plan.restored "Purchases restored"
 - toast.plan.manageFailed "Couldn't open your subscriptions"
 - toast.quickReplies.reset "Back to the original"
@@ -134,4 +136,4 @@ Added (Config/Locale/strings/w5-ts5.json, English drafted, 12 localizations hand
 - toast.locked.mailFailed "Couldn't open a mail app"
 - toast.otherWorkspace.erased "Erased · you're starting fresh"
 
-Changed: none. Removed: none.
+Changed: none. Removed: none. `toast.plan.active` "Plan active" is used by Plan too but authored once, in w5-ts4.json.
