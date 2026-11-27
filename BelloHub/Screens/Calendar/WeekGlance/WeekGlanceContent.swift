@@ -54,7 +54,7 @@ struct WeekGlanceContent: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("weekGlance.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .agendaSheet(item: $agendaSheet)

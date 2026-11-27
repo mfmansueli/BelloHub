@@ -38,7 +38,7 @@ struct RecordTemplateContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("recordTemplate.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
             .onChange(of: locale) { _, new in viewModel.useCatalog(Self.catalog(for: AppLocalization(resolving: new))) }
             .sheet(item: $editor) { mode in

@@ -66,8 +66,10 @@ struct HomeContentView: View {
             .padding(.bottom, Spacing.lg)
         }
         .background(Palette.bg)
+        // The greeting is the page title (owner, 2026-11-28): no "Home" bar above it, so the day starts at the top.
+        // The title stays for VoiceOver's screen name and the back button of pushed screens.
         .navigationTitle(Text("home.title"))
-        .navigationBarTitleDisplayMode(.inline)
+        .toolbarVisibility(.hidden, for: .navigationBar)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .agendaSheet(item: $agendaSheet)

@@ -25,7 +25,7 @@ struct AddOnsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("addOns.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 if viewModel.addOns.count > 1 {
                     ToolbarItem(placement: .topBarTrailing) {

@@ -69,7 +69,7 @@ struct AvailabilityContentView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
         .navigationTitle(Text("availability.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .sheet(item: $editor, onDismiss: reviewPendingChange) { mode in sheet(for: mode) }

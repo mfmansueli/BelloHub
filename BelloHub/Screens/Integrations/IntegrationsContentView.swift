@@ -35,7 +35,7 @@ struct IntegrationsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("integrations.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .onAppear(perform: viewModel.refresh)
         .sheet(isPresented: Binding(get: { viewModel.showsImport }, set: viewModel.presentImport)) {
             ImportClientsView(

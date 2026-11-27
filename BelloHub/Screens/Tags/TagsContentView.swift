@@ -22,7 +22,7 @@ struct TagsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("tags.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .task { await viewModel.loadAsync() }
             .sheet(item: $editor) { mode in
                 TagEditorSheet(mode: mode, viewModel: viewModel)

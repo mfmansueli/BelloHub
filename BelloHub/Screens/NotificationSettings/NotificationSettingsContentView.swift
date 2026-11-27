@@ -38,7 +38,7 @@ struct NotificationSettingsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("notificationSettings.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.refresh() }
     }
 

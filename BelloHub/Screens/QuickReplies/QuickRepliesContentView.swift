@@ -73,7 +73,7 @@ struct QuickRepliesContentView: View {
         .scrollContentBackground(.hidden)
         .background(Palette.bg)
         .navigationTitle(Text("quickReplies.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.loadAsync() }
         .task { await viewModel.loadAsync() }
         .sheet(item: $editor) { mode in

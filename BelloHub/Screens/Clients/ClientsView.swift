@@ -40,6 +40,7 @@ struct ClientsView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text(verbatim: profile.clientTerm.titlePlural(in: locale)))
+            .toolbarTitleDisplayMode(.inlineLarge)
             .toolbar { if showsToolbar { toolbar } }
             .task { viewModel.startListening() }
             .task {

@@ -21,7 +21,7 @@ struct ProductsContentView: View {
         content
             .background(Palette.bg)
             .navigationTitle(Text("products.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .primaryAction) {
                     Button { editor = .add } label: { Image(icon: .plus) }

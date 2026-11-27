@@ -40,7 +40,7 @@ struct TeamView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("team.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var plansSection: some View {

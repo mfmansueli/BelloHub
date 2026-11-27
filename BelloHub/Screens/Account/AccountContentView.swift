@@ -43,7 +43,7 @@ struct AccountContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("account.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
                 Button(action: viewModel.save) { Text("account.save") }

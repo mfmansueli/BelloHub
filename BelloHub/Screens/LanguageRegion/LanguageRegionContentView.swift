@@ -48,7 +48,7 @@ struct LanguageRegionContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("languageRegion.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         // With changes not saved, Back becomes Cancel and asks first: a long screen with Save only at the top lost
         // them silently (SET-22). Without changes the system Back stays.
         .navigationBarBackButtonHidden(viewModel.hasUnsavedChanges)

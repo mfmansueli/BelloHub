@@ -30,7 +30,7 @@ struct ServicesContentView: View {
         list
             .background(Palette.bg)
             .navigationTitle(Text("services.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar }
             .task { await viewModel.loadAsync() }
             .sheet(item: $editor) { mode in

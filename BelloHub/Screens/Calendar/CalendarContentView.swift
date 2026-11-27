@@ -34,7 +34,7 @@ struct CalendarContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("main.tab.calendar"))
-        .navigationBarTitleDisplayMode(.large)
+        .toolbarTitleDisplayMode(.inlineLarge)
         .toolbar { toolbar }
         .agendaSheet(item: $agendaSheet)
         .onChange(of: navigation?.calendarDay, initial: true) { showAskedDay() }

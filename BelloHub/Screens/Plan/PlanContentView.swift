@@ -48,7 +48,7 @@ struct PlanContentView: View {
         .background(Palette.bg)
         .navigationTitle(Text("plan.title"))
         // The paywall is a sheet: an inline bar, and the headline that explains the limit sits in the content.
-        .navigationBarTitleDisplayMode(viewModel.mode == .paywall ? .inline : .large)
+        .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.load() }
         .sheet(isPresented: Binding(
             get: { viewModel.openedNotice != nil }, set: { if !$0 { viewModel.closeLegalNotice() } }

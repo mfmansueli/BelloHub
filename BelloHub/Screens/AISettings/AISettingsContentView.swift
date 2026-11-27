@@ -34,7 +34,7 @@ struct AISettingsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("aiSettings.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .task { await viewModel.loadAsync() }
         .accessibilityIdentifier("aiSettings.screen")
     }

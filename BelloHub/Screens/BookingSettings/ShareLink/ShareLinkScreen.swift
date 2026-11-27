@@ -36,7 +36,7 @@ struct ShareLinkScreen: View {
             }
             .background(Palette.bg)
             .navigationTitle(Text("shareLink.title"))
-            .navigationBarTitleDisplayMode(.large)
+            .navigationBarTitleDisplayMode(.inline)
         } else {
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

@@ -49,7 +49,7 @@ struct WaitlistContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("waitlist.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.refreshAsync() }
         .task { await viewModel.loadHabits() }
         .sheet(item: $viewModel.choosingTimeFor) { entry in WaitlistOfferTimeSheet(viewModel: viewModel, entry: entry) }

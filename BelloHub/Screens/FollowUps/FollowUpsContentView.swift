@@ -52,7 +52,7 @@ struct FollowUpsContentView: View {
         }
         .background(Palette.bg)
         .navigationTitle(Text("followUpQueue.title"))
-        .navigationBarTitleDisplayMode(.large)
+        .navigationBarTitleDisplayMode(.inline)
         .refreshable { await viewModel.refreshAsync() }
         .task { viewModel.start() }
         .onChange(of: messages.recentlyOpened) { viewModel.chatsChanged() }
