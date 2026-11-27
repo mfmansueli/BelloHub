@@ -50,7 +50,7 @@ struct FollowUpsToastTests {
         try #require(rig.model.queue(now: TestClock.now).rows.first?.items.first)
     }
 
-    @Test("Later says Set aside with Undo; Undo brings the row back and says so to VoiceOver")
+    @Test("Later says Set aside for a week with Undo; Undo brings the row back and says so to VoiceOver")
     func laterUndo() async throws {
         let rig = try await makeRig()
         defer { UserDefaults.standard.removePersistentDomain(forName: rig.suite); rig.digest.stopListening() }
@@ -58,7 +58,7 @@ struct FollowUpsToastTests {
 
         rig.model.snooze(item)
 
-        #expect(rig.toasts.message == "Set aside" && rig.toasts.action == .undo)
+        #expect(rig.toasts.message == "Set aside for a week" && rig.toasts.action == .undo)
         #expect(rig.model.queue(now: TestClock.now).rows.isEmpty)
 
         rig.toasts.service.performAction()

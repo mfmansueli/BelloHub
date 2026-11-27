@@ -74,7 +74,7 @@ struct AppointmentViewModelTests {
         #expect(!model.offersToRegister)
     }
 
-    @Test("An undo tapped after its window says it can only be undone right after the change, and stays closed")
+    @Test("An undo tapped after its window says it is too late to undo, and stays closed")
     func undoTooLate() async throws {
         let store = await AppointmentTestStore()
         let visit = await store.save(hoursFromNow: -3)

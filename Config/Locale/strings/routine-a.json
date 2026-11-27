@@ -651,8 +651,8 @@
    "Von dir als gesendet markiert, %@",
    "Sizin tarafınızdan gönderildi olarak işaretlendi, %@",
    "Ditandai terkirim olehmu, %@",
-   "आपने भेजा हुआ चिह्नित किया, %@",
-   "تم التعليم بأنها أُرسلت من قبلك، %@"
+   "आपने भेजा गया के रूप में चिह्नित किया, %@",
+   "مُيّزت كمُرسَلة من قِبلك، %@"
   ],
   [
    "followUpQueue.step.photos",
@@ -875,8 +875,8 @@
    "Als erledigt markieren",
    "Tamamlandı olarak işaretle",
    "Tandai selesai",
-   "पूरा हुआ चिह्नित करें",
-   "تعليم كمكتمل"
+   "पूरा हुआ के रूप में चिह्नित करें",
+   "تمييز كمكتمل"
   ],
   [
    "followUpQueue.action.more",

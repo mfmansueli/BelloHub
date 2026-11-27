@@ -75,14 +75,14 @@ final class QuickAccessViewModel {
         case .online, .paused:
             toasts?.announce(
                 String(interface: LocalizedStringResource(
-                    "toast.quickAccess.online", defaultValue: "Your page is online"
+                    "toast.quickAccess.online", defaultValue: "Your booking page is online"
                 )),
                 haptic: true
             )
         case .error:
             toasts?.show(
                 String(interface: LocalizedStringResource(
-                    "toast.quickAccess.onlineFailed", defaultValue: "Your page didn't go online"
+                    "toast.quickAccess.onlineFailed", defaultValue: "Couldn't put your booking page online"
                 )),
                 kind: .problem,
                 action: ToastAction(.tryAgain) { [weak self] in self?.goOnline(publishing, toasts: toasts) }
