@@ -28,7 +28,8 @@ struct RescheduleRequestContentView: View {
             .navigationTitle(Text("rescheduleRequest.title"))
             .navigationBarTitleDisplayMode(.inline)
             .refreshable { await viewModel.refreshAsync() }
-            .confirmationSeal(whenTrue: viewModel.phase == .accepted)
+            // TS-04: the outcome notice shows the answer; VoiceOver hears it once it reached the server.
+            .onChange(of: viewModel.phase) { old, new in viewModel.phaseChanged(from: old, to: new) }
             .task { await viewModel.loadAsync() }
             .agendaSheet(item: $agendaSheet)
     }

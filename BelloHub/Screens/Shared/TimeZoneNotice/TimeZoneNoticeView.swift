@@ -18,11 +18,14 @@ struct TimeZoneNoticeView: View {
     @Environment(TimeZoneNoticeService.self) private var notice: TimeZoneNoticeService?
     @Environment(ProfileService.self) private var profile
     @Environment(BookingSetupService.self) private var bookingSetup
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         if let notice {
             TimeZoneNoticeContent(
-                viewModel: TimeZoneNoticeViewModel(notice: notice, profile: profile, bookingSetup: bookingSetup),
+                viewModel: TimeZoneNoticeViewModel(
+                    notice: notice, profile: profile, bookingSetup: bookingSetup, toasts: toasts
+                ),
                 placement: placement, formatters: formatters, now: now
             )
         }

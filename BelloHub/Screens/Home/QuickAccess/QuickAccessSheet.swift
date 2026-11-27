@@ -18,6 +18,7 @@ struct QuickAccessSheet: View {
     @Environment(SubscriptionService.self) private var subscription: SubscriptionService?
     @Environment(AppLockService.self) private var lock
     @Environment(MainNavigation.self) private var navigation: MainNavigation?
+    @Environment(ToastService.self) private var toasts: ToastService?
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -55,9 +56,14 @@ struct QuickAccessSheet: View {
         .background(Palette.bg)
         .presentationDetents([.large])
         .presentationDragIndicator(.visible)
-        // Her link and hours; a failed read leaves the card inviting her to choose an address and the rows bare.
-        .task { try? await bookingSetup.load(timeZoneID: profile.profile?.timeZoneID ?? TimeZone.current.identifier) }
+        // A failed publish asks to try again here, over the sheet (TS-04).
+        .toastHost(inPresentation: true)
+        // Her link and hours; a failed read says so over the card (I40), not as a card that invites her to choose an
+        // address she already has.
+        .task { await viewModel.loadAsync(bookingSetup, timeZoneID: timeZoneID) }
     }
+
+    private var timeZoneID: String { profile.profile?.timeZoneID ?? TimeZone.current.identifier }
 
     // MARK: - Parts
 
@@ -89,10 +95,21 @@ struct QuickAccessSheet: View {
     }
 
     /// The same card as on the booking page settings: the link, what it does right now, Copy and Share.
+    @ViewBuilder
     private var linkCard: some View {
+        if viewModel.loadFailed {
+            ErrorNotice(
+                message: String(interface: LocalizedStringResource(
+                    "quickAccess.loadError", defaultValue: "Your booking page could not be read."
+                )),
+                actionTitle: "scheduling.tryAgain"
+            ) { viewModel.load(bookingSetup, timeZoneID: timeZoneID) }
+            .accessibilityIdentifier("home.quickAccess.loadError")
+        }
         BookingLinkCard(
             link: link, shareMessage: shareMessage, isCopied: viewModel.copiedLink, state: publishing.state,
-            onCopy: { if let link { viewModel.copy(link) } }, onGoOnline: publishing.goOnline,
+            onCopy: { if let link { viewModel.copy(link, toasts: toasts) } },
+            onGoOnline: { viewModel.goOnline(publishing, toasts: toasts) },
             chooseAddress: {
                 Button { open(QuickAccessItem.bookingPage.path) } label: { Text("bookingSettings.link.noAddress") }
             }

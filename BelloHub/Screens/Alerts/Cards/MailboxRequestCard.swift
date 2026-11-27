@@ -25,6 +25,7 @@ struct MailboxRequestCard: View {
     @Environment(ProfileService.self) private var profile: ProfileService?
     @Environment(\.openURL) private var openURL
     @Environment(\.locale) private var locale
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         if case .dataRequest(let id, let isDeletion, let name, let phone, let note, let who, let likely, let mismatch)
@@ -114,6 +115,13 @@ struct MailboxRequestCard: View {
                         itemID: id, serverActions: $0,
                         typedPhoneOnFile: MailboxClientMatcher.samePhone(typedPhone, who.phoneE164)
                     )
+                    // I26: the card's lines show it; VoiceOver hears it. Never an Undo: a legal deletion.
+                    toasts?.announce(
+                        String(interface: LocalizedStringResource(
+                            "toast.alerts.deletedHere", defaultValue: "Deleted from this iPhone"
+                        )),
+                        haptic: true
+                    )
                 }
             )
         }
@@ -145,9 +153,16 @@ struct MailboxRequestCard: View {
                         this message.
                         """
                 ).resolved(in: locale)
-            guard let url = MessageLinks.whatsApp(phoneE164: phone, text: text) else { return }
-            mailbox?.noteDataRequest(.told, itemID: id)
-            openURL(url)
+            guard let url = MessageLinks.whatsApp(phoneE164: phone, text: text) else { return chatFailed() }
+            // I27: "told" only once WhatsApp opened, not before.
+            openURL(url) { opened in
+                guard opened else { return chatFailed() }
+                mailbox?.noteDataRequest(.told, itemID: id)
+                toasts?.announce(
+                    String(interface: LocalizedStringResource("toast.inbox.chatOpened", defaultValue: "Chat opened")),
+                    haptic: true
+                )
+            }
         } label: {
             Text(LocalizedStringResource("alerts.mailbox.request.tell", defaultValue: "Tell \(first)")
                 .localized(in: locale))
@@ -155,6 +170,15 @@ struct MailboxRequestCard: View {
         .buttonStyle(.belloSecondary)
         .disabled(MessageLinks.digits(ofE164: phone) == nil)
         .accessibilityIdentifier("alerts.mailbox.\(id).tell")
+    }
+
+    private func chatFailed() {
+        toasts?.show(
+            String(interface: LocalizedStringResource(
+                "toast.inbox.chatFailed", defaultValue: "Couldn't open the chat"
+            )),
+            kind: .problem
+        )
     }
 
     /// D74: the server refused the deletion for good; this sends it again (the same server calls), and the card waits

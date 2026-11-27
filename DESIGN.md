@@ -1350,3 +1350,28 @@ states, Personalization has an empty line per list and an error alert for a dupl
   **No, somebody else** (`.belloTertiary`, `.no`, moves the visit to a new client from what was typed); a failed save
   is an alert. Not counted in the badge.
 - No new tokens or components.
+
+### Toasts on Inbox, Home, Alerts and Quick access (w5-ts4, TS-04, `docs/agent-notes/w5-ts4.md`)
+
+- **2.10 and 2.11:** the wordless seal on Approve and Accept is gone. When her answer reaches the server the outcome
+  notice shows it and VoiceOver hears it with the success haptic (`RequestOutcomeAnnouncement`): "Approved · the
+  client gets an email", "Declined · …", "Visit moved · …", and without the e-mail when the client gave none. A time
+  that passed while the Suggest sheet was open says "That time has passed. Choose a later one." in the sheet. A failed
+  local count reset is a problem toast with Try again. "Message" with no WhatsApp is a problem toast.
+- **2.9 Waitlist:** Offer is announced ("Time offered", the row says Offered until); a failed offer is a problem toast
+  with Try again (the list's error line is gone; the chosen-time sheet keeps its own, because it stays open). Offer to
+  everyone ends with one sent toast ("Offered to 2 people"). The chosen-time sheet closes only once the server held
+  the time, then a sent toast lands on 2.9 (`showOnReturn`, the sheet is a toast host). Send says "Chat opened" to
+  VoiceOver only when a chat opened; the share card alone leaves Send as Send. Remove is a done toast ("Removed from
+  the waitlist"), a removal refused for good a problem toast, and no longer the request screens' error line.
+- **Alerts:** Mark all as seen is a done toast with Undo (the seen marks go back). Mark as handled says "Marked as
+  handled" (a data request "Moved to answered requests"; kept in the record "Kept in the record"), a dismissed item
+  "Removed"; an acknowledgement refused for good is a problem toast and the item comes back. A form put into a record
+  says "Added to the record"; a client chosen for an item that went says "Couldn't attach it". Deleting a data
+  request's data and Tell are announced; "told" is noted only once WhatsApp opened.
+- **Home and Quick access:** a no to notifications is a problem toast with Settings (Home's Today card and the booking
+  page's offer); hours that could not be read are an `ErrorNotice` with Try again (`home.hoursError`). The time-zone
+  notice's "Use my iPhone's time zone" ends with "Time zone changed". Copy link is announced with the success haptic;
+  Go online is announced, a failure is a problem toast with Try again; booking settings that could not be read are an
+  `ErrorNotice` over the link card (`home.quickAccess.loadError`). Quick access is a toast host.
+- **Paywall:** closing by itself after a purchase or a restore shows "Plan active" on the screen beneath.

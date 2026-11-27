@@ -33,4 +33,16 @@ struct QuickAccessViewModelTests {
 
         #expect(await Wait.untilMain { !model.copiedLink })
     }
+
+    @Test("I34: copying is said to VoiceOver with the success haptic, with no pill (the button says Copied)")
+    func copyAnnounces() {
+        let toasts = ToastRig()
+        let model = QuickAccessViewModel(clipboard: FakeClipboard())
+
+        model.copy(makeLink(), toasts: toasts.service)
+
+        #expect(toasts.announcer.lines == ["Link copied"])
+        #expect(toasts.service.hapticCue?.haptic == .success)
+        #expect(toasts.current == nil)
+    }
 }

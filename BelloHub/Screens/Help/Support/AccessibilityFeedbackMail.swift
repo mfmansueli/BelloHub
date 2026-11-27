@@ -17,8 +17,7 @@ enum AccessibilityFeedbackMail {
         let settingsLine = names.isEmpty
             ? String(interface: LocalizedStringResource("help.accessibilityMail.noSettings"))
             : String(interface: LocalizedStringResource(
-                "help.accessibilityMail.settings",
-                defaultValue: "Accessibility settings on: \(list)"
+                "help.accessibilityMail.settings", defaultValue: "Accessibility settings on: \(list)"
             ))
         return [
             String(interface: LocalizedStringResource("help.accessibilityMail.prompt")),

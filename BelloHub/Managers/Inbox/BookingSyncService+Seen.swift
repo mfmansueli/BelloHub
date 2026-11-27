@@ -14,9 +14,24 @@ extension BookingSyncService {
         changeSnapshot { $0.seenUpdates[bookingID] = booking.updatedAt }
     }
 
-    func markAllSeen() {
+    /// Every change leaves the "new" list. Returns what the seen marks were before, so Alerts' Undo can put them back
+    /// (TS-04, I18); local marks only, the server never knew.
+    @discardableResult
+    func markAllSeen() -> [String: Date?] {
+        var before: [String: Date?] = [:]
         changeSnapshot { snapshot in
-            for booking in snapshot.bookings { snapshot.seenUpdates[booking.id] = booking.updatedAt }
+            for booking in snapshot.bookings {
+                before[booking.id] = snapshot.seenUpdates[booking.id]
+                snapshot.seenUpdates[booking.id] = booking.updatedAt
+            }
+        }
+        return before
+    }
+
+    /// Puts back the seen marks `markAllSeen` returned: the changes she had not seen are new again.
+    func restoreSeen(_ before: [String: Date?]) {
+        changeSnapshot { snapshot in
+            for (id, seen) in before { snapshot.seenUpdates[id] = seen }
         }
     }
 

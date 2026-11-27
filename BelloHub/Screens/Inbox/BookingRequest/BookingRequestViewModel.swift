@@ -45,6 +45,8 @@ final class BookingRequestViewModel {
     @ObservationIgnored private let link: BookingLink?
     @ObservationIgnored private let registration: (any ClientRegistering)?
     @ObservationIgnored private let subscription: (any SubscriptionStatusProviding)?
+    /// The app's toast (TS-04); nil in tests that do not read it.
+    @ObservationIgnored private let toasts: ToastService?
     @ObservationIgnored private let now: @Sendable () -> Date
     /// The gate was read for this request; until then Approve reads it first.
     @ObservationIgnored private var checkedGate = false
@@ -55,8 +57,9 @@ final class BookingRequestViewModel {
     init(
         bookingID: String, sync: BookingSyncService, vault: VaultService, link: BookingLink? = nil,
         registration: (any ClientRegistering)? = nil, subscription: (any SubscriptionStatusProviding)? = nil,
-        now: @escaping @Sendable () -> Date = { Date() }
+        toasts: ToastService? = nil, now: @escaping @Sendable () -> Date = { Date() }
     ) {
+        self.toasts = toasts
         self.bookingID = bookingID
         self.sync = sync
         self.vault = vault
@@ -175,7 +178,14 @@ final class BookingRequestViewModel {
 
     /// Needs the server's answer at once (the held time and its key): offline it fails and says so.
     func suggestAsync() async {
-        guard !isSuggesting, !isSuggested, suggestedStart > now() else { return }
+        guard !isSuggesting, !isSuggested else { return }
+        guard suggestedStart > now() else {
+            // I05: a time that passed while the sheet was open used to do nothing.
+            suggestionErrorMessage = String(interface: LocalizedStringResource(
+                "inbox.error.timePassed", defaultValue: "That time has passed. Choose a later one."
+            ))
+            return
+        }
         isSuggesting = true
         suggestionErrorMessage = nil
         defer { isSuggesting = false }
@@ -254,6 +264,16 @@ final class BookingRequestViewModel {
         await sync.syncAsync()
     }
 
+    /// The answer reached the server (the phase changed on screen): VoiceOver hears it with the success haptic, since
+    /// the notice and the next steps already show it (I01, I04). A suggestion also declines: its sheet says it.
+    func phaseChanged(from old: InboxRequestPhase, to new: InboxRequestPhase) {
+        guard let line = RequestOutcomeAnnouncement.line(
+            from: old, to: new, request: .booking, clientHasEmail: booking?.client.email?.isEmpty == false,
+            suggested: isSuggested
+        ) else { return }
+        toasts?.announce(line.text, haptic: true)
+    }
+
     // MARK: - Private
 
     private func approveAfterReadingGate() async {
@@ -286,10 +306,24 @@ final class BookingRequestViewModel {
 
     /// JOURNEY-10: one count on both sides. The reset sent to her booking page also starts the count on this iPhone
     /// from zero, so No-show history and the next no-show sheet agree with the page. The history itself stays.
+    /// I03: a failed write on this iPhone says so, with Try again (the server half is the queue's, shown on Edit
+    /// client when it is refused).
     private func resetLocalCount() async {
-        guard let clientID = historyClientID, let repository = vault.repository,
-              var client = try? await repository.client(id: clientID) else { return }
-        client.noShowCountResetAt = now()
-        _ = try? await repository.save(client)
+        guard let clientID = historyClientID, let repository = vault.repository else { return }
+        do {
+            guard var client = try await repository.client(id: clientID) else { return }
+            client.noShowCountResetAt = now()
+            _ = try await repository.save(client)
+        } catch {
+            toasts?.show(
+                String(interface: LocalizedStringResource(
+                    "toast.bookingRequest.resetFailed", defaultValue: "Couldn't start the count again"
+                )),
+                kind: .problem,
+                action: ToastAction(.tryAgain) { [weak self] in
+                    Task { await self?.resetLocalCount() }
+                }
+            )
+        }
     }
 }

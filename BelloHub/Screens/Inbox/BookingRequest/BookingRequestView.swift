@@ -15,13 +15,14 @@ struct BookingRequestView: View {
     @Environment(BookingSetupService.self) private var bookingSetup
     @Environment(SubscriptionService.self) private var subscription
     @Environment(ClientRegistrationService.self) private var registration
+    @Environment(ToastService.self) private var toasts: ToastService?
 
     var body: some View {
         BookingRequestContentView(
             viewModel: BookingRequestViewModel(
                 bookingID: bookingID, sync: sync, vault: vault,
                 link: bookingSetup.setup.slug.map { BookingLink(slug: $0) }, registration: registration,
-                subscription: subscription
+                subscription: subscription, toasts: toasts
             ),
             settings: CalendarSettings(profile: profile.profile)
         )
