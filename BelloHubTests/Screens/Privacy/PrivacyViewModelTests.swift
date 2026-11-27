@@ -95,14 +95,14 @@ struct PrivacyViewModelTests {
         #expect(empty.viewModel.legalErrorMessage != nil)
     }
 
-    @Test("Every grace option has a label key and the bundled terms and policy exist in all fourteen localizations")
+    @Test("Every grace option has a label key and every notice offered in a localization is bundled in it")
     func keysAndBundle() throws {
         for seconds in LockPolicy.graceOptions {
             #expect(PrivacySummary.graceKey(seconds).hasPrefix("privacy.lockAfter."))
         }
         let library = BundleLegalNoticeLibrary()
         for localization in AppLocalization.allCases {
-            for notice in LegalNotice.allCases {
+            for notice in LegalNotice.offered(in: localization) {
                 let text = try library.latest(notice, localization: localization)
                 #expect(text.localization == localization.rawValue, "\(notice) \(localization)")
                 #expect(!text.body.isEmpty)

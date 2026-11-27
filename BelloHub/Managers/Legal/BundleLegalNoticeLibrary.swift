@@ -5,8 +5,8 @@
 
 import Foundation
 
-/// Reads `terms-dpa-<localization>-<version>.md` and `privacy-policy-<localization>-<version>.md` from
-/// `Resources/Legal/` (copies of `legal/`, kept identical by `scripts/check-legal-resources.sh`).
+/// Reads `<notice>-<localization>-<version>.md` (`terms-dpa`, `privacy-policy`, `impressum`) from `Resources/Legal/`
+/// (copies of `legal/`, kept identical by `scripts/check-legal-resources.sh`).
 struct BundleLegalNoticeLibrary: LegalNoticeLibrary {
     let bundle: Bundle
 

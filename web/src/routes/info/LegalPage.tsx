@@ -1,4 +1,4 @@
-// A Bello Hub text on a page of its own: /privacy, /terms and /accessibility (wave 5 AX-S). The text comes from legal/
+// A Bello Hub text on a page of its own: /privacy, /terms, /accessibility (wave 5 AX-S) and /impressum (German only, D105). The text comes from legal/
 // in the page's language (web/scripts/build-legal.ts); the page adds the language chooser and the way to the others.
 
 import type { JSX } from 'preact';
@@ -15,6 +15,7 @@ const DOCUMENTS: Readonly<Record<Exclude<InfoPage, 'help'>, { readonly document:
   privacy: { document: 'privacy-policy', titleKey: 'legal.privacyLink' },
   terms: { document: 'terms-dpa', titleKey: 'info.link.terms' },
   accessibility: { document: 'accessibility-statement', titleKey: 'info.accessibility.title' },
+  impressum: { document: 'impressum', titleKey: 'info.link.impressum' },
 };
 
 export function LegalPage({ page }: { page: Exclude<InfoPage, 'help'> }): JSX.Element {

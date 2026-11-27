@@ -9,6 +9,9 @@ It also applies the language rules of docs/07-LOCALIZATION.md section 4.6 to the
 the client-text style rules of scripts/check-strings.py (one owner of those rules) and the legal register (LEGAL-REG: the
 address every legal text uses in its language).
 
+A kind may exist in some localizations only (ONLY_IN: the German and Austrian Impressum is written in German); such a kind
+is checked in those, and its own rules (MUST_CARRY, KIND_FORBIDDEN) say what it must and must never state.
+
 It also fails when Config/Legal/operator.json (the one source of the operator, read by the web build) lacks a value or
 differs from BelloHub/Models/Legal/LegalOperator.swift. That comparison is here, not in a unit test, because the
 simulator may not read the checkout (macOS privacy protection of Desktop and Documents denies it), and test.sh runs this
@@ -21,8 +24,20 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 LEGAL = os.path.join(ROOT, "legal")
 DOCUMENTS = ["terms-dpa", "privacy-policy", "client-notice", "consent-health", "consent-photo", "consent-guardian",
-             "data-requests", "accessibility-statement"]
+             "data-requests", "accessibility-statement", "impressum"]
 LOCALIZATIONS = ["pt-BR", "pt-PT", "es-MX", "es-419", "es", "en", "en-GB", "it", "fr", "de", "tr", "id", "hi", "ar"]
+# The kinds written for some localizations only; every other kind exists in all fourteen. The Impressum is the German and
+# Austrian provider notice (DDG section 5, ECG section 5, MedienG section 25, wave 5 w5-imp, D105), written in German only:
+# the app offers it in the de localization and the web footer links it where the text exists.
+ONLY_IN = {"impressum": ["de"]}
+# Per kind, the placeholders the text must carry (LEGAL-FACT: the Impressum names who operates, where and how to write).
+MUST_CARRY = {"impressum": {"OPERATOR_NAME", "OPERATOR_ADDRESS", "OPERATOR_EMAIL"}}
+# Per kind, what a text must never state (kind, pattern, why).
+KIND_FORBIDDEN = [
+    ("impressum", r"(?i)USt-?Id|Umsatzsteuer|Steuernummer|Handelsregister|Registergericht|Firmenbuch|\bUID\b|partita IVA",
+     "LEGAL-FACT: the operator has no VAT id or register entry on file (D105); never invent one, the owner gives it"),
+    ("impressum", r"(?i)representative|Vertreter", "D81: no UK or EU representative is named or implied"),
+]
 REQUIRED = ["document", "localization", "region", "version", "status", "framework"]
 PLACEHOLDERS = {"OPERATOR_NAME", "OPERATOR_EMAIL", "OPERATOR_ADDRESS", "WEB_BASE_URL", "EFFECTIVE_DATE",
                 "PROFESSIONAL_NAME"}
@@ -32,7 +47,7 @@ FORBIDDEN = ["unhackable", "impossible to intercept", "100% secure", "military-g
 BEGIN, END = "<!-- table:start -->", "<!-- table:end -->"
 # The documents still produced (D55); the language rules below apply to their newest version only, because older versions
 # are history that a professional may have accepted and are never rewritten.
-IN_USE = ["terms-dpa", "privacy-policy", "client-notice", "data-requests", "accessibility-statement"]
+IN_USE = ["terms-dpa", "privacy-policy", "client-notice", "data-requests", "accessibility-statement", "impressum"]
 # LEGAL-REG (docs/07 section 4.6): every legal text, the terms for the professional included, uses the address the
 # language uses with clients, which is also the register of a contract there. German and Indonesian therefore say Sie and
 # Anda even though the app says du and kamu to the professional; everywhere else the app and the legal texts agree.
@@ -155,7 +170,7 @@ def main():
     check_operator(errors)
     rules = client_style_rules()
     for document in DOCUMENTS:
-        for localization in LOCALIZATIONS:
+        for localization in ONLY_IN.get(document, LOCALIZATIONS):
             folder = os.path.join(LEGAL, document, localization)
             versions = sorted((f for f in os.listdir(folder) if f.endswith(".md")), key=version_key) \
                 if os.path.isdir(folder) else []
@@ -175,8 +190,15 @@ def main():
                 errors.append(f"{rel}: header does not match its folder")
             if header.get("version") != versions[-1][:-3]:
                 errors.append(f"{rel}: header version differs from the file name")
-            for name in set(re.findall(r"\{\{([A-Z_]+)\}\}", body)) - PLACEHOLDERS:
+            carried = set(re.findall(r"\{\{([A-Z_]+)\}\}", body))
+            for name in carried - PLACEHOLDERS:
                 errors.append(f"{rel}: unknown placeholder {{{{{name}}}}}")
+            for name in sorted(MUST_CARRY.get(document, set()) - carried):
+                errors.append(f"{rel}: lost {{{{{name}}}}} (LEGAL-FACT: the {document} must carry it)")
+            for kind, pattern, why in KIND_FORBIDDEN:
+                found = re.search(pattern, body) if kind == document else None
+                if found:
+                    errors.append(f"{rel}: '{found.group(0)}' ({why})")
             lowered = body.lower()
             for phrase in FORBIDDEN:
                 if phrase in lowered:
@@ -213,7 +235,7 @@ def main():
     if errors:
         print("\n".join(f"error: {e}" for e in errors), file=sys.stderr)
         sys.exit(1)
-    print(f"\n{len(rows)} documents, {len(DOCUMENTS)} kinds x {len(LOCALIZATIONS)} localizations: all present", file=sys.stderr)
+    print(f"\n{len(rows)} documents, {len(DOCUMENTS)} kinds, each in its localizations: all present", file=sys.stderr)
 
 
 if __name__ == "__main__":

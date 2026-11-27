@@ -79,4 +79,30 @@ test.describe('the info pages', () => {
     await expect(page).toHaveURL(/\/terms$/);
     await expect(page.getByTestId('info-page-terms')).toBeVisible();
   });
+
+  test('an English page has no Impressum link, and /impressum still shows the German text marked as German', async ({ page }) => {
+    await open(page, '/');
+    await expect(page.getByTestId('info-link-impressum')).toHaveCount(0);
+    await expect(page.getByTestId('footer-impressum')).toHaveCount(0);
+    await open(page, '/impressum');
+    await expect(page.getByTestId('info-page-impressum')).toContainText('Impressum');
+    await expect(page.getByTestId('info-page-impressum').locator('[lang="de"]')).toHaveCount(1);
+  });
+});
+
+test.describe('the Impressum (de, D105)', () => {
+  test.use({ locale: 'de-DE', reducedMotion: 'reduce' });
+  test.skip(({ lowEnd }) => lowEnd, 'not a performance test');
+
+  test('every German page reaches it from the footer, and it names the operator\'s postal address', async ({ page, browserName }) => {
+    await open(page, '/');
+    await expect(page.getByTestId('info-link-impressum')).toBeVisible();
+    await page.getByTestId('footer-impressum').click();
+    await expect(page).toHaveURL(/\/impressum$/);
+    const text = page.getByTestId('info-page-impressum');
+    await expect(text).toContainText('Via Venasca 25, 10139 Torino (TO), Italia');
+    await expect(text.locator('[lang]')).toHaveCount(0);
+    await expect(page.getByTestId('info-link-impressum')).toHaveCount(0);
+    if (browserName === 'chromium') await scan(page, '/impressum');
+  });
 });

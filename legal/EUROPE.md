@@ -12,7 +12,7 @@ gdpr-core + annex XX`, a Part A and a Part B heading).
 | `es` | ES | Spain | AEPD | LOPDGDD; age 14; digital rights of staff; consumer arbitration |
 | `it` | IT | Italy | Garante | Codice Privacy (D.Lgs. 196/2003 as amended); age 14; Codice del consumo |
 | `fr` | FR | France | CNIL | Loi Informatique et Libertés; post-mortem directives; HDS question; age 15; consumer mediator |
-| `de` | DE (+ AT, CH notes) | Germany, Austria, Switzerland | Land authority; DSB (AT); EDÖB (CH) | BDSG; Impressum (DDG); consumer dispute statement; DSG (AT); revDSG (CH) |
+| `de` | DE (+ AT, CH notes) | Germany, Austria, Switzerland | Land authority; DSB (AT); EDÖB (CH) | BDSG; Impressum (DDG § 5; ECG § 5 and MedienG § 25 for AT): `legal/impressum/de`, German only (D105); consumer dispute statement; DSG (AT); revDSG (CH) |
 | `en-GB` | UK (+ IE, AU, NZ, ZA notes) | United Kingdom, Ireland, Australia, New Zealand, South Africa | ICO; DPC (IE); OAIC; OPC (NZ); Information Regulator (ZA) | UK GDPR and DPA 2018; IDTA; ICO fee; Consumer Rights Act; Australian Consumer Law |
 
 ## Part A, the core (same section numbers and meaning in every language, version 2026-11)

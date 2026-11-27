@@ -9,16 +9,21 @@ import { describe, expect, it } from 'vitest';
 
 import { isValidSlug, parseRoute, routePath, type Route } from '../../src/app/router';
 import { LOCALE_IDS } from '../../src/lib/locales';
-import { SUPPORT_EMAIL } from '../../src/legal';
+import { hasLegal, SUPPORT_EMAIL } from '../../src/legal';
 import { supportMailto } from '../../src/routes/info/HelpPage';
+import { offersInfoPage } from '../../src/routes/info/InfoLinks';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const generated = resolve(here, '../../src/legal/generated');
-const operator = JSON.parse(readFileSync(resolve(here, '../../../Config/Legal/operator.json'), 'utf8')) as { email: string };
+const operator = JSON.parse(readFileSync(resolve(here, '../../../Config/Legal/operator.json'), 'utf8')) as {
+  name: string;
+  email: string;
+  address: string;
+};
 
 describe('the info pages', () => {
   it('each has a one-word address that round-trips', () => {
-    for (const kind of ['privacy', 'terms', 'help', 'accessibility'] as const) {
+    for (const kind of ['privacy', 'terms', 'help', 'accessibility', 'impressum'] as const) {
       const route: Route = { kind };
       expect(parseRoute(`/${kind}`)).toEqual(route);
       expect(parseRoute(`/${kind}/`)).toEqual(route);
@@ -36,7 +41,7 @@ describe('the info pages', () => {
   });
 
   it('are words no professional can take as an address', () => {
-    for (const word of ['privacy', 'terms', 'help', 'accessibility', 'legal']) expect(isValidSlug(word)).toBe(false);
+    for (const word of ['privacy', 'terms', 'help', 'accessibility', 'legal', 'impressum']) expect(isValidSlug(word)).toBe(false);
   });
 
   it('never read an inherited property as a page (a slug like "constructor" stays a professional page)', () => {
@@ -69,6 +74,25 @@ describe('the texts the pages embed', () => {
       }
     });
   }
+
+  it('the Impressum exists in German only and names the operator, the full postal address and the e-mail (D105)', () => {
+    const text = readFileSync(resolve(generated, 'impressum', 'de.json'), 'utf8');
+    const file = JSON.parse(text) as { version: string; localization: string; blocks: { type: string }[] };
+    expect(file.localization).toBe('de');
+    expect(file.blocks[0]?.type).toBe('h1');
+    for (const value of [operator.name, operator.address, operator.email]) expect(text).toContain(value);
+    expect(text).not.toContain('[OPERATOR_');
+    expect(text.toLowerCase()).not.toContain('representative');
+    for (const locale of LOCALE_IDS.filter((id) => id !== 'de')) expect(hasLegal('impressum', locale), locale).toBe(false);
+    expect(hasLegal('impressum', 'de')).toBe(true);
+  });
+
+  it('only German pages link the Impressum; every other info page is offered in every language', () => {
+    for (const locale of LOCALE_IDS) {
+      expect(offersInfoPage('impressum', locale), locale).toBe(locale === 'de');
+      for (const page of ['privacy', 'terms', 'help', 'accessibility'] as const) expect(offersInfoPage(page, locale)).toBe(true);
+    }
+  });
 
   it('the accessibility statement gives the support address and names no representative (D81)', () => {
     for (const locale of LOCALE_IDS) {
