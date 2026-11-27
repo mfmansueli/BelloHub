@@ -26,7 +26,7 @@ Branch flow/w5-ls1, worktree .claude/worktrees/w5-ls1.
 - DESIGN.md (BelloButtonStyle chip line, OneLineFit row), wave-5.md LS-1 row, docs/flows/business-settings.md 6.16.
 
 ## In progress
-- Merge flow-completeness, fast.
+- Nothing. flow-completeness merged (already up to date at 66666f7f); fast 3453/3453 green.
 
 ## Left
 - Nothing in scope.
