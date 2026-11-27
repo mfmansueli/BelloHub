@@ -45,9 +45,12 @@ struct BookingSettingsViewModelToastTests {
 
         rig.probe.tapAction()
 
+        // The screen shows it at once; the stored page follows when the write confirms.
         #expect(await Wait.untilMain { rig.model.isAccepting })
-        #expect(rig.service.setup.page.acceptingBookings && rig.service.setup.page.pausedUntil == nil)
-        #expect(rig.probe.spoken.last == BookingSettingsToast.bookingsOpen.message)
+        #expect(await Wait.untilMain {
+            rig.service.setup.page.acceptingBookings && rig.service.setup.page.pausedUntil == nil
+        })
+        #expect(await Wait.untilMain { rig.probe.spoken.last == BookingSettingsToast.bookingsOpen.message })
     }
 
     @Test("A failed pause raises no toast: the sheet stays open with its error")
@@ -98,7 +101,8 @@ struct BookingSettingsViewModelToastTests {
         rig.probe.tapAction()
 
         #expect(await Wait.untilMain { rig.model.availability.bufferMinutes == 60 })
-        #expect(try await rig.repository.availability()?.bufferMinutes == 60)
+        let repository = rig.repository
+        #expect(await Wait.until { (try? await repository.availability()?.bufferMinutes) == 60 })
     }
 
     @Test("Copying the link is said to VoiceOver with the success haptic")

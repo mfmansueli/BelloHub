@@ -56,15 +56,19 @@ struct AvailabilityViewModelToastTests {
         _ = await rig.model.saveBreak(lunch, at: nil, fallbackLabel: "Break")
         #expect(rig.probe.message == AvailabilityToast.breakSaved.message)
 
-        await rig.model.deleteBreak(at: 0)
-        #expect(rig.model.settings.breaks.isEmpty)
+        let before = rig.model.settings.breaks
+        guard let index = before.firstIndex(of: lunch) else {
+            Issue.record("the break was not saved")
+            return
+        }
+        await rig.model.deleteBreak(at: index)
+        #expect(!rig.model.settings.breaks.contains(lunch))
         #expect(rig.probe.message == AvailabilityToast.breakDeleted.message && rig.probe.actionTitle == .undo)
 
         rig.probe.tapAction()
-        #expect(await Wait.untilMain { !rig.model.settings.breaks.isEmpty })
-        #expect(rig.model.settings.breaks.map(\.label) == ["Lunch"])
+        #expect(await Wait.untilMain { rig.model.settings.breaks == before }, "the same break, back in its place")
         let repository = rig.repository
-        #expect(await Wait.until { (try? await repository.availability()?.breaks.count) == 1 })
+        #expect(await Wait.until { (try? await repository.availability()?.breaks) == before })
     }
 
     @Test("A day off deleted from its sheet offers Undo; the swiped one, already confirmed, does not")

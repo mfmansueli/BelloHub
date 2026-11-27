@@ -5,19 +5,20 @@
 
 import SwiftUI
 
-/// The e-mail Help's "Report an accessibility problem" row opens (accessibility excellence plan §2.9): a question for her to
-/// answer, then the app version, the iPhone, the language and the accessibility settings in use, so support can
+/// The e-mail Help's "Report an accessibility problem" row opens (accessibility excellence plan §2.9): a question for
+/// her to answer, then the app version, the iPhone, the language and the accessibility settings in use, so support can
 /// reproduce the barrier. She sees the whole draft in Mail and can change or delete any line before sending; nothing
 /// is sent by the app. The setting names are iOS's own in her language, joined by the locale's list format.
 enum AccessibilityFeedbackMail {
     /// The body in the interface language. `language` is the interface language's identifier ("pt-BR").
     static func body(settings: AccessibilitySettingsSnapshot, device: DeviceFacts, language: String) -> String {
         let names = settings.settingsInUse.map { name(of: $0, size: settings.dynamicTypeSize) }
+        let list = names.formatted(.list(type: .and).locale(InterfaceLocale.current))
         let settingsLine = names.isEmpty
             ? String(interface: LocalizedStringResource("help.accessibilityMail.noSettings"))
             : String(interface: LocalizedStringResource(
                 "help.accessibilityMail.settings",
-                defaultValue: "Accessibility settings on: \(names.formatted(.list(type: .and).locale(InterfaceLocale.current)))"
+                defaultValue: "Accessibility settings on: \(list)"
             ))
         return [
             String(interface: LocalizedStringResource("help.accessibilityMail.prompt")),
