@@ -137,15 +137,15 @@ Also, the same day:
 5. **Undo is claimed for one case only**, "Marked a visit done by mistake? Tap Undo" (toast rows W22/W33, a true Undo
    with a 15-minute lasting path), not as "everything can be undone".
 6. **Accessibility paragraph** names only merged work: AX-V rotors, AX-M Voice Control, AX-D Bold Text, Show Borders,
-   Increase Contrast, Differentiate Without Color (en only, the list is shorter elsewhere to stay readable), Reduce
-   Motion, Dark Mode, text to AX5. Each setting is written as iOS 26 writes it in that language (LANG-16, the app's
+   Increase Contrast, Reduce Motion, Dark Mode, text to the largest sizes (Differentiate Without Color is supported too
+   but left out of the list to keep it readable). Each setting is written as iOS 26 writes it in that language (LANG-16, the app's
    `help.accessibilityMail.setting.*` values; Voice Control from the accessibility statement). Large Content Viewer is
    not named: it is the developer's name, users meet it inside Larger Text. No conformance claim.
 7. **"Records lock 24 hours after the visit" became "a record can be edited for 24 hours"**: the lock runs from when
    the record is written (RecordLockPolicy, product rule 3), not from the visit.
 8. **Health forms**: "filled in before the visit, arriving sealed on your iPhone" (clientMessage.healthForm, the booking
-   page form, Alerts "Health forms received"), plus her own signed paper forms kept as photos only in the long
-   description of en (D60); never "the app asks health questions", never a verdict.
+   page form, Alerts "Health forms received"); her own signed paper forms kept as photos (D60) are not claimed, to keep
+   the bullet short; never "the app asks health questions", never a verdict.
 9. **What's New for 1.0** is written but marked as not asked for by App Store Connect on a first version.
 10. **Screenshot captions**: seven per localization, one line each, paired with the screens
     `LocalizationScreenshotUITests` already saves (booking page, booking request, Home, Calendar week, a client,
