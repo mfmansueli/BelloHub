@@ -15,13 +15,14 @@ import SwiftData
 /// The trade-off, recorded in `docs/spikes/SPIKE-swiftdata-cloudkit.md`: a conflict between two devices editing the
 /// same record is resolved for the whole record (last writer wins), not field by field.
 ///
-/// D102, iCloud sync on: every column but `blob` is `.allowsCloudEncryption`, so CloudKit keeps it in the record's
-/// encrypted values, end-to-end encrypted with keys in her iCloud Keychain. The sensitive part (`sealed`, the
-/// thumbnail, the photo bytes) is sealed by the app before it reaches the store as well (D26), so the clear columns (a
-/// client's name in `textKey`, a visit's date) are the only thing this option protects on its own. `blob` is a CloudKit
-/// asset, already sealed by the app. The option leaves the Core Data version hash unchanged, so stores written before it
-/// open with no migration stage (`VaultMigrationTests.encryptionOptionNeedsNoMigration`); a CloudKit field cannot change
-/// its encryption once the schema is in Production, so this is set before the first deploy (docs/14 H2).
+/// D102, iCloud sync on: every column but `blob` is `.allowsCloudEncryption`, so CloudKit keeps it in the
+/// record's encrypted values, end-to-end encrypted with keys in her iCloud Keychain. The sensitive part (`sealed`,
+/// the thumbnail, the photo bytes) is sealed by the app before it reaches the store as well (D26), so the clear
+/// columns (a client's name in `textKey`, a visit's date, the `plain` JSON) are what this option protects on its
+/// own. `blob` is a CloudKit asset, already sealed by the app. The option leaves the Core Data version hash
+/// unchanged, so stores written before it open with no migration stage
+/// (`VaultCloudSyncTests.encryptionOptionNeedsNoMigration`); a CloudKit field cannot change its encryption once the
+/// schema is in Production, so this is set before the first deploy (docs/14 H2).
 enum VaultSchemaV1: VersionedSchema {
     static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
     static var models: [any PersistentModel.Type] { [VaultItem.self] }

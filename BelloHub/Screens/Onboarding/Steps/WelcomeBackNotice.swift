@@ -7,8 +7,9 @@ import SwiftUI
 
 /// ENTRY-05, on About you when the server already knows her account: this iPhone has no records, they come back from
 /// iCloud with the Apple Account she had or from a backup of the iPhone that had them (on a reinstall, an earlier
-/// backup of this one, so the text names no "other iPhone"), and her address stays hers if she starts here. The link opens Apple's page on
-/// restoring a backup (the app cannot do it: iOS restores a backup only while it sets the iPhone up).
+/// backup of this one, so the text names no "other iPhone"), and her address stays hers if she starts here. The link
+/// opens Apple's page on restoring a backup (the app cannot do it: iOS restores a backup only while it sets the
+/// iPhone up).
 /// D102: when the vault syncs, her records come back from iCloud on their own, so the notice says so and waits for
 /// them; once her profile has arrived it offers to open her workspace instead of setting it up again.
 struct WelcomeBackNotice: View {

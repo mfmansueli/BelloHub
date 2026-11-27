@@ -76,7 +76,6 @@ struct AppDependencies {
         let keyStore = KeychainKeyStore()
         let keyManager = KeyManager(store: keyStore)
         let vault = VaultService.live(keyManager: keyManager)
-        let sync = makeLiveSync(vault: vault)
         let session = SessionService(provider: AuthProviderFactory.make(defaults: defaults), defaults: defaults)
         let tokens = SessionIDTokenProvider(session: session)
         let client = URLSessionCallableClient(tokens: tokens)
@@ -90,7 +89,7 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, defaults: defaults),
             permissions: permissions,
-            vault: vault, sync: sync, profile: profile,
+            vault: vault, sync: .live(vault: vault), profile: profile,
             registration: .init(
                 vault: vault, subscription: subscription, allowance: KeychainRegistrationAllowanceStore(),
                 nudges: DefaultsRegistrationNudgeStore(defaults: defaults)
@@ -121,16 +120,6 @@ struct AppDependencies {
                                  appointments: appointments),
             language: .live(defaults: defaults),
             defaults: defaults
-        )
-    }
-
-    /// CloudKit's own events and the iCloud account when the vault syncs; a fixed "not syncing" when it opened on this
-    /// iPhone only.
-    private static func makeLiveSync(vault: VaultService) -> SyncStatusService {
-        guard vault.syncsWithICloud else { return SyncStatusService(source: NoSyncEvents(), initial: .localOnly) }
-        return SyncStatusService(
-            source: CloudKitSyncMonitor(), account: CloudKitAccountMonitor(containerID: VaultCloud.containerID),
-            initial: .syncing
         )
     }
 
@@ -222,7 +211,6 @@ struct AppDependencies {
         let keyStore = InMemoryKeyStore(seed: uiTestSeed)
         let keyManager = KeyManager(store: keyStore)
         let vault = uiTestVault(options: options)
-        let sync = SyncStatusService(source: NoSyncEvents(), initial: uiTestSyncStatus(options.uiSync))
         let profile = ProfileService(vault: vault)
         let permissions = PermissionService(provider: UITestPermissionProvider())
         let appointments = AppointmentService(vault: vault)
@@ -241,7 +229,7 @@ struct AppDependencies {
             keyManager: keyManager,
             appLock: AppLockService(keyManager: keyManager, biometrics: biometrics, defaults: defaults),
             permissions: permissions,
-            vault: vault, sync: sync, profile: profile,
+            vault: vault, sync: .forUITests(named: options.uiSync), profile: profile,
             registration: ClientRegistrationService(vault: vault, subscription: subscription, nudges: nudges),
             bookingSetup: BookingSetupService(vault: vault),
             appointments: appointments,
@@ -271,20 +259,6 @@ struct AppDependencies {
             language: InterfaceLanguageService(defaults: defaults, systemDefaults: nil),
             defaults: defaults
         )
-    }
-
-    /// `-uiSync full` and the others fix the iCloud status of a UI-test launch (docs/13 flow 19); with none it is up to
-    /// date, so no screen shows an iCloud line it was not asked for.
-    private static func uiTestSyncStatus(_ name: String?) -> SyncStatus {
-        switch name {
-        case "syncing": .syncing
-        case "offline": .offline
-        case "signedOut": .iCloudUnavailable
-        case "full": .iCloudFull
-        case "error": .error
-        case "off": .localOnly
-        default: .synced(nil)
-        }
     }
 
     /// Apple Calendar granted without a dialog and kept in memory, so a UI test never touches the simulator's calendar.

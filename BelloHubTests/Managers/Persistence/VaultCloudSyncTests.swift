@@ -10,43 +10,44 @@ import Foundation
 import SwiftData
 import Testing
 
+/// The vault schema before `.allowsCloudEncryption`: the same columns, the same version.
+enum PreEncryptionVaultSchema: VersionedSchema {
+    static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
+    static var models: [any PersistentModel.Type] { [VaultItem.self] }
+
+    @Model
+    final class VaultItem {
+        var id: UUID = UUID()
+        var kindRaw: String = ""
+        var ownerID: UUID?
+        var secondaryID: UUID?
+        var dateA: Date?
+        var dateB: Date?
+        var textKey: String?
+        var statusRaw: String?
+        var plain: Data = Data()
+        var sealed: Data?
+        var thumbnail: Data?
+        @Attribute(.externalStorage) var blob: Data?
+        var createdAt: Date = Date(timeIntervalSince1970: 0)
+        var updatedAt: Date = Date(timeIntervalSince1970: 0)
+
+        init(id: UUID, kindRaw: String) {
+            self.id = id
+            self.kindRaw = kindRaw
+        }
+    }
+}
+
 /// The vault as it syncs with iCloud (D102): what CloudKit is allowed to read, that the option needs no migration,
 /// and what each wipe does to the iCloud copy (with a fake CloudKit zone eraser; the real sync is the two-iPhone check,
 /// docs/14 H3).
 @MainActor
 @Suite("Vault iCloud sync", .serialized)
 struct VaultCloudSyncTests {
-    /// The vault schema before `.allowsCloudEncryption`: the same columns, the same version.
-    enum PreEncryptionVaultSchema: VersionedSchema {
-        static var versionIdentifier: Schema.Version { Schema.Version(1, 0, 0) }
-        static var models: [any PersistentModel.Type] { [VaultItem.self] }
-
-        @Model
-        final class VaultItem {
-            var id: UUID = UUID()
-            var kindRaw: String = ""
-            var ownerID: UUID?
-            var secondaryID: UUID?
-            var dateA: Date?
-            var dateB: Date?
-            var textKey: String?
-            var statusRaw: String?
-            var plain: Data = Data()
-            var sealed: Data?
-            var thumbnail: Data?
-            @Attribute(.externalStorage) var blob: Data?
-            var createdAt: Date = Date(timeIntervalSince1970: 0)
-            var updatedAt: Date = Date(timeIntervalSince1970: 0)
-
-            init(id: UUID, kindRaw: String) {
-                self.id = id
-                self.kindRaw = kindRaw
-            }
-        }
-    }
-
     private func makeDirectory() throws -> URL {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("vault-cloud-\(UUID().uuidString)")
+        let name = "vault-cloud-\(UUID().uuidString)"
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(name)
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         return directory
     }
@@ -135,8 +136,8 @@ struct VaultCloudSyncTests {
         )
         let eraser = FakeZoneEraser(fails: eraserFails)
         let repository = SwiftDataClientRecordRepository(
-            modelContainer: container, codec: VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256))),
-            zoneEraser: eraser
+            modelContainer: container,
+            codec: VaultFieldCodec(keys: FixedKeyProvider(key: SymmetricKey(size: .bits256))), zoneEraser: eraser
         )
         _ = try await repository.save(makeClient(name: "Ana Costa"))
         let suite = "vault-cloud-\(UUID().uuidString)"
