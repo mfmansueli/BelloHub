@@ -78,3 +78,18 @@ Changed: none (`toast.locked.mailFailed` "Couldn't open a mail app" is reused by
 unchanged). Removed: none.
 
 ## Test runs
+
+- c2805d78 merge of flow-completeness 9ccd67cf (TS-05; one conflict in Locked/LockedView.swift: TS-05's mail toast kept,
+  my unsent count added; its key reused through `SupportContact.mailFailedText`).
+- First fast run (built while files were being edited) failed to compile on the moved `storeBookingSetup`; second fast
+  run: 3382 passed, 3 failed (my three E07 tests assumed the second profession's service is picked by itself; it is
+  not, only the first profession's is). Tests fixed.
+- Merge of flow-completeness 22a613ba (T7a toast voice, no conflict); keys redrafted to T7a's rules; merge-strings and
+  `check-strings --final` green (3278 keys); SwiftLint clean over BelloHub, BelloHubTests, BelloHubUITests (three
+  line lengths from T7a's merge fixed: RecordToast, AlertsToastLine, FollowUpsViewModel).
+- On that head: `scripts/test.sh only BelloHubTests BelloHubUITests/OnboardingUITests BelloHubUITests/LockUITests
+  BelloHubUITests/AppleSignInUITests`: the unit tests ran, 3385 passed, 0 failed ("Test run with 3385 tests in 539
+  suites passed"); xcodebuild then hung and the watchdog stopped it before the UI classes. Two reruns of only the three
+  UI classes failed before any test: "The test runner failed to initialize for UI testing (Timed out waiting for AX
+  loaded notification)", the shared simulator's environment, as TS-03 met. Left for the coordinator's wave-end run:
+  OnboardingUITests (with the new testRemovingHerOwnServiceCanBeUndone), LockUITests, AppleSignInUITests.
