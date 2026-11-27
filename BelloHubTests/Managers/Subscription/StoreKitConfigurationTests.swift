@@ -9,9 +9,10 @@ import Testing
 
 /// `Config/BelloHub.storekit` (the local store of the scheme, copied byte for byte into the test bundle by
 /// `scripts/sync-server-contract.sh`) against the plan as App Store Connect sells it (docs/02 D33, D42 and D59,
-/// docs/store/README.md "Created in App Store Connect"): one group "Bello Hub Pro", the two product ids this build reads
-/// from `Config/App.xcconfig`, one month and one year at the same level, the United States base prices, no trial or
-/// introductory offer, no family sharing. Read as JSON, so a drift fails here instead of in a sandbox purchase.
+/// docs/store/README.md "Created in App Store Connect"): one group "Bello Hub Pro", the two product ids this build
+/// reads from `Config/App.xcconfig`, one month and one year at the same level, the United States base prices, no
+/// trial or introductory offer, no family sharing. Read as JSON, so a drift fails here instead of in a sandbox
+/// purchase.
 @Suite("StoreKit configuration")
 struct StoreKitConfigurationTests {
     private final class BundleToken {}
