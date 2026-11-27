@@ -36,24 +36,24 @@ final class IPadCompatibilityUITests: XCTestCase {
     func testSignInAndTheVaultOpening() {
         let first = XCUIApplication.launchedForUITests()
         XCTAssertTrue(first.buttons["signIn.appleButton"].waitForExistence(timeout: 10), "Welcome")
-        save(first, "01-welcome")
+        save("01-welcome")
         first.tapButton("welcome.phoneButton")
         first.type("+14155552671", intoField: "signIn.phoneField")
-        save(first, "02-sign-in-phone")
+        save("02-sign-in-phone")
         first.tapButton("signIn.sendButton")
         first.type(XCUIApplication.developmentCode, intoField: "signIn.codeField")
         XCTAssertTrue(first.staticTexts["onboarding.about.title"].waitForExistence(timeout: 5), "About you")
-        save(first, "03-setup-about")
+        save("03-setup-about")
         first.completeSetup()
         XCTAssertTrue(first.staticTexts["onboarding.ready.title"].waitForExistence(timeout: 5), "Ready")
-        save(first, "04-setup-ready")
+        save("04-setup-ready")
         first.tapButton("onboarding.ready.continueButton")
         XCTAssertTrue(first.staticTexts["home.greeting"].waitForExistence(timeout: 5), "Home after the setup")
         first.terminate()
 
         let second = XCUIApplication.launchedForUITests(arguments: ["-uiKeepState", "-uiBiometrics", "cancelFirst"])
         XCTAssertTrue(second.staticTexts["locked.title"].waitForExistence(timeout: 5), "Locked")
-        save(second, "05-locked")
+        save("05-locked")
         second.tapButton("locked.unlockButton")
         XCTAssertTrue(second.staticTexts["home.greeting"].waitForExistence(timeout: 5), "the vault opens")
     }
@@ -63,44 +63,44 @@ final class IPadCompatibilityUITests: XCTestCase {
     func testAgendaAndAClient() {
         let app = XCUIApplication.launchedOnHome()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 10), "Home")
-        save(app, "06-home")
+        save("06-home")
         app.openCalendarTab()
         XCTAssertTrue(app.element("calendar.modePicker").waitForExistence(timeout: 8), "Calendar")
-        save(app, "07-calendar")
+        save("07-calendar")
         app.openClientsTab()
         XCTAssertTrue(app.waitForClientRow(timeout: 8), "a client row")
-        save(app, "08-clients")
+        save("08-clients")
         app.clientRows.firstMatch.tap()
         XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 8), "the client")
-        save(app, "09-client")
+        save("09-client")
 
         XCUIDevice.shared.orientation = .landscapeLeft
         XCTAssertTrue(app.element("clientProfile.name").waitForExistence(timeout: 5), "the client in landscape")
-        save(app, "10-client-landscape")
+        save("10-client-landscape")
         app.goBack()
         app.tab(0).tap()
         XCTAssertTrue(app.staticTexts["home.greeting"].waitForExistence(timeout: 5), "Home in landscape")
-        save(app, "11-home-landscape")
+        save("11-home-landscape")
         app.openCalendarTab()
-        save(app, "12-calendar-landscape")
+        save("12-calendar-landscape")
     }
 
     /// The treatment flow for the seeded client: the form, a (scripted) photo, the note, Finalize.
     func testTreatmentFlow() {
         let app = XCUIApplication.launchedOnTreatmentFlow()
         XCTAssertTrue(app.element("treatmentFlow.form").waitForExistence(timeout: 30), "the form")
-        save(app, "13-treatment-form")
+        save("13-treatment-form")
         app.tapButton("treatmentFlow.photos.takeButton")
         XCTAssertTrue(app.buttons["treatmentFlow.camera.captureButton"].waitForExistence(timeout: 15), "the camera")
-        save(app, "14-treatment-camera")
+        save("14-treatment-camera")
         app.tapButton("treatmentFlow.camera.captureButton")
         app.tapButton("treatmentFlow.camera.saveButton")
         XCTAssertTrue(app.element(withPrefix: "treatmentFlow.photos.row.").waitForExistence(timeout: 20), "the photo")
         app.typeNotes("Skin a little sensitive around the cheeks.")
-        save(app, "15-treatment-filled")
+        save("15-treatment-filled")
         app.tapButton("treatmentFlow.form.saveButton")
         XCTAssertTrue(app.element("treatmentFlow.saved").waitForExistence(timeout: 15), "Finalized")
-        save(app, "16-treatment-saved")
+        save("16-treatment-saved")
     }
 
     /// The 11th registration opens the paywall, with restore and the legal links on it (App Review 3.1.2), then the
@@ -119,25 +119,27 @@ final class IPadCompatibilityUITests: XCTestCase {
         app.tapButton("newClient.saveButton")
         XCTAssertTrue(app.staticTexts["paywall.title"].waitForExistence(timeout: 5), "the paywall")
         XCTAssertTrue(app.buttons["plan.choice.yearly"].waitForExistence(timeout: 5), "the offers")
-        save(app, "17-paywall")
+        save("17-paywall")
         let terms = app.buttons["plan.legal.termsButton"]
         app.bringIntoView(terms)
         XCTAssertTrue(app.buttons["plan.restoreButton"].exists, "Restore on the paywall")
         XCTAssertTrue(app.buttons["plan.legal.privacyButton"].exists, "Privacy on the paywall")
-        save(app, "18-paywall-legal")
+        save("18-paywall-legal")
         app.tapButton("paywall.closeButton")
         app.terminate()
 
         let again = XCUIApplication.launchedForUITests(arguments: ["-uiSeed", "onboarded", "-uiPlan", "none"])
         again.openMoreRow("more.planRow")
         XCTAssertTrue(again.buttons["plan.choice.yearly"].waitForExistence(timeout: 5), "the Plan screen")
-        save(again, "19-plan")
+        save("19-plan")
     }
 
     // MARK: - Helpers
 
-    private func save(_ app: XCUIApplication, _ name: String) {
-        let shot = app.screenshot()
+    /// The whole screen, not the app's element: on an iPad the iPhone app is a window, and what surrounds it (its
+    /// position, the wallpaper, the window controls) is part of what a reviewer sees.
+    private func save(_ name: String) {
+        let shot = XCUIScreen.main.screenshot()
         try? shot.pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
         let attachment = XCTAttachment(screenshot: shot)
         attachment.name = name
